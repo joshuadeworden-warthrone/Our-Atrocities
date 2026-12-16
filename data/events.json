@@ -898,5 +898,1961 @@
       "Add a source for the number of soldiers convicted (commonly cited as 11).",
       "'Later investigations linked them to policy' needs a source, e.g. the 2008 Senate Armed Services Committee detainee report."
     ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "holocaust",
+    "title": "The Holocaust",
+    "location": {
+      "name": "German-occupied Europe (marker at Auschwitz-Birkenau)",
+      "country": "Poland",
+      "lat": 50.035,
+      "lng": 19.178,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1941",
+      "end": "1945",
+      "display": "1941 to 1945 (persecution from 1933)"
+    },
+    "responsible": [
+      {
+        "party": "Nazi Germany",
+        "unit": "SS, Einsatzgruppen, German police and army units, with collaborating authorities in occupied and allied states"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 5600000,
+        "high": 6000000,
+        "note": "USHMM: six million Jews; some demographic studies give 5.6 to 5.9 million"
+      },
+      "affected": null,
+      "notes": "USHMM breakdown: about 2.7 million killed at killing centers, about 2 million in mass shootings, 800,000 to 1 million in ghettos and camps."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Nazi Germany and its collaborators carried out the systematic, state-organized killing of European Jews. Persecution began in 1933 with laws that stripped Jews of rights. From 1941, mobile killing units shot Jews in mass executions in the occupied Soviet Union, and from late 1941 to 1945 Jews from across Europe were deported to killing centers such as Auschwitz-Birkenau, Treblinka, Sobibor, Belzec, Chelmno and Majdanek.",
+      "who_was_affected": "About six million Jews, roughly two thirds of the Jews living in Europe before the war. Nazi Germany also persecuted and killed Roma and Sinti (see separate entry), disabled people, Polish and Soviet civilians, Soviet prisoners of war, gay men and political opponents.",
+      "what_the_records_show": "German records survived in large numbers: transport lists, Einsatzgruppen reports and SS correspondence. Many were entered as evidence at the International Military Tribunal at Nuremberg (1945 to 1946). In a speech to SS officers recorded on October 4, 1943, Heinrich Himmler described the killing of Jews openly. The UN General Assembly designated January 27 as International Holocaust Remembrance Day in 2005 (resolution 60/7).",
+      "what_those_responsible_said": [
+        {
+          "date": "1943-10-04",
+          "speaker": "Heinrich Himmler, Reichsführer-SS, speech to SS officers in Posen",
+          "quote": "I am referring here to the evacuation of the Jews, the extermination of the Jewish people.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How precise is the death toll?",
+          "positions": [
+            {
+              "view": "USHMM gives six million, built from Nazi records, prewar and postwar census data and Jewish community records. It notes no single document accounts for every death.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Documenting Numbers of Victims of the Holocaust and Nazi Persecution",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Speech of the Reichsführer-SS at the meeting of SS Major-Generals at Posen, October 4, 1943 (Nuremberg document 1919-PS, translation)",
+        "publisher": "Yad Vashem",
+        "url": "https://yadvashem.org/docs/himmler-speech-to-officers-poznan",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "UN General Assembly resolution 60/7, Holocaust remembrance (2005)",
+        "publisher": "United Nations",
+        "url": "https://undocs.org/A/RES/60/7",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+      }
+    ],
+    "review_notes": [
+      "UNGA resolution 60/7 link and date (1 November 2005) not opened; verify.",
+      "Consider adding the Nuremberg IMT judgment (Avalon Project, Yale) as a second Tier 1 source.",
+      "Spans many countries; a single marker at Auschwitz-Birkenau stands in for the whole. Multi-location support would help."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "roma-sinti-genocide",
+    "title": "Genocide of the Roma and Sinti",
+    "location": {
+      "name": "German-occupied Europe (marker near the Auschwitz-Birkenau 'Gypsy family camp')",
+      "country": "Poland",
+      "lat": 50.038,
+      "lng": 19.17,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1939",
+      "end": "1945",
+      "display": "1939 to 1945"
+    },
+    "responsible": [
+      {
+        "party": "Nazi Germany",
+        "unit": "SS, Criminal Police, Einsatzgruppen; allied regimes including the Ustaše in Croatia"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 250000,
+        "high": 500000,
+        "note": "USHMM: at least 250,000 and possibly as many as 500,000"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Nazi Germany classified Roma and Sinti as racially inferior, registered them, sterilized many and deported them to ghettos and camps. Einsatzgruppen shot Roma in the occupied Soviet Union and Serbia, and thousands were murdered at Auschwitz-Birkenau, where the 'Gypsy family camp' was liquidated in August 1944.",
+      "who_was_affected": "Roma and Sinti across German-occupied and allied Europe. Estimates of the dead run from at least 250,000 to as many as 500,000.",
+      "what_the_records_show": "Nazi race-registration files, deportation orders and camp records document the persecution. The USHMM bases its range on surviving German records and postwar studies.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "USHMM gives at least 250,000 and possibly 500,000. Records are thinner than for Jewish victims because many Roma were killed in shootings that were not fully reported.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "When was it recognized as genocide?",
+          "positions": [
+            {
+              "view": "Postwar West German courts and compensation offices long treated Roma persecution as crime prevention rather than racial persecution. West Germany formally acknowledged it as racially motivated genocide in 1982 (see review notes).",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Documenting Numbers of Victims of the Holocaust and Nazi Persecution",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Museum marks 75th anniversary of liquidation of Roma camp at Auschwitz",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://www.ushmm.org/information/press/press-releases/museum-marks-75th-anniversary-of-liquidation-of-roma-camp-at-auschwitz",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source (for example a Nazi decree such as Himmler's December 16, 1942 Auschwitz order) before publishing.",
+      "1982 West German recognition (Chancellor Helmut Schmidt) is from memory; verify and add a source.",
+      "USHMM press release on the Roma camp not opened."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "cambodia-khmer-rouge",
+    "title": "Khmer Rouge killings in Cambodia",
+    "location": {
+      "name": "Cambodia (marker at the Choeung Ek killing field, Phnom Penh)",
+      "country": "Cambodia",
+      "lat": 11.484,
+      "lng": 104.902,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1975-04-17",
+      "end": "1979-01-07",
+      "display": "April 1975 to January 1979"
+    },
+    "responsible": [
+      {
+        "party": "Democratic Kampuchea (Khmer Rouge)",
+        "unit": "Communist Party of Kampuchea leadership, security office S-21 and regional cadres"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 1500000,
+        "high": 2200000,
+        "note": "Excess deaths from execution, starvation, forced labor and disease; see disputed section"
+      },
+      "affected": null,
+      "notes": "Genocide convictions cover the Cham and Vietnamese groups; most deaths were Khmer and are classed as crimes against humanity."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After taking Phnom Penh on April 17, 1975, the Khmer Rouge emptied the cities and forced the population into agricultural labor camps. The regime executed people seen as enemies, including former officials, educated people and members of ethnic and religious minorities, and many more died of starvation, overwork and untreated disease, until Vietnamese forces ousted the regime in January 1979.",
+      "who_was_affected": "Cambodians of all backgrounds, with particular targeting of the Cham Muslim minority, ethnic Vietnamese, Buddhist monks, and people linked to the previous government.",
+      "what_the_records_show": "The UN-backed Extraordinary Chambers in the Courts of Cambodia (ECCC) convicted the two most senior surviving leaders, Nuon Chea and Khieu Samphan, of genocide on November 16, 2018. Nuon Chea was convicted of genocide against the Vietnamese and Cham, Khieu Samphan against the Vietnamese only. Both received life sentences.",
+      "what_those_responsible_said": [
+        {
+          "date": "2013-05-30",
+          "speaker": "Nuon Chea, deputy secretary of the Communist Party of Kampuchea, at trial",
+          "quote": "As a leader, I must take responsibility for the damage, the danger to my nation.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Is the whole Khmer Rouge period a genocide?",
+          "positions": [
+            {
+              "view": "The ECCC found genocidal intent only toward the Cham and Vietnamese. It could not find intent toward the Cham on the part of Khieu Samphan.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Most of the dead were ethnic Khmer, killed as perceived class or political enemies. Under the 1948 Convention, which does not cover political groups, these deaths are crimes against humanity rather than genocide, though 'Cambodian genocide' is common usage.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Estimates of excess deaths run from about 1.5 million to 2.2 million. The Yale Cambodian Genocide Program estimates about 1.7 million.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Summary of Judgement, Case 002/02 (16 November 2018)",
+        "publisher": "Extraordinary Chambers in the Courts of Cambodia (via DC-Cam)",
+        "url": "https://d.dccam.org/Archives/Chronology/pdf/Summary_of_Judgement_Case_002-02_EN.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Cambodian Genocide Program",
+        "publisher": "Yale University Genocide Studies Program",
+        "url": "https://macmillan.yale.edu/gsp/cambodian-genocide-program",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Top Khmer Rouge leaders apologize for regime's atrocities",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/sections/thetwo-way/2013/05/31/187559587/top-khmer-rouge-leaders-apologize-for-regimes-atrocities",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "1.5 to 2.2 million range and Yale's 1.7 million are from memory; verify against the 2009 ECCC demographic expert report (Ewa Tabeau) and Yale.",
+      "Nuon Chea quote date: NPR article dated May 31, 2013; exact date of the remark not given. Verify via ECCC transcript.",
+      "Appeal judgment (2022) upheld Khieu Samphan's genocide conviction; add source."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "rwanda-genocide-tutsi",
+    "title": "Genocide against the Tutsi in Rwanda",
+    "location": {
+      "name": "Rwanda (marker at the Kigali Genocide Memorial)",
+      "country": "Rwanda",
+      "lat": -1.931,
+      "lng": 30.061,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1994-04-07",
+      "end": "1994-07-15",
+      "display": "April 7 to mid-July 1994"
+    },
+    "responsible": [
+      {
+        "party": "Rwanda",
+        "unit": "Interim government, Rwandan Armed Forces, Interahamwe and Impuzamugambi militias, local officials"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 500000,
+        "high": 800000,
+        "note": "HRW: at least 500,000; UN officials: up to 800,000; Rwandan government census later counted 1,074,017"
+      },
+      "affected": null,
+      "notes": "HRW says the dead were about three quarters of Rwanda's Tutsi population."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After President Juvénal Habyarimana's plane was shot down on April 6, 1994, Hutu extremist leaders in the army, government and militias began organized killings of Tutsi and of Hutu who opposed them. Roadblocks, lists of targets and radio broadcasts directed the killing across the country for about 100 days, until the Rwandan Patriotic Front took control in July.",
+      "who_was_affected": "Tutsi civilians were the main target. Moderate Hutu, including politicians and journalists, were also killed. Sexual violence against Tutsi women was widespread.",
+      "what_the_records_show": "The UN International Criminal Tribunal for Rwanda delivered the first judgment by an international court for genocide on September 2, 1998, convicting Jean-Paul Akayesu, mayor of Taba. It held that rape can be an act of genocide. Former Prime Minister Jean Kambanda pleaded guilty to genocide on May 1, 1998.",
+      "what_those_responsible_said": [
+        {
+          "date": "1998-05-01",
+          "speaker": "Jean Kambanda, Prime Minister of the interim government, guilty plea at the ICTR (as reported by the tribunal)",
+          "quote": "an indispensable weapon in the fight against the enemy",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "Human Rights Watch's detailed study estimates at least 500,000.",
+              "source_id": "s4"
+            },
+            {
+              "view": "UN officials spoke of up to 800,000; the Rwandan government's 2002 census counted 1,074,017 (see review notes).",
+              "source_id": "s4"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Historic judgement finds Akayesu guilty of genocide (2 September 1998)",
+        "publisher": "UN International Criminal Tribunal for Rwanda",
+        "url": "https://unictr.irmct.org/en/news/historic-judgement-finds-akayesu-guilty-genocide",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Prosecutor v. Jean-Paul Akayesu, Judgement",
+        "publisher": "UN International Criminal Tribunal for Rwanda",
+        "url": "https://static.un.org/en/preventgenocide/rwanda/pdf/AKAYESU - JUDGEMENT.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Ex-Rwandan Prime Minister Jean Kambanda pleads guilty to genocide",
+        "publisher": "UN International Criminal Tribunal for Rwanda",
+        "url": "https://unictr.irmct.org/en/news/ex-rwandan-prime-minister-jean-kambanda-pleads-guilty-genocide",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "At least 500,000 died in Rwanda genocide, report says (on HRW's Leave None to Tell the Story)",
+        "publisher": "ReliefWeb / Human Rights Watch",
+        "url": "https://reliefweb.int/report/rwanda/least-500000-died-rwanda-genocide-report-says",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Kambanda quote describes radio station RTLM; the tribunal's release reports it as part of his admitted conduct. Find a fuller statement in the plea judgment.",
+      "1,074,017 figure (Rwandan Ministry of Local Government census, 2002) is from memory; verify."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "darfur-genocide",
+    "title": "Darfur genocide",
+    "location": {
+      "name": "Darfur region, Sudan",
+      "country": "Sudan",
+      "lat": 12.9,
+      "lng": 23.5,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2003",
+      "end": "2005",
+      "display": "2003 to 2005 (violence continued after)"
+    },
+    "responsible": [
+      {
+        "party": "Sudan",
+        "unit": "Government of Sudan armed forces and the Janjaweed militias it armed"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 200000,
+        "high": 300000,
+        "note": "UN humanitarian chief: as many as 300,000 dead by 2008, including from disease and malnutrition"
+      },
+      "affected": null,
+      "notes": "Deaths include violence, disease and starvation in displacement camps."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After rebel groups drawn mainly from the Fur, Masalit and Zaghawa peoples attacked government posts in 2003, Sudan's government and allied Janjaweed militias burned villages, killed civilians and drove more than two million people from their homes.",
+      "who_was_affected": "Fur, Masalit and Zaghawa civilians. Up to 300,000 people died by 2008 by UN estimate, and millions were displaced.",
+      "what_the_records_show": "On September 9, 2004, US Secretary of State Colin Powell told the Senate that genocide had been committed in Darfur. On July 12, 2010, the International Criminal Court issued a second arrest warrant for President Omar al-Bashir, adding three counts of genocide against the Fur, Masalit and Zaghawa.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was it genocide?",
+          "positions": [
+            {
+              "view": "The ICC found reasonable grounds to believe al-Bashir responsible for three counts of genocide.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The UN International Commission of Inquiry on Darfur (2005) concluded that the government had not pursued a policy of genocide but that crimes against humanity had been committed (see review notes).",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "UN Under-Secretary-General John Holmes said in April 2008 that as many as 300,000 may have died since 2003, including from disease and malnutrition.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Pre-Trial Chamber I issues a second warrant of arrest against Omar Al Bashir for counts of genocide (12 July 2010)",
+        "publisher": "International Criminal Court",
+        "url": "https://www.icc-cpi.int/news/pre-trial-chamber-i-issues-second-warrant-arrest-against-omar-al-bashir-counts-genocide",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Crisis in Darfur: Senate Foreign Relations Committee hearing, September 9, 2004",
+        "publisher": "US Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/CHRG-108shrg97822/html/CHRG-108shrg97822.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "At five-year mark, Darfur crisis is only worsening, UN aid chief (22 April 2008)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2008/04/256942",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Need a statement by the Sudanese government or al-Bashir (denial) for 'What those responsible said'.",
+      "2005 UN Commission of Inquiry on Darfur conclusion is from memory; add the report as a source.",
+      "Powell quote available from s2: 'genocide has been committed in Darfur'. Not a perpetrator statement, so it is in the records section."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "guatemala-maya-genocide",
+    "title": "Genocide against the Maya in Guatemala",
+    "location": {
+      "name": "Ixil region, El Quiché (marker at Nebaj)",
+      "country": "Guatemala",
+      "lat": 15.405,
+      "lng": -91.147,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1981",
+      "end": "1983",
+      "display": "1981 to 1983 (civil war 1960 to 1996)"
+    },
+    "responsible": [
+      {
+        "party": "Guatemala",
+        "unit": "Guatemalan army and civil patrols under military command"
+      },
+      {
+        "party": "United States",
+        "unit": "Supporting role: military aid and counterinsurgency training documented by the UN-backed truth commission"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "covert-intervention"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 200000,
+        "high": 200000,
+        "note": "Killed or disappeared in the whole 1960 to 1996 war (CEH)"
+      },
+      "notes": "CEH: over 200,000 killed or disappeared in the war; 83 percent of fully identified victims were Maya; state forces responsible for 93 percent of documented violations."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "During Guatemala's civil war, the army carried out scorched-earth counterinsurgency campaigns in the highlands. In 1981 to 1983, under Generals Romeo Lucas García and Efraín Ríos Montt, soldiers and civil patrols destroyed hundreds of Maya villages and killed their inhabitants, treating Maya communities as the guerrillas' base of support.",
+      "who_was_affected": "Maya communities, including the Ixil, K'iche', Q'anjob'al, Chuj and Achi peoples. The truth commission found that 83 percent of fully identified victims of the war were Maya.",
+      "what_the_records_show": "The UN-backed Commission for Historical Clarification (CEH) reported in 1999 that agents of the State committed acts of genocide against Maya groups in four regions between 1981 and 1983. It found that the United States gave support to military regimes and trained officers in counterinsurgency. On May 10, 2013, a Guatemalan court convicted Ríos Montt of genocide over 1,771 Ixil killings and sentenced him to 80 years; the Constitutional Court annulled the verdict ten days later on procedural grounds.",
+      "what_those_responsible_said": [
+        {
+          "date": "1999-03-10",
+          "speaker": "Bill Clinton, President of the United States, in Guatemala City",
+          "quote": "support for military forces or intelligence units which engage in violent and widespread repression of the kind described in the report was wrong",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Does the genocide finding stand in Guatemalan law?",
+          "positions": [
+            {
+              "view": "A Guatemalan court found Ríos Montt guilty of genocide in 2013; the Constitutional Court overturned the ruling on procedure, and he died in 2018 before a retrial ended.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The CEH's finding of acts of genocide by state agents stands as the conclusion of the UN-backed commission.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Guatemala: Memory of Silence. Report of the Commission for Historical Clarification, Conclusions and Recommendations",
+        "publisher": "Commission for Historical Clarification (via US Court of Appeals, First Circuit)",
+        "url": "https://www.ca1.uscourts.gov/sites/ca1/files/citations/Guatemala%20Memory%20of%20Silence%20Report%20of%20the%20Commission%20for%20Historical%20Clarification%20Conclusions%20and%20Recommendations.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Guatemala overturns historic genocide conviction",
+        "publisher": "Amnesty International",
+        "url": "https://www.amnesty.org/en/latest/news/2013/05/guatemala-overtuns-historic-genocide-conviction-2/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Remarks in a roundtable discussion on peace efforts in Guatemala City, March 10, 1999",
+        "publisher": "Public Papers of the Presidents (US Government Publishing Office)",
+        "url": "https://www.govinfo.gov/content/pkg/PPP-1999-book1/html/PPP-1999-book1-doc-pg340.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Clinton quote: verified wording up to 'was wrong'; check exact phrasing 'of the kind described in the report' against the page before publishing.",
+      "The United States is listed as a supporting party based on CEH para. 13 and Clinton's statement. Joshua should confirm this framing.",
+      "Add a statement by Ríos Montt or the Guatemalan army (he denied ordering genocide at his 2013 trial).",
+      "Killed is null because 200,000 covers the whole war; a 1981 to 1983 figure is needed."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "anfal-campaign",
+    "title": "Anfal campaign against the Kurds",
+    "location": {
+      "name": "Iraqi Kurdistan (marker in the Germian region)",
+      "country": "Iraq",
+      "lat": 35.2,
+      "lng": 45.0,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1988-02-23",
+      "end": "1988-09-06",
+      "display": "February to September 1988 (wider campaign 1986 to 1989)"
+    },
+    "responsible": [
+      {
+        "party": "Iraq",
+        "unit": "Ba'ath Party Northern Bureau under Ali Hassan al-Majid; Iraqi army and Kurdish 'jash' auxiliaries"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "war-crime",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 50000,
+        "high": 182000,
+        "note": "HRW: at least 50,000 and possibly twice that; Kurdish authorities: 182,000"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In eight military stages between February and September 1988, Iraqi forces under Ali Hassan al-Majid attacked Kurdish rural areas declared 'prohibited zones.' The army used chemical weapons, destroyed thousands of villages, and took men and boys to mass execution sites while women, children and the elderly were held in camps.",
+      "who_was_affected": "Rural Kurdish civilians in northern Iraq, as well as Assyrian and Turkmen villagers in the zones. HRW's most conservative estimate is 50,000 dead.",
+      "what_the_records_show": "Human Rights Watch's 1993 report 'Genocide in Iraq', based on captured Iraqi state documents, concluded the campaign was genocide. Recordings of al-Majid's meetings captured after 1991 document his own words. The Iraqi High Tribunal convicted al-Majid of genocide on June 24, 2007 and sentenced him to death.",
+      "what_those_responsible_said": [
+        {
+          "date": "1988-05-26",
+          "speaker": "Ali Hassan al-Majid, head of the Ba'ath Party Northern Bureau, recorded meeting",
+          "quote": "I will kill them all with chemical weapons!",
+          "source_id": "s2"
+        },
+        {
+          "date": "2007-06-24",
+          "speaker": "Ali Hassan al-Majid, at sentencing (as reported)",
+          "quote": "I did not make a mistake.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "HRW's most conservative estimate is at least 50,000 and very possibly twice that.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Kurdish authorities give 182,000; Al Jazeera's report of the verdict cites 180,000.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Genocide in Iraq: The Anfal Campaign Against the Kurds (1993)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/legacy/reports/1993/iraqanfal/ANFALINT.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Transcripts of recorded meetings of Ali Hassan al-Majid (captured Iraqi documents)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/legacy/campaigns/iraq/chemicalali.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "'Chemical Ali' sentenced to death (24 June 2007)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2007/6/24/chemical-ali-sentenced-to-death",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "The Iraqi High Tribunal judgment itself is not yet sourced (Tier 1). Find an official text.",
+      "HRW dates the first meeting May 26, 1988 but notes context suggests 1987. Date in the quote should say so.",
+      "182,000 figure needs a Kurdistan Regional Government source."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "herero-nama-genocide",
+    "title": "Herero and Nama genocide",
+    "location": {
+      "name": "German South West Africa (marker at the Waterberg)",
+      "country": "Namibia",
+      "lat": -20.51,
+      "lng": 17.24,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1904",
+      "end": "1908",
+      "display": "1904 to 1908"
+    },
+    "responsible": [
+      {
+        "party": "German Empire",
+        "unit": "Imperial colonial army (Schutztruppe) under General Lothar von Trotha"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 70000,
+        "high": 100000,
+        "note": "German government (2025): about 100,000 Herero and Nama died; lower bound needs a second source"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After the Herero rose against German colonial rule in January 1904, German forces defeated them at the Waterberg in August and drove survivors into the Omaheke desert, sealing off waterholes. On October 2, 1904, General Lothar von Trotha issued an order to shoot every Herero found within the colony. The Nama rose later in 1904. Survivors of both peoples were held in concentration camps, including on Shark Island, where many died of disease, hunger and forced labor.",
+      "who_was_affected": "The Herero (Ovaherero) and Nama peoples. The German government puts the dead at about 100,000.",
+      "what_the_records_show": "Von Trotha's written order of October 2, 1904 survives. In May 2021 Germany and Namibia agreed a joint declaration in which Germany recognized the events as genocide and pledged development funding. The German government repeated that recognition on Namibia's first national day of remembrance, May 28, 2025.",
+      "what_those_responsible_said": [
+        {
+          "date": "1904-10-02",
+          "speaker": "General Lothar von Trotha, extermination order (translation)",
+          "quote": "Any Herero found within the German frontier, with or without a gun, with or without cattle, will be shot.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Is Germany's recognition enough?",
+          "positions": [
+            {
+              "view": "Germany recognizes the events as genocide and has offered development funding framed as reconciliation, not reparations.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Many Herero and Nama leaders rejected the 2021 joint declaration because they were not full parties to the talks and want reparations (see review notes).",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Lothar von Trotha's extermination order (October 2, 1904)",
+        "publisher": "German History in Documents and Images (German Historical Institute)",
+        "url": "https://germanhistorydocs.org/en/wilhelmine-germany-and-the-first-world-war-1890-1918/lothar-von-trothas-extermination-order-october-2-1904",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Committed to the path of reconciliation (commemoration of the Herero and Nama, 28 May 2025)",
+        "publisher": "Federal Government of Germany",
+        "url": "https://www.bundesregierung.de/breg-en/news/commemoration-herero-and-nama-2350762",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Death range: 100,000 from the German government page; low end 70,000 is a placeholder from scholarly estimates (Herero 60,000 to 80,000 plus about 10,000 Nama). Verify with two Tier 2 sources.",
+      "Herero and Nama rejection of the 2021 declaration needs its own source (for example Amnesty International, October 2025).",
+      "Add 2021 joint declaration text and the 1.1 billion euro pledge with a source."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "srebrenica-genocide",
+    "title": "Srebrenica genocide",
+    "location": {
+      "name": "Srebrenica and surrounding area (marker at the Potočari memorial)",
+      "country": "Bosnia and Herzegovina",
+      "lat": 44.159,
+      "lng": 19.296,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1995-07-11",
+      "end": "1995-07-19",
+      "display": "July 1995"
+    },
+    "responsible": [
+      {
+        "party": "Republika Srpska",
+        "unit": "Army of Republika Srpska (VRS) under General Ratko Mladić; Ministry of Interior police units"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 7000,
+        "high": 8000,
+        "note": "ICTY Krstić appeal: between seven and eight thousand men; IRMCT: up to 8,000 killed or missing"
+      },
+      "affected": {
+        "low": 30000,
+        "high": 30000,
+        "note": "women, children and elderly forcibly transferred (IRMCT)"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Bosnian Serb forces captured the UN-declared 'safe area' of Srebrenica on July 11, 1995. Over the following days they separated Bosnian Muslim (Bosniak) men and boys from women and children, bused about 30,000 women, children and elderly out of the area, and systematically executed thousands of men at sites around the region, later reburying bodies to hide the crime.",
+      "who_was_affected": "Bosniak men and boys from the Srebrenica enclave, between seven and eight thousand killed, and about 30,000 people forcibly transferred.",
+      "what_the_records_show": "The International Criminal Tribunal for the former Yugoslavia (ICTY) Appeals Chamber ruled on April 19, 2004 in the Krstić case that the killings were genocide. The International Court of Justice found on February 26, 2007 that genocide was committed at Srebrenica, that Serbia did not commit it, but that Serbia violated its duty to prevent it. The ICTY convicted Ratko Mladić of genocide in 2017 and sentenced him to life imprisonment.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was Serbia responsible?",
+          "positions": [
+            {
+              "view": "The ICJ found 13 to 2 that Serbia did not commit genocide, but 12 to 3 that it violated its obligation to prevent genocide at Srebrenica.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "The ICTY Appeals Chamber gives between seven and eight thousand; the IRMCT says up to 8,000 killed or missing.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Krstić Appeals Judgement summary (19 April 2004)",
+        "publisher": "International Criminal Tribunal for the former Yugoslavia",
+        "url": "https://icty.org/x/cases/krstic/acjug/en/040419_Krsti_summary_en.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Bosnia and Herzegovina v. Serbia and Montenegro, press release on the Judgment of 26 February 2007",
+        "publisher": "International Court of Justice",
+        "url": "https://api.icj-cij.org/sites/default/files/case-related/91/091-20070226-PRE-01-00-EN.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Mladić trial judgement summary (22 November 2017)",
+        "publisher": "International Criminal Tribunal for the former Yugoslavia",
+        "url": "https://icty.org/x/cases/mladic/tjug/en/171122-summary-en.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "About the 1995 Genocide in Srebrenica",
+        "publisher": "International Residual Mechanism for Criminal Tribunals",
+        "url": "https://www.irmct.org/srebrenica/en/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Need a dated quote from those responsible (for example Mladić's filmed July 11, 1995 statement in Srebrenica, or Republika Srpska's later denials). The Mladić judgment summary describes revenge statements but does not quote them.",
+      "Potočari Memorial Center's list (over 8,300 names) could support a higher upper bound; verify."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "rohingya-genocide",
+    "title": "Rohingya genocide",
+    "location": {
+      "name": "Northern Rakhine State (marker at Maungdaw)",
+      "country": "Myanmar",
+      "lat": 20.82,
+      "lng": 92.37,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2016-10",
+      "end": "2017-12",
+      "display": "October 2016 to late 2017 (main operations from August 25, 2017)"
+    },
+    "responsible": [
+      {
+        "party": "Myanmar",
+        "unit": "Myanmar armed forces (Tatmadaw) and security forces, with local militias"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 6700,
+        "high": 10000,
+        "note": "MSF: at least 6,700 killed by violence in the first month alone (August 25 to September 24, 2017); upper bound needs a source"
+      },
+      "affected": {
+        "low": 700000,
+        "high": 700000,
+        "note": "fled to Bangladesh (needs source)"
+      },
+      "notes": "MSF: at least 730 of those killed were children under five."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After Rohingya insurgents attacked police posts on August 25, 2017, Myanmar's military launched 'clearance operations' in northern Rakhine State. Soldiers and local militias killed civilians, committed mass rape and burned hundreds of Rohingya villages, driving most of the Rohingya population into Bangladesh.",
+      "who_was_affected": "The Rohingya, a mostly Muslim minority denied citizenship under Myanmar law. MSF surveys estimate at least 6,700 were killed by violence in the first month, including at least 730 children under five.",
+      "what_the_records_show": "On November 19, 2026, the International Court of Justice ruled 9 to 6 in The Gambia v. Myanmar that Myanmar committed genocide against the Rohingya group in northern Rakhine State during the 2017 operations. It ordered Myanmar to prosecute those responsible, give assurances of non-repetition, make restitution including safe return, and pay compensation.",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-11-20",
+          "speaker": "Khine Khine Soe, spokeswoman for President Min Aung Hlaing",
+          "quote": "Not all 15 judges agreed with the decision. So it was not a decision made unanimously. I would say that it was unfair.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "MSF's survey-based estimate of at least 6,700 killed by violence covers only the first month and is described as conservative.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Gambia v. Myanmar: Judgment of 19 November 2026 (press release)",
+        "publisher": "International Court of Justice (via Refworld)",
+        "url": "https://www.refworld.org/sites/default/files/2026-11/178-20261119-pre-01-00-en.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "MSF: At least 6,700 Rohingya killed during attacks in Myanmar (14 December 2017)",
+        "publisher": "Médecins Sans Frontières",
+        "url": "https://www.doctorswithoutborders.org/what-we-do/news-stories/research/msf-least-6700-rohingya-killed-during-attacks-myanmar",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Myanmar dismisses the UN court's ruling on its responsibility for Rohingya genocide as 'unfair'",
+        "publisher": "Khaosod English (AP)",
+        "url": "https://www.khaosodenglish.com/news/international/2026/11/20/myanmar-dismisses-the-un-courts-ruling-on-its-responsibility-for-rohingya-genocide-as-unfair/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Number who fled (about 700,000+) needs a UNHCR source.",
+      "Upper death bound of 10,000 is a placeholder; the 2018 UN Fact-Finding Mission (A/HRC/39/64) gives a conservative 10,000; add it.",
+      "Add Myanmar's earlier position (Aung San Suu Kyi at the ICJ, December 2019) to statements.",
+      "Start date: violence began October 2016; ICJ finding concerns 2017 operations. Confirm display wording."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "sudan-rsf-genocide",
+    "title": "RSF genocide in Darfur and El Fasher",
+    "location": {
+      "name": "El Fasher and West Darfur (marker at El Fasher)",
+      "country": "Sudan",
+      "lat": 13.63,
+      "lng": 25.35,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2023-04",
+      "end": "2026",
+      "display": "2023 to present"
+    },
+    "responsible": [
+      {
+        "party": "Rapid Support Forces (Sudan)",
+        "unit": "RSF paramilitary and allied Arab militias, at war with Sudan's army since April 2023"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "OHCHR: more than 6,000 people killed in three days after the RSF took El Fasher in October 2025. Overall toll not yet established."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Since war broke out between Sudan's army and the Rapid Support Forces in April 2023, the RSF and allied militias have attacked non-Arab communities in Darfur, including mass killings of Masalit in El Geneina, West Darfur, in 2023. After an 18-month siege, the RSF took El Fasher, North Darfur, in October 2025, followed by mass killings, rape and abductions.",
+      "who_was_affected": "Masalit, Zaghawa and other non-Arab civilians in Darfur. OHCHR reported more than 6,000 people killed in three days after El Fasher fell.",
+      "what_the_records_show": "On January 7, 2025, the US Secretary of State determined that members of the RSF and allied militias had committed genocide in Sudan. The UN Fact-Finding Mission for Sudan reported in February 2026 that the El Fasher assault bore 'hallmarks of genocide' and in July 2026 that the atrocities in El Fasher bear the markers of genocide.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Did the RSF commit genocide?",
+          "positions": [
+            {
+              "view": "The US government and the UN Fact-Finding Mission for Sudan have concluded or found markers of genocide.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The RSF denies the abuses and says the accounts were manufactured by its enemies.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "UN Fact-Finding Mission for Sudan report on El Fasher (8 July 2026)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2026/07/1167897",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Genocide Determination in Sudan and Imposing Accountability Measures (7 January 2025)",
+        "publisher": "US Department of State (via GlobalSecurity.org)",
+        "url": "https://www.globalsecurity.org/military/library/news/2025/01/mil-250107-state02.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "UN probe finds mass killings, gang rapes by Sudan's RSF amount to genocide (9 July 2026)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/7/9/un-probe-finds-mass-killings-gang-rapes-by-sudans-rsf-amount-to-genocide",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Sudan: hallmarks of genocide found in El Fasher, UN investigators detail (February 2026)",
+        "publisher": "UN Geneva",
+        "url": "https://www.ungeneva.org/en/news-media/news/2026/02/116043/sudan-hallmarks-genocide-found-el-fasher-un-investigators-detail",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+      }
+    ],
+    "review_notes": [
+      "The RSF is a paramilitary at war with Sudan's government, not a state. Check that it meets evidence standard section 1.2 ('a state, or a group acting for or alongside a state').",
+      "Ongoing event: figures will change. Add a death range once a credible overall estimate exists.",
+      "Quote the RSF denial directly with a date; Al Jazeera only paraphrases it."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "yazidi-genocide",
+    "title": "ISIS genocide against the Yazidis",
+    "location": {
+      "name": "Sinjar district",
+      "country": "Iraq",
+      "lat": 36.32,
+      "lng": 41.87,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2014-08-03",
+      "end": "2017",
+      "display": "From August 3, 2014 (captivity continued for years)"
+    },
+    "responsible": [
+      {
+        "party": "Islamic State (ISIS)",
+        "unit": "ISIS fighters and its self-declared administration"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 2100,
+        "high": 4400,
+        "note": "Cetorelli et al. (PLOS Medicine, 2017): 3,100 killed, 95% CI 2,100 to 4,400"
+      },
+      "affected": {
+        "low": 4200,
+        "high": 10800,
+        "note": "kidnapped: 6,800 estimated, 95% CI 4,200 to 10,800 (same study)"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On August 3, 2014, ISIS attacked the Sinjar region of northern Iraq, home to most of the world's Yazidis. Fighters executed men and older boys, abducted thousands of women and girls into sexual slavery, took boys for indoctrination as fighters, and besieged tens of thousands who fled onto Mount Sinjar.",
+      "who_was_affected": "Yazidis, a religious minority ISIS called devil-worshippers. A household survey estimated 3,100 killed and 6,800 kidnapped in the first days and weeks.",
+      "what_the_records_show": "The UN Commission of Inquiry on Syria concluded on June 16, 2016 that ISIS was committing genocide against the Yazidis. ISIS openly described the enslavement in its own magazine, Dabiq, in October 2014. On November 30, 2021, the Higher Regional Court in Frankfurt, Germany, issued the first court judgment for genocide against the Yazidis, convicting a former ISIS member over the death of a five-year-old Yazidi girl he held as a slave.",
+      "what_those_responsible_said": [
+        {
+          "date": "2014-10",
+          "speaker": "Dabiq, ISIS English-language magazine, issue 4 (as quoted by Brookings)",
+          "quote": "This large-scale enslavement of mushrik families is probably the first since the abandonment of this Shari'ah law.",
+          "source_id": "s4"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many were killed and taken?",
+          "positions": [
+            {
+              "view": "A retrospective household survey estimates 3,100 killed (95% CI 2,100 to 4,400) and 6,800 kidnapped (95% CI 4,200 to 10,800).",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "UN human rights panel concludes ISIL is committing genocide against Yazidis (16 June 2016)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/node/532312",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Mortality and kidnapping estimates for the Yazidi population in the area of Mount Sinjar, Iraq, in August 2014 (Cetorelli, Sasson, Shabila, Burnham)",
+        "publisher": "PLOS Medicine",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5423550",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Germany/Iraq: World's first judgment on crime of genocide against the Yazidis (30 November 2021)",
+        "publisher": "Amnesty International",
+        "url": "https://amnesty.org/en/latest/news/2021/11/germany-iraq-worlds-first-judgment-on-crime-of-genocide-against-the-yazidis",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Satan's slaves: Why ISIS wants to enslave a religious minority in Iraq (William McCants)",
+        "publisher": "Brookings Institution",
+        "url": "https://www.brookings.edu/2014/10/14/satans-slaves-why-isis-wants-to-enslave-a-religious-minority-in-iraq/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "ISIS is a non-state group that declared itself a state. Check against evidence standard section 1.2.",
+      "Add the full UN COI report 'They came to destroy' (A/HRC/32/CRP.2) and UNITAD's 2021 findings as Tier 1 sources.",
+      "Killed scale uses the survey's confidence interval; other estimates (for example the Kurdistan Region's) run higher."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "gaza-genocide-allegation",
+    "title": "Gaza war and genocide findings",
+    "location": {
+      "name": "Gaza Strip",
+      "country": "Palestine",
+      "lat": 31.42,
+      "lng": 34.37,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2023-10-07",
+      "end": "2026",
+      "display": "October 2023 to present"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israel Defense Forces and Israeli government"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "war-crime",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 74808,
+        "high": 74808,
+        "note": "Gaza Ministry of Health count reported by UN OCHA, 2 December 2026; low and high both the reported figure until a range is sourced"
+      },
+      "affected": null,
+      "notes": "The war began after the Hamas-led attack on Israel of October 7, 2023, which killed about 1,200 people in Israel."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After the Hamas-led attack on southern Israel on October 7, 2023, which killed about 1,200 people and took about 250 hostages, Israel launched a military campaign in the Gaza Strip. Bombardment and ground operations destroyed most of Gaza's buildings, most of the population was displaced, and the UN reported famine conditions. Strikes continued after a ceasefire.",
+      "who_was_affected": "Palestinians in Gaza. The Gaza Ministry of Health had recorded 74,808 Palestinians killed as of December 2, 2026, according to UN OCHA.",
+      "what_the_records_show": "South Africa brought a case against Israel at the International Court of Justice under the Genocide Convention in December 2023. The Court ordered provisional measures from January 2024 and the case is still pending on the merits. On September 16, 2025, the UN Independent International Commission of Inquiry, chaired by Navi Pillay, concluded that Israel has committed genocide in Gaza, finding four of the five acts listed in the Convention.",
+      "what_those_responsible_said": [
+        {
+          "date": "2025-09-16",
+          "speaker": "Israeli Ministry of Foreign Affairs, responding to the UN Commission of Inquiry",
+          "quote": "categorically rejects this distorted and false report",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Is it genocide?",
+          "positions": [
+            {
+              "view": "The UN Commission of Inquiry concluded that Israel has committed genocide against Palestinians in the Gaza Strip.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Israel rejects the finding and says it is fighting Hamas in self-defense after October 7. The ICJ has not ruled on the merits.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "How reliable is the death toll?",
+          "positions": [
+            {
+              "view": "UN OCHA reports Gaza Ministry of Health figures. Israel disputes them and says they do not separate combatants from civilians (see review notes).",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Israel has committed genocide in the Gaza Strip, UN Commission finds (16 September 2025)",
+        "publisher": "United Nations (UNISPAL)",
+        "url": "https://www.un.org/unispal/document/israel-has-committed-genocide-in-the-gaza-strip-un-commission-finds-16sep25/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Gaza Reported Impact Snapshot, 2 December 2026",
+        "publisher": "UN OCHA",
+        "url": "https://www.ochaopt.org/sites/default/files/Gaza_Reported_Impact_Snapshot_2_December_2026.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "A U.N. inquiry accuses Israel of genocide in Gaza (16 September 2025)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2025/09/16/g-s1-89014/israel-gaza-genocide-un-inquiry",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Application of the Genocide Convention in the Gaza Strip (South Africa v. Israel), case page",
+        "publisher": "International Court of Justice",
+        "url": "https://www.icj-cij.org/en/case/192",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "unverified: site blocked automated reading"
+      }
+    ],
+    "review_notes": [
+      "Highly contested and ongoing. Joshua should decide how to present it before publishing.",
+      "Evidence strength set to contested because the legal classification is disputed and the ICJ case is pending; the scale of killing itself is well documented.",
+      "Israel's position on casualty figures needs a direct, dated, sourced quote.",
+      "OCHA PDF layout was garbled when read; confirm the 74,808 figure.",
+      "Add the ICJ provisional measures orders (26 January 2024 and later) as Tier 1 sources, and the October 7 attack as a related event."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "holodomor",
+    "title": "Holodomor",
+    "location": {
+      "name": "Soviet Ukraine (marker at Poltava region)",
+      "country": "Ukraine",
+      "lat": 49.59,
+      "lng": 34.55,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1932",
+      "end": "1933",
+      "display": "1932 to 1933"
+    },
+    "responsible": [
+      {
+        "party": "Soviet Union",
+        "unit": "Soviet leadership under Joseph Stalin and the Communist Party of Ukraine"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 3500000,
+        "high": 3900000,
+        "note": "Rudnytskyi et al. (2015): 3.9 million direct famine losses in Ukraine; low end needs a second source"
+      },
+      "affected": null,
+      "notes": "Total losses including 0.6 million lost births: 4.5 million (Rudnytskyi et al.)."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "During forced collectivization of agriculture, Soviet authorities set grain quotas for Ukraine that could not be met, seized grain and other food, blacklisted villages that fell short, and in January 1933 restricted peasants from leaving Ukraine and the Kuban in search of food. Millions starved.",
+      "who_was_affected": "Ukrainian peasants above all. A 2015 demographic study estimates 3.9 million direct famine deaths in Ukraine. Famine also struck Kazakhstan, the Volga region and the North Caucasus.",
+      "what_the_records_show": "Soviet decrees on grain procurement, blacklisting and travel restrictions survive in archives opened after 1991. The US Commission on the Ukraine Famine reported to Congress in 1988 that Stalin and those around him committed genocide against Ukrainians. Ukraine recognized the Holodomor as genocide by law in 2006, and many other states have followed.",
+      "what_those_responsible_said": [
+        {
+          "date": "2017-11",
+          "speaker": "Maria Zakharova, spokeswoman of the Russian Ministry of Foreign Affairs (as reported)",
+          "quote": "contradicts historical facts",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was the famine a genocide against Ukrainians?",
+          "positions": [
+            {
+              "view": "The US Commission on the Ukraine Famine (1988) and a growing number of states conclude that it was, pointing to measures applied specifically to Ukraine and the Kuban.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Historians such as R.W. Davies and Stephen Wheatcroft argue Stalin's policies caused the famine but did not aim to destroy Ukrainians as a group. Russia says the famine hit many Soviet regions.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Demography of a man-made human catastrophe: the case of massive famine in Ukraine 1932-1933 (Rudnytskyi, Levchuk, Wolowyna, Shevchuk, Kovbasiuk)",
+        "publisher": "Canadian Studies in Population / Harvard Ukrainian Research Institute",
+        "url": "https://gis.huri.harvard.edu/publications/demography-man-made-human-catastrophe-case-massive-famine-ukraine-1932%E2%80%931933",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Investigation of the Ukrainian Famine, 1932-1933: Report to Congress (1988)",
+        "publisher": "Commission on the Ukraine Famine (catalogue record)",
+        "url": "https://catalog.hathitrust.org/Record/001291139",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+      },
+      {
+        "id": "s3",
+        "tier": 3,
+        "title": "Russia still denies the Holodomor was 'genocide' (2017)",
+        "publisher": "Acton Institute, Transatlantic Blog",
+        "url": "https://acton.org/publications/transatlantic/2017/11/27/russia-still-denies-holodomor-was-genocide",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Source s3 is a commentary blog (Tier 3). Replace with the Russian MFA's own statement and a Davies and Wheatcroft citation (The Years of Hunger, 2004).",
+      "1988 Commission finding wording is from memory; open the report and quote it.",
+      "Ukraine's 2006 law and the list of recognizing states need sources.",
+      "Low end of death range (3.5 million) is a placeholder; find a second demographic estimate."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "bangladesh-1971",
+    "title": "Bangladesh genocide of 1971",
+    "location": {
+      "name": "East Pakistan (marker at Dhaka)",
+      "country": "Bangladesh",
+      "lat": 23.81,
+      "lng": 90.41,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1971-03-25",
+      "end": "1971-12-16",
+      "display": "March 25 to December 16, 1971"
+    },
+    "responsible": [
+      {
+        "party": "Pakistan",
+        "unit": "Pakistan Army and allied militias (Razakars, Al-Badr, Al-Shams)"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 300000,
+        "high": 3000000,
+        "note": "Range is very wide and disputed; Bangladesh's official figure is three million"
+      },
+      "affected": null,
+      "notes": "About ten million refugees fled to India (needs source)."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On March 25, 1971, the Pakistan Army launched Operation Searchlight to crush the Bengali nationalist movement in East Pakistan. Over the following nine months, troops and allied militias killed civilians, including students and intellectuals, targeted Hindus, and committed widespread rape. The war ended with Pakistan's surrender to Indian and Bangladeshi forces on December 16, 1971.",
+      "who_was_affected": "Bengali civilians, with Hindus specifically targeted. Death estimates range from about 300,000 to the official Bangladeshi figure of three million.",
+      "what_the_records_show": "In early April 1971, 20 officers of the US Consulate in Dacca, led by Consul General Archer Blood, sent a formal dissent telegram objecting that the US government had failed to denounce atrocities to which, they wrote, the term genocide applied. Pakistan's own Hamoodur Rahman Commission, which reported in 1974, acknowledged killings by the army.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "Bangladesh's official history says nearly three million died.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Pakistan's Hamoodur Rahman Commission put deaths far lower, and some scholars give a few hundred thousand (see review notes).",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Was it genocide?",
+          "positions": [
+            {
+              "view": "US diplomats on the ground used the term in April 1971, and Bangladesh recognizes it as genocide. Pakistan does not.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Telegram from the Consulate General in Dacca to the Department of State (dissent telegram, April 1971), FRUS 1969-1976 vol. XI, doc. 19",
+        "publisher": "US Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1969-76v11/d19",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Book, film greeted with fury among Bengalis (29 April 2011)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/features/2011/4/29/book-film-greeted-with-fury-among-bengalis",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Hamoodur Rahman Commission figure (about 26,000 deaths) is from memory; open the report and cite it directly.",
+      "Need a scholarly Tier 2 source for the lower bound of 300,000 and for the dispute (for example R.J. Rummel or Sarmila Bose, Dead Reckoning, 2011).",
+      "Need a statement from Pakistan's government (for example the 1974 tripartite agreement or later official positions).",
+      "Bangladesh's International Crimes Tribunal convictions are domestic and themselves disputed; consider adding."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "armenian-genocide",
+    "title": "Armenian Genocide",
+    "location": {
+      "name": "Ottoman Anatolia (marker at Harput, Elazığ)",
+      "country": "Turkey",
+      "lat": 38.67,
+      "lng": 39.22,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1915",
+      "end": "1923",
+      "display": "1915 to 1923 (main deportations 1915 to 1916)"
+    },
+    "responsible": [
+      {
+        "party": "Ottoman Empire",
+        "unit": "Committee of Union and Progress government, Special Organization, army and gendarmerie"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 600000,
+        "high": 1500000,
+        "note": "Range of scholarly estimates; US presidential statement (2021) cites 1.5 million"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Beginning on April 24, 1915, with the arrest of Armenian community leaders in Constantinople, the Ottoman government deported Armenians from Anatolia toward the Syrian desert. Men were often killed outright, and women, children and the elderly died on death marches and in camps around Deir ez-Zor from killing, starvation and disease.",
+      "who_was_affected": "Ottoman Armenians. Estimates of the dead run from about 600,000 to 1.5 million.",
+      "what_the_records_show": "US Ambassador Henry Morgenthau reported to Washington in 1915 on what he described as an attempt to exterminate a race. Ottoman courts-martial in 1919 tried and convicted some leaders. US President Joe Biden formally recognized the Armenian genocide on April 24, 2021.",
+      "what_those_responsible_said": [
+        {
+          "date": "2021-04-24",
+          "speaker": "Ministry of Foreign Affairs of Turkey, responding to the US recognition (as reported)",
+          "quote": "distorts the historical facts",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was it genocide?",
+          "positions": [
+            {
+              "view": "Most genocide scholars, the International Association of Genocide Scholars, and dozens of states including the United States recognize it as genocide.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Turkey rejects the term and says the deaths occurred amid wartime relocation, civil conflict and disease affecting many groups.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Estimates range from about 600,000 to 1.5 million; the US presidential statement uses 1.5 million.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Ambassador Morgenthau to the Secretary of State, telegram of August 11, 1915 (File No. 867.4016/90)",
+        "publisher": "US Department of State, Office of the Historian (FRUS 1915 Supplement)",
+        "url": "https://history.state.gov/historicaldocuments/frus1915Supp/d1406",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Statement by President Joseph R. Biden, Jr. on Armenian Remembrance Day (24 April 2021)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/statement-armenian-remembrance-day-13",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Reactions to Biden's recognition of Armenian 'genocide' (24 April 2021)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2021/4/24/reactions-to-biden-recognition-of-armenian-genocide",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Low end of 600,000 needs a scholarly source (for example Guenter Lewy); 1.5 million is the Armenian and US figure.",
+      "1919 Ottoman courts-martial need a source.",
+      "Morgenthau's July 16, 1915 cable ('a campaign of race extermination') is held in the Dole Archives but its page did not show the text; verify before quoting."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created from the largest-genocides research list"
+      }
+    ],
+    "id": "assyrian-greek-genocides",
+    "title": "Assyrian and Greek genocides",
+    "location": {
+      "name": "Southeastern Anatolia and the Pontus coast (marker at Tur Abdin)",
+      "country": "Turkey",
+      "lat": 37.31,
+      "lng": 40.73,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1914",
+      "end": "1923",
+      "display": "1914 to 1923"
+    },
+    "responsible": [
+      {
+        "party": "Ottoman Empire",
+        "unit": "Ottoman army, gendarmerie and allied Kurdish irregulars; later Turkish nationalist forces"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Death estimates vary widely and are not yet sourced; see review notes."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Alongside the Armenian genocide, Ottoman forces and allied irregulars massacred and deported Assyrian (Syriac and Chaldean) Christians in southeastern Anatolia and northwestern Persia, an event Assyrians call Seyfo ('the sword'). Greek Orthodox communities in Pontus and western Anatolia were subjected to deportations, labor battalions and death marches through 1923.",
+      "who_was_affected": "Assyrian and Greek Orthodox Christians of the Ottoman Empire.",
+      "what_the_records_show": "In December 2007 the International Association of Genocide Scholars passed a resolution, with over 80 percent of voting members in favor, stating that the Ottoman campaign constituted a genocide against Armenians, Assyrians, and Pontian and Anatolian Greeks.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Is the genocide label settled?",
+          "positions": [
+            {
+              "view": "The IAGS recognizes both as genocide, as do several states, including Greece and Sweden (see review notes).",
+              "source_id": "s1"
+            },
+            {
+              "view": "Turkey rejects the term. These events are less studied than the Armenian genocide and death tolls are poorly documented.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Press release: International Association of Genocide Scholars resolution (16 December 2007)",
+        "publisher": "greek-genocide.net (reproducing the IAGS release)",
+        "url": "https://greek-genocide.net/index.php/overview/internal/press-release-international-asociation-of-genocide-scholars-2007",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Needs at least one Tier 1 source before publishing (for example consular reports in FRUS or British Foreign Office records).",
+      "Source s1 is an advocacy site reproducing the IAGS release; find the IAGS's own copy.",
+      "Death ranges for Assyrians and Greeks need two Tier 2 sources each (for example David Gaunt for Assyrians).",
+      "May be better as two separate events. Joshua to decide."
+    ]
   }
 ]
