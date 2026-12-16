@@ -1799,5 +1799,270 @@
       "Add perpetrator statements (e.g., U.S. government responses to Haditha and Nisour Square).",
       "Higher survey-based estimates (Lancet 2006, Iraq Family Health Survey) should be added under disputed with sources."
     ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "established",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 3)"
+      }
+    ],
+    "id": "world-war-i",
+    "title": "World War I",
+    "location": {
+      "name": "Europe, the Middle East and beyond (marker at Ypres, Belgium)",
+      "country": "Belgium",
+      "lat": 50.85,
+      "lng": 2.88,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1914-07-28",
+      "end": "1918-11-11",
+      "display": "1914 to 1918"
+    },
+    "responsible": [
+      {
+        "party": "Germany",
+        "unit": "Imperial German Army"
+      },
+      {
+        "party": "Ottoman Empire",
+        "unit": "Ottoman government and army"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 8500000,
+        "high": 21500000,
+        "note": "Low: more than 8.5 million soldiers. High adds 'as many as 13,000,000' non-combatants, as estimated by scholars (USHMM). No official civilian count was kept."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "sections": {
+      "what_happened": "World War I was fought from 1914 to 1918 between the Allied powers (including France, Britain, Russia, Italy and from 1917 the United States) and the Central Powers (Germany, Austria-Hungary, the Ottoman Empire and Bulgaria). In the invasion of Belgium and northern France in August to October 1914, German troops killed some 6,500 civilians in mass executions and burned towns. In April 1915, at Ypres, the German army made the war's first major gas attack, releasing clouds of chlorine. Poison gas was used for the rest of the war. In the Ottoman Empire, the government carried out the deportation and mass killing of Armenians, Assyrians and Greeks (see the linked genocide entries). Fighting on the Western Front ended on November 11, 1918.",
+      "who_was_affected": "More than 8.5 million soldiers died. Scholars estimate as many as 13 million non-combatants died from violence, famine and disease linked to the war. Civilians in occupied Belgium and northern France, and Christian minorities in the Ottoman Empire, were deliberately targeted.",
+      "what_the_records_show": "Horne and Kramer's study of German army and Allied records, published by Yale University Press, documents the deaths of some 6,500 Belgian and French civilians in 1914. The Imperial War Museum records that about 3 per cent of gas casualties died immediately and hundreds of thousands of veterans suffered for years afterward.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "World War I",
+        "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/world-war-i",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "German Atrocities, 1914: A History of Denial (John Horne and Alan Kramer)",
+        "publisher": "Yale University Press",
+        "url": "https://yalebooks.yale.edu/9780300107913/german-atrocities-1914",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "How gas became a terror weapon in the First World War",
+        "publisher": "Imperial War Museums",
+        "url": "https://www.iwm.org.uk/history/first-world-war/how-gas-became-a-terror-weapon-in-the-first-world-war",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "related": [
+      "armenian-genocide",
+      "assyrian-greek-genocides"
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source: for example the Bryce Report (1915) with its known flaws, the German 'White Book' (1915), or the 1919 Commission on the Responsibility of the Authors of the War.",
+      "Add a 'what is disputed' item on the German army's 'franc-tireur' (civilian sniper) justification versus Horne and Kramer's findings, once checked against the book itself.",
+      "Add gas use by other armies, the naval blockade's civilian toll, and submarine warfare (Lusitania), each with sources.",
+      "Related ids armenian-genocide and assyrian-greek-genocides come from PR 1; merge that PR first or links will point nowhere."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "established",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 3)"
+      }
+    ],
+    "id": "world-war-ii",
+    "title": "World War II",
+    "location": {
+      "name": "Europe, Asia, Africa and the Pacific (marker at Berlin)",
+      "country": "Germany",
+      "lat": 52.52,
+      "lng": 13.4,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1939-09-01",
+      "end": "1945-09-02",
+      "display": "1939 to 1945 (war in China from 1937)"
+    },
+    "responsible": [
+      {
+        "party": "Germany",
+        "unit": "Nazi German state, Wehrmacht, SS and police"
+      },
+      {
+        "party": "Japan",
+        "unit": "Imperial Japanese Army and Navy"
+      },
+      {
+        "party": "Soviet Union",
+        "unit": "NKVD (Katyn)"
+      },
+      {
+        "party": "United States",
+        "unit": "U.S. Army Air Forces (atomic bombings, linked)"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 60000000,
+        "high": 60000000,
+        "note": "About 15 million battle deaths and 45 million civilian deaths (National WWII Museum). Estimates 'vary widely'."
+      },
+      "affected": null,
+      "notes": "Soviet Union about 24 million dead; China about 20 million (National WWII Museum)."
+    },
+    "sections": {
+      "what_happened": "World War II began with Germany's invasion of Poland on September 1, 1939; Japan had been at war in China since 1937. It ended with Germany's surrender in May 1945 and Japan's on September 2, 1945. It was the deadliest war in history. Nazi Germany murdered six million Jews and hundreds of thousands of Roma (see the linked genocide entries), and its forces deliberately starved and shot Soviet prisoners of war, shot hostages in occupied countries, and deported millions of people for forced labor. Japanese forces killed civilians and prisoners at Nanjing in 1937-38, and worked prisoners and conscripted laborers to death on the Burma-Siam railway. The Soviet secret police shot more than 20,000 Polish officers and others at Katyn and other sites in 1940. The United States dropped atomic bombs on Hiroshima and Nagasaki and incarcerated Japanese Americans (see linked entries).",
+      "who_was_affected": "About 45 million civilians and 15 million soldiers died. The Soviet Union lost about 24 million people and China about 20 million. Of 5.7 million Soviet soldiers captured by Germany, 3.3 million died.",
+      "what_the_records_show": "The Nuremberg tribunal's 1946 judgment found that the treatment of Soviet prisoners 'was characterised by particular inhumanity', that hostages 'were taken in very large numbers', and that at least 5,000,000 people were deported to Germany for forced labor. The Tokyo tribunal's judgment (1948) estimated more than 200,000 civilians and prisoners were murdered in and around Nanjing, found that 27 percent of U.S. and British prisoners held by Japan died versus about 4 percent held by Germany and Italy, and found that 16,000 of 46,000 prisoners died building the Burma-Siam railway. Russia's State Duma acknowledged in 2010 that Stalin and Soviet leaders ordered the Katyn massacre.",
+      "what_those_responsible_said": [
+        {
+          "date": "1995-08-15",
+          "speaker": "Tomiichi Murayama, Prime Minister of Japan",
+          "quote": "I express here once again my feelings of deep remorse and state my heartfelt apology.",
+          "source_id": "s4"
+        },
+        {
+          "date": "2010-11-26",
+          "speaker": "Russian State Duma resolution on Katyn",
+          "quote": "crime by the Stalinist regime and the Soviet Union, a totalitarian state",
+          "source_id": "s5"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many people died at Nanjing?",
+          "positions": [
+            {
+              "view": "The Tokyo tribunal estimated more than 200,000 killed in the first six weeks; burial societies counted more than 155,000 bodies. Lower and higher estimates exist and the figure is politically contested in Japan and China.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Judgment of the International Military Tribunal: The Law Relating to War Crimes and Crimes Against Humanity (1946)",
+        "publisher": "Avalon Project, Yale Law School",
+        "url": "https://avalon.law.yale.edu/imt/judwarcr.asp",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 3,
+        "title": "Research Starters: Worldwide Deaths in World War II",
+        "publisher": "The National WWII Museum",
+        "url": "https://www.nationalww2museum.org/students-teachers/student-resources/research-starters/research-starters-worldwide-deaths-world-war",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Judgment of the International Military Tribunal for the Far East (1948), Chapter VIII: Conventional War Crimes",
+        "publisher": "HyperWar Foundation (transcription)",
+        "url": "https://ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-8.html",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Statement by Prime Minister Tomiichi Murayama 'On the occasion of the 50th anniversary of the war's end' (15 August 1995)",
+        "publisher": "Ministry of Foreign Affairs of Japan",
+        "url": "https://www.mofa.go.jp/announce/press/pm/murayama/9508.html",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Duma blames Stalin for Katyn massacre (November 28, 2010)",
+        "publisher": "The Moscow Times",
+        "url": "https://www.themoscowtimes.com/2010/11/28/duma-blames-stalin-for-katyn-massacre-a3292",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Nazi Persecution of Soviet Prisoners of War",
+        "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/nazi-persecution-of-soviet-prisoners-of-war",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "related": [
+      "holocaust",
+      "roma-sinti-genocide",
+      "hiroshima-nagasaki",
+      "japanese-american-incarceration"
+    ],
+    "review_notes": [
+      "Death toll rests on a Tier 3 museum page; add a Tier 2 demographic source and turn it into a range.",
+      "Confirm the Duma resolution date (Moscow Times dated its report Nov 28; vote reported Nov 26) and quote the resolution text directly.",
+      "Missing with sources: Allied area bombing (Dresden, Tokyo), Soviet mass rape in Germany, Japan's 'comfort women' system and Unit 731, the Bengal famine debate. Several could be their own events.",
+      "Related ids holocaust and roma-sinti-genocide come from PR 1; merge that PR first or links will point nowhere.",
+      "Add a disputed item on whether Allied area bombing and the atomic bombings were war crimes, with real sources (see also the Hiroshima and Nagasaki entry)."
+    ]
   }
 ]
