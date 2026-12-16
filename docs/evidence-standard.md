@@ -48,6 +48,8 @@ Rules:
 | Repression | State violence or legal restriction against a group: segregation laws, surveillance programs, violent suppression |
 | Covert intervention | Coups, assassinations, or support for abusive forces, documented by declassified records |
 | Protest and resistance | Organized response to any of the above (linked to the event it responds to) |
+| Covert program | A secret government program documented by declassified records, hearings or court findings (for example MKUltra, COINTELPRO) |
+| Human experimentation | Experiments on people without informed consent (for example the Tuskegee study) |
 
 An event can have one primary type and up to two secondary types.
 
@@ -56,6 +58,8 @@ An event can have one primary type and up to two secondary types.
 - **Established**: Tier 1 records plus agreeing Tier 2 work; core facts not seriously contested.
 - **Well documented**: Strong Tier 2 evidence; some Tier 1 records; disputes about scale or intent only.
 - **Contested**: Credible sources disagree on core facts. Shown, but labeled clearly.
+- **Unproven theory**: A widely held claim the record does not settle either way. Shown only in the Covert programs and theories section, with what is and is not supported.
+- **Disproven theory**: A claim that official investigations and independent experts directly refute. Shown only in that section, labeled as disproven, so readers can see what the evidence shows.
 
 ## 6. Writing and naming guide
 

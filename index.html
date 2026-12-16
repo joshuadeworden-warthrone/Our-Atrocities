@@ -16,6 +16,7 @@
   </div>
   <nav class="views" aria-label="View">
     <button type="button" id="start-tour-top">Guided tour</button>
+    <button type="button" id="toggle-covert" aria-pressed="false" title="Documented secret programs, and theories checked against the record">Covert &amp; theories</button>
     <button type="button" id="open-about">About</button>
     <button type="button" id="view-globe" class="active" aria-pressed="true">Globe</button>
     <button type="button" id="view-list" aria-pressed="false">List</button>
@@ -44,6 +45,9 @@
   </label>
   <label class="field">Where it happened
     <select id="f-country"><option value="">Anywhere</option></select>
+  </label>
+  <label class="field">U.S. state
+    <select id="f-state"><option value="">Any</option></select>
   </label>
   <label class="field">At least this many killed
     <select id="f-killed">

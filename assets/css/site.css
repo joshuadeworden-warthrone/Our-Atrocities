@@ -213,3 +213,28 @@ body.touring .legend, body.touring .timeline { opacity: .35; }
 .key-dates li { padding-left: 12px; position: relative; }
 .key-dates li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .questions li { margin-bottom: 8px; }
+
+/* ---------- Places and covert section ---------- */
+.banner.theory { background: #24272f; border-color: #6b7080; }
+.banner.theory.disproven { background: #34161a; border-color: #a33a46; }
+.verdict { margin: 10px 0; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); }
+.verdict ul { margin: 6px 0 0; padding-left: 18px; }
+.verdict.yes { border-color: #3f7a45; background: #12241a; }
+.verdict.no { border-color: #7a3540; background: #241216; }
+#toggle-covert[aria-pressed=true] { border-color: #5fd3c6; background: #12312e; }
+body.covert-mode .topbar::after { content: "Covert programs and theories: documented secret programs, plus theories checked against the record"; position: absolute; top: 58px; left: 18px; font-size: 12px; color: #5fd3c6; }
+.place-events { list-style: none; padding: 0; }
+.place-events li { margin: 0 0 6px; }
+.place-events button { width: 100%; text-align: left; background: #0d1220; }
+.place-events small { color: var(--muted); }
+.place-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; margin: 10px 0; }
+.place-facts dt { color: var(--muted); }
+.place-facts dd { margin: 0; }
+@media (max-width: 700px) { #toggle-covert { font-size: 12px; } body.covert-mode .topbar::after { display: none; } }
+@media (max-width: 700px) {
+  .topbar { flex-wrap: wrap; row-gap: 6px; background: linear-gradient(var(--bg) 70%, rgba(5,7,13,0)); }
+  .views { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .views::-webkit-scrollbar { display: none; }
+  .views button { flex: none; }
+  .list { top: 96px; }
+}

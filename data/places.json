@@ -1,0 +1,357 @@
+{
+  "_note": "Short profiles shown when a reader clicks a state or country. 'aliases' maps map-file country names to the names used in events.json.",
+  "aliases": {
+    "United States of America": "United States",
+    "Dem. Rep. Congo": "Democratic Republic of the Congo",
+    "Dominican Rep.": "Dominican Republic",
+    "Central African Rep.": "Central African Republic",
+    "Eq. Guinea": "Equatorial Guinea",
+    "Bosnia and Herz.": "Bosnia and Herzegovina",
+    "S. Sudan": "South Sudan",
+    "Solomon Is.": "Solomon Islands",
+    "Falkland Is.": "Falkland Islands",
+    "W. Sahara": "Western Sahara",
+    "N. Cyprus": "Northern Cyprus",
+    "Fr. S. Antarctic Lands": "French Southern and Antarctic Lands",
+    "Côte d'Ivoire": "Ivory Coast"
+  },
+  "states": {
+    "Alabama": {
+      "kind": "U.S. state",
+      "capital": "Montgomery",
+      "statehood": 1819,
+      "summary": "Admitted as a state in 1819."
+    },
+    "Alaska": {
+      "kind": "U.S. state",
+      "capital": "Juneau",
+      "statehood": 1959,
+      "summary": "Admitted as a state in 1959."
+    },
+    "Arizona": {
+      "kind": "U.S. state",
+      "capital": "Phoenix",
+      "statehood": 1912,
+      "summary": "Admitted as a state in 1912."
+    },
+    "Arkansas": {
+      "kind": "U.S. state",
+      "capital": "Little Rock",
+      "statehood": 1836,
+      "summary": "Admitted as a state in 1836."
+    },
+    "California": {
+      "kind": "U.S. state",
+      "capital": "Sacramento",
+      "statehood": 1850,
+      "summary": "Admitted as a state in 1850."
+    },
+    "Colorado": {
+      "kind": "U.S. state",
+      "capital": "Denver",
+      "statehood": 1876,
+      "summary": "Admitted as a state in 1876."
+    },
+    "Connecticut": {
+      "kind": "U.S. state",
+      "capital": "Hartford",
+      "statehood": 1788,
+      "summary": "One of the original 13 states; ratified the Constitution in 1788."
+    },
+    "Delaware": {
+      "kind": "U.S. state",
+      "capital": "Dover",
+      "statehood": 1787,
+      "summary": "One of the original 13 states; ratified the Constitution in 1787."
+    },
+    "Florida": {
+      "kind": "U.S. state",
+      "capital": "Tallahassee",
+      "statehood": 1845,
+      "summary": "Admitted as a state in 1845."
+    },
+    "Georgia": {
+      "kind": "U.S. state",
+      "capital": "Atlanta",
+      "statehood": 1788,
+      "summary": "One of the original 13 states; ratified the Constitution in 1788."
+    },
+    "Hawaii": {
+      "kind": "U.S. state",
+      "capital": "Honolulu",
+      "statehood": 1959,
+      "summary": "Admitted as a state in 1959."
+    },
+    "Idaho": {
+      "kind": "U.S. state",
+      "capital": "Boise",
+      "statehood": 1890,
+      "summary": "Admitted as a state in 1890."
+    },
+    "Illinois": {
+      "kind": "U.S. state",
+      "capital": "Springfield",
+      "statehood": 1818,
+      "summary": "Admitted as a state in 1818."
+    },
+    "Indiana": {
+      "kind": "U.S. state",
+      "capital": "Indianapolis",
+      "statehood": 1816,
+      "summary": "Admitted as a state in 1816."
+    },
+    "Iowa": {
+      "kind": "U.S. state",
+      "capital": "Des Moines",
+      "statehood": 1846,
+      "summary": "Admitted as a state in 1846."
+    },
+    "Kansas": {
+      "kind": "U.S. state",
+      "capital": "Topeka",
+      "statehood": 1861,
+      "summary": "Admitted as a state in 1861."
+    },
+    "Kentucky": {
+      "kind": "U.S. state",
+      "capital": "Frankfort",
+      "statehood": 1792,
+      "summary": "Admitted as a state in 1792."
+    },
+    "Louisiana": {
+      "kind": "U.S. state",
+      "capital": "Baton Rouge",
+      "statehood": 1812,
+      "summary": "Admitted as a state in 1812."
+    },
+    "Maine": {
+      "kind": "U.S. state",
+      "capital": "Augusta",
+      "statehood": 1820,
+      "summary": "Admitted as a state in 1820."
+    },
+    "Maryland": {
+      "kind": "U.S. state",
+      "capital": "Annapolis",
+      "statehood": 1788,
+      "summary": "One of the original 13 states; ratified the Constitution in 1788."
+    },
+    "Massachusetts": {
+      "kind": "U.S. state",
+      "capital": "Boston",
+      "statehood": 1788,
+      "summary": "One of the original 13 states; ratified the Constitution in 1788."
+    },
+    "Michigan": {
+      "kind": "U.S. state",
+      "capital": "Lansing",
+      "statehood": 1837,
+      "summary": "Admitted as a state in 1837."
+    },
+    "Minnesota": {
+      "kind": "U.S. state",
+      "capital": "Saint Paul",
+      "statehood": 1858,
+      "summary": "Admitted as a state in 1858."
+    },
+    "Mississippi": {
+      "kind": "U.S. state",
+      "capital": "Jackson",
+      "statehood": 1817,
+      "summary": "Admitted as a state in 1817."
+    },
+    "Missouri": {
+      "kind": "U.S. state",
+      "capital": "Jefferson City",
+      "statehood": 1821,
+      "summary": "Admitted as a state in 1821."
+    },
+    "Montana": {
+      "kind": "U.S. state",
+      "capital": "Helena",
+      "statehood": 1889,
+      "summary": "Admitted as a state in 1889."
+    },
+    "Nebraska": {
+      "kind": "U.S. state",
+      "capital": "Lincoln",
+      "statehood": 1867,
+      "summary": "Admitted as a state in 1867."
+    },
+    "Nevada": {
+      "kind": "U.S. state",
+      "capital": "Carson City",
+      "statehood": 1864,
+      "summary": "Admitted as a state in 1864."
+    },
+    "New Hampshire": {
+      "kind": "U.S. state",
+      "capital": "Concord",
+      "statehood": 1788,
+      "summary": "One of the original 13 states; ratified the Constitution in 1788."
+    },
+    "New Jersey": {
+      "kind": "U.S. state",
+      "capital": "Trenton",
+      "statehood": 1787,
+      "summary": "One of the original 13 states; ratified the Constitution in 1787."
+    },
+    "New Mexico": {
+      "kind": "U.S. state",
+      "capital": "Santa Fe",
+      "statehood": 1912,
+      "summary": "Admitted as a state in 1912."
+    },
+    "New York": {
+      "kind": "U.S. state",
+      "capital": "Albany",
+      "statehood": 1788,
+      "summary": "One of the original 13 states; ratified the Constitution in 1788."
+    },
+    "North Carolina": {
+      "kind": "U.S. state",
+      "capital": "Raleigh",
+      "statehood": 1789,
+      "summary": "One of the original 13 states; ratified the Constitution in 1789."
+    },
+    "North Dakota": {
+      "kind": "U.S. state",
+      "capital": "Bismarck",
+      "statehood": 1889,
+      "summary": "Admitted as a state in 1889."
+    },
+    "Ohio": {
+      "kind": "U.S. state",
+      "capital": "Columbus",
+      "statehood": 1803,
+      "summary": "Admitted as a state in 1803."
+    },
+    "Oklahoma": {
+      "kind": "U.S. state",
+      "capital": "Oklahoma City",
+      "statehood": 1907,
+      "summary": "Admitted as a state in 1907."
+    },
+    "Oregon": {
+      "kind": "U.S. state",
+      "capital": "Salem",
+      "statehood": 1859,
+      "summary": "Admitted as a state in 1859."
+    },
+    "Pennsylvania": {
+      "kind": "U.S. state",
+      "capital": "Harrisburg",
+      "statehood": 1787,
+      "summary": "One of the original 13 states; ratified the Constitution in 1787."
+    },
+    "Rhode Island": {
+      "kind": "U.S. state",
+      "capital": "Providence",
+      "statehood": 1790,
+      "summary": "One of the original 13 states; ratified the Constitution in 1790."
+    },
+    "South Carolina": {
+      "kind": "U.S. state",
+      "capital": "Columbia",
+      "statehood": 1788,
+      "summary": "One of the original 13 states; ratified the Constitution in 1788."
+    },
+    "South Dakota": {
+      "kind": "U.S. state",
+      "capital": "Pierre",
+      "statehood": 1889,
+      "summary": "Admitted as a state in 1889."
+    },
+    "Tennessee": {
+      "kind": "U.S. state",
+      "capital": "Nashville",
+      "statehood": 1796,
+      "summary": "Admitted as a state in 1796."
+    },
+    "Texas": {
+      "kind": "U.S. state",
+      "capital": "Austin",
+      "statehood": 1845,
+      "summary": "Admitted as a state in 1845."
+    },
+    "Utah": {
+      "kind": "U.S. state",
+      "capital": "Salt Lake City",
+      "statehood": 1896,
+      "summary": "Admitted as a state in 1896."
+    },
+    "Vermont": {
+      "kind": "U.S. state",
+      "capital": "Montpelier",
+      "statehood": 1791,
+      "summary": "Admitted as a state in 1791."
+    },
+    "Virginia": {
+      "kind": "U.S. state",
+      "capital": "Richmond",
+      "statehood": 1788,
+      "summary": "One of the original 13 states; ratified the Constitution in 1788."
+    },
+    "Washington": {
+      "kind": "U.S. state",
+      "capital": "Olympia",
+      "statehood": 1889,
+      "summary": "Admitted as a state in 1889."
+    },
+    "West Virginia": {
+      "kind": "U.S. state",
+      "capital": "Charleston",
+      "statehood": 1863,
+      "summary": "Admitted as a state in 1863."
+    },
+    "Wisconsin": {
+      "kind": "U.S. state",
+      "capital": "Madison",
+      "statehood": 1848,
+      "summary": "Admitted as a state in 1848."
+    },
+    "Wyoming": {
+      "kind": "U.S. state",
+      "capital": "Cheyenne",
+      "statehood": 1890,
+      "summary": "Admitted as a state in 1890."
+    },
+    "District of Columbia": {
+      "kind": "Federal district",
+      "capital": null,
+      "statehood": null,
+      "summary": "Seat of the U.S. federal government since 1800. Many of the decisions recorded on this map were made here."
+    },
+    "Puerto Rico": {
+      "kind": "U.S. territory",
+      "capital": null,
+      "statehood": null,
+      "summary": "A U.S. territory. Its residents have no voting representation in Congress."
+    },
+    "Guam": {
+      "kind": "U.S. territory",
+      "capital": null,
+      "statehood": null,
+      "summary": "A U.S. territory. Its residents have no voting representation in Congress."
+    },
+    "American Samoa": {
+      "kind": "U.S. territory",
+      "capital": null,
+      "statehood": null,
+      "summary": "A U.S. territory. Its residents have no voting representation in Congress."
+    },
+    "United States Virgin Islands": {
+      "kind": "U.S. territory",
+      "capital": null,
+      "statehood": null,
+      "summary": "A U.S. territory. Its residents have no voting representation in Congress."
+    },
+    "Commonwealth of the Northern Mariana Islands": {
+      "kind": "U.S. territory",
+      "capital": null,
+      "statehood": null,
+      "summary": "A U.S. territory. Its residents have no voting representation in Congress."
+    }
+  },
+  "countries": {}
+}
