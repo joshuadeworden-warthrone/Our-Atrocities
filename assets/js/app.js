@@ -78,7 +78,8 @@
   function countries(e) {
     return String((e.location && e.location.country) || '').split(/\s*;\s*/).filter(Boolean);
   }
-  function parties(e) { return (e.responsible || []).map(function (r) { return r.party; }); }
+  var NO_PARTY = /^no state party$/i;
+  function parties(e) { return (e.responsible || []).map(function (r) { return r.party; }).filter(function (p) { return p && !NO_PARTY.test(p); }); }
 
   /* ---------- URL state ---------- */
   function readHash() {
