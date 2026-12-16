@@ -11,6 +11,7 @@
     ['enslavement-forced-labor', 'Enslavement and forced labor', '#9b6b43'],
     ['repression', 'Repression', '#7bc47f'],
     ['covert-intervention', 'Covert intervention', '#8a8fa3'],
+    ['conquest-occupation', 'Conquest and occupation', '#2ec4b6'],
     ['protest-resistance', 'Protest and resistance', '#f2e94e']
   ];
   var EVIDENCE = [

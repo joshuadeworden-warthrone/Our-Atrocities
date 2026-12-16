@@ -12,7 +12,7 @@ TYPE_LABELS = {
     "genocide": "Genocide", "massacre": "Massacre", "war-crime": "War crime",
     "torture-detention": "Torture and detention abuse", "forced-removal": "Forced removal and internment",
     "enslavement-forced-labor": "Enslavement and forced labor", "repression": "Repression",
-    "covert-intervention": "Covert intervention", "protest-resistance": "Protest and resistance",
+    "covert-intervention": "Covert intervention", "conquest-occupation": "Conquest and occupation", "protest-resistance": "Protest and resistance",
 }
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 

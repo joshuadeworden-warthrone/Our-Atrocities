@@ -47,6 +47,7 @@ Rules:
 | Enslavement and forced labor | |
 | Repression | State violence or legal restriction against a group: segregation laws, surveillance programs, violent suppression |
 | Covert intervention | Coups, assassinations, or support for abusive forces, documented by declassified records |
+| Conquest and occupation | Taking or ruling another people's territory by force or threat of force: invasion, annexation, military occupation. Record specific killings inside it as their own events and link them |
 | Protest and resistance | Organized response to any of the above (linked to the event it responds to) |
 
 An event can have one primary type and up to two secondary types.
