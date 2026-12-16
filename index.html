@@ -15,6 +15,7 @@
     <p>Documented history, with the evidence attached.</p>
   </div>
   <nav class="views" aria-label="View">
+    <button type="button" id="open-about">About</button>
     <button type="button" id="view-globe" class="active" aria-pressed="true">Globe</button>
     <button type="button" id="view-list" aria-pressed="false">List</button>
     <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters">Filters <span id="filter-count"></span></button>
@@ -27,8 +28,9 @@
     <button type="button" id="close-filters" class="icon" aria-label="Close filters">&times;</button>
   </div>
   <label class="field">Search
-    <input type="search" id="f-q" placeholder="Name, place, unit…">
+    <input type="search" id="f-q" placeholder="Name, place, unit…" autocomplete="off" aria-controls="f-suggest">
   </label>
+  <div id="f-suggest" class="suggest" role="listbox" aria-label="Matching events"></div>
   <fieldset class="field"><legend>Type of event</legend><div id="f-type" class="checks"></div></fieldset>
   <fieldset class="field"><legend>Years</legend>
     <div class="range">
@@ -51,6 +53,12 @@
       <option value="100000">100,000</option>
     </select>
   </label>
+  <label class="field">Color markers by
+    <select id="f-color">
+      <option value="type">Type of event</option>
+      <option value="party">Responsible party</option>
+    </select>
+  </label>
   <fieldset class="field"><legend>Evidence strength</legend><div id="f-evidence" class="checks"></div></fieldset>
   <div class="filters-foot">
     <span id="result-count" aria-live="polite"></span>
@@ -63,14 +71,42 @@
   <div id="globe" role="img" aria-label="Globe showing event locations. Use the List view for a text version."></div>
   <section id="list" class="list" hidden aria-label="Events list">
     <table>
-      <thead><tr><th>Event</th><th>When</th><th>Where</th><th>Type</th><th>Killed (range)</th><th>Evidence</th></tr></thead>
+      <thead><tr>
+        <th><button type="button" class="sort" data-sort="title">Event</button></th>
+        <th><button type="button" class="sort" data-sort="year">When</button></th>
+        <th><button type="button" class="sort" data-sort="country">Where</button></th>
+        <th><button type="button" class="sort" data-sort="type">Type</button></th>
+        <th><button type="button" class="sort" data-sort="killed">Killed (range)</button></th>
+        <th><button type="button" class="sort" data-sort="evidence">Evidence</button></th>
+      </tr></thead>
       <tbody id="list-body"></tbody>
     </table>
   </section>
   <div id="legend" class="legend" aria-hidden="true"></div>
+  <section id="timeline" class="timeline" aria-label="Timeline">
+    <div id="histogram" class="histogram" aria-hidden="true"></div>
+    <div class="slider">
+      <input type="range" id="t-from" aria-label="Earliest year">
+      <input type="range" id="t-to" aria-label="Latest year">
+    </div>
+    <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+  </section>
 </main>
 
 <article id="story" class="story" hidden aria-live="polite" tabindex="-1"></article>
+
+<div id="about" class="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="about-card">
+    <h2 id="about-title">A map of what the records show</h2>
+    <p>Each marker is a documented atrocity, war crime, act of repression, or protest. Open one to read what happened, who was affected, what the records show, what those responsible said, and what is still disputed.</p>
+    <p>Every claim links to its source. Primary records such as court files, government archives and official inquiries come first. Wikipedia is never cited.</p>
+    <p class="notes">This is a pre-release. Every event is still being checked, and you can report errors from any event.</p>
+    <div class="about-actions">
+      <button type="button" id="about-start" class="primary">Explore the map</button>
+      <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+    </div>
+  </div>
+</div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
