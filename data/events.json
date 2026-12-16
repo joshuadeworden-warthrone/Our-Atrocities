@@ -901,7 +901,9 @@
   },
   {
     "status": "review",
-    "related": [],
+    "related": [
+      "american-civil-war"
+    ],
     "last_checked": "2026-12-16",
     "changelog": [
       {
@@ -1129,7 +1131,9 @@
   },
   {
     "status": "review",
-    "related": [],
+    "related": [
+      "american-civil-war"
+    ],
     "last_checked": "2026-12-16",
     "changelog": [
       {
@@ -1329,7 +1333,9 @@
   },
   {
     "status": "review",
-    "related": [],
+    "related": [
+      "american-revolutionary-war"
+    ],
     "last_checked": "2026-12-16",
     "changelog": [
       {
@@ -2042,7 +2048,8 @@
   {
     "status": "review",
     "related": [
-      "trail-of-tears"
+      "trail-of-tears",
+      "american-civil-war"
     ],
     "last_checked": "2026-12-16",
     "changelog": [
