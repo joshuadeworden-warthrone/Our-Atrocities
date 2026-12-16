@@ -239,7 +239,13 @@
       .ringColor(function (e) { var c = markerColor(e); return function (t) { return hexA(c, 1 - t); }; })
       .ringMaxRadius(3)
       .ringPropagationSpeed(1.2)
-      .ringRepeatPeriod(1800);
+      .ringRepeatPeriod(1800)
+      .arcColor(function () { return ['rgba(224,164,88,0.15)', 'rgba(224,164,88,0.95)']; })
+      .arcStroke(0.45)
+      .arcDashLength(0.5)
+      .arcDashGap(0.25)
+      .arcDashAnimateTime(2200)
+      .arcAltitudeAutoScale(0.35);
 
     if (window.topojson) {
       var getJson = function (u) { return fetch(u).then(function (r) { return r.json(); }); };
@@ -393,6 +399,16 @@
         }).join('') + '</ul>';
       });
     }
+    var tl = (e.timeline || []).filter(function (t) { return t.event; });
+    if (tl.length) {
+      h += '<h3>Key dates</h3><ol class="key-dates">' + tl.map(function (t) {
+        return '<li><b>' + esc(t.date) + '</b> ' + esc(t.event) + sourceRef(e, t.source_id) + '</li>';
+      }).join('') + '</ol>';
+    }
+    var qs = (e.questions_to_consider || []).filter(Boolean);
+    if (qs.length) {
+      h += '<h3>Questions to consider</h3><ul class="questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';
+    }
     h += '<h3>Check for yourself</h3><ol>' + (e.sources || []).map(function (src) {
       var arch = src.archived_url ? ' · <a href="' + esc(src.archived_url) + '" rel="noopener" target="_blank">archived copy</a>' : '';
       return '<li id="src-' + esc(e.id) + '-' + esc(src.id) + '"><a href="' + esc(src.url) + '" rel="noopener" target="_blank">' + esc(src.title) + '</a>, ' +
@@ -514,9 +530,12 @@
       if (a == null) return;
       for (var i = binOf(a); i <= binOf(b); i++) { counts[i]++; if (shownIds[e.id]) on[i] = true; }
     });
+    var cur = {};
+    var te = tourEventId && events.find(function (e) { return e.id === tourEventId; });
+    if (te && startYear(te) != null) for (var j = binOf(startYear(te)); j <= binOf(endYear(te)); j++) cur[j] = true;
     var max = Math.max.apply(null, counts) || 1;
     $('histogram').innerHTML = counts.map(function (c, i) {
-      return '<div' + (on[i] ? ' class="on"' : '') + ' style="height:' + Math.round(c / max * 100) + '%"></div>';
+      return '<div' + (cur[i] ? ' class="cur"' : on[i] ? ' class="on"' : '') + ' style="height:' + Math.round(c / max * 100) + '%"></div>';
     }).join('');
     $('t-from-label').textContent = state.from != null ? state.from : yearMin;
     $('t-to-label').textContent = state.to != null ? state.to : yearMax;
@@ -550,77 +569,182 @@
 
   /* ---------- Guided tour ---------- */
   var tours = {};
-  var tour = { active: false, steps: [], i: 0, def: null };
+  var tour = { active: false, name: '', steps: [], i: -1, def: null, progress: null };
   function tourSteps(def) {
     var byId = {};
     events.forEach(function (e) { byId[e.id] = e; });
-    return def.steps.filter(function (s) { return byId[s.event]; }).map(function (s) { return { event: byId[s.event], text: s.text }; });
+    return def.steps.filter(function (s) { return byId[s.event]; }).map(function (s) {
+      return { event: byId[s.event], text: s.text, question: s.question, reflect: s.reflect };
+    });
   }
-  function startTour(name) {
+  function loadProgress(name) {
+    try { return JSON.parse(localStorage.getItem('oa-tour-' + name)) || { i: -1, answers: {}, notes: {} }; }
+    catch (e) { return { i: -1, answers: {}, notes: {} }; }
+  }
+  function saveProgress() {
+    try { localStorage.setItem('oa-tour-' + tour.name, JSON.stringify(tour.progress)); } catch (e) {}
+  }
+  function startTour(name, resume) {
     var def = tours[name];
     if (!def) return;
     closeAboutPanel();
     $('story').hidden = true;
     if (state.view !== 'globe') setView('globe');
-    tour = { active: true, def: def, steps: tourSteps(def), i: -1 };
+    var progress = loadProgress(name);
+    var steps = tourSteps(def);
+    tour = { active: true, name: name, def: def, steps: steps, i: -1, progress: progress };
+    if (resume && progress.i >= 0 && progress.i < steps.length) tour.i = progress.i;
     document.body.classList.add('touring');
     $('tour').hidden = false;
     renderTour();
   }
   function endTour() {
     tour.active = false;
+    tourEventId = null;
     document.body.classList.remove('touring');
     $('tour').hidden = true;
+    if (globe) globe.arcsData([]);
+    if (globe) { globe.pointsData(shown.slice()); }
+    renderHistogram();
     flyOut();
+  }
+  function goTo(i) { tour.i = i; renderTour(); }
+  function renderDots() {
+    var n = tour.steps.length;
+    $('tour-dots').innerHTML = tour.steps.map(function (s, k) {
+      var cls = k === tour.i ? 'current' : (k < tour.i || tour.progress.answers[s.event.id] != null ? 'done' : '');
+      var q = s.question, a = tour.progress.answers[s.event.id];
+      if (q && a === q.answer) cls += ' correct';
+      return '<button type="button" role="tab" class="' + cls + '" data-i="' + k + '" aria-label="Stop ' + (k + 1) + ' of ' + n + ': ' + esc(s.event.title) + '"' +
+        (k === tour.i ? ' aria-selected="true"' : '') + ' title="' + esc(s.event.title) + '"></button>';
+    }).join('');
+  }
+  function quizHtml(s) {
+    var q = s.question; if (!q) return '';
+    var a = tour.progress.answers[s.event.id];
+    var answered = a != null;
+    var h = '<div class="quiz"><h3>Quick check</h3><p>' + esc(q.prompt) + '</p><div class="opts">';
+    q.options.forEach(function (o, k) {
+      var cls = answered ? (k === q.answer ? 'right' : (k === a ? 'wrong' : '')) : '';
+      h += '<button type="button" data-opt="' + k + '" class="' + cls + '"' + (answered ? ' disabled' : '') + '>' + esc(o) + '</button>';
+    });
+    h += '</div>';
+    if (answered) h += '<p class="feedback"><b>' + (a === q.answer ? 'Correct.' : 'Not quite.') + '</b> ' + esc(q.explain) + '</p>';
+    return h + '</div>';
+  }
+  function reflectHtml(s) {
+    if (!s.reflect) return '';
+    var note = tour.progress.notes[s.event.id] || '';
+    return '<div class="reflect"><h3>Think about it</h3><p>' + esc(s.reflect) + '</p>' +
+      '<label class="visually-hidden" for="tour-note">Your thoughts</label>' +
+      '<textarea id="tour-note" placeholder="Write a sentence or two. Your notes stay on this device.">' + esc(note) + '</textarea>' +
+      '<span class="saved" id="tour-saved"></span></div>';
+  }
+  function summaryHtml() {
+    var asked = tour.steps.filter(function (s) { return s.question; });
+    var right = asked.filter(function (s) { return tour.progress.answers[s.event.id] === s.question.answer; }).length;
+    var notes = tour.steps.filter(function (s) { return (tour.progress.notes[s.event.id] || '').trim(); });
+    var h = '<p>You visited ' + tour.steps.length + ' stops.</p>';
+    if (asked.length) h += '<div class="summary-score">' + right + ' of ' + asked.length + '</div><p>quick checks answered correctly.</p>';
+    if (notes.length) {
+      h += '<h3 class="tour-step">Your notes</h3><dl class="summary-notes">' + notes.map(function (s) {
+        return '<dt>' + esc(s.event.title) + '</dt><dd>' + esc(tour.progress.notes[s.event.id]) + '</dd>';
+      }).join('') + '</dl><p><button type="button" id="copy-notes">Copy my notes</button></p>';
+    }
+    h += '<p>' + esc(tour.def.outro) + '</p>';
+    h += '<p><button type="button" id="tour-restart" class="link">Start over and clear my answers</button></p>';
+    return h;
   }
   function renderTour() {
     var n = tour.steps.length, i = tour.i;
     var intro = i < 0, outro = i >= n;
-    $('tour-bar').style.width = Math.round(((i + 1) / (n + 1)) * 100) + '%';
+    tour.progress.i = i; saveProgress();
+    renderDots();
     $('tour-back').disabled = intro;
     $('tour-read').hidden = intro || outro;
-    $('tour-next').innerHTML = intro ? 'Begin &rarr;' : outro ? 'Finish' : 'Next &rarr;';
+    $('tour-next').innerHTML = intro ? 'Begin &rarr;' : outro ? 'Finish' : (i === n - 1 ? 'See my results &rarr;' : 'Next &rarr;');
+    var body = $('tour-body');
     if (intro) {
-      $('tour-step').textContent = 'Guided tour';
+      tourEventId = null;
+      $('tour-step').textContent = 'Guided tour · ' + n + ' stops';
       $('tour-title').textContent = tour.def.title;
-      $('tour-text').textContent = tour.def.intro;
-      if (globe && tour.def.start) { flight++; globe.controls().autoRotate = false; globe.pointOfView(tour.def.start, 1600); }
+      var saved = loadProgress(tour.name);
+      body.innerHTML = '<p>' + esc(tour.def.intro) + '</p>' +
+        (Object.keys(saved.answers).length ? '<p class="notes">Your earlier answers and notes are saved on this device.</p>' : '');
+      if (globe) { globe.arcsData([]); if (tour.def.start) { flight++; globe.controls().autoRotate = false; globe.pointOfView(tour.def.start, 1600); } }
     } else if (outro) {
+      tourEventId = null;
       $('tour-step').textContent = 'End of tour';
-      $('tour-title').textContent = 'Keep exploring';
-      $('tour-text').textContent = tour.def.outro;
-      flyOut();
+      $('tour-title').textContent = 'Your results';
+      body.innerHTML = summaryHtml();
+      if (globe) globe.arcsData(tour.steps.slice(1).map(function (s, k) { return arcBetween(tour.steps[k].event, s.event); }));
+      flyOut({ lat: 30, lng: -100, altitude: 2.6 });
+      var cn = $('copy-notes');
+      if (cn) cn.addEventListener('click', function () {
+        var txt = tour.steps.filter(function (s) { return (tour.progress.notes[s.event.id] || '').trim(); })
+          .map(function (s) { return s.event.title + '\n' + s.reflect + '\n' + tour.progress.notes[s.event.id]; }).join('\n\n');
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { cn.textContent = 'Copied'; });
+        else prompt('Copy your notes', txt);
+      });
+      $('tour-restart').addEventListener('click', function () {
+        tour.progress = { i: -1, answers: {}, notes: {} }; saveProgress(); goTo(-1);
+      });
     } else {
       var s = tour.steps[i];
+      tourEventId = s.event.id;
       $('tour-step').textContent = 'Stop ' + (i + 1) + ' of ' + n + ' · ' + s.event.date.display;
       $('tour-title').textContent = s.event.title;
-      $('tour-text').textContent = s.text;
+      body.innerHTML = '<p>' + esc(s.text) + '</p>' + quizHtml(s) + reflectHtml(s);
       $('story').hidden = true;
       if (globe) {
-        globe.pointsData(shown.indexOf(s.event) === -1 ? shown.concat([s.event]) : shown);
+        globe.pointsData(shown.indexOf(s.event) === -1 ? shown.concat([s.event]) : shown.slice());
+        globe.arcsData(i > 0 ? [arcBetween(tour.steps[i - 1].event, s.event)] : []);
         flyTo(s.event);
       }
+      Array.prototype.forEach.call(body.querySelectorAll('[data-opt]'), function (b) {
+        b.addEventListener('click', function () {
+          tour.progress.answers[s.event.id] = parseInt(b.getAttribute('data-opt'), 10);
+          saveProgress();
+          var top = body.scrollTop;
+          renderTour();
+          var fb = body.querySelector('.feedback'); if (fb) fb.scrollIntoView({ block: 'nearest' });
+        });
+      });
+      var ta = $('tour-note'), timer;
+      if (ta) ta.addEventListener('input', function () {
+        tour.progress.notes[s.event.id] = ta.value;
+        clearTimeout(timer);
+        timer = setTimeout(function () { saveProgress(); var sv = $('tour-saved'); if (sv) sv.textContent = 'Saved on this device'; }, 400);
+      });
     }
-    $('tour-next').focus();
+    renderHistogram();
+    $('tour').scrollTop = 0;
+  }
+  function arcBetween(a, b) {
+    return { startLat: a.location.lat, startLng: a.location.lng, endLat: b.location.lat, endLng: b.location.lng };
   }
   function setupTour() {
     $('tour-next').addEventListener('click', function () {
       if (tour.i >= tour.steps.length) { endTour(); return; }
-      tour.i++; renderTour();
+      goTo(tour.i + 1);
     });
-    $('tour-back').addEventListener('click', function () { if (tour.i > -1) { tour.i--; renderTour(); } });
+    $('tour-back').addEventListener('click', function () { if (tour.i > -1) goTo(tour.i - 1); });
     $('tour-exit').addEventListener('click', endTour);
+    $('tour-dots').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-i]'); if (b) goTo(parseInt(b.getAttribute('data-i'), 10));
+    });
     $('tour-read').addEventListener('click', function () {
       var s = tour.steps[tour.i]; if (s) openStory(s.event.id, { noFly: true });
     });
-    $('start-tour-top').addEventListener('click', function () { startTour('us'); });
-    $('about-tour').addEventListener('click', function () { startTour('us'); });
+    $('start-tour-top').addEventListener('click', function () { startTour('us', true); });
+    $('about-tour').addEventListener('click', function () { startTour('us', true); });
     document.addEventListener('keydown', function (ev) {
       if (!tour.active || !$('story').hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
       if (ev.key === 'ArrowRight') $('tour-next').click();
       if (ev.key === 'ArrowLeft') $('tour-back').click();
     });
   }
+  var tourEventId = null;
   var closeAboutPanel = function () {};
 
   /* ---------- Update loop ---------- */
