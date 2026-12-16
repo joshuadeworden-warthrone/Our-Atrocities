@@ -1203,5 +1203,601 @@
       "No Gun Ri, Bodo League and Taejon could each become their own event linked here.",
       "Pre-war Jeju killings (1948-49) belong in a separate event, not this one."
     ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 2)"
+      }
+    ],
+    "related": [],
+    "id": "mexican-american-war",
+    "title": "Mexican–American War",
+    "location": {
+      "name": "Northern and central Mexico (marker at Mexico City)",
+      "country": "Mexico",
+      "lat": 19.43,
+      "lng": -99.13,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1846-04-25",
+      "end": "1848-02-02",
+      "display": "1846 to 1848"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Army regulars and state volunteer regiments"
+      },
+      {
+        "party": "Mexico",
+        "unit": "Mexican Army and irregular guerrilla forces"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 13283,
+        "high": 13283,
+        "note": "U.S. deaths only: 1,733 battle deaths and 11,550 other deaths in theater, mostly disease (U.S. Department of Veterans Affairs). Mexican military and civilian deaths are not yet sourced to this standard."
+      },
+      "affected": null,
+      "notes": "Mexico lost about half its territory under the Treaty of Guadalupe Hidalgo."
+    },
+    "sections": {
+      "what_happened": "The United States went to war with Mexico in 1846 after a clash in disputed territory between the Nueces River and the Rio Grande. U.S. forces occupied northern Mexico and, under Gen. Winfield Scott, landed at Veracruz and took Mexico City in September 1847. During the occupation, U.S. volunteer troops committed abuses against Mexican civilians, and Mexican guerrillas attacked U.S. supply lines and stragglers. Scott imposed martial law through General Orders No. 20 so that crimes by U.S. soldiers against Mexicans could be tried. The Treaty of Guadalupe Hidalgo, signed February 2, 1848, transferred about half of Mexico's territory to the United States.",
+      "who_was_affected": "Mexican civilians in occupied towns and along U.S. supply routes; soldiers on both sides, most of whom died of disease rather than combat.",
+      "what_the_records_show": "The U.S. Army Center of Military History's official history of the occupation states that troops under Joseph Lane 'murdered dozens of Mexicans, raped scores of women, and burned many homes', and that volunteers' 'depredations on the Mexican citizenry were often excessive.' Scott's General Orders No. 20 (Tampico, February 1847) made crimes such as murder, robbery and church desecration by U.S. soldiers and civilians court-martial offenses. U.S. Veterans Affairs records 1,733 U.S. battle deaths and 11,550 other deaths in theater.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Occupation of Mexico, May 1846–July 1848 (Stephen A. Carney, CMH Pub 73-3)",
+        "publisher": "U.S. Army Center of Military History",
+        "url": "https://www.army.mil/cmh-pg/brochures/Occupation/Occupation.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "America's Wars (fact sheet)",
+        "publisher": "U.S. Department of Veterans Affairs",
+        "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Mexican military and civilian death estimates need a Tier 2 source (for example a university press history of the war).",
+      "Add a 'what is disputed' section on the war's justification, sourced to Polk's war message (May 11, 1846) and Lincoln's 'Spot Resolutions' (Dec 22, 1847) as Tier 1.",
+      "Add a perpetrator statement (for example from Scott's own orders) once the order text is checked.",
+      "Hanging of the San Patricio Battalion (1847) could become its own event."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 2)"
+      }
+    ],
+    "related": [
+      "my-lai-massacre"
+    ],
+    "id": "vietnam-war",
+    "title": "Vietnam War (with the bombing of Laos)",
+    "location": {
+      "name": "Vietnam, with Laos and Cambodia (marker in central Vietnam)",
+      "country": "Vietnam; Laos; Cambodia",
+      "lat": 16.0,
+      "lng": 107.5,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1965",
+      "end": "1975-04-30",
+      "display": "1965 to 1975 (U.S. combat role); U.S. advisers from the 1950s"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. armed forces"
+      },
+      {
+        "party": "South Vietnam",
+        "unit": "Army of the Republic of Vietnam and allied forces"
+      },
+      {
+        "party": "North Vietnam",
+        "unit": "People's Army of Vietnam"
+      },
+      {
+        "party": "National Liberation Front",
+        "unit": "Viet Cong"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 791000,
+        "high": 1141000,
+        "note": "Vietnamese war deaths 1965-1975, civilian and military, midpoint 966,000 plus or minus 175,000 (Hirschman, Preston and Loi 1995, as summarized by the World Peace Foundation). Other estimates are higher."
+      },
+      "affected": null,
+      "notes": "U.S. military deaths: 47,434 in battle and 10,786 other deaths in theater (U.S. Veterans Affairs). Laos: about 20,000 people killed or wounded by unexploded U.S. ordnance since the war (Obama, 2016)."
+    },
+    "sections": {
+      "what_happened": "The United States sent combat troops to South Vietnam in 1965 to fight the North Vietnamese army and the Viet Cong, and bombed North Vietnam, Laos and Cambodia. U.S. forces killed civilians in ground operations, including the My Lai massacre, and in air and artillery strikes. Army investigators substantiated hundreds of other abuses that went unpunished. Communist forces assassinated tens of thousands of South Vietnamese officials and civilians, and during the 1968 Tet Offensive killed thousands of civilians in Huế. In Laos, the U.S. dropped some 270 million cluster bomblets, about 80 million of which did not explode. The war ended with the fall of Saigon on April 30, 1975.",
+      "who_was_affected": "Civilians in North and South Vietnam, Laos and Cambodia; soldiers on all sides. Unexploded ordnance continues to kill and maim people in Laos.",
+      "what_the_records_show": "The Army's own Vietnam War Crimes Working Group files, declassified and reported by the Los Angeles Times in 2006, show hundreds of soldiers went unpunished for crimes against Vietnamese civilians. Lewy, cited by the World Peace Foundation, estimates 65,000 North Vietnamese civilians were killed by U.S. bombing and 39,000 civilians assassinated by communist forces. Texas Tech University's Vietnam Center states that at least 3,000 people were killed in Huế during the communist occupation in 1968, with at least 2,000 more unaccounted for.",
+      "what_those_responsible_said": [
+        {
+          "date": "2016-09-07",
+          "speaker": "Barack Obama, President of the United States, in Vientiane",
+          "quote": "Some 270 million cluster bomblets were dropped on this country.",
+          "source_id": "s4"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many people died?",
+          "positions": [
+            {
+              "view": "A 1995 demographic study estimated 966,000 Vietnamese war deaths (plus or minus 175,000), not split by civilian and military; a U.S. Senate subcommittee figure for South Vietnamese civilian deaths (415,000) is twice Thayer's estimate (195,000).",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Were abuses like My Lai isolated?",
+          "positions": [
+            {
+              "view": "Declassified Army files show substantiated atrocities by many units, most never prosecuted (Turse and Nelson, Los Angeles Times).",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Vietnam: 1965–1975 (Mass Atrocity Endings)",
+        "publisher": "World Peace Foundation, Tufts University",
+        "url": "https://sites.tufts.edu/atrocityendings/page/14",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Civilian killings went unpunished (Nick Turse and Deborah Nelson, Los Angeles Times, August 6, 2006), summary",
+        "publisher": "Investigative Reporters and Editors",
+        "url": "https://www.ire.org/war-crimes-in-vietnam-went-unpunished",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Tet Offensive: Huế",
+        "publisher": "The Vietnam Center and Archive, Texas Tech University",
+        "url": "https://www.vietnam.ttu.edu/exhibits/Tet68/hue5.php",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Remarks by President Obama at Cooperative Orthotic and Prosthetic Enterprise (COPE) Centre, September 7, 2016",
+        "publisher": "The White House (Obama Administration archive), National Archives",
+        "url": "https://obamawhitehouse.archives.gov/the-press-office/2016/09/07/remarks-president-obama-cooperative-orthotic-and-prosthetic-enterprise",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "America's Wars (fact sheet)",
+        "publisher": "U.S. Department of Veterans Affairs",
+        "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add Hirschman, Preston and Loi (1995), Population and Development Review, directly as Tier 2.",
+      "Add Vietnam War Crimes Working Group records at the National Archives as Tier 1, and the full LA Times article.",
+      "Cambodia bombing (1969-73) and Agent Orange need their own sourced paragraphs or events; left out here until sourced.",
+      "Huế massacre, Operation Speedy Express and Laos bombing could each become their own events linked here."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 2)"
+      }
+    ],
+    "related": [],
+    "id": "gulf-war",
+    "title": "Gulf War",
+    "location": {
+      "name": "Iraq and Kuwait (marker at Baghdad)",
+      "country": "Iraq; Kuwait",
+      "lat": 33.31,
+      "lng": 44.36,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1990-08-02",
+      "end": "1991-02-28",
+      "display": "1990 to 1991"
+    },
+    "responsible": [
+      {
+        "party": "Iraq",
+        "unit": "Iraqi armed forces"
+      },
+      {
+        "party": "United States",
+        "unit": "U.S.-led coalition air and ground forces"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 2500,
+        "high": 3000,
+        "note": "Iraqi civilians killed by the coalition air campaign, Human Rights Watch's upper estimate ('in the thousands, not the hundreds'). Excludes later deaths from disease and sanctions, and military deaths."
+      },
+      "affected": null,
+      "notes": "U.S. deaths: 148 in battle, 235 other in theater (U.S. Veterans Affairs)."
+    },
+    "sections": {
+      "what_happened": "Iraq invaded and occupied Kuwait on August 2, 1990. A U.S.-led coalition began an air campaign on January 17, 1991, and a ground offensive that drove Iraqi forces out of Kuwait by February 28. Iraq fired Scud missiles at cities in Israel and Saudi Arabia. On February 13, 1991, a coalition strike destroyed the Amiriyah (Ameriyya) shelter in Baghdad, killing hundreds of civilians. Coalition attacks also struck water, power and food facilities.",
+      "who_was_affected": "Iraqi civilians, especially in Baghdad and Basra; civilians in Kuwait under occupation; civilians in Israel and Saudi Arabia targeted by missiles.",
+      "what_the_records_show": "Human Rights Watch's 1991 report 'Needless Deaths in the Gulf War' found that coalition forces 'in some instances ... appear to have violated the laws of war', called the Amiriyah attack without warning 'a serious violation of the laws of war', and estimated civilian deaths from the air war at up to 2,500 to 3,000. It found Iraq's missile campaign 'as a whole was characterized by serious violations of humanitarian law'.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was the Amiriyah shelter a lawful military target?",
+          "positions": [
+            {
+              "view": "Human Rights Watch found the attack a serious violation because no warning was given, and cited Iraqi reports of 200 to 300 civilians killed, a figure it could not verify.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Needless Deaths in the Gulf War: Civilian Casualties During the Air Campaign and Violations of the Laws of War (1991)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/legacy/reports/1991/gulfwar/INTRO.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "America's Wars (fact sheet)",
+        "publisher": "U.S. Department of Veterans Affairs",
+        "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source: for example the Pentagon's April 1992 report to Congress 'Conduct of the Persian Gulf War', and U.S. statements on Amiriyah.",
+      "Iraqi abuses in occupied Kuwait (detention, torture, executions) need a source (Amnesty International 1990 report, UN Security Council resolutions).",
+      "Add 'what those responsible said' for both sides.",
+      "Evidence strength may need to drop to contested on Amiriyah intelligence."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 2)"
+      }
+    ],
+    "related": [],
+    "id": "afghanistan-war",
+    "title": "War in Afghanistan",
+    "location": {
+      "name": "Afghanistan (marker at Kabul)",
+      "country": "Afghanistan",
+      "lat": 34.53,
+      "lng": 69.17,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2001-10-07",
+      "end": "2021-08-30",
+      "display": "2001 to 2021"
+    },
+    "responsible": [
+      {
+        "party": "Taliban",
+        "unit": "Taliban and allied insurgent groups"
+      },
+      {
+        "party": "United States",
+        "unit": "U.S. and NATO forces"
+      },
+      {
+        "party": "Afghanistan",
+        "unit": "Afghan National Security Forces"
+      },
+      {
+        "party": "Australia",
+        "unit": "Australian Special Forces"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 46000,
+        "high": 46000,
+        "note": "'More than 46,000' Afghan civilians killed by all sides, 2001-2021 (Neta Crawford, Costs of War project, 2021)."
+      },
+      "affected": null,
+      "notes": "2,455 U.S. service members killed. UNAMA attributed 62% of 2020 civilian casualties to anti-government forces and about a quarter to pro-government forces."
+    },
+    "sections": {
+      "what_happened": "The United States and allies invaded Afghanistan in October 2001 after the September 11 attacks and overthrew the Taliban government. A twenty-year war against the Taliban insurgency followed. The Taliban and other insurgents killed civilians with suicide bombings, roadside bombs and targeted killings. U.S., NATO and Afghan forces killed civilians in airstrikes, night raids and other operations. On August 29, 2021, during the U.S. withdrawal, a U.S. drone strike in Kabul killed ten civilians, including up to seven children. Australian special forces unlawfully killed prisoners and civilians, an official inquiry found. The war ended with the Taliban's return to power and the U.S. withdrawal on August 30, 2021.",
+      "who_was_affected": "Afghan civilians killed and wounded by all sides; detainees; people displaced by fighting.",
+      "what_the_records_show": "The UN Assistance Mission in Afghanistan (UNAMA) recorded civilian casualties each year; in 2020 it counted 3,035 civilians killed and 5,785 wounded. Australia's Inspector-General of the Defence Force (Brereton) inquiry found 'credible information to substantiate 23 incidents of alleged unlawful killing of 39 people' by '25 Australian Special Forces personnel'. The Pentagon acknowledged the August 2021 Kabul strike killed civilians.",
+      "what_those_responsible_said": [
+        {
+          "date": "2021-09-17",
+          "speaker": "Gen. Kenneth McKenzie, Commander, U.S. Central Command",
+          "quote": "The strike was a tragic mistake.",
+          "source_id": "s3"
+        },
+        {
+          "date": "2020-11-19",
+          "speaker": "Australian Department of Defence, statement on the IGADF Afghanistan Inquiry",
+          "quote": "I sincerely and unreservedly apologise for any wrongdoing by Australian soldiers.",
+          "source_id": "s4"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many civilians were killed, and by whom?",
+          "positions": [
+            {
+              "view": "The Costs of War project counts more than 46,000 Afghan civilians killed by all sides from 2001 to 2021.",
+              "source_id": "s1"
+            },
+            {
+              "view": "UNAMA attributes most civilian casualties in its later years to the Taliban and other anti-government forces, and about a quarter to pro-government forces (2020).",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Calculating the costs of the Afghanistan War in lives, dollars and years (Neta Crawford, September 1, 2021)",
+        "publisher": "The Conversation",
+        "url": "https://theconversation.com/calculating-the-costs-of-the-afghanistan-war-in-lives-dollars-and-years-164588",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "UN says Afghan civilian casualties down by 15% last year (AP, February 24, 2021), reporting UNAMA's 2020 annual report",
+        "publisher": "Military Times",
+        "url": "https://www.militarytimes.com/news/your-military/2021/02/24/un-says-afghan-civilian-casualties-down-by-15-last-year/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Pentagon reverses itself and now says a deadly Kabul drone strike was an error (September 17, 2021)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2021/09/17/1038381206/drone-attack-afghanistan-civilians-pentagon",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Chief of Defence Force statement on the IGADF Afghanistan Inquiry (November 19, 2020)",
+        "publisher": "Australian Department of Defence",
+        "url": "https://www.defence.gov.au/news-events/releases/2020-11-19/chief-defence-force-statement-igadf-afghanistan-inquiry",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Confirm the speaker of the s4 apology (believed to be Gen. Angus Campbell, Chief of the Defence Force) from the release text.",
+      "Add UNAMA's own reports as Tier 1 instead of the AP summary.",
+      "Add the Kunduz MSF hospital strike (Oct 3, 2015) and CIA/Bagram detainee abuse with Tier 1 sources (DoD investigation; Senate Intelligence Committee study).",
+      "Taliban as a responsible party: check against evidence standard rule 1.2 (non-state actors), same open question as in PR 1."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 2)"
+      }
+    ],
+    "related": [
+      "abu-ghraib"
+    ],
+    "id": "iraq-war",
+    "title": "Iraq War",
+    "location": {
+      "name": "Iraq (marker at Baghdad)",
+      "country": "Iraq",
+      "lat": 33.31,
+      "lng": 44.36,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2003-03-20",
+      "end": "2011-12-18",
+      "display": "2003 to 2011"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S.-led coalition forces and U.S. contractors"
+      },
+      {
+        "party": "Iraqi insurgent and militia groups",
+        "unit": "Including al-Qaeda in Iraq and sectarian militias"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "torture-detention",
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 186694,
+        "high": 210038,
+        "note": "Iraqi civilians killed by direct violence, March 2003 to March 2023, by all parties (Iraq Body Count via Costs of War, 2023). Survey-based studies give higher totals."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "sections": {
+      "what_happened": "A U.S.-led coalition invaded Iraq on March 20, 2003, and overthrew Saddam Hussein's government. An insurgency and sectarian civil war followed. Insurgent groups, including al-Qaeda in Iraq, carried out bombings that killed large numbers of civilians, and sectarian militias carried out killings. U.S. forces and contractors also killed civilians: Marines killed 24 civilians in Haditha on November 19, 2005, and Blackwater guards killed 14 civilians at Nisour Square in Baghdad on September 16, 2007. U.S. personnel abused detainees at Abu Ghraib prison. U.S. forces left Iraq in December 2011.",
+      "who_was_affected": "Iraqi civilians in every part of the country; detainees; millions displaced.",
+      "what_the_records_show": "Iraq Body Count documented between 186,694 and 210,038 civilian deaths from direct violence by all parties from 2003 to 2023. In the Haditha case, charges against the squad leader were reduced to negligent dereliction of duty and no Marine served prison time. Four Blackwater guards were convicted for Nisour Square; President Trump pardoned them on December 22, 2020, and the UN human rights office said the pardons contribute 'to impunity'.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many Iraqis died?",
+          "positions": [
+            {
+              "view": "Iraq Body Count's documented count, used by the Costs of War project, is 186,694 to 210,038 civilians, and may rise by up to 10,000 from WikiLeaks data.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Was justice done for Haditha?",
+          "positions": [
+            {
+              "view": "No Marine was imprisoned; the squad leader pleaded to one count of negligent dereliction of duty.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Blood and Treasure: United States Budgetary Costs and Human Costs of 20 Years of War in Iraq and Syria, 2003–2023 (Neta C. Crawford, March 15, 2023)",
+        "publisher": "Costs of War project, Watson Institute, Brown University",
+        "url": "https://watson.brown.edu/costsofwar/files/cow/imce/papers/2023/Costs%20of%2020%20Years%20of%20Iraq%20War%20Crawford%2015%20March%202023%20final%203.21.2023.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Marine to serve no time in Haditha war-crimes case",
+        "publisher": "PBS Frontline",
+        "url": "https://www.pbs.org/wgbh/frontline/article/marine-to-serve-no-time-in-haditha-war-crimes-case",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Pardons in killings of Iraqi civilians stir angry response (AP, December 2020)",
+        "publisher": "KOMO News (AP)",
+        "url": "https://komonews.com/news/nation-world/un-rights-office-criticizes-trump-pardons-of-ex-contractors",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source: Nisour Square court records (U.S. v. Slatten et al.), Haditha court-martial records, or the Pentagon's Haditha investigation (Bargewell report).",
+      "Haditha headline says 24 killed but PBS page only confirms the squad 'killed 24 Iraqi civilians'; fine, but add a second source.",
+      "Add perpetrator statements (e.g., U.S. government responses to Haditha and Nisour Square).",
+      "Higher survey-based estimates (Lancet 2006, Iraq Family Health Survey) should be added under disputed with sources."
+    ]
   }
 ]
