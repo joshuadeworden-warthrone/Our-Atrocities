@@ -998,7 +998,10 @@
         "link_status": "opened and read 2026-12-16"
       }
     ],
-    "related": [],
+    "related": [
+      "samar-campaign-1901",
+      "bud-dajo-massacre"
+    ],
     "last_checked": "2026-12-16",
     "changelog": [
       {
@@ -1010,7 +1013,8 @@
       "Add the 1902 Senate hearings (Senate Doc. 331, 'Affairs in the Philippine Islands') as a Tier 1 source; govinfo.gov copy did not load from the research container.",
       "Add the Smith court-martial record or War Department report as Tier 1.",
       "Add a Tier 2 scholarly history (for example Brian McAllister Linn, The Philippine War) to give a second source for the civilian death range.",
-      "Balangiga attack (Sept 28, 1901) could become its own event linked here."
+      "Balangiga attack (Sept 28, 1901) could become its own event linked here.",
+      "Related ids samar-campaign-1901, bud-dajo-massacre come from PR 3 (US massacres and conquests); merge that PR too."
     ]
   },
   {
@@ -1188,7 +1192,9 @@
         "link_status": "opened and read 2026-12-16"
       }
     ],
-    "related": [],
+    "related": [
+      "no-gun-ri-massacre"
+    ],
     "last_checked": "2026-12-16",
     "changelog": [
       {
@@ -1201,7 +1207,8 @@
       "Add the full 1954 Senate report from the Library of Congress instead of the Iowa excerpts.",
       "Fix the 'what the records show' line on Taejon: Senate excerpts say about 60 U.S. prisoners shot and 5,000 to 7,000 civilians and ROK soldiers killed; add once the full report is checked.",
       "No Gun Ri, Bodo League and Taejon could each become their own event linked here.",
-      "Pre-war Jeju killings (1948-49) belong in a separate event, not this one."
+      "Pre-war Jeju killings (1948-49) belong in a separate event, not this one.",
+      "Related ids no-gun-ri-massacre come from PR 3 (US massacres and conquests); merge that PR too."
     ]
   },
   {
@@ -1693,7 +1700,9 @@
       }
     ],
     "related": [
-      "abu-ghraib"
+      "abu-ghraib",
+      "haditha-killings",
+      "nisour-square-shooting"
     ],
     "id": "iraq-war",
     "title": "Iraq War",
@@ -1797,7 +1806,8 @@
       "Needs a Tier 1 source: Nisour Square court records (U.S. v. Slatten et al.), Haditha court-martial records, or the Pentagon's Haditha investigation (Bargewell report).",
       "Haditha headline says 24 killed but PBS page only confirms the squad 'killed 24 Iraqi civilians'; fine, but add a second source.",
       "Add perpetrator statements (e.g., U.S. government responses to Haditha and Nisour Square).",
-      "Higher survey-based estimates (Lancet 2006, Iraq Family Health Survey) should be added under disputed with sources."
+      "Higher survey-based estimates (Lancet 2006, Iraq Family Health Survey) should be added under disputed with sources.",
+      "Related ids haditha-killings, nisour-square-shooting come from PR 3 (US massacres and conquests); merge that PR too."
     ]
   },
   {
