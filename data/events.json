@@ -898,5 +898,310 @@
       "Add a source for the number of soldiers convicted (commonly cited as 11).",
       "'Later investigations linked them to policy' needs a source, e.g. the 2008 Senate Armed Services Committee detainee report."
     ]
+  },
+  {
+    "status": "review",
+    "id": "philippine-american-war",
+    "title": "Philippine–American War",
+    "location": {
+      "name": "Philippine Islands (marker at Manila; key events on Luzon and Samar)",
+      "country": "Philippines",
+      "lat": 14.6,
+      "lng": 121.0,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1899-02-04",
+      "end": "1902-07-04",
+      "display": "1899 to 1902 (fighting continued locally for years after)"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Army and Marine Corps in the Philippines"
+      },
+      {
+        "party": "First Philippine Republic",
+        "unit": "Filipino revolutionary and guerrilla forces"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "torture-detention",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 20000,
+        "high": 200000,
+        "note": "Low: Filipino combatant deaths (over 20,000). High: Filipino civilian deaths from violence, famine and disease, 'as many as 200,000' (U.S. Office of the Historian). Over 4,200 U.S. combatants also died."
+      },
+      "affected": null,
+      "notes": "Civilian deaths include disease and famine made worse by the war and by reconcentration policies; the share caused directly by violence is not settled."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Fighting between U.S. forces and the forces of the First Philippine Republic began on February 4, 1899, two days before the U.S. Senate ratified the treaty by which Spain ceded the Philippines to the United States. After a conventional phase in 1899, the war became a guerrilla war. To defeat it, U.S. forces at times burned villages, moved civilians into guarded zones (reconcentration), and tortured suspected guerrillas, including by the 'water cure'. Filipino fighters also tortured captured soldiers and terrorized civilians who cooperated with the Americans. On Samar in late 1901, after a guerrilla attack killed U.S. soldiers at Balangiga, Brig. Gen. Jacob H. Smith ordered a campaign of killing and burning. President Theodore Roosevelt declared the war over on July 4, 1902.",
+      "who_was_affected": "Filipino civilians bore most of the deaths: as many as 200,000 died from violence, famine and disease, according to the U.S. State Department's Office of the Historian. More than 20,000 Filipino combatants and more than 4,200 U.S. combatants died.",
+      "what_the_records_show": "Testimony to the U.S. Senate Committee on the Philippines (the Lodge Committee, 1902) described the water cure and village burnings. General Smith was court-martialed in 1902 for his Samar orders. He was found guilty of 'conduct to the prejudice of good order and military discipline' and sentenced only to be admonished; he was not tried for murder or war crimes, and he retired on July 16, 1902. The U.S. Office of the Historian today summarizes the war's conduct, including village burning, reconcentration and torture.",
+      "what_those_responsible_said": [
+        {
+          "date": "1901",
+          "speaker": "Brig. Gen. Jacob H. Smith, U.S. Army, to Maj. Littleton Waller (as recorded at Smith's court-martial)",
+          "quote": "I want no prisoners. I wish you to kill and burn, the more you kill and burn the better it will please me.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many Filipino civilians died, and how many deaths were caused by U.S. policy rather than disease and famine?",
+          "positions": [
+            {
+              "view": "The U.S. Office of the Historian gives 'as many as 200,000' civilian deaths from violence, famine and disease, noting cholera and malaria epidemics and crop failures.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Was this a war or an 'insurrection'?",
+          "positions": [
+            {
+              "view": "U.S. records at the time called it the 'Philippine Insurrection'. The U.S. Office of the Historian now calls it the Philippine–American War, a war between the United States and the First Philippine Republic.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Philippine-American War, 1899–1902 (Milestones)",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/milestones/1899-1913/war",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Jacob Smith",
+        "publisher": "National Park Service, Fort Smith National Historic Site",
+        "url": "https://www.nps.gov/fols/learn/historyculture/jacob-smith.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 1)"
+      }
+    ],
+    "review_notes": [
+      "Add the 1902 Senate hearings (Senate Doc. 331, 'Affairs in the Philippine Islands') as a Tier 1 source; govinfo.gov copy did not load from the research container.",
+      "Add the Smith court-martial record or War Department report as Tier 1.",
+      "Add a Tier 2 scholarly history (for example Brian McAllister Linn, The Philippine War) to give a second source for the civilian death range.",
+      "Balangiga attack (Sept 28, 1901) could become its own event linked here."
+    ]
+  },
+  {
+    "status": "review",
+    "id": "korean-war",
+    "title": "Korean War",
+    "location": {
+      "name": "Korean Peninsula",
+      "country": "South Korea; North Korea",
+      "lat": 37.0,
+      "lng": 127.5,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1950-06-25",
+      "end": "1953-07-27",
+      "display": "1950 to 1953 (armistice, no peace treaty)"
+    },
+    "responsible": [
+      {
+        "party": "North Korea",
+        "unit": "Korean People's Army"
+      },
+      {
+        "party": "China",
+        "unit": "Chinese People's Volunteers"
+      },
+      {
+        "party": "South Korea",
+        "unit": "Republic of Korea Army and National Police"
+      },
+      {
+        "party": "United States",
+        "unit": "U.S. Army and Air Force under the UN Command"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 1000000,
+        "high": 2000000,
+        "note": "Civilian deaths. 'At least 1 million' is the common low estimate and 'probably exceeded 2 million' is also widely cited (World Peace Foundation, Mass Atrocity Endings, citing Goldstein and Maihafer 2000; Halliday and Cumings 1988)."
+      },
+      "affected": null,
+      "notes": "Military deaths are additional. About 2,700 U.S. prisoners of war died in captivity."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "North Korea invaded South Korea on June 25, 1950. U.S.-led UN forces and later Chinese forces joined the war, which ended in an armistice on July 27, 1953. All sides killed civilians and prisoners. In the summer of 1950, South Korean police and army units executed political prisoners and members of the National Guidance League (Bodo League), a government 're-education' roll of suspected leftists, fearing they would join the North. In late July 1950, U.S. soldiers fired on refugees at No Gun Ri. U.S. air attacks also struck refugee groups elsewhere. North Korean forces killed prisoners and civilians, including American prisoners at Hill 303 and civilians and prisoners at Taejon.",
+      "who_was_affected": "Korean civilians in both North and South, suspected leftists in the South, suspected collaborators in areas the North occupied, refugees, and prisoners of war from all sides.",
+      "what_the_records_show": "South Korea's Truth and Reconciliation Commission confirmed 4,934 executions of National Guidance League members by South Korean police and army, and said the true total was far higher; historians cited by the Associated Press estimate up to 200,000 political detainees were killed in mid-1950. A 2001 U.S. Army review acknowledged that U.S. soldiers killed or injured refugees at No Gun Ri but said it found no proof they were ordered to fire. A 1954 U.S. Senate subcommittee report, 'Korean War Atrocities', documented killings of American prisoners by North Korean and Chinese forces, including at Hill 303 (about 45 prisoners, four survived) and Taejon.",
+      "what_those_responsible_said": [
+        {
+          "date": "2001-01-11",
+          "speaker": "Bill Clinton, President of the United States",
+          "quote": "I deeply regret that Korean civilians lost their lives at No Gun Ri in late July, 1950.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2009-11-26",
+          "speaker": "Park Young-il, South Korea's Truth and Reconciliation Commission",
+          "quote": "We have confirmed the deaths of 4,934 members of the National Guidance League (NGL), or Bodoyeonmang.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many people were killed at No Gun Ri, and were troops ordered to fire?",
+          "positions": [
+            {
+              "view": "The 2001 U.S. review put deaths at no more than 100, possibly 50, and found no proof of an order to fire.",
+              "source_id": "s2"
+            },
+            {
+              "view": "South Korean investigators said up to 250 were killed; survivors estimate about 400. AP reporting cited documents and veterans saying troops were told to shoot.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "Who ordered the Bodo League executions?",
+          "positions": [
+            {
+              "view": "The commission confirmed the killings were carried out by South Korean police and army but did not identify who gave the orders; a commissioner suspected the highest levels of the Syngman Rhee government.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "Were U.S. air attacks on refugees unlawful?",
+          "positions": [
+            {
+              "view": "The Truth and Reconciliation Commission's later, final decisions found no serious U.S. wrongdoing in remaining cases and recommended no compensation; an earlier commission leadership had recommended Seoul seek U.S. compensation.",
+              "source_id": "s4"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Statement by the President on No Gun Ri (January 11, 2001)",
+        "publisher": "The White House (Clinton Administration archive), National Archives",
+        "url": "https://clintonwhitehouse5.archives.gov/textonly/library/hot_releases/January_11_2001.html",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "No Gun Ri report (January 11, 2001)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/media-jan-june01-nogunri_01-11",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Wartime civilian massacres confirmed (Do Je-hae, November 26, 2009)",
+        "publisher": "The Korea Times",
+        "url": "https://www.koreatimes.co.kr/southkorea/20091126/wartime-civilian-massacres-confirmed",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "U.S. escapes much blame in bloodbath probe (Charles J. Hanley and Hyung-Jin Kim, Associated Press, July 11, 2010)",
+        "publisher": "Lawrence Journal-World (AP)",
+        "url": "https://www2.ljworld.com/news/2010/jul/11/us-escapes-much-blame-bloodbath-probe/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Korean War Atrocities: Report of the Committee on Government Operations, U.S. Senate (January 1954), transcribed excerpts",
+        "publisher": "State Historical Society of Iowa",
+        "url": "https://history.iowa.gov/sites/default/files/history-education-pss-korea-atrocities-transcription-excerpts.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Korean War (Mass Atrocity Endings)",
+        "publisher": "World Peace Foundation, Tufts University",
+        "url": "https://sites.tufts.edu/atrocityendings/?p=79",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "The Truth and Reconciliation Commission of Korea: Uncovering the Hidden Korean War (Kim Dong-choon, March 1, 2010)",
+        "publisher": "The Asia-Pacific Journal: Japan Focus",
+        "url": "https://apjjf.org/Kim-Dong-choon/3314/article",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 1)"
+      }
+    ],
+    "review_notes": [
+      "Add the U.S. Army Inspector General 'No Gun Ri Review' (2001) itself as a Tier 1 source.",
+      "Add the full 1954 Senate report from the Library of Congress instead of the Iowa excerpts.",
+      "Fix the 'what the records show' line on Taejon: Senate excerpts say about 60 U.S. prisoners shot and 5,000 to 7,000 civilians and ROK soldiers killed; add once the full report is checked.",
+      "No Gun Ri, Bodo League and Taejon could each become their own event linked here.",
+      "Pre-war Jeju killings (1948-49) belong in a separate event, not this one."
+    ]
   }
 ]
