@@ -1,0 +1,72 @@
+# Our Atrocities: Evidence Standard
+
+Draft v0.1, December 2026. This is the rule book every event must meet before it is published.
+
+## 1. What qualifies for the map
+
+An event is included when **all three** are true:
+
+1. **It happened, and the core facts are documented** by at least one Tier 1 or Tier 2 source (see section 2).
+2. **A state, or a group acting for or alongside a state, was responsible**, or it is a protest or restriction tied to such an action.
+3. **It falls into one of the event types** in section 4.
+
+Scale alone does not qualify an event. Size is recorded and filterable, not a gate.
+
+## 2. Source tiers
+
+| Tier | What it is | Examples | How it can be used |
+|---|---|---|---|
+| **1. Primary records** | Documents created by the events or by official investigations | Court records and verdicts, government archives (National Archives, declassified files), congressional and parliamentary inquiries, truth commission reports, UN commission findings, military investigation reports, laws and executive orders | Can establish any fact on its own |
+| **2. Independent investigation and scholarship** | Careful work by people who examined the evidence | Peer-reviewed history, university press books, Human Rights Watch, Amnesty International, ICRC, USHMM, investigative journalism from major outlets with named reporters | Can establish facts; numbers need two sources that agree or a stated range |
+| **3. Reference and context** | Summaries of the above | Britannica, museum and memorial sites, educational outlets such as History.com and the Zinn Education Project | Background only. Every fact they support must trace back to Tier 1 or 2 |
+| **Not citable** | | Wikipedia, blogs, social media, partisan advocacy sites, AI output | Use to find sources, never cite them |
+
+Rules:
+- Every event needs **at least one Tier 1 source** before it is published. If none exists (for example, records were destroyed), say so in "What the records show."
+- **Casualty numbers** are always a range with the source of each end. Never pick the most dramatic figure.
+- **Every link gets an archived copy** (web.archive.org) saved on the day it was checked.
+
+## 3. The six sections of every event
+
+1. **What happened.** Plain chronology: who, what, where, when. No adjectives that the sources do not use.
+2. **Who was affected.** Groups and numbers, as ranges. Named victims only where already public and named respectfully.
+3. **What the records show.** The key documents and what they say, quoted where possible.
+4. **What those responsible said.** Official statements at the time, later justifications, apologies, compensation, or denials. Quote directly and date each one.
+5. **What is disputed.** Real disagreements among credible sources: numbers, intent, legal classification (for example "genocide" versus "massacre"), necessity. Present each side with its source. Do not invent balance where the record is settled.
+6. **Check for yourself.** Every source, its tier, and its archived link.
+
+## 4. Event types (filter values)
+
+| Type | Use when |
+|---|---|
+| Genocide | A court, commission, or scholarly consensus applies the term under the 1948 Convention definition. Otherwise put it in "What is disputed." |
+| Massacre | Mass killing of non-combatants in a single event or short span |
+| War crime | Violations of the laws of war: targeting civilians, killing prisoners, banned weapons |
+| Torture and detention abuse | Torture, abuse of detainees, black sites |
+| Forced removal and internment | Deportation, forced relocation, internment camps |
+| Enslavement and forced labor | |
+| Repression | State violence or legal restriction against a group: segregation laws, surveillance programs, violent suppression |
+| Covert intervention | Coups, assassinations, or support for abusive forces, documented by declassified records |
+| Protest and resistance | Organized response to any of the above (linked to the event it responds to) |
+
+An event can have one primary type and up to two secondary types.
+
+## 5. Evidence strength (filter value)
+
+- **Established**: Tier 1 records plus agreeing Tier 2 work; core facts not seriously contested.
+- **Well documented**: Strong Tier 2 evidence; some Tier 1 records; disputes about scale or intent only.
+- **Contested**: Credible sources disagree on core facts. Shown, but labeled clearly.
+
+## 6. Writing and naming guide
+
+- Neutral, specific language. "Soldiers shot 347 to 504 villagers" not "brutal slaughter."
+- Quote the records instead of characterizing them.
+- **Name an individual as responsible only when** a court, official inquiry, or their own documented statement says so. Otherwise name the institution.
+- Use the names communities use for themselves.
+- No images of identifiable victims unless published by the victims, their families, or an archive with context.
+- Events with graphic detail carry a short content note above the text.
+
+## 7. Corrections
+
+- Every event shows "Last checked" and a change log.
+- Anyone can report an error. Reports are reviewed against this standard, and accepted corrections are logged publicly with the date and reason.

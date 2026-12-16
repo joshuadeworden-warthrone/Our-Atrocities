@@ -1,0 +1,902 @@
+[
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Rebuilt to evidence standard v0.1 from the 2026 prototype entry"
+      }
+    ],
+    "id": "california-genocide",
+    "title": "California Genocide",
+    "location": {
+      "name": "California (statewide; marker at Round Valley, Mendocino County)",
+      "country": "United States",
+      "lat": 39.79,
+      "lng": -123.24,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1846",
+      "end": "1873",
+      "display": "1846 to 1873"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Army; State of California and state-funded militias; private vigilante groups"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 9492,
+        "high": 16094,
+        "note": "Madley's documented minimum to upper estimate of direct killings"
+      },
+      "affected": {
+        "low": 150000,
+        "high": 150000,
+        "note": "pre-1846 Native population estimate"
+      },
+      "notes": "Population fell from as many as 150,000 to about 30,000 (Madley)."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After the United States took California in 1846 and the Gold Rush began in 1848, settlers, state militias and U.S. Army units carried out hundreds of killings of California Indians. The state paid for militia campaigns, and state and federal governments spent more than $1.7 million on them. California law also allowed Native people, including children, to be held in forced servitude.",
+      "who_was_affected": "California's Native peoples, including the Yuki, Pomo, Wintu, Yana and many other nations. The Native population fell from as many as 150,000 to around 30,000 between 1846 and 1873, through killings, disease, starvation and forced labor.",
+      "what_the_records_show": "Governor Peter Burnett's 1851 State of the State address openly predicted a war of extermination. Legislative appropriations show the state funded militia expeditions. In 2019 the sitting governor issued an executive order and formal apology that used the word genocide.",
+      "what_those_responsible_said": [
+        {
+          "date": "1851-01-06",
+          "speaker": "Peter Burnett, Governor of California",
+          "quote": "That a war of extermination will continue to be waged between the races until the Indian race becomes extinct, must be expected.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2019-06-18",
+          "speaker": "Gavin Newsom, Governor of California",
+          "quote": "It's called a genocide. That's what it was, a genocide. No other way to describe it.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many people were directly killed?",
+          "positions": [
+            {
+              "view": "Madley documents at least 9,492 and as many as 16,094 killings, and says the true number is likely higher because many went unrecorded.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "State of the State Address, January 6, 1851 (Peter Burnett)",
+        "publisher": "California State Library",
+        "url": "https://www.governors.library.ca.gov/addresses/s_01-Burnett2.html",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "An American Genocide: The United States and the California Indian Catastrophe, 1846-1873 (Benjamin Madley)",
+        "publisher": "Yale University Press / UCLA",
+        "url": "https://newsroom.ucla.edu/stories/revealing-the-history-of-genocide-against-californias-native-americans",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Governor Newsom issues apology to Native Americans (Executive Order N-15-19)",
+        "publisher": "Office of the Governor of California",
+        "url": "https://www.gov.ca.gov/2019/06/18/governor-newsom-issues-apology-to-native-americans-for-states-historical-wrongdoings-establishes-truth-and-healing-council/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "unverified: redirect loop when read automatically"
+      }
+    ],
+    "review_notes": [
+      "Newsom quote is widely reported but was not checked against the governor's page, which blocked automated reading. Verify before publishing.",
+      "Madley's 9,492 to 16,094 range is from memory of the book; UCLA page confirms 'as many as 16,000'. Verify the lower bound."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Rebuilt to evidence standard v0.1 from the 2026 prototype entry"
+      }
+    ],
+    "id": "trail-of-tears",
+    "title": "Trail of Tears (Cherokee Removal)",
+    "location": {
+      "name": "Cherokee Nation (marker near Fort Cass, Charleston, Tennessee) to Indian Territory",
+      "country": "United States",
+      "lat": 35.29,
+      "lng": -84.76,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1838-05",
+      "end": "1839-03",
+      "display": "May 1838 to March 1839"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Federal government under the Indian Removal Act; U.S. Army and state militias"
+      }
+    ],
+    "type": {
+      "primary": "forced-removal",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 4000,
+        "high": 4000,
+        "note": "Contemporary estimate by missionary doctor Elizur Butler; true total unknown"
+      },
+      "affected": {
+        "low": 15000,
+        "high": 16000,
+        "note": "Cherokee removed"
+      },
+      "notes": "About 3,500 Creek also died during their removal."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Congress passed the Indian Removal Act in 1830. In December 1835 U.S. officials signed the Treaty of New Echota with a small group of Cherokee who were not the nation's elected leaders; the Senate ratified it by one vote. Starting in May 1838, federal troops and state militias rounded Cherokee families into stockades and forced them west to Indian Territory. The last groups arrived by March 1839.",
+      "who_was_affected": "The Cherokee Nation, along with the Muscogee (Creek), Chickasaw, Choctaw and Seminole nations who were removed under the same policy.",
+      "what_the_records_show": "The Indian Removal Act and the Treaty of New Echota are federal records. More than 15,000 Cherokee signed protests against the treaty. Butler estimated more than 4,000 Cherokee died, nearly a fifth of the nation.",
+      "what_those_responsible_said": [
+        {
+          "date": "1830-12-06",
+          "speaker": "Andrew Jackson, President",
+          "quote": "It gives me pleasure to announce to Congress that the benevolent policy of the Government, steadily pursued for nearly thirty years, in relation to the removal of the Indians beyond the white settlements is approaching to a happy consummation.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Butler's estimate of about 4,000 is the most cited figure. The National Park Service notes no one knows the true number, and some historians argue deaths before and after the march push it higher.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "What Happened on the Trail of Tears?",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/articles/000/what-happened-on-the-trail-of-tears.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "President Andrew Jackson's Message to Congress 'On Indian Removal' (1830)",
+        "publisher": "National Archives",
+        "url": "https://www.archives.gov/milestone-documents/jacksons-message-to-congress-on-indian-removal",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Jackson quote: opening checked; full sentence wording from memory of the transcript. Verify exact wording."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Rebuilt to evidence standard v0.1 from the 2026 prototype entry"
+      }
+    ],
+    "id": "slavery-united-states",
+    "title": "Chattel Slavery in the United States",
+    "location": {
+      "name": "Southern United States (marker at Sullivan's Island, Charleston, a major arrival point)",
+      "country": "United States",
+      "lat": 32.76,
+      "lng": -79.84,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1619",
+      "end": "1865-12-06",
+      "display": "1619 to 1865"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Colonial and state governments, federal law (Fugitive Slave Acts), and enslavers"
+      }
+    ],
+    "type": {
+      "primary": "enslavement-forced-labor",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 388000,
+        "high": 388000,
+        "note": "Africans shipped directly to mainland North America; by 1860 nearly 4 million people were enslaved in the U.S."
+      },
+      "notes": "About 12.5 million people were shipped from Africa to the Americas overall, and about 10.7 million survived the crossing."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Enslaved Africans were brought to the English colonies from 1619. Slavery became legal and hereditary in every colony and was protected by the U.S. Constitution and federal law after independence. The enslaved population grew mainly by birth, reaching nearly 4 million by 1860. Slavery ended with the Thirteenth Amendment, ratified December 6, 1865.",
+      "who_was_affected": "Africans transported across the Atlantic and generations of their descendants born into slavery, who were denied freedom, wages, family security, education and legal personhood.",
+      "what_the_records_show": "The Trans-Atlantic Slave Trade Database records about 12.5 million people shipped from Africa, about 388,000 of them directly to mainland North America. U.S. census returns counted enslaved people as property of their enslavers. The Thirteenth Amendment is held by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "2008-07-29",
+          "speaker": "U.S. House of Representatives (H.Res. 194)",
+          "quote": "apologizes to African Americans on behalf of the people of the United States, for the wrongs committed against them and their ancestors who suffered under slavery and Jim Crow",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Reparations",
+          "positions": [
+            {
+              "view": "The 2008 House and 2009 Senate apologies were not followed by reparations, and the Senate version stated it could not be used to support claims against the United States. Whether and how to provide reparations remains an open public debate.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "How Many Slaves Landed in the U.S.? (Henry Louis Gates Jr., citing the Trans-Atlantic Slave Trade Database)",
+        "publisher": "PBS",
+        "url": "https://www.pbs.org/wnet/african-americans-many-rivers-to-cross/history/how-many-slaves-landed-in-",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "13th Amendment to the U.S. Constitution: Abolition of Slavery (1865)",
+        "publisher": "National Archives",
+        "url": "https://www.archives.gov/milestone-documents/13th-amendment",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Congressional Record, July 29, 2008: H.Res. 194",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/CREC-2008-07-29/html/CREC-2008-07-29-pt1-PgH7224.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Scope: this is the longest-running event on the map and may work better as an overview linked to specific events (e.g. the domestic slave trade, Fugitive Slave Act).",
+      "1860 census figure (nearly 4 million) needs a Census Bureau source added.",
+      "H.Res. 194 quote: opening verified; remainder from memory. Senate disclaimer claim refers to S.Con.Res. 26 (2009); add that source."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Rebuilt to evidence standard v0.1 from the 2026 prototype entry"
+      }
+    ],
+    "id": "hiroshima-nagasaki",
+    "title": "Atomic Bombings of Hiroshima and Nagasaki",
+    "location": {
+      "name": "Hiroshima, Japan (second site: Nagasaki, 32.77, 129.86)",
+      "country": "Japan",
+      "lat": 34.395,
+      "lng": 132.454,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1945-08-06",
+      "end": "1945-08-09",
+      "display": "August 6 and 9, 1945"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Army Air Forces, 509th Composite Group, on presidential authorization"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 150000,
+        "high": 246000,
+        "note": "Combined deaths within two to four months (RERF): Hiroshima 90,000 to 166,000; Nagasaki 60,000 to 80,000"
+      },
+      "affected": null,
+      "notes": "Survivors (hibakusha) faced long-term radiation illness and higher cancer rates."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On August 6, 1945, a U.S. B-29 dropped a uranium bomb on Hiroshima. Three days later a plutonium bomb was dropped on Nagasaki. Most of the dead were civilians. Japan announced its surrender on August 15.",
+      "who_was_affected": "Residents of both cities, including tens of thousands of children, Korean forced laborers, and Allied prisoners of war.",
+      "what_the_records_show": "The Radiation Effects Research Foundation, a joint U.S.-Japan body, estimates 90,000 to 166,000 deaths in Hiroshima and 60,000 to 80,000 in Nagasaki within two to four months. President Truman's statement of August 6 announced the bombing and threatened further attacks.",
+      "what_those_responsible_said": [
+        {
+          "date": "1945-08-06",
+          "speaker": "Harry S. Truman, President",
+          "quote": "Sixteen hours ago an American airplane dropped one bomb on Hiroshima and destroyed its usefulness to the enemy.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1945-08-06",
+          "speaker": "Harry S. Truman, President",
+          "quote": "If they do not now accept our terms they may expect a rain of ruin from the air, the like of which has never been seen on this earth.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Were the bombings necessary to end the war?",
+          "positions": [
+            {
+              "view": "U.S. leaders argued the bombings ended the war quickly and avoided an invasion with very high casualties.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The U.S. Strategic Bombing Survey concluded in 1946 that Japan would very likely have surrendered before the end of 1945 even without the atomic bombs, Soviet entry into the war, or an invasion.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "Was it a war crime?",
+          "positions": [
+            {
+              "view": "No court has ruled on the bombings under international law. Many scholars and legal experts argue deliberately targeting cities violated the laws of war; others hold it was lawful under the rules of 1945.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Frequently Asked Questions",
+        "publisher": "Radiation Effects Research Foundation",
+        "url": "https://www.rerf.or.jp/en/faq/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Statement by the President Announcing the Use of the A-Bomb at Hiroshima (press release text)",
+        "publisher": "Teaching American History (transcription)",
+        "url": "https://teachingamericanhistory.org/document/press-release-alerting-the-nation-about-the-atomic-bomb/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "United States Strategic Bombing Survey: Summary Report (Pacific War), 1946",
+        "publisher": "HyperWar (transcription)",
+        "url": "https://www.ibiblio.org/hyperwar/AAF/USSBS/PTO-Summary",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Type 'war-crime' is itself disputed; consider primary type 'war-crime' with evidence strength note, or a neutral primary type. Decision for Joshua.",
+      "Replace Truman transcription with the Truman Library primary copy.",
+      "USSBS conclusion paraphrased; locate exact sentence in the report.",
+      "Second source needed for the war-crime dispute positions (currently pointed at USSBS, which does not address legality)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Rebuilt to evidence standard v0.1 from the 2026 prototype entry"
+      }
+    ],
+    "id": "my-lai-massacre",
+    "title": "My Lai Massacre",
+    "location": {
+      "name": "Sơn Mỹ village, Quảng Ngãi Province, South Vietnam",
+      "country": "Vietnam",
+      "lat": 15.178,
+      "lng": 108.869,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1968-03-16",
+      "end": "1968-03-16",
+      "display": "March 16, 1968"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Charlie Company, 1st Battalion, 20th Infantry, 11th Brigade, Americal Division"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 347,
+        "high": 504,
+        "note": "Army CID estimate 347 for My Lai 4; Vietnamese memorial lists 504 for Son My village"
+      },
+      "affected": null,
+      "notes": "The Peers inquiry found 'at least 175-200' killed based on U.S. testimony alone."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "U.S. soldiers entered the hamlets of Sơn Mỹ expecting to fight a Viet Cong battalion and met no resistance. Over several hours they killed unarmed men, women, children and elderly people, committed rapes, and burned homes. A helicopter crew led by Warrant Officer Hugh Thompson intervened to stop some killings. Commanders covered up the massacre until a soldier's letters and reporting by Seymour Hersh exposed it in 1969.",
+      "who_was_affected": "Villagers of Sơn Mỹ, almost all non-combatants.",
+      "what_the_records_show": "The Army's Peers inquiry found murder, rape and destruction of property, and concluded that 'efforts were made at every level of command from company to division to withhold and suppress information.' The Army charged 25 officers and enlisted men; only Lt. William Calley was convicted, of 22 counts of premeditated murder in 1971. His life sentence was reduced, and he served about three and a half years, mostly under house arrest.",
+      "what_those_responsible_said": [
+        {
+          "date": "2009-08-19",
+          "speaker": "William Calley, former platoon leader",
+          "quote": "There is not a day that goes by that I do not feel remorse for what happened that day in My Lai.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "Army investigators estimated 347; the Vietnamese memorial lists 504 names.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Was justice done?",
+          "positions": [
+            {
+              "view": "Calley said he followed orders from his company commander, Capt. Ernest Medina, who was acquitted. Critics argue blame was placed on one junior officer while commanders escaped accountability.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Peers Report summary (Department of the Army review of the preliminary investigations into the My Lai incident)",
+        "publisher": "Digital History, University of Houston (excerpt)",
+        "url": "https://www.digitalhistory.uh.edu/active_learning/explorations/vietnam/peers_report.cfm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "William Calley Jr. and the My Lai Massacre",
+        "publisher": "New Georgia Encyclopedia",
+        "url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/william-calley-jr-and-my-lai-massacre",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "William Calley makes first public apology for My Lai",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/sections/thetwo-way/2009/08/william_calley_makes_first_pub.html",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Replace s1 with the Library of Congress copy of the Peers Report volumes.",
+      "Confirm Calley apology date (Aug 19, 2009) and the 504-name memorial figure with a source."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Rebuilt to evidence standard v0.1 from the 2026 prototype entry"
+      }
+    ],
+    "id": "japanese-american-incarceration",
+    "title": "Incarceration of Japanese Americans",
+    "location": {
+      "name": "West Coast exclusion zone (marker at Manzanar, California)",
+      "country": "United States",
+      "lat": 36.728,
+      "lng": -118.154,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1942-02-19",
+      "end": "1946-03",
+      "display": "1942 to 1946"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "President Franklin D. Roosevelt (Executive Order 9066); Western Defense Command; War Relocation Authority"
+      }
+    ],
+    "type": {
+      "primary": "forced-removal",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 120000,
+        "high": 120000,
+        "note": "People of Japanese ancestry removed, about two thirds U.S. citizens"
+      },
+      "notes": "Aleuts from Alaska were also removed and held in separate camps."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Executive Order 9066, signed February 19, 1942, let the military exclude people from the West Coast. About 120,000 people of Japanese ancestry were forced from their homes, first into temporary assembly centers and then into ten War Relocation Authority camps, without charges or individual hearings.",
+      "who_was_affected": "Japanese American citizens and Japanese immigrants who were barred by law from naturalizing, including children and the elderly. Many lost homes, farms and businesses.",
+      "what_the_records_show": "The congressional Commission on Wartime Relocation and Internment of Civilians found in 1983 that the order 'was not justified by military necessity' and that its causes were 'race prejudice, war hysteria and a failure of political leadership.' The Civil Liberties Act of 1988 adopted that finding, apologized on behalf of the nation, and paid $20,000 to each surviving person.",
+      "what_those_responsible_said": [
+        {
+          "date": "1988-08-10",
+          "speaker": "U.S. Congress (Civil Liberties Act of 1988, Public Law 100-383)",
+          "quote": "motivated largely by racial prejudice, wartime hysteria, and a failure of political leadership",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was there a security justification?",
+          "positions": [
+            {
+              "view": "At the time, the government argued military necessity, and the Supreme Court upheld the exclusion in Korematsu v. United States (1944). The commission later found no documented espionage or sabotage, and the Supreme Court said in 2018 that Korematsu 'was gravely wrong the day it was decided.'",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Personal Justice Denied: Summary (Commission on Wartime Relocation and Internment of Civilians, 1982)",
+        "publisher": "National Archives",
+        "url": "https://www.archives.gov/files/research/japanese-americans/justice-denied/summary.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Civil Liberties Act of 1988, 102 Stat. 903",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/STATUTE-102/pdf/STATUTE-102-Pg903.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add Trump v. Hawaii (2018) as a source for the Korematsu quote.",
+      "Title uses 'incarceration', the term preferred by Japanese American community organizations; the prototype said 'internment'."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Rebuilt to evidence standard v0.1 from the 2026 prototype entry"
+      }
+    ],
+    "id": "tulsa-race-massacre",
+    "title": "Tulsa Race Massacre",
+    "location": {
+      "name": "Greenwood District, Tulsa, Oklahoma",
+      "country": "United States",
+      "lat": 36.159,
+      "lng": -95.986,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1921-05-31",
+      "end": "1921-06-01",
+      "display": "May 31 to June 1, 1921"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "White Tulsans, including men deputized by city police; Tulsa officials; Oklahoma National Guard units (mass detentions)"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 100,
+        "high": 300,
+        "note": "2001 Oklahoma Commission estimate; only 38 victims individually identified"
+      },
+      "affected": null,
+      "notes": "About 1,256 homes burned across roughly 35 city blocks; nearly all Greenwood residents detained."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After a Black teenager was arrested on a disputed assault claim, a confrontation at the courthouse turned into an armed attack on Greenwood, Tulsa's prosperous Black district. Thousands of white residents, many deputized by police, looted and burned the neighborhood. National Guard units detained nearly all Greenwood residents.",
+      "who_was_affected": "Black residents of Greenwood. Damage claims of over $4 million were filed and denied; the city later approved claims from white residents for guns taken during the violence.",
+      "what_the_records_show": "The Oklahoma Commission found in 2001 that officials deputized white men, some of whom took part in the violence, and supplied firearms, and that 'not one of these criminal acts was then or ever has been prosecuted or punished by government at any level.' A 2025 Justice Department review called it 'a coordinated, military-style attack on Greenwood' and found no living perpetrators to prosecute.",
+      "what_those_responsible_said": [
+        {
+          "date": "1921-06",
+          "speaker": "Tulsa County grand jury (as headlined in the press)",
+          "quote": "Grand Jury Blames Negroes for Race Rioting; Whites Clearly Exonerated",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "Contemporary reports gave 36 to 85 deaths. The 2001 Commission estimated 100 to 300. Excavations of possible mass graves, begun in 2020, continue.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Is it a genocide?",
+          "positions": [
+            {
+              "view": "The prototype tagged this event as genocide. Neither the Commission nor the Justice Department used that term; both describe a massacre. It is listed here as a massacre.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Tulsa Race Riot: A Report by the Oklahoma Commission to Study the Tulsa Race Riot of 1921 (2001)",
+        "publisher": "Oklahoma Historical Society",
+        "url": "https://www.okhistory.org/research/forms/freport.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Justice Department Announces Results of Review and Evaluation of the Tulsa Race Massacre (January 10, 2025)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/opa/pr/justice-department-announces-results-review-and-evaluation-tulsa-race-massacre",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Appendix A: Tulsa Race Massacre Sources (DOJ report)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/crt/media/1383761/dl",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Grand jury quote is a newspaper headline listed in the DOJ appendix; find the original grand jury report text.",
+      "Responsible 'party' for a local massacre: decide whether the filter field should allow 'state/local government' separately from 'United States'.",
+      "'36 to 85' contemporary range needs a specific source."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Rebuilt to evidence standard v0.1 from the 2026 prototype entry"
+      }
+    ],
+    "id": "abu-ghraib",
+    "title": "Abu Ghraib Prisoner Abuse",
+    "location": {
+      "name": "Abu Ghraib prison (Baghdad Central Confinement Facility), Iraq",
+      "country": "Iraq",
+      "lat": 33.292,
+      "lng": 44.066,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2003-10",
+      "end": "2003-12",
+      "display": "October to December 2003"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "372nd Military Police Company, 800th MP Brigade; military intelligence personnel and contractors"
+      }
+    ],
+    "type": {
+      "primary": "torture-detention",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Exact number of detainees abused is not established in the reports reviewed."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "U.S. soldiers at Abu Ghraib prison beat detainees, kept them naked, forced them into sexually humiliating poses, threatened them with dogs, and photographed the abuse. The photos became public in April 2004.",
+      "who_was_affected": "Iraqi detainees held at the prison, many of whom were never charged with any crime.",
+      "what_the_records_show": "The Army's own investigation by Maj. Gen. Antonio Taguba, submitted March 2004, found 'numerous incidents of sadistic, blatant, and wanton criminal abuses' by military police. The Fay-Jones investigation (August 2004) found military intelligence personnel were also involved, and that stripping detainees was a technique imported from elsewhere. Specialist Charles Graner received a ten-year sentence in January 2005; other low-ranking soldiers were also convicted.",
+      "what_those_responsible_said": [
+        {
+          "date": "2004-05-07",
+          "speaker": "Donald Rumsfeld, Secretary of Defense",
+          "quote": "These events occurred on my watch. As secretary of Defense, I am accountable for them. I take full responsibility.",
+          "source_id": "s3"
+        },
+        {
+          "date": "2004-05-07",
+          "speaker": "Donald Rumsfeld, Secretary of Defense",
+          "quote": "To those Iraqis who were mistreated by members of the U.S. armed forces, I offer my deepest apology.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was it a few bad soldiers or policy?",
+          "positions": [
+            {
+              "view": "Officials initially described the abuse as the work of a small group on the night shift. The Fay-Jones report found interrogation techniques were imported from other theaters, and later investigations linked them to policy decisions made higher up.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Article 15-6 Investigation of the 800th Military Police Brigade (Taguba Report)",
+        "publisher": "University of Minnesota Human Rights Library",
+        "url": "https://hrlibrary.law.umn.edu/OathBetrayed/Taguba-Report.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "AR 15-6 Investigation of the Abu Ghraib Detention Facility and 205th Military Intelligence Brigade (Fay-Jones Report)",
+        "publisher": "University of Minnesota Human Rights Library",
+        "url": "https://hrlibrary.law.umn.edu/OathBetrayed/Fay-Jones%20Report.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Rumsfeld testimony to the Senate Armed Services Committee, May 7, 2004",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/military-jan-june04-rumsfeld_05-07",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add the Senate hearing record (govinfo CHRG-108shrg96600) as the Tier 1 source for the Rumsfeld quotes.",
+      "Add a source for the number of soldiers convicted (commonly cited as 11).",
+      "'Later investigations linked them to policy' needs a source, e.g. the 2008 Senate Armed Services Committee detainee report."
+    ]
+  }
+]

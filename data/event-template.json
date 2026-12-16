@@ -1,0 +1,25 @@
+{
+  "id": "my-lai-massacre",
+  "title": "My Lai Massacre",
+  "status": "draft",
+  "location": { "name": "Sơn Mỹ, Quảng Ngãi Province, South Vietnam", "country": "Vietnam", "lat": 15.178, "lng": 108.869, "precision": "exact" },
+  "date": { "start": "1968-03-16", "end": "1968-03-16", "display": "March 16, 1968" },
+  "responsible": [ { "party": "United States", "unit": "Charlie Company, 1st Battalion, 20th Infantry Regiment" } ],
+  "type": { "primary": "massacre", "secondary": ["war-crime"] },
+  "scale": { "killed": { "low": 347, "high": 504 }, "affected": null, "notes": "" },
+  "evidence_strength": "established",
+  "content_warning": true,
+  "sections": {
+    "what_happened": "",
+    "who_was_affected": "",
+    "what_the_records_show": "",
+    "what_those_responsible_said": [ { "date": "", "speaker": "", "quote": "", "source_id": "" } ],
+    "what_is_disputed": [ { "question": "", "positions": [ { "view": "", "source_id": "" } ] } ]
+  },
+  "sources": [
+    { "id": "s1", "tier": 1, "title": "", "publisher": "", "url": "", "archived_url": "", "checked": "2026-12-16" }
+  ],
+  "related": [],
+  "last_checked": "2026-12-16",
+  "changelog": [ { "date": "2026-12-16", "change": "Created" } ]
+}
