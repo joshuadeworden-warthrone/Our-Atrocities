@@ -1061,17 +1061,17 @@
       "killed": {
         "low": 1000000,
         "high": 2000000,
-        "note": "Civilian deaths. 'At least 1 million' is the common low estimate and 'probably exceeded 2 million' is also widely cited (World Peace Foundation, Mass Atrocity Endings, citing Goldstein and Maihafer 2000; Halliday and Cumings 1988)."
+        "note": "Civilian deaths. 'At least 1 million' is the common low estimate and 'probably exceeded 2 million' is also widely cited (World Peace Foundation, citing Goldstein and Maihafer 2000; Halliday and Cumings 1988)."
       },
       "affected": null,
-      "notes": "Military deaths are additional. About 2,700 U.S. prisoners of war died in captivity."
+      "notes": "Military deaths are additional: 36,576 Americans died in Korea (National Archives). About 2,700 U.S. prisoners of war died in captivity. South Korea's truth commission confirmed at least 5,291 civilians killed by U.S. forces, including 3,607 in air raids before September 28, 1950."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "North Korea invaded South Korea on June 25, 1950. U.S.-led UN forces and later Chinese forces joined the war, which ended in an armistice on July 27, 1953. All sides killed civilians and prisoners. In the summer of 1950, South Korean police and army units executed political prisoners and members of the National Guidance League (Bodo League), a government 're-education' roll of suspected leftists, fearing they would join the North. In late July 1950, U.S. soldiers fired on refugees at No Gun Ri. U.S. air attacks also struck refugee groups elsewhere. North Korean forces killed prisoners and civilians, including American prisoners at Hill 303 and civilians and prisoners at Taejon.",
-      "who_was_affected": "Korean civilians in both North and South, suspected leftists in the South, suspected collaborators in areas the North occupied, refugees, and prisoners of war from all sides.",
-      "what_the_records_show": "South Korea's Truth and Reconciliation Commission confirmed 4,934 executions of National Guidance League members by South Korean police and army, and said the true total was far higher; historians cited by the Associated Press estimate up to 200,000 political detainees were killed in mid-1950. A 2001 U.S. Army review acknowledged that U.S. soldiers killed or injured refugees at No Gun Ri but said it found no proof they were ordered to fire. A 1954 U.S. Senate subcommittee report, 'Korean War Atrocities', documented killings of American prisoners by North Korean and Chinese forces, including at Hill 303 (about 45 prisoners, four survived) and Taejon.",
+      "what_happened": "North Korean forces invaded South Korea on June 25, 1950. The UN Security Council, with the Soviet Union absent, called the attack 'a breach of the peace', and U.S.-led UN forces joined the war. After the Inchon landing in September 1950, UN forces pushed toward the Chinese border, and China entered the war in October. The front then settled near the 38th parallel, and fighting went on for two more years while the two sides argued over whether prisoners could refuse to go home. The armistice was signed at Panmunjom on July 27, 1953. No peace treaty has been signed.\n\nAll sides killed civilians and prisoners. In the summer of 1950, as they retreated, South Korean police and army units executed political prisoners and tens of thousands of members of the National Guidance League (Bodo League), a government roll of suspected leftists. North Korean forces killed prisoners and civilians as they advanced and retreated, including American prisoners at Hill 303 and civilians and prisoners at Taejon. U.S. soldiers fired on refugees at No Gun Ri in late July 1950, and U.S. air attacks struck refugee columns. The U.S. air war over the North dropped 386,037 tons of bombs and 32,357 tons of napalm, destroying most of its towns and cities.",
+      "who_was_affected": "Korean civilians in both North and South: refugees caught between the lines, suspected leftists executed in the South, suspected collaborators killed in areas the North occupied, and people under bombing in the North. Prisoners of war on all sides died in large numbers; about 2,700 U.S. prisoners died in captivity, roughly 40 percent of those captured.",
+      "what_the_records_show": "South Korea's Truth and Reconciliation Commission (2005-2010) confirmed 4,934 executions of National Guidance League members by South Korean police and army and said the true number was far higher; historians cited by the Associated Press estimate up to 200,000 political detainees were killed in mid-1950. The same commission found that U.S. forces killed at least 5,291 civilians, 3,607 of them in 90 aerial bombing incidents before September 28, 1950, and that U.S. forces 'didn't properly protect civilians.'\n\nThe U.S. Army's 2001 No Gun Ri Review acknowledged that U.S. soldiers killed or injured an unconfirmed number of refugees and said it found no proof that troops were ordered to fire. In 2007 the AP reported a July 26, 1950 letter from U.S. Ambassador John Muccio saying refugees approaching U.S. lines 'will receive warning shots, and if they then persist in advancing they will be shot.' The Army review had not disclosed it.\n\nA 1954 U.S. Senate subcommittee report, 'Korean War Atrocities', documented killings of American prisoners by North Korean and Chinese forces, including at Hill 303, where about 45 prisoners were shot and four survived, and at Taejon, where about 60 American prisoners and between 5,000 and 7,000 South Korean civilians and soldiers were killed.",
       "what_those_responsible_said": [
         {
           "date": "2001-01-11",
@@ -1080,10 +1080,28 @@
           "source_id": "s1"
         },
         {
+          "date": "2001-01-11",
+          "speaker": "William Cohen, U.S. Secretary of Defense",
+          "quote": "the United States will erect a memorial in the vicinity of No Gun Ri",
+          "source_id": "s9"
+        },
+        {
+          "date": "1950-07-26",
+          "speaker": "John J. Muccio, U.S. Ambassador to South Korea, letter to the State Department (reported by AP, 2007)",
+          "quote": "will receive warning shots, and if they then persist in advancing they will be shot",
+          "source_id": "s10"
+        },
+        {
           "date": "2009-11-26",
           "speaker": "Park Young-il, South Korea's Truth and Reconciliation Commission",
           "quote": "We have confirmed the deaths of 4,934 members of the National Guidance League (NGL), or Bodoyeonmang.",
           "source_id": "s3"
+        },
+        {
+          "date": "1953-05-02",
+          "speaker": "Soviet Council of Ministers resolution, on North Korean and Chinese germ-warfare charges against the U.S. (as cited by Leitenberg)",
+          "quote": "fictitious",
+          "source_id": "s12"
         }
       ],
       "what_is_disputed": [
@@ -1091,12 +1109,12 @@
           "question": "How many people were killed at No Gun Ri, and were troops ordered to fire?",
           "positions": [
             {
-              "view": "The 2001 U.S. review put deaths at no more than 100, possibly 50, and found no proof of an order to fire.",
+              "view": "The 2001 U.S. review could not fix a number, believed it was below the 248 South Korean investigators claimed, described the firing as meant to control refugees' movement, and found no definitive evidence of orders.",
               "source_id": "s2"
             },
             {
-              "view": "South Korean investigators said up to 250 were killed; survivors estimate about 400. AP reporting cited documents and veterans saying troops were told to shoot.",
-              "source_id": "s4"
+              "view": "Survivors estimate about 400 dead. AP reporting found the Muccio letter describing a policy of shooting refugees who approached U.S. lines, which the Army review did not disclose; the Pentagon said it described a proposed, not approved, policy.",
+              "source_id": "s10"
             }
           ]
         },
@@ -1110,11 +1128,24 @@
           ]
         },
         {
-          "question": "Were U.S. air attacks on refugees unlawful?",
+          "question": "Were U.S. air attacks on refugees and civilians unlawful?",
           "positions": [
             {
-              "view": "The Truth and Reconciliation Commission's later, final decisions found no serious U.S. wrongdoing in remaining cases and recommended no compensation; an earlier commission leadership had recommended Seoul seek U.S. compensation.",
+              "view": "The commission's earlier leadership documented thousands of civilian deaths from U.S. attacks and recommended Seoul seek U.S. compensation.",
+              "source_id": "s11"
+            },
+            {
+              "view": "Its later, final decisions found no serious U.S. wrongdoing in remaining cases and recommended no compensation.",
               "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "Did the United States use germ warfare?",
+          "positions": [
+            {
+              "view": "China and North Korea accused the U.S. of biological warfare in 1952. Soviet documents released in 1998 show Soviet leaders called the accusations 'fictitious' in 1953, and historian Milton Leitenberg concludes they were 'false, a grand piece of political theater'.",
+              "source_id": "s12"
             }
           ]
         }
@@ -1134,7 +1165,7 @@
       {
         "id": "s2",
         "tier": 2,
-        "title": "No Gun Ri report (January 11, 2001)",
+        "title": "No Gun Ri report (January 11, 2001), plus the Army review's findings as summarized in Maj. Ryoo, School of Advanced Military Studies monograph (2001, DTIC ADA394412)",
         "publisher": "PBS NewsHour",
         "url": "https://www.pbs.org/newshour/nation/media-jan-june01-nogunri_01-11",
         "archived_url": "",
@@ -1190,6 +1221,76 @@
         "archived_url": "",
         "checked": "2026-12-16",
         "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Secretary of Defense William Cohen statement on No Gun Ri (January 11, 2001)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/media-jan-june01-cohen_01-11",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Report: Korean War-era massacre was policy (Charles J. Hanley and Martha Mendoza, AP, April 14, 2007)",
+        "publisher": "CBS News (AP)",
+        "url": "https://www.cbsnews.com/news/report-korean-war-era-massacre-was-policy",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "5,000 civilians killed by US during Korean War (Kim Rahn, January 4, 2011)",
+        "publisher": "The Korea Times",
+        "url": "https://www.koreatimes.co.kr/southkorea/20110104/5000-civilians-killed-by-us-during-korean-war",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "China's False Allegations of the Use of Biological Weapons by the United States during the Korean War (Milton Leitenberg, CWIHP Working Paper #78, March 2016)",
+        "publisher": "Wilson Center",
+        "url": "https://www.wilsoncenter.org/publication/chinas-false-allegations-the-use-biological-weapons-the-united-states-during-the-korean",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s13",
+        "tier": 1,
+        "title": "Resolution Adopted by the United Nations Security Council, June 25, 1950 (Foreign Relations of the United States, 1950, Vol. VII)",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1950v07/d84",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "Bombing Civilians: An American Tradition (Marilyn B. Young, April 15, 2009)",
+        "publisher": "The Asia-Pacific Journal: Japan Focus",
+        "url": "https://apjjf.org/?p=26238",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s15",
+        "tier": 1,
+        "title": "Armistice Agreement for the Restoration of the South Korean State (1953)",
+        "publisher": "U.S. National Archives, Milestone Documents",
+        "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
       }
     ],
     "related": [
@@ -1200,15 +1301,74 @@
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 1)"
+      },
+      {
+        "date": "2026-12-16",
+        "change": "Deepened: timeline, Muccio letter, U.S. bombing figures, truth commission findings on U.S. killings, germ-warfare dispute, armistice, questions to consider"
       }
     ],
     "review_notes": [
-      "Add the U.S. Army Inspector General 'No Gun Ri Review' (2001) itself as a Tier 1 source.",
-      "Add the full 1954 Senate report from the Library of Congress instead of the Iowa excerpts.",
-      "Fix the 'what the records show' line on Taejon: Senate excerpts say about 60 U.S. prisoners shot and 5,000 to 7,000 civilians and ROK soldiers killed; add once the full report is checked.",
-      "No Gun Ri, Bodo League and Taejon could each become their own event linked here.",
-      "Pre-war Jeju killings (1948-49) belong in a separate event, not this one.",
-      "Related ids no-gun-ri-massacre come from PR 3 (US massacres and conquests); merge that PR too."
+      "Add the Army's No Gun Ri Review itself (2001) as Tier 1; DTIC copy not found, only a secondary summary (s2).",
+      "Add the full 1954 Senate report from the Library of Congress (s5 is excerpts); the LOC page did not load from the research container.",
+      "Dates for Hill 303 (Aug 17, 1950) are from general knowledge; confirm against s5's full text.",
+      "The Muccio letter is dated by AP as the day the No Gun Ri shootings began; confirm July 26, 1950 against the National Archives copy.",
+      "North Korean and Chinese official statements are missing; add North Korea's position on the war's start and on prisoner treatment if a reliable source is found.",
+      "Jeju (1948-49) is before the war; it belongs in a separate event.",
+      "New fields 'timeline' and 'questions_to_consider' need UI support (site thread notified).",
+      "Related id no-gun-ri-massacre comes from PR 3."
+    ],
+    "timeline": [
+      {
+        "date": "1950-06-25",
+        "event": "North Korean forces invade South Korea; UN Security Council calls it 'a breach of the peace'.",
+        "source_id": "s13"
+      },
+      {
+        "date": "1950-07",
+        "event": "South Korean police and army execute political prisoners and Bodo League members as they retreat.",
+        "source_id": "s3"
+      },
+      {
+        "date": "1950-07-26",
+        "event": "U.S. troops fire on refugees at No Gun Ri; Ambassador Muccio's letter describes a policy of shooting approaching refugees.",
+        "source_id": "s10"
+      },
+      {
+        "date": "1950-08-17",
+        "event": "North Korean troops shoot captured American soldiers at Hill 303.",
+        "source_id": "s5"
+      },
+      {
+        "date": "1950-09-28",
+        "event": "UN forces retake Seoul; North Korean forces kill prisoners and civilians at Taejon and elsewhere as they retreat.",
+        "source_id": "s5"
+      },
+      {
+        "date": "1950-11",
+        "event": "U.S. bombers drop 3,300 tons of napalm on North Korean cities and towns in one month.",
+        "source_id": "s14"
+      },
+      {
+        "date": "1953-07-27",
+        "event": "Armistice signed at Panmunjom; prisoners who refuse to return home go to a neutral commission.",
+        "source_id": "s15"
+      },
+      {
+        "date": "2001-01-11",
+        "event": "U.S. Army releases the No Gun Ri Review; President Clinton expresses regret.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2009-11-26",
+        "event": "South Korea's truth commission confirms 4,934 Bodo League executions.",
+        "source_id": "s3"
+      }
+    ],
+    "questions_to_consider": [
+      "The U.S. Army and South Korean investigators read the same events at No Gun Ri differently. What evidence would you want to see to decide who is right?",
+      "Why might the killings of South Koreans by their own government have stayed hidden until the 2000s?",
+      "The germ-warfare accusation was later shown to be fabricated. How can you tell an accusation from a war's propaganda apart from a documented crime?",
+      "The war has never formally ended. How does that affect who investigates its crimes, and who apologizes?"
     ]
   },
   {
