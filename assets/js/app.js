@@ -66,6 +66,9 @@
     if (state.color === 'party') return partyColor[parties(e)[0]] || '#ffffff';
     return (typeInfo[e.type.primary] || {}).color || '#ffffff';
   }
+  function countries(e) {
+    return String((e.location && e.location.country) || '').split(/\s*;\s*/).filter(Boolean);
+  }
   function parties(e) { return (e.responsible || []).map(function (r) { return r.party; }); }
 
   /* ---------- URL state ---------- */
@@ -116,7 +119,7 @@
     if (state.from != null && endYear(e) != null && endYear(e) < state.from) return false;
     if (state.to != null && startYear(e) != null && startYear(e) > state.to) return false;
     if (state.party && parties(e).indexOf(state.party) === -1) return false;
-    if (state.country && (e.location && e.location.country) !== state.country) return false;
+    if (state.country && countries(e).indexOf(state.country) === -1) return false;
     if (state.killed && killedHigh(e) < state.killed) return false;
     if (state.evidence.length && state.evidence.indexOf(e.evidence_strength) === -1) return false;
     return true;
@@ -168,7 +171,7 @@
     buildChecks($('f-evidence'), EVIDENCE, 'evidence', false);
 
     var ps = {}, cs = {};
-    events.forEach(function (e) { parties(e).forEach(function (p) { ps[p] = 1; }); cs[e.location.country] = 1; });
+    events.forEach(function (e) { parties(e).forEach(function (p) { ps[p] = 1; }); countries(e).forEach(function (c) { cs[c] = 1; }); });
     fillSelect($('f-party'), Object.keys(ps));
     var partyCount = {};
     events.forEach(function (e) { parties(e).forEach(function (p) { partyCount[p] = (partyCount[p] || 0) + 1; }); });
