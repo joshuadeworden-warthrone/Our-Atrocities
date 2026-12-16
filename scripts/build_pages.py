@@ -58,6 +58,23 @@ def event_page(ev):
         b.append("<h2>What is disputed</h2>")
         for d in disp:
             b.append(f"<p><b>{e_(d['question'])}</b></p><ul>" + "".join(f"<li>{e_(p['view'])}{ref(ev, p.get('source_id'))}</li>" for p in d.get("positions", [])) + "</ul>")
+    strength = ev.get("evidence_strength")
+    if strength == "disproven":
+        b.insert(2, "<p class='banner'><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim.</p>")
+    elif strength == "unproven":
+        b.insert(2, "<p class='banner'><b>Theory, not established fact.</b> The record does not settle the core claim either way.</p>")
+    th = ev.get("theory") or {}
+    def item(x):
+        if isinstance(x, str): return f"<li>{e_(x)}</li>"
+        ids = x.get("sources_for") or ([x["source_id"]] if x.get("source_id") else [])
+        return f"<li>{e_(x.get('text') or x.get('claim') or '')}{''.join(ref(ev, i) for i in ids)}</li>"
+    if th.get("claim"):
+        b.append(f"<h2>The claim</h2><p>{e_(th['claim'])}</p>")
+        if th.get("what_is_supported"): b.append("<h2>What the record supports</h2><ul>" + "".join(item(x) for x in th["what_is_supported"]) + "</ul>")
+        if th.get("what_is_not_supported"): b.append("<h2>What the record does not support</h2><ul>" + "".join(item(x) for x in th["what_is_not_supported"]) + "</ul>")
+    dc = [d for d in ev.get("declassified", []) if d.get("what")]
+    if dc:
+        b.append("<h2>How it came to light</h2><ol>" + "".join(f"<li><b>{e_(d.get('date'))}</b> {e_(d['what'])}{ref(ev, d.get('source_id'))}</li>" for d in dc) + "</ol>")
     tl = [t for t in ev.get("timeline", []) if t.get("event")]
     if tl:
         b.append("<h2>Key dates</h2><ol>" + "".join(f"<li><b>{e_(t.get('date'))}</b> {e_(t['event'])}{ref(ev, t.get('source_id'))}</li>" for t in tl) + "</ol>")
