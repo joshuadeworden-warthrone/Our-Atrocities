@@ -2607,5 +2607,430 @@
       "Add the Axum massacre (Nov 2020) as a linked event.",
       "Non-state party (TPLF): check against evidence standard rule 1.2; TPLF was Tigray's regional government at the start."
     ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 5, US wars)"
+      }
+    ],
+    "id": "american-revolutionary-war",
+    "title": "American Revolutionary War",
+    "location": {
+      "name": "Thirteen Colonies (marker at Wallabout Bay, Brooklyn, site of the British prison ships)",
+      "country": "United States",
+      "lat": 40.7,
+      "lng": -73.97,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1775-04-19",
+      "end": "1783-09-03",
+      "display": "1775 to 1783"
+    },
+    "responsible": [
+      {
+        "party": "Great Britain",
+        "unit": "British Army and Royal Navy (prison ships)"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 11500,
+        "high": 11500,
+        "note": "'More than 11,500' American prisoners died on British prison ships (National Park Service). Separately, 4,435 American battle deaths (U.S. Veterans Affairs)."
+      },
+      "affected": null,
+      "notes": "British, Loyalist and Native American deaths are not yet sourced."
+    },
+    "sections": {
+      "what_happened": "The war between Great Britain and its rebelling American colonies began at Lexington and Concord on April 19, 1775 and ended with the Treaty of Paris on September 3, 1783. From 1776, the British held captured American soldiers and sailors on decommissioned ships, most notably in Wallabout Bay off Brooklyn, New York. Prisoners died there in large numbers from disease, starvation and overcrowding.",
+      "who_was_affected": "American prisoners of war, mostly sailors and privateers, held on British prison ships such as HMS Jersey. More died in captivity than in battle.",
+      "what_the_records_show": "The National Park Service states that more than 11,500 prisoners died on the prison ships, where 'squalor, deprivation, and overcrowding made survival unlikely.' U.S. Veterans Affairs records 4,435 American battle deaths in the whole war.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Prison Ship Martyrs",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/articles/000/prison-ship-martyrs.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "America's Wars (fact sheet)",
+        "publisher": "U.S. Department of Veterans Affairs",
+        "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source for the prison ships (for example contemporary British or Continental Congress records on prisoner exchange).",
+      "Abuses by American forces are missing: persecution of Loyalists, and the 1779 Sullivan expedition's destruction of Haudenosaunee towns. Add with sources (Gnadenhutten 1782 is covered by the massacres thread).",
+      "Add 'what those responsible said' for both sides."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 5, US wars)"
+      }
+    ],
+    "id": "war-of-1812",
+    "title": "War of 1812",
+    "location": {
+      "name": "U.S.–Canada borderlands and Chesapeake (marker at River Raisin, Monroe, Michigan)",
+      "country": "United States",
+      "lat": 41.91,
+      "lng": -83.38,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1812-06-18",
+      "end": "1815-02-17",
+      "display": "1812 to 1815"
+    },
+    "responsible": [
+      {
+        "party": "Great Britain",
+        "unit": "British forces and allied Native nations"
+      },
+      {
+        "party": "United States",
+        "unit": "U.S. Army and militias"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 2260,
+        "high": 2260,
+        "note": "U.S. battle deaths only (U.S. Veterans Affairs). British, Canadian and Native deaths not yet sourced."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "sections": {
+      "what_happened": "The United States declared war on Great Britain on June 18, 1812, over British trade restrictions, the impressment of American sailors, and British support for Native nations resisting U.S. expansion. Fighting took place along the Canadian border, on the Great Lakes, in the Chesapeake and on the Gulf Coast. After the Battle of Frenchtown on the River Raisin in January 1813, Native warriors allied with Britain killed at least 60 wounded American prisoners whom the British had left behind. The war ended with the Treaty of Ghent, which took effect in February 1815.",
+      "who_was_affected": "Soldiers and militia on all sides, wounded prisoners, civilians in border towns, and Native nations whose lands were at stake.",
+      "what_the_records_show": "The National Park Service records that at Frenchtown, Native warriors 'killed at least 60 of the remaining soldiers', as well as some French townspeople, and burned houses used as hospitals. 'Remember the Raisin!' became an American rallying cry. U.S. Veterans Affairs records 2,260 U.S. battle deaths.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Michigan: River Raisin National Battlefield Park",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/articles/riverraisin.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "America's Wars (fact sheet)",
+        "publisher": "U.S. Department of Veterans Affairs",
+        "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Thin entry: needs Tier 1 sources and both sides' conduct (U.S. burning of York/Toronto and Newark 1813; British burning of Washington 1814; raids in the Chesapeake).",
+      "The Creek War (1813-14) and the conquest of Native lands belong with the massacres and conquests thread; link when those ids exist.",
+      "Consider evidence strength 'well-documented' vs 'established' once Tier 1 records are added."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [
+      "slavery-united-states"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 5, US wars)"
+      }
+    ],
+    "id": "american-civil-war",
+    "title": "American Civil War",
+    "location": {
+      "name": "United States (marker at Andersonville, Georgia)",
+      "country": "United States",
+      "lat": 32.19,
+      "lng": -84.13,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1861-04-12",
+      "end": "1865-05",
+      "display": "1861 to 1865"
+    },
+    "responsible": [
+      {
+        "party": "Confederate States",
+        "unit": "Confederate Army and prison authorities"
+      },
+      {
+        "party": "United States",
+        "unit": "Union Army and prison authorities"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 650000,
+        "high": 850000,
+        "note": "All deaths, 750,000 central estimate (J. David Hacker, census-based, Civil War History 2011). The older figure was 620,000."
+      },
+      "affected": null,
+      "notes": "Nearly 13,000 of 45,000 Union prisoners died at Andersonville; 26,000 to 31,000 Union soldiers died in Confederate prisons overall (U.S. Veterans Affairs)."
+    },
+    "sections": {
+      "what_happened": "Eleven slave states seceded to preserve slavery, and war began when Confederate forces fired on Fort Sumter on April 12, 1861. It was the deadliest war in U.S. history. Prisoners on both sides died in large numbers from disease, starvation and exposure; the Confederate prison at Andersonville, Georgia was the deadliest. Confederate forces refused to treat Black Union soldiers as prisoners of war, and at Fort Pillow, Tennessee, on April 12, 1864, troops under Maj. Gen. Nathan Bedford Forrest killed Black Union soldiers, including, by survivors' accounts, after they surrendered. The main Confederate armies surrendered in April and May 1865, and slavery was abolished by the Thirteenth Amendment.",
+      "who_was_affected": "Soldiers on both sides, prisoners of war, Black Union soldiers singled out for killing or re-enslavement, and civilians in the path of armies.",
+      "what_the_records_show": "At Andersonville, 'nearly 13,000 died from disease, poor sanitation, malnutrition, overcrowding, or exposure' of about 45,000 prisoners (National Park Service). The camp's commander, Henry Wirz, was tried by military commission, 'convicted of conspiracy and murder' in violation of the laws of war, and executed on November 10, 1865. Congress's Joint Committee on the Conduct of the War took testimony from Fort Pillow survivors (Senate Report No. 63, May 1864); more than 300 Black soldiers were reported killed.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was Fort Pillow a massacre?",
+          "positions": [
+            {
+              "view": "Union investigators and survivors said Confederate troops executed Black soldiers after they surrendered. Confederate sources said Forrest was 'utterly devoid of wrong doing'.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "How many died in the war?",
+          "positions": [
+            {
+              "view": "Hacker's census analysis gives 650,000 to 850,000 deaths (central estimate 750,000), above the traditional 620,000.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Civil War death toll may be higher than thought (September 21, 2011), on J. David Hacker's study in Civil War History",
+        "publisher": "Binghamton University",
+        "url": "https://discovere.binghamton.edu/news/civilwar-3826.html",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "History of the Andersonville Prison",
+        "publisher": "National Park Service, Andersonville National Historic Site",
+        "url": "https://www.nps.gov/ande/learn/historyculture/camp_sumter_history.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Wirz Trial",
+        "publisher": "National Park Service, Andersonville National Historic Site",
+        "url": "https://www.nps.gov/ande/learn/historyculture/thewirztrial.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "'Remember Fort Pillow': The 150th Anniversary of the Fort Pillow Massacre (April 8, 2014)",
+        "publisher": "U.S. National Archives, Rediscovering Black History blog",
+        "url": "https://rediscovering-black-history.blogs.archives.gov/2014/04/08/fort-pillow-150th-anniversary/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Reports of the Committee on the Conduct of the War: Fort Pillow Massacre; Returned Prisoners (1864)",
+        "publisher": "Project Gutenberg (transcription of U.S. Congress report)",
+        "url": "https://www.gutenberg.org/ebooks/41787",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "America's Wars (fact sheet)",
+        "publisher": "U.S. Department of Veterans Affairs",
+        "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "s5 found by search but not yet read in full; read and quote the committee's findings.",
+      "Add Union prison deaths (e.g., Elmira, Camp Douglas) with sources for balance.",
+      "Add the Lieber Code (General Orders No. 100, 1863) as context, and the Confederate policy on Black prisoners (Confederate Congress, May 1863) as Tier 1.",
+      "Add 'what those responsible said' (e.g., Forrest's own report)."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [
+      "philippine-american-war"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 5, US wars)"
+      }
+    ],
+    "id": "spanish-american-war",
+    "title": "Spanish–American War and Spain's reconcentration in Cuba",
+    "location": {
+      "name": "Cuba (marker at Havana); fighting also in Puerto Rico and the Philippines",
+      "country": "Cuba",
+      "lat": 23.11,
+      "lng": -82.37,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1898-04-21",
+      "end": "1898-08-12",
+      "display": "1898 (Cuban war of independence from 1895)"
+    },
+    "responsible": [
+      {
+        "party": "Spain",
+        "unit": "Spanish colonial government and army in Cuba"
+      },
+      {
+        "party": "United States",
+        "unit": "U.S. Army and Navy"
+      }
+    ],
+    "type": {
+      "primary": "forced-removal",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 2446,
+        "high": 2446,
+        "note": "U.S. deaths only: 385 in battle and 2,061 other (U.S. Veterans Affairs), mostly from disease. Cuban civilians died 'by tens of thousands' under reconcentration (McKinley, 1898); a sourced range is still needed."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "sections": {
+      "what_happened": "From 1895, Cubans fought for independence from Spain. To cut the rebels off from support, Spanish authorities forced rural Cubans into fortified towns and camps (reconcentration), where many died of hunger and disease. After the U.S. battleship Maine exploded in Havana harbor, the United States declared war on Spain in April 1898. U.S. forces won quickly in Cuba, Puerto Rico and the Philippines, and fighting ended on August 12, 1898. Under the Treaty of Paris, Spain ceded Puerto Rico, Guam and the Philippines to the United States, and Cuba came under U.S. occupation. (The war that followed in the Philippines has its own entry.)",
+      "who_was_affected": "Cuban rural civilians forced into reconcentration camps; Cuban, Spanish and U.S. soldiers, most of whom died of disease rather than combat.",
+      "what_the_records_show": "In his April 11, 1898 war message, President McKinley described reconcentration and stated, citing official Spanish sources, that mortality among the reconcentrados had 'exceeded 50 per cent of their total number' by March 1897, and called it 'not civilized warfare; it was extermination.' U.S. Veterans Affairs records 385 U.S. battle deaths and 2,061 other deaths.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many Cubans died under reconcentration?",
+          "positions": [
+            {
+              "view": "McKinley, citing Spanish sources, said more than half of the reconcentrados had died by March 1897. Historians' estimates vary widely; a Tier 2 range is still needed.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Message to Congress Requesting a Declaration of War With Spain (April 11, 1898)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/message-congress-requesting-declaration-war-with-spain",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Fever: Scourge of the Spanish-American War",
+        "publisher": "PBS American Experience",
+        "url": "https://www.pbs.org/wgbh/americanexperience/features/fever-scourge-spanish-american-war",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "America's Wars (fact sheet)",
+        "publisher": "U.S. Department of Veterans Affairs",
+        "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add a Tier 2 estimate of Cuban reconcentration deaths (for example Geoffrey Jensen or John Lawrence Tone, War and Genocide in Cuba).",
+      "Add Spanish government statements on reconcentration (e.g., Weyler's 1896 orders) for 'what those responsible said'.",
+      "Primary type is forced-removal because Spain's reconcentration is the main documented atrocity; review whether war-crime fits better for consistency with other war entries."
+    ]
   }
 ]
