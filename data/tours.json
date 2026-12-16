@@ -1,0 +1,179 @@
+{
+  "us": {
+    "title": "The United States: a guided story",
+    "start": {
+      "lat": 38,
+      "lng": -97,
+      "altitude": 1.9
+    },
+    "intro": "This tour visits documented events in which the United States government, or people acting with its authority, killed, removed or abused people. At each stop you'll read a short summary, answer a quick question, and get a prompt to think about. Open the full story at any stop for the records, what those responsible said, and what is disputed. Some stops describe killing and abuse.",
+    "steps": [
+      {
+        "event": "slavery-united-states",
+        "text": "The story starts in 1619, when enslaved Africans were brought to the English colonies. For nearly 250 years slavery was protected by colonial, state and federal law. By 1860 nearly 4 million people were enslaved in the United States.",
+        "question": {
+          "prompt": "About how many enslaved Africans were shipped directly to mainland North America?",
+          "options": [
+            "About 38,000",
+            "About 388,000",
+            "About 3.8 million"
+          ],
+          "answer": 1,
+          "explain": "The Trans-Atlantic Slave Trade Database records about 388,000. Most of the nearly 4 million people enslaved in 1860 were born in the United States, into slavery."
+        },
+        "reflect": "Slavery was legal under the Constitution for 76 years. What does it mean when something can be both legal and a grave wrong?"
+      },
+      {
+        "event": "trail-of-tears",
+        "text": "In 1830 Congress passed the Indian Removal Act. In 1838 the Army and state militias forced the Cherokee from their homelands into camps and then west. A missionary doctor estimated that more than 4,000 died. President Jackson called removal a \"benevolent policy.\"",
+        "question": {
+          "prompt": "Who signed the Treaty of New Echota that gave up Cherokee land?",
+          "options": [
+            "The Cherokee Nation's elected leaders",
+            "A small group who were not the nation's elected leaders",
+            "No one; it was never signed"
+          ],
+          "answer": 1,
+          "explain": "About 20 men signed it. None were elected officials of the Cherokee Nation, more than 15,000 Cherokee protested, and the Senate ratified it by one vote."
+        },
+        "reflect": "Jackson called removal a \"benevolent policy.\" Why might leaders describe harm in kind words? Can you think of examples today?"
+      },
+      {
+        "event": "california-genocide",
+        "text": "After the United States took California in 1846, settlers, state-funded militias and the Army killed thousands of Native Californians. In 1851 the governor told the legislature to expect \"a war of extermination.\" In 2019 a later governor apologized and called it genocide.",
+        "question": {
+          "prompt": "What did California's governor do in 2019?",
+          "options": [
+            "Denied the killings happened",
+            "Formally apologized and called it genocide",
+            "Paid reparations to every tribe"
+          ],
+          "answer": 1,
+          "explain": "In June 2019 Governor Newsom issued an executive order apologizing to California Native Americans and set up a Truth and Healing Council."
+        },
+        "reflect": "It took 168 years for a governor to use the word genocide. Why might official recognition take so long?"
+      },
+      {
+        "event": "sand-creek-massacre",
+        "text": "At dawn on November 29, 1864, about 700 U.S. soldiers attacked a Cheyenne and Arapaho camp on Sand Creek in Colorado. The camp's leaders had registered that they were not hostile. At least 150 people were killed, and some of the commander's own officers refused to take part.",
+        "question": {
+          "prompt": "What did the federal investigations of Sand Creek find?",
+          "options": [
+            "The attack was justified self-defense",
+            "Chivington and his men fabricated a reason for the attack",
+            "The camp was a fortified military post"
+          ],
+          "answer": 1,
+          "explain": "Three federal investigations in 1865 and 1867 condemned the massacre. Chivington had left the military and faced no judicial punishment."
+        },
+        "reflect": "Three investigations condemned the attack, yet no one was punished. Is an investigation without consequences a form of justice?"
+      },
+      {
+        "event": "wounded-knee-massacre",
+        "text": "On December 29, 1890, while disarming a Miniconjou Lakota band at Wounded Knee Creek in South Dakota, the 7th Cavalry opened fire with rifles and cannon. More than 250 Lakota were killed, many of them women and children.",
+        "question": {
+          "prompt": "What did Congress do on the massacre's 100th anniversary in 1990?",
+          "options": [
+            "Revoked the soldiers' Medals of Honor",
+            "Expressed deep regret to the descendants",
+            "Paid reparations to the Lakota"
+          ],
+          "answer": 1,
+          "explain": "Senate Concurrent Resolution 153 expressed regret. Twenty soldiers had received the Medal of Honor, and in 2025 the Secretary of Defense said they would keep them."
+        },
+        "reflect": "Twenty soldiers were awarded the Medal of Honor for this action. What should a nation do with honors given for events it later regrets?"
+      },
+      {
+        "event": "tulsa-race-massacre",
+        "text": "In 1921 white Tulsans, many of them deputized by police, looted and burned Greenwood, the city's prosperous Black district. A state commission estimated that 100 to 300 people were killed. No one was ever prosecuted.",
+        "question": {
+          "prompt": "How many people were ever prosecuted for the killings in Greenwood?",
+          "options": [
+            "None",
+            "12",
+            "More than 100"
+          ],
+          "answer": 0,
+          "explain": "The 2001 Oklahoma Commission found that not one of the criminal acts was ever prosecuted or punished. A 2025 Justice Department review found no living perpetrators."
+        },
+        "reflect": "No one was held accountable. How does a lack of accountability shape what a community remembers, and what it forgets?"
+      },
+      {
+        "event": "japanese-american-incarceration",
+        "text": "After Pearl Harbor, Executive Order 9066 let the military remove about 120,000 people of Japanese ancestry from the West Coast, most of them U.S. citizens, without charges or hearings. In 1988 Congress apologized and paid redress.",
+        "question": {
+          "prompt": "What did the 1983 federal commission conclude caused the incarceration?",
+          "options": [
+            "Proven espionage on the West Coast",
+            "Military necessity",
+            "Race prejudice, war hysteria and a failure of political leadership"
+          ],
+          "answer": 2,
+          "explain": "The Commission on Wartime Relocation and Internment of Civilians found the order was not justified by military necessity. Congress adopted that finding in 1988."
+        },
+        "reflect": "The government later admitted there was no military necessity. What should citizens do when fear drives policy?"
+      },
+      {
+        "event": "hiroshima-nagasaki",
+        "text": "In August 1945 the United States dropped atomic bombs on Hiroshima and Nagasaki. Between 150,000 and 246,000 people died within months, most of them civilians. Whether the bombings were necessary is still debated.",
+        "question": {
+          "prompt": "What did the U.S. Strategic Bombing Survey conclude in 1946?",
+          "options": [
+            "Japan would likely have surrendered by the end of 1945 even without the bombs",
+            "An invasion was the only alternative to the bombs",
+            "The bombs killed fewer than 10,000 people"
+          ],
+          "answer": 0,
+          "explain": "The Survey, commissioned by the U.S. government, judged that Japan would very likely have surrendered before the end of 1945 anyway. Defenders of the decision argue the bombs saved lives by ending the war sooner. Both views are in the full story."
+        },
+        "reflect": "Is it possible to believe a war had to be won and still question how it was fought?"
+      },
+      {
+        "event": "no-gun-ri-massacre",
+        "text": "In July 1950, in the first weeks of the Korean War, U.S. aircraft and soldiers fired on South Korean refugees at a railroad bridge near the village of No Gun Ri. Estimates range from 50 to 250 dead.",
+        "question": {
+          "prompt": "How did the public learn about No Gun Ri?",
+          "options": [
+            "An Army press release in 1950",
+            "An Associated Press investigation in 1999",
+            "A congressional hearing in 1960"
+          ],
+          "answer": 1,
+          "explain": "The AP investigation won a Pulitzer Prize and led to a 15-month U.S. and South Korean inquiry. President Clinton expressed regret in 2001."
+        },
+        "reflect": "It took nearly 50 years for this to become widely known. Whose stories go unrecorded in war, and why?"
+      },
+      {
+        "event": "my-lai-massacre",
+        "text": "On March 16, 1968, U.S. soldiers killed hundreds of unarmed villagers in Sơn Mỹ, South Vietnam. Commanders covered it up for more than a year. Of 25 men charged, one was convicted.",
+        "question": {
+          "prompt": "Of the 25 men the Army charged over My Lai, how many were convicted?",
+          "options": [
+            "One",
+            "Twelve",
+            "All 25"
+          ],
+          "answer": 0,
+          "explain": "Only Lt. William Calley was convicted. His life sentence was reduced, and he served about three and a half years, mostly under house arrest."
+        },
+        "reflect": "A helicopter crew led by Hugh Thompson stepped in to stop some of the killing. What makes some people refuse to go along when others don't?"
+      },
+      {
+        "event": "abu-ghraib",
+        "text": "In late 2003, U.S. soldiers abused and photographed detainees at Abu Ghraib prison in Iraq. The Army's own investigation found \"sadistic, blatant, and wanton criminal abuses.\"",
+        "question": {
+          "prompt": "Whose investigation described the abuses as \"sadistic, blatant, and wanton\"?",
+          "options": [
+            "The U.S. Army's own investigation",
+            "The Iraqi government",
+            "A television network"
+          ],
+          "answer": 0,
+          "explain": "Maj. Gen. Antonio Taguba led the Army's investigation, which was submitted in March 2004."
+        },
+        "reflect": "The abuse became public because of photographs. What role do records and whistleblowers play in holding power to account?"
+      }
+    ],
+    "outro": "That is where the U.S. story on this map ends for now. More events are being added and checked. Keep exploring: filter by type or years, compare countries, and check every source for yourself."
+  }
+}

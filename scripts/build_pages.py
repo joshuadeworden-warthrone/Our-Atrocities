@@ -58,6 +58,12 @@ def event_page(ev):
         b.append("<h2>What is disputed</h2>")
         for d in disp:
             b.append(f"<p><b>{e_(d['question'])}</b></p><ul>" + "".join(f"<li>{e_(p['view'])}{ref(ev, p.get('source_id'))}</li>" for p in d.get("positions", [])) + "</ul>")
+    tl = [t for t in ev.get("timeline", []) if t.get("event")]
+    if tl:
+        b.append("<h2>Key dates</h2><ol>" + "".join(f"<li><b>{e_(t.get('date'))}</b> {e_(t['event'])}{ref(ev, t.get('source_id'))}</li>" for t in tl) + "</ol>")
+    qs = [q for q in ev.get("questions_to_consider", []) if q]
+    if qs:
+        b.append("<h2>Questions to consider</h2><ul>" + "".join(f"<li>{e_(q)}</li>" for q in qs) + "</ul>")
     b.append("<h2>Check for yourself</h2><ol>")
     for src in ev.get("sources", []):
         arch = f" · <a href='{e_(src['archived_url'])}'>archived copy</a>" if src.get("archived_url") else ""

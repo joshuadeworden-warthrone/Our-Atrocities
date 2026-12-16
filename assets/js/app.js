@@ -41,6 +41,7 @@
   var sortKey = 'year', sortDir = 1;
   var partyColor = {};
   var PARTY_PALETTE = ['#e0a458', '#4f9dde', '#d7263d', '#7bc47f', '#c45bd6', '#f2e94e', '#f46036', '#5fd3c6', '#9b6b43', '#8a8fa3'];
+  var zoomScale = 1, zoomTimer = null;
   var yearMin = 1500, yearMax = new Date().getFullYear();
 
   function defaultState() {
@@ -65,6 +66,9 @@
   function markerColor(e) {
     if (state.color === 'party') return partyColor[parties(e)[0]] || '#ffffff';
     return (typeInfo[e.type.primary] || {}).color || '#ffffff';
+  }
+  function countries(e) {
+    return String((e.location && e.location.country) || '').split(/\s*;\s*/).filter(Boolean);
   }
   function parties(e) { return (e.responsible || []).map(function (r) { return r.party; }); }
 
@@ -116,7 +120,7 @@
     if (state.from != null && endYear(e) != null && endYear(e) < state.from) return false;
     if (state.to != null && startYear(e) != null && startYear(e) > state.to) return false;
     if (state.party && parties(e).indexOf(state.party) === -1) return false;
-    if (state.country && (e.location && e.location.country) !== state.country) return false;
+    if (state.country && countries(e).indexOf(state.country) === -1) return false;
     if (state.killed && killedHigh(e) < state.killed) return false;
     if (state.evidence.length && state.evidence.indexOf(e.evidence_strength) === -1) return false;
     return true;
@@ -168,7 +172,7 @@
     buildChecks($('f-evidence'), EVIDENCE, 'evidence', false);
 
     var ps = {}, cs = {};
-    events.forEach(function (e) { parties(e).forEach(function (p) { ps[p] = 1; }); cs[e.location.country] = 1; });
+    events.forEach(function (e) { parties(e).forEach(function (p) { ps[p] = 1; }); countries(e).forEach(function (c) { cs[c] = 1; }); });
     fillSelect($('f-party'), Object.keys(ps));
     var partyCount = {};
     events.forEach(function (e) { parties(e).forEach(function (p) { partyCount[p] = (partyCount[p] || 0) + 1; }); });
@@ -222,8 +226,8 @@
       .pointLat(function (e) { return e.location.lat; })
       .pointLng(function (e) { return e.location.lng; })
       .pointColor(markerColor)
-      .pointAltitude(function (e) { var k = killedHigh(e); return 0.02 + (k ? Math.min(0.25, Math.log10(k + 1) * 0.035) : 0.01); })
-      .pointRadius(function (e) { var k = killedHigh(e); return 0.35 + (k ? Math.min(0.6, Math.log10(k + 1) * 0.08) : 0); })
+      .pointAltitude(function (e) { var k = killedHigh(e); return (0.02 + (k ? Math.min(0.25, Math.log10(k + 1) * 0.035) : 0.01)) * zoomScale; })
+      .pointRadius(function (e) { var k = killedHigh(e); return (0.35 + (k ? Math.min(0.6, Math.log10(k + 1) * 0.08) : 0)) * Math.max(0.45, zoomScale); })
       .pointResolution(16)
       .pointLabel(function (e) {
         return '<div style="background:rgba(10,14,24,.92);padding:6px 10px;border-radius:6px;font:13px system-ui">' +
@@ -235,20 +239,56 @@
       .ringColor(function (e) { var c = markerColor(e); return function (t) { return hexA(c, 1 - t); }; })
       .ringMaxRadius(3)
       .ringPropagationSpeed(1.2)
-      .ringRepeatPeriod(1800);
+      .ringRepeatPeriod(1800)
+      .arcColor(function () { return ['rgba(224,164,88,0.15)', 'rgba(224,164,88,0.95)']; })
+      .arcStroke(0.45)
+      .arcDashLength(0.5)
+      .arcDashGap(0.25)
+      .arcDashAnimateTime(2200)
+      .arcAltitudeAutoScale(0.35);
 
     if (window.topojson) {
-      fetch('assets/vendor/countries-110m.json').then(function (r) { return r.json(); }).then(function (topo) {
-        var countries = topojson.feature(topo, topo.objects.countries).features;
-        globe.polygonsData(countries)
-          .polygonAltitude(0.004)
-          .polygonCapColor(function () { return 'rgba(0,0,0,0)'; })
-          .polygonSideColor(function () { return 'rgba(0,0,0,0)'; })
-          .polygonStrokeColor(function () { return 'rgba(255,255,255,0.35)'; })
-          .polygonLabel(function (d) { return '<span style="font:12px system-ui">' + esc(d.properties.name) + '</span>'; });
-      }).catch(function () { /* borders are optional */ });
+      var getJson = function (u) { return fetch(u).then(function (r) { return r.json(); }); };
+      var hovered = null;
+      Promise.all([getJson('assets/vendor/countries-110m.json'), getJson('assets/vendor/us-states-10m.json').catch(function () { return null; })])
+        .then(function (res) {
+          var countries = topojson.feature(res[0], res[0].objects.countries).features;
+          countries.forEach(function (f) { f.properties.kind = 'country'; });
+          var states = [];
+          if (res[1]) {
+            states = topojson.feature(res[1], res[1].objects.states).features;
+            states.forEach(function (f) { f.properties.kind = 'state'; });
+          }
+          globe.polygonsData(countries.concat(states))
+            .polygonAltitude(function (d) { return d.properties.kind === 'state' ? 0.005 : 0.004; })
+            .polygonCapColor(function (d) {
+              if (d !== hovered) return 'rgba(0,0,0,0)';
+              return d.properties.kind === 'state' ? 'rgba(224,164,88,0.22)' : 'rgba(255,255,255,0.08)';
+            })
+            .polygonSideColor(function () { return 'rgba(0,0,0,0)'; })
+            .polygonStrokeColor(function (d) { return d.properties.kind === 'state' ? 'rgba(224,164,88,0.55)' : 'rgba(255,255,255,0.35)'; })
+            .polygonLabel(function (d) {
+              return '<span style="font:12px system-ui;background:rgba(10,14,24,.85);padding:3px 7px;border-radius:5px">' +
+                esc(d.properties.name) + (d.properties.kind === 'state' ? ' <span style="opacity:.7">(U.S. state)</span>' : '') + '</span>';
+            })
+            .onPolygonHover(function (d) {
+              if (d && d.properties.kind === 'country' && d.properties.name === 'United States of America' && hovered && hovered.properties.kind === 'state') return;
+              hovered = d || null;
+              globe.polygonCapColor(globe.polygonCapColor());
+            })
+            .polygonsTransitionDuration(0);
+        }).catch(function () { /* borders are optional */ });
     }
 
+    if (typeof globe.onZoom === 'function') {
+      globe.onZoom(function (pov) {
+        var z = Math.max(0.12, Math.min(1, pov.altitude / 2));
+        if (Math.abs(z - zoomScale) < 0.05) return;
+        zoomScale = z;
+        clearTimeout(zoomTimer);
+        zoomTimer = setTimeout(function () { globe.pointAltitude(globe.pointAltitude()).pointRadius(globe.pointRadius()); }, 80);
+      });
+    }
     var controls = globe.controls();
     controls.autoRotate = true;
     controls.autoRotateSpeed = 0.35;
@@ -359,6 +399,16 @@
         }).join('') + '</ul>';
       });
     }
+    var tl = (e.timeline || []).filter(function (t) { return t.event; });
+    if (tl.length) {
+      h += '<h3>Key dates</h3><ol class="key-dates">' + tl.map(function (t) {
+        return '<li><b>' + esc(t.date) + '</b> ' + esc(t.event) + sourceRef(e, t.source_id) + '</li>';
+      }).join('') + '</ol>';
+    }
+    var qs = (e.questions_to_consider || []).filter(Boolean);
+    if (qs.length) {
+      h += '<h3>Questions to consider</h3><ul class="questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';
+    }
     h += '<h3>Check for yourself</h3><ol>' + (e.sources || []).map(function (src) {
       var arch = src.archived_url ? ' · <a href="' + esc(src.archived_url) + '" rel="noopener" target="_blank">archived copy</a>' : '';
       return '<li id="src-' + esc(e.id) + '-' + esc(src.id) + '"><a href="' + esc(src.url) + '" rel="noopener" target="_blank">' + esc(src.title) + '</a>, ' +
@@ -387,7 +437,35 @@
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link', url); });
     else prompt('Copy this link', url);
   }
-  function openStory(id) {
+  /* ---------- Camera flights ---------- */
+  var flight = 0;
+  function framing(e, altitude) {
+    var narrow = window.innerWidth <= 700;
+    var storyOpen = !$('story').hidden;
+    var lngShift = !narrow && storyOpen ? altitude * 14 : 0;
+    var latShift = narrow ? altitude * 10 : 0;
+    return { lat: e.location.lat - latShift, lng: e.location.lng + lngShift, altitude: altitude };
+  }
+  function flyTo(e) {
+    if (!globe || state.view !== 'globe') return;
+    var my = ++flight;
+    globe.controls().autoRotate = false;
+    var cur = globe.pointOfView();
+    var high = Math.max(cur.altitude, 1.8);
+    var near = framing(e, 0.55);
+    var dist = Math.abs(cur.lat - e.location.lat) + Math.abs(((cur.lng - e.location.lng + 540) % 360) - 180);
+    var turn = dist > 25 ? 1100 : 300;
+    globe.pointOfView({ lat: near.lat, lng: near.lng, altitude: high }, turn);
+    setTimeout(function () { if (my === flight) globe.pointOfView(near, 1700); }, turn + 50);
+  }
+  function flyOut(pov) {
+    if (!globe) return;
+    flight++;
+    var cur = globe.pointOfView();
+    globe.pointOfView(pov || { lat: cur.lat, lng: cur.lng, altitude: 2.2 }, 1400);
+  }
+
+  function openStory(id, opts) {
     var e = events.find(function (x) { return x.id === id; });
     if (!e) return;
     state.event = id; writeHash();
@@ -400,24 +478,25 @@
       el.innerHTML = storyHtml(e) + navHtml(e);
     }
     if (window.innerWidth <= 700) { $('filters').classList.remove('open'); $('toggle-filters').setAttribute('aria-expanded', 'false'); }
+    if (tour.active && window.innerWidth <= 700) $('tour').hidden = true;
     el.hidden = false;
     el.scrollTop = 0;
     el.focus();
     var ack = $('ack');
-    if (ack) ack.addEventListener('click', function () { acknowledged[id] = true; openStory(id); });
+    if (ack) ack.addEventListener('click', function () { acknowledged[id] = true; openStory(id, { noFly: true }); });
     el.querySelector('.close').addEventListener('click', closeStory);
     Array.prototype.forEach.call(el.querySelectorAll('[data-go]'), function (b) {
-      b.addEventListener('click', function () { openStory(b.getAttribute('data-go')); });
+      b.addEventListener('click', function () { if (tour.active) endTour(); openStory(b.getAttribute('data-go')); });
     });
     var sb = el.querySelector('[data-share]');
     if (sb) sb.addEventListener('click', function () { share(e, sb); });
-    if (globe && state.view === 'globe') {
-      globe.controls().autoRotate = false;
-      globe.pointOfView({ lat: e.location.lat - 8, lng: e.location.lng + (window.innerWidth > 700 ? 18 : 0), altitude: 1.6 }, 1200);
-    }
+    if (!opts || !opts.noFly) flyTo(e);
   }
   function closeStory() {
+    var wasOpen = !$('story').hidden;
     $('story').hidden = true;
+    if (wasOpen && !tour.active) flyOut();
+    if (tour.active) $('tour').hidden = false;
     state.event = ''; writeHash();
   }
 
@@ -451,9 +530,12 @@
       if (a == null) return;
       for (var i = binOf(a); i <= binOf(b); i++) { counts[i]++; if (shownIds[e.id]) on[i] = true; }
     });
+    var cur = {};
+    var te = tourEventId && events.find(function (e) { return e.id === tourEventId; });
+    if (te && startYear(te) != null) for (var j = binOf(startYear(te)); j <= binOf(endYear(te)); j++) cur[j] = true;
     var max = Math.max.apply(null, counts) || 1;
     $('histogram').innerHTML = counts.map(function (c, i) {
-      return '<div' + (on[i] ? ' class="on"' : '') + ' style="height:' + Math.round(c / max * 100) + '%"></div>';
+      return '<div' + (cur[i] ? ' class="cur"' : on[i] ? ' class="on"' : '') + ' style="height:' + Math.round(c / max * 100) + '%"></div>';
     }).join('');
     $('t-from-label').textContent = state.from != null ? state.from : yearMin;
     $('t-to-label').textContent = state.to != null ? state.to : yearMax;
@@ -485,6 +567,186 @@
     if (globe) { globe.pointsData(shown.slice()); globe.ringsData(shown.slice()); }
   }
 
+  /* ---------- Guided tour ---------- */
+  var tours = {};
+  var tour = { active: false, name: '', steps: [], i: -1, def: null, progress: null };
+  function tourSteps(def) {
+    var byId = {};
+    events.forEach(function (e) { byId[e.id] = e; });
+    return def.steps.filter(function (s) { return byId[s.event]; }).map(function (s) {
+      return { event: byId[s.event], text: s.text, question: s.question, reflect: s.reflect };
+    });
+  }
+  function loadProgress(name) {
+    try { return JSON.parse(localStorage.getItem('oa-tour-' + name)) || { i: -1, answers: {}, notes: {} }; }
+    catch (e) { return { i: -1, answers: {}, notes: {} }; }
+  }
+  function saveProgress() {
+    try { localStorage.setItem('oa-tour-' + tour.name, JSON.stringify(tour.progress)); } catch (e) {}
+  }
+  function startTour(name, resume) {
+    var def = tours[name];
+    if (!def) return;
+    closeAboutPanel();
+    $('story').hidden = true;
+    if (state.view !== 'globe') setView('globe');
+    var progress = loadProgress(name);
+    var steps = tourSteps(def);
+    tour = { active: true, name: name, def: def, steps: steps, i: -1, progress: progress };
+    if (resume && progress.i >= 0 && progress.i < steps.length) tour.i = progress.i;
+    document.body.classList.add('touring');
+    $('tour').hidden = false;
+    renderTour();
+  }
+  function endTour() {
+    tour.active = false;
+    tourEventId = null;
+    document.body.classList.remove('touring');
+    $('tour').hidden = true;
+    if (globe) globe.arcsData([]);
+    if (globe) { globe.pointsData(shown.slice()); }
+    renderHistogram();
+    flyOut();
+  }
+  function goTo(i) { tour.i = i; renderTour(); }
+  function renderDots() {
+    var n = tour.steps.length;
+    $('tour-dots').innerHTML = tour.steps.map(function (s, k) {
+      var cls = k === tour.i ? 'current' : (k < tour.i || tour.progress.answers[s.event.id] != null ? 'done' : '');
+      var q = s.question, a = tour.progress.answers[s.event.id];
+      if (q && a === q.answer) cls += ' correct';
+      return '<button type="button" role="tab" class="' + cls + '" data-i="' + k + '" aria-label="Stop ' + (k + 1) + ' of ' + n + ': ' + esc(s.event.title) + '"' +
+        (k === tour.i ? ' aria-selected="true"' : '') + ' title="' + esc(s.event.title) + '"></button>';
+    }).join('');
+  }
+  function quizHtml(s) {
+    var q = s.question; if (!q) return '';
+    var a = tour.progress.answers[s.event.id];
+    var answered = a != null;
+    var h = '<div class="quiz"><h3>Quick check</h3><p>' + esc(q.prompt) + '</p><div class="opts">';
+    q.options.forEach(function (o, k) {
+      var cls = answered ? (k === q.answer ? 'right' : (k === a ? 'wrong' : '')) : '';
+      h += '<button type="button" data-opt="' + k + '" class="' + cls + '"' + (answered ? ' disabled' : '') + '>' + esc(o) + '</button>';
+    });
+    h += '</div>';
+    if (answered) h += '<p class="feedback"><b>' + (a === q.answer ? 'Correct.' : 'Not quite.') + '</b> ' + esc(q.explain) + '</p>';
+    return h + '</div>';
+  }
+  function reflectHtml(s) {
+    if (!s.reflect) return '';
+    var note = tour.progress.notes[s.event.id] || '';
+    return '<div class="reflect"><h3>Think about it</h3><p>' + esc(s.reflect) + '</p>' +
+      '<label class="visually-hidden" for="tour-note">Your thoughts</label>' +
+      '<textarea id="tour-note" placeholder="Write a sentence or two. Your notes stay on this device.">' + esc(note) + '</textarea>' +
+      '<span class="saved" id="tour-saved"></span></div>';
+  }
+  function summaryHtml() {
+    var asked = tour.steps.filter(function (s) { return s.question; });
+    var right = asked.filter(function (s) { return tour.progress.answers[s.event.id] === s.question.answer; }).length;
+    var notes = tour.steps.filter(function (s) { return (tour.progress.notes[s.event.id] || '').trim(); });
+    var h = '<p>You visited ' + tour.steps.length + ' stops.</p>';
+    if (asked.length) h += '<div class="summary-score">' + right + ' of ' + asked.length + '</div><p>quick checks answered correctly.</p>';
+    if (notes.length) {
+      h += '<h3 class="tour-step">Your notes</h3><dl class="summary-notes">' + notes.map(function (s) {
+        return '<dt>' + esc(s.event.title) + '</dt><dd>' + esc(tour.progress.notes[s.event.id]) + '</dd>';
+      }).join('') + '</dl><p><button type="button" id="copy-notes">Copy my notes</button></p>';
+    }
+    h += '<p>' + esc(tour.def.outro) + '</p>';
+    h += '<p><button type="button" id="tour-restart" class="link">Start over and clear my answers</button></p>';
+    return h;
+  }
+  function renderTour() {
+    var n = tour.steps.length, i = tour.i;
+    var intro = i < 0, outro = i >= n;
+    tour.progress.i = i; saveProgress();
+    renderDots();
+    $('tour-back').disabled = intro;
+    $('tour-read').hidden = intro || outro;
+    $('tour-next').innerHTML = intro ? 'Begin &rarr;' : outro ? 'Finish' : (i === n - 1 ? 'See my results &rarr;' : 'Next &rarr;');
+    var body = $('tour-body');
+    if (intro) {
+      tourEventId = null;
+      $('tour-step').textContent = 'Guided tour · ' + n + ' stops';
+      $('tour-title').textContent = tour.def.title;
+      var saved = loadProgress(tour.name);
+      body.innerHTML = '<p>' + esc(tour.def.intro) + '</p>' +
+        (Object.keys(saved.answers).length ? '<p class="notes">Your earlier answers and notes are saved on this device.</p>' : '');
+      if (globe) { globe.arcsData([]); if (tour.def.start) { flight++; globe.controls().autoRotate = false; globe.pointOfView(tour.def.start, 1600); } }
+    } else if (outro) {
+      tourEventId = null;
+      $('tour-step').textContent = 'End of tour';
+      $('tour-title').textContent = 'Your results';
+      body.innerHTML = summaryHtml();
+      if (globe) globe.arcsData(tour.steps.slice(1).map(function (s, k) { return arcBetween(tour.steps[k].event, s.event); }));
+      flyOut({ lat: 30, lng: -100, altitude: 2.6 });
+      var cn = $('copy-notes');
+      if (cn) cn.addEventListener('click', function () {
+        var txt = tour.steps.filter(function (s) { return (tour.progress.notes[s.event.id] || '').trim(); })
+          .map(function (s) { return s.event.title + '\n' + s.reflect + '\n' + tour.progress.notes[s.event.id]; }).join('\n\n');
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { cn.textContent = 'Copied'; });
+        else prompt('Copy your notes', txt);
+      });
+      $('tour-restart').addEventListener('click', function () {
+        tour.progress = { i: -1, answers: {}, notes: {} }; saveProgress(); goTo(-1);
+      });
+    } else {
+      var s = tour.steps[i];
+      tourEventId = s.event.id;
+      $('tour-step').textContent = 'Stop ' + (i + 1) + ' of ' + n + ' · ' + s.event.date.display;
+      $('tour-title').textContent = s.event.title;
+      body.innerHTML = '<p>' + esc(s.text) + '</p>' + quizHtml(s) + reflectHtml(s);
+      $('story').hidden = true;
+      if (globe) {
+        globe.pointsData(shown.indexOf(s.event) === -1 ? shown.concat([s.event]) : shown.slice());
+        globe.arcsData(i > 0 ? [arcBetween(tour.steps[i - 1].event, s.event)] : []);
+        flyTo(s.event);
+      }
+      Array.prototype.forEach.call(body.querySelectorAll('[data-opt]'), function (b) {
+        b.addEventListener('click', function () {
+          tour.progress.answers[s.event.id] = parseInt(b.getAttribute('data-opt'), 10);
+          saveProgress();
+          var top = body.scrollTop;
+          renderTour();
+          var fb = body.querySelector('.feedback'); if (fb) fb.scrollIntoView({ block: 'nearest' });
+        });
+      });
+      var ta = $('tour-note'), timer;
+      if (ta) ta.addEventListener('input', function () {
+        tour.progress.notes[s.event.id] = ta.value;
+        clearTimeout(timer);
+        timer = setTimeout(function () { saveProgress(); var sv = $('tour-saved'); if (sv) sv.textContent = 'Saved on this device'; }, 400);
+      });
+    }
+    renderHistogram();
+    $('tour').scrollTop = 0;
+  }
+  function arcBetween(a, b) {
+    return { startLat: a.location.lat, startLng: a.location.lng, endLat: b.location.lat, endLng: b.location.lng };
+  }
+  function setupTour() {
+    $('tour-next').addEventListener('click', function () {
+      if (tour.i >= tour.steps.length) { endTour(); return; }
+      goTo(tour.i + 1);
+    });
+    $('tour-back').addEventListener('click', function () { if (tour.i > -1) goTo(tour.i - 1); });
+    $('tour-exit').addEventListener('click', endTour);
+    $('tour-dots').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-i]'); if (b) goTo(parseInt(b.getAttribute('data-i'), 10));
+    });
+    $('tour-read').addEventListener('click', function () {
+      var s = tour.steps[tour.i]; if (s) openStory(s.event.id, { noFly: true });
+    });
+    $('start-tour-top').addEventListener('click', function () { startTour('us', true); });
+    $('about-tour').addEventListener('click', function () { startTour('us', true); });
+    document.addEventListener('keydown', function (ev) {
+      if (!tour.active || !$('story').hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+      if (ev.key === 'ArrowRight') $('tour-next').click();
+      if (ev.key === 'ArrowLeft') $('tour-back').click();
+    });
+  }
+  var tourEventId = null;
+  var closeAboutPanel = function () {};
+
   /* ---------- Update loop ---------- */
   function update() {
     shown = events.filter(matches);
@@ -504,6 +766,8 @@
     setupList();
     setupTimeline();
     var closeAbout = setupAbout();
+    closeAboutPanel = closeAbout;
+    setupTour();
     renderLegend();
     try { setupGlobe(); } catch (err) { globe = null; console.warn('Globe unavailable, showing list:', err); }
     syncControls();
@@ -516,11 +780,12 @@
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;
-      if (!$('about').hidden) closeAbout(); else if (!$('story').hidden) closeStory();
+      if (!$('about').hidden) closeAbout(); else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
     });
   }
 
-  fetch('data/events.json')
+  fetch('data/tours.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    .then(function (t) { tours = t || {}; return fetch('data/events.json'); })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
     .catch(function (err) {
