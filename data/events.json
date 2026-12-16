@@ -2620,5 +2620,482 @@
       "Sources do not yet state 'some of the first organized dive-bombing attacks', Sandino's 1934 killing or the Somoza dynasty; add sources.",
       "Consider whether this fits the evidence standard without a documented atrocity; Joshua to decide."
     ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "slavery-united-states"
+    ],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created (colonial era batch)"
+      }
+    ],
+    "id": "columbus-hispaniola",
+    "title": "Columbus's rule of Hispaniola and the enslavement of the Taíno",
+    "location": {
+      "name": "Hispaniola (marker at La Isabela, Dominican Republic)",
+      "country": "Dominican Republic",
+      "lat": 19.89,
+      "lng": -71.08,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1493",
+      "end": "1500",
+      "display": "1493 to 1500"
+    },
+    "responsible": [
+      {
+        "party": "Spain",
+        "unit": "Christopher Columbus as governor for the Crown of Castile, with his brothers Bartolomé and Diego"
+      }
+    ],
+    "type": {
+      "primary": "enslavement-forced-labor",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 500,
+        "high": 500,
+        "note": "Taíno shipped to Spain as slaves in early 1495; about 300 survived the voyage (LDHI)"
+      },
+      "notes": "The Taíno population of Hispaniola collapsed after 1492, mostly from European diseases, plus violence, forced labor and famine. By 1550 the Taíno were close to extinction (Library of Congress). Estimates of the 1492 population vary widely."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Christopher Columbus, a Genoese navigator sailing for the Spanish Crown, crossed the Atlantic in 1492 and made four voyages to the Caribbean and Central America. His voyages began lasting contact between Europe and the Americas, and his navigation of the Atlantic wind routes was a major feat of seamanship. As governor of Hispaniola from 1493 he ran the first Spanish colony there. Taíno people were made to pay tribute in gold or labor; those who could not were punished or enslaved. In early 1495 Columbus loaded his ships with about 500 enslaved Taíno for sale in Spain; about 300 survived the voyage. Settlers also suffered under his rule. In 1500 the Crown sent Francisco de Bobadilla to investigate; he removed Columbus as governor and sent him and his brothers back to Spain in chains. Columbus was freed but never got his governorship back.",
+      "who_was_affected": "The Taíno people of Hispaniola, and Spanish settlers punished under Columbus's rule.",
+      "what_the_records_show": "Bobadilla's 48-page report, with testimony from 23 witnesses, was found in a Spanish state archive and published by historians Consuelo Varela and Isabel Aguirre in 2006. It records punishments such as cutting off a man's ears and nose for stealing corn before selling him as a slave. Varela summarized: 'Columbus' government was characterized by a form of tyranny.' The Spanish monarchs halted Columbus's slaving and in 1501 ordered Hispaniola's governor to return property taken from Taíno and pay them wages.",
+      "what_those_responsible_said": [
+        {
+          "date": "1492",
+          "speaker": "Christopher Columbus, letter on the first voyage",
+          "quote": "very many islands, filled with innumerable people",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How should Columbus be remembered?",
+          "positions": [
+            {
+              "view": "He is honored for the voyages that connected Europe and the Americas and for his skill as a navigator.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Historians using the Bobadilla report and Spanish records describe his government as tyrannical and say he began the enslavement of Native Americans for sale.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "How many Taíno died, and why?",
+          "positions": [
+            {
+              "view": "Most historians say disease killed the majority, with violence, forced labor and famine adding to the toll.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Estimates of the 1492 population range from about 100,000 to several million, so the number of deaths is uncertain.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Columbus and the Taíno (Exploring the Early Americas)",
+        "publisher": "Library of Congress",
+        "url": "https://loc.gov/exhibits/exploring-the-early-americas/columbus-and-the-taino.html",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Article on the newly found Bobadilla report (The Guardian, reprinted in Taipei Times, Aug 8, 2006)",
+        "publisher": "The Guardian / Taipei Times",
+        "url": "https://www.taipeitimes.com/News/world/archives/2006/08/08/2003322345",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 3,
+        "title": "The Spanish and New World slavery (African Laborers for a New Empire)",
+        "publisher": "Lowcountry Digital History Initiative, College of Charleston",
+        "url": "https://ldhi.library.cofc.edu/exhibits/show/african_laborers_for_a_new_emp/the_spanish_and_new_world_slav",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Needs Tier 1 and Tier 2: Varela and Aguirre, La caída de Cristóbal Colón: el juicio de Bobadilla (2006), and Massimo Livi Bacci's work on Taíno population (Hispanic American Historical Review, 2003).",
+      "The 1492 population range (100,000 to several million) came from a non-citable paper; replace with Livi Bacci or Noble David Cook.",
+      "The 1495 figures (500 shipped, 300 survived) are from s3 only; find a second source.",
+      "Achievements sentence ('major feat of seamanship') needs a Tier 2 source, for example Samuel Eliot Morison or Felipe Fernández-Armesto."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "pequot-war-mystic-massacre",
+      "slavery-united-states"
+    ],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created (colonial era batch)"
+      }
+    ],
+    "id": "king-philips-war",
+    "title": "King Philip's War (Metacom's War)",
+    "location": {
+      "name": "Southern New England (marker at Mount Hope, Bristol, Rhode Island)",
+      "country": "United States",
+      "lat": 41.69,
+      "lng": -71.26,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1675-06",
+      "end": "1678",
+      "display": "1675 to 1678"
+    },
+    "responsible": [
+      {
+        "party": "England",
+        "unit": "Plymouth, Massachusetts Bay, Connecticut and Rhode Island colonies and their militias, with Mohegan and Pequot allies"
+      },
+      {
+        "party": "Wampanoag-led alliance",
+        "unit": "Wampanoag, Narragansett, Nipmuc and other nations under Metacom (King Philip)"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Thousands of English and Native people were killed; relative to population it was the deadliest war in American history (Gordon S. Wood). Thousands of Native people were sold into slavery abroad."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Metacom, the Wampanoag leader the English called King Philip, led an alliance of Native nations against the New England colonies after decades of land loss and colonial pressure. Native forces destroyed or damaged 25 English towns, more than half of those in New England, and killed thousands of settlers. Colonial forces and their Native allies attacked Native towns and food supplies. In December 1675 colonial troops attacked a fortified Narragansett town in the Great Swamp in Rhode Island, killing hundreds, including many women and children. Metacom was killed in August 1676. Colonies sold captured and surrendered Native people, including non-combatants and children, into slavery in Barbados, Bermuda, Jamaica, the Azores, Spain and Tangier.",
+      "who_was_affected": "Wampanoag, Narragansett, Nipmuc and other Native nations of southern New England, who lost thousands of people killed, starved or enslaved and most of their remaining land; and English colonists, thousands of whom were killed.",
+      "what_the_records_show": "Historian Linford Fisher's study of colonial records (Ethnohistory, 2017) found that Native people who surrendered to avoid enslavement, including non-combatants, were enslaved at nearly the same rate as captured fighters. Rhode Island's 1676 law appeared to ban Indian slavery but in practice let surrendered people be 'disposed of' for the colony's benefit, with children five and under bound to serve until age 30.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was the Great Swamp attack a battle or a massacre?",
+          "positions": [
+            {
+              "view": "Colonial accounts called it the Great Swamp Fight, a victory over a hostile fortified town.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Narragansett descendants and many historians call it a massacre because of the many women, children and elderly burned in the town.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The Bloodiest War (Gordon S. Wood, review of Jill Lepore, The Name of War)",
+        "publisher": "New York Review of Books, April 9, 1998",
+        "url": "https://www.nybooks.com/articles/1998/04/09/the-bloodiest-war/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Study: Native Americans were enslaved at nearly the same rate after surrender as after capture (on Linford Fisher, Ethnohistory)",
+        "publisher": "Brown University",
+        "url": "https://www.brown.edu/index%2ephp/news/2017-02-15/enslavement",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add a sourced range for deaths on both sides and the Great Swamp toll (s1 gives no numbers).",
+      "Add Tier 1: colonial court and council records on sales of captives (for example Plymouth Colony Records).",
+      "Disputed positions both cite s1 as placeholder; add Narragansett tribal and colonial (Hubbard, Mather) sources.",
+      "Add statements: Increase Mather's history and Plymouth's display of Metacom's head, each sourced.",
+      "Party 'England' is the colonial power; confirm label. This entry is in this thread's scope, not the wars PR."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "king-philips-war"
+    ],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created (colonial era batch)"
+      }
+    ],
+    "id": "pequot-war-mystic-massacre",
+    "title": "Mystic Massacre (Pequot War)",
+    "location": {
+      "name": "Mistick Fort, Pequot Hill, Groton/Mystic, Connecticut",
+      "country": "United States",
+      "lat": 41.37,
+      "lng": -71.98,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1637-05-26",
+      "end": "1637-05-26",
+      "display": "May 26, 1637"
+    },
+    "responsible": [
+      {
+        "party": "England",
+        "unit": "Connecticut and Massachusetts Bay militia under Capt. John Mason and Capt. John Underhill, with Mohegan and Narragansett allies"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 400,
+        "high": 500,
+        "note": "Pequot dead during the Mistick campaign (Mashantucket Pequot Museum & Research Center); includes those killed in the withdrawal"
+      },
+      "affected": null,
+      "notes": "Thirty percent or more of the English force were casualties."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "During the Pequot War, English colonial militia and their Native allies attacked the fortified Pequot village at Mistick before dawn. The English set the fort on fire and shot people who fled. Most of those inside were women, children and elderly people. More Pequot were killed as the English withdrew. After the war, surviving Pequot were killed, enslaved, sold to the Caribbean or given to the Mohegan and Narragansett.",
+      "who_was_affected": "The Pequot people, mostly non-combatants inside the fort.",
+      "what_the_records_show": "The Mashantucket Pequot Museum & Research Center has studied the battlefield with National Park Service American Battlefield Protection Program grants. Its archaeology confirms the fort's burning and the English withdrawal route.",
+      "what_those_responsible_said": [
+        {
+          "date": "1637",
+          "speaker": "Capt. John Mason, A Brief History of the Pequot War",
+          "quote": "Some of them fell with our Shot; and probably more might, but for want of Munition.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many were killed in the fort itself?",
+          "positions": [
+            {
+              "view": "The museum gives 400 to 500 Pequot dead across the Mistick campaign, more of them in the withdrawal than at the fort.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Battle of Mistick Fort: the withdrawal",
+        "publisher": "Mashantucket Pequot Museum & Research Center (pequotwar.org)",
+        "url": "https://pequotwar.org/archaeology/battle-of-mystic-fort-core-area/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add Mason's and Underhill's narratives as Tier 1 (both 1637-38) with direct quotes, and a Tier 2 history (for example Andrew Lipman or Alfred Cave).",
+      "Treaty of Hartford (1638) outlawing the Pequot name and the enslavement of survivors need sources.",
+      "'Most of those inside were women, children and elderly' needs a direct source line."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "slavery-united-states",
+      "columbus-hispaniola"
+    ],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created (colonial era batch)"
+      }
+    ],
+    "id": "atlantic-slave-trade-ouidah",
+    "title": "Atlantic slave trade at Ouidah and the Kingdom of Dahomey",
+    "location": {
+      "name": "Ouidah, Benin (Bight of Benin)",
+      "country": "Benin",
+      "lat": 6.36,
+      "lng": 2.09,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1670",
+      "end": "1865",
+      "display": "Late 1600s to 1860s"
+    },
+    "responsible": [
+      {
+        "party": "Kingdom of Dahomey",
+        "unit": "Dahomean kings and their officials, who raided neighbors and controlled sales at Ouidah after 1727"
+      },
+      {
+        "party": "European slave-trading powers",
+        "unit": "French, English and Portuguese trading forts at Ouidah, and Brazilian merchants"
+      }
+    ],
+    "type": {
+      "primary": "enslavement-forced-labor",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 15000,
+        "high": 20000,
+        "note": "enslaved people exported from Ouidah per year at its early-1700s peak (PBS)"
+      },
+      "notes": "About 12.5 million Africans were taken across the Atlantic in the whole trade (figure cited by Brown University)."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Ouidah, on the coast of present-day Benin, became one of the busiest slave ports in Africa in the late 1600s. The French set up a trading post there in 1671, followed by the English and Portuguese. In 1727-28 the inland Kingdom of Dahomey conquered Ouidah and ran it as its main port. Dahomey's early kings tried to run the trade as a royal monopoly and supplied captives mainly by raiding and war; later, private merchants and middlemen bought captives from farther inland. King Ghezo waged yearly military campaigns in the 1800s, and many captives were sold to the Americas through his agent, the Brazilian merchant Francisco Félix de Souza. The trade at Ouidah declined after Brazil ended its slave trade in 1851, and by 1865 palm oil had replaced slaves as its main export.",
+      "who_was_affected": "Men, women and children captured in wars and raids on peoples neighboring Dahomey, and from farther inland, who were sold to European and Brazilian traders and shipped to the Americas.",
+      "what_the_records_show": "Historian Robin Law's study of Dahomey (Journal of African History, 1989) documents the royal monopoly, slave-raiding and the later merchant middlemen. In 1999 Ghana's National House of Chiefs apologized for chiefs' role in the trade, and Benin's President Mathieu Kérékou hosted a reconciliation conference and apologized the same year.",
+      "what_those_responsible_said": [
+        {
+          "date": "1999-08-09",
+          "speaker": "Odeefuo Boa Amponsem, Denkyirahene, President of Ghana's National House of Chiefs",
+          "quote": "seek forgiveness for the role our fathers played in the brutal and inhuman act",
+          "source_id": "s5"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Did African rulers sell 'their own people'?",
+          "positions": [
+            {
+              "view": "Dahomey's kings mainly sold captives taken from neighboring peoples in war and raids, not their own subjects; Africans did not then see themselves as one people.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Some historians and many West Africans today stress that African rulers and merchants were active, organized partners in the trade and share responsibility with Europeans.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "Who bears the main responsibility?",
+          "positions": [
+            {
+              "view": "European and American demand, ships, financing and plantations drove the trade's scale.",
+              "source_id": "s3"
+            },
+            {
+              "view": "African states and merchants chose to supply it and profited from it.",
+              "source_id": "s4"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Ouidah (Wonders of the African World)",
+        "publisher": "PBS",
+        "url": "https://www.pbs.org/wonders/Episodes/Epi3/ouidah.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Slave-Raiders and Middlemen, Monopolists and Free-Traders: the supply of slaves for the Atlantic trade in Dahomey, c. 1715-1850 (Robin Law)",
+        "publisher": "Journal of African History, vol. 30, 1989 (Cambridge University Press)",
+        "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/slaveraiders-and-middlemen-monopolists-and-freetraders-the-supply-of-slaves-for-the-atlantic-trade-in-dahomey-c-17151850/25FD3A6506F945524A260237736CA0BB",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "abstract read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Public memory of slavery in Benin (Ana Lucia Araujo, May 2007)",
+        "publisher": "History in Focus, Institute of Historical Research, University of London",
+        "url": "https://archives.history.ac.uk/history-in-focus/Slavery/articles/araujo.html",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Slavery's bitter legacy in West Africa",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2004/04/12/1833314/slaverys-bitter-legacy-in-w-africa",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "National House of Chiefs apologises for chiefs' role in slave trade (Aug 10, 1999)",
+        "publisher": "GhanaWeb",
+        "url": "https://www.ghanaweb.com/GhanaHomePage/NewsArchive/National-House-Chiefs-apologises-for-chiefs-role-in-slave-trade-8270",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Kérékou's 1999 apology is not yet sourced; add a news or scholarly source and a direct quote.",
+      "Add SlaveVoyages.org (Trans-Atlantic Slave Trade Database) counts for Ouidah embarkations as the Tier 2 number.",
+      "'Africans did not see themselves as one people' needs a direct scholarly source (s2 abstract does not state it).",
+      "First 'Who bears responsibility' position cites s3 as placeholder; replace with a source that states it.",
+      "Consider sister entries for other states in the trade (Asante, Oyo, Kongo, Portuguese Angola)."
+    ]
   }
 ]
