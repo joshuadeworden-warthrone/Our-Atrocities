@@ -242,15 +242,36 @@
       .ringRepeatPeriod(1800);
 
     if (window.topojson) {
-      fetch('assets/vendor/countries-110m.json').then(function (r) { return r.json(); }).then(function (topo) {
-        var countries = topojson.feature(topo, topo.objects.countries).features;
-        globe.polygonsData(countries)
-          .polygonAltitude(0.004)
-          .polygonCapColor(function () { return 'rgba(0,0,0,0)'; })
-          .polygonSideColor(function () { return 'rgba(0,0,0,0)'; })
-          .polygonStrokeColor(function () { return 'rgba(255,255,255,0.35)'; })
-          .polygonLabel(function (d) { return '<span style="font:12px system-ui">' + esc(d.properties.name) + '</span>'; });
-      }).catch(function () { /* borders are optional */ });
+      var getJson = function (u) { return fetch(u).then(function (r) { return r.json(); }); };
+      var hovered = null;
+      Promise.all([getJson('assets/vendor/countries-110m.json'), getJson('assets/vendor/us-states-10m.json').catch(function () { return null; })])
+        .then(function (res) {
+          var countries = topojson.feature(res[0], res[0].objects.countries).features;
+          countries.forEach(function (f) { f.properties.kind = 'country'; });
+          var states = [];
+          if (res[1]) {
+            states = topojson.feature(res[1], res[1].objects.states).features;
+            states.forEach(function (f) { f.properties.kind = 'state'; });
+          }
+          globe.polygonsData(countries.concat(states))
+            .polygonAltitude(function (d) { return d.properties.kind === 'state' ? 0.005 : 0.004; })
+            .polygonCapColor(function (d) {
+              if (d !== hovered) return 'rgba(0,0,0,0)';
+              return d.properties.kind === 'state' ? 'rgba(224,164,88,0.22)' : 'rgba(255,255,255,0.08)';
+            })
+            .polygonSideColor(function () { return 'rgba(0,0,0,0)'; })
+            .polygonStrokeColor(function (d) { return d.properties.kind === 'state' ? 'rgba(224,164,88,0.55)' : 'rgba(255,255,255,0.35)'; })
+            .polygonLabel(function (d) {
+              return '<span style="font:12px system-ui;background:rgba(10,14,24,.85);padding:3px 7px;border-radius:5px">' +
+                esc(d.properties.name) + (d.properties.kind === 'state' ? ' <span style="opacity:.7">(U.S. state)</span>' : '') + '</span>';
+            })
+            .onPolygonHover(function (d) {
+              if (d && d.properties.kind === 'country' && d.properties.name === 'United States of America' && hovered && hovered.properties.kind === 'state') return;
+              hovered = d || null;
+              globe.polygonCapColor(globe.polygonCapColor());
+            })
+            .polygonsTransitionDuration(0);
+        }).catch(function () { /* borders are optional */ });
     }
 
     if (typeof globe.onZoom === 'function') {
