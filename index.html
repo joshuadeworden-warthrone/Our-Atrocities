@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Atrocities: a documented world map</title>
+<meta name="description" content="A free public map of documented atrocities, war crimes, repression and protest. Every event shows what the records say, what those responsible said, what is disputed, and where to check for yourself.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Our Atrocities</h1>
+    <p>Documented history, with the evidence attached.</p>
+  </div>
+  <nav class="views" aria-label="View">
+    <button type="button" id="view-globe" class="active" aria-pressed="true">Globe</button>
+    <button type="button" id="view-list" aria-pressed="false">List</button>
+    <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters">Filters <span id="filter-count"></span></button>
+  </nav>
+</header>
+
+<aside id="filters" class="filters" aria-label="Filters">
+  <div class="filters-head">
+    <h2>Filter events</h2>
+    <button type="button" id="close-filters" class="icon" aria-label="Close filters">&times;</button>
+  </div>
+  <label class="field">Search
+    <input type="search" id="f-q" placeholder="Name, place, unit…">
+  </label>
+  <fieldset class="field"><legend>Type of event</legend><div id="f-type" class="checks"></div></fieldset>
+  <fieldset class="field"><legend>Years</legend>
+    <div class="range">
+      <label>From <input type="number" id="f-from" inputmode="numeric"></label>
+      <label>To <input type="number" id="f-to" inputmode="numeric"></label>
+    </div>
+  </fieldset>
+  <label class="field">Responsible party
+    <select id="f-party"><option value="">Any</option></select>
+  </label>
+  <label class="field">Where it happened
+    <select id="f-country"><option value="">Anywhere</option></select>
+  </label>
+  <label class="field">At least this many killed
+    <select id="f-killed">
+      <option value="0">Any</option>
+      <option value="100">100</option>
+      <option value="1000">1,000</option>
+      <option value="10000">10,000</option>
+      <option value="100000">100,000</option>
+    </select>
+  </label>
+  <fieldset class="field"><legend>Evidence strength</legend><div id="f-evidence" class="checks"></div></fieldset>
+  <div class="filters-foot">
+    <span id="result-count" aria-live="polite"></span>
+    <button type="button" id="reset-filters">Reset</button>
+    <button type="button" id="copy-link">Copy link to this view</button>
+  </div>
+</aside>
+
+<main>
+  <div id="globe" role="img" aria-label="Globe showing event locations. Use the List view for a text version."></div>
+  <section id="list" class="list" hidden aria-label="Events list">
+    <table>
+      <thead><tr><th>Event</th><th>When</th><th>Where</th><th>Type</th><th>Killed (range)</th><th>Evidence</th></tr></thead>
+      <tbody id="list-body"></tbody>
+    </table>
+  </section>
+  <div id="legend" class="legend" aria-hidden="true"></div>
+</main>
+
+<article id="story" class="story" hidden aria-live="polite" tabindex="-1"></article>
+
+<footer class="foot">
+  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <span>Pre-release: every event is still under review.</span>
+</footer>
+
+<noscript>
+  <p class="noscript">The interactive map needs JavaScript. Every event also has its own page: see <a href="events/">the event index</a>.</p>
+</noscript>
+
+<script src="assets/vendor/globe.gl.min.js"></script>
+<script src="assets/vendor/topojson-client.min.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

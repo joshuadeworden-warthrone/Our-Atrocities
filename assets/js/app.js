@@ -1,0 +1,389 @@
+/* Our Atrocities: globe, filters, story panel and list view. No build step. */
+(function () {
+  'use strict';
+
+  var TYPES = [
+    ['genocide', 'Genocide', '#d7263d'],
+    ['massacre', 'Massacre', '#f46036'],
+    ['war-crime', 'War crime', '#e0a458'],
+    ['torture-detention', 'Torture and detention abuse', '#c45bd6'],
+    ['forced-removal', 'Forced removal and internment', '#4f9dde'],
+    ['enslavement-forced-labor', 'Enslavement and forced labor', '#9b6b43'],
+    ['repression', 'Repression', '#7bc47f'],
+    ['covert-intervention', 'Covert intervention', '#8a8fa3'],
+    ['protest-resistance', 'Protest and resistance', '#f2e94e']
+  ];
+  var EVIDENCE = [
+    ['established', 'Established'],
+    ['well-documented', 'Well documented'],
+    ['contested', 'Contested']
+  ];
+  var SECTION_TITLES = {
+    what_happened: 'What happened',
+    who_was_affected: 'Who was affected',
+    what_the_records_show: 'What the records show',
+    what_those_responsible_said: 'What those responsible said',
+    what_is_disputed: 'What is disputed'
+  };
+  var TIER_NAMES = { 1: 'Primary record', 2: 'Investigation or scholarship', 3: 'Reference' };
+
+  var typeInfo = {};
+  TYPES.forEach(function (t) { typeInfo[t[0]] = { label: t[1], color: t[2] }; });
+  var evidenceLabel = {};
+  EVIDENCE.forEach(function (e) { evidenceLabel[e[0]] = e[1]; });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var events = [];
+  var shown = [];
+  var globe = null;
+  var acknowledged = {};
+  var state = defaultState();
+
+  function defaultState() {
+    return { q: '', types: [], from: null, to: null, party: '', country: '', killed: 0, evidence: [], event: '', view: 'globe' };
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function yearOf(s) { var m = String(s || '').match(/-?\d{3,4}/); return m ? parseInt(m[0], 10) : null; }
+  function startYear(e) { return yearOf(e.date && e.date.start); }
+  function endYear(e) { return yearOf(e.date && e.date.end) || startYear(e); }
+  function killedHigh(e) { var k = e.scale && e.scale.killed; return k ? (k.high || k.low || 0) : 0; }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function killedText(e) {
+    var k = e.scale && e.scale.killed;
+    if (!k) return 'Not estimated';
+    return k.low === k.high ? fmt(k.low) : fmt(k.low) + ' to ' + fmt(k.high);
+  }
+  function parties(e) { return (e.responsible || []).map(function (r) { return r.party; }); }
+
+  /* ---------- URL state ---------- */
+  function readHash() {
+    var s = defaultState();
+    var p = new URLSearchParams(location.hash.replace(/^#/, ''));
+    s.q = p.get('q') || '';
+    s.types = (p.get('type') || '').split(',').filter(Boolean);
+    s.from = p.get('from') ? parseInt(p.get('from'), 10) : null;
+    s.to = p.get('to') ? parseInt(p.get('to'), 10) : null;
+    s.party = p.get('party') || '';
+    s.country = p.get('country') || '';
+    s.killed = parseInt(p.get('killed') || '0', 10) || 0;
+    s.evidence = (p.get('evidence') || '').split(',').filter(Boolean);
+    s.event = p.get('event') || '';
+    s.view = p.get('view') === 'list' ? 'list' : 'globe';
+    return s;
+  }
+  function writeHash() {
+    var p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    if (state.types.length) p.set('type', state.types.join(','));
+    if (state.from != null) p.set('from', state.from);
+    if (state.to != null) p.set('to', state.to);
+    if (state.party) p.set('party', state.party);
+    if (state.country) p.set('country', state.country);
+    if (state.killed) p.set('killed', state.killed);
+    if (state.evidence.length) p.set('evidence', state.evidence.join(','));
+    if (state.event) p.set('event', state.event);
+    if (state.view === 'list') p.set('view', 'list');
+    var h = p.toString();
+    history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
+  }
+
+  /* ---------- Filtering ---------- */
+  function matches(e) {
+    if (state.q) {
+      var hay = [e.title, e.location && e.location.name, e.location && e.location.country,
+        (e.responsible || []).map(function (r) { return r.party + ' ' + (r.unit || ''); }).join(' ')].join(' ').toLowerCase();
+      if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+    }
+    if (state.types.length) {
+      var ts = [e.type.primary].concat(e.type.secondary || []);
+      if (!ts.some(function (t) { return state.types.indexOf(t) !== -1; })) return false;
+    }
+    if (state.from != null && endYear(e) != null && endYear(e) < state.from) return false;
+    if (state.to != null && startYear(e) != null && startYear(e) > state.to) return false;
+    if (state.party && parties(e).indexOf(state.party) === -1) return false;
+    if (state.country && (e.location && e.location.country) !== state.country) return false;
+    if (state.killed && killedHigh(e) < state.killed) return false;
+    if (state.evidence.length && state.evidence.indexOf(e.evidence_strength) === -1) return false;
+    return true;
+  }
+  function activeFilterCount() {
+    var n = 0;
+    if (state.q) n++;
+    if (state.types.length) n++;
+    if (state.from != null || state.to != null) n++;
+    if (state.party) n++;
+    if (state.country) n++;
+    if (state.killed) n++;
+    if (state.evidence.length) n++;
+    return n;
+  }
+
+  /* ---------- Filter controls ---------- */
+  function buildChecks(container, items, key, withSwatch) {
+    container.innerHTML = items.map(function (it) {
+      var sw = withSwatch ? '<span class="swatch" style="background:' + it[2] + '"></span>' : '';
+      return '<label><input type="checkbox" value="' + it[0] + '">' + sw + esc(it[1]) + '</label>';
+    }).join('');
+    container.addEventListener('change', function () {
+      state[key] = Array.prototype.slice.call(container.querySelectorAll('input:checked')).map(function (i) { return i.value; });
+      update();
+    });
+  }
+  function fillSelect(sel, values) {
+    values.sort().forEach(function (v) {
+      var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o);
+    });
+  }
+  function syncControls() {
+    $('f-q').value = state.q;
+    $('f-from').value = state.from != null ? state.from : '';
+    $('f-to').value = state.to != null ? state.to : '';
+    $('f-party').value = state.party;
+    $('f-country').value = state.country;
+    $('f-killed').value = String(state.killed);
+    Array.prototype.forEach.call($('f-type').querySelectorAll('input'), function (i) { i.checked = state.types.indexOf(i.value) !== -1; });
+    Array.prototype.forEach.call($('f-evidence').querySelectorAll('input'), function (i) { i.checked = state.evidence.indexOf(i.value) !== -1; });
+  }
+  function setupFilters() {
+    var usedTypes = {};
+    events.forEach(function (e) { [e.type.primary].concat(e.type.secondary || []).forEach(function (t) { usedTypes[t] = 1; }); });
+    buildChecks($('f-type'), TYPES.filter(function (t) { return usedTypes[t[0]]; }), 'types', true);
+    buildChecks($('f-evidence'), EVIDENCE, 'evidence', false);
+
+    var ps = {}, cs = {};
+    events.forEach(function (e) { parties(e).forEach(function (p) { ps[p] = 1; }); cs[e.location.country] = 1; });
+    fillSelect($('f-party'), Object.keys(ps));
+    fillSelect($('f-country'), Object.keys(cs));
+
+    var years = events.map(startYear).filter(function (y) { return y != null; });
+    $('f-from').placeholder = Math.min.apply(null, years);
+    $('f-to').placeholder = new Date().getFullYear();
+
+    $('f-q').addEventListener('input', function () { state.q = this.value.trim(); update(); });
+    $('f-from').addEventListener('change', function () { state.from = this.value === '' ? null : parseInt(this.value, 10); update(); });
+    $('f-to').addEventListener('change', function () { state.to = this.value === '' ? null : parseInt(this.value, 10); update(); });
+    $('f-party').addEventListener('change', function () { state.party = this.value; update(); });
+    $('f-country').addEventListener('change', function () { state.country = this.value; update(); });
+    $('f-killed').addEventListener('change', function () { state.killed = parseInt(this.value, 10) || 0; update(); });
+    $('reset-filters').addEventListener('click', function () {
+      var keep = { event: state.event, view: state.view };
+      state = defaultState(); state.event = keep.event; state.view = keep.view;
+      syncControls(); update();
+    });
+    $('copy-link').addEventListener('click', function () {
+      var btn = this;
+      var done = function () { btn.textContent = 'Link copied'; setTimeout(function () { btn.textContent = 'Copy link to this view'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () { prompt('Copy this link', location.href); });
+      else prompt('Copy this link', location.href);
+    });
+    var toggle = function (open) {
+      $('filters').classList.toggle('open', open);
+      $('toggle-filters').setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    $('toggle-filters').addEventListener('click', function () { toggle(!$('filters').classList.contains('open')); });
+    $('close-filters').addEventListener('click', function () { toggle(false); });
+  }
+
+  /* ---------- Globe ---------- */
+  function setupGlobe() {
+    if (typeof Globe !== 'function') throw new Error('Globe library missing');
+    globe = Globe()($('globe'))
+      .globeImageUrl('assets/img/earth-blue-marble.jpg')
+      .bumpImageUrl('assets/img/earth-topology.png')
+      .backgroundImageUrl('assets/img/night-sky.png')
+      .atmosphereColor('#7aa7ff')
+      .atmosphereAltitude(0.18)
+      .pointLat(function (e) { return e.location.lat; })
+      .pointLng(function (e) { return e.location.lng; })
+      .pointColor(function (e) { return (typeInfo[e.type.primary] || {}).color || '#fff'; })
+      .pointAltitude(function (e) { var k = killedHigh(e); return 0.02 + (k ? Math.min(0.25, Math.log10(k + 1) * 0.035) : 0.01); })
+      .pointRadius(0.45)
+      .pointResolution(16)
+      .pointLabel(function (e) {
+        return '<div style="background:rgba(10,14,24,.92);padding:6px 10px;border-radius:6px;font:13px system-ui">' +
+          '<b>' + esc(e.title) + '</b><br>' + esc(e.date.display) + ' · ' + esc((typeInfo[e.type.primary] || {}).label || '') + '</div>';
+      })
+      .onPointClick(function (e) { openStory(e.id); })
+      .ringLat(function (e) { return e.location.lat; })
+      .ringLng(function (e) { return e.location.lng; })
+      .ringColor(function (e) { var c = (typeInfo[e.type.primary] || {}).color || '#ffffff'; return function (t) { return hexA(c, 1 - t); }; })
+      .ringMaxRadius(3)
+      .ringPropagationSpeed(1.2)
+      .ringRepeatPeriod(1800);
+
+    if (window.topojson) {
+      fetch('assets/vendor/countries-110m.json').then(function (r) { return r.json(); }).then(function (topo) {
+        var countries = topojson.feature(topo, topo.objects.countries).features;
+        globe.polygonsData(countries)
+          .polygonAltitude(0.004)
+          .polygonCapColor(function () { return 'rgba(0,0,0,0)'; })
+          .polygonSideColor(function () { return 'rgba(0,0,0,0)'; })
+          .polygonStrokeColor(function () { return 'rgba(255,255,255,0.35)'; })
+          .polygonLabel(function (d) { return '<span style="font:12px system-ui">' + esc(d.properties.name) + '</span>'; });
+      }).catch(function () { /* borders are optional */ });
+    }
+
+    var controls = globe.controls();
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.35;
+    globe.pointOfView({ lat: 30, lng: -60, altitude: 2.4 });
+    var stop = function () { controls.autoRotate = false; };
+    $('globe').addEventListener('pointerdown', stop);
+    $('globe').addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('resize', function () { globe.width(window.innerWidth).height(window.innerHeight); });
+  }
+  function hexA(hex, a) {
+    var n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + Math.max(0, a).toFixed(2) + ')';
+  }
+
+  /* ---------- Legend and list ---------- */
+  function renderLegend() {
+    var used = {};
+    events.forEach(function (e) { used[e.type.primary] = 1; });
+    $('legend').innerHTML = TYPES.filter(function (t) { return used[t[0]]; }).map(function (t) {
+      return '<div><span class="swatch" style="background:' + t[2] + '"></span>' + esc(t[1]) + '</div>';
+    }).join('');
+  }
+  function renderList() {
+    var rows = shown.slice().sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
+    $('list-body').innerHTML = rows.map(function (e) {
+      return '<tr tabindex="0" data-id="' + esc(e.id) + '"><td><b>' + esc(e.title) + '</b></td><td>' + esc(e.date.display) +
+        '</td><td>' + esc(e.location.country) + '</td><td>' + esc((typeInfo[e.type.primary] || {}).label || e.type.primary) +
+        '</td><td>' + esc(killedText(e)) + '</td><td>' + esc(evidenceLabel[e.evidence_strength] || '') + '</td></tr>';
+    }).join('') || '<tr><td colspan="6">No events match these filters.</td></tr>';
+  }
+  function setupList() {
+    var open = function (ev) { var tr = ev.target.closest('tr[data-id]'); if (tr) openStory(tr.getAttribute('data-id')); };
+    $('list-body').addEventListener('click', open);
+    $('list-body').addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(ev); } });
+    $('view-globe').addEventListener('click', function () { setView('globe'); });
+    $('view-list').addEventListener('click', function () { setView('list'); });
+  }
+  function setView(v) {
+    state.view = globe ? v : 'list';
+    $('list').hidden = state.view !== 'list';
+    $('view-list').classList.toggle('active', state.view === 'list');
+    $('view-globe').classList.toggle('active', state.view === 'globe');
+    $('view-list').setAttribute('aria-pressed', state.view === 'list');
+    $('view-globe').setAttribute('aria-pressed', state.view === 'globe');
+    writeHash();
+  }
+
+  /* ---------- Story panel ---------- */
+  function sourceRef(e, sid) {
+    var i = (e.sources || []).findIndex(function (s) { return s.id === sid; });
+    return i === -1 ? '' : ' <a href="#src-' + esc(e.id) + '-' + esc(sid) + '" class="ref">[' + (i + 1) + ']</a>';
+  }
+  function storyHtml(e) {
+    var s = e.sections || {};
+    var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
+    h += '<h2>' + esc(e.title) + '</h2>';
+    h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
+    h += '<p class="meta">Responsible: ' + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
+    h += [e.type.primary].concat(e.type.secondary || []).map(function (t) {
+      var ti = typeInfo[t] || { label: t, color: '#888' };
+      return '<span class="tag" style="border-color:' + ti.color + '">' + esc(ti.label) + '</span>';
+    }).join('');
+    h += '<span class="tag">Evidence: ' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span>';
+    h += '<span class="tag">Killed: ' + esc(killedText(e)) + '</span>';
+    if (e.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
+
+    ['what_happened', 'who_was_affected', 'what_the_records_show'].forEach(function (k) {
+      if (s[k]) h += '<h3>' + SECTION_TITLES[k] + '</h3><p>' + esc(s[k]) + '</p>';
+    });
+    var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote; });
+    if (said.length) {
+      h += '<h3>' + SECTION_TITLES.what_those_responsible_said + '</h3>';
+      said.forEach(function (q) {
+        h += '<blockquote>“' + esc(q.quote) + '”<cite>' + esc(q.speaker) + (q.date ? ', ' + esc(q.date) : '') + sourceRef(e, q.source_id) + '</cite></blockquote>';
+      });
+    }
+    var disp = (s.what_is_disputed || []).filter(function (d) { return d.question; });
+    if (disp.length) {
+      h += '<h3>' + SECTION_TITLES.what_is_disputed + '</h3>';
+      disp.forEach(function (d) {
+        h += '<p><b>' + esc(d.question) + '</b></p><ul>' + (d.positions || []).map(function (p) {
+          return '<li>' + esc(p.view) + sourceRef(e, p.source_id) + '</li>';
+        }).join('') + '</ul>';
+      });
+    }
+    h += '<h3>Check for yourself</h3><ol>' + (e.sources || []).map(function (src) {
+      var arch = src.archived_url ? ' · <a href="' + esc(src.archived_url) + '" rel="noopener" target="_blank">archived copy</a>' : '';
+      return '<li id="src-' + esc(e.id) + '-' + esc(src.id) + '"><a href="' + esc(src.url) + '" rel="noopener" target="_blank">' + esc(src.title) + '</a>, ' +
+        esc(src.publisher) + '. <span class="notes">' + esc(TIER_NAMES[src.tier] || '') + arch + '</span></li>';
+    }).join('') + '</ol>';
+    h += '<p class="notes">Last checked ' + esc(e.last_checked) + '. <a href="events/' + esc(e.id) + '.html">Permanent page</a> · ' +
+      '<a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=' + encodeURIComponent('Correction: ' + e.title) + '" rel="noopener" target="_blank">Report an error</a></p>';
+    return h;
+  }
+  function openStory(id) {
+    var e = events.find(function (x) { return x.id === id; });
+    if (!e) return;
+    state.event = id; writeHash();
+    var el = $('story');
+    if (e.content_warning && !acknowledged[id]) {
+      el.innerHTML = '<button type="button" class="icon close" aria-label="Close">&times;</button>' +
+        '<div class="warning"><h2>' + esc(e.title) + '</h2><p>This account describes killing and abuse in factual detail.</p>' +
+        '<button type="button" id="ack">Continue reading</button></div>';
+    } else {
+      el.innerHTML = storyHtml(e);
+    }
+    el.hidden = false;
+    el.scrollTop = 0;
+    el.focus();
+    var ack = $('ack');
+    if (ack) ack.addEventListener('click', function () { acknowledged[id] = true; openStory(id); });
+    el.querySelector('.close').addEventListener('click', closeStory);
+    if (globe && state.view === 'globe') {
+      globe.controls().autoRotate = false;
+      globe.pointOfView({ lat: e.location.lat - 8, lng: e.location.lng + (window.innerWidth > 700 ? 18 : 0), altitude: 1.6 }, 1200);
+    }
+  }
+  function closeStory() {
+    $('story').hidden = true;
+    state.event = ''; writeHash();
+  }
+
+  /* ---------- Update loop ---------- */
+  function update() {
+    shown = events.filter(matches);
+    if (globe) { globe.pointsData(shown); globe.ringsData(shown); }
+    renderList();
+    var n = activeFilterCount();
+    $('filter-count').textContent = n ? '(' + n + ')' : '';
+    $('result-count').textContent = 'Showing ' + shown.length + ' of ' + events.length + ' events';
+    writeHash();
+  }
+
+  function init(data) {
+    events = data.filter(function (e) { return e.location && typeof e.location.lat === 'number'; });
+    state = readHash();
+    setupFilters();
+    setupList();
+    renderLegend();
+    try { setupGlobe(); } catch (err) { globe = null; console.warn('Globe unavailable, showing list:', err); }
+    syncControls();
+    setView(state.view);
+    update();
+    if (state.event) openStory(state.event);
+    window.addEventListener('hashchange', function () {
+      state = readHash(); syncControls(); setView(state.view); update();
+      if (state.event) openStory(state.event); else $('story').hidden = true;
+    });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('story').hidden) closeStory(); });
+  }
+
+  fetch('data/events.json')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(init)
+    .catch(function (err) {
+      document.body.insertAdjacentHTML('beforeend', '<p class="noscript">Could not load the event data (' + esc(err.message) +
+        '). If you opened this file directly, run a local web server instead, for example: python3 -m http.server</p>');
+    });
+})();
