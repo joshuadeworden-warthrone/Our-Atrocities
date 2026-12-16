@@ -11,12 +11,18 @@
     ['enslavement-forced-labor', 'Enslavement and forced labor', '#9b6b43'],
     ['repression', 'Repression', '#7bc47f'],
     ['covert-intervention', 'Covert intervention', '#8a8fa3'],
-    ['protest-resistance', 'Protest and resistance', '#f2e94e']
+    ['protest-resistance', 'Protest and resistance', '#f2e94e'],
+    ['covert-program', 'Covert program', '#5fd3c6'],
+    ['human-experimentation', 'Human experimentation', '#e86fa5']
   ];
+  var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention'];
+  var THEORY_LEVELS = ['unproven', 'disproven'];
   var EVIDENCE = [
     ['established', 'Established'],
     ['well-documented', 'Well documented'],
-    ['contested', 'Contested']
+    ['contested', 'Contested'],
+    ['unproven', 'Unproven theory'],
+    ['disproven', 'Disproven theory']
   ];
   var SECTION_TITLES = {
     what_happened: 'What happened',
@@ -42,10 +48,11 @@
   var partyColor = {};
   var PARTY_PALETTE = ['#e0a458', '#4f9dde', '#d7263d', '#7bc47f', '#c45bd6', '#f2e94e', '#f46036', '#5fd3c6', '#9b6b43', '#8a8fa3'];
   var zoomScale = 1, zoomTimer = null;
+  var placeFeatures = null, places = { aliases: {}, states: {}, countries: {} };
   var yearMin = 1500, yearMax = new Date().getFullYear();
 
   function defaultState() {
-    return { q: '', types: [], from: null, to: null, party: '', country: '', killed: 0, evidence: [], event: '', view: 'globe', color: 'type' };
+    return { q: '', types: [], from: null, to: null, party: '', country: '', usstate: '', killed: 0, evidence: [], event: '', view: 'globe', color: 'type', covert: false };
   }
 
   function esc(s) {
@@ -64,6 +71,7 @@
     return k.low === k.high ? fmt(k.low) : fmt(k.low) + ' to ' + fmt(k.high);
   }
   function markerColor(e) {
+    if (isTheory(e)) return e.evidence_strength === 'disproven' ? '#7a7f8c' : '#b8bcc8';
     if (state.color === 'party') return partyColor[parties(e)[0]] || '#ffffff';
     return (typeInfo[e.type.primary] || {}).color || '#ffffff';
   }
@@ -87,6 +95,8 @@
     s.event = p.get('event') || '';
     s.view = p.get('view') === 'list' ? 'list' : 'globe';
     s.color = p.get('color') === 'party' ? 'party' : 'type';
+    s.usstate = p.get('state') || '';
+    s.covert = p.get('section') === 'covert';
     return s;
   }
   function writeHash() {
@@ -102,12 +112,22 @@
     if (state.event) p.set('event', state.event);
     if (state.view === 'list') p.set('view', 'list');
     if (state.color === 'party') p.set('color', 'party');
+    if (state.usstate) p.set('state', state.usstate);
+    if (state.covert) p.set('section', 'covert');
     var h = p.toString();
     history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
   }
 
   /* ---------- Filtering ---------- */
+  function isTheory(e) { return THEORY_LEVELS.indexOf(e.evidence_strength) !== -1; }
+  function isCovert(e) {
+    var ts = [e.type.primary].concat(e.type.secondary || []);
+    return isTheory(e) || !!e.theory || ts.some(function (t) { return COVERT_TYPES.indexOf(t) !== -1; });
+  }
   function matches(e) {
+    if (state.covert && !isCovert(e)) return false;
+    if (!state.covert && isTheory(e) && state.evidence.indexOf(e.evidence_strength) === -1) return false;
+    if (state.usstate && e._state !== state.usstate) return false;
     if (state.q) {
       var hay = [e.title, e.location && e.location.name, e.location && e.location.country,
         (e.responsible || []).map(function (r) { return r.party + ' ' + (r.unit || ''); }).join(' ')].join(' ').toLowerCase();
@@ -132,6 +152,7 @@
     if (state.from != null || state.to != null) n++;
     if (state.party) n++;
     if (state.country) n++;
+    if (state.usstate) n++;
     if (state.killed) n++;
     if (state.evidence.length) n++;
     return n;
@@ -161,6 +182,9 @@
     $('f-country').value = state.country;
     $('f-killed').value = String(state.killed);
     $('f-color').value = state.color;
+    $('f-state').value = state.usstate;
+    document.body.classList.toggle('covert-mode', state.covert);
+    $('toggle-covert').setAttribute('aria-pressed', state.covert ? 'true' : 'false');
     syncTimeline();
     Array.prototype.forEach.call($('f-type').querySelectorAll('input'), function (i) { i.checked = state.types.indexOf(i.value) !== -1; });
     Array.prototype.forEach.call($('f-evidence').querySelectorAll('input'), function (i) { i.checked = state.evidence.indexOf(i.value) !== -1; });
@@ -194,6 +218,12 @@
     $('f-to').addEventListener('change', function () { state.to = this.value === '' ? null : parseInt(this.value, 10); syncTimeline(); update(); });
     $('f-party').addEventListener('change', function () { state.party = this.value; update(); });
     $('f-country').addEventListener('change', function () { state.country = this.value; update(); });
+    $('f-state').addEventListener('change', function () { state.usstate = this.value; update(); });
+    $('toggle-covert').addEventListener('click', function () {
+      state.covert = !state.covert;
+      if (tour.active) endTour();
+      syncControls(); update();
+    });
     $('f-killed').addEventListener('change', function () { state.killed = parseInt(this.value, 10) || 0; update(); });
     $('reset-filters').addEventListener('click', function () {
       var keep = { event: state.event, view: state.view };
@@ -259,6 +289,8 @@
             states = topojson.feature(res[1], res[1].objects.states).features;
             states.forEach(function (f) { f.properties.kind = 'state'; });
           }
+          placeFeatures = { countries: countries, states: states };
+          assignPlaces();
           globe.polygonsData(countries.concat(states))
             .polygonAltitude(function (d) { return d.properties.kind === 'state' ? 0.005 : 0.004; })
             .polygonCapColor(function (d) {
@@ -276,6 +308,7 @@
               hovered = d || null;
               globe.polygonCapColor(globe.polygonCapColor());
             })
+            .onPolygonClick(function (d) { openPlace(d); })
             .polygonsTransitionDuration(0);
         }).catch(function () { /* borders are optional */ });
     }
@@ -378,6 +411,8 @@
     }).join('');
     h += '<span class="tag">Evidence: ' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span>';
     h += '<span class="tag">Killed: ' + esc(killedText(e)) + '</span>';
+    if (e.evidence_strength === 'disproven') h += '<div class="banner theory disproven"><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim. It is listed so readers can see what the evidence shows.</div>';
+    else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
     if (e.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
 
     ['what_happened', 'who_was_affected', 'what_the_records_show'].forEach(function (k) {
@@ -398,6 +433,22 @@
           return '<li>' + esc(p.view) + sourceRef(e, p.source_id) + '</li>';
         }).join('') + '</ul>';
       });
+    }
+    if (e.theory && e.theory.claim) {
+      var item = function (x) {
+        if (typeof x === 'string') return '<li>' + esc(x) + '</li>';
+        var ids = x.sources_for || (x.source_id ? [x.source_id] : []);
+        return '<li>' + esc(x.text || x.claim || '') + ids.map(function (id) { return sourceRef(e, id); }).join('') + '</li>';
+      };
+      h += '<h3>The claim</h3><p>' + esc(e.theory.claim) + '</p>';
+      if ((e.theory.what_is_supported || []).length) h += '<div class="verdict yes"><b>What the record supports</b><ul>' + e.theory.what_is_supported.map(item).join('') + '</ul></div>';
+      if ((e.theory.what_is_not_supported || []).length) h += '<div class="verdict no"><b>What the record does not support</b><ul>' + e.theory.what_is_not_supported.map(item).join('') + '</ul></div>';
+    }
+    var dc = (e.declassified || []).filter(function (d) { return d.what; });
+    if (dc.length) {
+      h += '<h3>How it came to light</h3><ol class="key-dates">' + dc.map(function (d) {
+        return '<li><b>' + esc(d.date) + '</b> ' + esc(d.what) + sourceRef(e, d.source_id) + '</li>';
+      }).join('') + '</ol>';
     }
     var tl = (e.timeline || []).filter(function (t) { return t.event; });
     if (tl.length) {
@@ -566,6 +617,108 @@
   function refreshColors() {
     if (globe) { globe.pointsData(shown.slice()); globe.ringsData(shown.slice()); }
   }
+
+  /* ---------- Places ---------- */
+  function ringContains(ring, x, y) {
+    var inside = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  function featureContains(f, lng, lat) {
+    var g = f.geometry; if (!g) return false;
+    var polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+    return polys.some(function (poly) {
+      if (!ringContains(poly[0], lng, lat)) return false;
+      for (var k = 1; k < poly.length; k++) if (ringContains(poly[k], lng, lat)) return false;
+      return true;
+    });
+  }
+  function countryName(f) { var n = f.properties.name; return places.aliases[n] || n; }
+  function assignPlaces() {
+    if (!placeFeatures) return;
+    events.forEach(function (e) {
+      var lat = e.location.lat, lng = e.location.lng;
+      var st = placeFeatures.states.find(function (f) { return featureContains(f, lng, lat); });
+      e._state = st ? st.properties.name : '';
+    });
+    var sel = $('f-state'), keep = state.usstate;
+    sel.innerHTML = '<option value="">Any</option>';
+    var names = {};
+    events.forEach(function (e) { if (e._state) names[e._state] = 1; });
+    fillSelect(sel, Object.keys(names));
+    sel.value = keep;
+    update();
+  }
+  function eventsIn(f) {
+    if (f.properties.kind === 'state') return events.filter(function (e) { return e._state === f.properties.name; });
+    var name = countryName(f);
+    return events.filter(function (e) { return countries(e).indexOf(name) !== -1 || featureContains(f, e.location.lng, e.location.lat); });
+  }
+  function eventsBy(f) {
+    if (f.properties.kind === 'state') return [];
+    var name = countryName(f);
+    return events.filter(function (e) { return parties(e).indexOf(name) !== -1; });
+  }
+  function eventButtons(list) {
+    return '<ul class="place-events">' + list.slice().sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); }).map(function (e) {
+      return '<li><button type="button" data-go="' + esc(e.id) + '">' + esc(e.title) + ' <small>' + esc(e.date.display) + '</small></button></li>';
+    }).join('') + '</ul>';
+  }
+  function openPlace(f) {
+    if (!f) return;
+    if (tour.active) return;
+    var isState = f.properties.kind === 'state';
+    var name = isState ? f.properties.name : countryName(f);
+    var info = isState ? places.states[name] : places.countries[name];
+    var visible = function (e) { return state.covert || !isTheory(e); };
+    var here = eventsIn(f).filter(visible), by = eventsBy(f).filter(visible);
+    var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
+    h += '<h2>' + esc(name) + '</h2><p class="meta">' + esc(info && info.kind ? info.kind : (isState ? 'U.S. state' : 'Country')) + '</p>';
+    if (info) {
+      h += '<dl class="place-facts">';
+      if (info.capital) h += '<dt>Capital</dt><dd>' + esc(info.capital) + '</dd>';
+      if (info.statehood) h += '<dt>Statehood</dt><dd>' + esc(info.statehood) + '</dd>';
+      h += '</dl>';
+      if (info.summary) h += '<p>' + esc(info.summary) + '</p>';
+    }
+    h += '<h3>Events on the map here</h3>';
+    h += here.length ? eventButtons(here) : '<p class="notes">No events on the map are located here yet.</p>';
+    if (here.length) {
+      var canFilter = isState || $('f-country').querySelector('option[value="' + name.replace(/"/g, '') + '"]');
+      if (canFilter) h += '<p><button type="button" id="place-filter">Show only events here</button></p>';
+    }
+    if (by.length) {
+      h += '<h3>Events where ' + esc(name) + ' was responsible</h3>' + eventButtons(by);
+      h += '<p><button type="button" id="place-party">Show only these on the map</button></p>';
+    }
+    var el = $('story');
+    el.innerHTML = h;
+    if (window.innerWidth <= 700) { $('filters').classList.remove('open'); }
+    el.hidden = false; el.scrollTop = 0; el.focus();
+    el.querySelector('.close').addEventListener('click', closeStory);
+    Array.prototype.forEach.call(el.querySelectorAll('[data-go]'), function (b) {
+      b.addEventListener('click', function () { openStory(b.getAttribute('data-go')); });
+    });
+    var pf = $('place-filter');
+    if (pf) pf.addEventListener('click', function () {
+      if (isState) state.usstate = name; else state.country = name;
+      syncControls(); update();
+    });
+    var pp = $('place-party');
+    if (pp) pp.addEventListener('click', function () { state.party = name; syncControls(); update(); });
+    if (globe) { globe.controls().autoRotate = false; }
+  }
+
+  window.OurAtrocities = {
+    openPlace: function (name) {
+      if (!placeFeatures) return false;
+      var f = placeFeatures.states.concat(placeFeatures.countries).find(function (x) { return x.properties.name === name || countryName(x) === name; });
+      openPlace(f); return !!f;
+    }
+  };
 
   /* ---------- Guided tour ---------- */
   var tours = {};
@@ -785,7 +938,8 @@
   }
 
   fetch('data/tours.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
-    .then(function (t) { tours = t || {}; return fetch('data/events.json'); })
+    .then(function (t) { tours = t || {}; return fetch('data/places.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); })
+    .then(function (pl) { if (pl) places = { aliases: pl.aliases || {}, states: pl.states || {}, countries: pl.countries || {} }; return fetch('data/events.json'); })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
     .catch(function (err) {
