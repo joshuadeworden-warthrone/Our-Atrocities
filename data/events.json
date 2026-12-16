@@ -3032,5 +3032,393 @@
       "Add Spanish government statements on reconcentration (e.g., Weyler's 1896 orders) for 'what those responsible said'.",
       "Primary type is forced-removal because Spain's reconcentration is the main documented atrocity; review whether war-crime fits better for consistency with other war entries."
     ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 6, US wars)"
+      }
+    ],
+    "id": "panama-invasion-1989",
+    "title": "U.S. invasion of Panama",
+    "location": {
+      "name": "Panama City, including the El Chorrillo neighborhood",
+      "country": "Panama",
+      "lat": 8.95,
+      "lng": -79.54,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1989-12-20",
+      "end": "1990-01-31",
+      "display": "December 20, 1989 to January 1990"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. armed forces (Operation Just Cause)"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 202,
+        "high": 305,
+        "note": "Panamanian civilians. Low: U.S. Southern Command figure (January 1990). High: Americas Watch, 'at least 280 to 305 civilians, and possibly more'. Panamanian groups give higher figures; see disputed."
+      },
+      "affected": null,
+      "notes": "U.S. Southern Command also reported 314 Panamanian military dead."
+    },
+    "sections": {
+      "what_happened": "On December 20, 1989, the United States invaded Panama to remove and arrest its military ruler, Manuel Noriega. U.S. forces attacked the headquarters of the Panamanian Defense Forces in the densely populated El Chorrillo neighborhood without prior warning, and much of the neighborhood was destroyed by fire and fighting. Noriega surrendered on January 3, 1990.",
+      "who_was_affected": "Panamanian civilians, especially residents of El Chorrillo, a poor and largely Afro-Panamanian neighborhood; thousands were left homeless.",
+      "what_the_records_show": "Americas Watch (now Human Rights Watch) estimated at least 280 to 305 civilian deaths, about 50 percent higher than the Pentagon's original figure of 202. In Report No. 121/18 (October 5, 2018), the Inter-American Commission on Human Rights found that the operation 'did not comply with the basic principles of distinction, necessity, proportionality, and precaution', that the United States violated the right to life, and recommended full reparations.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many civilians were killed?",
+          "positions": [
+            {
+              "view": "U.S. Southern Command reported 202 civilian dead; Americas Watch estimated 280 to 305 or more.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Human Rights in Post-Invasion Panama (Americas Watch, 1991), appendix",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/legacy/campaigns/iraq/panama91_appen.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "IACHR publishes report on the merits on U.S. military invasion of Panama (Report No. 121/18)",
+        "publisher": "Inter-American Commission on Human Rights, Organization of American States",
+        "url": "https://oas.org/en/iachr/media_center/PReleases/2018/258.asp",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add Panama's December 20, 1989 Commission findings (identified victims) for the higher end of the range.",
+      "Add the U.S. government's stated justification (President George H.W. Bush's December 20, 1989 address) for 'what those responsible said'.",
+      "Possibly better typed as a single short war; check against the 1,000 battle-death scope rule (it falls below; included because the US is the priority)."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 6, US wars)"
+      }
+    ],
+    "id": "kosovo-war",
+    "title": "Kosovo War and NATO bombing of Yugoslavia",
+    "location": {
+      "name": "Kosovo and Serbia (marker at Pristina)",
+      "country": "Kosovo",
+      "lat": 42.66,
+      "lng": 21.17,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1998-02",
+      "end": "1999-06-10",
+      "display": "1998 to 1999 (NATO bombing March 24 to June 10, 1999)"
+    },
+    "responsible": [
+      {
+        "party": "Serbia (Federal Republic of Yugoslavia)",
+        "unit": "Yugoslav Army and Serbian police"
+      },
+      {
+        "party": "United States",
+        "unit": "NATO air forces, led by the United States"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 500,
+        "high": 500,
+        "note": "Civilians killed by NATO bombing only: 'about five hundred' in 90 incidents (Human Rights Watch, 2000). Deaths caused by Yugoslav and Serbian forces are not yet sourced here."
+      },
+      "affected": {
+        "low": 700000,
+        "high": 700000,
+        "note": "'At least 700,000 Kosovo Albanians' left Kosovo between late March and early June 1999 (ICTY, via UN News)."
+      },
+      "notes": ""
+    },
+    "sections": {
+      "what_happened": "Yugoslav and Serbian forces fought the Kosovo Liberation Army in 1998 and 1999. From March 24, 1999, NATO, led by the United States, bombed Yugoslavia for 78 days to force a withdrawal from Kosovo. During the bombing, Yugoslav and Serbian forces carried out a campaign of killings and mass expulsion of Kosovo Albanians. NATO strikes also killed civilians, including through cluster bombs. Yugoslav forces withdrew in June 1999.",
+      "who_was_affected": "Kosovo Albanians, who were killed and expelled en masse; civilians in Serbia and Kosovo killed in NATO strikes; later, Serbs and Roma in Kosovo targeted in reprisals.",
+      "what_the_records_show": "The International Criminal Tribunal for the former Yugoslavia convicted five senior Serbian and Yugoslav officials in 2009 of crimes against humanity and war crimes, including deportation and forcible transfer, finding that at least 700,000 Kosovo Albanians left Kosovo. Human Rights Watch found that 'NATO committed violations of international humanitarian law' and that about 500 civilians died in 90 incidents of NATO bombing, up to 150 of them from cluster bombs.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many civilians did NATO kill?",
+          "positions": [
+            {
+              "view": "Human Rights Watch counted about 500 civilian deaths in 90 incidents.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The Yugoslav government claimed at least 1,200 and as many as 5,000.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "UN tribunal convicts five top Serbian officials of war crimes in Kosovo (February 26, 2009)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2009/02/292492-un-tribunal-convicts-five-top-serbian-officials-war-crimes-kosovo",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "New figures on civilian deaths in Kosovo war (February 7, 2000)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2000/02/07/new-figures-civilian-deaths-kosovo-war",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add the ICTY Milutinovic et al. judgment itself as Tier 1.",
+      "Add total deaths in Kosovo from a Tier 2 source (e.g., Humanitarian Law Center's Kosovo Memory Book).",
+      "Add NATO and U.S. statements on civilian casualties (e.g., the Chinese embassy strike, Grdelica train) and the ICTY prosecutor's 2000 decision not to investigate NATO.",
+      "Location country 'Kosovo' is used even though Kosovo's status is disputed; review naming."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 6, US wars)"
+      }
+    ],
+    "id": "libya-2011",
+    "title": "Libyan civil war and NATO intervention",
+    "location": {
+      "name": "Libya (marker at Tripoli)",
+      "country": "Libya",
+      "lat": 32.89,
+      "lng": 13.19,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2011-02-15",
+      "end": "2011-10-31",
+      "display": "February to October 2011 (NATO operation March 19 to October 31)"
+    },
+    "responsible": [
+      {
+        "party": "Libya",
+        "unit": "Forces of Muammar Gaddafi's government"
+      },
+      {
+        "party": "United States",
+        "unit": "NATO air forces (U.S. led the first phase)"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 72,
+        "high": 72,
+        "note": "Civilians killed in eight NATO air strikes investigated by Human Rights Watch, including 20 women and 24 children. Overall war deaths are not yet sourced."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "sections": {
+      "what_happened": "In February 2011, Libyans rose up against Muammar Gaddafi's government, which responded with force. The UN Security Council authorized military action to protect civilians, and from March 19 a U.S.-led and then NATO-led air campaign struck Gaddafi's forces. Rebel forces took Tripoli in August, and Gaddafi was killed in October 2011. NATO air strikes killed civilians in some attacks, and NATO did not investigate them.",
+      "who_was_affected": "Libyan civilians in cities attacked by government forces, civilians killed in NATO strikes, and people targeted in reprisals by both sides.",
+      "what_the_records_show": "Human Rights Watch examined eight NATO air strikes that killed 72 civilians, including 20 women and 24 children, and found NATO had provided no specific information that the targets were military. NATO said it could not conduct post-operation investigations into civilian casualties in Libya.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Were the NATO strikes that killed civilians lawful?",
+          "positions": [
+            {
+              "view": "NATO officials told Human Rights Watch that all its targets were military objectives; Human Rights Watch said NATO gave no specific information to support that and called for investigations.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "NATO: Investigate civilian deaths in Libya (May 14, 2012)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2012/05/14/nato-investigate-civilian-deaths-libya",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Thin entry. Needs Tier 1 sources: UN Security Council Resolution 1973 (2011), the UN Commission of Inquiry on Libya (2012), and the ICC arrest warrant for Muammar Gaddafi (June 2011).",
+      "Add abuses by Gaddafi's forces and by rebel forces (e.g., Tawergha expulsion) with sources.",
+      "Overall death toll needs a sourced range."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [
+      "yazidi-genocide",
+      "syrian-civil-war",
+      "iraq-war"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 6, US wars)"
+      }
+    ],
+    "id": "war-against-isis",
+    "title": "War against the Islamic State in Iraq and Syria",
+    "location": {
+      "name": "Iraq and Syria (marker at Mosul)",
+      "country": "Iraq",
+      "lat": 36.34,
+      "lng": 43.13,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2014-08-08",
+      "end": "2019-03-23",
+      "display": "2014 to 2019 (U.S. air strikes from August 2014 to the fall of Baghuz)"
+    },
+    "responsible": [
+      {
+        "party": "Islamic State",
+        "unit": "ISIS"
+      },
+      {
+        "party": "United States",
+        "unit": "U.S.-led coalition (Operation Inherent Resolve)"
+      },
+      {
+        "party": "Iraq",
+        "unit": "Iraqi security forces"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 10600,
+        "high": 12600,
+        "note": "Two battles only: Mosul (9,000 to 11,000 civilians, AP 2017) and Raqqa (more than 1,600 civilians killed by coalition strikes, Amnesty International and Airwars 2019). Not a war-wide total."
+      },
+      "affected": null,
+      "notes": "In Mosul the coalition acknowledged 326 deaths; in Raqqa it acknowledged 159."
+    },
+    "sections": {
+      "what_happened": "After the Islamic State seized large parts of Iraq and Syria in 2014, a U.S.-led coalition began air strikes and supported Iraqi and Syrian Kurdish-led ground forces. The Islamic State committed mass killings, enslavement and genocide against Yazidis (see linked entry), and used civilians as human shields. The battles to retake Mosul (2016-2017) and Raqqa (2017) killed thousands of civilians, many by coalition and Iraqi bombardment. The Islamic State lost its last territory at Baghuz, Syria, in March 2019.",
+      "who_was_affected": "Civilians living under Islamic State rule, especially in Mosul and Raqqa; Yazidis, Christians, Shia and others targeted by the Islamic State; people killed in air and artillery strikes.",
+      "what_the_records_show": "An Associated Press investigation using morgue records found 9,000 to 11,000 people died in the battle for Mosul; around a third died in bombardments by the coalition or Iraqi forces, about a third were killed by the Islamic State, and the rest could not be attributed. The coalition acknowledged only 326. Amnesty International and Airwars found more than 1,600 civilians were reportedly killed by coalition strikes in Raqqa from June to October 2017; the coalition admitted 159 and called the rest 'non-credible'. Amnesty also documented that the Islamic State used human shields, mined exit routes and shot people trying to flee.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many civilians did coalition strikes kill?",
+          "positions": [
+            {
+              "view": "The coalition acknowledged 326 deaths in Mosul and 159 in Raqqa.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Independent investigations found roughly ten times as many.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Liberating Mosul from ISIS left more than 9,000 civilians dead: report (AP, December 2017)",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/storyline/isis-uncovered/liberating-mosul-isis-left-more-9-000-civilians-dead-report-n831431",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Syria: Unprecedented investigation reveals US-led Coalition killed more than 1,600 civilians in Raqqa 'death trap' (April 2019)",
+        "publisher": "Amnesty International",
+        "url": "https://www.amnesty.org/en/latest/news/2019/04/syria-unprecedented-investigation-reveals-us-led-coalition-killed-more-than-1600-civilians-in-raqqa-death-trap/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add Tier 1 sources: Combined Joint Task Force-Operation Inherent Resolve civilian casualty reports, and UN (UNAMI/OHCHR) reports on Mosul.",
+      "Add the 2019 Baghuz air strike (New York Times, 2021) and the Pentagon's 2022 Civilian Harm Mitigation plan.",
+      "Non-state party (Islamic State): check against evidence standard rule 1.2.",
+      "Related id yazidi-genocide comes from PR 1."
+    ]
   }
 ]
