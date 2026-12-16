@@ -2064,5 +2064,548 @@
       "Related ids holocaust and roma-sinti-genocide come from PR 1; merge that PR first or links will point nowhere.",
       "Add a disputed item on whether Allied area bombing and the atomic bombings were war crimes, with real sources (see also the Hiroshima and Nagasaki entry)."
     ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [
+      "anfal-campaign"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 4)"
+      }
+    ],
+    "id": "iran-iraq-war",
+    "title": "Iran–Iraq War",
+    "location": {
+      "name": "Iran–Iraq border region (marker near Basra and Khorramshahr)",
+      "country": "Iraq",
+      "lat": 30.5,
+      "lng": 47.8,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1980-09-22",
+      "end": "1988-08-20",
+      "display": "1980 to 1988"
+    },
+    "responsible": [
+      {
+        "party": "Iraq",
+        "unit": "Iraqi armed forces under Saddam Hussein"
+      },
+      {
+        "party": "Iran",
+        "unit": "Iranian armed forces and Basij"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 250000,
+        "high": 1250000,
+        "note": "Low: official Iraqi (about 250,000) and Iranian (155,081 to 183,623) figures each. High: Correlates of War, 500,000 Iraqi plus 750,000 Iranian dead. The Battle Deaths Dataset gives more than 600,000 in total (Kurzman, 2013)."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "sections": {
+      "what_happened": "Iraq invaded Iran on September 22, 1980. After Iran pushed Iraqi forces back in 1982, the war settled into years of trench warfare, attacks on cities (the 'war of the cities') and attacks on oil tankers in the Gulf. Iraq used chemical weapons, including mustard gas and nerve agents, against Iranian troops and against Iraqi Kurds (see the Anfal campaign entry). The war ended in a ceasefire under UN Security Council Resolution 598 on August 20, 1988.",
+      "who_was_affected": "Soldiers on both sides, including large numbers of young Iranian volunteers; civilians in border cities and in cities hit by missiles and air raids; Iranian soldiers and Kurdish civilians exposed to chemical weapons.",
+      "what_the_records_show": "UN Secretary-General missions in the mid-1980s investigated chemical weapons use, and Security Council Resolution 582 (February 24, 1986) deplored 'the use of chemical weapons contrary to obligations under the 1925 Geneva Protocol.' Iran's Basij organization counted 155,081 dead in direct engagement with Iraqi forces plus 16,154 killed in the 'war of the cities'.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many people died?",
+          "positions": [
+            {
+              "view": "Estimates range from official figures of about 250,000 Iraqi and 155,000 to 184,000 Iranian dead to Correlates of War's 500,000 Iraqi and 750,000 Iranian dead; Kurzman argues census data suggest the true toll may be lower than the high estimates.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Security Council Resolution 582 (1986)",
+        "publisher": "United Nations Digital Library",
+        "url": "https://digitallibrary.un.org/record/116401/files/S_RES_582%281986%29-EN.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Death Tolls of the Iran-Iraq War (Charles Kurzman, October 31, 2013)",
+        "publisher": "University of North Carolina at Chapel Hill",
+        "url": "https://kurzman.unc.edu/death-tolls-of-the-iran-iraq-war",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add the UN Secretary-General mission reports on chemical weapons (S/16433, 1984; S/17911, 1986) as Tier 1; they name Iraq as the user.",
+      "Add documented Iranian violations (for example treatment of POWs, use of child soldiers) with sources, or explain if none meet the standard.",
+      "Add the Halabja attack (March 16, 1988) as a linked event if PR 1's Anfal entry does not cover it.",
+      "Related id anfal-campaign comes from PR 1."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 4)"
+      }
+    ],
+    "id": "second-congo-war",
+    "title": "Second Congo War and wars in eastern Congo",
+    "location": {
+      "name": "Democratic Republic of the Congo (marker at Kisangani)",
+      "country": "Democratic Republic of the Congo",
+      "lat": 0.52,
+      "lng": 25.2,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1998-08-02",
+      "end": "2003-07-18",
+      "display": "1998 to 2003 (UN mapping covers 1993 to 2003; fighting in the east continues)"
+    },
+    "responsible": [
+      {
+        "party": "Democratic Republic of the Congo",
+        "unit": "Congolese armed forces and allied militias"
+      },
+      {
+        "party": "Rwanda",
+        "unit": "Rwandan Patriotic Army and allied Congolese rebels"
+      },
+      {
+        "party": "Uganda",
+        "unit": "Uganda People's Defence Force and allied rebels"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 2700000,
+        "high": 5400000,
+        "note": "Excess deaths, mostly from disease and hunger. The International Rescue Committee estimated 5.4 million since 1998 (range 3 to 7.6 million); the Human Security Report argued proper methods would cut that roughly in half."
+      },
+      "affected": null,
+      "notes": "At least 30,000 children were recruited or used by armed forces and groups (UN Mapping Report)."
+    },
+    "sections": {
+      "what_happened": "In 1998, Rwanda and Uganda backed a rebellion against Congo's president Laurent-Désiré Kabila, and Angola, Zimbabwe and Namibia sent troops to defend him. Armies of several states and dozens of Congolese armed groups fought over territory and mineral wealth, mostly in eastern Congo. All sides massacred civilians, used mass rape, and recruited children. A transitional government formed in 2003, but fighting in the east has continued.",
+      "who_was_affected": "Congolese civilians, especially in the eastern provinces; Rwandan Hutu refugees who fled to Congo after 1994; children recruited as fighters; women and girls subjected to sexual violence.",
+      "what_the_records_show": "The UN's 2010 Mapping Report documented 617 of the most serious violations of human rights and humanitarian law between 1993 and 2003, by at least 21 Congolese armed groups and the forces of eight other states. It said some attacks by Rwanda's army and allies on Hutu refugees 'may have committed acts which could constitute crimes of genocide', a question it said only a competent court could decide.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many people died?",
+          "positions": [
+            {
+              "view": "The International Rescue Committee estimated 5.4 million excess deaths since 1998, possibly between 3 and 7.6 million.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The Human Security Report project argued that better survey methods would cut the figure roughly in half.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Did Rwanda's army commit genocide against Hutu refugees?",
+          "positions": [
+            {
+              "view": "The UN Mapping Report said some acts could constitute genocide if proven in court. Rwanda rejected the report.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "DR Congo: UN releases most extensive report to date on war massacres, rapes (October 1, 2010)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2010/10/354522",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Review of Congo war halves death toll (2010)",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/id/wbna34958903",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add the UN Mapping Report itself (digitallibrary.un.org record 709895) as Tier 1.",
+      "'Rwanda rejected the report' is not yet sourced; add Rwanda's 2010 official response or remove.",
+      "Add ICJ judgment DRC v. Uganda (2005) as Tier 1 for Ugandan violations.",
+      "Ongoing M23 fighting (2021 onward) may need its own entry."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 4)"
+      }
+    ],
+    "id": "syrian-civil-war",
+    "title": "Syrian civil war",
+    "location": {
+      "name": "Syria (marker at Damascus)",
+      "country": "Syria",
+      "lat": 33.51,
+      "lng": 36.29,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2011-03",
+      "end": "2024-12-08",
+      "display": "2011 to 2024 (Assad government fell December 2024)"
+    },
+    "responsible": [
+      {
+        "party": "Syria",
+        "unit": "Syrian government forces, including the Syrian Arab Air Force"
+      },
+      {
+        "party": "Islamic State",
+        "unit": "ISIS"
+      },
+      {
+        "party": "Syrian armed opposition groups",
+        "unit": "Various"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "torture-detention",
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 306887,
+        "high": 306887,
+        "note": "Civilians killed as a direct result of war operations, March 2011 to March 2021 (OHCHR, 2022): 143,350 documented individually plus 163,537 estimated statistically. About 1.5 percent of Syria's pre-war population."
+      },
+      "affected": null,
+      "notes": "Does not include combatants or deaths after March 2021."
+    },
+    "sections": {
+      "what_happened": "In March 2011, Syrian security forces met peaceful protests with force, and the uprising became a civil war involving the government, many armed opposition groups, Kurdish-led forces, the Islamic State, and foreign states including Russia, Iran, Turkey and a U.S.-led coalition. Civilians were killed by air strikes, barrel bombs, sieges and chemical weapons. The war's main phase ended when the Assad government fell in December 2024.",
+      "who_was_affected": "Syrian civilians across the country; detainees in government prisons; people under siege; millions of refugees and displaced people.",
+      "what_the_records_show": "The UN Human Rights Office estimated in 2022 that 306,887 civilians were killed from March 2011 to March 2021. The Organisation for the Prohibition of Chemical Weapons' Investigation and Identification Team found in April 2020 that the Syrian Arab Air Force used sarin and chlorine in attacks on Ltamenah on March 24, 25 and 30, 2017, and that such operations occur only on orders from the highest levels of the armed forces.",
+      "what_those_responsible_said": [
+        {
+          "date": "2020-04",
+          "speaker": "Syrian Foreign Ministry, via the SANA state news agency (as reported by the Arms Control Association)",
+          "quote": "misleading",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Who carried out the chemical attacks?",
+          "positions": [
+            {
+              "view": "The OPCW investigation team concluded the Syrian air force did and found no evidence for Syria's claim that armed groups fabricated the attacks.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "UN Human Rights Office estimates more than 306,000 civilians were killed over 10 years in Syria conflict (June 28, 2022)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2022/06/1121532",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "OPCW Investigation Confirms Syria Responsible for Three Chemical Attacks in 2017 (April 13, 2020)",
+        "publisher": "Arms Control Association",
+        "url": "https://www.armscontrol.org/blog/2020-04-13/opcw-investigation-confirms-syria-responsible-three-chemical-attacks-2017",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add the OPCW IIT first report (S/1867/2020) and OHCHR report A/HRC/50/68 as Tier 1.",
+      "The fall of the Assad government (Dec 8, 2024) and foreign participants are stated without a source; add one.",
+      "Add the UN Commission of Inquiry on Syria findings on detention, torture and sieges, and the Islamic State's crimes (the Yazidi genocide entry in PR 1 covers part of this).",
+      "Non-state perpetrators (ISIS, opposition groups): check against evidence standard rule 1.2."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 4)"
+      }
+    ],
+    "id": "russia-ukraine-war",
+    "title": "Russia's full-scale invasion of Ukraine",
+    "location": {
+      "name": "Ukraine (marker in central Ukraine)",
+      "country": "Ukraine",
+      "lat": 48.9,
+      "lng": 33.0,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2022-02-24",
+      "end": "2026",
+      "display": "February 2022 to present (conflict in eastern Ukraine since 2014)"
+    },
+    "responsible": [
+      {
+        "party": "Russia",
+        "unit": "Russian armed forces and occupation authorities"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 15172,
+        "high": 15172,
+        "note": "Verified civilian deaths, 'at least 15,172', with 41,378 injured, February 24, 2022 to about February 2026 (UN Human Rights Monitoring Mission in Ukraine). The UN says actual numbers are likely higher."
+      },
+      "affected": null,
+      "notes": "Military deaths are not included and are not reliably published by either side."
+    },
+    "sections": {
+      "what_happened": "Russia launched a full-scale invasion of Ukraine on February 24, 2022. Russian forces have struck cities and energy infrastructure with missiles and drones, occupied parts of Ukraine, and deported or transferred Ukrainian civilians, including children. The war was continuing as of December 2026.",
+      "who_was_affected": "Ukrainian civilians, especially in frontline regions and occupied territories; children transferred to Russia; prisoners of war and detained civilians.",
+      "what_the_records_show": "The International Criminal Court issued arrest warrants on March 17, 2023 for President Vladimir Putin and Children's Rights Commissioner Maria Lvova-Belova for the war crime of unlawful deportation of children. In October 2025, the UN Independent International Commission of Inquiry on Ukraine found that Russian short-range drone attacks on civilians along more than 300 km of the Dnipro River amount to 'the crimes against humanity of murder and of forcible transfer of population.' UN monitors verified at least 15,172 civilians killed by early 2026.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Have Ukrainian forces committed violations?",
+          "positions": [
+            {
+              "view": "The UN Commission of Inquiry examined Russian allegations of Ukrainian drone attacks in occupied areas but was unable to conclude its investigation because it had no access to the territory.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Four years since the full-scale invasion of Ukraine: Key facts and findings (February 2026)",
+        "publisher": "UN OCHA, via ReliefWeb",
+        "url": "https://reliefweb.int/report/ukraine/four-years-full-scale-invasion-ukraine-key-facts-and-findings-february-2026",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Russia: International Criminal Court issues arrest warrant for Putin (March 17, 2023)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2023/03/1134732",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Russian authorities committed crimes against humanity targeting civilian population (October 27, 2025)",
+        "publisher": "UN Independent International Commission of Inquiry on Ukraine, via UN Ukraine",
+        "url": "https://ukraine.un.org/en/304119-russian-authorities-committed-crimes-against-humanity-targeting-civilian-population-through",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Ongoing war: casualty figures need updating each month from HRMMU; set a re-check schedule.",
+      "Add the ICC press release itself (icc-cpi.int did not load from the research container) as Tier 1.",
+      "Add Russian government statements (e.g., denial of targeting civilians, response to the ICC warrants) with sources.",
+      "Add Bucha (2022) and the Mariupol theatre strike as linked events.",
+      "Consider whether 2014-2022 (Crimea, Donbas) needs its own entry.",
+      "date.end is set to the current year (2026) so year filters include the ongoing war; update yearly."
+    ]
+  },
+  {
+    "status": "review",
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "last_checked": "2026-12-16",
+    "related": [],
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created as a war entry (wars research batch 4)"
+      }
+    ],
+    "id": "tigray-war",
+    "title": "Tigray war",
+    "location": {
+      "name": "Tigray region, northern Ethiopia (marker at Mekelle)",
+      "country": "Ethiopia",
+      "lat": 13.5,
+      "lng": 39.47,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2020-11-04",
+      "end": "2022-11-02",
+      "display": "November 2020 to November 2022"
+    },
+    "responsible": [
+      {
+        "party": "Ethiopia",
+        "unit": "Ethiopian National Defense Force and Amhara regional forces"
+      },
+      {
+        "party": "Eritrea",
+        "unit": "Eritrean Defence Forces"
+      },
+      {
+        "party": "Tigray People's Liberation Front",
+        "unit": "Tigray forces"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 100000,
+        "high": 600000,
+        "note": "Low: some Ethiopian officials say fewer than 100,000 were killed. Ghent University (March 2022): up to 500,000, including 150,000 to 200,000 from starvation. High: AU mediator Olusegun Obasanjo, 'about 600,000' (January 2023)."
+      },
+      "affected": null,
+      "notes": "More than 1,300 rapes were reported to authorities by mid-2021, likely far fewer than the real number."
+    },
+    "sections": {
+      "what_happened": "Fighting began in November 2020 between Ethiopia's federal government and the Tigray People's Liberation Front, which governed Tigray. Eritrean forces and Amhara regional forces fought alongside the federal army. Civilians were killed in massacres and summary executions, women and girls were raped, and food and crops were looted and destroyed while the region was under a blockade. Tigray forces also committed abuses against civilians, including in the Amhara and Afar regions. The war ended with a peace agreement signed in Pretoria on November 2, 2022.",
+      "who_was_affected": "Civilians in Tigray, and in neighboring Amhara and Afar; people who died of hunger and lack of medical care under the blockade; survivors of sexual violence; detainees.",
+      "what_the_records_show": "A joint investigation by the UN Human Rights Office and the Ethiopian Human Rights Commission, released November 3, 2021, found abuses by 'all sides', including torture, arbitrary detention, summary executions and gang rapes, up to late June 2021. It could not confirm deliberate starvation as a weapon of war. UN High Commissioner Michelle Bachelet said most violations were linked to Ethiopian and Eritrean forces.",
+      "what_those_responsible_said": [
+        {
+          "date": "2021-11-03",
+          "speaker": "Office of Prime Minister Abiy Ahmed, Ethiopia",
+          "quote": "clearly established the claim of genocide as false and utterly lacking of any factual basis",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many people died?",
+          "positions": [
+            {
+              "view": "Estimates run from under 100,000 (some Ethiopian officials) to up to 500,000 (Ghent University) and about 600,000 (AU mediator Obasanjo). Ethiopia's human rights chief said the full number will probably never be known.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Was there genocide or deliberate starvation?",
+          "positions": [
+            {
+              "view": "The joint UN-Ethiopian investigation could not confirm deliberate starvation; Ethiopia's government said it disproved genocide claims. The investigation covered only events to June 2021 and had limited access.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "U.N. report says Ethiopia's war marked by 'extreme brutality' (AP, November 3, 2021)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/world/u-n-report-says-ethiopias-war-marked-by-extreme-brutality",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Tigray death toll could be as high as 600,000, African Union envoy says (January 16, 2023)",
+        "publisher": "The National",
+        "url": "https://thenationalnews.com/world/africa/2023/01/16/tigray-death-toll-could-be-as-high-as-600000-african-union-envoy-says",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "review_notes": [
+      "Add the OHCHR-EHRC joint report itself (digitallibrary.un.org record 3947207) as Tier 1.",
+      "Add the UN International Commission of Human Rights Experts on Ethiopia (2022) findings, which went further than the joint report.",
+      "Add the Axum massacre (Nov 2020) as a linked event.",
+      "Non-state party (TPLF): check against evidence standard rule 1.2; TPLF was Tigray's regional government at the start."
+    ]
   }
 ]
