@@ -41,6 +41,7 @@
   var sortKey = 'year', sortDir = 1;
   var partyColor = {};
   var PARTY_PALETTE = ['#e0a458', '#4f9dde', '#d7263d', '#7bc47f', '#c45bd6', '#f2e94e', '#f46036', '#5fd3c6', '#9b6b43', '#8a8fa3'];
+  var zoomScale = 1, zoomTimer = null;
   var yearMin = 1500, yearMax = new Date().getFullYear();
 
   function defaultState() {
@@ -225,8 +226,8 @@
       .pointLat(function (e) { return e.location.lat; })
       .pointLng(function (e) { return e.location.lng; })
       .pointColor(markerColor)
-      .pointAltitude(function (e) { var k = killedHigh(e); return 0.02 + (k ? Math.min(0.25, Math.log10(k + 1) * 0.035) : 0.01); })
-      .pointRadius(function (e) { var k = killedHigh(e); return 0.35 + (k ? Math.min(0.6, Math.log10(k + 1) * 0.08) : 0); })
+      .pointAltitude(function (e) { var k = killedHigh(e); return (0.02 + (k ? Math.min(0.25, Math.log10(k + 1) * 0.035) : 0.01)) * zoomScale; })
+      .pointRadius(function (e) { var k = killedHigh(e); return (0.35 + (k ? Math.min(0.6, Math.log10(k + 1) * 0.08) : 0)) * Math.max(0.45, zoomScale); })
       .pointResolution(16)
       .pointLabel(function (e) {
         return '<div style="background:rgba(10,14,24,.92);padding:6px 10px;border-radius:6px;font:13px system-ui">' +
@@ -252,6 +253,15 @@
       }).catch(function () { /* borders are optional */ });
     }
 
+    if (typeof globe.onZoom === 'function') {
+      globe.onZoom(function (pov) {
+        var z = Math.max(0.12, Math.min(1, pov.altitude / 2));
+        if (Math.abs(z - zoomScale) < 0.05) return;
+        zoomScale = z;
+        clearTimeout(zoomTimer);
+        zoomTimer = setTimeout(function () { globe.pointAltitude(globe.pointAltitude()).pointRadius(globe.pointRadius()); }, 80);
+      });
+    }
     var controls = globe.controls();
     controls.autoRotate = true;
     controls.autoRotateSpeed = 0.35;
@@ -390,7 +400,35 @@
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link', url); });
     else prompt('Copy this link', url);
   }
-  function openStory(id) {
+  /* ---------- Camera flights ---------- */
+  var flight = 0;
+  function framing(e, altitude) {
+    var narrow = window.innerWidth <= 700;
+    var storyOpen = !$('story').hidden;
+    var lngShift = !narrow && storyOpen ? altitude * 14 : 0;
+    var latShift = narrow ? altitude * 10 : 0;
+    return { lat: e.location.lat - latShift, lng: e.location.lng + lngShift, altitude: altitude };
+  }
+  function flyTo(e) {
+    if (!globe || state.view !== 'globe') return;
+    var my = ++flight;
+    globe.controls().autoRotate = false;
+    var cur = globe.pointOfView();
+    var high = Math.max(cur.altitude, 1.8);
+    var near = framing(e, 0.55);
+    var dist = Math.abs(cur.lat - e.location.lat) + Math.abs(((cur.lng - e.location.lng + 540) % 360) - 180);
+    var turn = dist > 25 ? 1100 : 300;
+    globe.pointOfView({ lat: near.lat, lng: near.lng, altitude: high }, turn);
+    setTimeout(function () { if (my === flight) globe.pointOfView(near, 1700); }, turn + 50);
+  }
+  function flyOut(pov) {
+    if (!globe) return;
+    flight++;
+    var cur = globe.pointOfView();
+    globe.pointOfView(pov || { lat: cur.lat, lng: cur.lng, altitude: 2.2 }, 1400);
+  }
+
+  function openStory(id, opts) {
     var e = events.find(function (x) { return x.id === id; });
     if (!e) return;
     state.event = id; writeHash();
@@ -403,24 +441,25 @@
       el.innerHTML = storyHtml(e) + navHtml(e);
     }
     if (window.innerWidth <= 700) { $('filters').classList.remove('open'); $('toggle-filters').setAttribute('aria-expanded', 'false'); }
+    if (tour.active && window.innerWidth <= 700) $('tour').hidden = true;
     el.hidden = false;
     el.scrollTop = 0;
     el.focus();
     var ack = $('ack');
-    if (ack) ack.addEventListener('click', function () { acknowledged[id] = true; openStory(id); });
+    if (ack) ack.addEventListener('click', function () { acknowledged[id] = true; openStory(id, { noFly: true }); });
     el.querySelector('.close').addEventListener('click', closeStory);
     Array.prototype.forEach.call(el.querySelectorAll('[data-go]'), function (b) {
-      b.addEventListener('click', function () { openStory(b.getAttribute('data-go')); });
+      b.addEventListener('click', function () { if (tour.active) endTour(); openStory(b.getAttribute('data-go')); });
     });
     var sb = el.querySelector('[data-share]');
     if (sb) sb.addEventListener('click', function () { share(e, sb); });
-    if (globe && state.view === 'globe') {
-      globe.controls().autoRotate = false;
-      globe.pointOfView({ lat: e.location.lat - 8, lng: e.location.lng + (window.innerWidth > 700 ? 18 : 0), altitude: 1.6 }, 1200);
-    }
+    if (!opts || !opts.noFly) flyTo(e);
   }
   function closeStory() {
+    var wasOpen = !$('story').hidden;
     $('story').hidden = true;
+    if (wasOpen && !tour.active) flyOut();
+    if (tour.active) $('tour').hidden = false;
     state.event = ''; writeHash();
   }
 
@@ -488,6 +527,81 @@
     if (globe) { globe.pointsData(shown.slice()); globe.ringsData(shown.slice()); }
   }
 
+  /* ---------- Guided tour ---------- */
+  var tours = {};
+  var tour = { active: false, steps: [], i: 0, def: null };
+  function tourSteps(def) {
+    var byId = {};
+    events.forEach(function (e) { byId[e.id] = e; });
+    return def.steps.filter(function (s) { return byId[s.event]; }).map(function (s) { return { event: byId[s.event], text: s.text }; });
+  }
+  function startTour(name) {
+    var def = tours[name];
+    if (!def) return;
+    closeAboutPanel();
+    $('story').hidden = true;
+    if (state.view !== 'globe') setView('globe');
+    tour = { active: true, def: def, steps: tourSteps(def), i: -1 };
+    document.body.classList.add('touring');
+    $('tour').hidden = false;
+    renderTour();
+  }
+  function endTour() {
+    tour.active = false;
+    document.body.classList.remove('touring');
+    $('tour').hidden = true;
+    flyOut();
+  }
+  function renderTour() {
+    var n = tour.steps.length, i = tour.i;
+    var intro = i < 0, outro = i >= n;
+    $('tour-bar').style.width = Math.round(((i + 1) / (n + 1)) * 100) + '%';
+    $('tour-back').disabled = intro;
+    $('tour-read').hidden = intro || outro;
+    $('tour-next').innerHTML = intro ? 'Begin &rarr;' : outro ? 'Finish' : 'Next &rarr;';
+    if (intro) {
+      $('tour-step').textContent = 'Guided tour';
+      $('tour-title').textContent = tour.def.title;
+      $('tour-text').textContent = tour.def.intro;
+      if (globe && tour.def.start) { flight++; globe.controls().autoRotate = false; globe.pointOfView(tour.def.start, 1600); }
+    } else if (outro) {
+      $('tour-step').textContent = 'End of tour';
+      $('tour-title').textContent = 'Keep exploring';
+      $('tour-text').textContent = tour.def.outro;
+      flyOut();
+    } else {
+      var s = tour.steps[i];
+      $('tour-step').textContent = 'Stop ' + (i + 1) + ' of ' + n + ' · ' + s.event.date.display;
+      $('tour-title').textContent = s.event.title;
+      $('tour-text').textContent = s.text;
+      $('story').hidden = true;
+      if (globe) {
+        globe.pointsData(shown.indexOf(s.event) === -1 ? shown.concat([s.event]) : shown);
+        flyTo(s.event);
+      }
+    }
+    $('tour-next').focus();
+  }
+  function setupTour() {
+    $('tour-next').addEventListener('click', function () {
+      if (tour.i >= tour.steps.length) { endTour(); return; }
+      tour.i++; renderTour();
+    });
+    $('tour-back').addEventListener('click', function () { if (tour.i > -1) { tour.i--; renderTour(); } });
+    $('tour-exit').addEventListener('click', endTour);
+    $('tour-read').addEventListener('click', function () {
+      var s = tour.steps[tour.i]; if (s) openStory(s.event.id, { noFly: true });
+    });
+    $('start-tour-top').addEventListener('click', function () { startTour('us'); });
+    $('about-tour').addEventListener('click', function () { startTour('us'); });
+    document.addEventListener('keydown', function (ev) {
+      if (!tour.active || !$('story').hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+      if (ev.key === 'ArrowRight') $('tour-next').click();
+      if (ev.key === 'ArrowLeft') $('tour-back').click();
+    });
+  }
+  var closeAboutPanel = function () {};
+
   /* ---------- Update loop ---------- */
   function update() {
     shown = events.filter(matches);
@@ -507,6 +621,8 @@
     setupList();
     setupTimeline();
     var closeAbout = setupAbout();
+    closeAboutPanel = closeAbout;
+    setupTour();
     renderLegend();
     try { setupGlobe(); } catch (err) { globe = null; console.warn('Globe unavailable, showing list:', err); }
     syncControls();
@@ -519,11 +635,12 @@
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;
-      if (!$('about').hidden) closeAbout(); else if (!$('story').hidden) closeStory();
+      if (!$('about').hidden) closeAbout(); else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
     });
   }
 
-  fetch('data/events.json')
+  fetch('data/tours.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    .then(function (t) { tours = t || {}; return fetch('data/events.json'); })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
     .catch(function (err) {

@@ -15,6 +15,7 @@
     <p>Documented history, with the evidence attached.</p>
   </div>
   <nav class="views" aria-label="View">
+    <button type="button" id="start-tour-top">Guided tour</button>
     <button type="button" id="open-about">About</button>
     <button type="button" id="view-globe" class="active" aria-pressed="true">Globe</button>
     <button type="button" id="view-list" aria-pressed="false">List</button>
@@ -95,6 +96,19 @@
 
 <article id="story" class="story" hidden aria-live="polite" tabindex="-1"></article>
 
+<section id="tour" class="tour" hidden aria-live="polite" aria-label="Guided tour">
+  <div class="tour-progress"><div id="tour-bar"></div></div>
+  <p id="tour-step" class="tour-step"></p>
+  <h2 id="tour-title"></h2>
+  <p id="tour-text"></p>
+  <div class="tour-actions">
+    <button type="button" id="tour-back">&larr; Back</button>
+    <button type="button" id="tour-next" class="primary">Next &rarr;</button>
+    <button type="button" id="tour-read">Read the full story</button>
+    <button type="button" id="tour-exit" class="link">Exit tour</button>
+  </div>
+</section>
+
 <div id="about" class="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
   <div class="about-card">
     <h2 id="about-title">A map of what the records show</h2>
@@ -102,7 +116,8 @@
     <p>Every claim links to its source. Primary records such as court files, government archives and official inquiries come first. Wikipedia is never cited.</p>
     <p class="notes">This is a pre-release. Every event is still being checked, and you can report errors from any event.</p>
     <div class="about-actions">
-      <button type="button" id="about-start" class="primary">Explore the map</button>
+      <button type="button" id="about-tour" class="primary">Start the U.S. story</button>
+      <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
     </div>
   </div>

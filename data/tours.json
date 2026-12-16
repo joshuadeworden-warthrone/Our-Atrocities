@@ -1,0 +1,18 @@
+{
+  "us": {
+    "title": "The United States: a guided story",
+    "start": { "lat": 38, "lng": -97, "altitude": 1.9 },
+    "intro": "This tour visits documented events in which the United States government, or people acting with its authority, killed, removed or abused people. Each stop gives a short summary. Open the full story at any stop for the records, what those responsible said, and what is disputed. Some stops describe killing and abuse.",
+    "steps": [
+      { "event": "slavery-united-states", "text": "The story starts in 1619, when enslaved Africans were brought to the English colonies. For nearly 250 years slavery was protected by colonial, state and federal law. By 1860 nearly 4 million people were enslaved in the United States." },
+      { "event": "trail-of-tears", "text": "In 1830 Congress passed the Indian Removal Act. In 1838 the Army and state militias forced the Cherokee from their homelands into camps and then west. A missionary doctor estimated that more than 4,000 died. President Jackson called removal a \"benevolent policy.\"" },
+      { "event": "california-genocide", "text": "After the United States took California in 1846, settlers, state-funded militias and the Army killed thousands of Native Californians. In 1851 the governor told the legislature to expect \"a war of extermination.\" In 2019 a later governor apologized and called it genocide." },
+      { "event": "tulsa-race-massacre", "text": "In 1921 white Tulsans, many of them deputized by police, looted and burned Greenwood, the city's prosperous Black district. A state commission estimated that 100 to 300 people were killed. No one was ever prosecuted." },
+      { "event": "japanese-american-incarceration", "text": "After Pearl Harbor, Executive Order 9066 let the military remove about 120,000 people of Japanese ancestry from the West Coast, most of them U.S. citizens, without charges or hearings. In 1988 Congress apologized and paid redress." },
+      { "event": "hiroshima-nagasaki", "text": "In August 1945 the United States dropped atomic bombs on Hiroshima and Nagasaki. Between 150,000 and 246,000 people died within months, most of them civilians. Whether the bombings were necessary is still debated." },
+      { "event": "my-lai-massacre", "text": "On March 16, 1968, U.S. soldiers killed hundreds of unarmed villagers in Sơn Mỹ, South Vietnam. Commanders covered it up for more than a year. Of 25 men charged, one was convicted." },
+      { "event": "abu-ghraib", "text": "In late 2003, U.S. soldiers abused and photographed detainees at Abu Ghraib prison in Iraq. The Army's own investigation found \"sadistic, blatant, and wanton criminal abuses.\"" }
+    ],
+    "outro": "That is where the U.S. story on this map ends for now. More events are being added and checked. Explore on your own: filter by type or years, compare countries, and check every source for yourself."
+  }
+}
