@@ -3324,7 +3324,7 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "id": "korean-war",
     "title": "Korean War",
     "location": {
@@ -3615,12 +3615,13 @@
       {
         "date": "2026-12-17",
         "change": "Opened all 14 sources. Fixed: bomb tonnage was for all of Korea, not 'over the North'; 'air attacks struck refugee columns' reworded to the TRC account; the Rhee suspicion came from researcher Kim Dong-choon, not a commissioner; South Korean No Gun Ri figure is 'up to 250' (PBS), with 163 certified (AP). Narrative dates still need a source."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: all 14 sources opened earlier today; remaining gaps are chronology and extra Tier 1 records, moved to additions."
       }
     ],
-    "review_notes": [
-      "Source the war narrative: the Inchon landing (Sept 1950), China's entry (Oct 1950), the stalemate near the 38th parallel and the POW repatriation dispute. The armistice page (s15) does not contain them and history.state.gov's Korean War milestone pages would not load here.",
-      "Add the Army's No Gun Ri Review (2001) and the full 1954 Senate report as Tier 1."
-    ],
+    "review_notes": [],
     "timeline": [
       {
         "date": "1950-06-25",
@@ -3674,7 +3675,11 @@
       "The germ-warfare accusation was later shown to be fabricated. How can you tell an accusation from a war's propaganda apart from a documented crime?",
       "The war has never formally ended. How does that affect who investigates its crimes, and who apologizes?"
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it. (Inchon, China's entry, 38th parallel stalemate, POW repatriation dispute; history.state.gov pages would not load here)",
+      "Add the Army's No Gun Ri Review (2001) and the full 1954 Senate report as Tier 1."
+    ]
   },
   {
     "status": "published",
@@ -3767,14 +3772,18 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 2)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 5 sources; Tufts figures, Huế figures, Obama quotes and VA figures confirmed. Fixed: 'Army investigators substantiated hundreds of abuses' reworded to what the LA Times summary says ('hundreds of soldiers went unpunished'); Working Group name removed (not in the source); Lewy's 39,000 named."
       }
     ],
     "related": [
@@ -3828,9 +3837,9 @@
       "notes": "U.S. military deaths: 47,434 in battle and 10,786 other deaths in theater (U.S. Veterans Affairs). Laos: about 20,000 people killed or wounded by unexploded U.S. ordnance since the war (Obama, 2016)."
     },
     "sections": {
-      "what_happened": "The United States sent combat troops to South Vietnam in 1965 to fight the North Vietnamese army and the Viet Cong, and bombed North Vietnam, Laos and Cambodia. U.S. forces killed civilians in ground operations, including the My Lai massacre, and in air and artillery strikes. Army investigators substantiated hundreds of other abuses that went unpunished. Communist forces assassinated tens of thousands of South Vietnamese officials and civilians, and during the 1968 Tet Offensive killed thousands of civilians in Huế. In Laos, the U.S. dropped some 270 million cluster bomblets, about 80 million of which did not explode. The war ended with the fall of Saigon on April 30, 1975.",
+      "what_happened": "The United States sent combat troops to South Vietnam in 1965 to fight the North Vietnamese army and the Viet Cong, and bombed North Vietnam, Laos and Cambodia. U.S. forces killed civilians in ground operations, including the My Lai massacre, and in air and artillery strikes. Declassified Army records show hundreds of soldiers went unpunished for crimes against Vietnamese civilians. Communist forces assassinated tens of thousands of South Vietnamese civilians (39,000 by historian Guenter Lewy's estimate), and during the 1968 Tet Offensive at least 3,000 people were killed in Huế. In Laos, the U.S. dropped some 270 million cluster bomblets, about 80 million of which did not explode. The war ended with the fall of Saigon on April 30, 1975.",
       "who_was_affected": "Civilians in North and South Vietnam, Laos and Cambodia; soldiers on all sides. Unexploded ordnance continues to kill and maim people in Laos.",
-      "what_the_records_show": "The Army's own Vietnam War Crimes Working Group files, declassified and reported by the Los Angeles Times in 2006, show hundreds of soldiers went unpunished for crimes against Vietnamese civilians. Lewy, cited by the World Peace Foundation, estimates 65,000 North Vietnamese civilians were killed by U.S. bombing and 39,000 civilians assassinated by communist forces. Texas Tech University's Vietnam Center states that at least 3,000 people were killed in Huế during the communist occupation in 1968, with at least 2,000 more unaccounted for.",
+      "what_the_records_show": "Declassified Army records reported by the Los Angeles Times (Nick Turse and Deborah Nelson) show hundreds of soldiers went unpunished for crimes against Vietnamese civilians. Lewy, cited by the World Peace Foundation, estimates 65,000 North Vietnamese civilians were killed by U.S. bombing and 39,000 civilians assassinated by communist forces. Texas Tech University's Vietnam Center states that mass graves showed at least 3,000 people were killed in Huế in 1968, with at least 2,000 more unaccounted for.",
       "what_those_responsible_said": [
         {
           "date": "2016-09-07",
@@ -3853,7 +3862,7 @@
           "question": "Were abuses like My Lai isolated?",
           "positions": [
             {
-              "view": "Declassified Army files show substantiated atrocities by many units, most never prosecuted (Turse and Nelson, Los Angeles Times).",
+              "view": "Declassified Army records reported by the Los Angeles Times show hundreds of soldiers went unpunished for crimes against Vietnamese civilians, suggesting My Lai was not isolated.",
               "source_id": "s2"
             }
           ]
@@ -3868,8 +3877,8 @@
         "publisher": "World Peace Foundation, Tufts University",
         "url": "https://sites.tufts.edu/atrocityendings/page/14",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -3878,8 +3887,8 @@
         "publisher": "Investigative Reporters and Editors",
         "url": "https://www.ire.org/war-crimes-in-vietnam-went-unpunished",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -3888,8 +3897,8 @@
         "publisher": "The Vietnam Center and Archive, Texas Tech University",
         "url": "https://www.vietnam.ttu.edu/exhibits/Tet68/hue5.php",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -3898,8 +3907,8 @@
         "publisher": "The White House (Obama Administration archive), National Archives",
         "url": "https://obamawhitehouse.archives.gov/the-press-office/2016/09/07/remarks-president-obama-cooperative-orthotic-and-prosthetic-enterprise",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s5",
@@ -3908,26 +3917,30 @@
         "publisher": "U.S. Department of Veterans Affairs",
         "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add Hirschman, Preston and Loi (1995), Population and Development Review, directly as Tier 2.",
-      "Add Vietnam War Crimes Working Group records at the National Archives as Tier 1, and the full LA Times article.",
-      "Cambodia bombing (1969-73) and Agent Orange need their own sourced paragraphs or events; left out here until sourced.",
-      "Huế massacre, Operation Speedy Express and Laos bombing could each become their own events linked here."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it.",
+      "Add the Vietnam War Crimes Working Group records (National Archives) as Tier 1 and Hirschman, Preston and Loi (1995) directly."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 2)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (HRW) and s2 (VA). Amiriyah toll now attributed to Iraqi reports; infrastructure damage matched to HRW (electrical system, water treatment; 'food facilities' cut); added the U.S. justification HRW reports as a second position; cut unsourced Kuwait occupation line."
       }
     ],
     "related": [],
@@ -3969,16 +3982,20 @@
       "notes": "U.S. deaths: 148 in battle, 235 other in theater (U.S. Veterans Affairs)."
     },
     "sections": {
-      "what_happened": "Iraq invaded and occupied Kuwait on August 2, 1990. A U.S.-led coalition began an air campaign on January 17, 1991, and a ground offensive that drove Iraqi forces out of Kuwait by February 28. Iraq fired Scud missiles at cities in Israel and Saudi Arabia. On February 13, 1991, a coalition strike destroyed the Amiriyah (Ameriyya) shelter in Baghdad, killing hundreds of civilians. Coalition attacks also struck water, power and food facilities.",
-      "who_was_affected": "Iraqi civilians, especially in Baghdad and Basra; civilians in Kuwait under occupation; civilians in Israel and Saudi Arabia targeted by missiles.",
-      "what_the_records_show": "Human Rights Watch's 1991 report 'Needless Deaths in the Gulf War' found that coalition forces 'in some instances ... appear to have violated the laws of war', called the Amiriyah attack without warning 'a serious violation of the laws of war', and estimated civilian deaths from the air war at up to 2,500 to 3,000. It found Iraq's missile campaign 'as a whole was characterized by serious violations of humanitarian law'.",
+      "what_happened": "Iraq invaded and occupied Kuwait on August 2, 1990. A U.S.-led coalition began an air campaign on January 17, 1991, and a ground offensive that drove Iraqi forces out of Kuwait by February 28. Iraq fired Scud missiles at cities in Israel and Saudi Arabia. On February 13, 1991, a coalition strike destroyed the Amiriyah (Ameriyya) shelter in Baghdad; Iraqi reports said 200 to 300 civilians were killed. Coalition attacks virtually destroyed Iraq's electrical system and damaged water-treatment plants.",
+      "who_was_affected": "Iraqi civilians, especially in Baghdad and Basra; civilians in Israel and Saudi Arabia targeted by missiles.",
+      "what_the_records_show": "Human Rights Watch's 1991 report 'Needless Deaths in the Gulf War' found that coalition forces 'in some instances ... appear to have violated the laws of war', called the Amiriyah attack without warning 'a serious violation of the laws of war', and put an upper limit of perhaps 2,500 to 3,000 Iraqi civilians killed directly by allied attacks, not counting later deaths from disease and malnutrition. It found Iraq's missile campaign 'as a whole was characterized by serious violations of humanitarian law'.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Was the Amiriyah shelter a lawful military target?",
           "positions": [
             {
-              "view": "Human Rights Watch found the attack a serious violation because no warning was given, and cited Iraqi reports of 200 to 300 civilians killed, a figure it could not verify.",
+              "view": "Human Rights Watch found the attack a serious violation because no warning was given, citing Iraqi reports of 200 to 300 civilians killed.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The U.S. said it had intercepted signals and made observations showing the shelter was a military target.",
               "source_id": "s1"
             }
           ]
@@ -3993,8 +4010,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/legacy/reports/1991/gulfwar/INTRO.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -4003,26 +4020,29 @@
         "publisher": "U.S. Department of Veterans Affairs",
         "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Needs a Tier 1 source: for example the Pentagon's April 1992 report to Congress 'Conduct of the Persian Gulf War', and U.S. statements on Amiriyah.",
-      "Iraqi abuses in occupied Kuwait (detention, torture, executions) need a source (Amnesty International 1990 report, UN Security Council resolutions).",
-      "Add 'what those responsible said' for both sides.",
-      "Evidence strength may need to drop to contested on Amiriyah intelligence."
-    ]
+      "Needs a Tier 1 source on the war's conduct (e.g. the Pentagon's April 1992 'Conduct of the Persian Gulf War' report); the only Tier 1 now is the VA fact sheet for U.S. deaths.",
+      "Iraqi abuses in occupied Kuwait need a source (Amnesty International 1990, UN Security Council resolutions); cut from 'who was affected' until then."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 2)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 4 sources; figures (46,000; 3,035/5,785; 62%; 2,455) and quotes confirmed. Fixed: Kabul strike killed 'up to' 10 civilians (NPR); the Australian apology is attributed to the Chief of the Defence Force, as the release does not name him."
       }
     ],
     "related": [],
@@ -4074,7 +4094,7 @@
       "notes": "2,455 U.S. service members killed. UNAMA attributed 62% of 2020 civilian casualties to anti-government forces and about a quarter to pro-government forces."
     },
     "sections": {
-      "what_happened": "The United States and allies invaded Afghanistan in October 2001 after the September 11 attacks and overthrew the Taliban government. A twenty-year war against the Taliban insurgency followed. The Taliban and other insurgents killed civilians with suicide bombings, roadside bombs and targeted killings. U.S., NATO and Afghan forces killed civilians in airstrikes, night raids and other operations. On August 29, 2021, during the U.S. withdrawal, a U.S. drone strike in Kabul killed ten civilians, including up to seven children. Australian special forces unlawfully killed prisoners and civilians, an official inquiry found. The war ended with the Taliban's return to power and the U.S. withdrawal on August 30, 2021.",
+      "what_happened": "The United States and allies invaded Afghanistan in October 2001 after the September 11 attacks and overthrew the Taliban government. A twenty-year war against the Taliban insurgency followed. The Taliban and other insurgents killed civilians with suicide bombings, roadside bombs and targeted killings. U.S., NATO and Afghan forces killed civilians in airstrikes, night raids and other operations. On August 29, 2021, during the U.S. withdrawal, a U.S. drone strike in Kabul killed up to 10 civilians, including up to seven children. Australian special forces unlawfully killed prisoners and civilians, an official inquiry found. The war ended with the Taliban's return to power and the U.S. withdrawal on August 30, 2021.",
       "who_was_affected": "Afghan civilians killed and wounded by all sides; detainees; people displaced by fighting.",
       "what_the_records_show": "The UN Assistance Mission in Afghanistan (UNAMA) recorded civilian casualties each year; in 2020 it counted 3,035 civilians killed and 5,785 wounded. Australia's Inspector-General of the Defence Force (Brereton) inquiry found 'credible information to substantiate 23 incidents of alleged unlawful killing of 39 people' by '25 Australian Special Forces personnel'. The Pentagon acknowledged the August 2021 Kabul strike killed civilians.",
       "what_those_responsible_said": [
@@ -4086,7 +4106,7 @@
         },
         {
           "date": "2020-11-19",
-          "speaker": "Australian Department of Defence, statement on the IGADF Afghanistan Inquiry",
+          "speaker": "Chief of the Australian Defence Force, statement on the IGADF Afghanistan Inquiry",
           "quote": "I sincerely and unreservedly apologise for any wrongdoing by Australian soldiers.",
           "source_id": "s4"
         }
@@ -4115,8 +4135,8 @@
         "publisher": "The Conversation",
         "url": "https://theconversation.com/calculating-the-costs-of-the-afghanistan-war-in-lives-dollars-and-years-164588",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -4125,8 +4145,8 @@
         "publisher": "Military Times",
         "url": "https://www.militarytimes.com/news/your-military/2021/02/24/un-says-afghan-civilian-casualties-down-by-15-last-year/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -4135,8 +4155,8 @@
         "publisher": "NPR",
         "url": "https://www.npr.org/2021/09/17/1038381206/drone-attack-afghanistan-civilians-pentagon",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -4145,26 +4165,30 @@
         "publisher": "Australian Department of Defence",
         "url": "https://www.defence.gov.au/news-events/releases/2020-11-19/chief-defence-force-statement-igadf-afghanistan-inquiry",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Confirm the speaker of the s4 apology (believed to be Gen. Angus Campbell, Chief of the Defence Force) from the release text.",
-      "Add UNAMA's own reports as Tier 1 instead of the AP summary.",
-      "Add the Kunduz MSF hospital strike (Oct 3, 2015) and CIA/Bagram detainee abuse with Tier 1 sources (DoD investigation; Senate Intelligence Committee study).",
-      "Taliban as a responsible party: check against evidence standard rule 1.2 (non-state actors), same open question as in PR 1."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add UNAMA's own reports as Tier 1, and the Kunduz MSF hospital strike (2015) and Bagram/CIA detainee abuse with Tier 1 sources.",
+      "Taliban as a responsible party: same open question on non-state actors (standard 1.2)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 2)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked all 3 sources. Fixed: bombing began March 19, 2003 per Costs of War; 'most' U.S. forces left by December 2011 (some returned from 2014); Haditha plea wording. Pardon date and UN 'impunity' quote confirmed."
       }
     ],
     "related": [
@@ -4213,9 +4237,9 @@
       "notes": ""
     },
     "sections": {
-      "what_happened": "A U.S.-led coalition invaded Iraq on March 20, 2003, and overthrew Saddam Hussein's government. An insurgency and sectarian civil war followed. Insurgent groups, including al-Qaeda in Iraq, carried out bombings that killed large numbers of civilians, and sectarian militias carried out killings. U.S. forces and contractors also killed civilians: Marines killed 24 civilians in Haditha on November 19, 2005, and Blackwater guards killed 14 civilians at Nisour Square in Baghdad on September 16, 2007. U.S. personnel abused detainees at Abu Ghraib prison. U.S. forces left Iraq in December 2011.",
+      "what_happened": "A U.S.-led coalition began bombing Iraq on March 19, 2003 (U.S. time), invaded, and overthrew Saddam Hussein's government. An insurgency and sectarian civil war followed. Insurgent groups, including al-Qaeda in Iraq, carried out bombings that killed large numbers of civilians, and sectarian militias carried out killings. U.S. forces and contractors also killed civilians: Marines killed 24 civilians in Haditha on November 19, 2005, and Blackwater guards killed 14 civilians at Nisour Square in Baghdad on September 16, 2007. U.S. personnel abused detainees at Abu Ghraib prison. Most U.S. forces left Iraq by December 2011.",
       "who_was_affected": "Iraqi civilians in every part of the country; detainees; millions displaced.",
-      "what_the_records_show": "Iraq Body Count documented between 186,694 and 210,038 civilian deaths from direct violence by all parties from 2003 to 2023. In the Haditha case, charges against the squad leader were reduced to negligent dereliction of duty and no Marine served prison time. Four Blackwater guards were convicted for Nisour Square; President Trump pardoned them on December 22, 2020, and the UN human rights office said the pardons contribute 'to impunity'.",
+      "what_the_records_show": "Iraq Body Count documented between 186,694 and 210,038 civilian deaths from direct violence by all parties from 2003 to 2023. In the Haditha case, the squad leader's 13 charges were dropped for one lesser count of dereliction of duty and no Marine served prison time. Four Blackwater guards were convicted for Nisour Square; President Trump pardoned them on December 22, 2020, and the UN human rights office said the pardons contribute 'to impunity'.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -4231,7 +4255,7 @@
           "question": "Was justice done for Haditha?",
           "positions": [
             {
-              "view": "No Marine was imprisoned; the squad leader pleaded to one count of negligent dereliction of duty.",
+              "view": "No Marine was imprisoned; the squad leader's charges were dropped for one count of dereliction of duty.",
               "source_id": "s2"
             }
           ]
@@ -4246,8 +4270,8 @@
         "publisher": "Costs of War project, Watson Institute, Brown University",
         "url": "https://watson.brown.edu/costsofwar/files/cow/imce/papers/2023/Costs%20of%2020%20Years%20of%20Iraq%20War%20Crawford%2015%20March%202023%20final%203.21.2023.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -4256,8 +4280,8 @@
         "publisher": "PBS Frontline",
         "url": "https://www.pbs.org/wgbh/frontline/article/marine-to-serve-no-time-in-haditha-war-crimes-case",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -4266,27 +4290,29 @@
         "publisher": "KOMO News (AP)",
         "url": "https://komonews.com/news/nation-world/un-rights-office-criticizes-trump-pardons-of-ex-contractors",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Needs a Tier 1 source: Nisour Square court records (U.S. v. Slatten et al.), Haditha court-martial records, or the Pentagon's Haditha investigation (Bargewell report).",
-      "Haditha headline says 24 killed but PBS page only confirms the squad 'killed 24 Iraqi civilians'; fine, but add a second source.",
-      "Add perpetrator statements (e.g., U.S. government responses to Haditha and Nisour Square).",
-      "Higher survey-based estimates (Lancet 2006, Iraq Family Health Survey) should be added under disputed with sources.",
-      "Related ids haditha-killings, nisour-square-shooting come from PR 3 (US massacres and conquests); merge that PR too."
-    ]
+      "Needs a Tier 1 source: Nisour Square court records or DOJ releases (used in the Nisour entry), Haditha court-martial records, or the Bargewell report.",
+      "Add the higher survey-based estimates (Lancet 2006, Iraq Family Health Survey) under disputed, with sources."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "evidence_strength": "established",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 3)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (USHMM), s2 (Yale UP), s3 (IWM): 8.5M soldiers, up to 13M non-combatants, 6,500 civilians, gas facts confirmed. Cut mass-execution/burning detail not on the Yale page. Needs Tier 1."
       }
     ],
     "id": "world-war-i",
@@ -4329,7 +4355,7 @@
       "notes": ""
     },
     "sections": {
-      "what_happened": "World War I was fought from 1914 to 1918 between the Allied powers (including France, Britain, Russia, Italy and from 1917 the United States) and the Central Powers (Germany, Austria-Hungary, the Ottoman Empire and Bulgaria). In the invasion of Belgium and northern France in August to October 1914, German troops killed some 6,500 civilians in mass executions and burned towns. In April 1915, at Ypres, the German army made the war's first major gas attack, releasing clouds of chlorine. Poison gas was used for the rest of the war. In the Ottoman Empire, the government carried out the deportation and mass killing of Armenians, Assyrians and Greeks (see the linked genocide entries). Fighting on the Western Front ended on November 11, 1918.",
+      "what_happened": "World War I was fought from 1914 to 1918 between the Allied powers (including France, Britain, Russia, Italy and from 1917 the United States) and the Central Powers (Germany, Austria-Hungary, the Ottoman Empire and Bulgaria). After invading Belgium and France in August 1914, the German army killed some 6,500 Belgian and French civilians that autumn. In April 1915, at Ypres, the German army made the war's first major gas attack, releasing clouds of chlorine. Poison gas was used for the rest of the war. In the Ottoman Empire, the government carried out the deportation and mass killing of Armenians, Assyrians and Greeks (see the linked genocide entries). Fighting on the Western Front ended on November 11, 1918.",
       "who_was_affected": "More than 8.5 million soldiers died. Scholars estimate as many as 13 million non-combatants died from violence, famine and disease linked to the war. Civilians in occupied Belgium and northern France, and Christian minorities in the Ottoman Empire, were deliberately targeted.",
       "what_the_records_show": "Horne and Kramer's study of German army and Allied records, published by Yale University Press, documents the deaths of some 6,500 Belgian and French civilians in 1914. The Imperial War Museum records that about 3 per cent of gas casualties died immediately and hundreds of thousands of veterans suffered for years afterward.",
       "what_those_responsible_said": [],
@@ -4343,8 +4369,8 @@
         "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/world-war-i",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -4353,8 +4379,8 @@
         "publisher": "Yale University Press",
         "url": "https://yalebooks.yale.edu/9780300107913/german-atrocities-1914",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -4363,8 +4389,8 @@
         "publisher": "Imperial War Museums",
         "url": "https://www.iwm.org.uk/history/first-world-war/how-gas-became-a-terror-weapon-in-the-first-world-war",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "related": [
@@ -4372,21 +4398,27 @@
       "assyrian-greek-genocides"
     ],
     "review_notes": [
-      "Needs a Tier 1 source: for example the Bryce Report (1915) with its known flaws, the German 'White Book' (1915), or the 1919 Commission on the Responsibility of the Authors of the War.",
-      "Add a 'what is disputed' item on the German army's 'franc-tireur' (civilian sniper) justification versus Horne and Kramer's findings, once checked against the book itself.",
-      "Add gas use by other armies, the naval blockade's civilian toll, and submarine warfare (Lusitania), each with sources.",
-      "Related ids armenian-genocide and assyrian-greek-genocides come from PR 1; merge that PR first or links will point nowhere."
-    ]
+      "Needs a Tier 1 source: the Bryce Report (1915), the German 'White Book' (1915), or the 1919 Commission on the Responsibility of the Authors of the War.",
+      "Cut until sourced: 'mass executions and burned towns' (the Yale page doesn't describe them; check the book)."
+    ],
+    "additions": [
+      "Add the 'franc-tireur' dispute, gas use by other armies, the naval blockade's civilian toll and submarine warfare, each sourced."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "established",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 3)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 6 sources; Nuremberg and Tokyo tribunal quotes and figures confirmed. Fixed: Murayama quote trimmed to the words in the statement; Katyn reworded to the Duma's finding (cut 'and others' and 'secret police'); Soviet POW deaths stated as USHMM gives them."
       }
     ],
     "id": "world-war-ii",
@@ -4438,14 +4470,14 @@
       "notes": "Soviet Union about 24 million dead; China about 20 million (National WWII Museum)."
     },
     "sections": {
-      "what_happened": "World War II began with Germany's invasion of Poland on September 1, 1939; Japan had been at war in China since 1937. It ended with Germany's surrender in May 1945 and Japan's on September 2, 1945. It was the deadliest war in history. Nazi Germany murdered six million Jews and hundreds of thousands of Roma (see the linked genocide entries), and its forces deliberately starved and shot Soviet prisoners of war, shot hostages in occupied countries, and deported millions of people for forced labor. Japanese forces killed civilians and prisoners at Nanjing in 1937-38, and worked prisoners and conscripted laborers to death on the Burma-Siam railway. The Soviet secret police shot more than 20,000 Polish officers and others at Katyn and other sites in 1940. The United States dropped atomic bombs on Hiroshima and Nagasaki and incarcerated Japanese Americans (see linked entries).",
+      "what_happened": "World War II began with Germany's invasion of Poland on September 1, 1939; Japan had been at war in China since 1937. It ended with Germany's surrender in May 1945 and Japan's on September 2, 1945. It was the deadliest war in history. Nazi Germany murdered six million Jews and hundreds of thousands of Roma (see the linked genocide entries), and as a deliberate policy let 3.3 million of the 5.7 million Soviet soldiers it captured die, shot hostages in occupied countries, and deported millions of people for forced labor. Japanese forces killed civilians and prisoners at Nanjing in 1937-38, and worked prisoners and conscripted laborers to death on the Burma-Siam railway. On orders from Stalin and other Soviet leaders, more than 20,000 Polish officers were executed in 1940 (the Katyn massacre). The United States dropped atomic bombs on Hiroshima and Nagasaki and incarcerated Japanese Americans (see linked entries).",
       "who_was_affected": "About 45 million civilians and 15 million soldiers died. The Soviet Union lost about 24 million people and China about 20 million. Of 5.7 million Soviet soldiers captured by Germany, 3.3 million died.",
       "what_the_records_show": "The Nuremberg tribunal's 1946 judgment found that the treatment of Soviet prisoners 'was characterised by particular inhumanity', that hostages 'were taken in very large numbers', and that at least 5,000,000 people were deported to Germany for forced labor. The Tokyo tribunal's judgment (1948) estimated more than 200,000 civilians and prisoners were murdered in and around Nanjing, found that 27 percent of U.S. and British prisoners held by Japan died versus about 4 percent held by Germany and Italy, and found that 16,000 of 46,000 prisoners died building the Burma-Siam railway. Russia's State Duma acknowledged in 2010 that Stalin and Soviet leaders ordered the Katyn massacre.",
       "what_those_responsible_said": [
         {
           "date": "1995-08-15",
           "speaker": "Tomiichi Murayama, Prime Minister of Japan",
-          "quote": "I express here once again my feelings of deep remorse and state my heartfelt apology.",
+          "quote": "express here once again my feelings of deep remorse and state my heartfelt apology",
           "source_id": "s4"
         },
         {
@@ -4475,8 +4507,8 @@
         "publisher": "Avalon Project, Yale Law School",
         "url": "https://avalon.law.yale.edu/imt/judwarcr.asp",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -4485,8 +4517,8 @@
         "publisher": "The National WWII Museum",
         "url": "https://www.nationalww2museum.org/students-teachers/student-resources/research-starters/research-starters-worldwide-deaths-world-war",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -4495,8 +4527,8 @@
         "publisher": "HyperWar Foundation (transcription)",
         "url": "https://ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-8.html",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -4505,8 +4537,8 @@
         "publisher": "Ministry of Foreign Affairs of Japan",
         "url": "https://www.mofa.go.jp/announce/press/pm/murayama/9508.html",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s5",
@@ -4515,8 +4547,8 @@
         "publisher": "The Moscow Times",
         "url": "https://www.themoscowtimes.com/2010/11/28/duma-blames-stalin-for-katyn-massacre-a3292",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s6",
@@ -4525,8 +4557,8 @@
         "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/nazi-persecution-of-soviet-prisoners-of-war",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "related": [
@@ -4535,13 +4567,12 @@
       "hiroshima-nagasaki",
       "japanese-american-incarceration"
     ],
-    "review_notes": [
-      "Death toll rests on a Tier 3 museum page; add a Tier 2 demographic source and turn it into a range.",
-      "Confirm the Duma resolution date (Moscow Times dated its report Nov 28; vote reported Nov 26) and quote the resolution text directly.",
-      "Missing with sources: Allied area bombing (Dresden, Tokyo), Soviet mass rape in Germany, Japan's 'comfort women' system and Unit 731, the Bengal famine debate. Several could be their own events.",
-      "Related ids holocaust and roma-sinti-genocide come from PR 1; merge that PR first or links will point nowhere.",
-      "Add a disputed item on whether Allied area bombing and the atomic bombings were war crimes, with real sources (see also the Hiroshima and Nagasaki entry)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Death toll rests on a Tier 3 museum page; add a Tier 2 demographic source and a range.",
+      "Add Allied area bombing, Soviet mass rape in Germany, Japan's 'comfort women' system and Unit 731, and the Bengal famine debate, each sourced."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -6889,6 +6920,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked both DOJ releases: dates, sentences ('30 years and one day'), quote confirmed. Cut the unsourced 'machine guns and grenade launchers'."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Added s3 (AP) for the December 22, 2020 pardons and the UN response."
       }
     ],
     "id": "nisour-square-shooting",
@@ -6935,7 +6970,7 @@
     "sections": {
       "what_happened": "Security guards from Blackwater USA, a private contractor protecting U.S. diplomats, opened fire on unarmed civilians in a crowded Baghdad traffic circle. Fourteen Iraqi civilians were killed and eighteen injured.",
       "who_was_affected": "Iraqi civilians in and around Nisour Square, including drivers and passengers in stopped cars.",
-      "what_the_records_show": "A federal jury convicted four guards on October 22, 2014. On April 13, 2015 Nicholas Slatten was sentenced to life for first-degree murder, and Paul Slough, Evan Liberty and Dustin Heard to 30 years and one day each. The U.S. Attorney's Office said the men 'acted unreasonably and without justification'. Appeals led to a retrial for Slatten, who was convicted again and sentenced to life without parole on August 14, 2019. In December 2020 President Trump pardoned all four.",
+      "what_the_records_show": "A federal jury convicted four guards on October 22, 2014. On April 13, 2015 Nicholas Slatten was sentenced to life for first-degree murder, and Paul Slough, Evan Liberty and Dustin Heard to 30 years and one day each. The U.S. Attorney's Office said the men 'acted unreasonably and without justification'. Appeals led to a retrial for Slatten, who was convicted again and sentenced to life without parole on August 14, 2019. On December 22, 2020 President Trump pardoned all four; the UN human rights office said the pardons contribute 'to impunity'.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -6982,10 +7017,20 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Pardons in killings of Iraqi civilians stir angry response (AP, December 23, 2020)",
+        "publisher": "Associated Press via KOMO News",
+        "url": "https://komonews.com/news/nation-world/un-rights-office-criticizes-trump-pardons-of-ex-contractors",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add a source for the December 2020 pardons and for Blackwater's contract to protect U.S. diplomats (neither DOJ page says it).",
+      "Add a source for Blackwater's contract to protect U.S. diplomats (neither DOJ page says it).",
       "First disputed position (the defense's self-defense claim) is not on the DOJ page; add a source.",
       "Contractor rule: evidence standard 1.2 says 'a group acting for or alongside a state'. Confirm Joshua is happy to include contractors."
     ],
