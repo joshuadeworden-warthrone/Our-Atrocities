@@ -1065,25 +1065,30 @@
         {
           "date": "2026-12-17",
           "change": "Checked s2 (Al Jazeera, Aug 20, 2026): Israeli military's shifting accounts, 300+ bullets, Merkava tanks per Forensic Architecture and the foundation's May 3, 2025 ICC complaint confirmed. Film title and year cut (not in text). s1 re-check failed; stays in review."
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Expanded with Joshua's research; age set to five per the UN (s6); linked to the hind-rajab-killing event."
         }
       ],
       "id": "hind-rajab",
       "name": "Hind Rajab",
-      "event": "gaza-genocide-allegation",
-      "role": "Six-year-old who called for help from a car under fire in Gaza City",
-      "life": "died January 29, 2024, Gaza City, aged 6",
+      "event": "hind-rajab-killing",
+      "role": "Five-year-old who called for help from a car under fire in Gaza City",
+      "life": "born May 3, 2018, died January 29, 2024, Gaza City, aged 5",
       "location": {
         "name": "Gaza City",
         "lat": 31.507,
         "lng": 34.443
       },
-      "summary": "Hind Rajab was six when the car she was in came under Israeli fire as her family fled Gaza City. Her relatives were killed around her, and she spent hours on the phone with the Red Crescent begging to be rescued. Twelve days later she was found dead in the car, and the two paramedics sent for her were found dead nearby.",
+      "summary": "Hind Rajab was five when the car she was in came under Israeli fire as her family fled Gaza City. Her relatives were killed around her, and she spent about three hours on the phone with the Red Crescent begging to be rescued. Twelve days later she was found dead in the car, and the two paramedics sent for her were found dead nearby.",
       "story": [
-        "On January 29, 2024, Hind Rajab's relatives tried to leave Gaza City by car, following Israeli evacuation orders. Hind, six, was with her great-uncle Bashar Hamada, his wife, and their children.",
-        "The car came under fire near a gas station. Her 15-year-old cousin Layan phoned for help and told the Palestine Red Crescent Society that a tank was next to them. Then gunfire was heard and Layan went silent. Hind was left alive in the car with her dead relatives.",
-        "For hours she stayed on the line with Red Crescent dispatchers, saying she was scared and asking them to come. The Red Crescent sent an ambulance with paramedics Yusuf Zeino and Ahmed al-Madhoun after it said it had coordinated the route. Contact with the ambulance was lost.",
-        "On February 10, 2024, after Israeli forces withdrew from the area, Hind's body was found in the car with five relatives. The ambulance was found nearby, destroyed, with both paramedics dead.",
-        "Forensic Architecture's investigation identified several Israeli Merkava tanks next to the car, which was hit by more than 300 bullets. The Israeli military first said its troops were not in the area, then blamed crossfire, and later acknowledged firing at an approaching vehicle; in August 2026 it was reported to be investigating her killing. A film about her call was Oscar-nominated, and the Hind Rajab Foundation filed a war crimes complaint with the ICC on May 3, 2025."
+        "Hind Rajab was five and lived in Gaza City with her mother, Wissam Hamada, and her younger brother, Eiyad. Her mother has said Hind wanted to become a doctor.",
+        "On January 29, 2024, after Israeli evacuation orders, the family fled Tel al-Hawa. The children were put in the car with her great-uncle Bashar Hamada's family while the adults walked; Eiyad refused to get in at the last moment and stayed with his mother.",
+        "The car came under fire near a petrol station. Her 15-year-old cousin Layan phoned the Palestine Red Crescent Society and said a tank was next to them. Then gunfire was heard and Layan went silent. Hind was left alive among her dead relatives.",
+        "For about three hours Red Crescent dispatcher Rana Faqih stayed on the line with her, reading the Quran and playing counting games while Hind begged for someone to come and said it was getting dark. Her mother was patched into the call and whispered to her to keep her voice down.",
+        "The Red Crescent sent an ambulance with paramedics Yusuf al-Zeino and Ahmed al-Madhoun after coordinating its route with Israeli authorities. Contact was lost soon after they arrived. On February 10, 2024, Hind was found dead in the car with six relatives, and the destroyed ambulance was found nearby with both paramedics dead.",
+        "Forensic Architecture found the car was hit by more than 300 bullets fired by an Israeli tank. A UN commission later found the Israeli Army's 162nd Division responsible. In August 2026 the Israeli military admitted its troops fired on the car and opened a criminal investigation; her mother said justice had not yet begun."
       ],
       "quotes": [
         {
@@ -1091,6 +1096,12 @@
           "speaker": "Layan Hamada, Hind's cousin, on the call to the Red Crescent",
           "date": "2024-01-29",
           "source_id": "s1"
+        },
+        {
+          "quote": "I'm so scared, please come. Please call someone to come and take me.",
+          "speaker": "Hind Rajab, on the call to the Red Crescent",
+          "date": "2024-01-29",
+          "source_id": "s5"
         }
       ],
       "timeline": [
@@ -1150,15 +1161,34 @@
           "archived_url": "",
           "checked": "2026-12-17",
           "link_status": "found via search 2026-12-17; not yet opened in full"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "'I'm so scared, please come': Heartbreaking final moments of girl, 5, killed in Gaza (October 7, 2024)",
+          "publisher": "Sky News",
+          "url": "https://news.sky.com/story/im-so-scared-please-come-heartbreaking-final-moments-of-girl-5-killed-in-gaza-13229813",
+          "archived_url": "",
+          "checked": "2026-12-17",
+          "link_status": "from Joshua; site blocked here 2026-12-17"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Statement by Navi Pillay to the UN General Assembly (October 30, 2024)",
+          "publisher": "UN OHCHR",
+          "url": "https://www.ohchr.org/en/statements-and-speeches/2025/10/statement-navi-pillay-chair-commission-inquiry-occupied-0",
+          "archived_url": "",
+          "checked": "2026-12-17",
+          "link_status": "opened and read 2026-12-17; age five and 162nd Division finding confirmed"
         }
       ],
       "content_warning": true,
       "evidence_strength": "well-documented",
       "family_wishes": "Her mother, Wissam Hamada, has said she cannot bear to hear recordings of Hind's voice. Do not embed the audio.",
       "review_notes": [
-        "Needs a Tier 1 source (for example a UN or ICC record) or a second check of s1 (PBS) for the January 29 call details, the paramedics' names and the February 10 discovery.",
-        "Ages: Al Jazeera's text says five, its captions say six. Settle with a second source.",
-        "Open s3 (Forensic Architecture) and s4 (PBS on the criminal probe) for the tank and bullet details and the probe date."
+        "Open s5 (Sky News, blocked here) for Rana Faqih, the Quran and counting games, Eiyad, the doctor dream, the mother's whisper and Hind's quoted words.",
+        "Open s3 (Forensic Architecture) and s4 (PBS on the criminal probe)."
       ],
       "verified_on": "2026-12-17"
     }

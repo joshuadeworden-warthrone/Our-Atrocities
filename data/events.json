@@ -18396,10 +18396,14 @@
       {
         "date": "2026-12-17",
         "change": "Checked both Al Jazeera sources; '12 days' wording corrected to what the source says."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Rewritten with Joshua's research: 162nd Division (UN COI, s4 checked), victims named, IDF statements, Washington Post, BBC and CNN sources added; age corrected to five per the UN."
       }
     ],
     "id": "hind-rajab-killing",
-    "title": "Killing of Hind Rajab and two paramedics",
+    "title": "Killing of Hind Rajab, her family, and two paramedics",
     "location": {
       "name": "Tel al-Hawa, Gaza City",
       "country": "Palestine",
@@ -18415,7 +18419,7 @@
     "responsible": [
       {
         "party": "Israel",
-        "unit": "Israeli armored forces in Gaza City"
+        "unit": "Israel Defense Forces, 162nd Division (per the UN Commission of Inquiry)"
       }
     ],
     "type": {
@@ -18428,28 +18432,49 @@
       "killed": {
         "low": 9,
         "high": 9,
-        "note": "Hind Rajab (6), six relatives, and paramedics Yousef Zeino and Ahmad al-Madhoun (needs a source listing all names)"
+        "note": "Hind Rajab (5), six relatives, and Red Crescent paramedics Yusuf al-Zeino and Ahmed al-Madhoun; the UN Commission of Inquiry counts seven family members and two paramedics [s4]"
       },
       "affected": null,
       "notes": ""
     },
     "evidence_strength": "well-documented",
     "sections": {
-      "what_happened": "Six-year-old Hind Rajab was trapped in a car in Gaza City with relatives who had been shot dead, and spent hours on the phone with the Palestine Red Crescent Society pleading for help. An ambulance sent to reach her after its route was coordinated with Israeli authorities was hit by a tank shell. It took 12 days before paramedics and family could reach the site.",
-      "who_was_affected": "Hind Rajab, members of her family, and Red Crescent paramedics Yousef Zeino and Ahmad al-Madhoun.",
-      "what_the_records_show": "A reconstruction by Forensic Architecture and Earshot with Al Jazeera's Fault Lines (June 2024) found an Israeli tank likely fired on the car from 13 to 23 meters away and that a tank shell directly hit the ambulance, contradicting Israel's earlier claim that its forces were not in the area. In August 2026 the Israeli military admitted for the first time that troops fired at the car and opened a criminal investigation. The Hind Rajab Foundation filed a war crimes complaint at the ICC in May 2025.",
-      "what_those_responsible_said": [],
+      "what_happened": "On January 29, 2024, after Israeli evacuation orders for western Gaza City, five-year-old Hind Rajab and six relatives tried to leave the Tel al-Hawa neighborhood in a small car [s2]. Near a petrol station the car came under heavy fire [s1]. Hind's 15-year-old cousin Layan Hamada called the Palestine Red Crescent Society (PRCS), said a tank was next to them, and was killed on the line [s1]. Hind survived alone among her dead relatives and stayed on the phone with PRCS dispatchers for about three hours [s2]. After coordinating with Israeli authorities (COGAT), PRCS sent paramedics Yusuf al-Zeino and Ahmed al-Madhoun; contact with them and with Hind was lost soon after they reached the area [s5]. On February 10, 2024, rescuers and family found the relatives dead in the car and the burned-out ambulance with both paramedics about 50 meters away [s5].",
+      "who_was_affected": "Nine people were killed: Hind Rajab (born May 3, 2018); her great-uncle Bashar Hamada, his wife Ana'am, and their children Layan, Raghad, Sarah and Mohammad; and PRCS paramedics Yusuf al-Zeino and Ahmed al-Madhoun [s5].",
+      "what_the_records_show": "A June 2024 reconstruction by Forensic Architecture and Earshot with Al Jazeera's Fault Lines found an Israeli tank fired on the car from 13 to 23 meters away and that a tank shell hit the ambulance [s1]. It reported 335 bullet holes in the car and 64 shots in six seconds during Layan's call, and found it not plausible that the shooter could not see civilians inside [s3]. An April 2024 Washington Post investigation placed Israeli armored vehicles in the area on satellite images and found the ambulance was destroyed on the route COGAT had approved [s6]. On October 30, 2024, Navi Pillay, chair of the UN Commission of Inquiry on the Occupied Palestinian Territory, told the UN General Assembly that the Commission concluded the Israeli Army's 162nd Division was responsible, and that the killings were the war crimes of wilful killing and an attack on civilian objects [s4]. In August 2026 the Israeli military acknowledged for the first time that its troops fired at the car and opened a Military Police criminal investigation [s2].",
+      "what_those_responsible_said": [
+        {
+          "date": "2024-02",
+          "summary": "An early Israeli military statement to The Washington Post and CNN said Israeli forces were not present near the vehicle or within firing range.",
+          "source_id": "s6",
+          "speaker": "Israel Defense Forces"
+        },
+        {
+          "date": "2026-08-19",
+          "quote": "The findings of the examination indicate that IDF troops fired at a vehicle that was approaching them... Due to alleged failures in the co-ordination of the movement of the Palestine Red Crescent ambulance, it has been decided to initiate a criminal investigation of the incident by Military Police Criminal Investigation Division.",
+          "source_id": "s7",
+          "speaker": "Israel Defense Forces"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Who is responsible, and was it deliberate?",
           "positions": [
             {
-              "view": "The Israeli military now says troops fired at an approaching vehicle and cites failures in coordinating the ambulance's movement.",
+              "view": "The Israeli military now says troops fired at a vehicle approaching them, which it says was moving against an evacuation notice, and cites failures in coordinating the ambulance; it opened an internal criminal investigation.",
               "source_id": "s2"
             },
             {
-              "view": "Her family and rights groups reject the internal investigation and want an independent international one.",
-              "source_id": "s2"
+              "view": "The UN Commission of Inquiry found the 162nd Division responsible for the war crimes of wilful killing and attacking civilian objects.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Forensic Architecture found no evidence of an exchange of fire and concluded the tank crew had a clear line of sight.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Hind's mother, Wissam Hamada, called the 2026 probe long overdue and said justice has not yet begun.",
+              "source_id": "s7"
             }
           ]
         }
@@ -18484,12 +18509,62 @@
         "url": "https://forensic-architecture.org/investigation/the-killing-of-hind-rajab",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: page needs JavaScript"
+        "link_status": "unverified: page needs JavaScript (335 holes, 64 shots, line-of-sight finding from Joshua's notes)"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Statement by Navi Pillay, Chair of the Commission of Inquiry on the Occupied Palestinian Territory, to the UN General Assembly (October 30, 2024)",
+        "publisher": "UN OHCHR",
+        "url": "https://www.ohchr.org/en/statements-and-speeches/2025/10/statement-navi-pillay-chair-commission-inquiry-occupied-0",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17; date, seven family members incl. five-year-old Hind, two paramedics, 162nd Division and war-crimes finding confirmed"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Gaza: Killing of Hind Rajab and her family a war crime too many, warn experts (July 2024)",
+        "publisher": "UN OHCHR",
+        "url": "https://www.ohchr.org/en/press-releases/2024/07/gaza-killing-hind-rajab-and-her-family-war-crime-too-many-warn-experts",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "from Joshua; fetch failed here 2026-12-17"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Hind Rajab killing: timeline (April 16, 2024, archived copy)",
+        "publisher": "The Washington Post",
+        "url": "https://archive.vn/2025.08.29-023626/https://www.washingtonpost.com/world/interactive/2024/hind-rajab-israel-gaza-killing-timeline/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "from Joshua; not yet opened"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Israeli military admits firing on Hind Rajab's family car (August 19, 2026)",
+        "publisher": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/crl7yjlpx2po",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "from Joshua; site blocked here 2026-12-17"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Israel military admits firing at car carrying Hind Rajab (August 19, 2026)",
+        "publisher": "CNN",
+        "url": "https://www.cnn.com/2026/08/19/middleeast/israel-military-idf-hind-rajab-firing-intl",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "from Joshua; site blocked here 2026-12-17"
       }
     ],
     "review_notes": [
-      "Need a Tier 1 source: the IDF's August 2026 statement or PRCS's own records and call recording.",
-      "Death count of nine is inferred from Al Jazeera's account (six relatives, Hind, two paramedics); find a source that names or counts all victims.",
+      "Open s5-s8 (blocked here) and check the names of the dead, the IDF quotes, the mother's words and the Washington Post findings.",
+      "s3 Forensic Architecture page needs JavaScript; confirm 335 bullet holes, 64 shots in 6 seconds and the 'not plausible' finding from its report or Al Jazeera's Fault Lines.",
       "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
     ],
     "us_role": {
@@ -29498,5 +29573,2575 @@
       "bucket": "perpetrated",
       "text": "A CIA operation approved by the president."
     }
+  },
+  {
+    "status": "review",
+    "related": [
+      "third-servile-war"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "gallic-wars",
+    "title": "Caesar's Gallic Wars",
+    "location": {
+      "name": "Gaul (today mostly France and Belgium)",
+      "country": "France; Belgium",
+      "lat": 47.54,
+      "lng": 4.5,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "-0058",
+      "end": "-0050",
+      "display": "58 to 50 BCE"
+    },
+    "responsible": [
+      {
+        "party": "Roman Republic",
+        "unit": "Legions commanded by Julius Caesar"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 1000000,
+        "note": "Plutarch and Pliny the Elder give about 1 million killed and 1 million enslaved; modern historians treat these as rough or inflated"
+      },
+      "affected": {
+        "low": null,
+        "high": 1000000,
+        "note": "Enslaved, per Plutarch"
+      },
+      "notes": "Caesar himself claimed 430,000 Usipetes and Tencteri in one campaign (55 BCE), a figure historians doubt."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Julius Caesar conquered Gaul in eight years of campaigns. Tribes that resisted were destroyed or sold into slavery: Caesar wrote of attacking the Usipetes and Tencteri during a truce, ordering the extermination of the Eburones, and selling the whole population of the Atuatuci (53,000, by his count). The war ended with the siege of Alesia (52 BCE) and the defeat of Vercingetorix.",
+      "who_was_affected": "Gallic and Germanic peoples, including the Helvetii, Usipetes, Tencteri, Eburones and Atuatuci.",
+      "what_the_records_show": "The main record is Caesar's own Commentaries on the Gallic War, written to win support in Rome. In Rome, Cato the Younger proposed handing Caesar over to the Germans for attacking during a truce.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Plutarch: about 1 million killed and 1 million enslaved.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Historians note Caesar and later writers had reasons to inflate numbers; the true toll is unknown.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Caesar, The Gallic War (Loeb translation), Book 4",
+        "publisher": "LacusCurtius (University of Chicago)",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/4*.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Plutarch, Life of Caesar (Loeb translation)",
+        "publisher": "LacusCurtius (University of Chicago)",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Add a Tier 2 modern history (e.g. Goldsworthy, Caesar, Yale UP) for how historians judge the numbers.",
+      "New party 'Roman Republic'."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "gallic-wars"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "third-servile-war",
+    "title": "Crucifixion of Spartacus's followers (Third Servile War)",
+    "location": {
+      "name": "Appian Way, Capua to Rome",
+      "country": "Italy",
+      "lat": 41.08,
+      "lng": 14.33,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "-0073",
+      "end": "-0071",
+      "display": "73 to 71 BCE"
+    },
+    "responsible": [
+      {
+        "party": "Roman Republic",
+        "unit": "Army of Marcus Licinius Crassus"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 6000,
+        "high": 6000,
+        "note": "6,000 crucified, per Appian; many more died in the final battle"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Enslaved gladiators led by Spartacus broke out of a school in Capua in 73 BCE and built an army of tens of thousands of escaped slaves that defeated several Roman forces. In 71 BCE Crassus defeated them in southern Italy. Spartacus died in battle, and Crassus crucified about 6,000 captives along the Appian Way from Capua to Rome as a warning.",
+      "who_was_affected": "Enslaved people who joined the revolt.",
+      "what_the_records_show": "The main accounts are Appian's Civil Wars (1.116-120) and Plutarch's Life of Crassus, written about 150 to 200 years later.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Appian, The Civil Wars, Book 1 (Loeb translation)",
+        "publisher": "LacusCurtius (University of Chicago)",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Appian/Civil_Wars/1*.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Add Plutarch, Crassus 8-11 and a Tier 2 history (e.g. Strauss, The Spartacus War)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "kitos-war",
+      "bar-kokhba-revolt"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "siege-of-jerusalem-70",
+    "title": "First Jewish–Roman War and the destruction of Jerusalem",
+    "location": {
+      "name": "Jerusalem",
+      "country": "Israel; Palestine",
+      "lat": 31.778,
+      "lng": 35.235,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0066",
+      "end": "0073",
+      "display": "66 to 73 CE (Jerusalem fell in 70 CE)"
+    },
+    "responsible": [
+      {
+        "party": "Roman Empire",
+        "unit": "Legions under Vespasian, then his son Titus"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 1100000,
+        "note": "Josephus gives 1,100,000 dead in the siege; historians think this far too high for the city's population"
+      },
+      "affected": {
+        "low": 97000,
+        "high": 97000,
+        "note": "Captives enslaved, per Josephus"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "A Jewish revolt against Roman rule began in 66 CE. Roman forces retook Galilee and in 70 CE besieged Jerusalem, crowded with pilgrims for Passover. Famine killed many inside; when the walls fell, Roman troops burned the Second Temple and killed or enslaved the survivors. The last rebels held out at Masada until 73 or 74 CE.",
+      "who_was_affected": "Jews of Judea and pilgrims in Jerusalem.",
+      "what_the_records_show": "The main account is Josephus's The Jewish War; Josephus was a rebel commander who went over to the Romans and wrote under their patronage. The Arch of Titus in Rome shows the Temple's treasures carried in triumph.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Josephus: 1,100,000 dead and 97,000 captured.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Modern historians generally consider the death figure exaggerated.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Flavius Josephus, The Wars of the Jews (William Whiston translation)",
+        "publisher": "Project Gutenberg",
+        "url": "https://www.gutenberg.org/ebooks/2850",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Add a Tier 2 history (e.g. Goodman, Rome and Jerusalem) and the Arch of Titus as a record."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "siege-of-jerusalem-70",
+      "bar-kokhba-revolt"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "kitos-war",
+    "title": "Kitos War (diaspora revolt)",
+    "location": {
+      "name": "Cyrene, Cyprus, Egypt and Mesopotamia",
+      "country": "Libya; Cyprus; Egypt; Iraq",
+      "lat": 32.82,
+      "lng": 21.86,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0115",
+      "end": "0117",
+      "display": "115 to 117 CE"
+    },
+    "responsible": [
+      {
+        "party": "Jewish diaspora rebels",
+        "unit": "Uprisings in Cyrene (led by Lukuas), Cyprus and Egypt"
+      },
+      {
+        "party": "Roman Empire",
+        "unit": "Suppression under Marcius Turbo and Lusius Quietus"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 460000,
+        "note": "Cassius Dio: 220,000 killed by rebels in Cyrene and 240,000 in Cyprus; the Roman reprisals' toll is not recorded"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "While Emperor Trajan was campaigning in Mesopotamia, Jewish communities in Cyrene, Egypt, Cyprus and Mesopotamia rose against Rome and their Greek neighbors. Both sides committed massacres. Roman forces crushed the revolts, and Jews were barred from Cyprus afterward.",
+      "who_was_affected": "Greek and Roman residents killed by rebels; Jewish communities destroyed in the suppression, including most of Alexandria's.",
+      "what_the_records_show": "Sources are thin: Cassius Dio's history (in a later summary), Eusebius, and papyri from Egypt.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Death toll",
+          "positions": [
+            {
+              "view": "Cassius Dio gives 460,000 killed by the rebels in Cyrene and Cyprus.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Historians treat these figures as exaggerated and note Dio's hostility.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Cassius Dio, Roman History, Book 68 (Loeb translation)",
+        "publisher": "LacusCurtius (University of Chicago)",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Needs Tier 2 (e.g. Horbury, Jewish War under Trajan and Hadrian, Cambridge UP)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "siege-of-jerusalem-70",
+      "kitos-war"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "bar-kokhba-revolt",
+    "title": "Suppression of the Bar Kokhba revolt",
+    "location": {
+      "name": "Judea (Betar)",
+      "country": "Israel; Palestine",
+      "lat": 31.73,
+      "lng": 35.13,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0132",
+      "end": "0136",
+      "display": "132 to 136 CE"
+    },
+    "responsible": [
+      {
+        "party": "Roman Empire",
+        "unit": "Legions under Emperor Hadrian and his general Julius Severus"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 580000,
+        "note": "Cassius Dio: 580,000 killed in battle, with many more dying of hunger and disease"
+      },
+      "affected": null,
+      "notes": "Dio also reports 50 fortresses and 985 villages destroyed."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Simon bar Kokhba led a Jewish revolt that held part of Judea for about three years. Hadrian's legions crushed it, ending with the fall of Betar. Judea was devastated, survivors were enslaved, Jews were barred from Jerusalem, rebuilt as the Roman colony Aelia Capitolina, and the province was renamed Syria Palaestina.",
+      "who_was_affected": "Jews of Judea.",
+      "what_the_records_show": "Cassius Dio's account survives in a later summary. Letters of bar Kokhba found in caves near the Dead Sea confirm the revolt's organization.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Death toll",
+          "positions": [
+            {
+              "view": "Cassius Dio: 580,000 killed in fighting.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Historians consider the figure uncertain.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Cassius Dio, Roman History, Book 69 (Loeb translation)",
+        "publisher": "LacusCurtius (University of Chicago)",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/69*.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Add the Bar Kokhba letters (Israel Antiquities Authority) and a Tier 2 history."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "wu-hu-ran-min-jie-massacre"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "three-kingdoms-wars",
+    "title": "Wars of the late Han and Three Kingdoms",
+    "location": {
+      "name": "China",
+      "country": "China",
+      "lat": 34.62,
+      "lng": 112.45,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0184",
+      "end": "0280",
+      "display": "184 to 280 CE"
+    },
+    "responsible": [
+      {
+        "party": "Han dynasty",
+        "unit": "Imperial forces and the warlords who split it apart"
+      },
+      {
+        "party": "Cao Wei, Shu Han and Eastern Wu",
+        "unit": "The three rival states"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "famine"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Registered population fell from about 56 million (157 CE) to about 16 million (280 CE). Historians caution that much of the drop reflects people leaving the tax registers, not deaths, so a death toll of 36 to 40 million cannot be read from it."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "The Yellow Turban rebellion of 184 CE began decades of war. Warlords fought over the collapsing Han dynasty, which formally ended in 220; China then split into the states of Wei, Shu and Wu until the Jin dynasty reunified it in 280. Armies massacred cities, such as Cao Cao's killings in Xu province in 193 to 194, and war brought famine and epidemics.",
+      "who_was_affected": "Chinese civilians, farmers and soldiers across the empire.",
+      "what_the_records_show": "The main record is Chen Shou's Records of the Three Kingdoms (3rd century) and the official census figures.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Popular lists use the census drop to claim 36 to 40 million deaths.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Historians say the census collapse also reflects lost registration and flight, so the real toll is unknown.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Three Kingdoms (Chinese history)",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Three-Kingdoms",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Joshua asked for this again Dec 17; added with the census caveat instead of a death range.",
+      "Needs Tier 2 (e.g. de Crespigny) and Tier 1 (Records of the Three Kingdoms)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "three-kingdoms-wars"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "wu-hu-ran-min-jie-massacre",
+    "title": "Ran Min's massacre of the Jie (Sixteen Kingdoms era)",
+    "location": {
+      "name": "Ye (Yecheng), northern China",
+      "country": "China",
+      "lat": 36.33,
+      "lng": 114.38,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0350",
+      "end": "0350",
+      "display": "350 CE (wider era of wars 304 to 439)"
+    },
+    "responsible": [
+      {
+        "party": "Ran Wei (Ran Min)",
+        "unit": "Forces of the Han general Ran Min, who seized power in the Later Zhao state"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "genocide"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 200000,
+        "note": "The Book of Jin says more than 200,000 died, including Han Chinese killed for looking like Jie"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After the Jin dynasty lost northern China in the early 300s, states founded by non-Han peoples (the 'Five Barbarians') fought each other and the Han population. In 350 CE Ran Min, who had taken power in the Jie-led Later Zhao state, ordered the killing of the Jie and other non-Han peoples in its capital; Han people with high noses or full beards were also killed.",
+      "who_was_affected": "The Jie and other non-Han peoples, and Han Chinese mistaken for them.",
+      "what_the_records_show": "The record is the Book of Jin (Jin Shu), an official history compiled about 300 years later in the Tang dynasty.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How reliable is the account?",
+          "positions": [
+            {
+              "view": "The Book of Jin reports over 200,000 killed.",
+              "source_id": "s1"
+            },
+            {
+              "view": "It was written three centuries later, and numbers cannot be checked.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Sixteen Kingdoms",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Sixteen-Kingdoms",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Needs the Book of Jin passage (Tier 1) and Tier 2 history.",
+      "'Genocide' as secondary type: ancient source describes targeting by ethnicity; label needs a scholarly source."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "sacks-of-rome",
+      "mongol-conquests"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "attila-conquests",
+    "title": "Conquests of Attila the Hun",
+    "location": {
+      "name": "Balkans, Gaul and northern Italy",
+      "country": "Serbia; France; Italy",
+      "lat": 45.77,
+      "lng": 13.37,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0441",
+      "end": "0453",
+      "display": "441 to 453 CE"
+    },
+    "responsible": [
+      {
+        "party": "Hunnic Empire",
+        "unit": "Armies of Attila and his brother Bleda"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Death tolls are not recorded. Contemporaries describe Naissus (Niš) still full of bones years after its sack."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Attila's Huns raided the Eastern Roman Balkans in the 440s, sacking cities such as Naissus, and forced Constantinople to pay heavy tribute. In 451 they invaded Gaul and were checked at the Catalaunian Plains; in 452 they sacked Aquileia and other cities of northern Italy. Attila died in 453 and his empire broke up.",
+      "who_was_affected": "Townspeople of the Balkans, Gaul and northern Italy, many killed or carried off as captives.",
+      "what_the_records_show": "Accounts come from the envoy Priscus (who visited Attila's court), Jordanes and church writers.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Attila",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Attila-king-of-the-Huns",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Needs Priscus fragments (Tier 1) and Tier 2 history (e.g. Kelly, The End of Empire).",
+      "New party 'Hunnic Empire'."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "attila-conquests"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "sacks-of-rome",
+    "title": "Sacks of Rome (410 and 455 CE)",
+    "location": {
+      "name": "Rome",
+      "country": "Italy",
+      "lat": 41.89,
+      "lng": 12.49,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0410-08-24",
+      "end": "0455-06",
+      "display": "August 410 (Visigoths) and June 455 (Vandals)"
+    },
+    "responsible": [
+      {
+        "party": "Visigoths",
+        "unit": "Under Alaric, 410"
+      },
+      {
+        "party": "Vandals",
+        "unit": "Under Gaiseric (Genseric), 455"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Thousands of Romans were carried off as captives, especially in 455."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In 410 the Visigoths under Alaric took Rome after three sieges and looted it for three days, the first fall of the city to a foreign enemy in 800 years. In 455 the Vandals under Gaiseric sailed from North Africa and plundered Rome for two weeks, carrying off thousands of captives, including the empress and her daughters.",
+      "who_was_affected": "Residents of Rome.",
+      "what_the_records_show": "Contemporary reactions include Augustine's City of God and Jerome's letters; Procopius and others describe 455.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How violent were the sacks?",
+          "positions": [
+            {
+              "view": "Ancient Christian writers stress that Alaric spared churches and those sheltering in them.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Other accounts describe killing, rape and enslavement.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Alaric I",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Alaric-I",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Needs Tier 1 (Jerome, Letter 127; Procopius) and Tier 2.",
+      "Placed under the Ancient band; ends just before the Medieval band (500)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "massacre-of-thessalonica",
+    "title": "Massacre of Thessalonica",
+    "location": {
+      "name": "Thessalonica (Thessaloniki), Greece",
+      "country": "Greece",
+      "lat": 40.64,
+      "lng": 22.94,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0390",
+      "end": "0390",
+      "display": "390 CE"
+    },
+    "responsible": [
+      {
+        "party": "Roman Empire",
+        "unit": "Troops acting on the orders of Emperor Theodosius I"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 7000,
+        "high": 7000,
+        "note": "About 7,000, per Theodoret"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After a riot in Thessalonica killed the Gothic garrison commander Butheric, Emperor Theodosius I ordered a reprisal. Townspeople gathered in the hippodrome for games were trapped and killed by soldiers. Bishop Ambrose of Milan barred the emperor from communion until he did public penance.",
+      "who_was_affected": "Residents of Thessalonica.",
+      "what_the_records_show": "Accounts come from church historians, mainly Theodoret and Sozomen, and Ambrose's own letter to Theodosius.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Theodoret, Ecclesiastical History, Book 5",
+        "publisher": "New Advent",
+        "url": "https://www.newadvent.org/fathers/27025.htm",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Add Ambrose, Letter 51, and a Tier 2 history (e.g. McLynn, Ambrose of Milan)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "atlantic-slave-trade-ouidah"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "baptist-war-jamaica",
+    "title": "Baptist War (Christmas Rebellion)",
+    "location": {
+      "name": "Western Jamaica (Montego Bay area)",
+      "country": "Jamaica",
+      "lat": 18.47,
+      "lng": -77.92,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1831-12-25",
+      "end": "1832-01",
+      "display": "December 1831 to January 1832"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom",
+        "unit": "British colonial government of Jamaica and the militia"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Hundreds of rebels were killed in the fighting or executed afterward; check the figure against a source."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Led by the enslaved Baptist deacon Samuel Sharpe, about 60,000 enslaved people in western Jamaica began a strike for wages after Christmas 1831 that became an armed uprising. The colonial militia crushed it within weeks, and Sharpe and hundreds of others were executed. The revolt and the reprisals pushed the British Parliament to pass the Slavery Abolition Act of 1833.",
+      "who_was_affected": "Enslaved people in Jamaica, many of them killed or executed.",
+      "what_the_records_show": "Colonial records and the parliamentary debates on abolition.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Samuel Sharpe",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Samuel-Sharpe",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Slavery Abolition Act 1833",
+        "publisher": "UK National Archives",
+        "url": "https://www.nationalarchives.gov.uk/education/resources/slavery/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing.",
+      "Needs a sourced death and execution count."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "chartist-movement",
+    "title": "Chartist movement",
+    "location": {
+      "name": "Kennington Common, London",
+      "country": "United Kingdom",
+      "lat": 51.48,
+      "lng": -0.11,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1838",
+      "end": "1848",
+      "display": "1838 to 1848"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom",
+        "unit": "Parliament and government that rejected the People's Charter"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Working-class Britons organized around the People's Charter, which demanded votes for all men, a secret ballot, and four other reforms. Millions signed national petitions in 1839, 1842 and 1848, and huge rallies were held, including at Kennington Common in 1848. Parliament rejected every petition, but five of the six demands later became law.",
+      "who_was_affected": "British working people who had no vote.",
+      "what_the_records_show": "The petitions presented to Parliament and government records of the 1848 rally.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Chartism",
+        "publisher": "UK Parliament",
+        "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/chartists/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Protest in the 20th century and earlier",
+        "publisher": "UK National Archives",
+        "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/democracy-and-protest/protest-20th-century/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "nineteenth-amendment"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "seneca-falls-convention",
+    "title": "Seneca Falls Convention",
+    "location": {
+      "name": "Seneca Falls, New York",
+      "country": "United States",
+      "lat": 42.91,
+      "lng": -76.8,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1848-07-19",
+      "end": "1848-07-20",
+      "display": "July 19 to 20, 1848"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Laws denying women the vote and property rights"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "About 300 attended; 100 signed the Declaration of Sentiments."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Elizabeth Cady Stanton, Lucretia Mott and others held the first women's rights convention in the United States. It adopted the Declaration of Sentiments, modeled on the Declaration of Independence, including a demand for women's right to vote. It launched the organized suffrage movement that won the 19th Amendment in 1920.",
+      "who_was_affected": "American women, who could not vote and in most states could not own property once married.",
+      "what_the_records_show": "The Declaration of Sentiments and its signers.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Declaration of Sentiments",
+        "publisher": "National Park Service, Women's Rights National Historical Park",
+        "url": "https://www.nps.gov/wori/learn/historyculture/declaration-of-sentiments.htm",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A protest against laws or actions of the US government."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "haymarket-affair",
+    "title": "Haymarket affair and the eight-hour day strikes",
+    "location": {
+      "name": "Haymarket Square, Chicago",
+      "country": "United States",
+      "lat": 41.884,
+      "lng": -87.644,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1886-05-01",
+      "end": "1887-11-11",
+      "display": "May 1886 (executions November 1887)"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Chicago police and the Illinois courts"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 11,
+        "high": null,
+        "note": "At least seven police officers and several civilians died after the bomb and the police gunfire; four defendants were hanged in 1887"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On May 1, 1886, hundreds of thousands of US workers struck for an eight-hour day. On May 4 a bomb was thrown at police breaking up a rally in Chicago's Haymarket Square, and police opened fire. Eight anarchists were convicted on thin evidence, and four were hanged. The events led to May 1 becoming International Workers' Day.",
+      "who_was_affected": "Striking workers and rally-goers, police officers, and the men convicted.",
+      "what_the_records_show": "Trial records; Illinois Governor John Altgeld pardoned the three surviving defendants in 1893, citing an unfair trial.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Haymarket Affair",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Haymarket-Affair",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Haymarket Affair Digital Collection",
+        "publisher": "Chicago Historical Society",
+        "url": "https://www.chicagohistory.org/haymarket/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A protest against laws or actions of the US government."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing.",
+      "Needs a sourced death count."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "nineteenth-amendment"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "womens-suffrage-campaigns",
+    "title": "Women's suffrage marches and hunger strikes",
+    "location": {
+      "name": "Washington, D.C. (1913 procession) and London",
+      "country": "United States; United Kingdom",
+      "lat": 38.893,
+      "lng": -77.03,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1903",
+      "end": "1920",
+      "display": "1903 to 1920"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "US and British governments that denied women the vote"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In Britain, Emmeline Pankhurst's Women's Social and Political Union used marches, window-smashing and prison hunger strikes; jailed strikers were force-fed. In the United States, the 1913 Woman Suffrage Procession in Washington and the Silent Sentinels who picketed the White House from 1917 were attacked and jailed. Britain gave some women the vote in 1918, and the US ratified the 19th Amendment in 1920.",
+      "who_was_affected": "Suffrage campaigners, many of them jailed and force-fed.",
+      "what_the_records_show": "Prison and police records; the 19th Amendment.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Woman Suffrage Procession, 1913",
+        "publisher": "Library of Congress",
+        "url": "https://www.loc.gov/item/today-in-history/march-03/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Protest in the 20th century",
+        "publisher": "UK National Archives",
+        "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/democracy-and-protest/protest-20th-century/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A protest against laws or actions of the US government."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "japan-war-crimes-asia"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "march-1st-movement",
+    "title": "March 1st Movement",
+    "location": {
+      "name": "Seoul (Pagoda Park)",
+      "country": "South Korea",
+      "lat": 37.571,
+      "lng": 126.988,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1919-03-01",
+      "end": "1919-05",
+      "display": "March to May 1919"
+    },
+    "responsible": [
+      {
+        "party": "Japan",
+        "unit": "Japanese colonial government of Korea and its military police"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression",
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Korean nationalist counts put the dead in the thousands; Japanese figures were far lower."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On March 1, 1919, Korean leaders read a declaration of independence, and peaceful demonstrations spread across the peninsula, with up to two million taking part by some counts. Japanese troops and police crushed them, killing and jailing thousands, including the massacre at Jeam-ri. The movement led to the Provisional Government of Korea in Shanghai.",
+      "who_was_affected": "Korean protesters, including students and religious leaders.",
+      "what_the_records_show": "The Declaration of Independence; Japanese colonial records; missionary reports.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "March First Movement",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/March-First-Movement",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing.",
+      "Needs Tier 2 history for the death toll and participant counts."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "partition-of-india-violence"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "salt-march",
+    "title": "Gandhi's Salt March",
+    "location": {
+      "name": "Dandi, Gujarat",
+      "country": "India",
+      "lat": 20.89,
+      "lng": 72.8,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1930-03-12",
+      "end": "1930-04-06",
+      "display": "March 12 to April 6, 1930"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom",
+        "unit": "British colonial government of India"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "About 60,000 people were jailed in the civil disobedience campaign that followed."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Mohandas Gandhi led a 240-mile march to the sea at Dandi and made salt, breaking the British salt monopoly. Millions joined the civil disobedience campaign that followed, and police beat nonviolent protesters at the Dharasana salt works. It weakened British rule and helped lead to independence in 1947.",
+      "who_was_affected": "Indian marchers and protesters, tens of thousands of them jailed.",
+      "what_the_records_show": "Colonial records; press reports, including Webb Miller's account of Dharasana.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Salt March",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Salt-March",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The 10 most influential protests",
+        "publisher": "Time",
+        "url": "https://time.com/3741458/influential-protests/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "civil-rights-act-1964"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "montgomery-bus-boycott",
+    "title": "Montgomery Bus Boycott",
+    "location": {
+      "name": "Montgomery, Alabama",
+      "country": "United States",
+      "lat": 32.377,
+      "lng": -86.3,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1955-12-05",
+      "end": "1956-12-20",
+      "display": "December 5, 1955 to December 20, 1956"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Montgomery's segregated city bus system and Alabama law"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After Rosa Parks was arrested for refusing to give up her seat, Black residents of Montgomery boycotted the city buses for 381 days, led by Martin Luther King Jr. In Browder v. Gayle the courts ruled bus segregation unconstitutional, and the Supreme Court upheld that ruling in November 1956.",
+      "who_was_affected": "Black residents of Montgomery.",
+      "what_the_records_show": "Court records of Browder v. Gayle; the King Papers.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Montgomery Bus Boycott",
+        "publisher": "Martin Luther King, Jr. Research and Education Institute, Stanford",
+        "url": "https://kinginstitute.stanford.edu/montgomery-bus-boycott",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A protest against laws or actions of the US government."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "south-africa-trc"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "anti-apartheid-protests",
+    "title": "South African anti-apartheid protests (Women's March, Sharpeville, Soweto)",
+    "location": {
+      "name": "Union Buildings, Pretoria",
+      "country": "South Africa",
+      "lat": -25.74,
+      "lng": 28.21,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1956-08-09",
+      "end": "1994",
+      "display": "1956 to 1994"
+    },
+    "responsible": [
+      {
+        "party": "South Africa",
+        "unit": "Apartheid government and South African Police"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression",
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 69,
+        "high": null,
+        "note": "69 killed at Sharpeville in 1960; at least 176 in the 1976 Soweto uprising by official count, with higher estimates"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On August 9, 1956, about 20,000 women marched to Pretoria's Union Buildings against the pass laws. In 1960 police at Sharpeville shot dead 69 people protesting the pass laws, and in 1976 police opened fire on schoolchildren in Soweto protesting Afrikaans-language teaching. These protests drew world attention and led to sanctions that helped end apartheid.",
+      "who_was_affected": "Black South Africans and other opponents of apartheid.",
+      "what_the_records_show": "The Truth and Reconciliation Commission's report.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Truth and Reconciliation Commission of South Africa Report",
+        "publisher": "Department of Justice, South Africa",
+        "url": "https://www.justice.gov.za/trc/report/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Movements for social change",
+        "publisher": "Global Citizen",
+        "url": "https://www.globalcitizen.org/en/content/movements-social-change-apartheid-civil-rights-suf/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "civil-rights-act-1964",
+      "voting-rights-act-1965"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "march-on-washington-and-selma",
+    "title": "March on Washington and Selma marches",
+    "location": {
+      "name": "Selma, Alabama and Washington, D.C.",
+      "country": "United States",
+      "lat": 32.405,
+      "lng": -87.019,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1963-08-28",
+      "end": "1965-03-25",
+      "display": "August 1963 and March 1965"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Alabama state troopers and segregation laws"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Over 250,000 at the March on Washington."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "About 250,000 people gathered at the Lincoln Memorial in August 1963 for jobs and freedom, where Martin Luther King Jr. gave his 'I Have a Dream' speech. On March 7, 1965 ('Bloody Sunday'), Alabama state troopers beat voting-rights marchers on the Edmund Pettus Bridge in Selma. These protests helped pass the Civil Rights Act of 1964 and the Voting Rights Act of 1965.",
+      "who_was_affected": "Civil rights marchers, many beaten at Selma.",
+      "what_the_records_show": "Film and press coverage; Congressional records.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Selma to Montgomery",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/semo/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "March on Washington for Jobs and Freedom",
+        "publisher": "National Archives",
+        "url": "https://www.archives.gov/milestone-documents/official-program-for-the-march-on-washington",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A protest against laws or actions of the US government."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "stonewall-uprising",
+    "title": "Stonewall Uprising",
+    "location": {
+      "name": "Stonewall Inn, Greenwich Village, New York City",
+      "country": "United States",
+      "lat": 40.7338,
+      "lng": -74.0021,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1969-06-28",
+      "end": "1969-07-03",
+      "display": "June 28 to July 3, 1969"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "New York City police (raid on the Stonewall Inn)"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "When police raided the Stonewall Inn, a gay bar, early on June 28, 1969, patrons and neighbors fought back, and protests went on for several nights. The uprising sparked the modern LGBTQ rights movement, and the first Pride marches were held on its anniversary in 1970.",
+      "who_was_affected": "Gay, lesbian and transgender New Yorkers.",
+      "what_the_records_show": "Police records; Stonewall National Monument history.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Stonewall National Monument",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/ston/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A protest against laws or actions of the US government."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "iceland-womens-day-off",
+    "title": "Icelandic Women's Day Off",
+    "location": {
+      "name": "Reykjavík",
+      "country": "Iceland",
+      "lat": 64.146,
+      "lng": -21.94,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1975-10-24",
+      "end": "1975-10-24",
+      "display": "October 24, 1975"
+    },
+    "responsible": [
+      {
+        "party": "Iceland",
+        "unit": "Unequal pay and treatment of women"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "About 90% of Iceland's women took part."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "About 90% of Iceland's women stopped paid work and housework for a day, bringing the country to a halt. Parliament passed an equal pay law the next year, and in 1980 Vigdís Finnbogadóttir became the first woman elected president of a country by popular vote.",
+      "who_was_affected": "Icelandic women.",
+      "what_the_records_show": "Press reports and organizers' accounts.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "9 powerful social change movements you need to know about",
+        "publisher": "Amnesty International Australia",
+        "url": "https://www.amnesty.org.au/9-powerful-social-change-movements-you-need-to-know-about/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "americans-with-disabilities-act"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "section-504-sit-in",
+    "title": "Section 504 sit-in",
+    "location": {
+      "name": "Federal building, San Francisco",
+      "country": "United States",
+      "lat": 37.78,
+      "lng": -122.417,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1977-04-05",
+      "end": "1977-04-30",
+      "display": "April 1977"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Federal government delay in enforcing Section 504 of the Rehabilitation Act"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Disability rights activists occupied federal buildings in several cities, and in San Francisco about 150 people held the building for more than 25 days. The government signed the regulations enforcing Section 504 of the Rehabilitation Act, which barred disability discrimination in federally funded programs and paved the way for the Americans with Disabilities Act.",
+      "who_was_affected": "Disabled Americans.",
+      "what_the_records_show": "The Section 504 regulations (1977).",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Section 504 sit-in",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/articles/504-sit-in.htm",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A protest against laws or actions of the US government."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "solidarity-poland",
+    "title": "Solidarity strikes",
+    "location": {
+      "name": "Gdańsk Shipyard",
+      "country": "Poland",
+      "lat": 54.36,
+      "lng": 18.65,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1980-08",
+      "end": "1989-06",
+      "display": "1980 to 1989"
+    },
+    "responsible": [
+      {
+        "party": "Polish People's Republic",
+        "unit": "Communist government; martial law from December 1981"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Dozens were killed under martial law, including nine miners at the Wujek mine."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Strikes at the Gdańsk Shipyard in August 1980, led by Lech Wałęsa, won the right to an independent trade union, Solidarity, which grew to about 10 million members. The government banned it under martial law in 1981 and jailed its leaders, but strikes and civil resistance forced talks in 1989, partly free elections, and the end of Communist rule, followed by revolutions across Eastern Europe.",
+      "who_was_affected": "Polish workers and opposition members, thousands of them detained.",
+      "what_the_records_show": "The Gdańsk Agreement (1980); Institute of National Remembrance records.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Solidarity",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Solidarity",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing.",
+      "Needs a sourced martial-law death count."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "people-power-revolution",
+    "title": "People Power Revolution",
+    "location": {
+      "name": "EDSA, Manila",
+      "country": "Philippines",
+      "lat": 14.59,
+      "lng": 121.06,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1986-02-22",
+      "end": "1986-02-25",
+      "display": "February 22 to 25, 1986"
+    },
+    "responsible": [
+      {
+        "party": "Philippines",
+        "unit": "Government of Ferdinand Marcos"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Over two million people took part."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After a fraudulent election, more than two million Filipinos filled Epifanio de los Santos Avenue (EDSA) in Manila in peaceful protest, shielding military defectors. Within four days Ferdinand Marcos fled into exile, ending 20 years of rule that included martial law and widespread torture and killings.",
+      "who_was_affected": "Filipinos living under the Marcos dictatorship.",
+      "what_the_records_show": "Press coverage; later Philippine human rights claims records.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "People Power",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/People-Power",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "backed",
+      "text": "The US had backed Marcos for years and flew him into exile in 1986; add a source."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "tiananmen-square-protests",
+    "title": "Tiananmen Square protests and massacre",
+    "location": {
+      "name": "Tiananmen Square, Beijing",
+      "country": "China",
+      "lat": 39.905,
+      "lng": 116.391,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1989-04-15",
+      "end": "1989-06-04",
+      "display": "April 15 to June 4, 1989"
+    },
+    "responsible": [
+      {
+        "party": "China",
+        "unit": "People's Liberation Army, on Communist Party orders"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "massacre",
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": null,
+        "note": "Estimates range from several hundred to several thousand killed; China has never released a full count"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Students and workers gathered in Beijing's Tiananmen Square and other cities for weeks, calling for political reform, free speech and an end to corruption. On the night of June 3 to 4, 1989, troops and tanks cleared the square and the streets around it, shooting into crowds. China still bans public discussion of the killings.",
+      "who_was_affected": "Protesters and residents of Beijing.",
+      "what_the_records_show": "Declassified diplomatic cables; Tiananmen Mothers' list of named victims.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Tiananmen Square incident",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Tiananmen-Square-incident",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Key protest movements of recent decades and what they achieved",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2020/6/10/key-protest-movements-of-recent-decades-and-what-they-achieved",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing.",
+      "Add Tiananmen Mothers' list and a Tier 1 record (e.g. declassified UK or US cable)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "americans-with-disabilities-act"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "capitol-crawl",
+    "title": "Capitol Crawl",
+    "location": {
+      "name": "US Capitol, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.889,
+      "lng": -77.009,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1990-03-12",
+      "end": "1990-03-12",
+      "display": "March 12, 1990"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congressional delay on the Americans with Disabilities Act"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "About 60 activists crawled the steps."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Disability rights activists left their wheelchairs and crutches and crawled up the 83 steps of the US Capitol to show the barriers disabled people faced. Congress passed the Americans with Disabilities Act that July.",
+      "who_was_affected": "Disabled Americans.",
+      "what_the_records_show": "Press photos and coverage.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "10 significant political protests",
+        "publisher": "Live Science",
+        "url": "https://www.livescience.com/16153-10-significant-political-protests.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A protest against laws or actions of the US government."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "syrian-civil-war"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "arab-spring",
+    "title": "Arab Spring",
+    "location": {
+      "name": "Sidi Bouzid, Tunisia (spread across the region)",
+      "country": "Tunisia; Egypt; Libya; Yemen; Syria; Bahrain",
+      "lat": 35.04,
+      "lng": 9.48,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2010-12-17",
+      "end": "2012",
+      "display": "December 2010 to 2012"
+    },
+    "responsible": [
+      {
+        "party": "Governments of Tunisia, Egypt, Libya, Yemen, Syria and Bahrain",
+        "unit": "Security forces that fired on protesters"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Hundreds were killed in Tunisia and Egypt; the uprisings in Libya, Yemen and Syria became wars with far higher tolls (see their own entries)."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After street vendor Mohamed Bouazizi set himself on fire on December 17, 2010, protesting police abuse, protests spread from Tunisia to Egypt, Libya, Yemen, Syria and Bahrain. Rulers fell in Tunisia, Egypt, Libya and Yemen. Crackdowns killed many, and Libya, Syria and Yemen fell into civil war.",
+      "who_was_affected": "Protesters and civilians across the region.",
+      "what_the_records_show": "UN and human rights reports for each country.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Arab Spring",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Arab-Spring",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Key protest movements of recent decades and what they achieved",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2020/6/10/key-protest-movements-of-recent-decades-and-what-they-achieved",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "womens-march-2017",
+    "title": "2017 Women's March",
+    "location": {
+      "name": "Washington, D.C. (with marches nationwide and worldwide)",
+      "country": "United States",
+      "lat": 38.889,
+      "lng": -77.023,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2017-01-21",
+      "end": "2017-01-21",
+      "display": "January 21, 2017"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Protest against the new administration's positions on women's rights"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "An estimated 3.3 to 4.6 million marched in the US."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The day after the presidential inauguration, millions marched across the United States and around the world for women's rights, reproductive freedom and civil liberties. It was one of the largest single-day protests in US history.",
+      "who_was_affected": "Marchers across the US and abroad.",
+      "what_the_records_show": "Crowd estimates by Erica Chenoweth and Jeremy Pressman.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "List of the largest single-day protests in the United States",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/List-of-the-Largest-Single-Day-Protests-in-the-United-States",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A protest against laws or actions of the US government."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "metoo-movement",
+    "title": "#MeToo movement",
+    "location": {
+      "name": "New York (spread worldwide)",
+      "country": "United States; worldwide",
+      "lat": 40.71,
+      "lng": -74.0,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2017-10",
+      "end": "",
+      "display": "2017 to present"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Protest against sexual harassment and assault"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The phrase 'Me Too' was coined by activist Tarana Burke in 2006. In October 2017, after reports on Harvey Weinstein, it spread worldwide online, leading to street protests, the fall of powerful men, and new laws and workplace rules on sexual harassment in many countries.",
+      "who_was_affected": "Survivors of sexual harassment and assault.",
+      "what_the_records_show": "Court records (e.g. Weinstein conviction); new laws.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "9 powerful social change movements you need to know about",
+        "publisher": "Amnesty International Australia",
+        "url": "https://www.amnesty.org.au/9-powerful-social-change-movements-you-need-to-know-about/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "black-lives-matter-2020",
+    "title": "2020 Black Lives Matter protests",
+    "location": {
+      "name": "Minneapolis (spread nationwide and worldwide)",
+      "country": "United States",
+      "lat": 44.934,
+      "lng": -93.262,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2020-05-26",
+      "end": "2020-08",
+      "display": "May to summer 2020"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Protest against police killings of Black Americans"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "An estimated 15 to 26 million people took part in the US."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After a Minneapolis police officer murdered George Floyd on May 25, 2020, protests spread to every US state and more than 60 countries. Polls estimated 15 to 26 million Americans took part, making it one of the largest movements in US history. Police and federal agents used tear gas and force against protesters in many cities.",
+      "who_was_affected": "Protesters; Black Americans affected by police violence.",
+      "what_the_records_show": "Derek Chauvin's 2021 murder conviction; the Justice Department's 2023 report on Minneapolis police.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Investigation of the City of Minneapolis and the Minneapolis Police Department",
+        "publisher": "US Department of Justice",
+        "url": "https://www.justice.gov/crt/case-document/file/1587661/dl",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Key protest movements of recent decades and what they achieved",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2020/6/10/key-protest-movements-of-recent-decades-and-what-they-achieved",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A protest against laws or actions of the US government."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "iran-protest-crackdown-2026"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (protests for human rights batch from Joshua)"
+      }
+    ],
+    "id": "woman-life-freedom-iran",
+    "title": "Woman, Life, Freedom protests",
+    "location": {
+      "name": "Tehran (nationwide)",
+      "country": "Iran",
+      "lat": 35.69,
+      "lng": 51.39,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2022-09-16",
+      "end": "2023",
+      "display": "September 2022 to 2023"
+    },
+    "responsible": [
+      {
+        "party": "Iran",
+        "unit": "Islamic Republic security forces and courts"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": [
+        "repression",
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 500,
+        "high": null,
+        "note": "Rights groups count over 500 protesters killed; several were executed"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Mahsa (Jina) Amini, 22, died on September 16, 2022, in the custody of Iran's morality police, who had arrested her over her headscarf. Women and young people led months of protests across Iran under the slogan 'Woman, Life, Freedom'. Security forces killed hundreds and arrested thousands, and several protesters were executed. A UN fact-finding mission found crimes against humanity.",
+      "who_was_affected": "Iranian protesters, especially women and young people.",
+      "what_the_records_show": "UN Independent International Fact-Finding Mission on Iran report (2024).",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Independent International Fact-Finding Mission on the Islamic Republic of Iran",
+        "publisher": "UN OHCHR",
+        "url": "https://www.ohchr.org/en/hr-bodies/hrc/ffm-iran/index",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
+    ]
   }
 ]
