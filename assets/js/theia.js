@@ -66,6 +66,8 @@
   var US_ROLE_WORDS = [
     [/ (?:perpetrated|carried out|committed|done|caused) by (?:the )?us(?: government| military)?(?= )/g, 'perpetrated'],
     [/ us (?:perpetrated|committed)(?= )/g, 'perpetrated'],
+    // "Massacres by the U.S." means carried out by it, not merely located there.
+    [/ by (?:the )?us(?: government| military| army)?(?= )/g, 'perpetrated'],
     [/ (?:us|cia) (?:backed|supported|sponsored|funded|armed|aided)(?= )/g, 'backed'],
     [/ (?:backed|supported|sponsored|funded|armed) by (?:the )?(?:us|cia)(?= )/g, 'backed'],
     [/ (?:the )?us (?:responded|response|relief|witnessed)(?= )/g, 'response'],
