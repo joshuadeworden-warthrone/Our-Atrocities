@@ -1,6 +1,6 @@
 {
   "us": {
-    "title": "The United States: turning points",
+    "title": "The United States: Turning Points",
     "start": {
       "lat": 38,
       "lng": -97,
@@ -123,7 +123,7 @@
   "native-nations": {
     "order": 2,
     "icon": "forced-removal",
-    "title": "Native nations and U.S. expansion",
+    "title": "Native Nations and U.S. Expansion",
     "blurb": "How English colonists and then the United States took Native land, from the Pequot War to Wounded Knee.",
     "learn": [
       "How war, treaties and removal laws moved Native nations off their land",
@@ -187,7 +187,7 @@
   "slavery-race": {
     "order": 3,
     "icon": "enslavement-forced-labor",
-    "title": "Slavery and racial violence",
+    "title": "Slavery and Racial Violence",
     "blurb": "From the Atlantic slave trade to Tulsa and Tuskegee: how slavery was built into law, ended by war, and followed by racial terror.",
     "learn": [
       "How the Atlantic slave trade worked, including the role of African kingdoms",
@@ -235,7 +235,7 @@
   "empire-abroad": {
     "order": 4,
     "icon": "conquest-occupation",
-    "title": "America at war and abroad",
+    "title": "America at War and Abroad",
     "blurb": "Wars, occupations and abuses by U.S. forces abroad, from Mexico and the Philippines to Iraq.",
     "learn": [
       "How the U.S. gained territory and influence abroad",
@@ -331,7 +331,7 @@
   "secrets": {
     "order": 5,
     "icon": "covert-program",
-    "title": "Secrets of the state",
+    "title": "Secrets of the State",
     "blurb": "Programs the U.S. government ran in secret, how they came to light, and what changed afterward.",
     "learn": [
       "What the CIA, FBI and NSA did in secret during and after the Cold War",
@@ -416,7 +416,7 @@
   "genocide-world": {
     "order": 6,
     "icon": "genocide",
-    "title": "Genocide in the modern world",
+    "title": "Genocide in the Modern World",
     "blurb": "Genocides from the 20th century to today, and how courts and the world responded.",
     "learn": [
       "How genocide was defined and first prosecuted",

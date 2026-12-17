@@ -24,11 +24,11 @@
   ];
   var GOOD_TYPES = ['rights-law', 'welfare-opportunity', 'humanitarian-aid', 'environment-health', 'redress-apology', 'justice-accountability'];
   var SECTIONS = {
-    covert: { eyebrow: 'Covert programs & theories', title: 'Choose a topic to dive into', sub: 'Documented secret programs, and popular theories checked against the record.' },
-    good: { eyebrow: 'The good', title: 'What the government got right', sub: 'Laws, aid and redress that helped people, with their limits shown too.' },
-    now: { eyebrow: 'Now', title: 'Current events and cases in court', sub: 'Ongoing events, with dated updates and where the courts stand.' }
+    covert: { eyebrow: 'Covert Programs & Theories', title: 'Choose a Topic to Dive Into', sub: 'Documented secret programs, and popular theories checked against the record.' },
+    good: { eyebrow: 'The Good', title: 'What the Government Got Right', sub: 'Laws, aid and redress that helped people, with their limits shown too.' },
+    now: { eyebrow: 'Now', title: 'Current Events and Cases in Court', sub: 'Ongoing events, with dated updates and where the courts stand.' }
   };
-  var FACTS_CFG = { eyebrow: 'Facts & atrocities', title: 'Documented atrocities', sub: 'Built from primary records, investigations and scholarship. Each card is a marker on the globe.' };
+  var FACTS_CFG = { eyebrow: 'Facts & Atrocities', title: 'Documented Atrocities', sub: 'Built from primary records, investigations and scholarship. Each card is a marker on the globe.' };
   var COURT_STAGES = { investigation: 'Under investigation', warrant: 'Arrest warrant', trial: 'On trial', verdict: 'Verdict', closed: 'Closed' };
   var NOW_STATUS = { ongoing: 'Ongoing', 'in-court': 'In court', recent: 'Recent' };
   var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention'];
@@ -999,12 +999,12 @@
 
   /* ---------- Topic cards (Covert & theories) ---------- */
   var TOPIC_GROUPS = [
-    ['Documented secret programs', function (e) { return !isTheory(e) && e.type.primary === 'covert-program'; }],
-    ['Human experimentation', function (e) { return !isTheory(e) && e.type.primary === 'human-experimentation'; }],
-    ['Covert interventions abroad', function (e) { return !isTheory(e) && e.type.primary === 'covert-intervention'; }],
-    ['Other documented cases', function (e) { return !isTheory(e); }],
-    ['Unproven theories', function (e) { return e.evidence_strength === 'unproven'; }],
-    ['Disproven theories', function (e) { return e.evidence_strength === 'disproven'; }]
+    ['Documented Secret Programs', function (e) { return !isTheory(e) && e.type.primary === 'covert-program'; }],
+    ['Human Experimentation', function (e) { return !isTheory(e) && e.type.primary === 'human-experimentation'; }],
+    ['Covert Interventions Abroad', function (e) { return !isTheory(e) && e.type.primary === 'covert-intervention'; }],
+    ['Other Documented Cases', function (e) { return !isTheory(e); }],
+    ['Unproven Theories', function (e) { return e.evidence_strength === 'unproven'; }],
+    ['Disproven Theories', function (e) { return e.evidence_strength === 'disproven'; }]
   ];
   // Featured cases, in the order Joshua listed them. Matched on id or title so new entries slot in by name.
   var FEATURED = [[/mkultra/i], [/tuskegee/i], [/prism/i, /nsa-mass/i], [/cointelpro/i], [/watergate/i], [/tobacco/i], [/northwoods/i], [/tonkin/i], [/paperclip/i], [/nayirah/i], [/moon-landing/i], [/rothschild/i]];
@@ -1047,7 +1047,7 @@
         .concat([['Other', function () { return true; }]]);
     }
     if (state.section === 'now') {
-      return [['Before the courts', function (e) { return e.current.status === 'in-court' || (e.court || []).length; }],
+      return [['Before the Courts', function (e) { return e.current.status === 'in-court' || (e.court || []).length; }],
         ['Ongoing', function (e) { return e.current.status === 'ongoing'; }],
         ['Recent', function () { return true; }]];
     }
@@ -1089,7 +1089,7 @@
       else list.sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
       return groupHtml(g[0], list);
     }).join('');
-    if (feat.length) html = groupHtml('Featured files', feat, true) + html;
+    if (feat.length) html = groupHtml('Featured Files', feat, true) + html;
     $('topics-body').innerHTML = html || '<p class="notes">No topics match the current filters.</p>';
   }
   function setSection(sec) {
