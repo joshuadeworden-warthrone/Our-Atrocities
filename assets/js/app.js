@@ -600,7 +600,7 @@
     }
     var cl = (e.claims || []).filter(function (c) { return c.claim; });
     if (cl.length) {
-      var vClass = function (v) { v = String(v || '').toLowerCase(); return /partly/.test(v) ? 'partly' : /explained|misquoted/.test(v) ? 'explained' : 'false'; };
+      var vClass = function (v) { v = String(v || '').toLowerCase(); return /confirmed|true$/.test(v) && !/partly/.test(v) ? 'confirmed' : /partly/.test(v) ? 'partly' : /unresolved|unknown|disputed/.test(v) ? 'unresolved' : /explained|misquoted/.test(v) ? 'explained' : 'false'; };
       h += '<h3>Claim by claim</h3><div class="claims">' + cl.map(function (c) {
         var ids = c.sources_for || (c.source_id ? [c.source_id] : []);
         return '<div class="claim-card"><div class="claim-head"><b>' + esc(c.claim) + '</b>' +

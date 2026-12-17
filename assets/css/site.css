@@ -437,3 +437,5 @@ body:has(#topics:not([hidden])) .topbar::after { display: none; }
 .verdict-chip.false { color: #ff7b86; background: #2a1216; }
 .verdict-chip.explained { color: #7fb7ff; background: #0f1a2c; }
 .verdict-chip.partly { color: #f0c85a; background: #2a2210; }
+.verdict-chip.confirmed { color: #7bd88f; background: #11261a; }
+.verdict-chip.unresolved { color: #c9ced8; background: #22252d; }
