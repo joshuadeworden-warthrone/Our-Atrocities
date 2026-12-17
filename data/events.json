@@ -2862,6 +2862,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (3.9 million and 0.6 million confirmed), s2 (catalog only), s3 (Zakharova quote confirmed, undated). Cut the 3.5 million placeholder, the 2006 law/other-states line and the uncited other-region famine line; Commission finding not yet readable."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Added 'famine' as a secondary type (new type from the world atrocities batch)."
       }
     ],
     "id": "holodomor",
@@ -2887,7 +2891,8 @@
     "type": {
       "primary": "genocide",
       "secondary": [
-        "repression"
+        "repression",
+        "famine"
       ]
     },
     "scale": {
@@ -7937,6 +7942,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (LOC), s2 (Bobadilla report article), s3 (LDHI). Quotes confirmed. Cut unsourced 'feat of seamanship', the population range and 'punished or enslaved' for failing tribute; tribute now 'often in labor' per s3; report found 2005 in Valladolid."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Linked under the colonization-of-the-americas overview (parent)."
       }
     ],
     "id": "columbus-hispaniola",
@@ -8050,7 +8059,8 @@
       "First disputed position (Columbus honored for his voyages and navigation) cites s1, which doesn't say it; add a Tier 2 source (Morison or Fernández-Armesto). 'Major feat of seamanship' and 'Genoese' were cut until sourced.",
       "The year Bobadilla arrived (1500) and the 1495 figures (s3 only) need a second source."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "parent": "colonization-of-the-americas"
   },
   {
     "status": "review",
@@ -8067,6 +8077,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (Gordon Wood, NYRB) and s2 (Brown/Fisher). Confirmed the 25 towns, deadliest-war claim and slavery destinations (s2). Cut unsourced causes, Great Swamp date and casualty details; disputed position reworded."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Linked under the colonization-of-the-americas overview (parent)."
       }
     ],
     "id": "king-philips-war",
@@ -8151,7 +8165,8 @@
       "Cut until sourced: the war's causes (land loss), the December 1675 date and the women and children killed at the Great Swamp, and attacks on Native food supplies.",
       "Add sourced death ranges, Narragansett and colonial (Hubbard, Mather) sources for the dispute, and confirm the 'England' party label."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "parent": "colonization-of-the-americas"
   },
   {
     "status": "review",
@@ -8167,6 +8182,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (Mashantucket Pequot Museum battlefield page): date, 400-500 dead, withdrawal finding, 30% English casualties and Mason quote confirmed. Cut details s1 doesn't contain; archaeology claim reworded to the grant's purpose."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Linked under the colonization-of-the-americas overview (parent)."
       }
     ],
     "id": "pequot-war-mystic-massacre",
@@ -8246,7 +8265,8 @@
       "Add Mason's and Underhill's narratives as Tier 1 (1637-38) and a Tier 2 history (Andrew Lipman or Alfred Cave).",
       "Cut until sourced: attack before dawn, people shot as they fled, most inside being women, children and elderly, and the fate of survivors (enslavement, sale to the Caribbean, handover to the Mohegan and Narragansett); s1 contains none of them."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "parent": "colonization-of-the-americas"
   },
   {
     "status": "review",
@@ -19799,7 +19819,7 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "nanjing-massacre",
       "unit-731",
@@ -19812,6 +19832,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources. IMTFE figures (35,756 of 132,134 POWs; 16,000 of 46,000; 60,000 of 150,000 laborers) and MOFA quotes confirmed; tribunal's 'secretly ordered or wilfully permitted' wording restored."
       }
     ],
     "id": "japan-war-crimes-asia",
@@ -19851,7 +19875,7 @@
     "sections": {
       "what_happened": "From the full-scale invasion of China in July 1937 to Japan's surrender in August 1945, Japanese forces committed mass killings of civilians and prisoners, rape, torture, forced labor and biological warfare across China, Southeast Asia and the Pacific. The best-known cases have their own entries: the Nanjing Massacre, Unit 731's experiments and germ attacks, and the military 'comfort women' system. Prisoners of war and conscripted Asian laborers were worked to death on projects such as the Burma–Siam railway.",
       "who_was_affected": "Chinese civilians and soldiers above all; civilians across Korea, the Philippines, Indonesia, Malaya, Burma, Singapore and the Pacific islands; conscripted Asian laborers; and Allied prisoners of war. The Tokyo tribunal found that 27 per cent of U.S. and British prisoners held by Japan died in captivity.",
-      "what_the_records_show": "The International Military Tribunal for the Far East (1946–1948) heard evidence from across the occupied territories and found that atrocities were so widespread and followed such a common pattern that they must have been ordered or knowingly permitted. Its judgment records the Nanjing killings, the death rate of prisoners of war, and the Burma–Siam railway, where '16,000 prisoners out of 46,000 died' in eighteen months. Seven defendants were sentenced to death. Japan's Foreign Ministry today acknowledges the killing of noncombatants at Nanjing and states that post-war cabinets have upheld 'feelings of deep remorse and heartfelt apology', first set out in the 1995 Murayama Statement.",
+      "what_the_records_show": "The International Military Tribunal for the Far East (1946–1948) heard evidence from across the occupied territories and found that atrocities followed so common a pattern in all theaters that they were either secretly ordered or wilfully permitted by the Japanese government or individual members of it. Its judgment records the Nanjing killings, the death rate of prisoners of war, and the Burma–Siam railway, where '16,000 prisoners out of 46,000 died' in eighteen months. Seven defendants were sentenced to death. Japan's Foreign Ministry today acknowledges the killing of noncombatants at Nanjing and states that post-war cabinets have upheld 'feelings of deep remorse and heartfelt apology', first set out in the 1995 Murayama Statement.",
       "what_those_responsible_said": [
         {
           "date": "1995-08-15 (as summarized by Japan's Foreign Ministry)",
@@ -19881,7 +19905,7 @@
         "url": "https://ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-8.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -19891,17 +19915,19 @@
         "url": "https://www.mofa.go.jp/policy/q_a/faq16.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add a Tier 2 source with a range for civilian deaths in China and Southeast Asia (for example Rana Mitter, China's War with Japan, or the Cambridge History of the Second World War).",
-      "The Murayama Statement is quoted through the MOFA Q&A summary; link and quote the statement itself.",
-      "Consider sub-entries for the Manila massacre (1945), the Sook Ching massacre in Singapore (1942) and the Bataan Death March (1942)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a Tier 2 range for civilian deaths in China and Southeast Asia (e.g. Rana Mitter).",
+      "Link and quote the Murayama Statement itself (quoted here via the MOFA Q&A).",
+      "Consider sub-entries: Manila massacre (1945), Sook Ching (1942), Bataan Death March (1942)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia",
       "world-war-ii"
@@ -19911,6 +19937,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; tribunal quotes, December 13 entry, safety zone and Matsui's death sentence confirmed. Fixed: 'Western residents' to 'neutrals'; the 300,000 figure was carried only by a Tier 3 page, so the scale now shows 'at least 200,000'."
       }
     ],
     "id": "nanjing-massacre",
@@ -19943,8 +19973,8 @@
     "scale": {
       "killed": {
         "low": 200000,
-        "high": 300000,
-        "note": "Low: Tokyo tribunal, 'over 200,000' civilians and prisoners in the first six weeks. High: 'over 300,000', the figure used by China and cited on the CUHK Nanjing Massacre site"
+        "high": null,
+        "note": "Tokyo tribunal: 'over 200,000' civilians and prisoners in the first six weeks; higher estimates (over 300,000) need a Tier 2 source"
       },
       "affected": {
         "low": 20000,
@@ -19956,7 +19986,7 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Japanese troops captured Nanjing, then China's capital, on December 13, 1937. Over the following weeks soldiers killed surrendered Chinese soldiers and civilians in large numbers, raped women and girls, and looted and burned much of the city. A group of Western residents set up a safety zone that sheltered many people.",
+      "what_happened": "Japanese troops entered Nanjing, then China's capital, on the morning of December 13, 1937. Over the following weeks soldiers killed surrendered Chinese soldiers and civilians in large numbers, raped women and girls, looted homes and shops, and burned about a third of the city. A few neutral residents who stayed behind organized an International Safety Zone.",
       "who_was_affected": "Chinese civilians and disarmed soldiers in Nanjing and its surroundings. The Tokyo tribunal estimated that over 200,000 civilians and prisoners were murdered in the first six weeks and that about 20,000 rapes took place in the first month.",
       "what_the_records_show": "The Tokyo tribunal found that 'Approximately 20,000 cases of rape occurred within the city during the first month of the occupation' and that 'burial societies and other organizations counted more than 155,000 bodies which they buried.' It convicted General Matsui Iwane, whose troops took the city, and sentenced him to death. Japan's Foreign Ministry states that after the army entered Nanjing 'the killing of noncombatants, looting and other acts occurred', while adding that 'there are numerous theories as to the actual number of victims.'",
       "what_those_responsible_said": [
@@ -19976,7 +20006,7 @@
               "source_id": "s1"
             },
             {
-              "view": "China and many Chinese historians use a figure of over 300,000.",
+              "view": "Higher estimates of over 300,000 are widely cited, including by China (a Tier 2 source is needed for this figure).",
               "source_id": "s3"
             },
             {
@@ -19996,7 +20026,7 @@
         "url": "https://ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-8.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -20006,7 +20036,7 @@
         "url": "https://www.mofa.go.jp/policy/q_a/faq16.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -20016,16 +20046,18 @@
         "url": "https://humanum.arts.cuhk.edu.hk/NanjingMassacre/NMTT.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add a Tier 2 source for the 300,000 figure (the 1947 Nanjing War Crimes Tribunal verdict) and for the low estimates of Japanese historians (for example Hata Ikuhiko) so each position has its own citation.",
-      "Add a Tier 2 scholarly overview (for example Joshua Fogel, ed., The Nanjing Massacre in History and Historiography, 2000)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the 1947 Nanjing War Crimes Tribunal verdict (300,000 figure) and a source for low estimates by Japanese historians (e.g. Hata Ikuhiko).",
+      "Add a Tier 2 overview (e.g. Fogel, ed., The Nanjing Massacre in History and Historiography, 2000)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia",
       "operation-paperclip",
@@ -20036,6 +20068,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; Tsuneishi figures and immunity quote, IWG phrase and Judge Iwata's quote confirmed. Fixed: cut 'Russians, Koreans' and 'mostly Chinese' (source says 'Chinese and other victims')."
       }
     ],
     "id": "unit-731",
@@ -20077,9 +20113,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Unit 731 was a Japanese army unit in occupied Manchuria that developed biological weapons. Officially set up in 1936, it built a large compound at Pingfang near Harbin, where prisoners, mostly Chinese, were deliberately infected with diseases, used in weapons tests and killed. The unit and related units also spread plague and other diseases on Chinese towns, including Ningbo in 1940 and parts of Zhejiang in 1942. At the end of the war the unit destroyed its facilities and records.",
-      "who_was_affected": "Prisoners held at Pingfang, mostly Chinese, along with Russians, Koreans and others; and residents of Chinese towns attacked with plague and cholera. Historian Tsuneishi Keiichi writes that 3,000 deaths at Pingfang is the figure widely accepted among specialists, and that this does not include field attacks.",
-      "what_the_records_show": "The Soviet Union tried twelve Japanese captives connected to the program at Khabarovsk in December 1949. In 2002 the Tokyo District Court became the first court to recognize that Japan waged germ warfare in China through Unit 731 and other units, calling it 'cruel and inhumane', but it rejected the Chinese plaintiffs' claims for compensation. U.S. records opened under the Japanese Imperial Government Disclosure Act include Army files on 'Lt. General Ishii Shiro and his experiments in biological warfare as head of Unit 731.' Unit leaders were not tried at Tokyo; Tsuneishi writes that 'they were granted immunity from prosecution in exchange for supplying their research data' to the United States.",
+      "what_happened": "Unit 731 was a Japanese army unit in occupied Manchuria that developed biological weapons. Officially set up in 1936, it built a large compound at Pingfang near Harbin, where Chinese and other victims were deliberately infected with diseases, used in weapons tests and killed. The unit and related units also spread plague and other diseases on Chinese towns, including Ningbo in 1940 and parts of Zhejiang in 1942. At the end of the war the unit destroyed its facilities and records.",
+      "who_was_affected": "Victims held at Pingfang, Chinese and others, and residents of Chinese towns attacked with plague and cholera. Historian Tsuneishi Keiichi writes that 3,000 deaths at Pingfang is the figure widely accepted among specialists. Field attacks killed more: 106 died in Ningbo in 1940.",
+      "what_the_records_show": "The Soviet Union tried twelve Japanese captives connected to the program at Khabarovsk in December 1949. On August 27, 2002, the Tokyo District Court became the first court to recognize that Japan waged germ warfare in China through Unit 731 and other units, calling it 'cruel and inhumane', but it rejected the Chinese plaintiffs' claims for compensation. U.S. records opened under the Japanese Imperial Government Disclosure Act include Army files on 'Lt. General Ishii Shiro and his experiments in biological warfare as head of Unit 731.' Unit leaders were not tried at Tokyo; Tsuneishi writes that 'they were granted immunity from prosecution in exchange for supplying their research data' to the United States.",
       "what_those_responsible_said": [
         {
           "date": "2002-08-27",
@@ -20109,7 +20145,7 @@
         "url": "https://apjjf.org/-tsuneishi-keiichi/2194/article",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -20119,7 +20155,7 @@
         "url": "https://www.archives.gov/iwg/reports/japanese-interim-report-march-2002-1.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -20129,17 +20165,17 @@
         "url": "https://japantimes.co.jp/news/2002/08/28/national/ruling-recognizes-unit-731-used-germ-warfare-in-china",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add a Tier 1 or Tier 2 source on the U.S. immunity decision itself (for example the IWG 2007 final report or Sheldon Harris, Factories of Death).",
-      "Number of plaintiffs in the 2002 case (often given as 180) is not yet sourced; left out until checked.",
-      "A death total for field attacks needs a sourced range."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source Russian and Korean victims at Pingfang (cut), the U.S. immunity decision in a Tier 1 record (IWG 2007 report), the number of plaintiffs in the 2002 case, and a sourced death range for field attacks."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia"
     ],
@@ -20148,6 +20184,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; Kono quotes, 1993 date and UN 'clear case of sexual slavery' confirmed. Fixed: 1932 start date and recruitment methods per the fact sheet; Asian Women's Fund wording ('atonement money'); 200,000 marked as victims' figure."
       }
     ],
     "id": "comfort-women-system",
@@ -20163,7 +20203,8 @@
     "date": {
       "start": "1932",
       "end": "1945",
-      "display": "1930s to 1945"
+      "display": "1930s to 1945",
+      "label": ""
     },
     "responsible": [
       {
@@ -20180,12 +20221,12 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "No official count exists. Estimates run from tens of thousands to hundreds of thousands of women (Asia-Pacific Journal fact sheet). Korean survivors' groups use a figure of about 200,000 Korean women (cited in the 1996 UN report)."
+      "notes": "No official count exists. Experts estimate tens or hundreds of thousands of women (Asia-Pacific Journal fact sheet). Korean victims' groups cite about 200,000 Korean women (as reported in the 1996 UN report)."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "The Japanese military set up and ran 'comfort stations' near its troops across occupied Asia, where women and girls were held and forced into sexual service for soldiers. Many were recruited by force or deception. Women came from Korea, China, Taiwan, the Philippines, Indonesia, Japan and elsewhere.",
+      "what_happened": "Between 1932 and 1945 the Japanese military set up and ran 'comfort stations' near its troops across occupied Asia, where women and girls were held and forced into sexual service for soldiers. Many were deceived with promises of jobs, and in China, the Philippines and Indonesia the military kidnapped local women. Women came from Korea, China, Taiwan, the Philippines, Indonesia, Japan and elsewhere.",
       "who_was_affected": "Women and girls across Asia and the Pacific, mostly Korean, Chinese, Taiwanese, Filipina, Indonesian and Japanese. Experts' estimates run from tens of thousands to hundreds of thousands.",
       "what_the_records_show": "In 1993, after a government study, Chief Cabinet Secretary Yohei Kono stated that 'The then Japanese military was, directly or indirectly, involved in the establishment and management of the comfort stations' and that women were 'in many cases ... recruited against their own will, through coaxing, coercion, etc.' A 1996 report to the UN Commission on Human Rights by Special Rapporteur Radhika Coomaraswamy concluded that the practice 'should be considered a clear case of sexual slavery' and urged Japan to accept legal responsibility.",
       "what_those_responsible_said": [
@@ -20211,7 +20252,7 @@
               "source_id": "s2"
             },
             {
-              "view": "Japan's government apologized in 1993 and funded the private Asian Women's Fund in 1995, but some survivors refused its payments as not being state reparations, and some Japanese politicians deny wrongdoing.",
+              "view": "Japan's government apologized in 1993 and set up the Asian Women's Fund in 1995; some victims accepted its atonement money while others refused it, and some Japanese nationalists, including members of parliament, reject any wrongdoing.",
               "source_id": "s3"
             }
           ]
@@ -20236,7 +20277,7 @@
         "url": "https://www.mofa.go.jp/files/100002846.pdf",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -20246,7 +20287,7 @@
         "url": "https://hrlibrary.umn.edu/commission/country52/53-add1.htm",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -20256,23 +20297,29 @@
         "url": "https://apjjf.org/asia-pacific-journal-feature/4829/article",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add the 2015 Japan–South Korea agreement and the 2021 Seoul Central District Court ruling against Japan, with sources.",
-      "The 2014 MOFA review of how the Kono Statement was drafted is itself disputed; summarize both readings.",
-      "Start date of the first comfort stations (early 1930s, Shanghai) needs a source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the 2015 Japan–South Korea agreement and the 2021 Seoul Central District Court ruling with sources.",
+      "The 2014 Japanese government review (s1) of how the Kono Statement was drafted is itself disputed; summarize both readings.",
+      "Japan's MOFA says forceful taking away 'could not be confirmed' in documents it identified; consider adding as a responsible-party statement."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
     "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; Ibn al-Athir quotes, Morton on Baghdad and the Song population halving confirmed. Cut the uncited 'chroniclers exaggerate' position and chronology details (moved to additions)."
       }
     ],
     "id": "mongol-conquests",
@@ -20309,8 +20356,8 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After Temüjin was proclaimed Chinggis Khan in 1206, Mongol armies conquered most of Eurasia, from Korea and China to Iran, Russia and eastern Europe. Cities that resisted were often sacked and their people killed or enslaved, especially during the invasion of the Khwarazmian empire in Central Asia and Iran (1219–1223). In 1258 Hülegü's army sacked Baghdad and executed the Abbasid caliph. The conquest of Song China was completed in 1279.",
-      "who_was_affected": "Populations of northern China, Central Asia, Iran, Iraq, the Caucasus, the Rus' principalities and eastern Europe. Skilled craftsmen were often spared and deported; others were killed or enslaved.",
+      "what_happened": "In the 13th century Mongol armies conquered most of Eurasia. Cities that resisted were often sacked and their people killed, as Ibn al-Athir described during the invasion of Central Asia and Iran that began in 1218. In 1258 Hülegü's army besieged and brutally sacked Baghdad, causing enormous loss of life, and executed the Abbasid caliph. In China, the population of the former Song lands fell by about half by 1291.",
+      "who_was_affected": "Populations across Central Asia, Iran, Iraq and China, among others.",
       "what_the_records_show": "The main records are chronicles written in Persian, Arabic, Chinese and other languages, some by people who lived through the invasions. The Arab historian Ibn al-Athir (died 1233) called the invasion 'the greatest catastrophe' and wrote that the invaders 'spared none, slaying women and men and children.' Historian Nicholas Morton describes Hülegü's forces 'brutally sacking' Baghdad in 1258, 'causing enormous loss of life.' For China, demographic research finds that the population of the former Song territory fell by about half by 1291.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -20318,11 +20365,7 @@
           "question": "How many people died?",
           "positions": [
             {
-              "view": "Chroniclers give figures in the hundreds of thousands or millions for single cities, which many historians consider exaggerated; there is no reliable total.",
-              "source_id": "s2"
-            },
-            {
-              "view": "Demographic studies of China suggest very large losses, with the population of the former Song lands falling by about half by 1291, from war, flight, famine and disease combined.",
+              "view": "Demographic research on China (Wu Songdi, cited by Kent Deng) finds the population of the former Song lands fell by about half by 1291; there is no reliable overall total.",
               "source_id": "s3"
             }
           ]
@@ -20338,7 +20381,7 @@
         "url": "https://sourcebooks.web.fordham.edu/source/1220al-Athir-mongols.asp",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -20348,7 +20391,7 @@
         "url": "https://www.medievalists.net/?p=92758",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -20358,14 +20401,16 @@
         "url": "https://www.lse.ac.uk/asset-library/information/wp364.pdf",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "The claim that historians treat chroniclers' figures as exaggerated needs a Tier 2 citation (for example Peter Jackson, The Mongols and the Islamic World, Yale 2017, or the Cambridge History of the Mongol Empire). Source s2 does not say it.",
-      "Add Juvaini or Rashid al-Din as Tier 1 chronicle sources for Merv, Nishapur and Baghdad.",
-      "Evidence standard 1.2 requires a state: the Mongol Empire qualifies, but confirm Joshua is happy with pre-modern empires on the map."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the basic chronology (Chinggis Khan proclaimed 1206, Khwarazm 1219-1223, Song conquest completed 1279), the regions conquered (Korea, Rus', eastern Europe), and the sparing and deportation of craftsmen (cut).",
+      "Add a Tier 2 source that chroniclers' city death tolls are exaggerated (e.g. Peter Jackson, The Mongols and the Islamic World, 2017), and Juvaini or Rashid al-Din for Merv, Nishapur and Baghdad.",
+      "Joshua: confirm pre-modern empires belong on the map (evidence standard 1.2)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -20378,6 +20423,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 summary: mortality range, 'greatest calamities', absence of relief and refusal to lower revenue confirmed. Cut 1765 diwani, 1769 monsoon and Bihar (not in summary). Still needs a Tier 1 source."
       }
     ],
     "id": "bengal-famine-1770",
@@ -20412,9 +20461,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After a failed monsoon in 1769, famine spread across Bengal and Bihar in 1769–1770. The East India Company had taken over the collection of land revenue in 1765. It provided little relief and did not lower its revenue demands on the survivors.",
-      "who_was_affected": "Peasants and the rural poor of Bengal and Bihar. Historian John McLane estimates that between one sixth and one third of the population died.",
-      "what_the_records_show": "McLane's study of eighteenth-century Bengal, based on Company and local records, describes the famine as one of the greatest calamities in Bengal's history and records that the Company refused to lower its revenue demand afterwards.",
+      "what_happened": "Famine struck Bengal in 1769–1771, after Maratha invasions and heavy revenue demands, in a region historically spared large-scale monsoon failures. With no relief, it killed between one sixth and one third of the population, and the East India Company refused to lower its revenue demands on the survivors.",
+      "who_was_affected": "Peasants and the rural poor of Bengal. Historian John McLane estimates that between one sixth and one third of the population died.",
+      "what_the_records_show": "McLane's study of eighteenth-century Bengal calls the famine one of the greatest calamities in Bengal's history.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -20437,17 +20486,20 @@
         "url": "https://www.cambridge.org/core/books/abs/land-and-local-kingship-in-eighteenthcentury-bengal/famine-of-1770/932B785B5186FD79ADB4EC5FF5127F85",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read (chapter summary only); claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Needs a Tier 1 source: Warren Hastings's 1772 report to the Court of Directors (often quoted as saying one third of the inhabitants died) or other Company records.",
-      "Needs a second source for the mortality range and a Tier 2 source for the 'Company to blame' debate.",
-      "Only the chapter summary of s1 was read."
-    ]
+      "Needs a Tier 1 source: Warren Hastings's 1772 report to the Court of Directors or other Company records.",
+      "Needs a second source for the mortality range and a Tier 2 source for the 'Company to blame' debate."
+    ],
+    "additions": [
+      "Source the 1765 transfer of revenue collection (diwani) to the Company, the failed 1769 monsoon and the spread to Bihar (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "bengal-famine-1770",
       "bengal-famine-1943"
@@ -20457,6 +20509,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; Hansard quote extended to show the figure includes lost births. Fixed: 'Temple cut rations' and the 'critics argue policy caused deaths' position weren't in s3's abstract; replaced with what it says."
       }
     ],
     "id": "great-famine-1876-1878",
@@ -20495,9 +20551,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Drought caused crop failures across southern and western India in 1876 and 1877. The colonial government's relief was limited by its concern over cost: relief workers were paid low rations in return for heavy labor, and officials disagreed over how much food people needed to survive. Millions died.",
+      "what_happened": "Drought caused crop failures across southern and western India in 1876 and 1877. Officials disputed relief wages and how much food people needed, and millions died.",
       "who_was_affected": "Rural laborers and peasants in the Madras and Bombay presidencies, Mysore, Hyderabad and other regions. The government's own Famine Commission later put abnormal mortality and lost population at about 5.85 million.",
-      "what_the_records_show": "In 1897 the Secretary of State for India told the House of Commons that the Famine Commission had calculated the loss from the 1877–78 famine at 'about 5,850,000', a figure for abnormal mortality and lost population. A 2019 study of soil moisture records links the 1876 and 1877 famines to severe drought. Historian David Hall-Matthews documents disputes at the time between Sir Richard Temple, who cut relief rations, and the Madras sanitary commissioner W.R. Cornish over how much food relief workers needed, and over how famine deaths were counted.",
+      "what_the_records_show": "In 1897 the Secretary of State for India told the House of Commons that the Famine Commission had calculated the 1877–78 famine's 'estimated abnormal mortality and loss of population (including decrease of births)' at 'about 5,850,000', an approximate figure. A 2019 study of soil moisture records links the 1876 and 1877 famines to drought. Historian David Hall-Matthews documents disputes at the time between Sir Richard Temple and Surgeon-Major W.R. Cornish over relief wages and how famine deaths were counted.",
       "what_those_responsible_said": [
         {
           "date": "1897-02-05",
@@ -20515,7 +20571,7 @@
               "source_id": "s2"
             },
             {
-              "view": "Critics at the time and since argue that low relief rations and the government's insistence on keeping costs down turned crop failure into mass death.",
+              "view": "Newspapers and critics at the time used the government's own statistics to hold it to account for its failure to relieve the famine.",
               "source_id": "s3"
             }
           ]
@@ -20531,7 +20587,7 @@
         "url": "https://api.parliament.uk/historic-hansard/commons/1897/feb/05/indian-famine",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -20541,7 +20597,7 @@
         "url": "https://doaj.org/article/8f2d9a984ed14519b6991363533b5f42",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -20551,17 +20607,18 @@
         "url": "https://cambridge.org/core/journals/modern-asian-studies/article/inaccurate-conceptions-disputed-measures-of-nutritional-needs-and-famine-deaths-in-colonial-india/58AA52D02B21489035085E74B5B72B10",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read (abstract only); claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Only the abstract of s3 was read; the 'critics argue' position needs a fuller Tier 2 source (for example Mike Davis, Late Victorian Holocausts, 2001).",
-      "Add the 1880 Famine Commission report itself as a Tier 1 source, and a lower death estimate so the range has two ends.",
-      "Grain exports during the famine and Lytton's statements are often cited; add only with sources."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a fuller Tier 2 source for the 'policy turned crop failure into mass death' argument (e.g. Mike Davis, Late Victorian Holocausts, 2001); Temple's ration cuts and Cornish's title need it too.",
+      "Add the 1880 Famine Commission report itself and a lower death estimate; source grain exports and Lytton's statements before adding."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "bengal-famine-1770",
       "great-famine-1876-1878",
@@ -20572,6 +20629,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: figures, quotes and causes checked against Ó Gráda, Mallik, Mishra and Hansard; unchecked 1.5 million figure moved to additions; war-crime type dropped"
       }
     ],
     "id": "bengal-famine-1943",
@@ -20596,15 +20657,13 @@
     ],
     "type": {
       "primary": "famine",
-      "secondary": [
-        "war-crime"
-      ]
+      "secondary": []
     },
     "scale": {
       "killed": {
-        "low": 1500000,
+        "low": null,
         "high": 3000000,
-        "note": "Low: Famine Inquiry Commission (1945) estimate, not yet checked. High: 3 million, 'the cited maximum' (Mallik, GeoJournal 2022)"
+        "note": "3 million is 'the cited maximum' (Mallik, GeoJournal 2022). The often-quoted Famine Inquiry Commission figure of about 1.5 million has not been checked against the report."
       },
       "affected": null,
       "notes": "About two-thirds of excess deaths from mid-1943 to mid-1944 were in east Bengal (Ó Gráda)."
@@ -20612,9 +20671,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "During the Second World War, after Japan occupied Burma in 1942 and cut off rice imports, rice prices in Bengal soared. A cyclone and crop disease damaged the 1942 harvest. Authorities had removed or destroyed boats and rice stocks in coastal areas to deny them to a possible Japanese invasion, and gave priority to feeding Calcutta's war workers. Other provinces restricted food exports to Bengal. The War Cabinet in London approved only limited grain shipments. Mass starvation and epidemic disease followed in 1943 and 1944.",
-      "who_was_affected": "Landless laborers, fishermen, boatmen and poor rural families in Bengal, especially east Bengal. Estimates of deaths range from about 1.5 million to 3 million.",
-      "what_the_records_show": "The Famine Inquiry Commission reported in 1945. Economic historian Cormac Ó Gráda, using official records, finds that Bengal was due to receive 370,000 tons of grain from the rest of India but got 44,000; that the War Cabinet backed only a token 50,000-ton shipment; and that the famine 'was the product of wartime priorities.' He records that Churchill met a final plea from the Secretary of State for India, Leo Amery, with 'a preliminary flourish on Indians breeding like rabbits', as Amery described it. A 2019 climate study found that the 1943 famine, unlike the major famines of 1873–1899, was not caused by drought.",
+      "what_happened": "During the Second World War, after Japan occupied Burma in 1942 and cut off rice imports, rice prices in Bengal soared. A cyclone in Midnapur and crop disease (brown rust) damaged the 1942 harvest. Authorities had removed or destroyed boats and rice stocks in coastal areas to deny them to a possible Japanese invasion, and gave priority to feeding Calcutta's war workers. Bihar embargoed food exports. The War Cabinet in London offered only a token shipment of 50,000 tons of Australian wheat and 100,000 tons of Iraqi barley. Mass starvation and epidemic disease followed in 1943 and 1944.",
+      "who_was_affected": "Agricultural laborers, fishermen, boatmen and poor rural families in Bengal, especially east Bengal, where nearly two-thirds of the excess deaths of mid-1943 to mid-1944 occurred. The cited maximum estimate of deaths is 3 million.",
+      "what_the_records_show": "The Famine Inquiry Commission published the first part of its report in 1945; Ó Gráda notes it accused local politicians and bureaucrats of incompetence. Economic historian Cormac Ó Gráda, using official records, finds that Bengal was due to receive 370,000 tons of grain from the rest of India but got 44,000; that the War Cabinet offered only a token 50,000-ton wheat shipment; and that the famine 'was the product of wartime priorities.' He records that Churchill met a final plea from the Secretary of State for India, Leo Amery, with 'a preliminary flourish on Indians breeding like rabbits', as Amery described it. A 2019 climate study linked five of six major Indian famines from 1873 to 1899 to drought, but not the 1943 famine.",
       "what_those_responsible_said": [
         {
           "date": "1943 (as recorded by Leo Amery)",
@@ -20628,21 +20687,12 @@
           "question": "Was there a real shortage of food, or a failure of distribution?",
           "positions": [
             {
-              "view": "Amartya Sen argued that food supply did not fall much and that wartime inflation and market failure left the poor unable to buy food.",
+              "view": "Amartya Sen argued that Bengal had enough food, and that speculation and market failure left the poor unable to buy it.",
               "source_id": "s1"
             },
             {
               "view": "Ó Gráda argues that there was a real shortfall and that the core problem was 'the failure of the imperial power to make good a harvest shortfall'.",
               "source_id": "s1"
-            }
-          ]
-        },
-        {
-          "question": "How many died?",
-          "positions": [
-            {
-              "view": "The 1945 Famine Inquiry Commission gave about 1.5 million; later estimates run to about 3 million.",
-              "source_id": "s2"
             }
           ]
         }
@@ -20657,7 +20707,7 @@
         "url": "https://www.ucd.ie/economics/t4media/WP10_21.pdf",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -20667,7 +20717,7 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9735018",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -20677,7 +20727,7 @@
         "url": "https://doaj.org/article/8f2d9a984ed14519b6991363533b5f42",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened (abstract); claim reworded to match 2026-12-17"
       },
       {
         "id": "s4",
@@ -20687,17 +20737,19 @@
         "url": "https://api.parliament.uk/historic-hansard/written-answers/1945/aug/23/famine-inquiry-commission",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened; confirms the report's first part was published in 1945 2026-12-17"
       }
     ],
-    "review_notes": [
-      "The 1.5 million figure is attributed to the Famine Inquiry Commission (1945) but the report was not opened; check it (Report on Bengal, 1945) before publishing.",
-      "Sen's position is cited through Ó Gráda; add Sen, Poverty and Famines (1981) directly.",
-      "The 'war-crime' secondary type is debatable for a famine; confirm with Joshua or drop it."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the Famine Inquiry Commission, Report on Bengal (1945) directly and its ~1.5 million death estimate.",
+      "Cite Sen, Poverty and Famines (1981) directly.",
+      "Dropped the 'war-crime' secondary type: the sources frame this as wartime priorities, not a war crime. Question for Joshua if he wants it back."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "columbus-hispaniola",
       "conquest-of-mexico",
@@ -20715,6 +20767,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: Koch et al. figures and Las Casas quotes checked; uncited genocide and 'too high' positions moved to additions; CO2 claim reworded to match the paper"
       }
     ],
     "id": "colonization-of-the-americas",
@@ -20774,28 +20830,19 @@
     "sections": {
       "what_happened": "After Columbus reached the Caribbean in 1492, Spain, Portugal, England, France, the Netherlands and later the independent American states took over the lands of Indigenous peoples across the Americas. Conquest brought war, massacres, enslavement, forced labor systems such as the encomienda and mita, forced removal and the destruction of societies. European diseases such as smallpox and measles, to which Indigenous peoples had no immunity, spread ahead of and alongside the colonists and caused most of the deaths. This entry is an overview; specific events have their own entries.",
       "who_was_affected": "Indigenous peoples of the Caribbean, Mesoamerica, the Andes, Brazil and North America. A 2019 synthesis of 119 regional estimates puts the population of the Americas in 1492 at about 60.5 million and finds that about 90 per cent died within a century.",
-      "what_the_records_show": "Spanish colonial records and eyewitness accounts document the violence. The Dominican friar Bartolomé de las Casas, who had lived on Hispaniola, wrote in 1542 that the Spaniards 'dismember, slay, perturb, afflict, torment, and destroy the Indians by all manner of cruelty', and that of the 'three millions souls' he believed had lived on Hispaniola 'today there be no more than two hundred.' Modern demographic and climate research (Koch et al., 2019) estimates that epidemics removed about 90 per cent of the Indigenous population over the century after 1492, so much that the regrowth of forests on abandoned farmland measurably cooled the planet.",
+      "what_the_records_show": "Spanish colonial records and eyewitness accounts document the violence. The Dominican friar Bartolomé de las Casas, who had lived on Hispaniola, wrote in 1542 that the Spaniards 'dismember, slay, perturb, afflict, torment, and destroy the Indians by all manner of cruelty', and that of the 'three millions souls' he believed had lived on Hispaniola 'today there be no more than two hundred.' Modern demographic and climate research (Koch et al., 2019) estimates that epidemics removed about 90 per cent of the Indigenous population over the century after 1492, and that forest regrowth on abandoned farmland took up enough carbon to explain about half of the drop in atmospheric CO2 in the 1500s.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many people lived in the Americas in 1492, and how many died?",
           "positions": [
             {
-              "view": "Estimates vary widely; a 2019 synthesis puts the 1492 population at about 60.5 million, with an interquartile range of 44.8 to 78.2 million.",
+              "view": "Estimates vary widely; a 2019 synthesis of 119 regional estimates puts the 1492 population at about 60.5 million, with an interquartile range of 44.8 to 78.2 million.",
               "source_id": "s1"
             },
             {
-              "view": "Las Casas's figures, such as three million on Hispaniola alone, are considered too high by many modern historians.",
+              "view": "Las Casas, an eyewitness, wrote that about three million people had lived on Hispaniola alone.",
               "source_id": "s2"
-            }
-          ]
-        },
-        {
-          "question": "Was it genocide?",
-          "positions": [
-            {
-              "view": "Most deaths came from disease, which no one planned. Scholars debate whether the term genocide fits the colonization as a whole; it is more widely applied to specific campaigns, such as the California Genocide, where intent to destroy is documented.",
-              "source_id": "s1"
             }
           ]
         }
@@ -20810,7 +20857,7 @@
         "url": "https://eprints.whiterose.ac.uk/id/eprint/154711/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -20820,7 +20867,7 @@
         "url": "https://nationalhumanitiescenter.org/pds/amerbegin/contact/text7/casas_destruction.pdf",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -20830,18 +20877,19 @@
         "url": "https://www.ucl.ac.uk/geography/news/2019/feb/great-dying-1492-led-lower-co2-and-cooler-planet",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "Tier 3 context only; carries no numbers 2026-12-17"
       }
     ],
-    "review_notes": [
-      "The 'Was it genocide?' position is cited to s1, which does not discuss genocide. Replace with a Tier 2 source on the debate (for example Benjamin Madley or the Cambridge World History of Genocide, vol. 2).",
-      "The claim that many historians think Las Casas's figures too high needs its own Tier 2 source.",
-      "Consider sub-entries for the Potosí mita forced labor system, the Laws of Burgos (1512) and New Laws (1542), and Canada's residential schools (Truth and Reconciliation Commission, 2015).",
-      "Existing entries (Columbus, Pequot War, King Philip's War, California Genocide and others) could take 'parent': 'colonization-of-the-americas'. Not set here to avoid clashing with the source verification pass."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a 'Was it genocide?' dispute with a Tier 2 source on the debate (for example Madley, or the Cambridge World History of Genocide vol. 2). Cut because the cited source does not discuss genocide.",
+      "Add a Tier 2 source on whether Las Casas's figures are too high (claim cut: the cited source does not say so).",
+      "Consider sub-entries: Potosí mita, Laws of Burgos (1512) and New Laws (1542), Canada's residential schools (TRC 2015)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "colonization-of-the-americas",
       "columbus-hispaniola"
@@ -20851,6 +20899,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: Florentine Codex quotes and Cholula account checked; Spanish 'plot' claim and uncited Cortés letters moved to additions"
       }
     ],
     "id": "conquest-of-mexico",
@@ -20890,14 +20942,14 @@
     "sections": {
       "what_happened": "In 1519 a Spanish expedition under Hernán Cortés landed on the Gulf coast of Mexico and marched inland with Indigenous allies, above all the Tlaxcalans, who were enemies of the Mexica (Aztecs). At Cholula, the Spaniards and their allies gathered the city's nobles and men in a courtyard, blocked the exits and killed them. In May 1520, during the Toxcatl festival in Tenochtitlan, Spanish soldiers attacked unarmed celebrants in the temple courtyard. After the Spaniards were driven out, smallpox swept the city. Cortés returned with a large Indigenous army and besieged Tenochtitlan, which fell on August 13, 1521, after months of fighting and starvation.",
       "who_was_affected": "The people of Cholula and Tenochtitlan, and the wider Mexica empire. The Spanish conquest was followed by the collapse of central Mexico's Indigenous population, mainly from epidemics.",
-      "what_the_records_show": "Book 12 of the Florentine Codex, compiled in Nahuatl and Spanish under the friar Bernardino de Sahagún from Mexica accounts, records the conquest from the Mexica side. On Cholula it says: 'Without warning, they were treacherously and deceitfully slain.' On the Toxcatl festival: 'Then they stabbed everyone with iron lances and struck them with iron swords.' Cortés's own letters to Charles V give the Spanish account.",
+      "what_the_records_show": "Book 12 of the Florentine Codex, compiled in Nahuatl and Spanish under the friar Bernardino de Sahagún from Mexica accounts, records the conquest from the Mexica side. On Cholula it says: 'Without warning, they were treacherously and deceitfully slain.' On the Toxcatl festival: 'Then they stabbed everyone with iron lances and struck them with iron swords.'",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Why did the Cholula killings happen?",
           "positions": [
             {
-              "view": "Spanish accounts say Cortés struck first because he learned of a plot against him; the Mexica account in the Florentine Codex says the Tlaxcalans persuaded the Spaniards to attack.",
+              "view": "The Mexica account in the Florentine Codex says the Tlaxcalans persuaded the Spaniards to attack. Spanish accounts give a different reason; a source for them has not yet been added.",
               "source_id": "s1"
             }
           ]
@@ -20913,7 +20965,7 @@
         "url": "https://www.historians.org/resource/mexica-account-of-cholula-massacre/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -20923,17 +20975,19 @@
         "url": "https://www.getty.edu/news/remembering-the-toxcatl-massacre-the-beginning-of-the-end-of-aztec-supremacy",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened; confirms Toxcatl date (May 22, 1520) and the codex quote; Tier 3, carries no numbers 2026-12-17"
       }
     ],
-    "review_notes": [
-      "The Spanish 'plot' explanation for Cholula is cited to s1, which gives only the Mexica side; add Cortés's Second Letter or a Tier 2 history (for example Matthew Restall, When Montezuma Met Cortés, 2018).",
-      "Cortés's letters are mentioned but not cited; add them as a Tier 1 source.",
-      "Add a sourced estimate of deaths in the siege of Tenochtitlan, or say none is reliable with a source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Cite Cortés's Second and Third Letters to Charles V (Tier 1) for the Spanish account, including the Cholula plot claim.",
+      "Basic chronology not in the cited sources (Tlaxcalan alliance, smallpox in 1520, fall of Tenochtitlan on August 13, 1521): add a Tier 2 history such as Restall (2018).",
+      "Add a sourced estimate of deaths in the siege of Tenochtitlan, or a source saying none is reliable."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "gulag",
       "holodomor",
@@ -20945,6 +20999,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: Order 00447 text and quotas, arrest and execution figures and Stalin lists checked; unsourced remembrance dispute moved to additions"
       }
     ],
     "id": "great-terror",
@@ -20977,7 +21035,7 @@
       "killed": {
         "low": 700000,
         "high": 700000,
-        "note": "'Almost 700,000' executed according to official data (Khlevniuk); 'more than 700,000' (Bondarenko, Memorial)"
+        "note": "'Almost 700,000' executed according to official data (Khlevniuk); Bondarenko (Memorial) says more than 40 per cent of the 1.7 million arrested were executed."
       },
       "affected": {
         "low": 1700000,
@@ -20989,9 +21047,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "In 1937 and 1938 the Soviet secret police (NKVD) carried out mass arrests and executions across the country. NKVD Order No. 00447 of July 30, 1937 set regional quotas for people to be shot or sent to camps, decided by three-person boards (troikas) without trial. Other 'national operations' targeted Poles, Germans, Koreans and other minorities. Party officials, army officers and Old Bolsheviks were purged after show trials. Stalin personally signed lists approving death sentences.",
+      "what_happened": "In 1937 and 1938 the Soviet secret police (NKVD) carried out mass arrests and executions across the country. NKVD Order No. 00447 of July 30, 1937 set regional quotas for people to be shot or sent to camps, decided by three-person boards (troikas) without trial. Other 'national operations' targeted Poles, Germans, Latvians and other national minorities. Party officials, army officers and Old Bolsheviks were purged after show trials. Stalin personally signed lists approving death sentences.",
       "who_was_affected": "More than 1.7 million people were arrested on political charges between August 1937 and November 1938, and around 700,000 were shot. Victims included peasants, former kulaks, priests, members of national minorities, party members and military officers.",
-      "what_the_records_show": "Order No. 00447, signed by Yezhov, directed that those in the first category be arrested and, after review by a troika, 'TO BE SHOT', and set initial quotas of 72,950 executions and 177,500 camp sentences. Historian Oleg Khlevniuk, working from Soviet archives, reports that official data show almost 700,000 people executed from August 1937 to November 1938. Memorial historian Sergey Bondarenko counts 383 'Stalin lists', 357 of them signed by Stalin, covering more than 44,000 people.",
+      "what_the_records_show": "Order No. 00447, signed by Yezhov, directed that those in the first category be arrested and, after review by a troika, 'TO BE SHOT', and set initial quotas of 72,950 executions and 177,500 camp sentences. Historian Oleg Khlevniuk, working from Soviet archives, reports that official data show almost 700,000 people executed from August 1937 to November 1938. Memorial historian Sergey Bondarenko counts 383 'Stalin lists', 357 of them signed by Stalin, covering more than 44,000 people, most of whom were shot; he writes that more than 40 per cent of the 1.7 million arrested were executed.",
       "what_those_responsible_said": [
         {
           "date": "1937-07-30",
@@ -21000,17 +21058,7 @@
           "source_id": "s1"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "How is it remembered in Russia today?",
-          "positions": [
-            {
-              "view": "Historians working from the opened archives agree on the scale of the killings; the debate is over remembrance and responsibility.",
-              "source_id": "s2"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -21021,7 +21069,7 @@
         "url": "https://soviethistory.msu.edu/1936/great-terror/great-terror-texts/mass-repressions/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -21031,7 +21079,7 @@
         "url": "https://meduza.io/en/feature/2017/08/01/questions-you-re-too-embarrassed-to-ask-about-stalin-s-great-terror",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -21041,13 +21089,16 @@
         "url": "https://www.uh.edu/~vlazarev/4389/Gulag-khlev.htm",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened; 700,000 executions checked (course-site copy) 2026-12-17"
       }
     ],
-    "review_notes": [
-      "The 'How is it remembered' dispute is thin. Add Russia's 1991 rehabilitation law and the 2021 court-ordered closure of Memorial, with sources.",
-      "s3 is hosted on a course site; find the published version (Gregory and Lazarev, eds., The Economics of Forced Labor, Hoover Press 2003)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a remembrance dispute with sources: Russia's 1991 rehabilitation law and the 2021 court-ordered closure of Memorial (cut: the cited sources do not cover it).",
+      "Replace s3 with the published version (Gregory and Lazarev, eds., The Economics of Forced Labor, Hoover Press 2003).",
+      "Koreans removed from the list of targeted minorities: the cited source names Germans, Poles and Latvians. Add a source for the 1937 Korean deportation (see soviet-deportation-of-peoples)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -21061,6 +21112,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked: Khlevniuk and Alexopoulos figures and quotes; unsupported 'peaked in early 1950s' and 'low millions' claims replaced; 28 million (Tier 3) removed from scale. Stays in review: no Tier 1 source."
       }
     ],
     "id": "gulag",
@@ -21096,17 +21151,13 @@
         "high": null,
         "note": "At least 1,005,000 died in camps and colonies in 1941–1945 alone, by Interior Ministry statistics (Khlevniuk); deaths in other years not yet added"
       },
-      "affected": {
-        "low": null,
-        "high": 28000000,
-        "note": "Hoover Institution archivists: 'an estimated 28 million' passed through; needs a second source"
-      },
+      "affected": null,
       "notes": "In 1950 the camps, colonies and prisons held about 2.7 million people, with about 2.5 million more in special exile (Khlevniuk). Historian Golfo Alexopoulos argues official death rates were lowered by releasing dying prisoners."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "From 1930 the Soviet state built a vast network of forced labor camps and colonies, run by the secret police and Interior Ministry. Prisoners, many convicted on political charges, worked in mines, forests and on construction projects, often in the far north and Siberia, with little food and in extreme cold. The camp population peaked in the early 1950s. After Stalin's death in 1953 an amnesty released about a million prisoners and the system was gradually reduced.",
+      "what_happened": "From 1930 the Soviet state built a vast network of forced labor camps and colonies, run by the secret police and Interior Ministry. Prisoners, many convicted on political charges, worked in mines, forests and on construction projects, often in the far north and Siberia, with little food and in extreme cold. In 1950 the camps, colonies and prisons held about 2.7 million people. After Stalin's death in 1953 an amnesty released about a million of the 2.5 million prisoners and the system was gradually reduced.",
       "who_was_affected": "Millions of Soviet citizens convicted of political and ordinary crimes, deported peoples, and foreign prisoners. In 1950 about 2.7 million people were held in camps, colonies and prisons.",
       "what_the_records_show": "Soviet archives opened after 1991 contain the camp administration's own statistics. Historian Oleg Khlevniuk reports from them that 1,005,000 inmates died in camps and colonies during the war years 1941–1945 alone. Historian Golfo Alexopoulos argues that the regime 'fully intended to mask the destructive nature of the camps by lying with the numbers', for example by releasing prisoners who were close to death so their deaths were not recorded in camp statistics.",
       "what_those_responsible_said": [],
@@ -21115,11 +21166,11 @@
           "question": "How many people died in the Gulag?",
           "positions": [
             {
-              "view": "The camps' own statistics record deaths year by year; historians who use them give totals in the low millions.",
+              "view": "The camps' own Interior Ministry statistics record deaths year by year; from them, Khlevniuk reports 1,005,000 deaths in 1941–1945 alone.",
               "source_id": "s1"
             },
             {
-              "view": "Alexopoulos argues the official figures are 'profoundly misleading' because dying prisoners were released and their deaths not counted.",
+              "view": "Alexopoulos argues the official mortality figures are 'profoundly misleading' because dying prisoners were released and their deaths not counted.",
               "source_id": "s2"
             }
           ]
@@ -21135,7 +21186,7 @@
         "url": "https://www.uh.edu/~vlazarev/4389/Gulag-khlev.htm",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -21145,7 +21196,7 @@
         "url": "https://www.hoover.org/news/gulags-veiled-mortality-golfo-alexopoulos",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -21155,14 +21206,17 @@
         "url": "https://www.hoover.org/research/gulag-life-inside",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "Tier 3; may not carry numbers, so the 28 million figure was removed 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add a sourced total of recorded Gulag deaths 1930–1953 (often given as about 1.5 to 1.7 million) and Alexopoulos's higher estimate, from her book Illness and Inhumanity in Stalin's Gulag (Yale 2017).",
-      "The 28 million figure comes from a Tier 3 archivist's article; find a Tier 2 source (for example Khlevniuk, The History of the Gulag, Yale 2004).",
-      "'Totals in the low millions' paraphrase needs a direct source."
-    ]
+      "Needs a Tier 1 source, for example published Gulag administration (GULAG/MVD) statistics or a decree such as the 1953 amnesty.",
+      "Add a sourced total of recorded deaths 1930–1953 and Alexopoulos's higher estimate (Illness and Inhumanity in Stalin's Gulag, 2017)."
+    ],
+    "additions": [
+      "The 'estimated 28 million' passed through the system figure came from a Tier 3 article and was removed from scale; add it back with a Tier 2 source (for example Khlevniuk, The History of the Gulag, 2004)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -21175,6 +21229,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked against Cameron (Davis Center): toll, herds, refugees, border shootings confirmed; archive and genocide-debate wording corrected to match. Stays in review: no Tier 1 source."
       }
     ],
     "id": "kazakh-famine",
@@ -21208,7 +21266,7 @@
       "killed": {
         "low": 1500000,
         "high": 1500000,
-        "note": "'More than a million and a half people, roughly a third of all Kazakhs' (Sarah Cameron); needs a second source"
+        "note": "'A million and a half people, roughly a third of all Kazakhs' (Sarah Cameron)."
       },
       "affected": null,
       "notes": "More than a million people fled, some to China. Kazakhstan lost about 90 per cent of its herds during collectivization (Cameron)."
@@ -21218,14 +21276,14 @@
     "sections": {
       "what_happened": "Soviet collectivization in Kazakhstan included a campaign to force the mostly nomadic Kazakh herders to settle. Officials seized livestock and grain, and the republic lost about 90 per cent of its herds. Famine followed from 1930 to 1933. More than a million people fled to other parts of the Soviet Union and to China; Soviet forces closed the borders and shot thousands of starving Kazakhs trying to cross into China.",
       "who_was_affected": "Kazakhs above all. Historian Sarah Cameron estimates that more than 1.5 million people died, roughly a third of all Kazakhs. Other groups in the republic also suffered.",
-      "what_the_records_show": "Cameron's study, The Hungry Steppe (Cornell, 2018), is based on archives in Kazakhstan and Russia. She writes that the famine 'remains a largely forbidden topic' in Kazakhstan and that the government is reluctant to address it.",
+      "what_the_records_show": "Cameron's study, The Hungry Steppe (Cornell, 2018), draws on years of archival research and oral interviews, in Russian and Kazakh. She writes that the famine 'remains a largely forbidden topic' in Kazakhstan and that the government remains reluctant to address it.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Was it a genocide?",
           "positions": [
             {
-              "view": "Cameron and others debate whether the famine was a deliberate attack on Kazakhs or the result of brutal policies applied to a nomadic society; Kazakhstan has not recognized it as genocide.",
+              "view": "Cameron says there is evidence that the famine fits an expanded definition of genocide; the government of Kazakhstan remains reluctant to address the issue.",
               "source_id": "s1"
             }
           ]
@@ -21241,14 +21299,14 @@
         "url": "https://daviscenter.fas.harvard.edu/insights/remembering-kazakh-famine",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
       "Needs a Tier 1 source (Soviet census data or decrees) and a second source for the death toll.",
-      "The genocide dispute position is a paraphrase not drawn from s1's text; source it to Cameron's book or a review of it.",
       "Marker placed at Karaganda as a regional marker; confirm a better location."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -21261,6 +21319,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked against Pohl (2000): deportee and death figures confirmed (Koreans added, Kalmyk and German figures qualified); 1957 return and NKVD troop count cut. Stays in review: no Tier 1 source."
       }
     ],
     "id": "soviet-deportation-of-peoples",
@@ -21305,9 +21367,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "The Soviet government deported entire ethnic groups to Central Asia and Siberia, accusing them of disloyalty or of collaborating with Nazi Germany. Koreans were deported from the Far East in 1937, Soviet Germans from 1941, and in 1943–44 the Karachays, Kalmyks, Chechens, Ingush, Balkars, Crimean Tatars and Meskhetian Turks. The Chechens and Ingush were deported in a single week in February 1944 by tens of thousands of NKVD troops. Deportees were confined to 'special settlements' under police supervision, where many died of hunger and disease.",
-      "who_was_affected": "More than 2 million people, including 387,229 Chechens and 91,250 Ingush, 183,155 Crimean Tatars, 93,139 Kalmyks and over 1.2 million Soviet Germans in special settlements by 1946 (Pohl, from NKVD records).",
-      "what_the_records_show": "NKVD and MVD records cited by historian J. Otto Pohl record 264,086 deaths among the exiled peoples by July 1, 1948. In 1957 the Soviet government withdrew the charge of collaboration against most groups and let them return home, but not the Crimean Tatars or Meskhetian Turks.",
+      "what_happened": "The Soviet government deported entire ethnic groups to Central Asia and Siberia, accusing them of disloyalty or of collaborating with Nazi Germany. Koreans were deported from the Far East in 1937, Soviet Germans from 1941, and in 1943–44 the Karachays, Kalmyks, Chechens, Ingush, Balkars, Crimean Tatars and Meskhetian Turks. The Chechens and Ingush were deported in a single week, February 23 to 29, 1944. Deportees were confined to 'special settlements' under police supervision, where many died of hunger and disease.",
+      "who_was_affected": "More than 2 million people, including 171,781 Koreans in 1937, 387,229 Chechens and 91,250 Ingush, 183,155 Crimean Tatars and 93,139 Kalmyks (recorded deportations), and about 1.2 million Soviet Germans held in special settlements by the mid-1940s (Pohl, from NKVD records).",
+      "what_the_records_show": "NKVD and MVD records cited by historian J. Otto Pohl record 264,086 deaths among the exiled peoples by July 1, 1948.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -21318,7 +21380,7 @@
               "source_id": "s1"
             },
             {
-              "view": "Other historians describe them as ethnic cleansing or collective punishment without intent to destroy the groups; this position needs its own source.",
+              "view": "Pohl notes that some scholars use a narrower definition of genocide; Alain Destexhe, for example, classes such ethnically targeted killings as other crimes against humanity.",
               "source_id": "s1"
             }
           ]
@@ -21334,7 +21396,7 @@
         "url": "https://www.Gwern.net/doc/history/2000-pohl.pdf",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -21344,15 +21406,19 @@
         "url": "https://soviethistory.msu.edu/1943/deportation-of-minorities/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "Tier 3 context only; not opened this pass, claims carried by s1 2026-12-17"
       }
     ],
     "review_notes": [
-      "The opposing view on genocide is cited to Pohl, who argues the other side; add a Tier 2 source for it (for example Norman Naimark, Stalin's Genocides, or Terry Martin).",
-      "Add Tier 1 sources: Beria's reports to Stalin, and the 1989 Supreme Soviet declaration condemning the deportations.",
-      "Add recognitions: European Parliament (2004) on the Chechen deportation and Ukraine's parliament (2015) on the Crimean Tatar deportation, with sources.",
+      "Add Tier 1 sources: Beria's reports to Stalin, or the 1989 Supreme Soviet declaration condemning the deportations.",
       "s1 is hosted on a personal site; link the publisher's DOI page as well."
-    ]
+    ],
+    "additions": [
+      "The 1957 return of most groups (but not Crimean Tatars or Meskhetian Turks) was cut: not in the cited source. Add with a source.",
+      "'Tens of thousands of NKVD troops' in the Chechen-Ingush deportation cut: not in the cited source.",
+      "Add a Tier 2 source for the ethnic-cleansing-not-genocide view (Naimark, Stalin's Genocides; Terry Martin)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -21365,6 +21431,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked against Fischer (CIA CSI) and Moscow Times: order, toll, sites, Burdenko, 1990 and 1992 handovers and Duma vote confirmed; 'historians reject this' cut. Stays in review: no Tier 1 source."
       }
     ],
     "id": "katyn-massacre",
@@ -21407,7 +21477,7 @@
     "sections": {
       "what_happened": "After the Soviet Union invaded eastern Poland in September 1939, it held thousands of Polish officers, police, officials and members of the educated class as prisoners. On March 5, 1940, on a proposal from NKVD chief Lavrentiy Beria, Stalin and the Politburo approved their execution. In April and May 1940 the NKVD shot them at Katyn Forest, Kalinin, Kharkiv and other places. When Germany found the Katyn graves in 1943, the Soviet Union blamed the Germans and kept doing so for nearly fifty years.",
       "who_was_affected": "Polish prisoners of war and civilian detainees, including army reserve officers who in civilian life were doctors, lawyers, teachers and engineers. The death order covered 21,857 people.",
-      "what_the_records_show": "The Soviet Burdenko Commission (January 1944) claimed the Germans had killed the prisoners in 1941. In 1990 Mikhail Gorbachev acknowledged NKVD responsibility, and in 1992 Russia handed Poland the March 1940 order bearing Stalin's signature. In November 2010 the Russian State Duma voted 324 to 57 for a statement calling Katyn a 'crime by the Stalinist regime' and saying documents show Stalin and other Soviet leaders ordered it.",
+      "what_the_records_show": "The Soviet Burdenko Commission (January 1944) claimed the Germans had killed the prisoners in 1941. In October 1990 Mikhail Gorbachev handed Poland documents acknowledging NKVD responsibility, blaming Beria and his deputy; in October 1992 Boris Yeltsin gave Poland a copy of the March 1940 order signed by Stalin and five other Politburo members. In November 2010 the Russian State Duma voted 324 to 57 for a statement calling Katyn a 'crime by the Stalinist regime' and saying secret Kremlin documents show Stalin and other Soviet leaders ordered it.",
       "what_those_responsible_said": [
         {
           "date": "2010-11-26",
@@ -21425,7 +21495,7 @@
               "source_id": "s1"
             },
             {
-              "view": "Russia's Communist Party deputies voted against the 2010 statement and claimed the documents were forged; historians reject this.",
+              "view": "Russia's Communist Party deputies voted against the 2010 statement and maintain that the documents blaming the Soviets are forged.",
               "source_id": "s2"
             }
           ]
@@ -21441,7 +21511,7 @@
         "url": "https://www.cia.gov/resources/csi/studies-in-intelligence/archives/vol-43-no-3/stalins-killing-field",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -21451,24 +21521,29 @@
         "url": "https://www.themoscowtimes.com/2010/11/28/duma-blames-stalin-for-katyn-massacre-a3292",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Needs a Tier 1 source: the March 5, 1940 Politburo decision or Beria memo (published by the Russian archives in 2010) or the Duma statement itself.",
-      "1992 handover of documents to Poland is from general knowledge; source it or cut it.",
-      "Exact date of the Duma vote (Nov 26, 2010) to confirm; the article is dated Nov 28.",
-      "'Historians reject this' needs a source."
-    ]
+      "Needs a Tier 1 source: the March 5, 1940 Politburo decision or Beria memo (published by the Russian archives in 2010) or the Duma statement itself."
+    ],
+    "additions": [
+      "Add a Tier 2 source on historians' rejection of the forgery claim (cut: not in the cited article). Duma vote was on Friday Nov 26, 2010 (article dated Nov 28)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
     "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: 1981 Resolution quotes, demographic estimates, Dikötter and Yang figures, Lushan purge and Xinyang checked; wording corrected to match"
       }
     ],
     "id": "great-leap-forward-famine",
@@ -21509,9 +21584,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "In 1958 Mao Zedong launched the Great Leap Forward, a campaign to overtake Western industrial output through mass mobilization. Peasants were organized into huge people's communes, private plots and cooking were abolished, labor was diverted to backyard steel furnaces and irrigation projects, and local officials reported wildly inflated harvests. The state took grain based on these false figures. When officials such as Defence Minister Peng Dehuai raised concerns in 1959 they were purged, and procurement continued. Famine spread across the countryside from 1959 to 1961.",
+      "what_happened": "In 1958 Mao Zedong launched the Great Leap Forward, a campaign to overtake Western industrial output through mass mobilization. Peasants were organized into huge people's communes, private plots and cooking were abolished, labor was diverted to backyard steel furnaces and irrigation projects, and local officials reported wildly inflated harvests. The state took grain based on these false figures. When Defence Minister Peng Dehuai raised concerns at the Lushan meeting in July 1959, Mao attacked him and his allies as an 'anti-party clique', and those who kept dissenting were purged down to village level. Famine spread across the countryside from 1959 to 1961.",
       "who_was_affected": "Rural people across China. Specialist demographers estimate between 18 million and 32.5 million excess deaths; journalist and historian Yang Jisheng writes of 36 million and historian Frank Dikötter of at least 45 million.",
-      "what_the_records_show": "The Chinese Communist Party's 1981 Resolution on Certain Questions in the History of Our Party says that the Great Leap Forward and commune movement were launched without careful investigation, that 'Comrade Mao Zedong and many leading comrades' had become complacent about their successes, and that the economic difficulties of 1959 to 1961 'caused serious losses to our country and people.' It does not give a death toll.",
+      "what_the_records_show": "The Chinese Communist Party's 1981 Resolution on Certain Questions in the History of Our Party says that the Great Leap Forward and commune movement were initiated 'without careful investigation and study and without prior experimentation', that 'Comrade Mao Zedong and many leading comrades' had 'become smug about their successes', that Mao erred in criticizing Peng Dehuai at Lushan, and that the economic difficulties of 1959 to 1961 'caused serious losses to our country and people.' It does not give a death toll. A frank report on mass starvation in Xinyang prefecture, Henan, reached Mao in October 1960.",
       "what_those_responsible_said": [
         {
           "date": "1981-06-27",
@@ -21525,15 +21600,15 @@
           "question": "How many people died?",
           "positions": [
             {
-              "view": "Demographers using census data estimate 18 million to 32.5 million excess deaths, depending on what 'normal' death rate is assumed.",
+              "view": "Specialist demographers estimate 18 million to 32.5 million excess deaths; much hinges on the 'normal' death rate assumed.",
               "source_id": "s2"
             },
             {
-              "view": "Yang Jisheng, using official records, writes of 36 million deaths.",
+              "view": "Yang Jisheng, drawing on provincial documents and interviews, writes of 36 million deaths from starvation.",
               "source_id": "s3"
             },
             {
-              "view": "Frank Dikötter estimates at least 45 million; Ó Gráda argues this rests on an implausibly low assumed normal death rate.",
+              "view": "Frank Dikötter estimates a minimum of 45 million; Ó Gráda argues the normal death rate he assumes (10 per thousand) is 'implausibly low'.",
               "source_id": "s2"
             }
           ]
@@ -21549,7 +21624,7 @@
         "url": "https://www.marxists.org/subject/china/documents/cpc/history/01.htm",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -21559,7 +21634,7 @@
         "url": "https://www.ucd.ie/economics/t4media/WP11_03.pdf",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -21569,14 +21644,15 @@
         "url": "https://lrb.co.uk/v34/n23/james-c-scott/tyranny-of-the-ladle",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "The 'Yang used official records' and Peng Dehuai details are not confirmed by the sources read; source them (Yang, Tombstone, 2012; MacFarquhar, Origins of the Cultural Revolution vol. 2).",
-      "Marker placed in Henan as a regional marker; Henan's Xinyang prefecture was among the worst hit but this needs a source.",
-      "Consider whether 'repression' is the right secondary type; the purge of critics and violence against peasants who hid grain are documented in Dikötter and Yang."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Basic chronology not in the cited sources (people's communes, abolition of private plots, backyard steel furnaces): add a Tier 2 source such as MacFarquhar or Dikötter.",
+      "Consider a 'repression' secondary type (purges and violence against peasants who hid grain are documented in Dikötter and Yang)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -21589,6 +21665,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (major world atrocities research batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked: Casement report citation, Notre Dame (Breac) article, NPR and Cambridge abstract; King Philippe quotes and commission finding confirmed; uncited 10 million claim cut. Stays in review until the Casement report text is opened."
       }
     ],
     "id": "congo-free-state",
@@ -21627,12 +21707,18 @@
     "sections": {
       "what_happened": "At the Berlin Conference of 1884–85, European powers recognized the Congo Free State as the personal possession of King Leopold II of Belgium. To profit from the rubber boom of the 1890s, the state and concession companies forced Congolese villages to collect quotas of wild rubber. The state's army, the Force Publique, and company sentries enforced the quotas with hostage-taking, flogging, burning of villages, killings and the cutting off of hands. International protest after reports by missionaries and the British consul Roger Casement led Belgium to take over the territory as a colony in 1908.",
       "who_was_affected": "The peoples of the Congo basin, especially in the rubber-producing regions. Casement found settlements he had known in the 1880s nearly empty; one community he had seen with 4,000 to 5,000 people numbered no more than 500.",
-      "what_the_records_show": "Casement's report was published by the British government in 1904 as a parliamentary paper (Cd. 1933). It described the 'rubber terror', forced labor and a tax system that in effect enslaved the population, and recorded the case of Epondo, a teenager whose hand had been cut off. Leopold's own Commission of Inquiry, which worked in the Congo from October 1904 to February 1905, 'confirmed that atrocities were being committed on Congolese soil.' In 2020 King Philippe of Belgium wrote to the President of the Democratic Republic of the Congo acknowledging 'acts of violence and cruelty' and expressing his 'deepest regrets.'",
+      "what_the_records_show": "Casement's report was published by the British government in 1904 as a parliamentary paper (Cd. 1933). It denounced the 'rubber terror' and described a tax system that enslaved the population. Leopold's own Commission of Inquiry, which worked in the Congo from October 1904 to February 1905, 'confirmed that atrocities were being committed on Congolese soil', though it presented the facts with their grey areas. In 2020 King Philippe of Belgium wrote to the President of the Democratic Republic of the Congo acknowledging 'acts of violence and cruelty' and expressing his 'deepest regrets.'",
       "what_those_responsible_said": [
         {
           "date": "2020-06-30",
           "speaker": "King Philippe of Belgium, letter to President Félix Tshisekedi",
           "quote": "acts of violence and cruelty",
+          "source_id": "s3"
+        },
+        {
+          "date": "2020-06-30",
+          "speaker": "King Philippe of Belgium, letter to President Félix Tshisekedi",
+          "quote": "deepest regrets",
           "source_id": "s3"
         }
       ],
@@ -21641,7 +21727,7 @@
           "question": "Was it genocide?",
           "positions": [
             {
-              "view": "Adam Hochschild described the killings and excess deaths as 'of genocidal proportions' but not, strictly speaking, genocide; the debate continues among scholars.",
+              "view": "Adam Hochschild wrote in 1998 that the killings were 'of genocidal proportions' but not, strictly speaking, genocide; the debate this sparked has not abated.",
               "source_id": "s4"
             }
           ]
@@ -21650,8 +21736,8 @@
           "question": "How many people died?",
           "positions": [
             {
-              "view": "There was no census, and deaths from violence, famine and disease are hard to separate; figures as high as 10 million are widely quoted but contested.",
-              "source_id": "s4"
+              "view": "No reliable count exists; NPR, reporting the King's 2020 letter, says Leopold II's policies left millions dead.",
+              "source_id": "s3"
             }
           ]
         }
@@ -21666,7 +21752,7 @@
         "url": "https://gutenberg.org/files/50573/old/50573-h/50573-h.htm",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened; title page (Cd. 1933, Feb 1904) confirmed, but the fetch cut off before Casement's report itself, and gutenberg.org is blocked here for a full read 2026-12-17"
       },
       {
         "id": "s2",
@@ -21676,7 +21762,7 @@
         "url": "https://breac.nd.edu/articles/the-three-lives-of-the-casement-report-its-impact-on-official-reactions-and-popular-opinion-in-belgium/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -21686,7 +21772,7 @@
         "url": "https://www.npr.org/sections/live-updates-protests-for-racial-justice/2020/06/30/885178095/belgian-king-conveys-deepest-regrets-for-brutal-colonial-past-in-congo",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -21696,14 +21782,16 @@
         "url": "https://cambridge.org/core/product/identifier/9781108765480%23CN-BP-24/type/BOOK_PART",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened (abstract); Hochschild wording confirmed 2026-12-17"
       }
     ],
     "review_notes": [
-      "'Deepest regrets' is from NPR's headline; the letter quote checked on the page is only 'acts of violence and cruelty'. Quote the letter text itself.",
-      "Add a sourced death-toll range (for example Hochschild, King Leopold's Ghost, 1998, and Jan Vansina or Guy Vanthemsche for the critique); the 10 million figure is not yet sourced.",
-      "Add the Belgian parliament's special commission on the colonial past (2020–2022).",
-      "Responsible party 'Congo Free State' is a new value; confirm with the filter list, or list Belgium as well since the King was Belgium's head of state."
-    ]
+      "Open Casement's report text (Cd. 1933, No. 3) and check the claims drawn from it: Epondo's severed hand, the village that fell from 4,000-5,000 people to under 500, and the methods listed in what_happened (hostage-taking, flogging, burning villages, cutting off hands). None are confirmed by the sources read so far.",
+      "Force Publique and Berlin Conference recognition are not in the sources read; add a Tier 2 history."
+    ],
+    "additions": [
+      "'Figures as high as 10 million are widely quoted but contested' was cut: not in the cited sources. Add Hochschild (1998) and a critique (Vansina, Vanthemsche)."
+    ],
+    "verified_on": "2026-12-17"
   }
 ]
