@@ -15796,6 +15796,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from ICC and current-events research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (Maryland Matters/States Newsroom): 8 million organizer claim and 3,000+ events confirmed. Cut unsourced 'largest in U.S. history', June 2025 and troop-deployment framing; peaceful claim worded as the source reports."
       }
     ],
     "id": "no-kings-protests",
@@ -15830,8 +15834,8 @@
     "evidence_strength": "well-documented",
     "content_warning": false,
     "sections": {
-      "what_happened": "Nationwide days of protest against the administration's immigration raids, troop deployments to cities and other actions, held in June 2025, October 2025 and March 28, 2026. They were among the largest single-day protests in U.S. history and were overwhelmingly peaceful.",
-      "who_was_affected": "Millions of participants in thousands of towns and cities.",
+      "what_happened": "Nationwide days of protest against the administration's immigration enforcement and other actions, including a national No Kings day in October 2025 and another on March 28, 2026, when organizers planned more than 3,000 demonstrations in every congressional district. No notable violence was reported by the afternoon of March 28, though a bomb threat disrupted the Honolulu rally.",
+      "who_was_affected": "Millions of participants across the country, by organizers' count.",
       "what_the_records_show": "News coverage of each day; organizer counts. No official government count exists.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -15839,11 +15843,7 @@
           "question": "How many people took part?",
           "positions": [
             {
-              "view": "Organizers said about 8 million on March 28, 2026.",
-              "source_id": "s1"
-            },
-            {
-              "view": "Independent crowd estimates are lower and vary.",
+              "view": "Organizers said at least 8 million took part on March 28, 2026; no independent estimate has been added yet.",
               "source_id": "s1"
             }
           ]
@@ -15858,7 +15858,8 @@
         "publisher": "States Newsroom via Maryland Matters",
         "url": "https://marylandmatters.org/2026/03/28/repub/no-kings-day-rallies-roll-out-across-the-us-with-millions-said-to-attend-anti-trump-protests/",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -15873,8 +15874,10 @@
       ]
     },
     "review_notes": [
-      "Needs sources for the June and October 2025 days and an independent crowd estimate (e.g. Crowd Counting Consortium). No Tier 1 exists for protests; note that."
-    ]
+      "No Tier 1 source exists for protest turnout; Joshua to decide whether protest entries can publish on Tier 2 alone.",
+      "Add sources for the June 2025 day, an independent crowd estimate (Crowd Counting Consortium), and the 'largest single-day protests' claim (cut until sourced)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -15886,6 +15889,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from ICC and current-events research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked all 3 sources. Fixed: the 3,038 and 25,000-injured figures and 'backed by Israel' weren't in the sources and were cut; pellet finding attributed to Amnesty; internet blackout sourced to HRANA; UN finding stated at the level the source gives."
       }
     ],
     "id": "iran-protest-crackdown-2026",
@@ -15916,29 +15923,26 @@
     },
     "scale": {
       "killed": {
-        "low": 3038,
+        "low": 3117,
         "high": 4519
       },
-      "affected": {
-        "low": 25000,
-        "high": null
-      },
-      "notes": "Iranian government: 3,038 to 3,117 killed, 25,000 injured. HRANA: 4,519 killed (4,251 protesters, 197 security personnel), with 9,049 more deaths under review. UN mission says real figures are much higher."
+      "affected": null,
+      "notes": "Iranian government (Martyrs Foundation): 3,117 killed. HRANA: 4,519 killed (4,251 protesters, 197 security personnel), with 9,049 more deaths under review."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Protests began in late December 2025 among shopkeepers angry about the collapsing currency and grew into a nationwide anti-government movement. Security forces fired rifles and shotguns loaded with metal pellets at crowds, often aiming at heads and torsos, and authorities shut down the internet.",
+      "what_happened": "Protests began in late December 2025 among shopkeepers angry about the collapsing currency and living costs, and grew into a nationwide anti-government movement. According to Amnesty International, security forces fired shotguns loaded with metal pellets, often aimed at unarmed people's heads and torsos. Internet and phone lines were cut.",
       "who_was_affected": "Protesters, bystanders including at least 35 people under 18 (HRANA), and tens of thousands injured or detained.",
-      "what_the_records_show": "Iran's Martyrs Foundation published an official toll of 3,117 on January 21, 2026. The UN Independent International Fact-Finding Mission on Iran found on September 17, 2026 that Iran committed crimes against humanity: unlawful killings, torture, arbitrary detention, enforced disappearances and internet shutdowns.",
+      "what_the_records_show": "Iran's Martyrs Foundation published an official toll of 3,117 on January 21, 2026. HRANA counted 4,519 killed (4,251 protesters and 197 security personnel), with 9,049 more deaths under review. The UN Independent International Fact-Finding Mission on Iran found on September 17, 2026 that Iran committed crimes against humanity during the protests.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Who caused the deaths?",
           "positions": [
             {
-              "view": "Iran's government says most deaths were caused by 'rioters' backed by exiles, the U.S. and Israel.",
-              "source_id": "s2"
+              "view": "Iran's authorities said the unrest was 'riots' fuelled by the U.S.",
+              "source_id": "s1"
             },
             {
               "view": "The UN mission and rights groups attribute the killings to security forces.",
@@ -15956,7 +15960,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/1/21/at-least-3117-people-killed-during-iran-protests-state-media-reports",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -15965,7 +15970,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/9/17/un-fact-finding-mission-says-us-committed-possible-war-crimes-in-iran",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -15974,7 +15980,8 @@
         "publisher": "HRANA (Human Rights Activists in Iran)",
         "url": "https://www.hra-iran.org/death-toll-in-crackdown-on-protests-in-iran-spikes-to-at-least-538-hrana/",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -15994,8 +16001,10 @@
       ]
     },
     "review_notes": [
-      "HRANA link is an early count (538); replace with its final report. Add UN mission report as Tier 1. Confirm internet blackout source."
-    ]
+      "Needs Tier 1: the UN mission report, and its specific findings (torture, arbitrary detention, enforced disappearances), which s2 summarizes only as crimes against humanity.",
+      "Replace s3 (HRANA's early count of 538) with its final report. Cut until sourced: the government's 3,038 figure, 25,000 injured, and 'real figures are much higher'."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -16007,6 +16016,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from ICC and current-events research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (Al Jazeera): figures, fitness ruling, plea and quote confirmed (quote extended to the full sentence). Cut the 2011-2019 investigation period, Manila as arrest place and 'including children' (not in s1). ICC page unreachable."
       }
     ],
     "id": "philippines-drug-war",
@@ -16046,14 +16059,14 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After Rodrigo Duterte became president in 2016, police and unidentified gunmen killed thousands of people accused of using or selling drugs. The ICC opened an investigation covering 2011 to 2019. Duterte was arrested in Manila and flown to The Hague in March 2025. His trial opened November 30, 2026, and he pleaded not guilty.",
-      "who_was_affected": "Mostly poor urban residents, including children.",
-      "what_the_records_show": "The ICC charges Duterte with crimes against humanity of murder and attempted murder, covering more than 80 alleged killings in Davao (2013 to 2016) and nationwide (2016 to 2018). In October 2026 the court ruled him fit to stand trial.",
+      "what_happened": "After Rodrigo Duterte became president in 2016, police and unidentified gunmen killed thousands of people accused of using or selling drugs. Duterte was arrested and transferred to the International Criminal Court in The Hague in March 2025. His trial opened November 30, 2026, and he pleaded not guilty.",
+      "who_was_affected": "People accused of using or selling drugs, many in poor neighborhoods such as Manila's slums.",
+      "what_the_records_show": "The ICC charges Duterte with crimes against humanity covering more than 80 alleged murders and attempted murders between 2013 and 2018, from his time as mayor of Davao and as president. In October 2026 the court ruled him fit to stand trial.",
       "what_those_responsible_said": [
         {
           "date": "2016-06",
           "speaker": "Rodrigo Duterte, president-elect",
-          "quote": "If you know of any addicts, go ahead and kill them yourself",
+          "quote": "If you know of any addicts, go ahead and kill them yourself as getting their parents to do it would be too painful",
           "source_id": "s1"
         }
       ],
@@ -16081,7 +16094,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-duterte-pleads-not-guilty-at-icc-trial",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -16090,7 +16104,8 @@
         "publisher": "International Criminal Court",
         "url": "https://www.icc-cpi.int/philippines/duterte",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "icc-cpi.int failed to load from this environment 2026-12-17; not yet read"
       }
     ],
     "current": {
@@ -16123,8 +16138,10 @@
       }
     ],
     "review_notes": [
-      "Confirm arrest date (March 11 or 12, 2025) and count wording from the ICC case information sheet. Quote is shortened from a longer statement."
-    ]
+      "Read s2 (ICC case page) or the case information sheet: confirm the charge wording, the Davao/nationwide split and the ICC investigation period. icc-cpi.int would not load here.",
+      "Children among the victims was cut until sourced."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -16134,6 +16151,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from ICC and current-events research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked all 3 sources. Fixed: removed a 505+16 split that doesn't sum to 518; 'brazen' isn't in HRW's text; cut unsourced Mwanza 'shoot to kill' witness claim and 'young men'; Othman quotes confirmed."
       }
     ],
     "id": "tanzania-election-killings-2025",
@@ -16168,14 +16189,14 @@
         "high": null
       },
       "affected": null,
-      "notes": "Government Commission of Inquiry: 518 dead (505 civilians, 16 security personnel), 21 of them children. Opposition and rights groups have suggested higher figures."
+      "notes": "Government Commission of Inquiry: 518 dead, 21 of them children; 197 deaths from gunshot wounds. (A reported split of 505 civilians and 16 security personnel does not add up to 518 and was removed.)"
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Protests broke out on election day, October 29, 2025, after main opposition candidates were barred or jailed. Security forces responded with live fire. Witnesses in Mwanza described police shooting to kill.",
-      "who_was_affected": "Protesters and bystanders, overwhelmingly young men; 21 children were among the dead.",
-      "what_the_records_show": "The government's Commission of Inquiry, chaired by retired Chief Justice Mohamed Chande Othman, reported in April 2026 that 518 people died, most from bleeding after severe injuries and 197 from gunshot wounds. It said 'legal classification is a matter for the courts.' Human Rights Watch reported in October 2026 that no one had been held accountable.",
+      "what_happened": "Protests broke out on election day, October 29, 2025, after main opposition candidates were excluded. Security forces responded with gunfire; police and plainclothes people killed hundreds, according to Human Rights Watch. Mwanza region alone recorded 90 deaths.",
+      "who_was_affected": "Protesters and bystanders; 21 children were among the dead.",
+      "what_the_records_show": "The government's Commission of Inquiry, chaired by retired Chief Justice Mohamed Chande Othman, reported that 518 people died, most from bleeding after severe injuries and 197 from gunshot wounds. It said 'legal classification is a matter for the courts.' Human Rights Watch reported in October 2026 that authorities had yet to make any arrests for the violations.",
       "what_those_responsible_said": [
         {
           "date": "2026-04-23",
@@ -16193,7 +16214,7 @@
               "source_id": "s2"
             },
             {
-              "view": "Human Rights Watch describes a 'brazen' state crackdown that should be investigated.",
+              "view": "Human Rights Watch says the government intensified its crackdown and that no arrests have been made for the killings.",
               "source_id": "s3"
             }
           ]
@@ -16208,7 +16229,8 @@
         "publisher": "The Citizen (Tanzania)",
         "url": "https://www.thecitizen.co.tz/tanzania/news/national/commission-518-killed-in-election-related-violence-in-tanzania-majority-from-gunshots-5433526",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -16217,7 +16239,8 @@
         "publisher": "Mail & Guardian",
         "url": "https://mg.co.za/news/africa/2026-04-23-tanzania-inquiry-finds-2025-election-unrest-was-organised-and-financed/",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -16226,7 +16249,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2026/10/28/no-accountability-one-year-after-tanzania-election-violence",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -16246,8 +16270,9 @@
       ]
     },
     "review_notes": [
-      "Need the inquiry report itself (Tier 1). 197 gunshot deaths vs 'majority from gunshots' headline is inconsistent; check report."
-    ]
+      "Need the inquiry report itself (Tier 1); it would also settle the civilian/security split and the April 2026 date."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -16259,6 +16284,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from ICC and current-events research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s3 (UN News, Oct 5, 2026): four named officials, political-persecution finding and date range confirmed. s1 and s2 could not be opened; left in review."
       }
     ],
     "id": "taliban-gender-persecution",
@@ -16321,7 +16350,8 @@
         "publisher": "International Criminal Court",
         "url": "https://www.icc-cpi.int/news/situation-afghanistan-icc-pre-trial-chamber-ii-issues-arrest-warrants-haibatullah-akhundzada",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "could not be opened from this environment 2026-12-17 (ICC site error / NBC blocks robots)"
       },
       {
         "id": "s2",
@@ -16330,7 +16360,8 @@
         "publisher": "NBC News",
         "url": "https://www.nbcnews.com/world/afghanistan/icc-issues-arrest-warrants-taliban-leaders-persecution-women-girls-rcna217742",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "could not be opened from this environment 2026-12-17 (ICC site error / NBC blocks robots)"
       },
       {
         "id": "s3",
@@ -16339,7 +16370,8 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2026/10/1168521",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -16364,8 +16396,10 @@
       }
     ],
     "review_notes": [
-      "Non-state/de facto authority: Taliban are the de facto government, so evidence standard 1.2 is met. Taliban quote needed from a direct source."
-    ]
+      "Open s1 (ICC July 8, 2025 release) or another source to confirm the warrant date, 'first warrants on that charge', and the list of decrees (secondary school, universities, jobs, parks, male guardian); s1 and s2 could not be opened here.",
+      "Replace s2 or add a direct Taliban statement for the dispute position."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "nine-eleven-unresolved-questions",
@@ -17905,6 +17939,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from current-events research, batch 2"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (HRW) and s2 (NPR). Fixed: 'most with no criminal conviction' replaced by HRW's figures (about half no criminal history; 3% violent convictions); court order wording; 137 and turn-around order flagged."
       }
     ],
     "id": "cecot-deportations-2025",
@@ -17949,8 +17987,8 @@
     "content_warning": true,
     "sections": {
       "what_happened": "In March and April 2025 the U.S. flew 252 Venezuelan men to El Salvador's maximum-security CECOT prison, accusing many of belonging to the Tren de Aragua gang. 137 were removed under the 1798 Alien Enemies Act, despite a judge's emergency order to turn the flights around. In mid-July 2025 El Salvador sent all 252 to Venezuela in exchange for 10 U.S. citizens and residents held there.",
-      "who_was_affected": "252 Venezuelan men, most with no criminal conviction in the U.S. according to court filings and reporting, and their families, who for months did not know where they were.",
-      "what_the_records_show": "Human Rights Watch and Cristosal interviewed 40 former detainees and 150 relatives and lawyers and documented beatings by guards and riot police, sexual violence, enforced disappearance and inhumane conditions. Judge James Boasberg ruled the men were denied due process and, in February 2026, ordered the government to help those who want to return to challenge their removal.",
+      "who_was_affected": "252 Venezuelan men, roughly half with no criminal history and about 3 percent convicted of a violent or potentially violent U.S. offense, according to Human Rights Watch; and their families, who for months did not know where they were.",
+      "what_the_records_show": "Human Rights Watch and Cristosal interviewed 40 former detainees and 150 relatives and lawyers and documented beatings by guards and riot police, sexual violence, enforced disappearance and inhumane conditions. Judge James Boasberg ruled in late 2025 that the men were denied due process and, in February 2026, ordered the government to facilitate the return of those who want to challenge their removal.",
       "what_those_responsible_said": [
         {
           "date": "2026-02",
@@ -17964,7 +18002,7 @@
           "question": "Were the men gang members, and was the removal lawful?",
           "positions": [
             {
-              "view": "DHS says the men were removed lawfully as members of a terrorist gang.",
+              "view": "DHS says the men were Tren de Aragua members and terrorists, 'removed under the proper legal authorities.'",
               "source_id": "s2"
             },
             {
@@ -17983,7 +18021,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2025/11/12/us/el-salvador-torture-of-venezuelan-deportees",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -17992,7 +18031,8 @@
         "publisher": "NPR",
         "url": "https://www.npr.org/2026/02/12/nx-s1-5712542/federal-judge-orders-return-of-venezuelan-migrants-deported-to-el-salvador-under-alien-enemies-act",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -18022,8 +18062,9 @@
       }
     ],
     "review_notes": [
-      "Confirm exact flight dates (March 15-16, 2025) and July 2025 exchange date from a Tier 1 court filing. Case name to confirm."
-    ]
+      "Source the 137 removals under the Alien Enemies Act and the judge's emergency order to turn the flights around (not in s1 or s2); add a Tier 1 court filing (J.G.G. v. Trump) for flight dates and the July 2025 exchange."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -18036,6 +18077,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from current-events research, batch 2"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (NPR, retiered from 1 to 2: it is news coverage) and s2 (JURIST). Quotes confirmed and extended; governors' objections limited to the two the source names; cut the unsourced statute reading. Needs Tier 1."
       }
     ],
     "id": "national-guard-deployments-2025",
@@ -18071,14 +18116,14 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Beginning with Los Angeles in June 2025 during protests against immigration raids, the president federalized National Guard units over governors' objections and sent troops to several cities, including Washington, Chicago and Portland. Federal courts blocked or limited several deployments. On December 23, 2025 the Supreme Court refused to allow the Chicago-area deployment, and the president announced the withdrawal of troops from Chicago, Los Angeles and Portland.",
+      "what_happened": "Beginning with Los Angeles in June 2025 during protests against immigration raids, the president federalized National Guard units, over the objections of California's and Illinois's governors, and sent troops to several cities, including Washington, Chicago and Portland. Federal courts blocked or limited several deployments. In December 2025 the Supreme Court refused to allow the Chicago-area deployment, and the president announced the withdrawal of troops from Chicago, Los Angeles and Portland.",
       "who_was_affected": "Residents and protesters in the affected cities; state governments whose Guard units were taken over.",
-      "what_the_records_show": "The Supreme Court's unsigned order said the government 'has failed to identify a source of authority that would allow the military to execute the laws in Illinois,' reading 'regular forces' in 10 U.S.C. 12406 to mean the regular military.",
+      "what_the_records_show": "The Supreme Court's unsigned opinion said 'the Government has failed to identify a source of authority that would allow the military to execute the laws in Illinois.'",
       "what_those_responsible_said": [
         {
           "date": "2025-12-31",
           "speaker": "Donald Trump, U.S. President",
-          "quote": "will come back, perhaps in a much different and stronger form",
+          "quote": "will come back, perhaps in a much different and stronger form, when crime begins to soar again",
           "source_id": "s2"
         }
       ],
@@ -18091,7 +18136,7 @@
               "source_id": "s2"
             },
             {
-              "view": "Governors, mayors and federal courts found no legal basis and no emergency that required troops.",
+              "view": "Federal courts blocked the Illinois and Portland deployments, and the Supreme Court found no source of authority for using the military to execute the laws in Illinois.",
               "source_id": "s1"
             }
           ]
@@ -18101,12 +18146,13 @@
     "sources": [
       {
         "id": "s1",
-        "tier": 1,
+        "tier": 2,
         "title": "Supreme Court rules against Trump in National Guard case",
         "publisher": "NPR",
         "url": "https://npr.org/2025/12/23/nx-s1-5641959/supreme-court-chicago-national-guard",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -18115,7 +18161,8 @@
         "publisher": "JURIST",
         "url": "https://www.jurist.org/news/2026/01/trump-pulls-national-guard-out-of-chicago-los-angeles-and-portland-after-court-ruling/",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -18135,8 +18182,10 @@
       ]
     },
     "review_notes": [
-      "s1 is news coverage of the order; replace with the Supreme Court order itself (Tier 1). Add D.C. and Memphis status. Map pin at Chicago as the case that reached the Supreme Court."
-    ]
+      "Needs Tier 1: the Supreme Court order itself (Trump v. Illinois); it would also confirm the date and the reading of 'regular forces' in 10 U.S.C. 12406 (cut until sourced).",
+      "Add D.C. and Memphis status."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -18259,6 +18308,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from current-events research, batch 2"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (Dawn) and s2 (The Defense Post): all figures confirmed; UN quote completed; IIMM finding stated as reported, including abuses by armed groups. Needs Tier 1."
       }
     ],
     "id": "myanmar-election-airstrikes",
@@ -18298,7 +18351,7 @@
     "sections": {
       "what_happened": "After the military announced elections in August 2025, it intensified air attacks on areas held by resistance groups using jets, drones, paramotors and gyrocopters, while voting was held in phases through January 2026.",
       "who_was_affected": "Civilians in resistance-held areas; at least 153 children among the dead.",
-      "what_the_records_show": "The UN Human Rights Office verified at least 702 civilian deaths attributable to the military and called air strikes 'the single largest cause' of civilian harm. UN investigators reported in August 2026 that the military escalated attacks and possible war crimes before the vote.",
+      "what_the_records_show": "The UN Human Rights Office verified at least 702 civilian deaths attributable to the military and called air strikes 'the single largest cause of destruction and suffering.' A UN investigators' report in August 2026 found the military intensified air strikes on civilians before the vote and that war crimes and crimes against humanity escalated; armed groups were also implicated in serious abuses.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -18320,7 +18373,8 @@
         "publisher": "AFP via Dawn",
         "url": "https://www.dawn.com/news/2010173",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -18329,7 +18383,8 @@
         "publisher": "The Defense Post",
         "url": "https://thedefensepost.com/2026/08/12/myanmar-attacks-civilians-war-elections/",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -18349,8 +18404,9 @@
       ]
     },
     "review_notes": [
-      "Add OHCHR report and IIMM (UN Myanmar mechanism) report as Tier 1. Avoid naming the 2021 coup leader unless a court finding is cited."
-    ]
+      "Needs Tier 1: the OHCHR report and the IIMM 2026 Annual Report."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -18362,6 +18418,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from current-events research, batch 2"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (HRW): all incident figures, dates and sanctions confirmed. Cut Rwanda's denial and a UN 'hundreds killed' figure (not in s1). Needs Tier 1."
       }
     ],
     "id": "uvira-occupation-2025",
@@ -18400,21 +18460,21 @@
         "high": null
       },
       "affected": null,
-      "notes": "HRW documented 53 summary executions, at least 8 rapes and 12 enforced disappearances. Across eastern Congo, the UN reported hundreds of civilians killed by M23 in 2025."
+      "notes": "HRW documented 53 summary executions, at least 8 rapes and at least 12 people abducted whose whereabouts remain unknown."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
       "what_happened": "M23 rebels and Rwandan soldiers captured Uvira, South Kivu's second city, on December 10, 2025 and held it until January 17, 2026. Fighters shot fleeing civilians and executed people in door-to-door searches.",
       "who_was_affected": "Residents of Uvira, including women raped by fighters and men taken away and never seen again.",
-      "what_the_records_show": "Human Rights Watch documented 53 summary executions, most on December 10. On March 2, 2026 the U.S. sanctioned the Rwandan army and its commanders for their role in capturing and occupying Uvira. A UN Commission of Inquiry on the Kivus was created in 2025.",
+      "what_the_records_show": "Human Rights Watch documented 53 summary executions, most on December 10. On March 2, 2026 the U.S. sanctioned the Rwandan army and its commanders for their role in capturing and occupying Uvira. The UN Human Rights Council mandated an independent Commission of Inquiry on North and South Kivu in 2025.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Rwanda's role",
           "positions": [
             {
-              "view": "Rwanda has denied directing M23; neither M23 nor Rwanda answered HRW's findings.",
+              "view": "Neither M23 nor Rwanda's government responded to Human Rights Watch's findings.",
               "source_id": "s1"
             },
             {
@@ -18433,7 +18493,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2026/05/14/dr-congo-m23-rebels-commit-atrocities-in-eastern-city",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -18453,11 +18514,13 @@
       ]
     },
     "review_notes": [
-      "Rwanda's denial needs a direct source. Add Treasury sanctions notice (Tier 1). Non-state M23 acts with a state (Rwanda) so standard 1.2 is met."
-    ]
+      "Needs Tier 1: the U.S. Treasury sanctions notice of March 2, 2026.",
+      "Rwanda's denial of directing M23 and a UN count of M23 killings in 2025 were cut until sourced."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "us-occupation-of-haiti"
     ],
@@ -18466,6 +18529,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from current-events research, batch 2"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both UN sources. Fixed: the Plaine du Cul-de-Sac/Cité Soleil figure was 613 killed (March 6 to July 31), not 463; Kenscoff toll attributed to news reports as UN News does; displacement dated 'by May'."
       }
     ],
     "id": "haiti-gang-violence",
@@ -18513,8 +18580,8 @@
     "content_warning": true,
     "sections": {
       "what_happened": "Gangs control most of Port-au-Prince and have expanded into the countryside, attacking towns, burning homes and raping residents. Police and a government task force using explosive drones operated with a foreign private military company have killed hundreds in operations, including civilians.",
-      "who_was_affected": "Residents of gang-contested neighborhoods; 1.47 million displaced, more than half of them children.",
-      "what_the_records_show": "UN BINUH quarterly reports: 1,408 killed from April to June 2026; 463 killed in rival gang clashes in Plaine du Cul-de-Sac and Cité Soleil; nine civilians, six of them children, killed or wounded in drone operations with no investigation opened. In late August 2026 an attack on Kenscoff killed at least 47.",
+      "who_was_affected": "Residents of gang-contested neighborhoods; about 1.47 million displaced by May 2026, more than half of them children.",
+      "what_the_records_show": "UN BINUH figures: at least 1,408 killed and 656 injured from April to June 2026, with at least 796 victims of gang-related rape; nine civilians, six of them children, killed or wounded in drone operations, with no investigation opened. A BINUH flash report counted at least 613 killed and 375 injured in gang violence in Plaine du Cul-de-Sac and Cité Soleil from March 6 to July 31, 2026. News reports said an attack on Kenscoff in late August 2026 killed at least 47.",
       "what_those_responsible_said": [
         {
           "date": "2026-08",
@@ -18533,7 +18600,8 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2026/08/1168203",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -18542,7 +18610,8 @@
         "publisher": "BINUH",
         "url": "https://binuh.unmissions.org/sites/default/files/2026-08/Flash%20Report%20-%20Intensification%20of%20Gang%20Violence%20in%20the%20Plaine%20du%20Cul-de-Sac%20Area%20and%20Cit%C3%A9%20Soleil%20%28March%20-%20July%202026%29_1.pdf",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -18556,9 +18625,12 @@
         }
       ]
     },
-    "review_notes": [
-      "Gangs are non-state; included because state security forces cause about 40% of deaths (standard 1.2). Speaker quote has no exact date. Add 2025 annual total."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the 2025 annual total.",
+      "Gangs are non-state; included because state security forces cause about 40% of deaths (standard 1.2)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -18568,6 +18640,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from current-events research, batch 2"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (HRW): details confirmed; corrected 'five men' to four men and a 16-year-old boy."
       }
     ],
     "id": "mali-army-fulani-killings",
@@ -18602,12 +18678,12 @@
         "high": 5
       },
       "affected": null,
-      "notes": "Five members of one Fulani family, ages 16 to 85. Part of a longer pattern of army killings of Fulani civilians documented by HRW."
+      "notes": "Four Fulani men aged 55 to 85 and a 16-year-old boy from one family. Part of a longer pattern of army killings of Fulani civilians documented by HRW."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On November 5, 2026, soldiers searching for Islamist fighters arrived at the Fulani hamlet of Daba, detained five men from one family and drove them toward Kati. Their bodies were found later that day about three kilometers away, apparently tortured, executed and mutilated. Soldiers also looted livestock and burned a home.",
+      "what_happened": "On November 5, 2026, soldiers searching for Islamist fighters arrived at the Fulani hamlet of Daba, detained four men and a 16-year-old boy from one family and drove them toward Kati. Their bodies were found later that day about three kilometers away, apparently tortured, executed and mutilated. Soldiers also looted livestock and burned a home.",
       "who_was_affected": "Four herders aged 55 to 85 and a 16-year-old boy, all ethnic Fulani.",
       "what_the_records_show": "Human Rights Watch interviewed witnesses and relatives; it wrote to Mali's defense minister on November 26 and received no response.",
       "what_those_responsible_said": [],
@@ -18621,7 +18697,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2026/12/08/mali-military-killed-mutilated-civilians-on-ethnic-basis",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -18636,8 +18713,9 @@
       ]
     },
     "review_notes": [
-      "Single source and single incident; consider widening to the Moura massacre (2022, UN found 500+ killed) as the anchor event. Coordinates approximate."
-    ]
+      "Single Tier 2 source; needs a Tier 1 record, or widen to the Moura massacre (2022) with the UN report as anchor."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
