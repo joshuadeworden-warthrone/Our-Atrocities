@@ -11360,6 +11360,16 @@
         "archived_url": "",
         "checked": "2026-12-16",
         "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Federal report responds to Internet's 9/11 theories (Sept 2006)",
+        "publisher": "Government Executive",
+        "url": "https://www.govexec.com/federal-news/2006/09/federal-report-responds-to-internets-911-theories/22652/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
       }
     ],
     "related": [
@@ -11371,6 +11381,10 @@
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Added five claim cards from Joshua's notes; label kept disproven"
       }
     ],
     "theory": {
@@ -11471,7 +11485,8 @@
       "Dancing Israelis: review the FBI case files released through FOIA (FBI Vault / archive copies) before publishing; the entry currently relies on ABC News (2002) and The Forward (2002).",
       "Replace s8 (Tier 3) with the 9/11 Commission's put-options footnote (Chapter 5, note 130).",
       "Larry Silverstein 'pull it' and BBC early-report claims need sources (Silverstein's 2005 statement; BBC editors' 2007 blog).",
-      "Archive every source link on web.archive.org before publishing."
+      "Archive every source link on web.archive.org before publishing.",
+      "Dec 17: five claim cards added from Joshua's notes (jet fuel, South Tower molten flow, squibs, 2009 nano-thermite paper, PNAC). Need sources: NIST FAQ on molten aluminum and squibs, the PNAC report itself, and a source on the Bentham journal editor's resignation. Joshua asked to move the entry out of 'disproven'; kept, because every investigation refutes the core claim (see thread). The documented failures stay in nine-eleven-unresolved-questions."
     ],
     "claims": [
       {
@@ -11548,6 +11563,52 @@
         "sources_for": [
           "s1"
         ]
+      },
+      {
+        "claim": "Jet fuel can't melt steel beams.",
+        "believers_say": "Burning jet fuel reaches about 800 to 1,000°C (1,500 to 1,800°F), but structural steel melts at about 1,500°C (2,750°F), so fire could not have brought the towers down.",
+        "evidence": "Steel does not need to melt to fail. It loses about half its strength at around 600°C (1,100°F). NIST found that the plane impacts stripped fireproofing from the steel, and the fires (mostly office contents, not just jet fuel) heated the floor trusses until they sagged and pulled the outer columns inward until they buckled.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3",
+          "s9"
+        ]
+      },
+      {
+        "claim": "Orange molten metal poured from the South Tower, and molten metal was found in the rubble, so thermite was used.",
+        "believers_say": "Video shows glowing orange liquid pouring from the South Tower before it fell, and workers reported molten metal in the debris pile for weeks.",
+        "evidence": "NIST concluded the flow from the South Tower was most likely molten aluminum from the plane, mixed with burning debris, which glows orange at these temperatures. Hot spots in the rubble are expected in a huge, smoldering, oxygen-starved debris pile. No investigation found thermite or cut columns.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3",
+          "s9"
+        ]
+      },
+      {
+        "claim": "Puffs of debris shot out of windows below the collapse, like demolition charges ('squibs').",
+        "believers_say": "Video shows jets of dust bursting from windows many floors below the falling top section, just like cutter charges.",
+        "evidence": "Engineers explain that the falling floors acted like a piston, forcing air and pulverized concrete out through shafts and weak windows ahead of the collapse. Demolition charges go off before a building starts to fall, not during the fall, and leave cut columns, which investigators did not find.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3",
+          "s9"
+        ]
+      },
+      {
+        "claim": "A 2009 study found unreacted nano-thermite in the World Trade Center dust.",
+        "believers_say": "Niels Harrit, Steven Jones and others reported red-gray chips of military-grade 'nano-thermite' in Ground Zero dust in The Open Chemical Physics Journal.",
+        "evidence": "The paper appeared in a pay-to-publish journal whose editor resigned over it. The dust samples had no verified chain of custody, and the chips' iron oxide and aluminum match the primer paint used on the towers' steel. No independent lab has reproduced the finding, and NIST found no blast damage or severed columns.",
+        "verdict": "Not supported",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "A think tank wanted 'a new Pearl Harbor' a year before 9/11.",
+        "believers_say": "A September 2000 report by the Project for the New American Century said military transformation would be slow without 'some catastrophic and catalyzing event, like a new Pearl Harbor', which shows motive.",
+        "evidence": "The quote is real. The report, Rebuilding America's Defenses, argued for higher defense spending and said change would be slow without such an event. It is a public policy paper; no investigation has found it linked to planning the attacks. Motive is not evidence that someone carried out an act.",
+        "verdict": "Partly true, overstated",
+        "sources_for": []
       }
     ]
   },
