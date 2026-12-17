@@ -3,7 +3,7 @@
     "kind": "positive",
     "id": "bill-of-rights",
     "title": "Bill of Rights",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Federal Hall, New York City (where Congress proposed it)",
       "country": "United States",
@@ -34,8 +34,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 1789 the First Congress, led by James Madison, proposed amendments to the new Constitution. Ten were ratified by the states on December 15, 1791. They protect freedom of speech, religion, press and assembly, the right to a jury trial, protection from unreasonable searches, and other limits on federal power.",
-      "who_was_affected": "Over time, every person under U.S. law. At first the amendments limited only the federal government. After the 14th Amendment (1868), courts applied most of them to the states as well, mostly during the 20th century.",
+      "what_happened": "On September 25, 1789, the First Congress, after James Madison introduced and pushed a list of amendments, proposed 12 amendments to the new Constitution. Ten were ratified by three-fourths of the state legislatures on December 15, 1791. They protect freedom of speech, religion, press and assembly, the right to a jury trial, protection from unreasonable searches, and other limits on federal power.",
+      "who_was_affected": "Over time, every person under U.S. law.",
       "what_the_records_show": "The original engrossed Bill of Rights is held by the National Archives. Its text has not changed since 1791.",
       "what_those_responsible_said": [
         {
@@ -45,26 +45,7 @@
           "source_id": "s1"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Who did it protect in 1791?",
-          "positions": [
-            {
-              "view": "When ratified, the protections did not reach enslaved people, and most Native nations were outside them. States could still restrict speech and religion until the 14th Amendment was applied to them.",
-              "source_id": "s2"
-            }
-          ]
-        },
-        {
-          "question": "How far do the rights reach today?",
-          "positions": [
-            {
-              "view": "Courts still debate their limits, for example on speech, guns and searches. The Supreme Court decides these cases one at a time.",
-              "source_id": "s2"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -75,7 +56,7 @@
         "url": "https://www.archives.gov/founding-docs/bill-of-rights-transcript",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -85,7 +66,7 @@
         "url": "https://www.archives.gov/founding-docs/bill-of-rights/how-did-it-happen",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -95,15 +76,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both National Archives pages; First Amendment text exact; 1789 proposal of 12 and 1791 ratification of 10 confirmed. Cut the 'who it protected' and incorporation lines (not in sources)."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Restore, with a source: the amendments first limited only the federal government and were applied to the states after the 14th Amendment; they did not reach enslaved people or most Native nations in 1791; courts still debate their limits (all cut, not in these sources)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "reconstruction-amendments",
     "title": "13th, 14th and 15th Amendments",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
       "country": "United States",
@@ -128,18 +117,14 @@
     },
     "scale": {
       "killed": null,
-      "affected": {
-        "low": 4000000,
-        "high": 4000000,
-        "note": "people enslaved in 1860 (1860 census)"
-      },
+      "affected": null,
       "notes": ""
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After the Civil War, three amendments rebuilt the Constitution. The 13th (1865) abolished slavery. The 14th (1868) made everyone born in the U.S. a citizen and promised equal protection of the laws. The 15th (1870) barred denying the vote because of race.",
-      "who_was_affected": "About 4 million people freed from slavery, and their descendants. The 14th Amendment's citizenship and equal protection clauses later became the basis for many civil rights rulings.",
+      "what_happened": "After the Civil War, three amendments rebuilt the Constitution. The 13th (ratified December 6, 1865) abolished slavery except as punishment for a crime. The 14th (1868) made all persons born or naturalized in the U.S. citizens and promised equal protection of the laws. The 15th (ratified February 3, 1870) barred denying the vote on account of race, color, or previous condition of servitude.",
+      "who_was_affected": "Formerly enslaved people and their descendants. Reconstruction-era arguments over the 14th Amendment became the basis for change in the 20th century.",
       "what_the_records_show": "The National Archives holds the joint resolutions passed by Congress for each amendment.",
       "what_those_responsible_said": [
         {
@@ -154,7 +139,7 @@
           "question": "How quickly did the promises take effect?",
           "positions": [
             {
-              "view": "Southern states soon used poll taxes, literacy tests and violence to block Black voters, and the Supreme Court allowed segregation in Plessy v. Ferguson (1896). Full voting protection came only with the Voting Rights Act of 1965.",
+              "view": "States used literacy tests and grandfather clauses to exclude Black voters, and in 1896 Plessy v. Ferguson legalized 'separate but equal' facilities. The Voting Rights Act of 1965 abolished the remaining deterrents to voting, though the Supreme Court struck down a key provision in 2013.",
               "source_id": "s3"
             }
           ]
@@ -163,7 +148,7 @@
           "question": "The 13th Amendment's exception for crime",
           "positions": [
             {
-              "view": "The amendment allows forced labor as punishment for a crime. After 1865 Southern states used this through convict leasing, and some people today argue it should be removed.",
+              "view": "The amendment's text allows involuntary servitude as punishment for a crime.",
               "source_id": "s1"
             }
           ]
@@ -179,7 +164,7 @@
         "url": "https://www.archives.gov/milestone-documents/13th-amendment",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -189,7 +174,7 @@
         "url": "https://www.archives.gov/milestone-documents/14th-amendment",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -199,7 +184,7 @@
         "url": "https://www.archives.gov/milestone-documents/15th-amendment",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [
@@ -211,15 +196,24 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 National Archives pages; 13th text exact. Fixed: cut the 4 million figure, poll taxes/violence and convict leasing (not in sources); VRA wording matched to the Archives ('abolished remaining deterrents')."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "affected": null,
+    "additions": [
+      "Source the 4 million people enslaved in 1860 (census), poll taxes and violence against Black voters, and convict leasing under the 13th Amendment's crime exception (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "nineteenth-amendment",
     "title": "19th Amendment: women's right to vote",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Tennessee State Capitol, Nashville (the 36th and deciding state)",
       "country": "United States",
@@ -250,8 +244,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After more than 70 years of organizing by suffragists, Congress passed the 19th Amendment in June 1919. Tennessee became the 36th state to ratify it on August 18, 1920, and it took effect that month.",
-      "who_was_affected": "Women across the country, about half the adult population, who could not vote in most states before 1920.",
+      "what_happened": "After decades of organizing by suffragists beginning in the mid-19th century, Congress passed the 19th Amendment on June 4, 1919. Tennessee became the 36th state to ratify it on August 18, 1920.",
+      "who_was_affected": "Women across the country, who could not vote in most states before 1920.",
       "what_the_records_show": "The joint resolution of Congress proposing the amendment is held by the National Archives.",
       "what_those_responsible_said": [
         {
@@ -266,7 +260,7 @@
           "question": "Did every woman gain the vote?",
           "positions": [
             {
-              "view": "Many Black women in the South were still kept from voting by poll taxes, tests and intimidation, and many Native American women were not yet citizens. Most of these barriers fell only with the 1924 Indian Citizenship Act and the 1965 Voting Rights Act.",
+              "view": "Decades of struggle to include African American and other minority women in the promise of voting rights remained, the National Archives notes.",
               "source_id": "s1"
             }
           ]
@@ -282,7 +276,7 @@
         "url": "https://www.archives.gov/milestone-documents/19th-amendment",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -292,15 +286,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives page; amendment text, June 4, 1919 passage and Tennessee's August 18, 1920 ratification confirmed. Cut '70 years' and the uncited list of remaining barriers."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source the barriers that remained for Black women in the South and Native American women, the 1924 Indian Citizenship Act and the 1965 VRA (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "civil-rights-act-1964",
     "title": "Civil Rights Act of 1964",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
       "country": "United States",
@@ -331,9 +333,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After years of protest and a 60-day Senate filibuster, Congress passed the Civil Rights Act and President Johnson signed it on July 2, 1964. It banned segregation in public places like restaurants and hotels and banned job discrimination based on race, color, religion, sex or national origin.",
-      "who_was_affected": "Black Americans living under segregation, and everyone protected from job discrimination. The ban on sex discrimination in jobs made it a landmark for women too.",
-      "what_the_records_show": "The signed act (Public Law 88-352) is held by the National Archives. It created the Equal Employment Opportunity Commission and let the federal government cut funds to segregated programs.",
+      "what_happened": "After Southern Democrats tried to talk the bill to death in a Senate filibuster, Congress passed the Civil Rights Act and President Johnson signed it on July 2, 1964. It outlawed segregation in businesses such as theaters, restaurants and hotels and made job discrimination based on race, color, religion, sex or national origin illegal.",
+      "who_was_affected": "Black Americans living under segregation, and everyone protected from job discrimination, including on the basis of sex.",
+      "what_the_records_show": "The act is held by the National Archives. Title VII created the Equal Employment Opportunity Commission, and Title VI let federal agencies end financial aid to programs that discriminate.",
       "what_those_responsible_said": [
         {
           "date": "1964-07-02",
@@ -342,17 +344,7 @@
           "source_id": "s2"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Did it end discrimination?",
-          "positions": [
-            {
-              "view": "It ended legal segregation, but enforcement took years of lawsuits, and gaps in jobs, housing and schools remain.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -363,7 +355,7 @@
         "url": "https://www.archives.gov/milestone-documents/civil-rights-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -373,7 +365,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/radio-and-television-remarks-upon-signing-the-civil-rights-bill",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -383,15 +375,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; Johnson quote exact. Fixed: cut '60-day' filibuster and the unsourced 'gaps remain' limit; Title VI described as the transcript does."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source the filibuster's length (cut '60-day'), Public Law 88-352, and a 'did it end discrimination?' limits section with evidence (cut, unsourced)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "voting-rights-act-1965",
     "title": "Voting Rights Act of 1965",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Edmund Pettus Bridge, Selma, Alabama",
       "country": "United States",
@@ -422,14 +422,14 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Months after state troopers beat marchers on Selma's Edmund Pettus Bridge in March 1965, Congress passed the Voting Rights Act. It banned literacy tests, sent federal examiners to register voters, and made states with a history of discrimination get federal approval before changing voting rules.",
-      "who_was_affected": "Black voters in the South first of all. In Mississippi, Black voter registration rose from about 7 percent in 1964 to about 60 percent by 1968, according to the Justice Department.",
-      "what_the_records_show": "The signed act (Public Law 89-110) is held by the National Archives.",
+      "what_happened": "After white state troopers attacked peaceful marchers in Selma, Alabama, in 1965, Congress passed the Voting Rights Act, signed August 6, 1965. It outlawed literacy tests, provided federal examiners to register voters, and required jurisdictions covered by a formula in the law to get federal approval (preclearance) before changing voting rules.",
+      "who_was_affected": "Black voters in the South first of all.",
+      "what_the_records_show": "The act is held by the National Archives.",
       "what_those_responsible_said": [
         {
           "date": "1965-08-06",
           "speaker": "President Lyndon B. Johnson, signing remarks",
-          "quote": "The vote is the most powerful instrument ever devised by man for breaking down injustice and destroying the terrible walls which imprison men because they are different from other men.",
+          "quote": "the vote is the most powerful instrument ever devised by man for breaking down injustice and destroying the terrible walls which imprison men because they are different from other men.",
           "source_id": "s2"
         }
       ],
@@ -438,11 +438,11 @@
           "question": "How much of the act still works?",
           "positions": [
             {
-              "view": "In Shelby County v. Holder (2013) the Supreme Court struck down the formula deciding which states needed federal approval, ending that requirement.",
+              "view": "In Shelby County v. Holder (June 25, 2013) the Supreme Court held that the coverage formula deciding which places needed preclearance can no longer be used, ending that requirement in practice.",
               "source_id": "s3"
             },
             {
-              "view": "In Louisiana v. Callais (April 2026) the Court sharply limited how Section 2 can require districts drawn to protect minority voters. The dissent said it leaves Section 2 nearly a dead letter.",
+              "view": "In Louisiana v. Callais (2026) the Court barred using race as a predominant factor even to comply with Section 2, so districts drawn to protect Black voters will be redrawn. Justice Kagan's dissent said it renders Section 2 'all but a dead letter.'",
               "source_id": "s4"
             }
           ]
@@ -458,7 +458,7 @@
         "url": "https://www.archives.gov/milestone-documents/voting-rights-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -468,17 +468,17 @@
         "url": "https://www.presidency.ucsb.edu/documents/remarks-the-capitol-rotunda-the-signing-the-voting-rights-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
         "tier": 1,
-        "title": "Shelby County v. Holder, 570 U.S. 529 (2013)",
+        "title": "Shelby County v. Holder, 570 U.S. 529 (2013), opinion text (Cornell LII copy)",
         "publisher": "Supreme Court of the United States",
-        "url": "https://www.supremecourt.gov/opinions/12pdf/12-96_6k47.pdf",
+        "url": "https://www.law.cornell.edu/supremecourt/text/12-96",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -488,7 +488,7 @@
         "url": "https://www.scotusblog.com/2026/05/understanding-the-recent-voting-rights-act-case/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -498,17 +498,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 4 sources (Shelby via Cornell LII; supremecourt.gov fails here). Fixed: cut Mississippi figures (unsourced); Callais month and 'nearly a dead letter' corrected to the dissent's 'all but a dead letter'; quote capitalization matched."
       }
     ],
-    "review_notes": [
-      "The Mississippi registration figures come from DOJ history pages; confirm a Tier 1 link."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the Mississippi registration rise (about 7 to 60 percent, cut) with a DOJ page, and the Edmund Pettus Bridge date."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "fair-housing-act-1968",
     "title": "Fair Housing Act of 1968",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
       "country": "United States",
@@ -539,28 +545,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "One week after Martin Luther King Jr. was killed, President Johnson signed the Civil Rights Act of 1968. Its Title VIII, the Fair Housing Act, banned discrimination in selling, renting and financing homes based on race, religion or national origin. Sex was added in 1974, and disability and family status in 1988.",
-      "who_was_affected": "Families who had been kept out of neighborhoods by redlining, restrictive deeds and refusals to sell or rent, above all Black families.",
+      "what_happened": "One week after Martin Luther King Jr. was assassinated on April 4, 1968, President Johnson signed the Civil Rights Act of 1968, including the Fair Housing Act. The act now bars housing discrimination based on race or color, religion, sex, national origin, familial status and disability.",
+      "who_was_affected": "Families kept out of housing by discrimination, above all Black families.",
       "what_the_records_show": "The law is enforced by the Department of Housing and Urban Development and the Justice Department.",
       "what_those_responsible_said": [
         {
           "date": "1968-04-11",
           "speaker": "President Lyndon B. Johnson, signing remarks",
-          "quote": "It proclaims that fair housing for all—all human beings who live in this country—is now a part of the American way of life.",
+          "quote": "It proclaims that fair housing for all--all human beings who live in this country--is now a part of the American way of life.",
           "source_id": "s3"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Did it end housing segregation?",
-          "positions": [
-            {
-              "view": "Enforcement powers were weak until amendments in 1988, and many neighborhoods remain highly segregated. Federal agencies had themselves helped build segregation through redlining before 1968.",
-              "source_id": "s2"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -571,7 +567,7 @@
         "url": "https://www.justice.gov/crt/fair-housing-act-1",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -581,7 +577,7 @@
         "url": "https://www.hud.gov/program_offices/fair_housing_equal_opp/aboutfheo/history",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "could not be opened from here 2026-12-17 (hud.gov fails)"
       },
       {
         "id": "s3",
@@ -591,7 +587,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/remarks-upon-signing-the-civil-rights-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -601,17 +597,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened DOJ page and Johnson remarks (quote exact, with the original double hyphens). HUD page unreachable; cut its uncited claims (dates of added protections, redlining, 1988 enforcement)."
       }
     ],
-    "review_notes": [
-      "HUD history page could not be opened automatically; check it by hand."
-    ]
+    "review_notes": [],
+    "additions": [
+      "When hud.gov can be read: source the 1974 and 1988 additions, weak enforcement before 1988, redlining and federal agencies' role in segregation (all cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "freedom-of-information-act",
     "title": "Freedom of Information Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "LBJ Ranch, Stonewall, Texas (where it was signed)",
       "country": "United States",
@@ -642,28 +644,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Pushed for a decade by Representative John Moss, the Freedom of Information Act gave anyone the right to request records from federal agencies. Agencies must release them unless one of nine exemptions applies, such as national security or personal privacy.",
-      "who_was_affected": "The public, reporters and historians. Many records cited on this site, such as declassified files on covert programs, were released through FOIA requests.",
-      "what_the_records_show": "The law is 5 U.S.C. 552. Congress strengthened it after Watergate in 1974 and again in 1996 and 2016.",
+      "what_happened": "Signed by President Johnson on July 4, 1966, the Freedom of Information Act gave the public the right to request records from any federal agency. Agencies must release them unless one of nine exemptions applies, protecting interests such as personal privacy, national security and law enforcement.",
+      "who_was_affected": "The public, reporters and historians.",
+      "what_the_records_show": "FOIA.gov, run by the Justice Department, explains how to file requests.",
       "what_those_responsible_said": [
         {
           "date": "1966-07-04",
           "speaker": "President Lyndon B. Johnson, signing statement",
-          "quote": "This legislation springs from one of our most essential principles: a democracy works best when the people have all the information that the security of the Nation permits.",
+          "quote": "This legislation springs from one of our most essential principles: A democracy works best when the people have all the information that the security of the Nation permits.",
           "source_id": "s2"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Does it work as promised?",
-          "positions": [
-            {
-              "view": "Long backlogs and wide use of exemptions mean many requests take years. Johnson himself signed it reluctantly, according to later accounts.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -674,7 +666,7 @@
         "url": "https://www.foia.gov/about.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -684,7 +676,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/statement-the-president-upon-signing-the-freedom-information-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -694,17 +686,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; quote capitalization fixed ('A democracy'). Cut uncited Moss, amendments, backlogs and 'signed reluctantly'."
       }
     ],
-    "review_notes": [
-      "'Signed reluctantly' claim needs a Tier 2 source (e.g. National Security Archive) before publishing."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source and restore: John Moss's decade-long push, 5 U.S.C. 552, the 1974/1996/2016 amendments, backlogs and exemption use, Johnson's reluctance (National Security Archive), and that many covert-program records on this site came through FOIA (all cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "americans-with-disabilities-act",
     "title": "Americans with Disabilities Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
       "country": "United States",
@@ -735,9 +733,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After protests including the 1990 'Capitol Crawl', when disabled activists climbed the Capitol steps without their wheelchairs, Congress passed the ADA. It bans discrimination against people with disabilities in jobs, government services, public places, transport and telecommunications.",
-      "who_was_affected": "Tens of millions of Americans with disabilities. Ramps, curb cuts, accessible buses and captioning became standard.",
-      "what_the_records_show": "The law (42 U.S.C. 12101 and following) is enforced by the Justice Department and the EEOC. Congress broadened it in the ADA Amendments Act of 2008 after court rulings narrowed who was covered.",
+      "what_happened": "President George H. W. Bush signed the Americans with Disabilities Act on July 26, 1990. It requires employers, state and local governments, businesses open to the public, transportation providers and telecommunication companies to follow its rules against disability discrimination.",
+      "who_was_affected": "Americans with disabilities.",
+      "what_the_records_show": "Complaints go to the Equal Employment Opportunity Commission for jobs and to the Justice Department for other areas, and courts can award attorneys' fees to the winning party in ADA lawsuits.",
       "what_those_responsible_said": [
         {
           "date": "1990-07-26",
@@ -746,17 +744,7 @@
           "source_id": "s2"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Is it enforced well?",
-          "positions": [
-            {
-              "view": "Many buildings and websites still are not accessible, and enforcement mostly depends on individual lawsuits.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -767,7 +755,7 @@
         "url": "https://www.ada.gov/topics/intro-to-ada/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -777,7 +765,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/remarks-signing-the-americans-with-disabilities-act-1990",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -787,9 +775,17 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; Bush quote exact and dated. Cut the uncited Capitol Crawl, 2008 amendments, 'tens of millions' and enforcement-gap claims."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source and restore: the 1990 Capitol Crawl, 42 U.S.C. 12101, the ADA Amendments Act of 2008, ramps/curb cuts/captioning, the tens of millions covered, and gaps in enforcement (all cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
