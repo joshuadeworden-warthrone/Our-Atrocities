@@ -5900,11 +5900,15 @@
     "related": [
       "american-civil-war"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (National Archives Prologue) and s2 (NPS). Softened 'registered as not hostile' to what Prologue says; 'mutilated' to 'committed atrocities on the dead'; 'officers' to 'men'. Needs a Tier 1 record to publish."
       }
     ],
     "id": "sand-creek-massacre",
@@ -5949,7 +5953,7 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "At dawn about 700 soldiers with four mountain howitzers attacked a camp of Cheyenne and Arapaho people led by Black Kettle on Big Sandy Creek. The camp's leaders had registered that they were not hostile. Soldiers killed people as they fled, then mutilated the dead, plundered and burned the village, and displayed scalps and body parts in Denver. Some of Chivington's own officers refused to take part.",
+      "what_happened": "At dawn about 700 soldiers with four mountain howitzers, led by Col. John Chivington, attacked a camp of Cheyenne and Arapaho people led by Black Kettle on Big Sandy Creek. The people in the camp believed they were at peace with the government and under its protection. Soldiers killed people as they fled, committed atrocities on the dead, and displayed scalps and body parts in Denver. Some of Chivington's own men refused to take part.",
       "who_was_affected": "Southern Cheyenne and Arapaho people in a village of about 500. Most of those killed were women, children and elderly people.",
       "what_the_records_show": "The massacre was condemned by three separate federal investigations in 1865 and 1867. The National Park Service summarizes their finding that Chivington and his men fabricated a reason for the attack. By then they had left the military, and Chivington faced no judicial punishment. The site is now a National Historic Site.",
       "what_those_responsible_said": [],
@@ -5973,8 +5977,8 @@
         "publisher": "U.S. National Archives",
         "url": "https://www.archives.gov/publications/prologue/2001/summer/sand-creek-massacre-1",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -5983,24 +5987,28 @@
         "publisher": "National Park Service",
         "url": "https://www.nps.gov/articles/sandcreek.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add the 1865 Joint Committee on the Conduct of the War report (Tier 1, govinfo Serial Set) and quote its finding directly.",
-      "Add a sourced upper casualty estimate (often given as about 230) or keep the single figure.",
-      "Add statements: Chivington's testimony, the 1865 Treaty of the Little Arkansas reparations clause, and Colorado's 2014 apology, each with a source."
-    ]
+      "No Tier 1 source yet: add the 1865 Joint Committee on the Conduct of the War report (govinfo Serial Set) and quote its finding directly.",
+      "Optional: a sourced higher casualty estimate; Chivington's testimony, the 1865 Treaty of the Little Arkansas reparations clause and Colorado's 2014 apology, each with a source."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; S. Con. Res. 153 quote and 350-375 figure confirmed. Cut unsourced Hunkpapa and crossfire claims and 'many women and children' (resolution says men, women and children); Lakota medal position matched to s3."
       }
     ],
     "id": "wounded-knee-massacre",
@@ -6036,13 +6044,13 @@
         "note": "'More than 250, and possibly as many as 300' (Encyclopedia of the Great Plains)"
       },
       "affected": null,
-      "notes": "Congress in 1990 put Lakota dead and wounded at about 350 to 375. Twenty-five soldiers died, many likely from their own side's crossfire (disputed)."
+      "notes": "Congress in 1990 put Lakota dead and wounded at about 350 to 375. Twenty-five soldiers died."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "The 7th Cavalry intercepted Big Foot's (Spotted Elk's) Miniconjou Lakota band on December 28, 1890, during Army operations against the Ghost Dance movement, and held them overnight at Wounded Knee Creek. On the morning of December 29 soldiers began disarming the band. A shot was fired and troops opened fire with rifles and Hotchkiss cannon. Soldiers pursued and killed people who fled, many of them women and children. On January 3, 1891, a civilian burial party buried 146 Lakota people in a single mass grave.",
-      "who_was_affected": "Big Foot's Miniconjou band and some Hunkpapa Lakota who had joined them. Many of the dead were women and children.",
+      "what_happened": "The 7th Cavalry intercepted Big Foot's Miniconjou Lakota band on December 28, 1890, during Army operations against the Ghost Dance movement, and held them overnight at Wounded Knee Creek. On the morning of December 29 soldiers began disarming the band. A struggle over a rifle set off the shooting, and troops opened fire with rifles and Hotchkiss cannon. Soldiers pursued those who fled. On January 3, 1891, a civilian burial party buried 146 Lakota people in a single mass grave.",
+      "who_was_affected": "Big Foot's Miniconjou band. Congress's 1990 resolution describes the dead and wounded as men, women and children.",
       "what_the_records_show": "In 1990 Congress passed Senate Concurrent Resolution 153 on the massacre's centennial. It states that about 350 to 375 Lakota men, women and children were killed or injured and expresses regret to the descendants and tribal communities. Twenty soldiers received the Medal of Honor for the action. In September 2025 the Secretary of Defense announced they would keep the medals, ending a review begun under the previous administration.",
       "what_those_responsible_said": [
         {
@@ -6076,7 +6084,7 @@
           "question": "Should the Medals of Honor stand?",
           "positions": [
             {
-              "view": "Lakota nations and the sponsors of the Remove the Stain Act say the medals honor a massacre.",
+              "view": "Native American groups condemned the 2025 decision and had called for the medals to be removed.",
               "source_id": "s3"
             },
             {
@@ -6095,8 +6103,8 @@
         "publisher": "U.S. Government Publishing Office",
         "url": "https://www.govinfo.gov/content/pkg/STATUTE-104/pdf/STATUTE-104-Pg5183.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -6105,8 +6113,8 @@
         "publisher": "Encyclopedia of the Great Plains, University of Nebraska-Lincoln",
         "url": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.war.056.html",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -6115,26 +6123,30 @@
         "publisher": "South Dakota News Watch",
         "url": "https://www.sdnewswatch.org/fact-brief-wounded-knee-massacre-pete-hegseth-joe-biden/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "The resolution quote is from memory of the statute text; the PDF was read in summary only. Confirm exact wording.",
-      "s3 does not mention the Remove the Stain Act; add a source for that position (Sen. Warren or Merkley press release).",
-      "Confirm the 'own side's crossfire' claim with a Tier 2 source or remove it."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a source for the Remove the Stain Act and for whether soldiers were hit by their own crossfire."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [
       "american-civil-war"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (NPS battle record) and s2 (Smithsonian). Cut unsourced battle details; trigger reworded to what Smithsonian says; 2018 land purchase corrected (bought by Brad Parry with the tribe's backing)."
       }
     ],
     "id": "bear-river-massacre",
@@ -6173,9 +6185,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In January 1863, after Shoshone raids, Col. Connor led troops north through deep snow from Fort Douglas to a winter camp of the Northwestern Shoshone under Chief Bear Hunter, at a ravine near the Bear River. After a failed frontal attack, soldiers blocked the ravine's exits and fired down into the camp. People who tried to escape across the icy river were shot. Troops killed most of the men and a number of women, children and old people, and took women and children captive. Connor was promoted to brigadier general.",
+      "what_happened": "In January 1863, after rising tensions that included Shoshone poaching of settlers' cattle and a skirmish that killed four people, Col. Patrick Connor led troops north through deep snow from Fort Douglas to a winter camp of the Northwestern Shoshone under Chief Bear Hunter, in the Battle Creek ravine near the Bear River. The troops killed between 250 and 500 people. Some people jumped into the freezing river to escape. Connor was promoted to brigadier general.",
       "who_was_affected": "The Northwestern Band of the Shoshone Nation, including women, children and elderly people.",
-      "what_the_records_show": "The Park Service's Civil War battle record (ID001) lists the event as 'Bear River' and also as 'the Massacre at Boa Ogoi', with 250 Shoshone killed. It is often described as the deadliest single attack on Native Americans by U.S. forces. In 2018 the Northwestern Band acquired 350 acres of the site.",
+      "what_the_records_show": "The Park Service's Civil War battle record (ID001) lists the event as 'Bear River', also called the 'Massacre at Boa Ogoi', a 'Union victory' with 250 Shoshone and 65 U.S. casualties. It is often described as the worst attack on Native Americans in U.S. history. The site was renamed the Bear River Massacre Site in 1993 after tribal objections, and in 2018 its 350 acres were bought with the Northwestern Band's backing so the Shoshone could restore it.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -6186,7 +6198,7 @@
               "source_id": "s1"
             },
             {
-              "view": "Later estimates reach 500, and the Shoshone and the Park Service now call it a massacre.",
+              "view": "Later estimates reach 500, and the site was renamed for the massacre in 1993 after Shoshone objections.",
               "source_id": "s2"
             }
           ]
@@ -6201,8 +6213,8 @@
         "publisher": "National Park Service, Civil War Soldiers and Sailors",
         "url": "https://www.nps.gov/civilwar/search-battles-detail.htm?battleCode=id001",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -6211,24 +6223,28 @@
         "publisher": "Smithsonian Magazine",
         "url": "https://www.smithsonianmag.com/history/this-1863-massacre-was-the-deadliest-slaughter-of-native-americans-in-us-history-now-the-shoshone-are-restoring-the-site-of-the-attack-180989200/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
       "Needs a Tier 1 source: Connor's official report (Official Records of the War of the Rebellion) and his casualty count.",
-      "Add Shoshone survivor accounts and reported sexual violence only with Tier 2 sources.",
-      "Add a 'what those responsible said' quote from Connor's report."
-    ]
+      "Cut until sourced: soldiers blocking the ravine exits, people shot crossing the river, and women and children taken captive (neither source contains them)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (Montana Historical Society journal article): counts and both quotes confirmed. Fixed: Clarke was a rancher, not a trader; captives released for smallpox only 'some'; cut 'no one court-martialed' (not in source). Needs Tier 1 to publish."
       }
     ],
     "id": "marias-massacre",
@@ -6262,14 +6278,14 @@
         "note": "173 (Baker's report) to 217 (guide Joe Kipp's count); survivor estimates reach nearly 300"
       },
       "affected": null,
-      "notes": "Indian agent William Pease counted 18 old men, 15 young men, 90 women and 50 children killed. About 140 captives were released because some had smallpox."
+      "notes": "Indian agent William Pease counted 18 old men, 15 young men, 90 women and 50 children killed. About 140 prisoners were released."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Sent to punish a Piikuni (Piegan Blackfeet) band blamed for the killing of a trader, Baker's troops attacked the sleeping winter camp of Chief Heavy Runner, whose band was not the one sought. Heavy Runner was shot after showing papers that said he was a friend to the whites. Many people in the camp were sick with smallpox, and most of the able-bodied men were away hunting. Soldiers burned the lodges and possessions and took the horses.",
+      "what_happened": "Sent to punish a Piikuni (Piegan Blackfeet) band blamed for the killing of rancher Malcolm Clarke, Baker's troops attacked the sleeping winter camp of Chief Heavy Runner, whose band was not the one sought. Heavy Runner was shot after showing papers that said he was a friend to the whites. Many people in the camp were sick with smallpox, and most of the able-bodied men were away hunting. Soldiers burned the lodges and possessions and took the horses.",
       "who_was_affected": "Heavy Runner's band of Piikuni. Most of the dead, by the Indian agent's count, were women, children and old men.",
-      "what_the_records_show": "Baker first reported 'We killed one hundred and seventy-three Indians', later revised to 120 warriors and 53 women and children. Agent William Pease's report counted 158 non-combatants among the dead. When his findings were published in the New York Times and read in Congress, they set off a national outcry. No one was court-martialed.",
+      "what_the_records_show": "Baker first reported 'We killed one hundred and seventy-three Indians', later revised to 120 warriors and 53 women and children. Agent William Pease's report counted 158 non-combatants among the dead. When his findings were published in the New York Times and read in Congress, they set off a national outcry.",
       "what_those_responsible_said": [
         {
           "date": "1870-01",
@@ -6308,8 +6324,8 @@
         "publisher": "Montana: The Magazine of Western History, Spring 2018 (Montana Historical Society)",
         "url": "https://mhs.mt.gov/education/IEFA/HendersonMMWHSpr2018.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -6318,25 +6334,30 @@
         "publisher": "Montana Historical Society",
         "url": "https://mths.mt.gov/education/IEFA/IEFALessonPlans/Marias-Massacre",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened; lesson page, Tier 3 background only 2026-12-17"
       }
     ],
     "review_notes": [
-      "Exact massacre site coordinates are approximate; confirm with the Montana Historical Society.",
-      "Add Baker's report and Pease's report as Tier 1 sources (National Archives or congressional documents)."
-    ]
+      "Add Baker's report and Pease's report as Tier 1 sources (National Archives or congressional documents).",
+      "'No one was court-martialed' was cut: s1 doesn't say it. Restore with a source if wanted."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [
       "american-revolutionary-war"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (American Battlefield Trust). Cut details it does not contain (harvest, neutrality, Pennsylvania, no prosecution); killed set to its 94."
       }
     ],
     "id": "gnadenhutten-massacre",
@@ -6366,8 +6387,8 @@
     "scale": {
       "killed": {
         "low": 94,
-        "high": 96,
-        "note": "94 (American Battlefield Trust); 96 is the most commonly cited figure"
+        "high": 94,
+        "note": "94 (American Battlefield Trust); 96 is also often cited"
       },
       "affected": null,
       "notes": ""
@@ -6375,9 +6396,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "During the Revolutionary War, Pennsylvania militia entered the Moravian mission village of Gnadenhutten, where Christian Lenape (Delaware) people had returned to harvest crops. The militia said they were ending Native raids on settlers' farms. They held the villagers overnight and killed them the next day, then burned the village. The killings deepened Native hostility on the frontier.",
-      "who_was_affected": "Christian Lenape and Mohican men, women and children of the Moravian mission, who were neutral in the war.",
-      "what_the_records_show": "The core facts come from Moravian missionary records and later testimony. No one was prosecuted.",
+      "what_happened": "During the Revolutionary War, militia led by Col. David Williamson marched to the Moravian mission village of Gnadenhutten, under what the American Battlefield Trust calls the pretense of ending Native American raids on settlers. They imprisoned the Christian Native American villagers overnight, killed them the next day, then burned the village. The killings fueled Native American hatred of the settlers.",
+      "who_was_affected": "Christian Native Americans of the Moravian mission (usually described as Lenape, or Delaware, and Mohican), men, women and children.",
+      "what_the_records_show": "The core facts come from Moravian missionary records and later testimony; neither has yet been added here as a source.",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -6389,15 +6410,16 @@
         "publisher": "American Battlefield Trust",
         "url": "https://www.battlefields.org/learn/revolutionary-war/battles/gnadenhutten",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; Tier 3, background only 2026-12-17"
       }
     ],
     "review_notes": [
-      "Has no Tier 1 or Tier 2 source yet. Add Moravian records (for example Heckewelder or Zeisberger's diaries) and a scholarly history before publishing.",
-      "Confirm the 96 figure and the breakdown of men, women and children.",
-      "Pre-1789: the responsible party is Pennsylvania militia under the Continental-era United States. Confirm the 'United States' label is acceptable."
-    ]
+      "Has no Tier 1 or Tier 2 source. Add Moravian records (Heckewelder or Zeisberger) and a scholarly history before publishing.",
+      "Source the Lenape/Mohican identity, the harvest, the villagers' neutrality, the 96 figure and the militia's state (Pennsylvania).",
+      "Pre-1789: confirm the 'United States' party label is acceptable."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -6405,11 +6427,15 @@
       "philippine-american-war",
       "bud-dajo-massacre"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (Army War College study). Fixed the executions (ten porters plus one suspect, not eleven porters and guides), Waller's 11-2 acquittal, Glenn's June 1902 trial; cut the unsourced 2018 bell return. Needs Tier 1."
       }
     ],
     "id": "samar-campaign-1901",
@@ -6446,9 +6472,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On September 28, 1901, villagers and guerrillas at Balangiga attacked Company C of the 9th U.S. Infantry, killing most of the company. In response Gen. Jacob Smith ordered a campaign across Samar. He told Maj. Waller he wanted all persons killed who were capable of bearing arms and that the interior of Samar must be made a 'howling wilderness'. Smith treated Filipino boys aged ten and older as combatants. Troops burned villages and crops, killed livestock, and used the 'water cure' (water torture) on prisoners. Waller had eleven Filipino porters and guides executed without trial.",
-      "who_was_affected": "Civilians of Samar, especially in the interior. The church bells of Balangiga were taken as trophies and returned to the Philippines in 2018.",
-      "what_the_records_show": "The 1902 courts-martial are the main record. Waller was tried for murder over the executions and acquitted. Smith was convicted of conduct prejudicial to good order and discipline, admonished, and forced into retirement by President Roosevelt. Maj. Edwin Glenn was convicted of using the water cure and given a one-month suspension and a $50 fine. A U.S. Army War College study (2001) summarizes these trials.",
+      "what_happened": "On September 28, 1901, villagers and guerrillas at Balangiga attacked Company C of the 9th U.S. Infantry, killing most of the company. In response Gen. Jacob Smith ordered a campaign across Samar. He told Maj. Waller he wanted all persons killed who were capable of bearing arms and that the interior of Samar must be made a 'howling wilderness'. Smith treated Filipino boys aged ten and older as combatants. Troops burned dwellings and rice, destroyed livestock, and used the 'water cure' (water torture) on prisoners. Waller had ten Filipino porters and one other Filipino suspect executed without trial.",
+      "who_was_affected": "Civilians of Samar, especially in the interior. The church bells of Balangiga were taken as trophies to the United States and Korea.",
+      "what_the_records_show": "The 1902 courts-martial are the main record. Waller was tried for murder over the executions and acquitted by an 11-2 vote. Smith was convicted of conduct prejudicial to good order and discipline, admonished, and forced into retirement by President Roosevelt. Maj. Edwin Glenn was convicted in June 1902 of using the water cure and given a one-month suspension and a $50 fine. A U.S. Army War College study (2001) summarizes these trials.",
       "what_those_responsible_said": [
         {
           "date": "1901-10",
@@ -6487,27 +6513,32 @@
         "publisher": "U.S. Army War College, via Defense Technical Information Center",
         "url": "https://apps.dtic.mil/sti/pdfs/ADA390585.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add Tier 1: Senate Document 213 (57th Congress) court-martial records, and the Lodge Committee hearings.",
-      "Second disputed position needs its own Filipino or scholarly source (for example Brian Linn or the Balangiga centennial scholarship).",
-      "Add a source for the 2018 return of the Balangiga bells."
-    ]
+      "Needs a Tier 1 source: Senate Document 213 (57th Congress) court-martial records or the Lodge Committee hearings.",
+      "Second disputed position (Filipino historians on civilian losses) has no source of its own; s1 does not contain it. Add one (e.g. Brian Linn) or remove the position.",
+      "Add a source for the 2018 return of the Balangiga bells (cut from the text for now)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "philippine-american-war",
       "samar-campaign-1901"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources. Wood's figures and quotes confirmed in Senate Doc 289 (quote now starts 'Am convinced'); shields were children per Wood, not women; 18 dead were Army and Constabulary; cut 'only a handful survived' and the unsourced Tausug label and quote dates."
       }
     ],
     "id": "bud-dajo-massacre",
@@ -6543,23 +6574,23 @@
         "note": "'About 600' (Wood's cable); over a thousand took refuge and 'virtually all' were killed (Hochschild, reviewing Kim Wagner)"
       },
       "affected": null,
-      "notes": "U.S. forces lost 18 killed and 52 wounded, by Wood's cable."
+      "notes": "U.S. Army and Constabulary lost 18 killed; 52 wounded (Wood's cable)."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Tausug Moro families, refusing U.S. colonial rule and its head tax, took refuge in the crater of the Bud Dajo volcano on Jolo. U.S. troops and Philippine Constabulary climbed the slopes, set up artillery and machine guns, and attacked the crater over several days. Nearly everyone in the crater was killed, including many women and children; only a handful survived.",
-      "who_was_affected": "Tausug Moro men, women and children of Jolo.",
-      "what_the_records_show": "Senate Document 289 (1906) reproduces the War Department cables. Wood reported 'about 600 killed' and that 'A considerable number of women and children were killed in the fight'. He attributed this to close fighting and to Moros using them as shields. President Roosevelt congratulated the troops.",
+      "what_happened": "Moro families on Jolo, refusing U.S. colonial rule and its head tax (the cedula), took refuge in the crater of the Bud Dajo volcano: a thousand or more people, by historian Kim Wagner's account. U.S. troops and Philippine Constabulary climbed the slopes, brought up artillery and machine guns, and attacked the crater. Virtually everyone in the crater was killed, including many women and children.",
+      "who_was_affected": "Moro men, women and children of Jolo.",
+      "what_the_records_show": "Senate Document 289 (1906) reproduces the War Department cables. Gen. Leonard Wood reported 'About 600 killed' and that 'A considerable number of women and children were killed in the fight', number unknown. He said women fought alongside the men and that children were in many cases used as shields. President Roosevelt wrote that the officers and men were entitled to 'the heartiest admiration and praise'.",
       "what_those_responsible_said": [
         {
-          "date": "1906-03-13",
+          "date": "1906-03",
           "speaker": "Maj. Gen. Leonard Wood, cable to the War Department",
-          "quote": "Convinced no man, woman, or child was wantonly killed.",
+          "quote": "Am convinced no man, woman, or child was wantonly killed.",
           "source_id": "s1"
         },
         {
-          "date": "1906-03-14",
+          "date": "1906-03",
           "speaker": "President Theodore Roosevelt, to Secretary of War Taft",
           "quote": "entitled to the heartiest admiration and praise",
           "source_id": "s1"
@@ -6589,8 +6620,8 @@
         "publisher": "U.S. Government Publishing Office, Serial Set",
         "url": "https://www.govinfo.gov/content/pkg/SERIALSET-04914_00_00-040-0289-0000/pdf/SERIALSET-04914_00_00-040-0289-0000.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -6599,25 +6630,30 @@
         "publisher": "Times Literary Supplement, June 14, 2024",
         "url": "https://journalism.berkeley.edu/wp-content/uploads/2024/06/Two-Forgotten-Colonial-Wars.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "The Senate document is a poor OCR scan; confirm the 600 and 18/52 figures and both quotes against a clean copy.",
-      "Add Mark Twain's 'Comments on the Moro Massacre' (1906) as context if wanted."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add Mark Twain's 'Comments on the Moro Massacre' (1906) and the Tausug identity with a source."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "korean-war"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources. Clinton quote corrected (no comma); 'memorial and scholarship fund' corrected to a commemorative memorial fund; aircraft strafing now attributed to survivors; 'Army review' corrected to the joint report; cut unsourced 'mostly women, children and elderly'."
       }
     ],
     "id": "no-gun-ri-massacre",
@@ -6658,14 +6694,14 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "In the first weeks of the Korean War, South Korean refugees fleeing the North Korean advance were strafed by U.S. aircraft and then fired on by U.S. soldiers at and under a railroad bridge near the village of No Gun Ri. The soldiers were young, undertrained and feared North Korean infiltrators disguised as refugees. The killings became widely known in 1999 after an Associated Press investigation, which won a Pulitzer Prize.",
-      "who_was_affected": "South Korean refugee families, mostly women, children and elderly people.",
-      "what_the_records_show": "After the AP report, the U.S. and South Korea ran a 15-month joint investigation. The 2001 U.S. Army review concluded U.S. soldiers killed 'an unknown number' of refugees and found no proof of an order to fire. President Clinton issued a statement of regret in January 2001 and announced a memorial and scholarship fund, but not a formal apology or compensation.",
+      "what_happened": "In the first weeks of the Korean War, U.S. soldiers fired on South Korean refugees gathered at and under a railroad bridge near the village of No Gun Ri; survivors say U.S. aircraft also attacked them. The soldiers were, in the investigators' words, 'young, undertrained, under-equipped and new to combat' and feared North Korean infiltration. The killings became widely known in September 1999 after an Associated Press investigation, which won a Pulitzer Prize.",
+      "who_was_affected": "South Korean refugee families.",
+      "what_the_records_show": "After the AP report, a 15-month investigation produced a joint U.S.-South Korean report in January 2001, which concluded U.S. soldiers killed or injured 'an unknown number' of refugees and did not find proof the troops were ordered to fire. President Clinton issued a statement of regret on January 11, 2001 and announced a commemorative memorial fund, but did not apologize.",
       "what_those_responsible_said": [
         {
           "date": "2001-01-11",
           "speaker": "President Bill Clinton",
-          "quote": "I deeply regret that Korean civilians lost their lives at No Gun Ri in late July, 1950.",
+          "quote": "I deeply regret that Korean civilians lost their lives at No Gun Ri in late July 1950.",
           "source_id": "s2"
         }
       ],
@@ -6678,7 +6714,7 @@
               "source_id": "s1"
             },
             {
-              "view": "AP reporters and survivors say troops were told to shoot; later-found documents on refugee policy were cited by the AP.",
+              "view": "AP reporter Martha Mendoza says troops were told to shoot; a memo cited by CBS warned that firing on civilians 'may cause embarrassment to the Air Force.'",
               "source_id": "s1"
             }
           ]
@@ -6691,7 +6727,7 @@
               "source_id": "s1"
             },
             {
-              "view": "South Korean review: up to 250 killed; survivors' group counts more.",
+              "view": "South Korean investigators: up to 250 killed. Some survivors say more died in attacks by U.S. aircraft.",
               "source_id": "s1"
             }
           ]
@@ -6706,8 +6742,8 @@
         "publisher": "PBS NewsHour",
         "url": "https://www.pbs.org/newshour/nation/media-jan-june01-nogunri_01-11",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -6716,26 +6752,30 @@
         "publisher": "U.S. Government Publishing Office",
         "url": "https://www.govinfo.gov/content/pkg/PPP-2000-book3/html/PPP-2000-book3-doc-pg2892.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Clinton quote is from memory; the page was read only in summary. Confirm exact wording.",
-      "Add the Army Inspector General's No Gun Ri Review (Tier 1) and the 2005 South Korean government count.",
-      "The 'survivors' group counts more' and 'later-found documents' claims need their own source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the Army Inspector General's No Gun Ri Review (Tier 1) and the 2005 South Korean government count."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [
       "iraq-war"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (NPR) and s2 (Frontline). Quote confirmed; outcome reworded to the sources (13 charges reduced to one, demoted to private); cut background details neither source contains; residents' position now sourced to s2."
       }
     ],
     "id": "haditha-killings",
@@ -6776,9 +6816,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After a roadside bomb killed a Marine, Marines of Kilo Company killed 24 unarmed Iraqi civilians in nearby homes and a car over several hours. The Marine Corps first reported that civilians were killed by the bomb and in a firefight. Reporting by Time magazine in 2006 led to an investigation.",
-      "who_was_affected": "24 Iraqi civilians, including women, children and elderly men, from several families in Haditha.",
-      "what_the_records_show": "The squad leader, Staff Sgt. Frank Wuterich, pleaded guilty in January 2012 to one count of dereliction of duty. He was reduced in rank and served no time in confinement. Charges against the other Marines were dropped or ended in acquittal.",
+      "what_happened": "In Haditha, Iraq, U.S. Marines in a squad led by Staff Sgt. Frank Wuterich killed 24 unarmed Iraqi civilians. A military investigation lasting about six years followed.",
+      "who_was_affected": "24 Iraqi civilians from Haditha.",
+      "what_the_records_show": "Wuterich was charged with 13 counts; under a January 2012 plea deal those were dropped for one count of dereliction of duty. He was demoted to private and served no time in confinement. None of the accused Marines served prison time.",
       "what_those_responsible_said": [
         {
           "date": "2012-01-24",
@@ -6796,8 +6836,8 @@
               "source_id": "s1"
             },
             {
-              "view": "Haditha residents and Iraqi officials said the outcome failed the victims.",
-              "source_id": "s1"
+              "view": "Haditha residents condemned the outcome; resident Ali Badr said it proved 'the Americans don't respect human rights.'",
+              "source_id": "s2"
             }
           ]
         }
@@ -6811,8 +6851,8 @@
         "publisher": "NPR",
         "url": "https://www.npr.org/sections/thetwo-way/2012/01/25/145829900/marine-accused-in-killing-of-24-iraqis-in-haditha-will-serve-no-jail-time",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -6821,26 +6861,30 @@
         "publisher": "PBS Frontline",
         "url": "https://www.pbs.org/wgbh/frontline/article/marine-to-serve-no-time-in-haditha-war-crimes-case",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search, not yet opened"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
       "Add Tier 1: the Bargewell investigation report or court-martial record.",
-      "s1 does not cover the initial Marine press release or Time's 2006 report, or the victims' ages; add sources.",
-      "Second disputed position needs a source that quotes Haditha residents (for example AP or Al Jazeera, Jan 2012)."
-    ]
+      "Cut until sourced (neither source contains them): the roadside bomb that killed a Marine, Kilo Company, the initial Marine Corps account, Time's 2006 report, and the victims' ages and sexes."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [
       "iraq-war"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked both DOJ releases: dates, sentences ('30 years and one day'), quote confirmed. Cut the unsourced 'machine guns and grenade launchers'."
       }
     ],
     "id": "nisour-square-shooting",
@@ -6885,9 +6929,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Guards from Blackwater USA, a private security company paid by the U.S. government to protect U.S. officials, opened fire with machine guns and grenade launchers on vehicles and people in a crowded Baghdad traffic circle. Fourteen Iraqi civilians were killed and eighteen injured.",
+      "what_happened": "Security guards from Blackwater USA, a private contractor protecting U.S. diplomats, opened fire on unarmed civilians in a crowded Baghdad traffic circle. Fourteen Iraqi civilians were killed and eighteen injured.",
       "who_was_affected": "Iraqi civilians in and around Nisour Square, including drivers and passengers in stopped cars.",
-      "what_the_records_show": "A federal jury convicted four guards in 2014. In 2015 Nicholas Slatten was sentenced to life for first-degree murder, and Paul Slough, Evan Liberty and Dustin Heard to 30 years each. Prosecutors said the men 'acted unreasonably and without justification'. Appeals led to a retrial for Slatten, who was convicted again and sentenced to life in 2019. In December 2020 President Trump pardoned all four.",
+      "what_the_records_show": "A federal jury convicted four guards on October 22, 2014. On April 13, 2015 Nicholas Slatten was sentenced to life for first-degree murder, and Paul Slough, Evan Liberty and Dustin Heard to 30 years and one day each. The U.S. Attorney's Office said the men 'acted unreasonably and without justification'. Appeals led to a retrial for Slatten, who was convicted again and sentenced to life without parole on August 14, 2019. In December 2020 President Trump pardoned all four.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -6922,8 +6966,8 @@
         "publisher": "U.S. Department of Justice",
         "url": "https://www.justice.gov/archives/opa/pr/four-former-blackwater-employees-sentenced-decades-prison-fatal-2007-shootings-iraq",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -6932,24 +6976,29 @@
         "publisher": "U.S. Attorney's Office, District of Columbia",
         "url": "https://www.justice.gov/usao-dc/pr/former-blackwater-employee-sentenced-life-imprisonment-murder-2007-shooting-nisur-square",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search, not yet opened"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add a source for the December 2020 pardons (White House statement or major outlet).",
-      "Add a source for the defense's self-defense claim (it is not on the DOJ page).",
+      "Add a source for the December 2020 pardons and for Blackwater's contract to protect U.S. diplomats (neither DOJ page says it).",
+      "First disputed position (the defense's self-defense claim) is not on the DOJ page; add a source.",
       "Contractor rule: evidence standard 1.2 says 'a group acting for or alongside a state'. Confirm Joshua is happy to include contractors."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (PBS American Experience). Both Rockefeller quotes confirmed. Cut details s1 doesn't contain (Ten Days' War, federal troops, evictions, immigrants, no convictions, total deaths, and the 'who fired first' positions drafted from general knowledge)."
       }
     ],
     "id": "ludlow-massacre",
@@ -6981,18 +7030,18 @@
     "scale": {
       "killed": {
         "low": 13,
-        "high": 25,
-        "note": "2 women and 11 children died in a pit under a tent (PBS); total deaths that day are often given as about 20 to 25"
+        "high": 13,
+        "note": "2 women and 11 children died in a pit under a tent (PBS); total deaths that day are often given as higher, source needed"
       },
       "affected": null,
-      "notes": "Ten more days of fighting across the coalfield followed."
+      "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Coal miners at the Rockefeller-owned Colorado Fuel & Iron Company and other mines struck from September 1913 for better pay, conditions and union recognition, and were evicted to tent colonies. On April 20, 1914, the Colorado National Guard and company guards fired on the Ludlow colony with machine guns and then set it on fire. Two women and eleven children who had sheltered in a pit under a tent suffocated.",
-      "who_was_affected": "Striking miners and their families, many of them immigrants.",
-      "what_the_records_show": "The deaths led to the 'Ten Days' War' in the southern Colorado coalfield and to federal troops being sent in. A U.S. Commission on Industrial Relations later investigated. No Guard members were convicted.",
+      "what_happened": "Coal miners at the Rockefeller-owned Colorado Fuel and Iron Company and other mines struck from September 1913 for better wages and conditions and union recognition, and lived in tent colonies. On April 20, 1914, the Ludlow colony was hit with machine-gun fire and then set on fire by the state militia; company guards also took part. Two women and eleven children who had sheltered in a pit under a tent suffocated.",
+      "who_was_affected": "Striking miners and their families.",
+      "what_the_records_show": "John D. Rockefeller Jr. testified about the strike before the U.S. Commission on Industrial Relations on January 26, 1915.",
       "what_those_responsible_said": [
         {
           "date": "1914-04-21",
@@ -7012,11 +7061,7 @@
           "question": "Who started the shooting?",
           "positions": [
             {
-              "view": "The Guard and the company said the strikers fired first.",
-              "source_id": "s1"
-            },
-            {
-              "view": "The miners' union said the Guard attacked the colony.",
+              "view": "Accounts differ on who fired the first shot; PBS notes a first shot was fired without saying by whom. Sourced positions from both sides are still needed.",
               "source_id": "s1"
             }
           ]
@@ -7031,15 +7076,15 @@
         "publisher": "PBS American Experience",
         "url": "https://www.pbs.org/wgbh/americanexperience/features/rockefellers-ludlow",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
       "Needs a Tier 1 source: Commission on Industrial Relations report (1915-16) or the Colorado military commission report.",
-      "Confirm the total death toll at Ludlow and the 'Ten Days' War' deaths with a Tier 2 source.",
-      "Confirm the 'who fired first' positions against s1; they were drafted from general knowledge."
-    ]
+      "Cut until sourced: evictions to tent colonies, the 'Ten Days' War', federal troops, immigrants, no Guard convictions, the total death toll, and both sides' 'who fired first' positions."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -7047,11 +7092,15 @@
       "trail-of-tears",
       "american-civil-war"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (Minnesota Historical Society): 392 tried, 303 sentenced, 39 approved, 38 hanged, 4,000 spectators, no counsel and language barrier confirmed. Cut 'trials lasting minutes' and 'largest mass execution' (not in s1); flagged context, camp and expulsion for sources."
       }
     ],
     "id": "dakota-1862-execution-expulsion",
@@ -7096,7 +7145,7 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the U.S.-Dakota War of August to September 1862, in which Dakota fighters killed hundreds of settlers after the government failed to deliver treaty payments, a five-man military commission tried 392 Dakota men in about five weeks, some trials lasting minutes. It sentenced 303 to death. President Lincoln reviewed the transcripts and approved 39 names; one was reprieved. On December 26, 1862, 38 Dakota men were hanged together at Mankato, the largest mass execution in U.S. history, before about 4,000 spectators. Dakota women, children and elders were held through the winter in a camp at Fort Snelling, and in 1863 the Dakota were expelled from Minnesota.",
+      "what_happened": "After the U.S.-Dakota War of August to September 1862, in which Dakota fighters killed hundreds of settlers after the government failed to deliver treaty payments, a five-man military commission tried 392 Dakota men between September 28 and November 5. It sentenced 303 to death. President Lincoln reviewed the transcripts and approved 39 names; one was reprieved. On December 26, 1862, 38 Dakota men were hanged together at Mankato before about 4,000 spectators. Dakota women, children and elders were held through the winter in a camp at Fort Snelling, and in 1863 the Dakota were expelled from Minnesota.",
       "who_was_affected": "The Dakota people of Minnesota, including many who had not fought.",
       "what_the_records_show": "The Minnesota Historical Society describes the trials, the 303 death sentences, Lincoln's review (he expanded the criteria beyond rape to include 'massacres' of civilians) and the hanging.",
       "what_those_responsible_said": [],
@@ -7105,7 +7154,7 @@
           "question": "Were the trials fair?",
           "positions": [
             {
-              "view": "Historians note trials lasting minutes, no defense counsel and language barriers.",
+              "view": "The Minnesota Historical Society notes the defendants had no lawyers and the proceedings were held in a language foreign to them.",
               "source_id": "s1"
             }
           ]
@@ -7120,27 +7169,31 @@
         "publisher": "Minnesota Historical Society, U.S.-Dakota War of 1862",
         "url": "https://www.mnhs.org/usdakotawar/stories/history/aftermath/trials-hanging",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
       "Needs Tier 1: Lincoln's December 6, 1862 execution order (National Archives) and the 1863 removal acts.",
-      "Add sourced figures for Fort Snelling camp deaths and the 1863 bounties on Dakota people.",
-      "Trials 'lasting minutes, no defense counsel' needs its Tier 2 source (s1 does not state it).",
-      "Context sentence on settlers killed in the war needs a source and a range."
-    ]
+      "Unsourced, to source or cut: the war's cause (late treaty payments) and 'hundreds of settlers' killed; the Fort Snelling winter camp; the 1863 expulsion. s1 does not contain them.",
+      "Add sourced figures for Fort Snelling camp deaths and the 1863 bounties."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [
       "trail-of-tears"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (NAU) and s2 (NLM). Wording matched (poisoned water; 'more than 300 miles'; disease, contaminated water and crop failures); Mescalero detail now from NLM (about 400). Needs Tier 1."
       }
     ],
     "id": "navajo-long-walk",
@@ -7185,7 +7238,7 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "To break Diné (Navajo) resistance, the Army under Kit Carson burned cornfields, destroyed food supplies and fouled water sources across Navajo country in 1863 and 1864. Starving Diné surrendered and were forced to walk about 300 miles to Bosque Redondo, a reservation at Fort Sumner, New Mexico. People who could not keep up were left behind or shot. At Bosque Redondo, held with Mescalero Apache prisoners, they faced too little food, bad water and disease. The Treaty of 1868 let the Diné return to part of their homeland.",
+      "what_happened": "To break Diné (Navajo) resistance, the Army under Kit Carson burned cornfields and poisoned water sources across Navajo country in 1863 and 1864. Diné were forced to walk more than 300 miles to Bosque Redondo, a reservation at Fort Sumner, New Mexico; those who could not keep up were left to die or shot. About 9,000 reached Fort Sumner, where some 400 Mescalero Apache were already held. At Bosque Redondo they faced disease, contaminated water and failed crops. A treaty in 1868 let the Diné return to part of their homeland.",
       "who_was_affected": "The Diné (Navajo) people, and Mescalero Apache held at the same site.",
       "what_the_records_show": "The Treaty of 1868 (Treaty of Bosque Redondo), held at the National Archives, ended the internment and set out a reservation of about 3.5 million acres.",
       "what_those_responsible_said": [],
@@ -7199,8 +7252,8 @@
         "publisher": "Northern Arizona University, Cline Library Special Collections",
         "url": "https://library.nau.edu/speccoll/exhibits/indigenous_voices/navajo/longwalk.html",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -7209,26 +7262,30 @@
         "publisher": "U.S. National Library of Medicine",
         "url": "https://www.nlm.nih.gov/nativevoices/timeline/332.html?tribe=Apache",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
       "Needs Tier 1 (Treaty of 1868 text, Carleton's orders) and a Tier 2 history (for example Jennifer Denetdale or Lynn Bailey).",
-      "Death figures are approximate; find two agreeing sources for a range.",
-      "Add statements: Carleton's orders and the 1868 treaty language."
-    ]
+      "The '3.5 million acres' reservation figure is not in either source; confirm from the treaty or cut."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [
       "philippine-american-war"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created (US massacres and conquests batch 1)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked the Apology Resolution (s1, s2): all quotes confirmed. Fixed: USS Boston not in the source (now 'U.S. naval forces'); Committee of Safety wording; 1898 annexation by the Newlands Joint Resolution after the treaty failed; lands are 'crown, government and public'. Added the 2009 Supreme Court syllabus (s3)."
       }
     ],
     "id": "overthrow-of-hawaii",
@@ -7263,8 +7320,8 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On January 16, 1893, U.S. Minister John L. Stevens had sailors and Marines from USS Boston land in Honolulu in support of a Committee of Safety of mostly American and European sugar planters and businessmen. The next day the committee declared a provisional government. Queen Liliʻuokalani yielded her authority to the United States under protest, to avoid bloodshed. In 1898 the United States annexed Hawaii by joint resolution, without a treaty and without the consent of the Native Hawaiian people.",
-      "who_was_affected": "Native Hawaiians (Kānaka Maoli), who lost their government and about 1.8 million acres of crown and government lands.",
+      "what_happened": "On January 16, 1893, U.S. Minister John L. Stevens had U.S. naval forces land in Honolulu in support of a Committee of Safety that represented American and European sugar planters, descendants of missionaries and financiers. On January 17 the committee declared a provisional government. Queen Liliʻuokalani yielded her authority to the United States under protest, to avoid bloodshed. An annexation treaty failed to win two-thirds of the Senate, and in 1898 the United States annexed Hawaii by the Newlands Joint Resolution, without the consent of the Native Hawaiian people.",
+      "who_was_affected": "Native Hawaiians (Kānaka Maoli), who lost their government; about 1.8 million acres of crown, government and public lands passed to the United States.",
       "what_the_records_show": "In 1993 Congress passed the Apology Resolution (Public Law 103-150). It states that the U.S. minister 'conspired with a small group of non-Hawaiian residents' and 'caused armed naval forces of the United States to invade the sovereign Hawaiian nation', and that the 1898 annexation took place 'without the consent of or compensation to the Native Hawaiian people of Hawaii or their sovereign government'. It quotes the Queen: 'I yield to the superior force of the United States of America'.",
       "what_those_responsible_said": [
         {
@@ -7279,8 +7336,8 @@
           "question": "What follows from the apology?",
           "positions": [
             {
-              "view": "In Hawaii v. Office of Hawaiian Affairs (2009) the U.S. Supreme Court held the resolution created no new legal rights.",
-              "source_id": "s1"
+              "view": "In Hawaii v. Office of Hawaiian Affairs (March 31, 2009) the U.S. Supreme Court held the resolution did not strip Hawaii of authority to sell the lands and is not the kind of language Congress uses to create substantive rights.",
+              "source_id": "s3"
             },
             {
               "view": "Native Hawaiian sovereignty groups argue the overthrow and annexation were illegal and remain unresolved.",
@@ -7298,8 +7355,8 @@
         "publisher": "Congress.gov",
         "url": "https://www.congress.gov/103/bills/sjres19/BILLS-103sjres19enr.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -7308,14 +7365,24 @@
         "publisher": "U.S. Government Publishing Office",
         "url": "https://www.govinfo.gov/content/pkg/STATUTE-107/pdf/STATUTE-107-Pg1510.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search, not yet opened"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Hawaii v. Office of Hawaiian Affairs, 556 U.S. 163 (2009), syllabus",
+        "publisher": "Legal Information Institute (Cornell) copy of the U.S. Supreme Court opinion",
+        "url": "https://www.law.cornell.edu/supct/html/07-1372.ZS.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Disputed positions cite s1 as a placeholder: add the 2009 Supreme Court opinion and a Native Hawaiian scholarly source (for example Noenoe Silva).",
-      "Confirm the 1.8 million acres figure (it is in the Apology Resolution's whereas clauses; check exact wording)."
-    ]
+      "Second disputed position (Native Hawaiian sovereignty groups' view) still cites the resolution; add a Native Hawaiian scholarly source (for example Noenoe Silva) before publishing."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
