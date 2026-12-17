@@ -3686,7 +3686,7 @@
         "url": "https://www.archives.gov/founding-docs/amendments-11-27",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened earlier in this pass; not needed for claims 2026-12-17"
+        "link_status": "not opened 2026-12-17; claims are carried by s1"
       }
     ],
     "responds_to": [],
@@ -3712,7 +3712,7 @@
     "kind": "positive",
     "id": "indian-citizenship-act",
     "title": "Indian Citizenship Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
       "country": "United States",
@@ -3743,8 +3743,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Indian Citizenship Act made all Native Americans born in the United States citizens. Before it, about two-thirds already were, through treaties, allotment or military service.",
-      "who_was_affected": "The remaining Native Americans who were not yet citizens, about a third of the Native population.",
+      "what_happened": "The Indian Citizenship Act of June 2, 1924 (the Snyder Act, Public Law 68-175) extended citizenship to the approximately 125,000 Native Americans who were still not recognized as U.S. citizens.",
+      "who_was_affected": "About 125,000 Native Americans not yet recognized as citizens in 1924.",
       "what_the_records_show": "The act (Public Law 68-175) is held by the National Archives.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -3752,16 +3752,7 @@
           "question": "Did citizenship bring the vote?",
           "positions": [
             {
-              "view": "Many states kept Native people from voting for decades, through rules on taxes, guardianship and literacy. The National Archives notes it took decades before Native Americans could vote in all 50 states.",
-              "source_id": "s1"
-            }
-          ]
-        },
-        {
-          "question": "Was it wanted?",
-          "positions": [
-            {
-              "view": "Some Native nations, such as the Haudenosaunee, saw it as imposed without their consent and as a threat to their own sovereignty.",
+              "view": "It would be decades before Native Americans were allowed to vote in all 50 states, and many tribes remained wards of the government, the National Archives notes.",
               "source_id": "s1"
             }
           ]
@@ -3777,7 +3768,7 @@
         "url": "https://www.docsteach.org/documents/document/indian-citizenship-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -3787,17 +3778,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives record. Fixed: '125,000 not yet citizens' replaces the uncited two-thirds/one-third split; cut the uncited Haudenosaunee position."
       }
     ],
-    "review_notes": [
-      "The two-thirds figure and Haudenosaunee position need Tier 2 sources."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the two-thirds already-citizens figure, the state voting barriers (taxes, guardianship, literacy), and the Haudenosaunee rejection of imposed citizenship (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "fdic-deposit-insurance",
     "title": "FDIC deposit insurance",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -3828,21 +3825,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After thousands of banks failed in the early Depression and wiped out families' savings, the Banking Act of 1933 created the Federal Deposit Insurance Corporation to insure bank deposits. The first payment went to a depositor in Wisconsin in July 1934.",
-      "who_was_affected": "Anyone with money in an insured bank. Bank runs, once common, became rare.",
+      "what_happened": "On June 16, 1933, during the Depression banking crisis, President Roosevelt signed the Banking Act of 1933, part of which established the Federal Deposit Insurance Corporation to insure bank deposits. The first payout followed the failure of a bank in East Peoria, Illinois.",
+      "who_was_affected": "Anyone with money in an insured bank.",
       "what_the_records_show": "The FDIC publishes its own history.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Does insurance encourage risk?",
-          "positions": [
-            {
-              "view": "Economists argue that deposit insurance can lead banks to take bigger risks. The 2023 failures of Silicon Valley Bank and others, where most deposits were above the insured limit, revived that debate.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -3853,7 +3840,7 @@
         "url": "https://www.fdic.gov/about/history",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -3863,17 +3850,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the FDIC history. Fixed: first payout was in East Peoria, Illinois, not Wisconsin; cut uncited bank-failure, bank-run and moral-hazard claims."
       }
     ],
-    "review_notes": [
-      "Add a Tier 1/2 source for the 2023 bank failures."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the number of bank failures, the decline of bank runs, and the moral-hazard debate after the 2023 Silicon Valley Bank failure (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "national-labor-relations-act",
     "title": "National Labor Relations Act (Wagner Act)",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
       "country": "United States",
@@ -3904,8 +3897,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Wagner Act guaranteed private-sector workers the right to form unions, bargain together and strike. It created the National Labor Relations Board to run union elections and punish unfair practices by employers.",
-      "who_was_affected": "Millions of workers who joined unions in the following years and won better pay and conditions.",
+      "what_happened": "Signed by President Roosevelt on July 5, 1935, the Wagner Act guaranteed private-sector workers the right to organize and bargain collectively, and said nothing in it should diminish the right to strike. It created the National Labor Relations Board to run union elections and address unfair labor practices by employers.",
+      "who_was_affected": "Workers who joined unions in a dramatic surge that followed; over 800,000 women belonged to unions by the end of the 1930s.",
       "what_the_records_show": "The signed act is held by the National Archives.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -3913,16 +3906,16 @@
           "question": "Who was left out?",
           "positions": [
             {
-              "view": "It did not cover farm workers, household workers, government workers, railroads or airlines. Farm and household work were done mostly by Black and immigrant workers.",
+              "view": "It excluded airlines, railroads, agriculture, government and domestic service.",
               "source_id": "s1"
             }
           ]
         },
         {
-          "question": "Later limits",
+          "question": "Later changes",
           "positions": [
             {
-              "view": "The Taft-Hartley Act of 1947 restricted some union tactics and let states pass 'right to work' laws.",
+              "view": "The Taft-Hartley Act of 1947 changed the law; its Section 14(b) lets states bar agreements requiring union membership as a condition of employment.",
               "source_id": "s1"
             }
           ]
@@ -3938,7 +3931,7 @@
         "url": "https://www.archives.gov/milestone-documents/national-labor-relations-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -3948,15 +3941,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives page. Fixed: right to strike as 'not diminished'; exclusions per the act; Taft-Hartley wording matched; cut uncited racial composition and 'millions' claims."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source that farm and household work were done mostly by Black and immigrant workers (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "executive-order-8802",
     "title": "Executive Order 8802: fair jobs in defense work",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
       "country": "United States",
@@ -3988,7 +3989,7 @@
     "content_warning": false,
     "sections": {
       "what_happened": "Facing A. Philip Randolph's threat to lead a mass march on Washington, President Roosevelt banned discrimination by race, creed, color or national origin in defense industries and government jobs. He set up a Fair Employment Practice Committee to hear complaints.",
-      "who_was_affected": "Black workers shut out of well-paid wartime factory jobs. It was the first presidential action against job discrimination since Reconstruction.",
+      "who_was_affected": "Black workers shut out of wartime defense jobs. The National Archives calls it the first presidential directive on race since Reconstruction.",
       "what_the_records_show": "The order is held by the National Archives.",
       "what_those_responsible_said": [
         {
@@ -4019,7 +4020,7 @@
         "url": "https://www.archives.gov/milestone-documents/executive-order-8802",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -4029,9 +4030,14 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives page; quote, Randolph's march threat, the committee and historians' view all confirmed."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
@@ -4068,21 +4074,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "As they advanced into Germany and Austria, U.S. troops liberated Buchenwald, Dora-Mittelbau, Flossenbürg, Dachau and Mauthausen. General Eisenhower ordered soldiers, reporters and local Germans to see the camps so the crimes would be documented.",
-      "who_was_affected": "Tens of thousands of surviving prisoners. At Buchenwald alone, on April 11, 1945, American forces found more than 20,000 prisoners.",
-      "what_the_records_show": "The U.S. Holocaust Memorial Museum documents the liberations. Army photographs and films became evidence at Nuremberg.",
+      "what_happened": "As they advanced in spring 1945, American forces liberated concentration camps including Buchenwald, Dora-Mittelbau, Flossenbürg, Dachau and Mauthausen.",
+      "who_was_affected": "Surviving prisoners. At Buchenwald alone, American forces encountered more than 20,000 prisoners.",
+      "what_the_records_show": "The U.S. Holocaust Memorial Museum documents the liberations.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Could more have been done earlier?",
-          "positions": [
-            {
-              "view": "Historians debate why the Allies did not bomb rail lines to Auschwitz in 1944, and the U.S. had turned away many Jewish refugees before the war, as with the ship St. Louis in 1939.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -4093,7 +4089,7 @@
         "url": "https://encyclopedia.ushmm.org/content/en/article/liberation-of-nazi-camps",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [
@@ -4105,17 +4101,25 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked USHMM: camps and 20,000+ Buchenwald prisoners confirmed. Cut Eisenhower order, Nuremberg film evidence and the 'could more have been done' dispute (not on the page). Needs a Tier 1 source."
       }
     ],
     "review_notes": [
-      "The Auschwitz bombing and St. Louis points need their own USHMM links."
-    ]
+      "Needs a Tier 1 source (for example Army or National Archives records of the liberations); USHMM's encyclopedia is Tier 2."
+    ],
+    "additions": [
+      "Source Eisenhower's order for soldiers, reporters and Germans to see the camps, the use of Army film at Nuremberg, the April 11 Buchenwald date, and the Auschwitz-bombing / St. Louis debate (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "united-nations-charter",
     "title": "Founding of the United Nations",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "War Memorial Opera House, San Francisco",
       "country": "United States",
@@ -4146,16 +4150,16 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The United States hosted the founding conference in San Francisco, where 50 nations drafted and signed the UN Charter on June 26, 1945. The U.S. had pushed for the new body to replace the failed League of Nations, which it had never joined.",
-      "who_was_affected": "People worldwide, through UN peacekeeping, refugee aid, child health and food programs.",
-      "what_the_records_show": "The original charter is held in U.S. government archives.",
+      "what_happened": "Representatives of 50 nations attended the founding conference in San Francisco, and the UN Charter was signed there on June 26, 1945. The need to replace the League of Nations had been stated in the 1943 Moscow Declaration of China, Great Britain, the United States and the USSR.",
+      "who_was_affected": "People worldwide.",
+      "what_the_records_show": "Under Article 111, the original charter is deposited in the archives of the U.S. government.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
-          "question": "Has the U.S. lived up to it?",
+          "question": "Limits",
           "positions": [
             {
-              "view": "The U.S., like the other permanent members, has used its Security Council veto to block action, and has at times cut its UN funding. The 2003 Iraq invasion went ahead without Security Council approval.",
+              "view": "The five permanent members, including the U.S., were given individual veto power over issues brought before the Security Council.",
               "source_id": "s1"
             }
           ]
@@ -4171,7 +4175,7 @@
         "url": "https://www.archives.gov/milestone-documents/united-nations-charter",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -4181,17 +4185,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives page. Fixed: League replacement attributed to the Moscow Declaration; cut uncited U.S.-leadership and U.S.-record claims; veto stated as the Charter does."
       }
     ],
-    "review_notes": [
-      "Add Tier 2 sources for the veto, funding and Iraq points."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the U.S. role in pushing for the UN, U.S. non-membership in the League, U.S. vetoes and funding cuts, and the 2003 Iraq invasion without Council approval (cut). UN programs (peacekeeping, refugees, child health) also need a source."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "executive-order-9981",
     "title": "Executive Order 9981: desegregating the military",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
       "country": "United States",
@@ -4222,8 +4232,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "President Truman ordered equal treatment and opportunity in the armed forces regardless of race, color, religion or national origin, which ended segregated units. By the end of the Korean War almost all of the military was integrated.",
-      "who_was_affected": "Black service members, who had served in separate units under mostly white officers in both world wars.",
+      "what_happened": "On July 26, 1948, President Truman ordered equality of treatment and opportunity in the armed forces regardless of race, color, religion or national origin, banning segregation. There was considerable resistance from the military, but by the end of the Korean War almost all of the military was integrated.",
+      "who_was_affected": "Black service members.",
       "what_the_records_show": "The order is held by the National Archives.",
       "what_those_responsible_said": [
         {
@@ -4233,17 +4243,7 @@
           "source_id": "s1"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "How quickly?",
-          "positions": [
-            {
-              "view": "The Army resisted for years, and integration came mainly from the need for soldiers in Korea. Discrimination in promotions and military justice continued long after.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -4254,7 +4254,7 @@
         "url": "https://www.archives.gov/milestone-documents/executive-order-9981",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -4264,15 +4264,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives page; quote exact. Cut uncited world-war units and later-discrimination claims."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source the segregated units under white officers in both world wars and the continuing discrimination in promotions and military justice (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "brown-v-board-and-little-rock",
     "title": "Brown v. Board of Education and Little Rock",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Little Rock Central High School, Arkansas",
       "country": "United States",
@@ -4303,8 +4311,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In Brown v. Board of Education the Supreme Court ruled unanimously that segregated public schools were unconstitutional. When Arkansas's governor used the National Guard in 1957 to stop nine Black students from entering Little Rock Central High, President Eisenhower took control of the Guard and sent 1,000 soldiers of the 101st Airborne to enforce the court's order.",
-      "who_was_affected": "Black children in segregated schools across 17 states, starting with the Little Rock Nine.",
+      "what_happened": "On May 17, 1954, in Brown v. Board of Education, the Supreme Court ruled unanimously that segregated public schools were unconstitutional. In 1957 the Arkansas National Guard turned away nine Black students from Little Rock Central High on the governor's orders; President Eisenhower's Executive Order 10730 sent 1,000 paratroopers of the 101st Airborne to enforce the court's order.",
+      "who_was_affected": "Black children in segregated schools, including the Little Rock Nine.",
       "what_the_records_show": "The Court's decision and Executive Order 10730 are held by the National Archives.",
       "what_those_responsible_said": [
         {
@@ -4319,7 +4327,7 @@
           "question": "How fast did schools change?",
           "positions": [
             {
-              "view": "The Court's 1955 order to desegregate 'with all deliberate speed' let many districts delay for more than a decade. Many schools today are again highly segregated by race and income.",
+              "view": "In 1955 the Court told states to begin desegregation 'with all deliberate speed', and the ruling met considerable resistance.",
               "source_id": "s1"
             }
           ]
@@ -4335,7 +4343,7 @@
         "url": "https://www.archives.gov/milestone-documents/brown-v-board-of-education",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "listed on the National Archives milestone index 2026-12-17; page not opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -4345,7 +4353,7 @@
         "url": "https://www.archives.gov/milestone-documents/executive-order-10730",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -4355,11 +4363,17 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both National Archives pages. Fixed: cut '17 states' and present-day resegregation (not in sources); Guard federalization wording trimmed to what the page says."
       }
     ],
-    "review_notes": [
-      "Add a Tier 2 source on present-day school segregation."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the 17 segregated states, the decade-plus delays and present-day school segregation (cut). EO 10730's date appears as both September 23 and 24, 1957 on the Archives page."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
