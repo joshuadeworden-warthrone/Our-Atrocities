@@ -184,7 +184,8 @@
   var last = performance.now();
   function tick(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    var t = now / 1000;
+    var calm = window.OAPrefs && window.OAPrefs.reducedMotion(), mo = calm ? 0 : 1;
+    var t = calm ? 0 : now / 1000;
     for (var i = 0; i < live.length; i++) {
       var o = live[i], u = o.userData;
       u.hover += ((u.hoverTarget || 0) - u.hover) * Math.min(1, dt * 10);
@@ -195,12 +196,12 @@
       o.scale.set(s, s, s);
       for (var k = 0; k < o.children.length; k++) {
         var pc = o.children[k];
-        if (pc.userData.pulse) { var f = (t * 0.7 + u.phase) % 1; pc.scale.setScalar(1 + f * 1.4); pc.material.opacity = 0.85 * (1 - f); }
+        if (pc.userData.pulse) { if (calm) { pc.material.opacity = 0.5; pc.scale.setScalar(1.4); continue; } var f = (t * 0.7 + u.phase) % 1; pc.scale.setScalar(1 + f * 1.4); pc.material.opacity = 0.85 * (1 - f); }
       }
-      u.spin.rotation.y += dt * (0.8 + u.hover * 2.5);
-      u.spin.position.z = Math.sin(t * 1.8 + u.phase) * 0.6;
+      u.spin.rotation.y += dt * (0.8 * mo + u.hover * 2.5);
+      u.spin.position.z = Math.sin(t * 1.8 + u.phase) * 0.6 * mo;
       u.spin.traverse(function (m) {
-        if (m.userData && m.userData.orbit) m.rotation.z += dt * 1.6;
+        if (m.userData && m.userData.orbit) m.rotation.z += dt * 1.6 * mo;
         if (m.isSprite) return;
         if (m.material && m.material.emissiveIntensity != null && !m.material.wireframe) {
           if (m.material._baseGlow == null) m.material._baseGlow = m.material.emissiveIntensity;

@@ -320,10 +320,10 @@
   /* ---------- Globe ---------- */
   function setupGlobe() {
     if (typeof Globe !== 'function') throw new Error('Globe library missing');
-    globe = Globe()($('globe'))
-      .globeImageUrl('assets/img/earth-blue-marble.jpg')
-      .bumpImageUrl('assets/img/earth-topology.png')
-      .backgroundImageUrl('assets/img/night-sky.png')
+    var P = window.OAPrefs || {}, lite = P.lite ? P.lite() : false;
+    globe = Globe({ rendererConfig: { antialias: !lite, powerPreference: lite ? 'low-power' : 'high-performance' } })($('globe'))
+      .globeImageUrl(lite ? 'assets/img/earth-blue-marble-lite.jpg' : 'assets/img/earth-blue-marble.jpg')
+      .backgroundImageUrl(lite ? 'assets/img/night-sky-lite.jpg' : 'assets/img/night-sky.jpg')
       .atmosphereColor('#6fa8ff')
       .atmosphereAltitude(0.22)
       .htmlLat(function (e) { return plat(e); })
@@ -366,12 +366,17 @@
     // Shiny oceans: a water mask drives the specular highlight, so land stays matte.
     try {
       var gm = globe.globeMaterial(), T3 = window.THREE;
-      if (gm && T3 && T3.TextureLoader) {
+      if (!lite) globe.bumpImageUrl('assets/img/earth-topology.jpg');
+      // Sharp enough on phones without drawing 9x the pixels.
+      var dpr = window.devicePixelRatio || 1, small = window.innerWidth <= 700;
+      globe.renderer().setPixelRatio(Math.min(dpr, lite ? 1 : small ? 1.5 : 2));
+      if (gm && T3 && T3.TextureLoader && !lite) {
         new T3.TextureLoader().load('assets/img/earth-water.png', function (tex) {
           gm.specularMap = tex; gm.specular = new T3.Color('#5f7a9c'); gm.shininess = 18; gm.needsUpdate = true;
         });
         gm.bumpScale = 6;
       }
+      if (lite) gm.shininess = 6;
     } catch (err) { /* cosmetic only */ }
     if (typeof globe.showGraticules === 'function') globe.showGraticules(true);
     if (window.topojson) {
@@ -419,7 +424,8 @@
       });
     }
     var controls = globe.controls();
-    controls.autoRotate = true;
+    controls.autoRotate = !(P.reducedMotion && P.reducedMotion());
+    document.addEventListener('oa-prefs', function () { if (P.reducedMotion && P.reducedMotion()) { controls.autoRotate = false; globe.ringsData([]); } else scheduleCrowding(); });
     controls.autoRotateSpeed = 0.35;
     globe.pointOfView({ lat: 30, lng: -60, altitude: 2.4 });
     var stop = function () { controls.autoRotate = false; };
@@ -505,7 +511,8 @@
       crowdFactor[e.id] = f;
       window.OAIcons.setCrowd(iconCache[iconKey(e)], f);
     });
-    globe.ringsData(list.filter(function (e) { return crowdFactor[e.id] > 0.8 || state.event === e.id; }));
+    var calm = window.OAPrefs && window.OAPrefs.reducedMotion();
+    globe.ringsData(calm ? [] : list.filter(function (e) { return crowdFactor[e.id] > 0.8 || state.event === e.id; }));
   }
   function scheduleCrowding() { clearTimeout(crowdTimer); crowdTimer = setTimeout(updateCrowding, 120); }
   function hexA(hex, a) {
@@ -1590,18 +1597,23 @@
     });
   }
 
-  fetch('data/tours.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
-    .then(function (t) { tours = t || {}; return fetch('data/places.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); })
-    .then(function (pl) {
-      if (pl) places = { aliases: pl.aliases || {}, states: pl.states || {}, countries: pl.countries || {} };
-      var opt = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
-      return Promise.all([opt('data/learning.json'), opt('data/media.json')]);
+  // Start every data request at once; nothing waits on anything else.
+  var getOpt = function (u, dflt) { return fetch(u).then(function (r) { return r.ok ? r.json() : dflt; }).catch(function () { return dflt; }); };
+  var pending = {
+    tours: getOpt('data/tours.json', {}), places: getOpt('data/places.json', null),
+    learning: getOpt('data/learning.json', {}), media: getOpt('data/media.json', {}),
+    good: getOpt('data/good.json', null), patches: getOpt('data/current-patches.json', null), people: getOpt('data/people.json', null),
+    events: fetch('data/events.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  };
+  Promise.all([pending.tours, pending.places, pending.learning, pending.media])
+    .then(function (res) {
+      tours = res[0] || {};
+      var pl = res[1]; if (pl) places = { aliases: pl.aliases || {}, states: pl.states || {}, countries: pl.countries || {} };
+      learning = (res[2] && res[2].events) || {}; media = (res[3] && res[3].events) || {};
+      return pending.events;
     })
-    .then(function (lm) { learning = (lm[0] && lm[0].events) || {}; media = (lm[1] && lm[1].events) || {}; return fetch('data/events.json'); })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (main) {
-      var opt = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-      return Promise.all([opt('data/good.json'), opt('data/current-patches.json'), opt('data/people.json')]).then(function (extra) {
+      return Promise.all([pending.good, pending.patches, pending.people]).then(function (extra) {
         people = (extra[2] && (extra[2].people || (Array.isArray(extra[2]) ? extra[2] : []))) || [];
         var all = main.slice(), seen = {};
         all.forEach(function (e) { seen[e.id] = 1; });
