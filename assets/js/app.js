@@ -1480,6 +1480,7 @@
       var d = e ? eventCardData(e) : p ? personCardData(p, events.find(function (x) { return x.id === personEvents(p)[0]; })) : null;
       return d ? drawCard(d).toDataURL('image/jpeg', 0.82) : null;
     },
+    region: function (e) { return regionOf(e); },
     ids: function () { return { events: events.map(function (e) { return e.id; }), people: people.map(function (p) { return p.id; }) }; },
     openPlace: function (name) {
       if (!placeFeatures) return false;

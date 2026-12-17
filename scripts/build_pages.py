@@ -232,6 +232,9 @@ def main():
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
     print(f"Wrote {len(events)} event pages, {len(people)} people pages and sitemap.xml")
+    import build_theia_index
+    n, m, size = build_theia_index.build()
+    print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")
 
 if __name__ == "__main__":
     main()

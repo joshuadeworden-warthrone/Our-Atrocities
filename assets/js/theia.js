@@ -51,6 +51,26 @@
     'congo': 'Democratic Republic of the Congo', 'drc': 'Democratic Republic of the Congo', 'bosnia': 'Bosnia and Herzegovina',
     'korea': 'Korea', 'vietnamese': 'Vietnam', 'iraqi': 'Iraq', 'afghan': 'Afghanistan', 'mexican': 'Mexico', 'filipino': 'Philippines'
   };
+  // Regions match app.js REGIONS (the "Region" filter). A continent word can cover two of them.
+  var REGION_WORDS = {
+    'north america': ['North America'], 'central america': ['Central America & Caribbean'], 'caribbean': ['Central America & Caribbean'],
+    'latin america': ['Central America & Caribbean', 'South America'], 'south america': ['South America'], 'south american': ['South America'],
+    'europe': ['Europe'], 'european': ['Europe'], 'eastern europe': ['Europe'], 'western europe': ['Europe'],
+    'middle east': ['Middle East & North Africa'], 'north africa': ['Middle East & North Africa'],
+    'africa': ['Sub-Saharan Africa'], 'african': ['Sub-Saharan Africa'],
+    'sub saharan africa': ['Sub-Saharan Africa'], 'asia': ['Central & South Asia', 'East & Southeast Asia'], 'asian': ['Central & South Asia', 'East & Southeast Asia'],
+    'south asia': ['Central & South Asia'], 'central asia': ['Central & South Asia'], 'east asia': ['East & Southeast Asia'], 'southeast asia': ['East & Southeast Asia'],
+    'oceania': ['Oceania & Pacific'], 'pacific': ['Oceania & Pacific'], 'pacific islands': ['Oceania & Pacific']
+  };
+  // Phrases for the U.S. relationship lens (text is already normalised: "U.S.-backed" reads "us backed").
+  var US_ROLE_WORDS = [
+    [/ (?:perpetrated|carried out|committed|done|caused) by (?:the )?us(?: government| military)?(?= )/g, 'perpetrated'],
+    [/ us (?:perpetrated|committed)(?= )/g, 'perpetrated'],
+    [/ (?:us|cia) (?:backed|supported|sponsored|funded|armed|aided)(?= )/g, 'backed'],
+    [/ (?:backed|supported|sponsored|funded|armed) by (?:the )?(?:us|cia)(?= )/g, 'backed'],
+    [/ (?:the )?us (?:responded|response|relief|witnessed)(?= )/g, 'response'],
+    [/ (?:no|little) us (?:role|involvement)(?= )/g, 'none']
+  ];
   var STOP = ('a an the of in on at to for from by with and or about into over under during against what who whom when where which why how ' +
     'is are was were be been being do does did done has have had i me my we our you your it its this that these those there their they them ' +
     'show tell list find give find search all any some every much many more most people person anything everything something happen happened ' +
@@ -71,7 +91,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var events = [], byId = {}, docs = [], df = {}, avgLen = {}, ready = null;
-  var entityIndex = {}, phraseKeys = [], usStates = [];
+  var entityIndex = {}, phraseKeys = [], usStates = [], surface = {};
   var FIELDS = { title: 5, place: 3, who: 3, types: 2, body: 1 };
 
   /* ---------- Text helpers ---------- */
@@ -109,32 +129,58 @@
   function isTheory(e) { return e.evidence_strength === 'unproven' || e.evidence_strength === 'disproven'; }
   function isGood(e) { return e.kind === 'positive' || e.kind === 'good'; }
   function isNow(e) { return !!(e.current && e.current.status); }
+  function isPerson(e) { return e.kind === 'person'; }
+  // Same rule as app.js isCovert: covert program, human experiment or covert intervention, or any checked theory.
+  var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention'];
+  function isCovert(e) { return isTheory(e) || !!e.theory || typesOf(e).some(function (t) { return COVERT_TYPES.indexOf(t) !== -1; }); }
+  // The section tab an entry belongs to when opened from Theia.
+  function sectionOf(e) { return isGood(e) ? 'good' : isCovert(e) ? 'covert' : isNow(e) ? 'now' : ''; }
+  function uncite(s) { return String(s || '').replace(/\s*\[s\d+\]/g, ''); }
   var ABBR = /(?:\b(?:Col|Gen|Lt|Capt|Sgt|Maj|Adm|Gov|Sen|Rep|Pres|Mr|Mrs|Ms|Dr|St|Mt|Ft|No|Jr|Sr|Inc|Co|vs|approx|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec)|\b[A-Z]|\bU\.S|\bU\.N|\bD\.C)\.$/;
   function sentences(s) {
-    var parts = String(s || '').split(/(?<=[.!?])\s+(?=[A-Z0-9"\u201c(])/), out = [];
+    // Inline citations like "[s3]" stay with the sentence they follow.
+    var parts = String(s || '').split(/(?:(?<=[.!?])|(?<=[.!?]\s*(?:\[s\d+\]\s*)*\[s\d+\]))\s+(?=[A-Z0-9"\u201c(])/), out = [];
     parts.forEach(function (x) { if (out.length && ABBR.test(out[out.length - 1])) out[out.length - 1] += ' ' + x; else out.push(x); });
     return out;
   }
 
   /* ---------- Data and index ---------- */
+  // Personal stories (data/people.json) are searched as their own kind of entry and open with #person=<id>.
+  function personDoc(p) {
+    return { id: 'person:' + p.id, personId: p.id, kind: 'person', title: p.name, type: { primary: 'person', secondary: [] },
+      date: { display: p.life || '' }, location: { name: (p.location && p.location.name) || '', country: '' },
+      evidence_strength: p.evidence_strength || 'established', content_warning: p.content_warning, status: p.status, verified_on: p.verified_on,
+      role: p.role || '', event: p.event, events: p.events || (p.event ? [p.event] : []),
+      sections: { what_happened: p.summary || '', who_was_affected: (p.story || []).join(' ') }, sources: p.sources || [] };
+  }
   function load() {
     if (ready) return ready;
     var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-    ready = Promise.all([get('data/events.json'), get('data/good.json'), get('data/current-patches.json'), get('data/places.json'), get('data/theia-aliases.json')]).then(function (res) {
-      if (res[4] && res[4].aliases) Object.keys(res[4].aliases).forEach(function (k) { userAliases.push([norm(k), norm(res[4].aliases[k])]); });
-      var all = (res[0] || []).slice(), seen = {};
-      all.forEach(function (e) { seen[e.id] = 1; });
-      var good = res[1] && (Array.isArray(res[1]) ? res[1] : res[1].events || []);
-      (good || []).forEach(function (e) { if (!seen[e.id]) { if (!e.kind) e.kind = 'positive'; all.push(e); seen[e.id] = 1; } });
-      var patches = (res[2] && (res[2].patches || res[2])) || {};
-      all.forEach(function (e) {
-        var p = patches[e.id]; if (!p || typeof p !== 'object') return;
-        if (p.current) e.current = p.current;
-        if (p.court) e.court = p.court;
-        if (p.sources_add) { e.sources = e.sources || []; p.sources_add.forEach(function (s) { if (!e.sources.some(function (x) { return x.id === s.id; })) e.sources.push(s); }); }
+    // The prebuilt index (scripts/build_theia_index.py) is one small file; the full data files are the fallback.
+    ready = get('data/theia-index.json').then(function (ix) {
+      if (ix && ix.events) {
+        Object.keys(ix.aliases || {}).forEach(function (k) { userAliases.push([norm(k), norm(ix.aliases[k])]); });
+        usStates = ix.states || [];
+        build(ix.events.concat((ix.people || []).map(personDoc)));
+        return;
+      }
+      return Promise.all([get('data/events.json'), get('data/good.json'), get('data/current-patches.json'), get('data/places.json'), get('data/theia-aliases.json'), get('data/people.json')]).then(function (res) {
+        if (res[4] && res[4].aliases) Object.keys(res[4].aliases).forEach(function (k) { userAliases.push([norm(k), norm(res[4].aliases[k])]); });
+        var all = (res[0] || []).slice(), seen = {};
+        all.forEach(function (e) { seen[e.id] = 1; });
+        var good = res[1] && (Array.isArray(res[1]) ? res[1] : res[1].events || []);
+        (good || []).forEach(function (e) { if (!seen[e.id]) { if (!e.kind) e.kind = 'positive'; all.push(e); seen[e.id] = 1; } });
+        var patches = (res[2] && (res[2].patches || res[2])) || {};
+        all.forEach(function (e) {
+          var p = patches[e.id]; if (!p || typeof p !== 'object') return;
+          if (p.current) e.current = p.current;
+          if (p.court) e.court = p.court;
+          if (p.sources_add) { e.sources = e.sources || []; p.sources_add.forEach(function (s) { if (!e.sources.some(function (x) { return x.id === s.id; })) e.sources.push(s); }); }
+        });
+        usStates = res[3] && res[3].states ? Object.keys(res[3].states) : [];
+        all = all.filter(function (e) { return e && e.id && e.title && e.type; });
+        build(all.concat(((res[5] && res[5].people) || []).filter(function (p) { return p.id && p.name; }).map(personDoc)));
       });
-      usStates = res[3] && res[3].states ? Object.keys(res[3].states) : [];
-      build(all.filter(function (e) { return e && e.id && e.title && e.type; }));
     });
     return ready;
   }
@@ -148,17 +194,19 @@
       var s = e.sections || {};
       var said = (s.what_those_responsible_said || []).map(function (q) { return (q.speaker || '') + ' ' + (q.quote || ''); }).join(' ');
       var disp = (s.what_is_disputed || []).map(function (d) { return (d.question || '') + ' ' + (d.positions || []).map(function (p) { return p.view; }).join(' '); }).join(' ');
-      var theory = e.theory ? [e.theory.claim, e.theory.what_is_supported, e.theory.what_is_not_supported].join(' ') : '';
+      var tx = function (v) { return Array.isArray(v) ? v.map(function (x) { return typeof x === 'string' ? x : (x && x.text) || ''; }).join(' ') : (v || ''); };
+      var theory = e.theory ? [e.theory.claim, tx(e.theory.what_is_supported), tx(e.theory.what_is_not_supported)].join(' ') : '';
       var raw = {
         title: e.title,
         place: [e.location && e.location.name, e.location && e.location.country].join(' '),
-        who: (e.responsible || []).map(function (r) { return r.party + ' ' + (r.unit || ''); }).join(' '),
+        who: (e.responsible || []).map(function (r) { return r.party + ' ' + (r.unit || ''); }).join(' ') + (e.role ? ' ' + e.role : ''),
         types: typesOf(e).map(function (t) { return (TYPE_LABELS[t] || t) + ' ' + t.replace(/-/g, ' '); }).join(' '),
-        body: [s.what_happened, s.who_was_affected, s.what_the_records_show, said, disp, theory, (e.timeline || []).map(function (t) { return t.text || t.event || ''; }).join(' ')].join(' ')
+        body: uncite([s.what_happened, s.who_was_affected, s.what_the_records_show, said, disp, theory, (e.timeline || []).map(function (t) { return t.text || t.event || ''; }).join(' ')].join(' '))
       };
       var d = { e: e, tf: {}, len: {} };
       var seenTerm = {};
       Object.keys(FIELDS).forEach(function (f) {
+        norm(raw[f]).split(' ').forEach(function (w) { var st = stem(w); if (w && (!surface[st] || w.length < surface[st].length)) surface[st] = w; });
         var ts = tokens(raw[f]); var tf = {};
         ts.forEach(function (t) { tf[t] = (tf[t] || 0) + 1; seenTerm[t] = 1; });
         d.tf[f] = tf; d.len[f] = ts.length; sums[f] += ts.length;
@@ -179,16 +227,25 @@
     Object.keys(TYPE_WORDS).forEach(function (t) { TYPE_WORDS[t].forEach(function (w) { keys[norm(w)] = { kind: 'type', value: t }; }); });
     Object.keys(entityIndex).forEach(function (k) { if (k.length > 1) keys[k] = { kind: 'entity', value: entityIndex[k] }; });
     usStates.forEach(function (s) { keys[norm(s)] = { kind: 'usstate', value: s }; });
+    Object.keys(REGION_WORDS).forEach(function (w) { keys[w] = { kind: 'region', value: REGION_WORDS[w] }; });
     phraseKeys = Object.keys(keys).sort(function (a, b) { return b.split(' ').length - a.split(' ').length || b.length - a.length; })
       .map(function (k) { return { key: k, info: keys[k] }; });
   }
 
   /* ---------- Understanding the question ---------- */
   function parse(q) {
-    var p = { raw: q, terms: [], types: [], entities: [], usstate: '', from: null, to: null, sort: '', theories: false, onlyDisproven: false,
+    var p = { raw: q, terms: [], types: [], entities: [], regions: [], usrole: '', usstate: '', from: null, to: null, sort: '', theories: false, onlyDisproven: false,
       good: false, now: false, count: false, disputed: false, understood: [] };
     var s = ' ' + expandAliases(norm(q)) + ' ';
     var take = function (re, fn) { s = s.replace(re, function () { fn.apply(null, arguments); return ' '; }); };
+    var thisYear = new Date().getFullYear();
+
+    // Relative dates: "last 20 years", "past decade", "this century".
+    take(/ (?:in )?(?:the )?(?:last|past) (\d{1,3}) years?(?= )/g, function (m, n) { p.from = thisYear - +n; });
+    take(/ (?:in )?(?:the )?(?:last|past) (decade|century)(?= )/g, function (m, u) { p.from = thisYear - (u === 'decade' ? 10 : 100); });
+    take(/ (?:in )?this (decade|century)(?= )/g, function (m, u) { p.from = u === 'decade' ? thisYear - thisYear % 10 : thisYear - thisYear % 100; });
+    // The U.S. relationship lens (app.js #us=<bucket>).
+    US_ROLE_WORDS.forEach(function (r) { take(r[0], function () { p.usrole = r[1]; }); });
 
     take(/ between (\d{3,4}) (?:and|to) (\d{3,4})(?= )/g, function (m, a, b) { p.from = +a; p.to = +b; });
     take(/ from (\d{3,4}) (?:to|until|through) (\d{3,4})(?= )/g, function (m, a, b) { p.from = +a; p.to = +b; });
@@ -221,6 +278,7 @@
       padded = padded.split(needle).join(' ');
       if (k.info.kind === 'type') { if (p.types.indexOf(k.info.value) === -1) p.types.push(k.info.value); }
       else if (k.info.kind === 'usstate') p.usstate = k.info.value;
+      else if (k.info.kind === 'region') k.info.value.forEach(function (r) { if (p.regions.indexOf(r) === -1) p.regions.push(r); });
       else if (p.entities.indexOf(k.info.value) === -1) p.entities.push(k.info.value);
     });
     if (p.types.indexOf('covert-intervention') !== -1 || /\bcia\b/.test(norm(q))) { /* CIA stays a search word too */ }
@@ -240,17 +298,19 @@
   }
   // Typo tolerance: an unknown word matches index words one edit away (two for long words).
   function editDistance(a, b, max) {
+    // Levenshtein plus swapped neighbours ("massacer" is one edit from "massacre").
     if (Math.abs(a.length - b.length) > max) return max + 1;
-    var prev = [], cur, i, j;
+    var prev2 = null, prev = [], cur, i, j;
     for (j = 0; j <= b.length; j++) prev[j] = j;
     for (i = 1; i <= a.length; i++) {
       cur = [i]; var rowMin = i;
       for (j = 1; j <= b.length; j++) {
         cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
         if (cur[j] < rowMin) rowMin = cur[j];
       }
       if (rowMin > max) return max + 1;
-      prev = cur;
+      prev2 = prev; prev = cur;
     }
     return prev[b.length];
   }
@@ -265,7 +325,7 @@
         hits.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
         fuzzCache[t] = hits.slice(0, 3).map(function (h) { return h[2]; });
       }
-      if (fuzzCache[t].length) { out = out.concat(fuzzCache[t]); if (p) p.fixed = (p.fixed || []).concat([fuzzCache[t][0]]); }
+      if (fuzzCache[t].length) { out = out.concat(fuzzCache[t]); if (p) { p.fixed = (p.fixed || []).concat([fuzzCache[t][0]]); p.fixedPairs = (p.fixedPairs || []).concat([[t, fuzzCache[t][0]]]); } }
       else out.push(t);
     });
     return out;
@@ -302,10 +362,15 @@
   }
   function search(p, live) {
     var terms = fuzzTerms(live ? prefixTerms(p.terms) : p.terms, live ? null : p);
-    var hasFilters = p.types.length || p.entities.length || p.usstate || p.from != null || p.to != null || p.now || p.good || p.theories || p.disputed;
+    var hasFilters = p.types.length || p.entities.length || p.regions.length || p.usrole || p.usstate || p.from != null || p.to != null || p.now || p.good || p.theories || p.disputed;
+    var regionOf = window.OurAtrocities && window.OurAtrocities.region;
     var out = [];
     docs.forEach(function (d) {
       var e = d.e;
+      // Personal stories match by name and text only; filters are about events.
+      if (isPerson(e) && (hasFilters || !terms.length)) return;
+      if (p.usrole && (!e.us_role || e.us_role.bucket !== p.usrole)) return;
+      if (p.regions.length && regionOf && e.location && p.regions.indexOf(regionOf(e)) === -1) return;
       if (p.types.length && !typesOf(e).some(function (t) { return p.types.indexOf(t) !== -1; })) return;
       if (p.entities.length && !p.entities.every(function (n) { return entityMatch(e, n); })) return;
       if (p.usstate && (e.location.country !== 'United States' || norm(e.location.name).indexOf(norm(p.usstate)) === -1)) return;
@@ -327,6 +392,10 @@
       var qn = norm(p.raw);
       if (qn.length > 3 && d.titleNorm.indexOf(qn) !== -1) score += 25;
       if (terms.length && terms.every(function (t) { return d.tf.title[t]; })) score += 8;
+      // The whole question names the place ("Jekyll Island").
+      if (qn.length > 5 && norm(e.location && e.location.name).indexOf(qn) !== -1) score += 12;
+      // On a plain name search, the event itself leads and its apology or settlement follows as a connection.
+      if (isGood(e) && !p.good && terms.length) score *= 0.85;
       out.push({ e: e, score: score });
     });
     if (!hasFilters && !terms.length) return [];
@@ -354,9 +423,15 @@
 
   // If a word Theia read as a filter (like "Japanese" or "war") rules everything out, read it as a plain search word instead.
   function answer(q) {
+    // "My Lai vs Haditha", "compare Tulsa and Rosewood": answer each side, then show them together.
+    var cm = String(q).match(/^\s*(?:compare\s+)?(.+?)\s+(?:vs\.?|versus|compared (?:to|with))\s+(.+?)\s*\??$/i) || String(q).match(/^\s*compare\s+(.+?)\s+(?:and|with|to)\s+(.+?)\s*\??$/i);
+    if (cm) {
+      var a = answer(cm[1]), b = answer(cm[2]);
+      if (a.r.length && b.r.length && a.r[0].e !== b.r[0].e) return { p: a.p, r: a.r, compare: [a, b] };
+    }
     var p = parse(q), r = search(p, false);
-    if (!r.length && (p.types.length || p.entities.length || p.usstate)) {
-      var steps = [function (x) { x.entities = []; x.usstate = ''; }, function (x) { x.types = []; }];
+    if (!r.length && (p.types.length || p.entities.length || p.regions.length || p.usstate)) {
+      var steps = [function (x) { x.entities = []; x.regions = []; x.usstate = ''; }, function (x) { x.types = []; }];
       var loose = parse(q);
       for (var i = 0; i < steps.length && !r.length; i++) {
         steps[i](loose);
@@ -369,21 +444,42 @@
   }
 
   /* ---------- Writing the answer ---------- */
-  function bestSentence(e, terms) {
-    var s = e.sections || {};
-    var pool = [];
-    ['what_happened', 'what_the_records_show', 'who_was_affected'].forEach(function (k) { sentences(s[k]).forEach(function (t) { pool.push(t.trim()); }); });
-    if (e.theory && e.theory.what_is_not_supported) sentences(e.theory.what_is_not_supported).forEach(function (t) { pool.push(t.trim()); });
-    if (!pool.length) return '';
-    if (!terms.length) return pool[0];
-    var best = pool[0], bestScore = 0;
-    pool.forEach(function (sent, i) {
-      var ts = tokens(sent), sc = 0;
-      terms.forEach(function (t) { if (ts.indexOf(t) !== -1) sc += 1; });
-      sc -= i * 0.01;
-      if (sc > bestScore) { bestScore = sc; best = sent; }
+  var SECTION_LABELS = [['what_happened', 'What happened'], ['what_the_records_show', 'What the records show'], ['who_was_affected', 'Who was affected']];
+  // The 2 or 3 sentences that best match the question, labelled by the section they come from, in reading order.
+  function topSentences(e, terms, n) {
+    var s = e.sections || {}, pool = [];
+    var labels = isPerson(e) ? [['what_happened', 'Their story'], ['who_was_affected', 'Their story']] : SECTION_LABELS;
+    labels.forEach(function (l, li) { sentences(s[l[0]]).forEach(function (t, i) { pool.push({ label: l[1], text: t.trim(), order: li * 1000 + i }); }); });
+    if (e.theory && typeof e.theory.what_is_not_supported === 'string') sentences(e.theory.what_is_not_supported).forEach(function (t, i) { pool.push({ label: 'What the record does not support', text: t.trim(), order: 5000 + i }); });
+    pool = pool.filter(function (x) { return uncite(x.text).length > 20; });
+    if (!pool.length) return [];
+    pool.forEach(function (x) {
+      var ts = tokens(uncite(x.text)), sc = 0;
+      (terms || []).forEach(function (t) { if (ts.indexOf(t) !== -1) sc += 1; });
+      x.score = sc - x.order * 0.0001;
     });
-    return best;
+    // Open with the story's first sentence for context, then the sentences that best match the question.
+    var picked = [pool[0]];
+    if (terms && terms.length) pool.slice(1).sort(function (a, b) { return b.score - a.score; }).forEach(function (x) { if (picked.length < n && x.score > 0) picked.push(x); });
+    if (picked.length < 2 && pool[1]) picked.push(pool[1]);
+    return picked.sort(function (a, b) { return a.order - b.order; });
+  }
+  // Escaped text with "[s3]" turned into a numbered link to that source.
+  function citedHtml(e, text, terms) {
+    var srcs = {}; (e.sources || []).forEach(function (x) { srcs[x.id] = x; });
+    var h = highlight(esc(text), terms);
+    return h.replace(/\s*\[(s\d+)\]/g, function (m, id) {
+      var x = srcs[id]; if (!x || !x.url) return '';
+      return '<a class="theia-cite" href="' + esc(x.url) + '" target="_blank" rel="noopener" title="' + esc(x.title || x.publisher || '') + '">' + esc(id.slice(1)) + '</a>';
+    });
+  }
+  function answerLines(e, p) {
+    var terms = p.terms.concat(p.fixed || []), last = '';
+    return topSentences(e, p.terms, 3).map(function (x) {
+      var lab = x.label === last ? '' : '<span class="theia-label">' + esc(x.label) + '</span>';
+      last = x.label;
+      return '<p class="theia-answer">' + lab + citedHtml(e, x.text, terms) + '</p>';
+    }).join('');
   }
   function sourcesHtml(e, max) {
     var src = (e.sources || []).filter(function (s) { return s.url; }).slice().sort(function (a, b) { return (a.tier || 9) - (b.tier || 9); }).slice(0, max);
@@ -394,16 +490,30 @@
     }).join('') + '</ol>';
   }
   function chip(e) {
+    if (isPerson(e)) return '<span class="theia-chip person">Personal story</span>';
     var ev = e.evidence_strength;
     return '<span class="theia-chip ev-' + esc(ev) + '" title="How strong the evidence is">' + esc(EVIDENCE_LABELS[ev] || ev) + '</span>' +
       (isGood(e) ? '<span class="theia-chip good">The good</span>' : '') +
       (isNow(e) ? '<span class="theia-chip now">Now</span>' : '');
   }
   function meta(e) {
+    if (isPerson(e)) return esc([e.role, e.date && e.date.display].filter(Boolean).join(' · '));
     var bits = [e.date && e.date.display, e.location && e.location.name].filter(Boolean);
     var k = killedText(e);
     if (k && !isGood(e)) bits.push(k + ' killed');
     return esc(bits.join(' · '));
+  }
+  function openAttr(e) { return isPerson(e) ? 'data-person="' + esc(e.personId) + '"' : 'data-open="' + esc(e.id) + '"'; }
+  // Entries the record ties to this one: its related list, what it responds to, the good that responds to it, and personal stories.
+  function connections(e) {
+    var out = [], seen = {}; seen[e.id] = 1;
+    var add = function (x) { if (x && !seen[x.id]) { seen[x.id] = 1; out.push(x); } };
+    if (isPerson(e)) { (e.events || []).forEach(function (id) { add(byId[id]); }); return out; }
+    events.forEach(function (x) { if (isGood(x) && (x.responds_to || []).indexOf(e.id) !== -1) add(x); });
+    (e.responds_to || []).forEach(function (id) { add(byId[id]); });
+    events.forEach(function (x) { if (isPerson(x) && (x.events || []).indexOf(e.id) !== -1) add(x); });
+    (e.related || []).forEach(function (id) { add(byId[id]); });
+    return out;
   }
   function featureHtml(e, p) {
     var s = e.sections || {};
@@ -412,25 +522,39 @@
     h += '<p class="theia-meta">' + meta(e) + '</p>';
     if (e.content_warning) h += '<p class="theia-cw">Content warning: describes killing and abuse.</p>';
     if (isTheory(e)) h += '<p class="theia-theory">This is a theory checked against the record, not a documented event. ' + (e.evidence_strength === 'disproven' ? 'The record contradicts it.' : 'The record does not support it.') + '</p>';
-    h += '<p class="theia-answer">' + highlight(esc(bestSentence(e, p.terms)), p.terms.concat(p.fixed || [])) + '</p>';
+    h += answerLines(e, p);
     var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote; })[0];
     if (said) h += '<blockquote><p>\u201c' + esc(said.quote) + '\u201d</p><footer>' + esc(said.speaker) + (said.date ? ', ' + esc(said.date) : '') + '</footer></blockquote>';
     var disp = (s.what_is_disputed || []).filter(function (d) { return d.question; });
     if (disp.length) h += '<p class="theia-disputed"><b>Still disputed:</b> ' + esc(disp[0].question) + (disp.length > 1 ? ' <small>(and ' + (disp.length - 1) + ' more)</small>' : '') + '</p>';
     h += sourcesHtml(e, 3);
-    h += '<div class="theia-actions"><button type="button" class="primary" data-open="' + esc(e.id) + '">Read the full story</button>' +
-      '<a href="events/' + encodeURIComponent(e.id) + '.html">Text page</a></div>';
+    var con = connections(e).slice(0, 4);
+    if (con.length) h += '<h4 class="theia-more">' + (isPerson(e) ? 'The event' : 'Connected on the record') + '</h4><ul class="theia-list">' + con.map(rowHtml).join('') + '</ul>';
+    h += '<div class="theia-actions"><button type="button" class="primary" ' + openAttr(e) + '>' + (isPerson(e) ? 'Read their story' : 'Read the full story') + '</button>' +
+      (isPerson(e) ? '<a href="people/' + encodeURIComponent(e.personId) + '.html">Text page</a>' : '<a href="events/' + encodeURIComponent(e.id) + '.html">Text page</a>') + '</div>';
     return h + '</article>';
   }
   function rowHtml(e) {
-    return '<li><button type="button" data-open="' + esc(e.id) + '"><span class="theia-row-title">' + esc(e.title) + '</span>' + chip(e) +
+    return '<li><button type="button" ' + openAttr(e) + '><span class="theia-row-title">' + esc(e.title) + '</span>' + chip(e) +
       '<span class="theia-meta">' + meta(e) + '</span></button></li>';
+  }
+  // Results grouped the way the site is: events, theories checked against the record, personal stories, the good.
+  var GROUPS = [['Events', function (e) { return !isGood(e) && !isPerson(e) && !isTheory(e); }], ['Theories checked', isTheory], ['Personal stories', isPerson], ['The good', isGood]];
+  function groupedHtml(list, max) {
+    var shown = list.slice(0, max), h = '';
+    GROUPS.forEach(function (g) {
+      var rows = shown.filter(function (e) { return g[1](e); });
+      if (rows.length) h += '<h4 class="theia-more">' + esc(g[0]) + ' <small>' + rows.length + '</small></h4><ul class="theia-list">' + rows.map(rowHtml).join('') + '</ul>';
+    });
+    return h;
   }
   function describe(p) {
     var parts = [];
     if (p.theories) parts.push(p.onlyDisproven ? 'disproven theories' : 'theories checked against the record');
     if (p.types.length) parts.push(p.types.map(function (t) { return PLURAL[t] || (TYPE_LABELS[t] || t).toLowerCase(); }).join(' or '));
+    if (p.usrole) parts.push(US_ROLE_TEXT[p.usrole]);
     if (p.entities.length) parts.push('involving ' + p.entities.map(function (x) { return /^(United|Soviet|Democratic|Islamic|Ottoman|Philippines|Netherlands)/.test(x) ? 'the ' + x : x; }).join(' and '));
+    if (p.regions.length) parts.push('in ' + p.regions.join(' or '));
     if (p.usstate) parts.push('in ' + p.usstate);
     if (p.from != null && p.to != null) parts.push(p.from === p.to ? 'in ' + p.from : 'from ' + p.from + ' to ' + p.to);
     else if (p.from != null) parts.push('since ' + p.from);
@@ -440,6 +564,14 @@
     if (p.good) parts.push('from "The good"');
     if (p.terms.length) return 'for \u201c' + esc(p.raw) + '\u201d';
     return parts.length ? 'on ' + parts.join(', ') : '';
+  }
+  var US_ROLE_TEXT = { perpetrated: 'perpetrated by the U.S.', backed: 'U.S.-backed or complicit', response: 'with a U.S. witness, relief or response role', none: 'with little or no U.S. role' };
+  function footHtml() {
+    var list = events.filter(function (e) { return !isPerson(e); });
+    var done = list.filter(function (e) { return e.verified_on; }).length;
+    return '<p class="theia-note theia-foot">Theia answers only from this site\u2019s sourced entries and keeps each entry\u2019s evidence label. ' +
+      fmt(done) + ' of ' + fmt(list.length) + ' entries have had every source opened and checked; the rest are marked as in review. ' +
+      '<a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">How evidence is judged</a></p>';
   }
   function answerHtml(p, results) {
     if (!results.length) {
@@ -451,6 +583,10 @@
     var top = results[0].e, n = results.length;
     var single = p.terms.length && (n === 1 || results[0].score > results[1].score * 1.8);
     var h = '';
+    // Two close matches: let the reader pick instead of guessing.
+    if (p.terms.length && n > 1 && n <= 6 && !p.sort && results[1].score >= results[0].score * 0.8 && connections(top).indexOf(results[1].e) === -1) {
+      h += '<p class="theia-didyou">Did you mean ' + results.slice(0, 2).map(function (r) { return '<button type="button" class="link" ' + openAttr(r.e) + '>' + esc(r.e.title) + '</button>'; }).join(' or ') + '?</p>';
+    }
     if (p.count && single) {
       var k = killedText(top);
       h += '<p class="theia-lead">' + (k ? '<b>' + esc(k) + '</b> people were killed in ' + (/^the /i.test(top.title) ? '' : 'the ') + esc(top.title) + ', according to the sources on this entry.' : 'This entry gives no death toll for ' + esc(top.title) + '.') + '</p>';
@@ -469,21 +605,42 @@
     }
     h += featureHtml(top, p);
     if (n > 1) {
-      h += '<h4 class="theia-more">' + (single ? 'Related entries' : 'More entries') + '</h4><ul class="theia-list">' +
-        results.slice(1, 12).map(function (r) { return rowHtml(r.e); }).join('') + '</ul>';
-      if (n > 12) h += '<p class="theia-note">' + (n - 12) + ' more. Show them all on the globe to browse.</p>';
+      var shownIds = {}; connections(top).slice(0, 4).forEach(function (x) { shownIds[x.id] = 1; });
+      var rest = results.slice(1).map(function (r) { return r.e; }).filter(function (e) { return !shownIds[e.id]; });
+      h += groupedHtml(rest, 12);
+      if (rest.length > 12) h += '<p class="theia-note">' + (rest.length - 12) + ' more. Show them all on the globe to browse.</p>';
     }
     var hash = mapHash(p);
     if (hash) h += '<div class="theia-actions"><button type="button" data-hash="' + esc(hash) + '">Show ' + (p.terms.length ? 'this filter' : 'these') + ' on the globe</button></div>';
-    h += '<p class="theia-note theia-foot">Theia answers only from this site\u2019s sourced entries and keeps each entry\u2019s evidence label. Every entry is still under review. <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">How evidence is judged</a></p>';
-    return h;
+    return h + footHtml();
+  }
+  // "My Lai vs Haditha": the two entries side by side.
+  function compareHtml(a, b) {
+    var col = function (x) {
+      var e = x.r[0].e, ur = e.us_role && US_ROLE_TEXT[e.us_role.bucket];
+      var who = parties(e).slice(0, 3).join(', ');
+      return '<article class="theia-feature theia-col"><div class="theia-feature-head"><h3>' + esc(e.title) + '</h3>' + chip(e) + '</div>' +
+        '<dl class="theia-facts">' +
+        (e.date && e.date.display ? '<dt>When</dt><dd>' + esc(e.date.display) + '</dd>' : '') +
+        (e.location && e.location.name ? '<dt>Where</dt><dd>' + esc(e.location.name) + '</dd>' : '') +
+        (killedText(e) && !isGood(e) ? '<dt>Killed</dt><dd>' + esc(killedText(e)) + '</dd>' : '') +
+        (who ? '<dt>Responsible</dt><dd>' + esc(who) + '</dd>' : '') +
+        (ur ? '<dt>U.S. role</dt><dd>' + esc(ur.charAt(0).toUpperCase() + ur.slice(1)) + '</dd>' : '') +
+        '<dt>Sources</dt><dd>' + (e.sources || []).length + ', ' + (e.sources || []).filter(function (s) { return s.tier === 1; }).length + ' primary</dd></dl>' +
+        answerLines(e, { terms: x.p.terms, fixed: x.p.fixed }).replace(/^([\s\S]*?<\/p>)[\s\S]*$/, '$1') +
+        '<div class="theia-actions"><button type="button" class="primary" ' + openAttr(e) + '>Read the full story</button></div></article>';
+    };
+    return '<p class="theia-lead">Side by side: <b>' + esc(a.r[0].e.title) + '</b> and <b>' + esc(b.r[0].e.title) + '</b>.</p>' +
+      '<div class="theia-compare">' + col(a) + col(b) + '</div>' + footHtml();
   }
   function mapHash(p) {
     var q = new URLSearchParams();
     if (p.types.length) q.set('type', p.types.join(','));
-    if (p.from != null) q.set('from', p.from);
+    if (p.from != null) q.set('from', p.from); else if (p.to != null) q.set('from', 'all');
     if (p.to != null) q.set('to', p.to);
     if (p.usstate) q.set('state', p.usstate);
+    if (p.usrole) q.set('us', p.usrole);
+    if (p.regions.length === 1) q.set('region', p.regions[0]);
     var ent = p.entities[0];
     if (ent) {
       var isParty = events.some(function (e) { return parties(e).indexOf(ent) !== -1; });
@@ -499,48 +656,90 @@
     return '<p class="theia-note">' + esc(label) + '</p><div class="theia-examples">' +
       EXAMPLES.map(function (x) { return '<button type="button" data-ask="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
   }
+  // Recent searches stay in this browser only (localStorage), never sent anywhere.
+  var RECENT_KEY = 'theia-recent';
+  function recent() { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').filter(function (x) { return typeof x === 'string'; }); } catch (e) { return []; } }
+  function remember(q) {
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify([q].concat(recent().filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); })).slice(0, 6))); } catch (e) { /* private mode */ }
+  }
   function introHtml() {
+    var r = recent();
     return '<p class="theia-lead">Ask me about anything on the map.</p>' +
       '<p class="theia-note">I am Theia, named for the Titaness of sight and light. I answer only from this site\u2019s documented entries, I show each one\u2019s evidence label, and I link the records so you can check for yourself.</p>' +
+      (r.length ? '<p class="theia-note">Your recent searches <button type="button" class="link theia-clear" data-clear-recent>Clear</button></p><div class="theia-examples theia-recent">' +
+        r.map(function (x) { return '<button type="button" data-ask="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '') +
       examplesHtml('For example');
   }
 
   /* ---------- Interface ---------- */
-  var box, input, panel, live, timer;
-  function openPanel() { panel.hidden = false; document.body.classList.add('theia-open'); box.classList.add('open'); input.setAttribute('aria-expanded', 'true'); }
-  function closePanel() { panel.hidden = true; document.body.classList.remove('theia-open'); box.classList.remove('open'); input.setAttribute('aria-expanded', 'false'); if (window.innerWidth <= 1100 && !input.value) box.classList.remove('expanded'); }
+  var box, input, panel, live, timer, scrim, asked = '';
+  function openPanel() {
+    panel.hidden = false; if (scrim) scrim.hidden = false;
+    document.body.classList.add('theia-open'); box.classList.add('open'); input.setAttribute('aria-expanded', 'true');
+  }
+  function closePanel() {
+    panel.hidden = true; if (scrim) scrim.hidden = true;
+    document.body.classList.remove('theia-open'); box.classList.remove('open'); input.setAttribute('aria-expanded', 'false');
+    if (window.innerWidth <= 1100 && !input.value) box.classList.remove('expanded');
+  }
+  // The reader's own words with each corrected typo swapped in, for the "Showing results for" notice.
+  function correctedQuery(p) {
+    var fixes = {}; (p.fixedPairs || []).forEach(function (f) { fixes[f[0]] = f[1]; });
+    return String(p.raw).split(/(\s+)/).map(function (w) { var k = stem(norm(w)); return fixes[k] ? surface[fixes[k]] || fixes[k] : w; }).join('');
+  }
   function ask(q) {
     q = String(q || '').trim();
     input.value = q;
     openPanel();
+    clearTimeout(timer); asked = q;
     if (!q) { live.innerHTML = introHtml(); return; }
+    remember(q);
     live.innerHTML = '<p class="theia-note">Looking\u2026</p>';
     load().then(function () {
       var a = answer(q);
-      live.innerHTML = (a.p.fixed && a.p.fixed.length && a.r.length ? '<p class="theia-note">Showing results for \u201c' + esc(a.p.fixed.join(' ')) + '\u201d</p>' : '') + answerHtml(a.p, a.r);
+      if (a.compare) { live.innerHTML = compareHtml(a.compare[0], a.compare[1]); live.scrollTop = 0; return; }
+      var note = a.p.fixedPairs && a.p.fixedPairs.length && a.r.length ?
+        '<p class="theia-fixed">Showing results for <b>' + esc(correctedQuery(a.p)) + '</b>. No match for \u201c' + esc(q) + '\u201d as typed.</p>' : '';
+      live.innerHTML = note + answerHtml(a.p, a.r);
       live.scrollTop = 0;
     }).catch(function () { live.innerHTML = '<p class="theia-note">I could not load the entries. Please reload the page.</p>'; });
   }
   function suggest() {
     var q = input.value.trim();
-    if (!q) { live.innerHTML = introHtml(); return; }
+    if (!q) { asked = ''; live.innerHTML = introHtml(); return; }
+    if (q === asked) return;
     load().then(function () {
-      var p = parse(q), r = search(p, true).slice(0, 6);
-      if (input.value.trim() !== q) return;
-      live.innerHTML = '<p class="theia-note">Press Enter to ask Theia, or pick an entry.</p>' +
-        (r.length ? '<ul class="theia-list">' + r.map(function (x) { return rowHtml(x.e); }).join('') + '</ul>' : '');
+      var p = parse(q), r = search(p, true).slice(0, 8).map(function (x) { return x.e; });
+      // Skip if the reader kept typing or already pressed Enter on this question.
+      if (input.value.trim() !== q || q === asked) return;
+      live.innerHTML = '<p class="theia-note">Press Enter to ask Theia, or pick an entry.</p>' + groupedHtml(r, 8);
     });
+  }
+  function openEntry(t) {
+    if (t.hasAttribute('data-person')) {
+      location.hash = new URLSearchParams({ person: t.getAttribute('data-person') }).toString();
+      closePanel(); return;
+    }
+    var id = t.getAttribute('data-open'), e = byId[id];
+    var params = new URLSearchParams(), sec = e ? sectionOf(e) : '';
+    if (sec) params.set('section', sec);
+    params.set('event', id);
+    location.hash = params.toString();
+    closePanel();
   }
   function setup() {
     box = $('theia'); input = $('theia-q'); panel = $('theia-panel'); live = $('theia-answer');
     if (!box || !input) return;
+    // A soft scrim behind the open panel, like a command palette. Clicking it closes Theia.
+    scrim = document.createElement('div'); scrim.className = 'theia-scrim'; scrim.hidden = true; scrim.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(scrim);
     $('theia-form').addEventListener('submit', function (ev) { ev.preventDefault(); ask(input.value); });
     input.addEventListener('focus', function () { load(); if (panel.hidden) { openPanel(); if (!input.value.trim()) live.innerHTML = introHtml(); } });
-    input.addEventListener('input', function () { clearTimeout(timer); openPanel(); timer = setTimeout(suggest, 120); });
+    input.addEventListener('input', function () { clearTimeout(timer); asked = ''; openPanel(); timer = setTimeout(suggest, 120); });
     $('theia-toggle').addEventListener('click', function () { box.classList.add('expanded'); input.focus(); });
     $('theia-close').addEventListener('click', function () { closePanel(); input.blur(); });
     // Arrow keys move between results; Enter opens the focused one.
-    var items = function () { return Array.prototype.slice.call(panel.querySelectorAll('button[data-open], button[data-ask]')); };
+    var items = function () { return Array.prototype.slice.call(panel.querySelectorAll('button[data-open], button[data-person], button[data-ask]')); };
     input.addEventListener('keydown', function (ev) {
       if (ev.key === 'ArrowDown') { var l = items(); if (l.length) { ev.preventDefault(); openPanel(); l[0].focus(); } }
     });
@@ -549,20 +748,15 @@
       var l = items(), i = l.indexOf(document.activeElement); if (i === -1) return;
       ev.preventDefault();
       if (ev.key === 'ArrowUp' && i === 0) { input.focus(); return; }
-      l[Math.max(0, Math.min(l.length - 1, i + (ev.key === 'ArrowDown' ? 1 : -1)))].focus();
+      var next = l[Math.max(0, Math.min(l.length - 1, i + (ev.key === 'ArrowDown' ? 1 : -1)))];
+      next.focus(); next.scrollIntoView({ block: 'nearest' });
     });
     panel.addEventListener('click', function (ev) {
-      var t = ev.target.closest('[data-open],[data-ask],[data-hash]'); if (!t) return;
+      var t = ev.target.closest('[data-open],[data-person],[data-ask],[data-hash],[data-clear-recent]'); if (!t) return;
+      if (t.hasAttribute('data-clear-recent')) { try { localStorage.removeItem(RECENT_KEY); } catch (e) { /* ignore */ } live.innerHTML = introHtml(); input.focus(); return; }
       if (t.hasAttribute('data-ask')) { ask(t.getAttribute('data-ask')); return; }
       if (t.hasAttribute('data-hash')) { location.hash = t.getAttribute('data-hash'); closePanel(); return; }
-      var id = t.getAttribute('data-open'), e = byId[id];
-      var params = new URLSearchParams(location.hash.replace(/^#/, ''));
-      var sec = e && isGood(e) ? 'good' : e && isTheory(e) ? 'covert' : '';
-      params = new URLSearchParams();
-      if (sec) params.set('section', sec);
-      params.set('event', id);
-      location.hash = params.toString();
-      closePanel();
+      openEntry(t);
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && !panel.hidden) { ev.stopPropagation(); closePanel(); input.blur(); }
