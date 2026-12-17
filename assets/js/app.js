@@ -73,8 +73,18 @@
   var DEFAULT_FROM = 1492;
 
   function defaultState() {
-    return { q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
+    return { q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
   }
+
+  // How the United States relates to each event (Joshua, Dec 17: make the US-first lens explicit).
+  var US_ROLES = [
+    ['perpetrated', 'Perpetrated by the U.S.', 'The United States (or colonial powers on what is now U.S. soil) carried it out.'],
+    ['backed', 'U.S.-backed or complicit', 'The United States supported those responsible: coups, funding, arms, training or diplomatic cover.'],
+    ['response', 'U.S. witness, relief or response', 'The United States witnessed, reported, sent relief, responded or formally recognized it.'],
+    ['none', 'Little or no U.S. role', 'Our sources show little or no direct U.S. role.']
+  ];
+  var US_ROLE = {}; US_ROLES.forEach(function (r) { US_ROLE[r[0]] = r; });
+  function usRole(e) { return e.us_role && US_ROLE[e.us_role.bucket] ? e.us_role.bucket : ''; }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -124,6 +134,7 @@
     s.person = p.get('person') || '';
     s.color = p.get('color') === 'party' ? 'party' : 'type';
     s.usstate = p.get('state') || '';
+    s.usrole = US_ROLE[p.get('us')] ? p.get('us') : '';
     s.section = SECTIONS[p.get('section')] ? p.get('section') : '';
     s.covert = s.section === 'covert';
     return s;
@@ -143,6 +154,7 @@
     if (state.person) p.set('person', state.person);
     if (state.color === 'party') p.set('color', 'party');
     if (state.usstate) p.set('state', state.usstate);
+    if (state.usrole) p.set('us', state.usrole);
     if (state.section) p.set('section', state.section);
     var h = p.toString();
     history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
@@ -172,6 +184,7 @@
   }
   function filterRest(e) {
     if (state.usstate && e._state !== state.usstate) return false;
+    if (state.usrole && usRole(e) !== state.usrole) return false;
     if (state.q) {
       var hay = [e.title, e.location && e.location.name, e.location && e.location.country,
         (e.responsible || []).map(function (r) { return r.party + ' ' + (r.unit || ''); }).join(' ')].join(' ').toLowerCase();
@@ -197,6 +210,7 @@
     if (state.party) n++;
     if (state.country) n++;
     if (state.usstate) n++;
+    if (state.usrole) n++;
     if (state.killed) n++;
     if (state.evidence.length) n++;
     return n;
@@ -243,6 +257,8 @@
     $('f-killed-field').hidden = good;
     if (good) state.killed = 0;
     $('f-state-field').hidden = !Object.keys(ss).length;
+    $('f-usrole-field').hidden = good || !pool.some(usRole);
+    if ($('f-usrole-field').hidden) state.usrole = '';
     var cfg = SECTIONS[state.section] || FACTS_CFG;
     $('filters-title').textContent = 'Filter: ' + cfg.eyebrow;
   }
@@ -260,6 +276,7 @@
     $('f-killed').value = String(state.killed);
     $('f-color').value = state.color;
     $('f-state').value = state.usstate;
+    $('f-usrole').value = state.usrole;
     document.body.classList.toggle('covert-mode', state.covert);
     document.body.classList.toggle('good-mode', state.section === 'good');
     document.body.classList.toggle('now-mode', state.section === 'now');
@@ -294,6 +311,7 @@
     $('f-party').addEventListener('change', function () { state.party = this.value; update(); });
     $('f-country').addEventListener('change', function () { state.country = this.value; update(); });
     $('f-state').addEventListener('change', function () { state.usstate = this.value; update(); });
+    $('f-usrole').addEventListener('change', function () { state.usrole = this.value; update(); });
     if (events.some(isGood)) $('toggle-good').hidden = false;
     if (events.some(isNow)) $('toggle-now').hidden = false;
     Array.prototype.forEach.call(document.querySelectorAll('.section-btn'), function (b) {
@@ -545,6 +563,16 @@
     var i = (e.sources || []).findIndex(function (s) { return s.id === sid; });
     return i === -1 ? '' : ' <a href="#src-' + esc(e.id) + '-' + esc(sid) + '" class="ref">[' + (i + 1) + ']</a>';
   }
+  // Turn inline markers like [s3] in a sentence into numbered links to the source list.
+  function cited(e, text) {
+    return esc(text).replace(/\s*\[(s\d+)\]/g, function (m, sid) { return sourceRef(e, sid); });
+  }
+  function usRoleHtml(e) {
+    var b = usRole(e); if (!b) return '';
+    var r = e.us_role, ids = r.source_ids || [];
+    return '<div class="us-role"><span class="tag us-' + b + '">' + esc(US_ROLE[b][1]) + '</span>' +
+      (r.text ? '<p><b>The U.S. role.</b> ' + cited(e, r.text) + ids.map(function (id) { return sourceRef(e, id); }).join('') + '</p>' : '') + '</div>';
+  }
   function amountText(a) {
     if (a == null) return '';
     if (typeof a === 'number') return fmt(a);
@@ -600,15 +628,17 @@
     else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
     if (e.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
 
+    h += usRoleHtml(e);
     h += nowHtml(e);
     ['what_happened', 'who_was_affected', 'what_the_records_show'].forEach(function (k) {
-      if (s[k]) h += '<h3>' + title(k) + '</h3><p>' + esc(s[k]) + '</p>';
+      if (s[k]) h += '<h3>' + title(k) + '</h3><p>' + cited(e, s[k]) + '</p>';
     });
-    var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote; });
+    var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote || q.summary; });
     if (said.length) {
       h += '<h3>' + title('what_those_responsible_said') + '</h3>';
       said.forEach(function (q) {
-        h += '<blockquote>“' + esc(q.quote) + '”<cite>' + esc(q.speaker) + (q.date ? ', ' + esc(q.date) : '') + sourceRef(e, q.source_id) + '</cite></blockquote>';
+        var cite = '<cite>' + esc(q.speaker) + (q.date ? ', ' + esc(q.date) : '') + sourceRef(e, q.source_id) + '</cite>';
+        h += q.quote ? '<blockquote>“' + esc(q.quote) + '”' + cite + '</blockquote>' : '<blockquote class="summary">' + cited(e, q.summary) + cite + '</blockquote>';
       });
     }
     var disp = (s.what_is_disputed || []).filter(function (d) { return d.question; });
@@ -616,7 +646,7 @@
       h += '<h3>' + title('what_is_disputed') + '</h3>';
       disp.forEach(function (d) {
         h += '<p><b>' + esc(d.question) + '</b></p><ul>' + (d.positions || []).map(function (p) {
-          return '<li>' + esc(p.view) + sourceRef(e, p.source_id) + '</li>';
+          return '<li>' + cited(e, p.view) + sourceRef(e, p.source_id) + '</li>';
         }).join('') + '</ul>';
       });
     }
@@ -651,7 +681,7 @@
     var tl = (e.timeline || []).filter(function (t) { return t.event; });
     if (tl.length) {
       h += '<h3>Key dates</h3><ol class="key-dates">' + tl.map(function (t) {
-        return '<li><b>' + esc(t.date) + '</b> ' + esc(t.event) + sourceRef(e, t.source_id) + '</li>';
+        return '<li><b>' + esc(t.date) + '</b> ' + cited(e, t.event) + sourceRef(e, t.source_id) + '</li>';
       }).join('') + '</ol>';
     }
     var qs = (e.questions_to_consider || []).filter(Boolean);
@@ -666,12 +696,16 @@
     if (answers.length) h += '<h3>What this answered</h3>' + linkList(answers);
     var responses = events.filter(function (x) { return (x.responds_to || []).indexOf(e.id) !== -1; }).map(function (x) { return x.id; });
     if (responses.length) h += '<h3>What was done about it</h3>' + linkList(responses);
+    var rel = (e.related || []).filter(function (id) { return id !== e.id && events.some(function (x) { return x.id === id; }); });
+    if (rel.length) h += '<h3>Related events</h3>' + linkList(rel);
     h += learningHtml(e);
     h += '<h3>Check for yourself</h3><ol>' + (e.sources || []).map(function (src) {
       var arch = src.archived_url ? ' · <a href="' + esc(src.archived_url) + '" rel="noopener" target="_blank">archived copy</a>' : '';
       return '<li id="src-' + esc(e.id) + '-' + esc(src.id) + '"><a href="' + esc(src.url) + '" rel="noopener" target="_blank">' + esc(src.title) + '</a>, ' +
         esc(src.publisher) + '. <span class="notes">' + esc(TIER_NAMES[src.tier] || '') + arch + '</span></li>';
     }).join('') + '</ol>';
+    var log = (e.changelog || []).filter(function (c) { return c.change; });
+    if (log.length) h += '<details class="changelog"><summary>Change log (' + log.length + ')</summary><ol>' + log.map(function (c) { return '<li><b>' + esc(c.date) + '</b> ' + esc(c.change) + '</li>'; }).join('') + '</ol></details>';
     h += '<p class="notes">Last checked ' + esc(e.last_checked) + '. <a href="events/' + esc(e.id) + '.html">Permanent page</a> · ' +
       '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
     return h;

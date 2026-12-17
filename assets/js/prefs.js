@@ -48,7 +48,7 @@
     'Current events and cases in court': 'Actualidad y casos en los tribunales',
     'Close filters': 'Cerrar filtros', 'Search': 'Buscar', 'Name, place, unit…': 'Nombre, lugar, unidad…', 'Matching events': 'Eventos que coinciden',
     'Type of event': 'Tipo de evento', 'Years': 'Años', 'From': 'Desde', 'To': 'Hasta', 'Responsible party': 'Responsable', 'Done by': 'Hecho por',
-    'Any': 'Cualquiera', 'Where it happened': 'Dónde ocurrió', 'Anywhere': 'Cualquier lugar', 'U.S. state': 'Estado de EE. UU.',
+    'Any': 'Cualquiera', 'Where it happened': 'Dónde ocurrió', 'Anywhere': 'Cualquier lugar', 'U.S. state': 'Estado de EE. UU.', 'U.S. relationship': 'Relación con EE. UU.', 'Perpetrated by the U.S.': 'Cometido por EE. UU.', 'U.S.-backed or complicit': 'Respaldado por EE. UU. o cómplice', 'U.S. witness, relief or response': 'EE. UU. testigo, ayuda o respuesta', 'Little or no U.S. role': 'Poco o ningún papel de EE. UU.', 'Related events': 'Eventos relacionados',
     'At least this many killed': 'Al menos esta cantidad de muertos', 'Color markers by': 'Colorear marcadores por',
     'Evidence strength': 'Solidez de las pruebas', 'Type': 'Tipo', 'Responsible party (color)': 'Responsable',
     'Reset': 'Restablecer', 'Copy link to this view': 'Copiar enlace a esta vista', 'Link copied': 'Enlace copiado',

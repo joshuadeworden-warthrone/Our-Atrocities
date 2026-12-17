@@ -20,6 +20,18 @@ TYPE_LABELS = {
     "justice-accountability": "Justice and accountability",
 }
 e_ = lambda s: html.escape(str(s if s is not None else ""))
+US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
+            "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
+ERAS = [(-10000, 1491, "Before 1492"), (1492, 1775, "1492 to 1775"), (1776, 1899, "1776 to 1899"), (1900, 1945, "1900 to 1945"),
+        (1946, 1991, "Cold War, 1946 to 1991"), (1992, 2019, "1992 to 2019"), (2020, 9999, "2020 to today")]
+
+def year(ev):
+    m = re.search(r"-?\d{3,4}", str(ev["date"].get("start", "")))
+    return int(m.group(0)) if m else 0
+
+def cited(ev, text):
+    """Escape text and turn inline markers like [s3] into numbered source references."""
+    return re.sub(r"\s*\[(s\d+)\]", lambda m: ref(ev, m.group(1)), e_(text))
 
 def page(title, desc, body, canonical):
     return f"""<!DOCTYPE html>
@@ -53,20 +65,26 @@ def event_page(ev):
          f"<p class='meta'>{e_(ev['date']['display'])} · {e_(ev['location']['name'])}<br>"
          f"Responsible: {e_('; '.join(r['party'] + (' (' + r['unit'] + ')' if r.get('unit') else '') for r in ev.get('responsible', [])))}<br>"
          f"Type: {e_(', '.join(TYPE_LABELS.get(t, t) for t in types))} · Evidence: {e_(ev.get('evidence_strength'))} · Killed: {e_(killed(ev))}</p>"]
+    if ev.get("content_warning"):
+        b.append("<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>")
+    ur = ev.get("us_role") or {}
+    if ur.get("bucket") in US_ROLES:
+        b.append(f"<p><b>U.S. relationship: {e_(US_ROLES[ur['bucket']])}.</b> {cited(ev, ur.get('text', ''))}{''.join(ref(ev, i) for i in ur.get('source_ids', []))}</p>")
     if ev.get("status") != "published":
         b.append("<p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>")
     for key, title in [("what_happened", "What happened"), ("who_was_affected", "Who was affected"), ("what_the_records_show", "What the records show")]:
-        if s.get(key): b.append(f"<h2>{title}</h2><p>{e_(s[key])}</p>")
-    said = [q for q in s.get("what_those_responsible_said", []) if q.get("quote")]
+        if s.get(key): b.append(f"<h2>{title}</h2><p>{cited(ev, s[key])}</p>")
+    said = [q for q in s.get("what_those_responsible_said", []) if q.get("quote") or q.get("summary")]
     if said:
         b.append("<h2>What those responsible said</h2>")
         for q in said:
-            b.append(f"<blockquote>“{e_(q['quote'])}”<br><span class='note'>{e_(q['speaker'])}, {e_(q.get('date'))}{ref(ev, q.get('source_id'))}</span></blockquote>")
+            body_ = f"“{e_(q['quote'])}”" if q.get("quote") else cited(ev, q["summary"])
+            b.append(f"<blockquote>{body_}<br><span class='note'>{e_(q['speaker'])}, {e_(q.get('date'))}{ref(ev, q.get('source_id'))}</span></blockquote>")
     disp = [d for d in s.get("what_is_disputed", []) if d.get("question")]
     if disp:
         b.append("<h2>What is disputed</h2>")
         for d in disp:
-            b.append(f"<p><b>{e_(d['question'])}</b></p><ul>" + "".join(f"<li>{e_(p['view'])}{ref(ev, p.get('source_id'))}</li>" for p in d.get("positions", [])) + "</ul>")
+            b.append(f"<p><b>{e_(d['question'])}</b></p><ul>" + "".join(f"<li>{cited(ev, p['view'])}{ref(ev, p.get('source_id'))}</li>" for p in d.get("positions", [])) + "</ul>")
     strength = ev.get("evidence_strength")
     if strength == "disproven":
         b.insert(2, "<p class='banner'><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim.</p>")
@@ -86,21 +104,35 @@ def event_page(ev):
         b.append("<h2>How it came to light</h2><ol>" + "".join(f"<li><b>{e_(d.get('date'))}</b> {e_(d['what'])}{ref(ev, d.get('source_id'))}</li>" for d in dc) + "</ol>")
     tl = [t for t in ev.get("timeline", []) if t.get("event")]
     if tl:
-        b.append("<h2>Key dates</h2><ol>" + "".join(f"<li><b>{e_(t.get('date'))}</b> {e_(t['event'])}{ref(ev, t.get('source_id'))}</li>" for t in tl) + "</ol>")
+        b.append("<h2>Key dates</h2><ol>" + "".join(f"<li><b>{e_(t.get('date'))}</b> {cited(ev, t['event'])}{ref(ev, t.get('source_id'))}</li>" for t in tl) + "</ol>")
     qs = [q for q in ev.get("questions_to_consider", []) if q]
     if qs:
         b.append("<h2>Questions to consider</h2><ul>" + "".join(f"<li>{e_(q)}</li>" for q in qs) + "</ul>")
+    rel = [r for r in ev.get("related", []) if r != ev["id"] and r in ALL_IDS]
+    if rel:
+        b.append("<h2>Related events</h2><ul>" + "".join(f"<li><a href='{e_(r)}.html'>{e_(ALL_IDS[r])}</a></li>" for r in rel) + "</ul>")
     b.append("<h2>Check for yourself</h2><ol>")
     for src in ev.get("sources", []):
         arch = f" · <a href='{e_(src['archived_url'])}'>archived copy</a>" if src.get("archived_url") else ""
         b.append(f"<li id='{e_(src['id'])}'><a href='{e_(src['url'])}'>{e_(src['title'])}</a>, {e_(src['publisher'])}. <span class='note'>{e_(TIERS.get(src.get('tier'), ''))}{arch}</span></li>")
     b.append("</ol>")
+    log = [c for c in ev.get("changelog", []) if c.get("change")]
+    if log:
+        b.append("<h2>Change log</h2><ol>" + "".join(f"<li><b>{e_(c.get('date'))}</b> {e_(c['change'])}</li>" for c in log) + "</ol>")
     b.append(f"<p class='note'>Last checked {e_(ev.get('last_checked'))}.</p>")
-    return "\n".join(b), describe(s.get("what_happened") or ev["title"])
+    return "\n".join(b), describe(ev.get("summary") or s.get("what_happened") or ev["title"])
+
+ALL_IDS = {}
 
 def describe(text, n=158):
-    text = " ".join(str(text).split())
-    return text if len(text) <= n else text[:n - 1].rsplit(" ", 1)[0] + "…"
+    """Search description: whole sentences that fit, never a sentence cut off mid-way when avoidable."""
+    text = re.sub(r"\s*\[s\d+\]", "", " ".join(str(text).split()))
+    if len(text) <= n: return text
+    out = ""
+    for sent in re.split(r"(?<=[.!?])\s+", text):
+        if len(out) + len(sent) + 1 > n: break
+        out = (out + " " + sent).strip()
+    return out or text[:n - 1].rsplit(" ", 1)[0] + "…"
 
 def site_url():
     cfg = ROOT / "data" / "site.json"
@@ -142,6 +174,25 @@ def person_body(p, events_by_id):
     b.append("<h2>Sources</h2><ol>" + "".join(f"<li><a href='{e_(s_['url'])}'>{e_(s_['title'])}</a>, {e_(s_.get('publisher', ''))}</li>" for s_ in p.get("sources", [])) + "</ol>")
     return "\n".join(b)
 
+def index_body(events):
+    """All events grouped by era, then by how the U.S. relates to them; good actions listed last."""
+    row = lambda ev: f"<li><a href='{e_(ev['id'])}.html'>{e_(ev['title'])}</a> <span class='note'>{e_(ev['date']['display'])}</span></li>"
+    good = [e for e in events if e.get("kind") in ("good", "positive")]
+    rest = sorted([e for e in events if e not in good], key=year)
+    counts = {k: sum(1 for e in rest if (e.get("us_role") or {}).get("bucket") == k) for k in US_ROLES}
+    b = ["<h1>All events</h1>", "<p class='note'>" + " · ".join(f"{e_(v)}: {counts[k]}" for k, v in US_ROLES.items()) + "</p>",
+         "<p>" + " · ".join(f"<a href='#era-{i}'>{e_(n)}</a>" for i, (_, _, n) in enumerate(ERAS)) + " · <a href='#good'>The good</a></p>"]
+    for i, (lo, hi, name) in enumerate(ERAS):
+        evs = [e for e in rest if lo <= year(e) <= hi]
+        if not evs: continue
+        b.append(f"<h2 id='era-{i}'>{e_(name)} ({len(evs)})</h2>")
+        for k, label in list(US_ROLES.items()) + [("", "U.S. relationship not yet set")]:
+            grp = [e for e in evs if (e.get("us_role") or {}).get("bucket", "") == k]
+            if grp: b.append(f"<h3>{e_(label)}</h3><ul>" + "".join(row(e) for e in grp) + "</ul>")
+    if good:
+        b.append(f"<h2 id='good'>The good ({len(good)})</h2><ul>" + "".join(row(e) for e in sorted(good, key=year)) + "</ul>")
+    return "\n".join(b)
+
 def main():
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
     good_path = ROOT / "data" / "good.json"
@@ -161,6 +212,7 @@ def main():
     index_path.write_text(template, encoding="utf-8")
     OUT.mkdir(exist_ok=True)
     by_id = {e["id"]: e for e in events}
+    ALL_IDS.update({e["id"]: e["title"] for e in events})
     for ev in events:
         body, desc = event_page(ev)
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": ev["title"], "description": desc,
@@ -174,9 +226,7 @@ def main():
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["name"], "description": desc, "about": {"@type": "Person", "name": p["name"]}, "image": og_image(base, p["id"])}
         (pdir / f"{p['id']}.html").write_text(clone(template, base, p["name"] + " — personal story", desc, f"people/{p['id']}.html", og_image(base, p["id"]),
                                                    {"person": p["id"]}, person_body(p, by_id), ld), encoding="utf-8")
-    rows = "".join(f"<li><a href='{e_(ev['id'])}.html'>{e_(ev['title'])}</a> <span class='note'>{e_(ev['date']['display'])}</span></li>"
-                   for ev in sorted(events, key=lambda x: str(x["date"]["start"])))
-    (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map.", f"<h1>All events</h1><ul>{rows}</ul>", "events/index.html"), encoding="utf-8")
+    (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", index_body(events), "events/index.html"), encoding="utf-8")
     urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html"]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")

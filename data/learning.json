@@ -286,6 +286,19 @@
         "explain": "Her identity was hidden at the time. In 1992 a journalist revealed who she was and that a public-relations firm paid by Kuwait's government had arranged her appearance."
       },
       "reflect": "Why might a story about babies sway people more than statistics? What should leaders check before repeating a story like this?"
+    },
+    "armenian-genocide": {
+      "question": {
+        "prompt": "When did the US Congress and President formally recognize the Armenian Genocide?",
+        "options": [
+          "1919, when Congress chartered Near East Relief",
+          "1981, in a Holocaust remembrance proclamation",
+          "2019 (Congress) and 2021 (the President)"
+        ],
+        "answer": 2,
+        "explain": "Reagan's 1981 proclamation mentioned 'the genocide of the Armenians', but formal recognition came with H.Res. 296 and S.Res. 150 in 2019 and President Biden's statement on April 24, 2021."
+      },
+      "reflect": "US diplomats reported the killings as they happened in 1915. Why might a government wait a century to name what its own records showed?"
     }
   }
 }
