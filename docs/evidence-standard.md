@@ -48,6 +48,7 @@ Rules:
 | Forced removal and internment | Deportation, forced relocation, internment camps |
 | Enslavement and forced labor | |
 | Repression | State violence or legal restriction against a group: segregation laws, surveillance programs, violent suppression |
+| Famine | Mass starvation that a state caused or made worse by its policies (seizing food, blocking relief or movement, false procurement quotas). Record what the records show about cause; drought or war alone does not qualify |
 | Covert intervention | Coups, assassinations, or support for abusive forces, documented by declassified records |
 | Conquest and occupation | Taking or ruling another people's territory by force or threat of force: invasion, annexation, military occupation. Record specific killings inside it as their own events and link them |
 | Protest and resistance | Organized response to any of the above (linked to the event it responds to) |

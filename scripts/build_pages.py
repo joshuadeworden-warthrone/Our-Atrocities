@@ -11,7 +11,7 @@ TIERS = {1: "Primary record", 2: "Investigation or scholarship", 3: "Reference"}
 TYPE_LABELS = {
     "genocide": "Genocide", "massacre": "Massacre", "war-crime": "War crime",
     "torture-detention": "Torture and detention abuse", "forced-removal": "Forced removal and internment",
-    "enslavement-forced-labor": "Enslavement and forced labor", "repression": "Repression",
+    "enslavement-forced-labor": "Enslavement and forced labor", "repression": "Repression", "famine": "Famine",
     "covert-intervention": "Covert intervention", "protest-resistance": "Protest and resistance",
     "covert-program": "Covert program", "human-experimentation": "Human experimentation",
     "conquest-occupation": "Conquest and occupation", "rights-law": "Rights and laws",
