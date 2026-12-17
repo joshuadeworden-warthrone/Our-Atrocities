@@ -1,0 +1,215 @@
+{
+  "russia-ukraine-war": {
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-12-14",
+          "text": "UN monitors verify 2,087 civilians killed and 12,390 injured in government-held areas from June to November 2026, 76% more than a year earlier and the highest in four years.",
+          "source_id": "c2"
+        },
+        {
+          "date": "2026-12-12",
+          "text": "Holiday ceasefire proposed after a Trump–Putin call; a prisoner exchange of more than 3,400 agreed in Abu Dhabi.",
+          "source_id": "c2"
+        }
+      ]
+    },
+    "court": [
+      {
+        "body": "ICC",
+        "case": "Situation in Ukraine: Vladimir Putin and Maria Lvova-Belova",
+        "stage": "warrant",
+        "date": "2023-03-17",
+        "summary": "Warrants for the unlawful deportation and transfer of Ukrainian children.",
+        "source_id": "c1"
+      }
+    ],
+    "sources_add": [
+      {
+        "id": "c1",
+        "tier": 1,
+        "title": "Statement of Prosecutor Karim A.A. Khan KC on the issuance of arrest warrants against President Vladimir Putin and Ms Maria Lvova-Belova",
+        "publisher": "International Criminal Court",
+        "url": "https://www.icc-cpi.int/news/statement-prosecutor-karim-khan-kc-issuance-arrest-warrants-against-president-vladimir-putin",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "c2",
+        "tier": 2,
+        "title": "Ukraine war is spreading as civilian casualties reach four-year high, UN warns",
+        "publisher": "The National",
+        "url": "https://www.thenationalnews.com/news/2026/12/14/ukraine-war-is-spreading-as-civilian-casualties-reach-four-year-high-un-warns/",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ]
+  },
+  "gaza-genocide-allegation": {
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-06-17",
+          "text": "Gaza Health Ministry: more than 1,000 Palestinians killed by Israeli fire since the October 2025 ceasefire.",
+          "source_id": "c2"
+        },
+        {
+          "date": "2026-12-13",
+          "text": "Deadly Israeli strikes continue despite the ceasefire; total Palestinian death toll reported above 73,000.",
+          "source_id": "c3"
+        }
+      ]
+    },
+    "court": [
+      {
+        "body": "ICC",
+        "case": "Situation in the State of Palestine: Netanyahu and Gallant",
+        "stage": "warrant",
+        "date": "2024-11-21",
+        "summary": "Warrants for war crimes including starvation as a method of warfare, and crimes against humanity.",
+        "source_id": "c1"
+      },
+      {
+        "body": "ICC",
+        "case": "Situation in the State of Palestine",
+        "stage": "warrant",
+        "date": "2025-12-15",
+        "summary": "Appeals Chamber, 3 to 2, rejected Israel's appeal; the warrants stay in force.",
+        "source_id": "c1"
+      }
+    ],
+    "sources_add": [
+      {
+        "id": "c1",
+        "tier": 2,
+        "title": "ICC rejects Israel appeal, arrest warrants for Netanyahu, Gallant remain in force",
+        "publisher": "Ynet News",
+        "url": "https://www.ynetnews.com/article/hkzm2apzbx",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "c2",
+        "tier": 2,
+        "title": "Death toll in Gaza since 'ceasefire' with Israel goes past 1,000",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/6/17/death-toll-in-gaza-since-ceasefire-with-israel-goes-past-1000",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "c3",
+        "tier": 2,
+        "title": "Israeli forces kill Palestinian girl as deadly attacks continue in Gaza",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/13/israeli-forces-kill-palestinian-girl-as-deadly-attacks-continue-in-gaza",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ]
+  },
+  "sudan-rsf-genocide": {
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-02-19",
+          "text": "UN Fact-Finding Mission says the RSF's October 2025 takeover of El Fasher bears 'hallmarks of genocide.'",
+          "source_id": "c2"
+        }
+      ]
+    },
+    "court": [
+      {
+        "body": "ICC",
+        "case": "Prosecutor v. Ali Muhammad Ali Abd-Al-Rahman ('Ali Kushayb')",
+        "stage": "verdict",
+        "date": "2025-12-09",
+        "summary": "First ICC conviction for Darfur crimes (2003–2004); sentenced to 20 years.",
+        "source_id": "c1"
+      }
+    ],
+    "sources_add": [
+      {
+        "id": "c1",
+        "tier": 1,
+        "title": "Ali Muhammad Ali Abd-Al-Rahman ('Ali Kushayb') Sentenced to 20 Years of Imprisonment",
+        "publisher": "International Criminal Court",
+        "url": "https://www.icc-cpi.int/news/ali-muhammad-ali-abd-al-rahman-ali-kushayb-sentenced-20-years-imprisonment",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "c2",
+        "tier": 1,
+        "title": "Sudan: 'Hallmarks of genocide' found in El Fasher, UN investigators detail",
+        "publisher": "UN Geneva",
+        "url": "https://www.ungeneva.org/en/news-media/news/2026/02/116043/sudan-hallmarks-genocide-found-el-fasher-un-investigators-detail",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ]
+  },
+  "rohingya-genocide": {
+    "current": {
+      "status": "in-court",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-11-19",
+          "text": "International Court of Justice rules that Myanmar committed genocide against the Rohingya.",
+          "source_id": "c1"
+        }
+      ]
+    },
+    "court": [
+      {
+        "body": "ICJ",
+        "case": "The Gambia v. Myanmar",
+        "stage": "verdict",
+        "date": "2026-11-19",
+        "summary": "Myanmar found responsible for genocide against the Rohingya.",
+        "source_id": "c1"
+      }
+    ],
+    "sources_add": [
+      {
+        "id": "c1",
+        "tier": 1,
+        "title": "ICJ press release: judgment in The Gambia v. Myanmar (19 November 2026)",
+        "publisher": "International Court of Justice (via Refworld)",
+        "url": "https://www.refworld.org/sites/default/files/2026-11/178-20261119-pre-01-00-en.pdf",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ]
+  },
+  "afghanistan-war": {
+    "court": [
+      {
+        "body": "ICC",
+        "case": "Situation in Afghanistan",
+        "stage": "investigation",
+        "date": "2021-09-27",
+        "summary": "Prosecutor resumed the investigation but 'deprioritised' alleged crimes by U.S. forces and the CIA to focus on the Taliban and Islamic State.",
+        "source_id": "c1"
+      }
+    ],
+    "sources_add": [
+      {
+        "id": "c1",
+        "tier": 1,
+        "title": "Statement of the Prosecutor of the ICC, Karim A. A. Khan QC, following the application for an expedited order under article 18(2) in the situation in Afghanistan",
+        "publisher": "International Criminal Court",
+        "url": "https://www.icc-cpi.int/news/statement-prosecutor-international-criminal-court-karim-khan-qc-following-application",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ]
+  }
+}

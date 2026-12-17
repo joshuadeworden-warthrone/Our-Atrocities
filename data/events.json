@@ -898,5 +898,1530 @@
       "Add a source for the number of soldiers convicted (commonly cited as 11).",
       "'Later investigations linked them to policy' needs a source, e.g. the 2008 Senate Armed Services Committee detainee report."
     ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "international-criminal-court",
+    "title": "The International Criminal Court and the United States",
+    "location": {
+      "name": "International Criminal Court, The Hague, Netherlands",
+      "country": "Netherlands",
+      "lat": 52.08,
+      "lng": 4.3,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2002-07-01",
+      "end": "2026",
+      "display": "2002 to present (U.S. sanctions 2025 to present)"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Executive Order 14203 (February 6, 2025); Department of State and Treasury sanctions"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "125 member states. Court staff, judges, prosecutors, a UN rapporteur, Palestinian rights groups and, from October 9, 2026, the court itself are under U.S. sanctions."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The International Criminal Court (ICC) is a permanent court that tries individuals for genocide, crimes against humanity, war crimes and aggression. It was created by the Rome Statute, adopted in 1998, and began work on July 1, 2002. It steps in only when national courts are unwilling or unable to act, and it has no police: member states must make the arrests. The United States signed the treaty in 2000 but never ratified it. In 2002 Congress passed the American Service-Members' Protection Act, which limits U.S. cooperation with the court. In 2020 the U.S. sanctioned prosecutor Fatou Bensouda over her Afghanistan investigation; those sanctions were lifted in 2021. On February 6, 2025, Executive Order 14203 authorized new sanctions, first on prosecutor Karim Khan after the court issued arrest warrants for Israel's prime minister and former defense minister. Judges and deputy prosecutors were added in June and August 2025 and in 2026, along with a UN special rapporteur and Palestinian rights groups that gave evidence. On October 9, 2026, the U.S. sanctioned the court itself.",
+      "who_was_affected": "Thirteen current and former ICC judges and prosecutors face frozen U.S. assets and entry bans. Victims waiting for reparations: the court says sanctions have delayed payments and a medical project by over a year. Member states: Burkina Faso, Mali and Niger announced withdrawal in 2025, Chad and Venezuela in 2026. Hungary announced it would leave but its new parliament voted to stay.",
+      "what_the_records_show": "Executive Order 14203 states the ICC 'has engaged in illegitimate and baseless actions targeting America and our close ally Israel.' The October 2026 measures block 'all property and interests in property' of the court in the U.S. and bar providing it funds, goods or services, with temporary exemptions for maintenance, technology and pensions. A six-month grace period for the harshest measures ends in April 2027. The court's own record since 2002: convictions including Thomas Lubanga, Germain Katanga, Ahmad Al Mahdi, Bosco Ntaganda, Dominic Ongwen, and in 2025 Ali Kushayb, the first conviction for Darfur, sentenced to 20 years. Open warrants include Vladimir Putin (2023), Benjamin Netanyahu and Yoav Gallant (2024) and Taliban leaders (2025). Former Philippine president Rodrigo Duterte was arrested in March 2025, and his trial opened November 30, 2026. Prosecutor Karim Khan stepped aside in May 2025 during a UN investigation of sexual misconduct allegations and was removed by member states on July 24, 2026.",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-10-09",
+          "speaker": "Marco Rubio, U.S. Secretary of State",
+          "quote": "Either the ICC will end its threats, or we will end the ICC.",
+          "source_id": "s3"
+        },
+        {
+          "date": "2026-10-09",
+          "speaker": "Spokesperson for UN Secretary-General António Guterres",
+          "quote": "a serious blow to our collective pursuit of international criminal justice, of which the ICC is a key pillar",
+          "source_id": "s4"
+        },
+        {
+          "date": "2026-10-09",
+          "speaker": "International Criminal Court",
+          "quote": "History will judge this moment.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Is the court fair?",
+          "positions": [
+            {
+              "view": "The U.S. and Israel say the court has no jurisdiction over citizens of states that never joined and that it targets democracies with their own courts.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The court says it acts only where crimes happened on a member state's territory (Afghanistan, Palestine) and national courts have not acted; UN officials call the sanctions an attack on judicial independence.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "Does it focus too much on Africa?",
+          "positions": [
+            {
+              "view": "Burundi (2017) and the Sahel juntas (2025) left saying it targets Africans selectively.",
+              "source_id": "s5"
+            },
+            {
+              "view": "Since 2022 its biggest cases have involved Russia, Israel, Afghanistan, Myanmar and the Philippines.",
+              "source_id": "s6"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Executive Order 14203: Imposing Sanctions on the International Criminal Court",
+        "publisher": "Federal Register",
+        "url": "https://www.federalregister.gov/documents/2025/02/12/2025-02612/imposing-sanctions-on-the-international-criminal-court",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "International Criminal Court official site",
+        "publisher": "International Criminal Court",
+        "url": "https://www.icc-cpi.int/",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "US sanctions International Criminal Court in major escalation",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/10/9/us-sanctions-international-criminal-court-itself-in-latest-escalation",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "'Serious blow': Guterres condemns new US sanctions on International Criminal Court",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2026/10/1168562",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "As Trump squeezes the International Criminal Court, more countries are leaving",
+        "publisher": "Associated Press via ABC News",
+        "url": "https://abcnews.com/International/wireStory/trump-squeezes-international-criminal-court-countries-leaving-136357417",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Ali Muhammad Ali Abd-Al-Rahman ('Ali Kushayb') sentenced to 20 years of imprisonment",
+        "publisher": "International Criminal Court",
+        "url": "https://www.icc-cpi.int/news/ali-muhammad-ali-abd-al-rahman-ali-kushayb-sentenced-20-years-imprisonment",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "International Criminal Court Prosecutor Karim Khan dismissed",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2026/07/1168025",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "ICC is willing to talk to the U.S. about sanctions but will not concede independence",
+        "publisher": "Associated Press via Washington Times",
+        "url": "https://www.washingtontimes.com/news/2026/dec/7/icc-willing-talk-united-states-sanctions-not-concede-independence/",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2025-02-06",
+          "text": "Executive Order 14203 authorizes sanctions; prosecutor Karim Khan is listed.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-07-24",
+          "text": "Member states remove prosecutor Karim Khan after a UN misconduct investigation (82 states in favor). Deputy prosecutors lead the office.",
+          "source_id": "s7"
+        },
+        {
+          "date": "2026-10-09",
+          "text": "The U.S. sanctions the court as an institution. The harshest measures take effect after a grace period ending April 2027.",
+          "source_id": "s3"
+        },
+        {
+          "date": "2026-12-07",
+          "text": "Annual Assembly of States Parties ends with a unanimous resolution to open dialogue with non-member countries. Seven states announced withdrawals in the past year.",
+          "source_id": "s8"
+        }
+      ]
+    },
+    "court": [
+      {
+        "body": "ICC",
+        "case": "Prosecutor v. Rodrigo Duterte",
+        "stage": "trial",
+        "date": "2026-11-30",
+        "summary": "Trial opened; Duterte pleaded not guilty to crimes against humanity.",
+        "source_id": "s2"
+      }
+    ],
+    "review_notes": "Sanction dates for individual judges (June 2025, August 2025, August 2026) come from UN News link titles; confirm against OFAC actions before publishing. Primary type justice-accountability is new (UI thread adding it)."
+  },
+  {
+    "status": "review",
+    "related": [
+      "us-venezuela-raid-2026"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "us-boat-strikes-2025",
+    "title": "U.S. Strikes on Alleged Drug Boats",
+    "location": {
+      "name": "Caribbean Sea and eastern Pacific, off Venezuela and Colombia",
+      "country": "International waters",
+      "lat": 13.5,
+      "lng": -67.0,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2025-09-02",
+      "end": "2026",
+      "display": "September 2, 2025 to present"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Southern Command; Department of Defense"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 253,
+        "high": 261
+      },
+      "affected": null,
+      "notes": "253 killed in 75 acknowledged strikes, including 23 missing and presumed dead, as of December 12, 2026 (Just Security tracker). 8 more missing after strikes the U.S. has not acknowledged. 3 known survivors."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Beginning September 2, 2025, U.S. forces have struck small boats in the Caribbean and eastern Pacific that the administration says were carrying drugs. The first strike killed 11 people; a second attack on survivors of that strike became the subject of congressional hearings. Strikes have continued into December 2026. The administration has not publicly presented evidence about the people on each boat.",
+      "who_was_affected": "At least 253 people killed, mostly unnamed. Families and governments in Venezuela, Colombia, Trinidad and Tobago and elsewhere have identified some of the dead as fishermen; this has not been independently verified for most cases.",
+      "what_the_records_show": "The administration's January 5, 2026 War Powers report says the president acted under his authority as Commander in Chief. A federal court ordered release of the Justice Department's legal memo on the strikes on September 30, 2026. UN Special Rapporteur Ben Saul's September 2026 report, covering 68 attacks and 223 deaths, found the strikes are 'serial extrajudicial killings' that 'plausibly constitute crimes against humanity.' UN High Commissioner Volker Türk said on October 31, 2025 that they 'violate international human-rights law.'",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-07",
+          "speaker": "Marco Rubio, Secretary of State, Senate hearing",
+          "quote": "every strike has a legal officer on the deck that has to make a determination about whether the call is legal or not",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Is this an armed conflict?",
+          "positions": [
+            {
+              "view": "The administration says the U.S. is in an armed conflict with drug cartels and that drug shipments are an armed attack on the United States.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The UN rapporteur says drug trafficking 'is not equivalent to a military attack,' so peacetime law applies and the killings are unlawful.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Was the September 2, 2025 follow-up strike ordered to kill survivors?",
+          "positions": [
+            {
+              "view": "Reports alleged Defense Secretary Hegseth ordered everyone killed; senior commanders testified to Congress that he did not.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Timeline of Boat Strikes and Related Actions",
+        "publisher": "Just Security",
+        "url": "https://justsecurity.org/124002/timeline-vessel-strikes-related-actions",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Why United Nations says US boat strikes may be 'crimes against humanity'",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/9/22/why-united-nations-says-us-boat-strikes-may-be-crimes-against-humanity",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "US military launches another boat strike in Caribbean Sea, killing two",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/7/us-military-launches-another-boat-strike-in-caribbean-sea-killing-two",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-09-21",
+          "text": "UN Special Rapporteur Ben Saul reports the strikes plausibly constitute crimes against humanity.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2026-09-30",
+          "text": "Federal court orders the administration to produce its legal memo on the strikes.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "Strike in the Caribbean kills two. Running total: 75 strikes, 253 dead.",
+          "source_id": "s3"
+        }
+      ]
+    },
+    "review_notes": "Need a Tier 1 source (SOUTHCOM releases or the UN rapporteur's report itself) before publishing; currently Tier 2 only. Evidence strength set to well-documented: the strikes are acknowledged; identities and legality are disputed."
+  },
+  {
+    "status": "review",
+    "related": [
+      "minab-school-strike-2026",
+      "iran-protest-crackdown-2026"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "iran-war-2026",
+    "title": "2026 U.S.–Israeli War with Iran",
+    "location": {
+      "name": "Iran (strikes nationwide)",
+      "country": "Iran",
+      "lat": 32.4,
+      "lng": 53.7,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2026-02-28",
+      "end": "2026",
+      "display": "February 28, 2026 to present (large-scale fighting halted by a mid-2026 ceasefire)"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Central Command"
+      },
+      {
+        "party": "Israel",
+        "unit": "Israel Defense Forces"
+      },
+      {
+        "party": "Iran",
+        "unit": "Islamic Revolutionary Guard Corps"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 1700,
+        "high": 1700
+      },
+      "affected": null,
+      "notes": "Human rights groups estimated more than 1,700 civilians killed in Iran by the end of April 2026, over 1,000 of them in the first five days. Lebanon's Health Ministry reports more than 4,300 killed by Israeli strikes there since early March (civilians and fighters not separated)."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On February 28, 2026, the United States and Israel launched strikes on Iran, killing Supreme Leader Ali Khamenei and hitting nuclear and military sites. Iran fired missiles at Israel and at U.S. bases in the region, and fighting spread to Lebanon. A Pakistan-mediated ceasefire and a June memorandum halted large-scale fighting, but both sides have traded strikes since over alleged violations.",
+      "who_was_affected": "Civilians in Iran, Israel, Lebanon and Gulf states. The deadliest single incident documented so far is the strike on a girls' elementary school in Minab on the first day (see its own entry).",
+      "what_the_records_show": "The UN Independent International Fact-Finding Mission on Iran reported on September 17, 2026 that there are 'reasonable grounds to believe' the U.S. committed war crimes in two strikes on February 28, at Minab and at a sports complex in Lamerd, killing at least 178 civilians. The same report found Iran's government committed crimes against humanity in its earlier protest crackdown.",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-06-17",
+          "speaker": "Donald Trump, U.S. President, on the Minab school strike",
+          "quote": "Nobody did that on purpose.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was the war lawful?",
+          "positions": [
+            {
+              "view": "The U.S. and Israel describe it as preventing Iran from building nuclear weapons.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Critics, including members of Congress who passed war powers resolutions, say it lacked congressional authorization and a lawful basis under the UN Charter.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "U.S. May Have Committed War Crimes in Iran, U.N. Report Says",
+        "publisher": "TIME",
+        "url": "https://time.com/article/2026/09/18/us-iran-israel-war-crimes-strike-minab-school-un-report/",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Confrontation Between the United States and Iran (Global Conflict Tracker)",
+        "publisher": "Council on Foreign Relations",
+        "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran/alerts",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "UN fact-finding mission says US committed possible war crimes in Iran",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/9/17/un-fact-finding-mission-says-us-committed-possible-war-crimes-in-iran",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-02-28",
+          "text": "U.S. and Israel strike Iran; Supreme Leader Khamenei killed.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2026-09-17",
+          "text": "UN fact-finding mission finds reasonable grounds of U.S. war crimes in two February 28 strikes.",
+          "source_id": "s3"
+        },
+        {
+          "date": "2026-12",
+          "text": "Ceasefire holds loosely; strikes traded over alleged violations; nuclear and Hormuz disputes unresolved.",
+          "source_id": "s2"
+        }
+      ]
+    },
+    "review_notes": "Ceasefire dates and the overall casualty range need a Tier 1 source (UN report A/HRC/61 series). The rights-group civilian figure is a floor; no upper bound found yet. War-powers vote details to confirm. scale.killed has no known upper bound; high set equal to low (a floor), see notes."
+  },
+  {
+    "status": "review",
+    "related": [
+      "iran-war-2026"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "minab-school-strike-2026",
+    "title": "Minab School Strike",
+    "location": {
+      "name": "Shajareh Tayyebeh Elementary School, Minab, Hormozgan Province, Iran",
+      "country": "Iran",
+      "lat": 27.146,
+      "lng": 57.08,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2026-02-28",
+      "end": "2026-02-28",
+      "display": "February 28, 2026"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Navy (Tomahawk cruise missiles), U.S. Central Command"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 150,
+        "high": 175
+      },
+      "affected": null,
+      "notes": "Iranian authorities: 156 dead. UN mission: over 150, about 120 of them children. Some reports give 168 or 175. Amnesty could not independently verify the toll."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "At about 10:45 a.m. on February 28, 2026, roughly an hour into the U.S.-Israeli attack on Iran, missiles struck an elementary school in Minab next to a Revolutionary Guard naval compound. Satellite images show the school had been walled off from the compound since at least 2016. The western half of the school was destroyed.",
+      "who_was_affected": "Schoolchildren, mostly girls, and staff. Amnesty documented at least 110 schoolchildren killed by March 3.",
+      "what_the_records_show": "Gen. Dan Caine confirmed on March 2 that U.S. Navy Tomahawks were fired in southern Iran that day. A preliminary U.S. military finding reported by the New York Times on March 11 traced the strike to outdated target data from the Defense Intelligence Agency. The Pentagon's formal investigation was still open in September 2026. The UN fact-finding mission found 'the US failed in its obligation to do everything feasible to verify that it was a military objective' and that the strike 'went beyond mere negligence.'",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-03-09",
+          "speaker": "Donald Trump, U.S. President",
+          "quote": "Iran or somebody else",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-06-17",
+          "speaker": "Donald Trump, U.S. President",
+          "quote": "Nobody did that on purpose.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Negligence or a war crime?",
+          "positions": [
+            {
+              "view": "U.S. officials say the strike was a mistake caused by outdated intelligence and is under investigation.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The UN mission found reasonable grounds of a war crime; Amnesty says the U.S. broke the laws of war by not taking feasible precautions.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "USA/Iran: Those responsible for deadly and unlawful US strike on school that killed over 100 children must be held accountable",
+        "publisher": "Amnesty International",
+        "url": "https://www.amnesty.org/en/latest/news/2026/03/usa-iran-those-responsible-for-deadly-and-unlawful-us-strike-on-school-that-killed-over-100-children-must-be-held-accountable/",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "U.S. May Have Committed War Crimes in Iran, U.N. Report Says",
+        "publisher": "TIME",
+        "url": "https://time.com/article/2026/09/18/us-iran-israel-war-crimes-strike-minab-school-un-report/",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "UN fact-finding mission says US committed possible war crimes in Iran",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/9/17/un-fact-finding-mission-says-us-committed-possible-war-crimes-in-iran",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "recent",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-03-11",
+          "text": "Preliminary U.S. finding: strike relied on outdated target data.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-09-17",
+          "text": "UN mission finds reasonable grounds of a U.S. war crime. Pentagon says its investigation is ongoing.",
+          "source_id": "s3"
+        }
+      ]
+    },
+    "review_notes": "Needs Tier 1: link the UN mission report PDF once confirmed, and the Pentagon investigation when released. Victim photos must not be used (evidence standard 6). Trump's March 9 words are a fragment; check full quote."
+  },
+  {
+    "status": "review",
+    "related": [
+      "us-boat-strikes-2025"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "us-venezuela-raid-2026",
+    "title": "U.S. Raid on Venezuela and Capture of Maduro",
+    "location": {
+      "name": "Caracas, Venezuela",
+      "country": "Venezuela",
+      "lat": 10.48,
+      "lng": -66.9,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2026-01-03",
+      "end": "2026-01-03",
+      "display": "January 3, 2026"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Joint force under 'Operation Absolute Resolve'"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 40,
+        "high": 40
+      },
+      "affected": null,
+      "notes": "No official casualty count. An unnamed official told the New York Times at least 40 people were killed."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Early on January 3, 2026, about 150 U.S. aircraft struck Venezuelan air defenses and helicopters landed at President Nicolás Maduro's compound in Caracas. Maduro and his wife, Cilia Flores, were seized and flown to New York to face drug-trafficking charges. President Trump said the U.S. would oversee Venezuela until a new government formed.",
+      "who_was_affected": "Venezuelan soldiers and civilians killed in the strikes (at least 40 by one official account); the people of Venezuela, whose government was removed by a foreign military.",
+      "what_the_records_show": "The administration's January 5, 2026 War Powers report cites the president's authority as Commander in Chief. In Congress, a House war powers resolution failed 215 to 215 on January 22, and a Senate resolution failed 50 to 50 on January 14 with the Vice President breaking the tie. UN experts had called the earlier naval blockade of Venezuela illegal armed aggression in December 2025.",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-01-03",
+          "speaker": "Donald Trump, U.S. President",
+          "quote": "We're not doing this in vain.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Law enforcement or illegal use of force?",
+          "positions": [
+            {
+              "view": "The administration presents it as arresting an indicted drug trafficker.",
+              "source_id": "s1"
+            },
+            {
+              "view": "UN experts and many international lawyers say using force on another state's territory without Security Council approval or self-defense violates the UN Charter.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "How the US attack on Venezuela, abduction of Maduro unfolded",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/1/4/how-the-us-attack-on-venezuela-abduction-of-maduro-unfolded",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Timeline of Boat Strikes and Related Actions",
+        "publisher": "Just Security",
+        "url": "https://justsecurity.org/124002/timeline-vessel-strikes-related-actions",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "recent",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-01-22",
+          "text": "House war powers resolution on Venezuela fails 215 to 215.",
+          "source_id": "s2"
+        }
+      ]
+    },
+    "review_notes": "Type conquest-occupation comes from PR #3; ask Joshua if he prefers another type. Casualty figure is a single anonymous-sourced floor; find an official or HRW count. Need Tier 1 (War Powers report text). scale.killed has no known upper bound; high set equal to low (a floor), see notes."
+  },
+  {
+    "status": "review",
+    "related": [
+      "ice-detention-deaths-2025",
+      "no-kings-protests"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "operation-metro-surge-2026",
+    "title": "Operation Metro Surge Killings, Minneapolis",
+    "location": {
+      "name": "Minneapolis–Saint Paul, Minnesota",
+      "country": "United States",
+      "state": "Minnesota",
+      "lat": 44.977,
+      "lng": -93.265,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2025-12-01",
+      "end": "2026-02-12",
+      "display": "December 1, 2025 to February 12, 2026"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Immigration and Customs Enforcement; U.S. Border Patrol (Department of Homeland Security)"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 2,
+        "high": 2
+      },
+      "affected": {
+        "low": 4000,
+        "high": 4000
+      },
+      "notes": "Two U.S. citizens killed by federal agents; about 4,000 arrests."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On December 1, 2025, the Department of Homeland Security began an immigration enforcement surge in the Twin Cities, home to the largest Somali community in the U.S. On January 7, 2026, an ICE officer shot and killed Renée Good, 37, a U.S. citizen and mother of three, in her car; bystanders filmed it. On January 24, a Border Patrol agent shot and killed Alex Pretti, 37, a U.S. citizen and VA intensive-care nurse, after he stepped between agents and a woman; video shows him holding a phone and being pinned by several officers before shots were fired into his back. Border czar Tom Homan announced the end of the operation on February 12.",
+      "who_was_affected": "Renée Good and Alex Pretti and their families; about 4,000 people arrested; Somali and Latino residents; protesters and journalists, some later charged.",
+      "what_the_records_show": "The Hennepin County medical examiner listed Pretti's death as a homicide. Federal and state investigations have stalled; several federal prosecutors left the Minnesota U.S. Attorney's office. Use-of-force experts said the Pretti video undermined the federal account of self-defense.",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-01-07",
+          "speaker": "Kristi Noem, Secretary of Homeland Security, on the Good shooting",
+          "quote": "act of domestic terrorism",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-01",
+          "speaker": "Donald Trump, U.S. President, on Pretti",
+          "quote": "You can't have guns. You can't walk in with guns.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Were the shootings self-defense?",
+          "positions": [
+            {
+              "view": "Federal officials said Good tried to hit an officer with her car and that Pretti was armed.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Minneapolis and Minnesota officials and the video record dispute both accounts; Pretti appears to have been disarmed before he was shot.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "A timeline of Trump's immigration crackdown in Minnesota",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/a-timeline-of-trumps-immigration-crackdown-in-minnesota",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "ICE shootings: Where do Minnesota's criminal investigations stand?",
+        "publisher": "FOX 9",
+        "url": "https://fox9.com/news/ice-shootings-where-do-minnesotas-criminal-investigations-stand-aug-20-2026",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "recent",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-02-12",
+          "text": "Operation formally ended.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-08-20",
+          "text": "State criminal investigations into both killings still unresolved.",
+          "source_id": "s2"
+        }
+      ]
+    },
+    "review_notes": "Need Tier 1: medical examiner ruling and any charging decision. Confirm Trump quote date. Victims are named because they are widely public; keep wording respectful."
+  },
+  {
+    "status": "review",
+    "related": [
+      "operation-metro-surge-2026"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "ice-detention-deaths-2025",
+    "title": "Record Deaths in Immigration Detention",
+    "location": {
+      "name": "ICE detention facilities nationwide (most deaths at Adelanto, California and Camp East Montana, El Paso, Texas)",
+      "country": "United States",
+      "lat": 31.78,
+      "lng": -106.4,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2025-01",
+      "end": "2026",
+      "display": "2025 to present"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Immigration and Customs Enforcement"
+      }
+    ],
+    "type": {
+      "primary": "torture-detention",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 49,
+        "high": 49
+      },
+      "affected": {
+        "low": 60000,
+        "high": 60000
+      },
+      "notes": "49 deaths in ICE custody from January 2025 to April 2026 (Senators Ossoff and Warnock); 29 in fiscal year 2026 by mid-April, already above the previous record of 28 (2004). About 60,000 people detained."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "As immigration detention grew to about 60,000 people, more than 70% above early 2021 levels, deaths in custody rose to the highest level since record-keeping began in 2004.",
+      "who_was_affected": "Detained immigrants and asylum seekers and their families.",
+      "what_the_records_show": "ICE death notices and government data compiled by NPR. An El Paso County medical examiner ruled the death of Geraldo Lunas Campos at Camp East Montana a homicide; the FBI is investigating. ICE issued the required 48-hour interim death notice in only 15 of 49 deaths since January 2025, according to two U.S. senators.",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-04",
+          "speaker": "Todd Lyons, Acting ICE Director",
+          "quote": "No death is what we want. We don't want anyone to die in custody.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-04",
+          "speaker": "Department of Homeland Security statement",
+          "quote": "For many illegal aliens this is the best healthcare they have received their entire lives.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Is the death rate rising, or just the number of detainees?",
+          "positions": [
+            {
+              "view": "DHS says the rate is 0.009% of the detained population and denies a spike.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Critics and oversight officials say weakened oversight and medical neglect are driving deaths.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Deaths of migrants in ICE custody hit record high under Trump",
+        "publisher": "NPR via KPBS",
+        "url": "https://www.kpbs.org/news/national/2026/04/17/deaths-of-migrants-in-ice-custody-hit-record-high-under-trump",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Immigrant Deaths in ICE Custody Nearly Double as Oversight Wanes",
+        "publisher": "Bloomberg Government",
+        "url": "https://news.bgov.com/immigration/immigrant-deaths-in-ice-custody-nearly-double-as-oversight-wanes",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-04-17",
+          "text": "29 deaths so far in fiscal year 2026, a record.",
+          "source_id": "s1"
+        }
+      ]
+    },
+    "review_notes": "Update to the full FY2026 total (ended Sept 30, 2026) and cite ICE's detainee death reporting page as Tier 1. Map pin is a placeholder at El Paso. scale.killed has no known upper bound; high set equal to low (a floor), see notes."
+  },
+  {
+    "status": "review",
+    "related": [
+      "operation-metro-surge-2026",
+      "ice-detention-deaths-2025"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "no-kings-protests",
+    "title": "No Kings Protests",
+    "location": {
+      "name": "Nationwide; largest rallies in New York, Washington and other cities",
+      "country": "United States",
+      "lat": 39.5,
+      "lng": -98.35,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2025-06-14",
+      "end": "2026",
+      "display": "June 2025 to present (third national day March 28, 2026)"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Protest against federal government actions"
+      }
+    ],
+    "type": {
+      "primary": "protest-resistance",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Organizers claimed about 8 million participants on March 28, 2026; independent counts vary."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Nationwide days of protest against the administration's immigration raids, troop deployments to cities and other actions, held in June 2025, October 2025 and March 28, 2026. They were among the largest single-day protests in U.S. history and were overwhelmingly peaceful.",
+      "who_was_affected": "Millions of participants in thousands of towns and cities.",
+      "what_the_records_show": "News coverage of each day; organizer counts. No official government count exists.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many people took part?",
+          "positions": [
+            {
+              "view": "Organizers said about 8 million on March 28, 2026.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Independent crowd estimates are lower and vary.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "No Kings day rallies roll out across the US, with millions said to attend anti-Trump protests",
+        "publisher": "States Newsroom via Maryland Matters",
+        "url": "https://marylandmatters.org/2026/03/28/repub/no-kings-day-rallies-roll-out-across-the-us-with-millions-said-to-attend-anti-trump-protests/",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "recent",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-03-28",
+          "text": "Third national No Kings day.",
+          "source_id": "s1"
+        }
+      ]
+    },
+    "review_notes": "Needs sources for the June and October 2025 days and an independent crowd estimate (e.g. Crowd Counting Consortium). No Tier 1 exists for protests; note that."
+  },
+  {
+    "status": "review",
+    "related": [
+      "iran-war-2026"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "iran-protest-crackdown-2026",
+    "title": "Iran Protest Crackdown",
+    "location": {
+      "name": "Tehran and cities across Iran",
+      "country": "Iran",
+      "lat": 35.69,
+      "lng": 51.39,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2025-12",
+      "end": "2026-01",
+      "display": "Late December 2025 to January 2026"
+    },
+    "responsible": [
+      {
+        "party": "Iran",
+        "unit": "Security forces, Islamic Revolutionary Guard Corps, Basij"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 3038,
+        "high": 4519
+      },
+      "affected": {
+        "low": 25000,
+        "high": 25000
+      },
+      "notes": "Iranian government: 3,038 to 3,117 killed, 25,000 injured. HRANA: 4,519 killed (4,251 protesters, 197 security personnel), with 9,049 more deaths under review. UN mission says real figures are much higher."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Protests began in late December 2025 among shopkeepers angry about the collapsing currency and grew into a nationwide anti-government movement. Security forces fired rifles and shotguns loaded with metal pellets at crowds, often aiming at heads and torsos, and authorities shut down the internet.",
+      "who_was_affected": "Protesters, bystanders including at least 35 people under 18 (HRANA), and tens of thousands injured or detained.",
+      "what_the_records_show": "Iran's Martyrs Foundation published an official toll of 3,117 on January 21, 2026. The UN Independent International Fact-Finding Mission on Iran found on September 17, 2026 that Iran committed crimes against humanity: unlawful killings, torture, arbitrary detention, enforced disappearances and internet shutdowns.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who caused the deaths?",
+          "positions": [
+            {
+              "view": "Iran's government says most deaths were caused by 'rioters' backed by exiles, the U.S. and Israel.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The UN mission and rights groups attribute the killings to security forces.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "At least 3,117 people killed during Iran protests, state media report",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/1/21/at-least-3117-people-killed-during-iran-protests-state-media-reports",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "UN fact-finding mission says US committed possible war crimes in Iran",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/9/17/un-fact-finding-mission-says-us-committed-possible-war-crimes-in-iran",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Death toll in crackdown on protests in Iran",
+        "publisher": "HRANA (Human Rights Activists in Iran)",
+        "url": "https://www.hra-iran.org/death-toll-in-crackdown-on-protests-in-iran-spikes-to-at-least-538-hrana/",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "recent",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-01-21",
+          "text": "Iran publishes official toll of 3,117.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-09-17",
+          "text": "UN mission finds crimes against humanity.",
+          "source_id": "s2"
+        }
+      ]
+    },
+    "review_notes": "HRANA link is an early count (538); replace with its final report. Add UN mission report as Tier 1. Confirm internet blackout source. scale.affected has no known upper bound; high set equal to low (a floor), see notes."
+  },
+  {
+    "status": "review",
+    "related": [
+      "international-criminal-court"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "philippines-drug-war",
+    "title": "Philippine 'War on Drugs' Killings",
+    "location": {
+      "name": "Philippines (Metro Manila and Davao City)",
+      "country": "Philippines",
+      "lat": 14.6,
+      "lng": 120.98,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2016-07",
+      "end": "2022-06",
+      "display": "2016 to 2022 (Davao killings from 2013)"
+    },
+    "responsible": [
+      {
+        "party": "Philippines",
+        "unit": "Philippine National Police; President Rodrigo Duterte (charged)"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 6252,
+        "high": 30000
+      },
+      "affected": null,
+      "notes": "Philippine law enforcement acknowledges 6,252 deaths in police operations; rights groups estimate up to 30,000 including vigilante-style killings."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After Rodrigo Duterte became president in 2016, police and unidentified gunmen killed thousands of people accused of using or selling drugs. The ICC opened an investigation covering 2011 to 2019. Duterte was arrested in Manila and flown to The Hague in March 2025. His trial opened November 30, 2026, and he pleaded not guilty.",
+      "who_was_affected": "Mostly poor urban residents, including children.",
+      "what_the_records_show": "The ICC charges Duterte with crimes against humanity of murder and attempted murder, covering more than 80 alleged killings in Davao (2013 to 2016) and nationwide (2016 to 2018). In October 2026 the court ruled him fit to stand trial.",
+      "what_those_responsible_said": [
+        {
+          "date": "2016-06",
+          "speaker": "Rodrigo Duterte, president-elect",
+          "quote": "If you know of any addicts, go ahead and kill them yourself",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was there an official policy to kill?",
+          "positions": [
+            {
+              "view": "Duterte denies an official campaign to kill addicts and dealers.",
+              "source_id": "s1"
+            },
+            {
+              "view": "ICC prosecutors allege a widespread and systematic attack directed by Duterte.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Ex-Philippine leader Duterte pleads not guilty at ICC trial",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-duterte-pleads-not-guilty-at-icc-trial",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Prosecutor v. Rodrigo Roa Duterte (case page)",
+        "publisher": "International Criminal Court",
+        "url": "https://www.icc-cpi.int/philippines/duterte",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "in-court",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-11-30",
+          "text": "Trial opens; Duterte pleads not guilty. A verdict is unlikely before 2028.",
+          "source_id": "s1"
+        }
+      ]
+    },
+    "court": [
+      {
+        "body": "ICC",
+        "case": "Prosecutor v. Rodrigo Roa Duterte",
+        "stage": "warrant",
+        "date": "2025-03-11",
+        "summary": "Arrested in Manila and surrendered to the court.",
+        "source_id": "s2"
+      },
+      {
+        "body": "ICC",
+        "case": "Prosecutor v. Rodrigo Roa Duterte",
+        "stage": "trial",
+        "date": "2026-11-30",
+        "summary": "Trial opened on three counts of crimes against humanity; not guilty plea.",
+        "source_id": "s2"
+      }
+    ],
+    "review_notes": "Confirm arrest date (March 11 or 12, 2025) and count wording from the ICC case information sheet. Quote is shortened from a longer statement."
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "tanzania-election-killings-2025",
+    "title": "Tanzania Election Killings",
+    "location": {
+      "name": "Dar es Salaam, Mwanza and other cities, Tanzania",
+      "country": "Tanzania",
+      "lat": -6.79,
+      "lng": 39.21,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2025-10-29",
+      "end": "2025-11",
+      "display": "October 29, 2025 and following days"
+    },
+    "responsible": [
+      {
+        "party": "Tanzania",
+        "unit": "Police and security forces"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 518,
+        "high": 518
+      },
+      "affected": null,
+      "notes": "Government Commission of Inquiry: 518 dead (505 civilians, 16 security personnel), 21 of them children. Opposition and rights groups have suggested higher figures."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Protests broke out on election day, October 29, 2025, after main opposition candidates were barred or jailed. Security forces responded with live fire. Witnesses in Mwanza described police shooting to kill.",
+      "who_was_affected": "Protesters and bystanders, overwhelmingly young men; 21 children were among the dead.",
+      "what_the_records_show": "The government's Commission of Inquiry, chaired by retired Chief Justice Mohamed Chande Othman, reported in April 2026 that 518 people died, most from bleeding after severe injuries and 197 from gunshot wounds. It said 'legal classification is a matter for the courts.' Human Rights Watch reported in October 2026 that no one had been held accountable.",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-04-23",
+          "speaker": "Mohamed Chande Othman, Commission chair",
+          "quote": "the majority of those who died were civilians caught up in the violence",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was the unrest organized, and who is responsible?",
+          "positions": [
+            {
+              "view": "The inquiry said the unrest was organized and financed.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Human Rights Watch describes a 'brazen' state crackdown that should be investigated.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Commission: 518 killed in election-related violence in Tanzania, majority from gunshots",
+        "publisher": "The Citizen (Tanzania)",
+        "url": "https://www.thecitizen.co.tz/tanzania/news/national/commission-518-killed-in-election-related-violence-in-tanzania-majority-from-gunshots-5433526",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Tanzania inquiry finds 2025 election unrest was organised and financed",
+        "publisher": "Mail & Guardian",
+        "url": "https://mg.co.za/news/africa/2026-04-23-tanzania-inquiry-finds-2025-election-unrest-was-organised-and-financed/",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "No accountability one year after Tanzania election violence",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2026/10/28/no-accountability-one-year-after-tanzania-election-violence",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "recent",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-04-23",
+          "text": "Government inquiry reports 518 dead.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-10-28",
+          "text": "HRW: no accountability one year on.",
+          "source_id": "s3"
+        }
+      ]
+    },
+    "review_notes": "Need the inquiry report itself (Tier 1). 197 gunshot deaths vs 'majority from gunshots' headline is inconsistent; check report. scale.killed has no known upper bound; high set equal to low (a floor), see notes."
+  },
+  {
+    "status": "review",
+    "related": [
+      "afghanistan-war"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from ICC and current-events research"
+      }
+    ],
+    "id": "taliban-gender-persecution",
+    "title": "Taliban Persecution of Women and Girls",
+    "location": {
+      "name": "Afghanistan (Kabul and nationwide)",
+      "country": "Afghanistan",
+      "lat": 34.53,
+      "lng": 69.17,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2021-08-15",
+      "end": "2026",
+      "display": "August 2021 to present"
+    },
+    "responsible": [
+      {
+        "party": "Taliban",
+        "unit": "Supreme leader Haibatullah Akhundzada; Chief Justice Abdul Hakim Haqqani (ICC warrants)"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Restrictions apply to all women and girls in Afghanistan; girls are barred from school after sixth grade."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Since retaking power in August 2021, the Taliban have issued decrees barring girls from secondary school and women from universities, most jobs, parks and travel without a male guardian. The ICC issued arrest warrants on July 8, 2025 for the Taliban's supreme leader and chief justice for the crime against humanity of persecution on gender grounds.",
+      "who_was_affected": "Women and girls in Afghanistan, and people who do not conform to Taliban rules on gender.",
+      "what_the_records_show": "The ICC Pre-Trial Chamber found reasonable grounds to believe the two leaders committed gender persecution, the court's first warrants on that charge. On October 5, 2026 it unsealed the warrants, which also name Habibullah Agha and Neda Mohammad Nadim, and added political persecution of people seen as allies of women and girls. The alleged crimes run from August 15, 2021 to at least January 20, 2025.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Is this a crime or a matter of religious law?",
+          "positions": [
+            {
+              "view": "The Taliban reject the court and say their rules follow Islamic law.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The ICC and UN describe the rules as systematic persecution.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Situation in Afghanistan: ICC Pre-Trial Chamber II issues arrest warrants for Haibatullah Akhundzada and Abdul Hakim Haqqani",
+        "publisher": "International Criminal Court",
+        "url": "https://www.icc-cpi.int/news/situation-afghanistan-icc-pre-trial-chamber-ii-issues-arrest-warrants-haibatullah-akhundzada",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "ICC issues arrest warrants for Taliban leaders over persecution of women and girls",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/world/afghanistan/icc-issues-arrest-warrants-taliban-leaders-persecution-women-girls-rcna217742",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "ICC unseals arrest warrants for four Taliban officials",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2026/10/1168521",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-10-05",
+          "text": "ICC unseals four Taliban warrants, adding Habibullah Agha and Neda Mohammad Nadim.",
+          "source_id": "s3"
+        }
+      ]
+    },
+    "court": [
+      {
+        "body": "ICC",
+        "case": "Situation in Afghanistan: Akhundzada and Haqqani",
+        "stage": "warrant",
+        "date": "2025-07-08",
+        "summary": "Warrants for gender persecution as a crime against humanity.",
+        "source_id": "s1"
+      }
+    ],
+    "review_notes": "Non-state/de facto authority: Taliban are the de facto government, so evidence standard 1.2 is met. Taliban quote needed from a direct source."
   }
 ]
