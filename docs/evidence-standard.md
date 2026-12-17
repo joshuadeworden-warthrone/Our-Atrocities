@@ -75,3 +75,11 @@ An event can have one primary type and up to two secondary types.
 
 - Every event shows "Last checked" and a change log.
 - Anyone can report an error. Reports are reviewed against this standard, and accepted corrections are logged publicly with the date and reason.
+
+## 8. Personal stories (data/people.json)
+
+- Tell a person's story only when their name and story are already public: published by them, their family, a court or inquiry, an archive, or major outlets with named reporters.
+- Every story links to its parent event, and every fact in it meets the same source tiers as events. Statements of fact the sources do not support are cut, not softened.
+- Quote the person or their family in their own words, dated and sourced. Never invent dialogue or inner thoughts.
+- Follow the family's stated wishes (the `family_wishes` field), such as how the person is named, what is left out, or not embedding audio.
+- No portraits unless published by the family or an archive with context, as in section 6.
