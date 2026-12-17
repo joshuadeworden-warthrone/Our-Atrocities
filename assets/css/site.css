@@ -426,3 +426,16 @@ body:has(#topics:not([hidden])) .topbar::after { display: none; }
 .topic-card .badge { align-self: center; }
 .topic-group.featured .topic-card { background: linear-gradient(160deg, #16263a, #0d1220); }
 .topic-group.featured h3 { color: var(--accent); }
+/* Claim cards (theories) */
+.claims { display: grid; gap: 10px; }
+.claim-card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: linear-gradient(160deg, #141c2e, #0d1220); }
+.claim-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.claim-head b { font-size: 15px; line-height: 1.35; }
+.claim-card p { margin: 8px 0 0; font-size: 14px; }
+.claim-label { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.verdict-chip { flex: none; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.verdict-chip.false { color: #ff7b86; background: #2a1216; }
+.verdict-chip.explained { color: #7fb7ff; background: #0f1a2c; }
+.verdict-chip.partly { color: #f0c85a; background: #2a2210; }
+.verdict-chip.confirmed { color: #7bd88f; background: #11261a; }
+.verdict-chip.unresolved { color: #c9ced8; background: #22252d; }

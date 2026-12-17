@@ -395,7 +395,8 @@
 
     if (typeof globe.onZoom === 'function') {
       globe.onZoom(function (pov) {
-        if (window.OAIcons) window.OAIcons.setScale(Math.max(0.35, Math.min(2.2, pov.altitude * 0.85)));
+        if (window.OAIcons) window.OAIcons.setScale(Math.max(0.6, Math.min(2.4, 0.35 + pov.altitude * 0.8)));
+        scheduleCrowding();
         var z = Math.max(0.75, Math.min(1.35, 1.6 - pov.altitude * 0.35));
         $('globe').style.setProperty('--zoom', z.toFixed(2));
       });
@@ -461,11 +462,33 @@
       var keys = {}; list.forEach(function (e) { keys[iconKey(e)] = 1; });
       window.OAIcons.prune(function (o) { return o.userData.event && keys[iconKey(o.userData.event)] && iconCache[iconKey(o.userData.event)] === o; });
       globe.objectsData(list.slice());
+      scheduleCrowding();
       return;
     }
     list.forEach(nodeElement);
     globe.htmlElementsData(list.slice());
   }
+  // Shrink markers that sit close together at the current zoom; they grow back as you zoom in.
+  var crowdTimer = null, crowdFactor = {};
+  function updateCrowding() {
+    if (!globe || !window.OAIcons) return;
+    var alt = globe.pointOfView().altitude, r = Math.max(0.6, alt * 4.5);
+    var list = globe.objectsData() || [];
+    crowdFactor = {};
+    list.forEach(function (e) {
+      var la = plat(e), lo = plng(e), k = Math.cos(la * Math.PI / 180), n = 0;
+      list.forEach(function (o) {
+        if (o === e) return;
+        var dy = plat(o) - la, dx = (((plng(o) - lo) + 540) % 360 - 180) * k;
+        if (dx * dx + dy * dy < r * r) n++;
+      });
+      var f = Math.max(0.38, Math.min(1, 1 / Math.sqrt(1 + n * 0.45)));
+      crowdFactor[e.id] = f;
+      window.OAIcons.setCrowd(iconCache[iconKey(e)], f);
+    });
+    globe.ringsData(list.filter(function (e) { return crowdFactor[e.id] > 0.8 || state.event === e.id; }));
+  }
+  function scheduleCrowding() { clearTimeout(crowdTimer); crowdTimer = setTimeout(updateCrowding, 120); }
   function hexA(hex, a) {
     var n = parseInt(hex.slice(1), 16);
     return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + Math.max(0, a).toFixed(2) + ')';
@@ -574,6 +597,18 @@
       h += '<h3>The claim</h3><p>' + esc(e.theory.claim) + '</p>';
       if ((e.theory.what_is_supported || []).length) h += '<div class="verdict yes"><b>What the record supports</b><ul>' + e.theory.what_is_supported.map(item).join('') + '</ul></div>';
       if ((e.theory.what_is_not_supported || []).length) h += '<div class="verdict no"><b>What the record does not support</b><ul>' + e.theory.what_is_not_supported.map(item).join('') + '</ul></div>';
+    }
+    var cl = (e.claims || []).filter(function (c) { return c.claim; });
+    if (cl.length) {
+      var vClass = function (v) { v = String(v || '').toLowerCase(); return /confirmed|true$/.test(v) && !/partly/.test(v) ? 'confirmed' : /partly/.test(v) ? 'partly' : /unresolved|unknown|disputed/.test(v) ? 'unresolved' : /explained|misquoted/.test(v) ? 'explained' : 'false'; };
+      h += '<h3>Claim by claim</h3><div class="claims">' + cl.map(function (c) {
+        var ids = c.sources_for || (c.source_id ? [c.source_id] : []);
+        return '<div class="claim-card"><div class="claim-head"><b>' + esc(c.claim) + '</b>' +
+          (c.verdict ? '<span class="verdict-chip ' + vClass(c.verdict) + '">' + esc(c.verdict) + '</span>' : '') + '</div>' +
+          (c.believers_say ? '<p><span class="claim-label">What believers say</span>' + esc(c.believers_say) + '</p>' : '') +
+          (c.evidence ? '<p><span class="claim-label">What the evidence shows</span>' + esc(c.evidence) + ids.map(function (id) { return sourceRef(e, id); }).join('') + '</p>' : '') +
+          '</div>';
+      }).join('') + '</div>';
     }
     var dc = (e.declassified || []).filter(function (d) { return d.what; });
     if (dc.length) {
@@ -761,7 +796,7 @@
     return close;
   }
   function refreshColors() {
-    if (globe) { setNodes(shown); globe.ringsData(shown.slice()); }
+    if (globe) setNodes(shown);
   }
 
   /* ---------- Topic cards (Covert & theories) ---------- */
@@ -774,7 +809,7 @@
     ['Disproven theories', function (e) { return e.evidence_strength === 'disproven'; }]
   ];
   // Featured cases, in the order Joshua listed them. Matched on id or title so new entries slot in by name.
-  var FEATURED = [[/mkultra/i], [/tuskegee/i], [/prism/i, /nsa-mass/i], [/cointelpro/i], [/watergate/i], [/tobacco/i], [/northwoods/i], [/tonkin/i], [/paperclip/i], [/nayirah/i]];
+  var FEATURED = [[/mkultra/i], [/tuskegee/i], [/prism/i, /nsa-mass/i], [/cointelpro/i], [/watergate/i], [/tobacco/i], [/northwoods/i], [/tonkin/i], [/paperclip/i], [/nayirah/i], [/moon-landing/i], [/rothschild/i]];
   function featuredList(pool) {
     var out = [];
     FEATURED.forEach(function (slot) {
@@ -1250,7 +1285,7 @@
   /* ---------- Update loop ---------- */
   function update() {
     shown = events.filter(matches);
-    if (globe) { setNodes(shown); globe.ringsData(shown); }
+    if (globe) setNodes(shown);
     renderHistogram();
     if (!$('topics').hidden) renderTopics();
     var n = activeFilterCount();
