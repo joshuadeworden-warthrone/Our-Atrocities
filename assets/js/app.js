@@ -395,7 +395,8 @@
 
     if (typeof globe.onZoom === 'function') {
       globe.onZoom(function (pov) {
-        if (window.OAIcons) window.OAIcons.setScale(Math.max(0.35, Math.min(2.2, pov.altitude * 0.85)));
+        if (window.OAIcons) window.OAIcons.setScale(Math.max(0.6, Math.min(2.4, 0.35 + pov.altitude * 0.8)));
+        scheduleCrowding();
         var z = Math.max(0.75, Math.min(1.35, 1.6 - pov.altitude * 0.35));
         $('globe').style.setProperty('--zoom', z.toFixed(2));
       });
@@ -461,11 +462,33 @@
       var keys = {}; list.forEach(function (e) { keys[iconKey(e)] = 1; });
       window.OAIcons.prune(function (o) { return o.userData.event && keys[iconKey(o.userData.event)] && iconCache[iconKey(o.userData.event)] === o; });
       globe.objectsData(list.slice());
+      scheduleCrowding();
       return;
     }
     list.forEach(nodeElement);
     globe.htmlElementsData(list.slice());
   }
+  // Shrink markers that sit close together at the current zoom; they grow back as you zoom in.
+  var crowdTimer = null, crowdFactor = {};
+  function updateCrowding() {
+    if (!globe || !window.OAIcons) return;
+    var alt = globe.pointOfView().altitude, r = Math.max(0.6, alt * 4.5);
+    var list = globe.objectsData() || [];
+    crowdFactor = {};
+    list.forEach(function (e) {
+      var la = plat(e), lo = plng(e), k = Math.cos(la * Math.PI / 180), n = 0;
+      list.forEach(function (o) {
+        if (o === e) return;
+        var dy = plat(o) - la, dx = (((plng(o) - lo) + 540) % 360 - 180) * k;
+        if (dx * dx + dy * dy < r * r) n++;
+      });
+      var f = Math.max(0.38, Math.min(1, 1 / Math.sqrt(1 + n * 0.45)));
+      crowdFactor[e.id] = f;
+      window.OAIcons.setCrowd(iconCache[iconKey(e)], f);
+    });
+    globe.ringsData(list.filter(function (e) { return crowdFactor[e.id] > 0.8 || state.event === e.id; }));
+  }
+  function scheduleCrowding() { clearTimeout(crowdTimer); crowdTimer = setTimeout(updateCrowding, 120); }
   function hexA(hex, a) {
     var n = parseInt(hex.slice(1), 16);
     return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + Math.max(0, a).toFixed(2) + ')';
@@ -773,7 +796,7 @@
     return close;
   }
   function refreshColors() {
-    if (globe) { setNodes(shown); globe.ringsData(shown.slice()); }
+    if (globe) setNodes(shown);
   }
 
   /* ---------- Topic cards (Covert & theories) ---------- */
@@ -1262,7 +1285,7 @@
   /* ---------- Update loop ---------- */
   function update() {
     shown = events.filter(matches);
-    if (globe) { setNodes(shown); globe.ringsData(shown); }
+    if (globe) setNodes(shown);
     renderHistogram();
     if (!$('topics').hidden) renderTopics();
     var n = activeFilterCount();

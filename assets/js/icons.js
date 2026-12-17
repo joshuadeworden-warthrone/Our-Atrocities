@@ -8,9 +8,11 @@
   function geo(key, make) { return cache[key] || (cache[key] = make()); }
   function mat(color, opts) {
     opts = opts || {};
-    return new T.MeshStandardMaterial({
-      color: color, emissive: color, emissiveIntensity: opts.glow != null ? opts.glow : 0.45,
-      metalness: opts.metal != null ? opts.metal : 0.35, roughness: opts.rough != null ? opts.rough : 0.3,
+    var M = T.MeshPhysicalMaterial || T.MeshStandardMaterial;
+    return new M({
+      color: color, emissive: color, emissiveIntensity: opts.glow != null ? opts.glow : 0.4,
+      metalness: opts.metal != null ? opts.metal : 0.3, roughness: opts.rough != null ? opts.rough : 0.22,
+      clearcoat: opts.wire ? 0 : 1, clearcoatRoughness: 0.12,
       transparent: !!opts.opacity, opacity: opts.opacity || 1, flatShading: !!opts.flat, wireframe: !!opts.wire
     });
   }
@@ -139,6 +141,16 @@
     'rights-law': '▥', 'welfare-opportunity': '⌂', 'humanitarian-aid': '✚', 'environment-health': '❦\uFE0E', 'redress-apology': '♥\uFE0E', 'justice-accountability': '⚖\uFE0E'
   };
 
+  // Soft glow halo behind each icon.
+  var glowTex = null;
+  function glowTexture() {
+    if (glowTex) return glowTex;
+    var c = document.createElement('canvas'); c.width = c.height = 64;
+    var g = c.getContext('2d'), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, 'rgba(255,255,255,0.85)'); grd.addColorStop(0.35, 'rgba(255,255,255,0.28)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+    glowTex = new T.CanvasTexture(c); return glowTex;
+  }
   var live = [];
   var globalScale = 1;
   function make(e, type, color, opts) {
@@ -148,11 +160,13 @@
     var spin = new T.Group();
     spin.add(build(color));
     outer.add(spin);
+    var glow = new T.Sprite(new T.SpriteMaterial({ map: glowTexture(), color: color, transparent: true, opacity: opts.theory ? 0.3 : 0.6, blending: T.AdditiveBlending, depthWrite: false }));
+    glow.scale.set(5, 5, 1); glow.userData.glow = true; spin.add(glow);
     if (opts.now) {
       var pulse = new T.Mesh(geo('pulse', function () { return new T.RingGeometry(1.5, 1.75, 40); }), new T.MeshBasicMaterial({ color: '#ff5a5a', transparent: true, opacity: 0.8, side: T.DoubleSide }));
       pulse.userData.pulse = true; outer.add(pulse);
     }
-    outer.userData = { spin: spin, base: opts.size || 1, phase: Math.random() * Math.PI * 2, hover: 0, active: false, event: e };
+    outer.userData = { spin: spin, base: opts.size || 1, crowd: 1, crowdT: 1, glowSprite: glow, phase: Math.random() * Math.PI * 2, hover: 0, active: false, event: e };
     live.push(outer);
     return outer;
   }
@@ -167,7 +181,9 @@
       var o = live[i], u = o.userData;
       u.hover += ((u.hoverTarget || 0) - u.hover) * Math.min(1, dt * 10);
       var boost = 1 + u.hover * 0.6 + (u.active ? 0.5 : 0);
-      var s = u.base * globalScale * boost;
+      u.crowd += (u.crowdT - u.crowd) * Math.min(1, dt * 6);
+      var s = u.base * globalScale * Math.max(u.crowd, u.hover * 0.9 + (u.active ? 1 : 0)) * boost;
+      if (u.glowSprite) u.glowSprite.material.opacity = (0.5 + 0.25 * Math.sin(t * 2.4 + u.phase)) * (0.7 + u.hover * 0.8 + (u.active ? 0.6 : 0));
       o.scale.set(s, s, s);
       for (var k = 0; k < o.children.length; k++) {
         var pc = o.children[k];
@@ -177,6 +193,7 @@
       u.spin.position.z = Math.sin(t * 1.8 + u.phase) * 0.6;
       u.spin.traverse(function (m) {
         if (m.userData && m.userData.orbit) m.rotation.z += dt * 1.6;
+        if (m.isSprite) return;
         if (m.material && m.material.emissiveIntensity != null && !m.material.wireframe) {
           if (m.material._baseGlow == null) m.material._baseGlow = m.material.emissiveIntensity;
           m.material.emissiveIntensity = m.material._baseGlow * (0.75 + 0.35 * Math.sin(t * 2.4 + u.phase)) + u.hover * 0.5;
@@ -189,6 +206,7 @@
 
   window.OAIcons = {
     make: make, setHover: setHover, setActive: setActive, prune: prune, glyphs: GLYPHS,
-    setScale: function (s) { globalScale = s; }
+    setScale: function (s) { globalScale = s; },
+    setCrowd: function (obj, f) { if (obj) obj.userData.crowdT = f; }
   };
 })();
