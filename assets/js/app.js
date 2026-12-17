@@ -1,4 +1,4 @@
-/* Our Atrocities: globe, filters, story panel and list view. No build step. */
+/* Our Atrocities: globe, filters, story panel, sections and lessons. No build step. */
 (function () {
   'use strict';
 
@@ -13,8 +13,23 @@
     ['covert-intervention', 'Covert intervention', '#8a8fa3'],
     ['protest-resistance', 'Protest and resistance', '#f2e94e'],
     ['covert-program', 'Covert program', '#5fd3c6'],
-    ['human-experimentation', 'Human experimentation', '#e86fa5']
+    ['human-experimentation', 'Human experimentation', '#e86fa5'],
+    ['conquest-occupation', 'Conquest and occupation', '#b07cf0'],
+    ['rights-law', 'Rights and laws', '#6fd08c'],
+    ['welfare-opportunity', 'Welfare and opportunity', '#a5dc6a'],
+    ['humanitarian-aid', 'Humanitarian aid', '#43d3b0'],
+    ['environment-health', 'Environment and health', '#8fe0a0'],
+    ['redress-apology', 'Redress and apology', '#f0c85a'],
+    ['justice-accountability', 'Justice and accountability', '#7fb7ff']
   ];
+  var GOOD_TYPES = ['rights-law', 'welfare-opportunity', 'humanitarian-aid', 'environment-health', 'redress-apology', 'justice-accountability'];
+  var SECTIONS = {
+    covert: { eyebrow: 'Covert programs & theories', title: 'Choose a topic to dive into', sub: 'Documented secret programs, and popular theories checked against the record.' },
+    good: { eyebrow: 'The good', title: 'What the government got right', sub: 'Laws, aid and redress that helped people, with their limits shown too.' },
+    now: { eyebrow: 'Now', title: 'Current events and cases in court', sub: 'Ongoing events, with dated updates and where the courts stand.' }
+  };
+  var COURT_STAGES = { investigation: 'Under investigation', warrant: 'Arrest warrant', trial: 'On trial', verdict: 'Verdict', closed: 'Closed' };
+  var NOW_STATUS = { ongoing: 'Ongoing', 'in-court': 'In court', recent: 'Recent' };
   var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention'];
   var THEORY_LEVELS = ['unproven', 'disproven'];
   var EVIDENCE = [
@@ -33,6 +48,7 @@
   };
   var TIER_NAMES = { 1: 'Primary record', 2: 'Investigation or scholarship', 3: 'Reference' };
 
+  TYPES = TYPES.filter(function (t, i) { return TYPES.findIndex(function (x) { return x[0] === t[0]; }) === i; });
   var typeInfo = {};
   TYPES.forEach(function (t) { typeInfo[t[0]] = { label: t[1], color: t[2] }; });
   var evidenceLabel = {};
@@ -44,7 +60,6 @@
   var globe = null;
   var acknowledged = {};
   var state = defaultState();
-  var sortKey = 'year', sortDir = 1;
   var partyColor = {};
   var PARTY_PALETTE = ['#e0a458', '#4f9dde', '#d7263d', '#7bc47f', '#c45bd6', '#f2e94e', '#f46036', '#5fd3c6', '#9b6b43', '#8a8fa3'];
   var zoomScale = 1, zoomTimer = null;
@@ -53,7 +68,7 @@
   var yearMin = 1500, yearMax = new Date().getFullYear();
 
   function defaultState() {
-    return { q: '', types: [], from: null, to: null, party: '', country: '', usstate: '', killed: 0, evidence: [], event: '', view: 'globe', color: 'type', covert: false };
+    return { q: '', types: [], from: null, to: null, party: '', country: '', usstate: '', killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
   }
 
   function esc(s) {
@@ -68,10 +83,13 @@
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
   function killedText(e) {
     var k = e.scale && e.scale.killed;
-    if (!k) return 'Not estimated';
+    if (!k || (k.low == null && k.high == null)) return 'Not estimated';
+    if (k.high == null) return 'At least ' + fmt(k.low);
+    if (k.low == null) return 'Up to ' + fmt(k.high);
     return k.low === k.high ? fmt(k.low) : fmt(k.low) + ' to ' + fmt(k.high);
   }
   function markerColor(e) {
+    if (isGood(e) && state.color !== 'party') return (typeInfo[e.type.primary] || {}).color || '#6fd08c';
     if (isTheory(e)) return e.evidence_strength === 'disproven' ? '#7a7f8c' : '#b8bcc8';
     if (state.color === 'party') return partyColor[parties(e)[0]] || '#ffffff';
     return (typeInfo[e.type.primary] || {}).color || '#ffffff';
@@ -95,10 +113,10 @@
     s.killed = parseInt(p.get('killed') || '0', 10) || 0;
     s.evidence = (p.get('evidence') || '').split(',').filter(Boolean);
     s.event = p.get('event') || '';
-    s.view = p.get('view') === 'list' ? 'list' : 'globe';
     s.color = p.get('color') === 'party' ? 'party' : 'type';
     s.usstate = p.get('state') || '';
-    s.covert = p.get('section') === 'covert';
+    s.section = SECTIONS[p.get('section')] ? p.get('section') : '';
+    s.covert = s.section === 'covert';
     return s;
   }
   function writeHash() {
@@ -112,10 +130,9 @@
     if (state.killed) p.set('killed', state.killed);
     if (state.evidence.length) p.set('evidence', state.evidence.join(','));
     if (state.event) p.set('event', state.event);
-    if (state.view === 'list') p.set('view', 'list');
     if (state.color === 'party') p.set('color', 'party');
     if (state.usstate) p.set('state', state.usstate);
-    if (state.covert) p.set('section', 'covert');
+    if (state.section) p.set('section', state.section);
     var h = p.toString();
     history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
   }
@@ -126,9 +143,23 @@
     var ts = [e.type.primary].concat(e.type.secondary || []);
     return isTheory(e) || !!e.theory || ts.some(function (t) { return COVERT_TYPES.indexOf(t) !== -1; });
   }
+  function isGood(e) { return e.kind === 'positive' || e.kind === 'good'; }
+  function isNow(e) { return !!(e.current && e.current.status); }
+  function inSection(e) {
+    if (state.section === 'good') return isGood(e);
+    if (state.section === 'now') return isNow(e);
+    if (isGood(e)) return false;
+    if (state.covert) return isCovert(e);
+    return true;
+  }
   function matches(e) {
-    if (state.covert && !isCovert(e)) return false;
+    if (!inSection(e)) return false;
+    if (state.section === 'now' || state.section === 'good') return filterRest(e);
     if (!state.covert && isTheory(e) && state.evidence.indexOf(e.evidence_strength) === -1) return false;
+    if (!state.covert && e.theory && !parties(e).length) return false;
+    return filterRest(e);
+  }
+  function filterRest(e) {
     if (state.usstate && e._state !== state.usstate) return false;
     if (state.q) {
       var hay = [e.title, e.location && e.location.name, e.location && e.location.country,
@@ -186,7 +217,11 @@
     $('f-color').value = state.color;
     $('f-state').value = state.usstate;
     document.body.classList.toggle('covert-mode', state.covert);
-    $('toggle-covert').setAttribute('aria-pressed', state.covert ? 'true' : 'false');
+    document.body.classList.toggle('good-mode', state.section === 'good');
+    document.body.classList.toggle('now-mode', state.section === 'now');
+    Array.prototype.forEach.call(document.querySelectorAll('.section-btn'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-section') === state.section ? 'true' : 'false');
+    });
     syncTimeline();
     Array.prototype.forEach.call($('f-type').querySelectorAll('input'), function (i) { i.checked = state.types.indexOf(i.value) !== -1; });
     Array.prototype.forEach.call($('f-evidence').querySelectorAll('input'), function (i) { i.checked = state.evidence.indexOf(i.value) !== -1; });
@@ -221,16 +256,15 @@
     $('f-party').addEventListener('change', function () { state.party = this.value; update(); });
     $('f-country').addEventListener('change', function () { state.country = this.value; update(); });
     $('f-state').addEventListener('change', function () { state.usstate = this.value; update(); });
-    $('toggle-covert').addEventListener('click', function () {
-      state.covert = !state.covert;
-      if (tour.active) endTour();
-      syncControls(); update();
-      showTopics(state.covert);
+    if (events.some(isGood)) $('toggle-good').hidden = false;
+    if (events.some(isNow)) $('toggle-now').hidden = false;
+    Array.prototype.forEach.call(document.querySelectorAll('.section-btn'), function (b) {
+      b.addEventListener('click', function () { setSection(state.section === b.getAttribute('data-section') ? '' : b.getAttribute('data-section')); });
     });
     $('f-killed').addEventListener('change', function () { state.killed = parseInt(this.value, 10) || 0; update(); });
     $('reset-filters').addEventListener('click', function () {
-      var keep = { event: state.event, view: state.view };
-      state = defaultState(); state.event = keep.event; state.view = keep.view;
+      var keep = { event: state.event, section: state.section };
+      state = defaultState(); state.event = keep.event; state.section = keep.section; state.covert = keep.section === 'covert';
       syncControls(); update();
     });
     $('copy-link').addEventListener('click', function () {
@@ -256,14 +290,32 @@
       .backgroundImageUrl('assets/img/night-sky.png')
       .atmosphereColor('#7aa7ff')
       .atmosphereAltitude(0.18)
-      .htmlLat(function (e) { return e.location.lat; })
-      .htmlLng(function (e) { return e.location.lng; })
+      .htmlLat(function (e) { return plat(e); })
+      .htmlLng(function (e) { return plng(e); })
       .htmlAltitude(0.01)
       .htmlElement(nodeElement)
       .htmlTransitionDuration(0)
       .htmlElementVisibilityModifier(function (el, visible) { el.classList.toggle('behind', !visible); })
-      .ringLat(function (e) { return e.location.lat; })
-      .ringLng(function (e) { return e.location.lng; })
+      .objectLat(function (e) { return plat(e); })
+      .objectLng(function (e) { return plng(e); })
+      .objectAltitude(0.03)
+      .objectFacesSurface(true)
+      .objectThreeObject(iconObject)
+      .objectLabel(function (e) {
+        var ti = typeInfo[e.type.primary] || {};
+        return '<div style="background:rgba(10,14,24,.94);padding:7px 11px;border-radius:8px;font:13px system-ui;border:1px solid ' + markerColor(e) + '">' +
+          '<span style="color:' + markerColor(e) + '">' + esc(glyph(e)) + ' ' + esc(isTheory(e) ? evidenceLabel[e.evidence_strength] : (ti.label || '')) + '</span><br>' +
+          '<b>' + esc(e.title) + '</b><br><span style="opacity:.75">' + esc(e.date.display) + ' · click to open</span></div>';
+      })
+      .onObjectClick(function (e) { openStory(e.id); })
+      .onObjectHover(function (e) {
+        if (hoverObj) window.OAIcons.setHover(hoverObj, false);
+        hoverObj = e ? iconCache[iconKey(e)] : null;
+        if (hoverObj) window.OAIcons.setHover(hoverObj, true);
+        $('globe').style.cursor = e ? 'pointer' : '';
+      })
+      .ringLat(function (e) { return plat(e); })
+      .ringLng(function (e) { return plng(e); })
       .ringColor(function (e) { var c = markerColor(e); return function (t) { return hexA(c, 1 - t); }; })
       .ringMaxRadius(3)
       .ringPropagationSpeed(1.2)
@@ -313,6 +365,7 @@
 
     if (typeof globe.onZoom === 'function') {
       globe.onZoom(function (pov) {
+        if (window.OAIcons) window.OAIcons.setScale(Math.max(0.35, Math.min(2.2, pov.altitude * 0.85)));
         var z = Math.max(0.75, Math.min(1.35, 1.6 - pov.altitude * 0.35));
         $('globe').style.setProperty('--zoom', z.toFixed(2));
       });
@@ -325,6 +378,22 @@
     $('globe').addEventListener('pointerdown', stop);
     $('globe').addEventListener('wheel', stop, { passive: true });
     window.addEventListener('resize', function () { globe.width(window.innerWidth).height(window.innerHeight); });
+  }
+  function plat(e) { return e._lat != null ? e._lat : e.location.lat; }
+  function plng(e) { return e._lng != null ? e._lng : e.location.lng; }
+  // Spread out markers that share the same spot (many records sit in Washington, DC).
+  function spreadPositions() {
+    var groups = {};
+    events.forEach(function (e) { var k = e.location.lat.toFixed(1) + ',' + e.location.lng.toFixed(1); (groups[k] = groups[k] || []).push(e); });
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k]; if (g.length < 2) return;
+      g.forEach(function (e, i) {
+        if (i === 0) return;
+        var a = i * 2.39996, r = 0.55 * Math.sqrt(i);
+        e._lat = e.location.lat + r * Math.sin(a);
+        e._lng = e.location.lng + r * Math.cos(a) / Math.max(0.3, Math.cos(e.location.lat * Math.PI / 180));
+      });
+    });
   }
   var nodeCache = {};
   function nodeSize(e) { var k = killedHigh(e); return Math.round(13 + (k ? Math.min(15, Math.log10(k + 1) * 2.6) : 0)); }
@@ -345,8 +414,25 @@
     el.classList.toggle('active', state.event === e.id);
     return el;
   }
+  var iconCache = {}, hoverObj = null;
+  function glyph(e) { var g = window.OAIcons ? window.OAIcons.glyphs : {}; return isTheory(e) ? (g.theory || '?') : (g[e.type.primary] || '◆'); }
+  function iconKey(e) { return e.id + '|' + markerColor(e); }
+  function iconObject(e) {
+    var k = iconKey(e);
+    if (!iconCache[k]) {
+      var kd = killedHigh(e);
+      iconCache[k] = window.OAIcons.make(e, e.type.primary, markerColor(e), { theory: isTheory(e), now: isNow(e), size: 1 + (kd ? Math.min(0.8, Math.log10(kd + 1) * 0.12) : 0) });
+    }
+    return iconCache[k];
+  }
   function setNodes(list) {
     if (!globe) return;
+    if (window.OAIcons) {
+      var keys = {}; list.forEach(function (e) { keys[iconKey(e)] = 1; });
+      window.OAIcons.prune(function (o) { return o.userData.event && keys[iconKey(o.userData.event)] && iconCache[iconKey(o.userData.event)] === o; });
+      globe.objectsData(list.slice());
+      return;
+    }
     list.forEach(nodeElement);
     globe.htmlElementsData(list.slice());
   }
@@ -355,7 +441,7 @@
     return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + Math.max(0, a).toFixed(2) + ')';
   }
 
-  /* ---------- Legend and list ---------- */
+  /* ---------- Legend ---------- */
   function renderLegend() {
     if (state.color === 'party') {
       $('legend').innerHTML = Object.keys(partyColor).slice(0, 10).map(function (p) {
@@ -364,53 +450,11 @@
       return;
     }
     var used = {};
-    events.forEach(function (e) { used[e.type.primary] = 1; });
+    events.filter(inSection).forEach(function (e) { used[e.type.primary] = 1; });
     $('legend').innerHTML = TYPES.filter(function (t) { return used[t[0]]; }).map(function (t) {
-      return '<div><span class="swatch" style="background:' + t[2] + '"></span>' + esc(t[1]) + '</div>';
+      var gl = window.OAIcons ? window.OAIcons.glyphs[t[0]] : '';
+      return '<div>' + (gl ? '<span class="glyph" style="color:' + t[2] + '">' + gl + '</span>' : '<span class="swatch" style="background:' + t[2] + '"></span>') + esc(t[1]) + '</div>';
     }).join('');
-  }
-  function renderList() {
-    var key = {
-      title: function (e) { return e.title.toLowerCase(); },
-      year: function (e) { return startYear(e) || 0; },
-      country: function (e) { return e.location.country; },
-      type: function (e) { return (typeInfo[e.type.primary] || {}).label || ''; },
-      killed: killedHigh,
-      evidence: function (e) { return EVIDENCE.findIndex(function (x) { return x[0] === e.evidence_strength; }); }
-    }[sortKey];
-    var rows = shown.slice().sort(function (a, b) { var x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * sortDir; });
-    Array.prototype.forEach.call(document.querySelectorAll('.list .sort'), function (b) {
-      if (b.getAttribute('data-sort') === sortKey) b.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending');
-      else b.removeAttribute('aria-sort');
-    });
-    $('list-body').innerHTML = rows.map(function (e) {
-      return '<tr tabindex="0" data-id="' + esc(e.id) + '"><td><b>' + esc(e.title) + '</b></td><td>' + esc(e.date.display) +
-        '</td><td>' + esc(e.location.country) + '</td><td>' + esc((typeInfo[e.type.primary] || {}).label || e.type.primary) +
-        '</td><td>' + esc(killedText(e)) + '</td><td>' + esc(evidenceLabel[e.evidence_strength] || '') + '</td></tr>';
-    }).join('') || '<tr><td colspan="6">No events match these filters.</td></tr>';
-  }
-  function setupList() {
-    var open = function (ev) { var tr = ev.target.closest('tr[data-id]'); if (tr) openStory(tr.getAttribute('data-id')); };
-    $('list-body').addEventListener('click', open);
-    $('list-body').addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(ev); } });
-    Array.prototype.forEach.call(document.querySelectorAll('.list .sort'), function (b) {
-      b.addEventListener('click', function () {
-        var k = b.getAttribute('data-sort');
-        if (k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = k === 'killed' ? -1 : 1; }
-        renderList();
-      });
-    });
-    $('view-globe').addEventListener('click', function () { setView('globe'); });
-    $('view-list').addEventListener('click', function () { setView('list'); });
-  }
-  function setView(v) {
-    state.view = globe ? v : 'list';
-    $('list').hidden = state.view !== 'list';
-    $('view-list').classList.toggle('active', state.view === 'list');
-    $('view-globe').classList.toggle('active', state.view === 'globe');
-    $('view-list').setAttribute('aria-pressed', state.view === 'list');
-    $('view-globe').setAttribute('aria-pressed', state.view === 'globe');
-    writeHash();
   }
 
   /* ---------- Story panel ---------- */
@@ -418,36 +462,73 @@
     var i = (e.sources || []).findIndex(function (s) { return s.id === sid; });
     return i === -1 ? '' : ' <a href="#src-' + esc(e.id) + '-' + esc(sid) + '" class="ref">[' + (i + 1) + ']</a>';
   }
+  function amountText(a) {
+    if (a == null) return '';
+    if (typeof a === 'number') return fmt(a);
+    if (typeof a === 'string') return a;
+    if (a.low != null || a.high != null) return a.low === a.high || a.high == null ? fmt(a.low) : a.low == null ? 'up to ' + fmt(a.high) : fmt(a.low) + ' to ' + fmt(a.high);
+    return a.note || a.text || '';
+  }
+  function linkList(ids) {
+    return '<ul class="place-events">' + ids.map(function (id) {
+      var x = events.find(function (y) { return y.id === id; }); if (!x) return '';
+      return '<li><button type="button" data-go="' + esc(x.id) + '"><span style="color:' + markerColor(x) + '">' + esc(glyph(x)) + '</span> ' + esc(x.title) + ' <small>' + esc(x.date.display) + '</small></button></li>';
+    }).join('') + '</ul>';
+  }
+  function nowHtml(e) {
+    var h = '';
+    if (e.current && e.current.status) {
+      var ups = (e.current.updates || []).filter(function (u) { return u.text; }).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+      h += '<div class="now-box"><span class="live-dot"></span><b>' + esc(NOW_STATUS[e.current.status] || e.current.status) + '</b>' +
+        (e.current.as_of ? ' <span class="notes">as of ' + esc(e.current.as_of) + '</span>' : '');
+      if (ups.length) h += '<ol class="updates">' + ups.map(function (u) { return '<li><b>' + esc(u.date) + '</b> ' + esc(u.text) + sourceRef(e, u.source_id) + '</li>'; }).join('') + '</ol>';
+      h += '</div>';
+    }
+    var court = (e.court || []).filter(function (c) { return c.body || c.case; });
+    if (court.length) {
+      h += '<h3>In court</h3><div class="court">' + court.map(function (c) {
+        return '<div class="court-case"><span class="badge court-' + esc(c.stage || '') + '">' + esc(c.body || '') + ' · ' + esc(COURT_STAGES[c.stage] || c.stage || '') + '</span>' +
+          '<b>' + esc(c.case || '') + '</b>' + (c.date ? ' <span class="notes">' + esc(c.date) + '</span>' : '') +
+          (c.summary ? '<p>' + esc(c.summary) + sourceRef(e, c.source_id) + '</p>' : '') + '</div>';
+      }).join('') + '</div>';
+    }
+    return h;
+  }
   function storyHtml(e) {
     var s = e.sections || {};
+    var good = isGood(e);
+    var T = good ? { who_was_affected: 'Who benefited', what_those_responsible_said: 'What officials said', what_is_disputed: 'Limits and debates' } : {};
+    var title = function (k) { return T[k] || SECTION_TITLES[k]; };
     var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
     h += '<h2><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
     h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
-    h += '<p class="meta">Responsible: ' + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
+    h += '<p class="meta">' + (good ? 'Done by: ' : 'Responsible: ') + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
     h += [e.type.primary].concat(e.type.secondary || []).map(function (t) {
       var ti = typeInfo[t] || { label: t, color: '#888' };
       return '<span class="tag" style="border-color:' + ti.color + '">' + esc(ti.label) + '</span>';
     }).join('');
     h += '<span class="tag">Evidence: ' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span>';
-    h += '<span class="tag">Killed: ' + esc(killedText(e)) + '</span>';
+    if (good) { var helped = amountText(e.scale && e.scale.affected); if (helped) h += '<span class="tag good">Helped: ' + esc(helped) + '</span>'; }
+    else h += '<span class="tag">Killed: ' + esc(killedText(e)) + '</span>';
     h += figureHtml(e, false);
     if (e.evidence_strength === 'disproven') h += '<div class="banner theory disproven"><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim. It is listed so readers can see what the evidence shows.</div>';
     else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
     if (e.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
 
+    h += nowHtml(e);
     ['what_happened', 'who_was_affected', 'what_the_records_show'].forEach(function (k) {
-      if (s[k]) h += '<h3>' + SECTION_TITLES[k] + '</h3><p>' + esc(s[k]) + '</p>';
+      if (s[k]) h += '<h3>' + title(k) + '</h3><p>' + esc(s[k]) + '</p>';
     });
     var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote; });
     if (said.length) {
-      h += '<h3>' + SECTION_TITLES.what_those_responsible_said + '</h3>';
+      h += '<h3>' + title('what_those_responsible_said') + '</h3>';
       said.forEach(function (q) {
         h += '<blockquote>“' + esc(q.quote) + '”<cite>' + esc(q.speaker) + (q.date ? ', ' + esc(q.date) : '') + sourceRef(e, q.source_id) + '</cite></blockquote>';
       });
     }
     var disp = (s.what_is_disputed || []).filter(function (d) { return d.question; });
     if (disp.length) {
-      h += '<h3>' + SECTION_TITLES.what_is_disputed + '</h3>';
+      h += '<h3>' + title('what_is_disputed') + '</h3>';
       disp.forEach(function (d) {
         h += '<p><b>' + esc(d.question) + '</b></p><ul>' + (d.positions || []).map(function (p) {
           return '<li>' + esc(p.view) + sourceRef(e, p.source_id) + '</li>';
@@ -480,6 +561,10 @@
     if (qs.length) {
       h += '<h3>Questions to consider</h3><ul class="questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';
     }
+    var answers = (e.responds_to || []).filter(function (id) { return events.some(function (x) { return x.id === id; }); });
+    if (answers.length) h += '<h3>What this answered</h3>' + linkList(answers);
+    var responses = events.filter(function (x) { return (x.responds_to || []).indexOf(e.id) !== -1; }).map(function (x) { return x.id; });
+    if (responses.length) h += '<h3>What was done about it</h3>' + linkList(responses);
     h += learningHtml(e);
     h += '<h3>Check for yourself</h3><ol>' + (e.sources || []).map(function (src) {
       var arch = src.archived_url ? ' · <a href="' + esc(src.archived_url) + '" rel="noopener" target="_blank">archived copy</a>' : '';
@@ -516,16 +601,16 @@
     var storyOpen = !$('story').hidden;
     var lngShift = !narrow && storyOpen ? altitude * 14 : 0;
     var latShift = narrow ? altitude * 10 : 0;
-    return { lat: e.location.lat - latShift, lng: e.location.lng + lngShift, altitude: altitude };
+    return { lat: plat(e) - latShift, lng: plng(e) + lngShift, altitude: altitude };
   }
   function flyTo(e) {
-    if (!globe || state.view !== 'globe') return;
+    if (!globe) return;
     var my = ++flight;
     globe.controls().autoRotate = false;
     var cur = globe.pointOfView();
     var high = Math.max(cur.altitude, 1.8);
     var near = framing(e, 0.55);
-    var dist = Math.abs(cur.lat - e.location.lat) + Math.abs(((cur.lng - e.location.lng + 540) % 360) - 180);
+    var dist = Math.abs(cur.lat - plat(e)) + Math.abs(((cur.lng - plng(e) + 540) % 360) - 180);
     var turn = dist > 25 ? 1100 : 300;
     globe.pointOfView({ lat: near.lat, lng: near.lng, altitude: high }, turn);
     setTimeout(function () { if (my === flight) globe.pointOfView(near, 1700); }, turn + 50);
@@ -540,8 +625,13 @@
   function openStory(id, opts) {
     var e = events.find(function (x) { return x.id === id; });
     if (!e) return;
+    if (!tour.active && !inSection(e)) {
+      var sec = isGood(e) ? 'good' : isCovert(e) && (isTheory(e) || (e.theory && !parties(e).length)) ? 'covert' : isNow(e) && state.section === 'now' ? 'now' : '';
+      if (state.section !== sec) { state.section = sec; state.covert = sec === 'covert'; syncControls(); renderLegend(); refreshColors(); update(); showTopics(false); }
+    }
     state.event = id; writeHash();
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.toggle('active', k === id); });
+    if (window.OAIcons) window.OAIcons.setActive(id);
     var el = $('story');
     if (e.content_warning && !acknowledged[id]) {
       el.innerHTML = '<button type="button" class="icon close" aria-label="Close">&times;</button>' +
@@ -573,6 +663,7 @@
     if (tour.active) $('tour').hidden = false;
     state.event = ''; writeHash();
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); });
+    if (window.OAIcons) window.OAIcons.setActive(null);
   }
 
   /* ---------- Timeline ---------- */
@@ -600,7 +691,8 @@
     var counts = new Array(BINS).fill(0), on = new Array(BINS).fill(false);
     var shownIds = {};
     shown.forEach(function (e) { shownIds[e.id] = 1; });
-    events.forEach(function (e) {
+    var pool = events.filter(inSection);
+    pool.forEach(function (e) {
       var a = startYear(e), b = endYear(e);
       if (a == null) return;
       for (var i = binOf(a); i <= binOf(b); i++) { counts[i]++; if (shownIds[e.id]) on[i] = true; }
@@ -614,7 +706,7 @@
     }).join('');
     $('t-from-label').textContent = state.from != null ? state.from : yearMin;
     $('t-to-label').textContent = state.to != null ? state.to : yearMax;
-    $('t-count').textContent = shown.length + ' of ' + events.length + ' events';
+    $('t-count').textContent = shown.length + ' of ' + pool.length + ' events';
   }
 
   /* ---------- Search suggestions ---------- */
@@ -651,30 +743,107 @@
     ['Unproven theories', function (e) { return e.evidence_strength === 'unproven'; }],
     ['Disproven theories', function (e) { return e.evidence_strength === 'disproven'; }]
   ];
+  // Featured cases, in the order Joshua listed them. Matched on id or title so new entries slot in by name.
+  var FEATURED = [[/mkultra/i], [/tuskegee/i], [/prism/i, /nsa-mass/i], [/cointelpro/i], [/watergate/i], [/tobacco/i], [/northwoods/i], [/tonkin/i], [/paperclip/i], [/nayirah/i]];
+  function featuredList(pool) {
+    var out = [];
+    FEATURED.forEach(function (slot) {
+      for (var i = 0; i < slot.length; i++) {
+        var hit = pool.find(function (e) { return out.indexOf(e) === -1 && slot[i].test(e.id + ' ' + e.title); });
+        if (hit) { out.push(hit); return; }
+      }
+    });
+    return out;
+  }
+  function revealedYear(e) {
+    var d = (e.declassified || []).map(function (x) { return yearOf(x.date); }).filter(function (y) { return y != null; }).sort();
+    return d[0] || null;
+  }
+  function fileCard(e) {
+    var c = markerColor(e), m = (media[e.id] || [])[0], rv = revealedYear(e);
+    return '<article class="lesson-card file-card" style="--c:' + c + '">' +
+      '<div class="lesson-art"><span class="lesson-glyph">' + esc(glyph(e)) + '</span>' +
+      (m ? '<img src="' + esc(m.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+      '<span class="file-badge badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span></div>' +
+      '<div class="lesson-info"><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' +
+      '<h3>' + esc(e.title) + '</h3><p>' + esc(teaser(e)) + '</p>' +
+      (rv ? '<p class="chapters">Came to light: ' + rv + '</p>' : '') +
+      '<button type="button" class="primary" data-go="' + esc(e.id) + '">' + (isTheory(e) ? 'Check the claim' : 'Open the file') + '</button></div></article>';
+  }
   function teaser(e) {
     var t = (e.theory && e.theory.claim) ? 'The claim: ' + e.theory.claim : ((e.sections && e.sections.what_happened) || '');
     return t.length > 150 ? t.slice(0, 147).replace(/\s+\S*$/, '') + '…' : t;
   }
+  function lastUpdate(e) {
+    var u = ((e.current && e.current.updates) || []).map(function (x) { return x.date || ''; }).sort();
+    return u[u.length - 1] || (e.current && e.current.as_of) || '';
+  }
+  function topicGroups() {
+    if (state.section === 'good') {
+      return GOOD_TYPES.map(function (t) { return [typeInfo[t].label, function (e) { return e.type.primary === t; }]; })
+        .concat([['Other', function () { return true; }]]);
+    }
+    if (state.section === 'now') {
+      return [['Before the courts', function (e) { return e.current.status === 'in-court' || (e.court || []).length; }],
+        ['Ongoing', function (e) { return e.current.status === 'ongoing'; }],
+        ['Recent', function () { return true; }]];
+    }
+    return TOPIC_GROUPS;
+  }
+  function cardBadge(e) {
+    if (state.section === 'now') return '<span class="badge now">' + esc(NOW_STATUS[e.current.status] || e.current.status) + (lastUpdate(e) ? ' · ' + esc(lastUpdate(e)) : '') + '</span>';
+    if (state.section === 'good') return '';
+    return '<span class="badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span>';
+  }
   function renderTopics() {
-    var pool = events.filter(function (e) { return isCovert(e) && matches(e); });
+    var pool = events.filter(matches);
     var used = {};
-    var html = TOPIC_GROUPS.map(function (g) {
+    var groups = topicGroups();
+    if (state.section === 'covert') {
+      var feat = featuredList(pool);
+      feat.forEach(function (e) { used[e.id] = 1; });
+      var fh = feat.length ? '<section class="topic-group"><h3>Featured files <small>' + feat.length + '</small></h3><div class="lesson-grid">' + feat.map(fileCard).join('') + '</div></section>' : '';
+      var rest = groups.map(function (g) {
+        var list = pool.filter(function (e) { return !used[e.id] && g[1](e); });
+        list.forEach(function (e) { used[e.id] = 1; });
+        if (!list.length) return '';
+        list.sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
+        return '<section class="topic-group"><h3>' + esc(g[0]) + ' <small>' + list.length + '</small></h3><div class="lesson-grid">' + list.map(fileCard).join('') + '</div></section>';
+      }).join('');
+      $('topics-body').innerHTML = (fh + rest) || '<p class="notes">No topics match the current filters.</p>';
+      return;
+    }
+    var byDate = state.section === 'now';
+    var html = groups.map(function (g) {
       var list = pool.filter(function (e) { return !used[e.id] && g[1](e); });
       list.forEach(function (e) { used[e.id] = 1; });
       if (!list.length) return '';
-      list.sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
+      if (byDate) list.sort(function (a, b) { return lastUpdate(b).localeCompare(lastUpdate(a)); });
+      else list.sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
       return '<section class="topic-group"><h3>' + esc(g[0]) + ' <small>' + list.length + '</small></h3><div class="topic-grid">' +
         list.map(function (e) {
           return '<button type="button" class="topic-card" data-go="' + esc(e.id) + '" style="--c:' + markerColor(e) + '">' +
-            '<span class="badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span>' +
+            cardBadge(e) +
             '<b>' + esc(e.title) + '</b><span class="yrs">' + esc(e.date.display) + '</span>' +
             '<span class="teaser">' + esc(teaser(e)) + '</span></button>';
         }).join('') + '</div></section>';
     }).join('');
     $('topics-body').innerHTML = html || '<p class="notes">No topics match the current filters.</p>';
   }
+  function setSection(sec) {
+    if (!$('story').hidden) { $('story').hidden = true; state.event = ''; if (window.OAIcons) window.OAIcons.setActive(null); }
+    state.section = sec; state.covert = sec === 'covert';
+    if (tour.active) endTour();
+    syncControls(); renderLegend(); refreshColors(); update();
+    showTopics(!!sec);
+  }
   function showTopics(open) {
-    var on = state.covert;
+    var on = !!state.section;
+    if (on) {
+      var cfg = SECTIONS[state.section];
+      $('topics-eyebrow').textContent = cfg.eyebrow; $('topics-title').textContent = cfg.title; $('topics-sub').textContent = cfg.sub;
+      $('topics').setAttribute('data-section', state.section);
+    }
     $('topics').hidden = !(on && open);
     $('topics-open').hidden = !(on && !open);
     if (on && open) renderTopics();
@@ -682,7 +851,7 @@
   function setupTopics() {
     $('topics-body').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-go]'); if (!b) return;
-      if (window.innerWidth <= 700) showTopics(false);
+      if (window.innerWidth <= 700 || state.section === 'covert') showTopics(false);
       openStory(b.getAttribute('data-go'));
     });
     $('topics-close').addEventListener('click', function () { showTopics(false); });
@@ -744,7 +913,7 @@
     var isState = f.properties.kind === 'state';
     var name = isState ? f.properties.name : countryName(f);
     var info = isState ? places.states[name] : places.countries[name];
-    var visible = function (e) { return state.covert || !isTheory(e); };
+    var visible = function (e) { return inSection(e) && (state.covert || !isTheory(e)); };
     var here = eventsIn(f).filter(visible), by = eventsBy(f).filter(visible);
     var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
     h += '<h2>' + esc(name) + '</h2><p class="meta">' + esc(info && info.kind ? info.kind : (isState ? 'U.S. state' : 'Country')) + '</p>';
@@ -798,7 +967,64 @@
     var byId = {};
     events.forEach(function (e) { byId[e.id] = e; });
     return def.steps.filter(function (s) { return byId[s.event]; }).map(function (s) {
-      return { event: byId[s.event], text: s.text, chapter: s.chapter || '' };
+      return { event: byId[s.event], text: s.text || summarize(byId[s.event]), chapter: s.chapter || '' };
+    });
+  }
+  function summarize(e) {
+    var t = (e.sections && e.sections.what_happened) || '';
+    var parts = t.split(/(?<=[.!?])\s+(?=[A-Z"“0-9])/), out = '';
+    for (var i = 0; i < parts.length && i < 3; i++) { out += (out ? ' ' : '') + parts[i]; if (out.length > 220) break; }
+    return out;
+  }
+  function lessonList() {
+    return Object.keys(tours).map(function (k) { return { key: k, def: tours[k], steps: tourSteps(tours[k]) }; })
+      .filter(function (l) { return l.steps.length >= 2; })
+      .sort(function (a, b) { return (a.def.order || 99) - (b.def.order || 99); });
+  }
+  function lessonCover(l) {
+    var ids = (l.def.cover ? [l.def.cover] : []).concat(l.steps.map(function (s) { return s.event.id; }));
+    for (var i = 0; i < ids.length; i++) { var m = (media[ids[i]] || [])[0]; if (m) return m; }
+    return null;
+  }
+  function renderLessons() {
+    var color = function (t) { return (typeInfo[t] || {}).color || '#e0a458'; };
+    $('lessons-body').innerHTML = lessonList().map(function (l) {
+      var n = l.steps.length, p = loadProgress(l.key);
+      var at = Math.max(0, Math.min(n, p.done ? n : p.i + 1));
+      var pct = Math.round(at / n * 100);
+      var cta = p.done ? 'Review' : at > 0 ? 'Continue: lesson ' + Math.min(n, at + (p.i >= 0 ? 0 : 1)) + ' of ' + n : 'Start';
+      var g = window.OAIcons ? window.OAIcons.glyphs[l.def.icon] || '◆' : '◆';
+      var cover = lessonCover(l);
+      var art = '<div class="lesson-art" style="--c:' + color(l.def.icon) + '"><span class="lesson-glyph">' + esc(g) + '</span>' +
+        (cover ? '<img src="' + esc(cover.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+        (p.done ? '<span class="lesson-done">Completed</span>' : '') + '</div>';
+      var chapters = [];
+      l.steps.forEach(function (s) { if (s.chapter && chapters.indexOf(s.chapter) === -1) chapters.push(s.chapter); });
+      return '<article class="lesson-card" style="--c:' + color(l.def.icon) + '">' + art +
+        '<div class="lesson-info"><span class="eyebrow">' + n + ' lessons · about ' + Math.max(5, Math.round(n * 1.5)) + ' min</span>' +
+        '<h3>' + esc(l.def.title) + '</h3><p>' + esc(l.def.blurb || '') + '</p>' +
+        ((l.def.learn || []).length ? '<ul class="learn">' + l.def.learn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+        (chapters.length > 1 ? '<p class="chapters">' + chapters.map(esc).join(' · ') + '</p>' : '') +
+        '<div class="lesson-progress" aria-label="' + pct + '% complete"><span style="width:' + pct + '%"></span></div>' +
+        '<button type="button" class="primary" data-lesson="' + esc(l.key) + '">' + esc(cta) + '</button>' +
+        (at > 0 ? ' <button type="button" class="link" data-restart="' + esc(l.key) + '">Start over</button>' : '') +
+        '</div></article>';
+    }).join('') || '<p class="notes">Lessons will appear here once their events are on the map.</p>';
+  }
+  function openLessons() {
+    closeAboutPanel();
+    if (tour.active) endTour();
+    renderLessons();
+    $('lessons').hidden = false;
+    var b = $('lessons-body').querySelector('button'); if (b) b.focus();
+  }
+  function setupLessons() {
+    $('lessons-close').addEventListener('click', function () { $('lessons').hidden = true; });
+    $('lessons').addEventListener('click', function (ev) {
+      if (ev.target === $('lessons')) { $('lessons').hidden = true; return; }
+      var b = ev.target.closest('[data-lesson]'), r = ev.target.closest('[data-restart]');
+      if (r) { try { localStorage.removeItem('oa-tour-' + r.getAttribute('data-restart') + '-pos'); } catch (e) {} startTour(r.getAttribute('data-restart'), false); }
+      else if (b) startTour(b.getAttribute('data-lesson'), true);
     });
   }
   function loadProgress(name) {
@@ -806,7 +1032,9 @@
     catch (e) { return { i: -1 }; }
   }
   function saveProgress() {
-    try { localStorage.setItem('oa-tour-' + tour.name + '-pos', JSON.stringify({ i: tour.i })); } catch (e) {}
+    var old = loadProgress(tour.name);
+    var done = !!old.done || tour.i >= tour.steps.length;
+    try { localStorage.setItem('oa-tour-' + tour.name + '-pos', JSON.stringify({ i: Math.min(tour.i, tour.steps.length - 1), done: done })); } catch (e) {}
   }
   var study = (function () { try { return JSON.parse(localStorage.getItem('oa-learning')) || {}; } catch (e) { return {}; } })();
   study.answers = study.answers || {}; study.notes = study.notes || {};
@@ -815,12 +1043,13 @@
     var def = tours[name];
     if (!def) return;
     closeAboutPanel();
+    $('lessons').hidden = true;
     $('story').hidden = true;
-    if (state.view !== 'globe') setView('globe');
+    showTopics(false); $('topics-open').hidden = true;
     var progress = loadProgress(name);
     var steps = tourSteps(def);
     tour = { active: true, name: name, def: def, steps: steps, i: -1 };
-    if (resume && progress.i >= 0 && progress.i < steps.length) tour.i = progress.i;
+    if (resume && !progress.done && progress.i >= 0 && progress.i < steps.length) tour.i = progress.i;
     document.body.classList.add('touring');
     $('tour').hidden = false;
     renderTour();
@@ -831,6 +1060,7 @@
     document.body.classList.remove('touring');
     $('tour').hidden = true;
     if (globe) globe.arcsData([]);
+    showTopics(false);
     setNodes(shown);
     renderHistogram();
     flyOut();
@@ -899,7 +1129,7 @@
     var asked = tour.steps.filter(function (s) { return (learning[s.event.id] || {}).question && study.answers[s.event.id] != null; });
     var right = asked.filter(function (s) { return study.answers[s.event.id] === learning[s.event.id].question.answer; }).length;
     var notes = tour.steps.filter(function (s) { return (study.notes[s.event.id] || '').trim(); });
-    var h = '<p>You moved through ' + tour.steps.length + ' turning points.</p>';
+    var h = '<p>You finished all ' + tour.steps.length + ' lessons in ' + esc(tour.def.title) + '.</p>';
     if (asked.length) h += '<div class="summary-score">' + right + ' of ' + asked.length + '</div><p>questions answered correctly in the full stories.</p>';
     else h += '<p class="notes">Open any stop\'s full story to answer its question and add your own notes.</p>';
     if (notes.length) {
@@ -917,21 +1147,21 @@
     renderDots();
     $('tour-back').disabled = intro;
     $('tour-read').hidden = intro || outro;
-    $('tour-next').innerHTML = intro ? 'Begin &rarr;' : outro ? 'Finish' : (i === n - 1 ? 'See my results &rarr;' : 'Next &rarr;');
+    $('tour-next').innerHTML = intro ? 'Begin &rarr;' : outro ? 'Back to lessons' : (i === n - 1 ? 'See my results &rarr;' : 'Next &rarr;');
     var body = $('tour-body');
     if (intro) {
       tourEventId = null;
-      $('tour-step').textContent = 'Guided tour · ' + n + ' stops';
+      $('tour-step').textContent = 'Lesson collection · ' + n + ' lessons';
       $('tour-title').textContent = tour.def.title;
       body.innerHTML = '<p>' + esc(tour.def.intro) + '</p>';
       if (globe) { globe.arcsData([]); if (tour.def.start) { flight++; globe.controls().autoRotate = false; globe.pointOfView(tour.def.start, 1600); } }
     } else if (outro) {
       tourEventId = null;
-      $('tour-step').textContent = 'End of tour';
+      $('tour-step').textContent = 'Collection complete';
       $('tour-title').textContent = 'Your results';
       body.innerHTML = summaryHtml();
       if (globe) globe.arcsData(tour.steps.slice(1).map(function (s, k) { return arcBetween(tour.steps[k].event, s.event); }));
-      flyOut({ lat: 30, lng: -100, altitude: 2.6 });
+      flyOut(tour.def.start ? { lat: tour.def.start.lat, lng: tour.def.start.lng, altitude: Math.max(2.2, tour.def.start.altitude || 2.2) } : { lat: 30, lng: -100, altitude: 2.6 });
       var cn = $('copy-notes');
       if (cn) cn.addEventListener('click', function () {
         var txt = tour.steps.filter(function (s) { return (study.notes[s.event.id] || '').trim(); })
@@ -943,7 +1173,7 @@
     } else {
       var s = tour.steps[i];
       tourEventId = s.event.id;
-      $('tour-step').textContent = (s.chapter ? s.chapter + ' · ' : '') + s.event.date.display + ' · ' + (i + 1) + ' of ' + n;
+      $('tour-step').textContent = 'Lesson ' + (i + 1) + ' of ' + n + (s.chapter ? ' · ' + s.chapter : '') + ' · ' + s.event.date.display;
       $('tour-title').textContent = s.event.title;
       body.innerHTML = figureHtml(s.event, true) + '<p>' + esc(s.text) + '</p>' +
         ((learning[s.event.id] || {}).question ? '<p class="notes">The full story has a question to check your understanding.</p>' : '');
@@ -958,11 +1188,11 @@
     $('tour').scrollTop = 0;
   }
   function arcBetween(a, b) {
-    return { startLat: a.location.lat, startLng: a.location.lng, endLat: b.location.lat, endLng: b.location.lng };
+    return { startLat: plat(a), startLng: plng(a), endLat: plat(b), endLng: plng(b) };
   }
   function setupTour() {
     $('tour-next').addEventListener('click', function () {
-      if (tour.i >= tour.steps.length) { endTour(); return; }
+      if (tour.i >= tour.steps.length) { endTour(); openLessons(); return; }
       goTo(tour.i + 1);
     });
     $('tour-back').addEventListener('click', function () { if (tour.i > -1) goTo(tour.i - 1); });
@@ -973,8 +1203,8 @@
     $('tour-read').addEventListener('click', function () {
       var s = tour.steps[tour.i]; if (s) openStory(s.event.id, { noFly: true });
     });
-    $('start-tour-top').addEventListener('click', function () { startTour('us', true); });
-    $('about-tour').addEventListener('click', function () { startTour('us', true); });
+    $('start-tour-top').addEventListener('click', openLessons);
+    $('about-tour').addEventListener('click', openLessons);
     document.addEventListener('keydown', function (ev) {
       if (!tour.active || !$('story').hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
       if (ev.key === 'ArrowRight') $('tour-next').click();
@@ -988,12 +1218,11 @@
   function update() {
     shown = events.filter(matches);
     if (globe) { setNodes(shown); globe.ringsData(shown); }
-    renderList();
     renderHistogram();
     if (!$('topics').hidden) renderTopics();
     var n = activeFilterCount();
     $('filter-count').textContent = n ? '(' + n + ')' : '';
-    $('result-count').textContent = 'Showing ' + shown.length + ' of ' + events.length + ' events';
+    $('result-count').textContent = 'Showing ' + shown.length + ' of ' + events.filter(inSection).length + ' events';
     writeHash();
   }
 
@@ -1001,27 +1230,31 @@
     events = data.filter(function (e) { return e.location && typeof e.location.lat === 'number'; });
     state = readHash();
     setupFilters();
-    setupList();
     setupTimeline();
     var closeAbout = setupAbout();
     closeAboutPanel = closeAbout;
     setupTour();
+    setupLessons();
     setupTopics();
     renderLegend();
-    try { setupGlobe(); } catch (err) { globe = null; console.warn('Globe unavailable, showing list:', err); }
+    spreadPositions();
+    try { setupGlobe(); } catch (err) {
+      globe = null; console.warn('Globe unavailable:', err);
+      $('globe').innerHTML = '<p class="noscript">The 3D globe needs WebGL, which this browser does not offer. Every event is still available as a <a href="events/index.html">text page</a>.</p>';
+    }
     syncControls();
-    setView(state.view);
     update();
     if (state.event) openStory(state.event);
-    showTopics(state.covert && !state.event);
+    showTopics(!!state.section && !state.event);
+    if (/[#&]lessons\b/.test(location.hash)) openLessons();
     window.addEventListener('hashchange', function () {
-      state = readHash(); syncControls(); setView(state.view); renderLegend(); refreshColors(); update();
+      state = readHash(); syncControls(); renderLegend(); refreshColors(); update();
       if (state.event) openStory(state.event); else $('story').hidden = true;
-      if (!state.covert) showTopics(false);
+      showTopics(!!state.section && !state.event);
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;
-      if (!$('about').hidden) closeAbout(); else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
+      if (!$('about').hidden) closeAbout(); else if (!$('lessons').hidden) $('lessons').hidden = true; else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
     });
   }
 
@@ -1034,6 +1267,27 @@
     })
     .then(function (lm) { learning = (lm[0] && lm[0].events) || {}; media = (lm[1] && lm[1].events) || {}; return fetch('data/events.json'); })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (main) {
+      var opt = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+      return Promise.all([opt('data/good.json'), opt('data/current-patches.json')]).then(function (extra) {
+        var all = main.slice(), seen = {};
+        all.forEach(function (e) { seen[e.id] = 1; });
+        var good = extra[0] && (Array.isArray(extra[0]) ? extra[0] : extra[0].events || []);
+        (good || []).forEach(function (e) { if (!seen[e.id]) { if (!e.kind) e.kind = 'positive'; all.push(e); seen[e.id] = 1; } });
+        var patches = extra[1] || {};
+        if (patches.patches) patches = patches.patches;
+        all.forEach(function (e) {
+          var pt = patches[e.id]; if (!pt || typeof pt !== 'object') return;
+          if (pt.current) e.current = pt.current;
+          if (pt.court) e.court = pt.court;
+          if (pt.sources_add) {
+            e.sources = e.sources || [];
+            pt.sources_add.forEach(function (src) { if (!e.sources.some(function (x) { return x.id === src.id; })) e.sources.push(src); });
+          }
+        });
+        return all;
+      });
+    })
     .then(init)
     .catch(function (err) {
       document.body.insertAdjacentHTML('beforeend', '<p class="noscript">Could not load the event data (' + esc(err.message) +

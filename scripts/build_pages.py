@@ -13,6 +13,11 @@ TYPE_LABELS = {
     "torture-detention": "Torture and detention abuse", "forced-removal": "Forced removal and internment",
     "enslavement-forced-labor": "Enslavement and forced labor", "repression": "Repression",
     "covert-intervention": "Covert intervention", "protest-resistance": "Protest and resistance",
+    "covert-program": "Covert program", "human-experimentation": "Human experimentation",
+    "conquest-occupation": "Conquest and occupation", "rights-law": "Rights and laws",
+    "welfare-opportunity": "Welfare and opportunity", "humanitarian-aid": "Humanitarian aid",
+    "environment-health": "Environment and health", "redress-apology": "Redress and apology",
+    "justice-accountability": "Justice and accountability",
 }
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 
@@ -31,7 +36,11 @@ def page(title, desc, body, canonical):
 def killed(ev):
     k = (ev.get("scale") or {}).get("killed")
     if not k: return "Not estimated"
-    return f"{k['low']:,}" if k["low"] == k["high"] else f"{k['low']:,} to {k['high']:,}"
+    lo, hi = k.get("low"), k.get("high")
+    if lo is None and hi is None: return "Not estimated"
+    if hi is None: return f"At least {lo:,}"
+    if lo is None: return f"Up to {hi:,}"
+    return f"{lo:,}" if lo == hi else f"{lo:,} to {hi:,}"
 
 def ref(ev, sid):
     ids = [s["id"] for s in ev.get("sources", [])]

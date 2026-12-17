@@ -109,6 +109,392 @@
         "text": "In late 2003, U.S. soldiers abused and photographed detainees at Abu Ghraib prison in Iraq. The Army's own investigation found \"sadistic, blatant, and wanton criminal abuses.\""
       }
     ],
-    "outro": "That is where the U.S. story on this map ends for now. More events are being added and checked. Keep exploring: filter by type or years, compare countries, and check every source for yourself."
+    "outro": "That is where the U.S. story on this map ends for now. More events are being added and checked. Keep exploring: filter by type or years, compare countries, and check every source for yourself.",
+    "order": 1,
+    "icon": "war-crime",
+    "cover": "columbus-hispaniola",
+    "blurb": "Twenty turning points, from Columbus to Abu Ghraib, that show how the country was built and what it cost.",
+    "learn": [
+      "How the colonies and the new nation grew by war, slavery and removal",
+      "Where Americans themselves exposed and stopped abuses",
+      "How the U.S. acted abroad in the 20th and 21st centuries"
+    ]
+  },
+  "native-nations": {
+    "order": 2,
+    "icon": "forced-removal",
+    "title": "Native nations and U.S. expansion",
+    "blurb": "How English colonists and then the United States took Native land, from the Pequot War to Wounded Knee.",
+    "learn": [
+      "How war, treaties and removal laws moved Native nations off their land",
+      "Which killings the government itself investigated or condemned",
+      "How Native nations resisted and survived"
+    ],
+    "start": {
+      "lat": 40,
+      "lng": -100,
+      "altitude": 1.9
+    },
+    "intro": "This collection follows Native nations from the first English colonies to the end of the Indian Wars. Each lesson is a short summary; open the full story for the records, what those responsible said, and what is still disputed. Some lessons describe killing.",
+    "outro": "Over about 250 years, Native nations lost most of their land and many of their people through war, removal and massacre. Many of these events were documented at the time by the government's own officers and investigators.",
+    "steps": [
+      {
+        "chapter": "Colonial wars",
+        "event": "pequot-war-mystic-massacre"
+      },
+      {
+        "chapter": "Colonial wars",
+        "event": "king-philips-war"
+      },
+      {
+        "chapter": "A new nation",
+        "event": "gnadenhutten-massacre"
+      },
+      {
+        "chapter": "Removal",
+        "event": "trail-of-tears"
+      },
+      {
+        "chapter": "The West",
+        "event": "california-genocide"
+      },
+      {
+        "chapter": "The West",
+        "event": "dakota-1862-execution-expulsion"
+      },
+      {
+        "chapter": "The West",
+        "event": "bear-river-massacre"
+      },
+      {
+        "chapter": "The West",
+        "event": "navajo-long-walk"
+      },
+      {
+        "chapter": "The West",
+        "event": "sand-creek-massacre"
+      },
+      {
+        "chapter": "The West",
+        "event": "marias-massacre"
+      },
+      {
+        "chapter": "The West",
+        "event": "wounded-knee-massacre"
+      }
+    ]
+  },
+  "slavery-race": {
+    "order": 3,
+    "icon": "enslavement-forced-labor",
+    "title": "Slavery and racial violence",
+    "blurb": "From the Atlantic slave trade to Tulsa and Tuskegee: how slavery was built into law, ended by war, and followed by racial terror.",
+    "learn": [
+      "How the Atlantic slave trade worked, including the role of African kingdoms",
+      "How U.S. law protected slavery until the Civil War",
+      "How racial violence and abuse continued long after emancipation"
+    ],
+    "start": {
+      "lat": 25,
+      "lng": -50,
+      "altitude": 2.4
+    },
+    "intro": "This collection traces slavery and the racial violence that followed it. Some lessons describe abuse and killing.",
+    "outro": "Slavery ended in 1865, but violence and abuse aimed at Black Americans continued, sometimes by mobs and sometimes by the government itself. Many of these records only became public because survivors, journalists and investigators pushed for them.",
+    "steps": [
+      {
+        "chapter": "The slave trade",
+        "event": "columbus-hispaniola"
+      },
+      {
+        "chapter": "The slave trade",
+        "event": "atlantic-slave-trade-ouidah"
+      },
+      {
+        "chapter": "Slavery in the U.S.",
+        "event": "slavery-united-states"
+      },
+      {
+        "chapter": "War and emancipation",
+        "event": "american-civil-war"
+      },
+      {
+        "chapter": "After emancipation",
+        "event": "tulsa-race-massacre"
+      },
+      {
+        "chapter": "After emancipation",
+        "event": "tuskegee-syphilis-study"
+      },
+      {
+        "chapter": "After emancipation",
+        "event": "cointelpro"
+      }
+    ]
+  },
+  "empire-abroad": {
+    "order": 4,
+    "icon": "conquest-occupation",
+    "title": "America at war and abroad",
+    "blurb": "Wars, occupations and abuses by U.S. forces abroad, from Mexico and the Philippines to Iraq.",
+    "learn": [
+      "How the U.S. gained territory and influence abroad",
+      "Which wartime crimes were prosecuted, and which were not",
+      "How soldiers, reporters and courts exposed abuses"
+    ],
+    "start": {
+      "lat": 20,
+      "lng": -150,
+      "altitude": 2.6
+    },
+    "intro": "This collection follows U.S. forces abroad, from the 1840s to the Iraq War. Some lessons describe killing and torture.",
+    "outro": "In almost every war the U.S. fought, abuses by its own forces were documented, often by its own soldiers, investigators and reporters. Far fewer were punished.",
+    "steps": [
+      {
+        "chapter": "Expansion",
+        "event": "mexican-american-war"
+      },
+      {
+        "chapter": "Expansion",
+        "event": "overthrow-of-hawaii"
+      },
+      {
+        "chapter": "Empire",
+        "event": "spanish-american-war"
+      },
+      {
+        "chapter": "Empire",
+        "event": "philippine-american-war"
+      },
+      {
+        "chapter": "Empire",
+        "event": "samar-campaign-1901"
+      },
+      {
+        "chapter": "Empire",
+        "event": "bud-dajo-massacre"
+      },
+      {
+        "chapter": "Occupations",
+        "event": "us-occupation-of-haiti"
+      },
+      {
+        "chapter": "Occupations",
+        "event": "us-occupation-dominican-republic"
+      },
+      {
+        "chapter": "Occupations",
+        "event": "us-occupation-nicaragua"
+      },
+      {
+        "chapter": "World wars",
+        "event": "hiroshima-nagasaki"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "korean-war"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "no-gun-ri-massacre"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "vietnam-war"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "my-lai-massacre"
+      },
+      {
+        "chapter": "After the Cold War",
+        "event": "panama-invasion-1989"
+      },
+      {
+        "chapter": "War on terror",
+        "event": "iraq-war"
+      },
+      {
+        "chapter": "War on terror",
+        "event": "abu-ghraib"
+      },
+      {
+        "chapter": "War on terror",
+        "event": "haditha-killings"
+      },
+      {
+        "chapter": "War on terror",
+        "event": "nisour-square-shooting"
+      }
+    ]
+  },
+  "secrets": {
+    "order": 5,
+    "icon": "covert-program",
+    "title": "Secrets of the state",
+    "blurb": "Programs the U.S. government ran in secret, how they came to light, and what changed afterward.",
+    "learn": [
+      "What the CIA, FBI and NSA did in secret during and after the Cold War",
+      "How each program was exposed",
+      "What reforms followed, and which did not last"
+    ],
+    "start": {
+      "lat": 38.9,
+      "lng": -77,
+      "altitude": 1.6
+    },
+    "intro": "This collection covers documented secret programs, each confirmed by declassified files, congressional investigations or court records.",
+    "outro": "Most of these programs came to light through leaks, journalists and congressional investigations, not voluntary disclosure. The Church Committee reforms of the 1970s were the biggest response.",
+    "steps": [
+      {
+        "chapter": "Cold War",
+        "event": "operation-paperclip"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "big-tobacco-concealment"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "mkultra"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "operation-ajax-iran-1953"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "operation-pbsuccess-guatemala-1954"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "cointelpro"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "cia-assassination-plots"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "operation-northwoods"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "gulf-of-tonkin-incident"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "operation-chaos-shamrock-minaret"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "watergate-cover-up"
+      },
+      {
+        "chapter": "Late Cold War",
+        "event": "iran-contra-affair"
+      },
+      {
+        "chapter": "After the Cold War",
+        "event": "nayirah-testimony"
+      },
+      {
+        "chapter": "After 9/11",
+        "event": "iraq-wmd-claims"
+      },
+      {
+        "chapter": "After 9/11",
+        "event": "nsa-mass-surveillance-2013"
+      },
+      {
+        "chapter": "After 9/11",
+        "event": "prism-section-702"
+      }
+    ],
+    "section": "covert"
+  },
+  "genocide-world": {
+    "order": 6,
+    "icon": "genocide",
+    "title": "Genocide in the modern world",
+    "blurb": "Genocides from the 20th century to today, and how courts and the world responded.",
+    "learn": [
+      "How genocide was defined and first prosecuted",
+      "Patterns that repeat: dehumanizing language, deportation, mass killing",
+      "Which genocides were stopped, punished or denied"
+    ],
+    "start": {
+      "lat": 25,
+      "lng": 30,
+      "altitude": 2.6
+    },
+    "intro": "This collection moves through genocides recognized by courts, the UN or wide agreement among states and scholars. Every lesson describes mass killing.",
+    "outro": "The word genocide was created in 1944, and the Genocide Convention followed in 1948. Since then courts have convicted people for genocide in Rwanda, Bosnia and Cambodia, but most of these crimes were not stopped while they happened.",
+    "steps": [
+      {
+        "chapter": "Early 20th century",
+        "event": "herero-nama-genocide"
+      },
+      {
+        "chapter": "Early 20th century",
+        "event": "armenian-genocide"
+      },
+      {
+        "chapter": "Early 20th century",
+        "event": "assyrian-greek-genocides"
+      },
+      {
+        "chapter": "Mid 20th century",
+        "event": "holodomor"
+      },
+      {
+        "chapter": "Mid 20th century",
+        "event": "holocaust"
+      },
+      {
+        "chapter": "Mid 20th century",
+        "event": "roma-sinti-genocide"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "bangladesh-1971"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "cambodia-khmer-rouge"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "guatemala-maya-genocide"
+      },
+      {
+        "chapter": "Cold War",
+        "event": "anfal-campaign"
+      },
+      {
+        "chapter": "1990s",
+        "event": "rwanda-genocide-tutsi"
+      },
+      {
+        "chapter": "1990s",
+        "event": "srebrenica-genocide"
+      },
+      {
+        "chapter": "21st century",
+        "event": "darfur-genocide"
+      },
+      {
+        "chapter": "21st century",
+        "event": "yazidi-genocide"
+      },
+      {
+        "chapter": "21st century",
+        "event": "rohingya-genocide"
+      },
+      {
+        "chapter": "21st century",
+        "event": "sudan-rsf-genocide"
+      }
+    ]
   }
 }

@@ -18,11 +18,11 @@
     </div>
   </div>
   <nav class="views" aria-label="View">
-    <button type="button" id="start-tour-top">Guided tour</button>
-    <button type="button" id="toggle-covert" aria-pressed="false" title="Documented secret programs, and theories checked against the record">Covert &amp; theories</button>
+    <button type="button" id="start-tour-top" class="lessons-btn">Lessons</button>
+    <button type="button" id="toggle-covert" class="section-btn" data-section="covert" aria-pressed="false" title="Documented secret programs, and theories checked against the record">Covert &amp; theories</button>
+    <button type="button" id="toggle-good" class="section-btn" data-section="good" aria-pressed="false" hidden title="Things the U.S. government did that helped people">The good</button>
+    <button type="button" id="toggle-now" class="section-btn" data-section="now" aria-pressed="false" hidden title="Current events and cases in court">Now</button>
     <button type="button" id="open-about">About</button>
-    <button type="button" id="view-globe" class="active" aria-pressed="true">Globe</button>
-    <button type="button" id="view-list" aria-pressed="false">List</button>
     <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters">Filters <span id="filter-count"></span></button>
   </nav>
 </header>
@@ -76,20 +76,7 @@
 </aside>
 
 <main>
-  <div id="globe" role="img" aria-label="Globe showing event locations. Use the List view for a text version."></div>
-  <section id="list" class="list" hidden aria-label="Events list">
-    <table>
-      <thead><tr>
-        <th><button type="button" class="sort" data-sort="title">Event</button></th>
-        <th><button type="button" class="sort" data-sort="year">When</button></th>
-        <th><button type="button" class="sort" data-sort="country">Where</button></th>
-        <th><button type="button" class="sort" data-sort="type">Type</button></th>
-        <th><button type="button" class="sort" data-sort="killed">Killed (range)</button></th>
-        <th><button type="button" class="sort" data-sort="evidence">Evidence</button></th>
-      </tr></thead>
-      <tbody id="list-body"></tbody>
-    </table>
-  </section>
+  <div id="globe" role="img" aria-label="Globe showing event locations. Every event also has a text page, listed at events/index.html."></div>
   <div id="legend" class="legend" aria-hidden="true"></div>
   <section id="timeline" class="timeline" aria-label="Timeline">
     <div id="histogram" class="histogram" aria-hidden="true"></div>
@@ -101,18 +88,32 @@
   </section>
 </main>
 
-<aside id="topics" class="topics" hidden aria-label="Covert programs and theories topics">
+<aside id="topics" class="topics" hidden aria-label="Topics">
   <div class="topics-head">
     <div>
-      <span class="eyebrow">Covert programs &amp; theories</span>
-      <h2>Choose a topic to dive into</h2>
-      <p class="notes">Documented secret programs, and popular theories checked against the record.</p>
+      <span class="eyebrow" id="topics-eyebrow">Covert programs &amp; theories</span>
+      <h2 id="topics-title">Choose a topic to dive into</h2>
+      <p class="notes" id="topics-sub">Documented secret programs, and popular theories checked against the record.</p>
     </div>
     <button type="button" id="topics-close" class="icon" aria-label="Hide topics">&times;</button>
   </div>
   <div id="topics-body"></div>
 </aside>
 <button type="button" id="topics-open" class="topics-pill" hidden>Browse topics</button>
+
+<div id="lessons" class="lessons" hidden role="dialog" aria-modal="true" aria-labelledby="lessons-title">
+  <div class="lessons-card">
+    <div class="lessons-head">
+      <div>
+        <span class="eyebrow">Lessons</span>
+        <h2 id="lessons-title">Pick a collection to learn</h2>
+        <p class="notes">Each collection is a guided path across the globe. Your progress stays on this device.</p>
+      </div>
+      <button type="button" id="lessons-close" class="icon" aria-label="Close lessons">&times;</button>
+    </div>
+    <div id="lessons-body" class="lesson-grid"></div>
+  </div>
+</div>
 
 <article id="story" class="story" hidden aria-live="polite" tabindex="-1"></article>
 
@@ -125,7 +126,7 @@
     <button type="button" id="tour-back">&larr; Back</button>
     <button type="button" id="tour-next" class="primary">Next &rarr;</button>
     <button type="button" id="tour-read">Read the full story</button>
-    <button type="button" id="tour-exit" class="link">Exit tour</button>
+    <button type="button" id="tour-exit" class="link">Exit lesson</button>
   </div>
 </section>
 
@@ -136,7 +137,7 @@
     <p>Every claim links to its source. Primary records such as court files, government archives and official inquiries come first. Wikipedia is never cited.</p>
     <p class="notes">This is a pre-release. Every event is still being checked, and you can report errors from any event.</p>
     <div class="about-actions">
-      <button type="button" id="about-tour" class="primary">Start the U.S. story</button>
+      <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
     </div>
@@ -153,8 +154,9 @@
   <p class="noscript">The interactive map needs JavaScript. Every event also has its own page: see <a href="events/">the event index</a>.</p>
 </noscript>
 
-<script src="assets/vendor/globe.gl.min.js"></script>
-<script src="assets/vendor/topojson-client.min.js"></script>
-<script src="assets/js/app.js"></script>
+<script type="module" src="assets/js/boot.mjs"></script>
+<script nomodule src="assets/vendor/globe.gl.min.js"></script>
+<script nomodule src="assets/vendor/topojson-client.min.js"></script>
+<script nomodule src="assets/js/app.js"></script>
 </body>
 </html>
