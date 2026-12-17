@@ -2,7 +2,7 @@
 // then load the classic scripts in order.
 import * as THREE from '../vendor/three/three.module.min.js';
 window.THREE = THREE;
-const scripts = ['assets/vendor/globe.gl.min.js', 'assets/vendor/topojson-client.min.js', 'assets/js/icons.js', 'assets/js/app.js'];
+const scripts = ['assets/vendor/globe.gl.min.js', 'assets/vendor/topojson-client.min.js', 'assets/js/icons.js', 'assets/js/app.js', 'assets/js/theia.js'];
 (function next(i) {
   if (i >= scripts.length) return;
   const s = document.createElement('script');

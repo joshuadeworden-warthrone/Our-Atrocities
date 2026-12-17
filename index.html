@@ -7,6 +7,7 @@
 <meta name="description" content="A free public map of documented atrocities, war crimes, repression and protest. Every event shows what the records say, what those responsible said, what is disputed, and where to check for yourself.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/theia.css">
 </head>
 <body>
 <header class="topbar">
@@ -15,6 +16,19 @@
     <div>
       <h1>Our <span>Atrocities</span></h1>
       <p>Documented history, with the evidence attached.</p>
+    </div>
+  </div>
+  <div id="theia" class="theia" role="search">
+    <button type="button" id="theia-toggle" class="theia-toggle" aria-label="Ask Theia, the search assistant"><span class="theia-eye" aria-hidden="true"></span><span class="theia-toggle-text">Ask Theia</span></button>
+    <form id="theia-form" class="theia-form" autocomplete="off">
+      <span class="theia-eye" aria-hidden="true"></span>
+      <label for="theia-q" class="sr-only">Ask Theia about the documented record</label>
+      <input type="search" id="theia-q" placeholder="Ask Theia: massacres by the U.S. in the 1800s" aria-controls="theia-panel" aria-expanded="false" enterkeyhint="search">
+      <kbd class="theia-kbd" aria-hidden="true">/</kbd>
+    </form>
+    <div id="theia-panel" class="theia-panel" hidden>
+      <div class="theia-panel-head"><span class="eyebrow">Theia <small>sees the record</small></span><button type="button" id="theia-close" class="icon" aria-label="Close Theia">&times;</button></div>
+      <div id="theia-answer" class="theia-body" aria-live="polite"></div>
     </div>
   </div>
   <nav class="views" aria-label="View">
@@ -161,5 +175,6 @@
 <script nomodule src="assets/vendor/globe.gl.min.js"></script>
 <script nomodule src="assets/vendor/topojson-client.min.js"></script>
 <script nomodule src="assets/js/app.js"></script>
+<script nomodule src="assets/js/theia.js"></script>
 </body>
 </html>
