@@ -224,6 +224,7 @@
       state.covert = !state.covert;
       if (tour.active) endTour();
       syncControls(); update();
+      showTopics(state.covert);
     });
     $('f-killed').addEventListener('change', function () { state.killed = parseInt(this.value, 10) || 0; update(); });
     $('reset-filters').addEventListener('click', function () {
@@ -254,17 +255,12 @@
       .backgroundImageUrl('assets/img/night-sky.png')
       .atmosphereColor('#7aa7ff')
       .atmosphereAltitude(0.18)
-      .pointLat(function (e) { return e.location.lat; })
-      .pointLng(function (e) { return e.location.lng; })
-      .pointColor(markerColor)
-      .pointAltitude(function (e) { var k = killedHigh(e); return (0.02 + (k ? Math.min(0.25, Math.log10(k + 1) * 0.035) : 0.01)) * zoomScale; })
-      .pointRadius(function (e) { var k = killedHigh(e); return (0.35 + (k ? Math.min(0.6, Math.log10(k + 1) * 0.08) : 0)) * Math.max(0.45, zoomScale); })
-      .pointResolution(16)
-      .pointLabel(function (e) {
-        return '<div style="background:rgba(10,14,24,.92);padding:6px 10px;border-radius:6px;font:13px system-ui">' +
-          '<b>' + esc(e.title) + '</b><br>' + esc(e.date.display) + ' · ' + esc((typeInfo[e.type.primary] || {}).label || '') + '</div>';
-      })
-      .onPointClick(function (e) { openStory(e.id); })
+      .htmlLat(function (e) { return e.location.lat; })
+      .htmlLng(function (e) { return e.location.lng; })
+      .htmlAltitude(0.01)
+      .htmlElement(nodeElement)
+      .htmlTransitionDuration(0)
+      .htmlElementVisibilityModifier(function (el, visible) { el.classList.toggle('behind', !visible); })
       .ringLat(function (e) { return e.location.lat; })
       .ringLng(function (e) { return e.location.lng; })
       .ringColor(function (e) { var c = markerColor(e); return function (t) { return hexA(c, 1 - t); }; })
@@ -316,11 +312,8 @@
 
     if (typeof globe.onZoom === 'function') {
       globe.onZoom(function (pov) {
-        var z = Math.max(0.12, Math.min(1, pov.altitude / 2));
-        if (Math.abs(z - zoomScale) < 0.05) return;
-        zoomScale = z;
-        clearTimeout(zoomTimer);
-        zoomTimer = setTimeout(function () { globe.pointAltitude(globe.pointAltitude()).pointRadius(globe.pointRadius()); }, 80);
+        var z = Math.max(0.75, Math.min(1.35, 1.6 - pov.altitude * 0.35));
+        $('globe').style.setProperty('--zoom', z.toFixed(2));
       });
     }
     var controls = globe.controls();
@@ -331,6 +324,30 @@
     $('globe').addEventListener('pointerdown', stop);
     $('globe').addEventListener('wheel', stop, { passive: true });
     window.addEventListener('resize', function () { globe.width(window.innerWidth).height(window.innerHeight); });
+  }
+  var nodeCache = {};
+  function nodeSize(e) { var k = killedHigh(e); return Math.round(13 + (k ? Math.min(15, Math.log10(k + 1) * 2.6) : 0)); }
+  function nodeElement(e) {
+    var el = nodeCache[e.id];
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'node-anchor';
+      el.innerHTML = '<button type="button" class="node" aria-label="' + esc(e.title) + '"><span class="gem"></span></button>' +
+        '<span class="node-shadow"></span><span class="node-label"><b>' + esc(e.title) + '</b><br>' + esc(e.date.display) + '</span>';
+      el.querySelector('.node').addEventListener('click', function (ev) { ev.stopPropagation(); openStory(e.id); });
+      el.style.setProperty('--d', (-(Object.keys(nodeCache).length * 0.37) % 3).toFixed(2) + 's');
+      nodeCache[e.id] = el;
+    }
+    el.style.setProperty('--c', markerColor(e));
+    el.style.setProperty('--s', nodeSize(e) + 'px');
+    el.classList.toggle('theory', isTheory(e));
+    el.classList.toggle('active', state.event === e.id);
+    return el;
+  }
+  function setNodes(list) {
+    if (!globe) return;
+    list.forEach(nodeElement);
+    globe.htmlElementsData(list.slice());
   }
   function hexA(hex, a) {
     var n = parseInt(hex.slice(1), 16);
@@ -403,7 +420,7 @@
   function storyHtml(e) {
     var s = e.sections || {};
     var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
-    h += '<h2>' + esc(e.title) + '</h2>';
+    h += '<h2><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
     h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
     h += '<p class="meta">Responsible: ' + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
     h += [e.type.primary].concat(e.type.secondary || []).map(function (t) {
@@ -521,6 +538,7 @@
     var e = events.find(function (x) { return x.id === id; });
     if (!e) return;
     state.event = id; writeHash();
+    Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.toggle('active', k === id); });
     var el = $('story');
     if (e.content_warning && !acknowledged[id]) {
       el.innerHTML = '<button type="button" class="icon close" aria-label="Close">&times;</button>' +
@@ -550,6 +568,7 @@
     if (wasOpen && !tour.active) flyOut();
     if (tour.active) $('tour').hidden = false;
     state.event = ''; writeHash();
+    Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); });
   }
 
   /* ---------- Timeline ---------- */
@@ -616,7 +635,54 @@
     return close;
   }
   function refreshColors() {
-    if (globe) { globe.pointsData(shown.slice()); globe.ringsData(shown.slice()); }
+    if (globe) { setNodes(shown); globe.ringsData(shown.slice()); }
+  }
+
+  /* ---------- Topic cards (Covert & theories) ---------- */
+  var TOPIC_GROUPS = [
+    ['Documented secret programs', function (e) { return !isTheory(e) && e.type.primary === 'covert-program'; }],
+    ['Human experimentation', function (e) { return !isTheory(e) && e.type.primary === 'human-experimentation'; }],
+    ['Covert interventions abroad', function (e) { return !isTheory(e) && e.type.primary === 'covert-intervention'; }],
+    ['Other documented cases', function (e) { return !isTheory(e); }],
+    ['Unproven theories', function (e) { return e.evidence_strength === 'unproven'; }],
+    ['Disproven theories', function (e) { return e.evidence_strength === 'disproven'; }]
+  ];
+  function teaser(e) {
+    var t = (e.theory && e.theory.claim) ? 'The claim: ' + e.theory.claim : ((e.sections && e.sections.what_happened) || '');
+    return t.length > 150 ? t.slice(0, 147).replace(/\s+\S*$/, '') + '…' : t;
+  }
+  function renderTopics() {
+    var pool = events.filter(function (e) { return isCovert(e) && matches(e); });
+    var used = {};
+    var html = TOPIC_GROUPS.map(function (g) {
+      var list = pool.filter(function (e) { return !used[e.id] && g[1](e); });
+      list.forEach(function (e) { used[e.id] = 1; });
+      if (!list.length) return '';
+      list.sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
+      return '<section class="topic-group"><h3>' + esc(g[0]) + ' <small>' + list.length + '</small></h3><div class="topic-grid">' +
+        list.map(function (e) {
+          return '<button type="button" class="topic-card" data-go="' + esc(e.id) + '" style="--c:' + markerColor(e) + '">' +
+            '<span class="badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span>' +
+            '<b>' + esc(e.title) + '</b><span class="yrs">' + esc(e.date.display) + '</span>' +
+            '<span class="teaser">' + esc(teaser(e)) + '</span></button>';
+        }).join('') + '</div></section>';
+    }).join('');
+    $('topics-body').innerHTML = html || '<p class="notes">No topics match the current filters.</p>';
+  }
+  function showTopics(open) {
+    var on = state.covert;
+    $('topics').hidden = !(on && open);
+    $('topics-open').hidden = !(on && !open);
+    if (on && open) renderTopics();
+  }
+  function setupTopics() {
+    $('topics-body').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-go]'); if (!b) return;
+      if (window.innerWidth <= 700) showTopics(false);
+      openStory(b.getAttribute('data-go'));
+    });
+    $('topics-close').addEventListener('click', function () { showTopics(false); });
+    $('topics-open').addEventListener('click', function () { showTopics(true); });
   }
 
   /* ---------- Places ---------- */
@@ -758,7 +824,7 @@
     document.body.classList.remove('touring');
     $('tour').hidden = true;
     if (globe) globe.arcsData([]);
-    if (globe) { globe.pointsData(shown.slice()); }
+    setNodes(shown);
     renderHistogram();
     flyOut();
   }
@@ -851,7 +917,7 @@
       body.innerHTML = '<p>' + esc(s.text) + '</p>' + quizHtml(s) + reflectHtml(s);
       $('story').hidden = true;
       if (globe) {
-        globe.pointsData(shown.indexOf(s.event) === -1 ? shown.concat([s.event]) : shown.slice());
+        setNodes(shown.indexOf(s.event) === -1 ? shown.concat([s.event]) : shown);
         globe.arcsData(i > 0 ? [arcBetween(tour.steps[i - 1].event, s.event)] : []);
         flyTo(s.event);
       }
@@ -904,9 +970,10 @@
   /* ---------- Update loop ---------- */
   function update() {
     shown = events.filter(matches);
-    if (globe) { globe.pointsData(shown); globe.ringsData(shown); }
+    if (globe) { setNodes(shown); globe.ringsData(shown); }
     renderList();
     renderHistogram();
+    if (!$('topics').hidden) renderTopics();
     var n = activeFilterCount();
     $('filter-count').textContent = n ? '(' + n + ')' : '';
     $('result-count').textContent = 'Showing ' + shown.length + ' of ' + events.length + ' events';
@@ -922,15 +989,18 @@
     var closeAbout = setupAbout();
     closeAboutPanel = closeAbout;
     setupTour();
+    setupTopics();
     renderLegend();
     try { setupGlobe(); } catch (err) { globe = null; console.warn('Globe unavailable, showing list:', err); }
     syncControls();
     setView(state.view);
     update();
     if (state.event) openStory(state.event);
+    showTopics(state.covert && !state.event);
     window.addEventListener('hashchange', function () {
       state = readHash(); syncControls(); setView(state.view); renderLegend(); refreshColors(); update();
       if (state.event) openStory(state.event); else $('story').hidden = true;
+      if (!state.covert) showTopics(false);
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;

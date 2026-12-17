@@ -11,8 +11,11 @@
 <body>
 <header class="topbar">
   <div class="brand">
-    <h1>Our Atrocities</h1>
-    <p>Documented history, with the evidence attached.</p>
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>Our <span>Atrocities</span></h1>
+      <p>Documented history, with the evidence attached.</p>
+    </div>
   </div>
   <nav class="views" aria-label="View">
     <button type="button" id="start-tour-top">Guided tour</button>
@@ -97,6 +100,19 @@
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
   </section>
 </main>
+
+<aside id="topics" class="topics" hidden aria-label="Covert programs and theories topics">
+  <div class="topics-head">
+    <div>
+      <span class="eyebrow">Covert programs &amp; theories</span>
+      <h2>Choose a topic to dive into</h2>
+      <p class="notes">Documented secret programs, and popular theories checked against the record.</p>
+    </div>
+    <button type="button" id="topics-close" class="icon" aria-label="Hide topics">&times;</button>
+  </div>
+  <div id="topics-body"></div>
+</aside>
+<button type="button" id="topics-open" class="topics-pill" hidden>Browse topics</button>
 
 <article id="story" class="story" hidden aria-live="polite" tabindex="-1"></article>
 
