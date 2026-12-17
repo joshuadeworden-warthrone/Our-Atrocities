@@ -7,7 +7,7 @@ Draft v0.1, December 2026. This is the rule book every event must meet before it
 An event is included when **all three** are true:
 
 1. **It happened, and the core facts are documented** by at least one Tier 1 or Tier 2 source (see section 2).
-2. **A state, or a group acting for or alongside a state, was responsible**, or it is a protest or restriction tied to such an action.
+2. **A state, or an organized group, was responsible**, or it is a protest or restriction tied to such an action. Non-state perpetrators (armed groups, militias, religious or political movements, criminal groups such as illegal miners) qualify when Tier 1 or 2 sources document their responsibility (Joshua, Dec 17 2026; this settles earlier questions about ISIS, the RSF and Haximu). Name the group as the responsible party, and note any state that armed, protected or failed to stop it.
    **Exception: documented corporate cover-ups.** A company or industry can be the responsible party when a court, government inquiry or the company's own released documents show that it knowingly hid serious harm to the public (for example the tobacco industry hiding the link between smoking and cancer). These appear in Covert & theories with the party named as the company or industry, never as a state.
 3. **It falls into one of the event types** in section 4.
 

@@ -5281,7 +5281,7 @@
       }
     ],
     "type": {
-      "primary": "humanitarian-aid",
+      "primary": "science-security",
       "secondary": []
     },
     "evidence_strength": "established",
@@ -5316,8 +5316,7 @@
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Type: no 'security' good type exists yet; using humanitarian-aid for now. Ask Joshua."
+      "New entry: open every source and check each claim before publishing."
     ],
     "scale": {
       "killed": null,
@@ -5357,7 +5356,7 @@
       }
     ],
     "type": {
-      "primary": "humanitarian-aid",
+      "primary": "science-security",
       "secondary": []
     },
     "evidence_strength": "established",
@@ -5432,7 +5431,7 @@
       }
     ],
     "type": {
-      "primary": "environment-health",
+      "primary": "science-security",
       "secondary": []
     },
     "evidence_strength": "established",
@@ -5573,7 +5572,7 @@
       }
     ],
     "type": {
-      "primary": "environment-health",
+      "primary": "science-security",
       "secondary": []
     },
     "evidence_strength": "established",
@@ -5640,7 +5639,7 @@
       }
     ],
     "type": {
-      "primary": "environment-health",
+      "primary": "science-security",
       "secondary": []
     },
     "evidence_strength": "established",
@@ -5665,8 +5664,7 @@
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Type: no 'science' good type yet; using environment-health. Ask Joshua."
+      "New entry: open every source and check each claim before publishing."
     ],
     "scale": {
       "killed": null,
@@ -5706,7 +5704,7 @@
       }
     ],
     "type": {
-      "primary": "environment-health",
+      "primary": "science-security",
       "secondary": []
     },
     "evidence_strength": "established",
@@ -5771,7 +5769,7 @@
       }
     ],
     "type": {
-      "primary": "environment-health",
+      "primary": "science-security",
       "secondary": []
     },
     "evidence_strength": "established",
@@ -5836,7 +5834,7 @@
       }
     ],
     "type": {
-      "primary": "welfare-opportunity",
+      "primary": "science-security",
       "secondary": []
     },
     "evidence_strength": "established",
@@ -6489,7 +6487,7 @@
       }
     ],
     "id": "media-pennsylvania-fbi-burglary",
-    "title": "Media, Pennsylvania FBI office break-in exposes COINTELPRO",
+    "title": "Media, Pennsylvania FBI office break-in exposes COINTELPRO (citizen action)",
     "location": {
       "name": "Media, Pennsylvania",
       "country": "United States",
@@ -6515,11 +6513,21 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On March 8, 1971 a group calling itself the Citizens' Commission to Investigate the FBI broke into an FBI field office in Media, Pennsylvania, took files and mailed them to newspapers [s1]. A file marked 'COINTELPRO' led reporters to the FBI's secret program against political groups [s1]. The burglars were never caught and revealed themselves in 2014.",
+      "what_happened": "This was an action by private citizens, not the government. On March 8, 1971 a group calling itself the Citizens' Commission to Investigate the FBI broke into an FBI field office in Media, Pennsylvania, took files and mailed them to newspapers [s1]. A file marked 'COINTELPRO' led reporters to the FBI's secret program against political groups [s1]. The burglars were never caught and revealed themselves in 2014.",
       "who_was_affected": "Groups the FBI had spied on and disrupted.",
       "what_the_records_show": "The FBI's own COINTELPRO records, released after the break-in [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "Why is a burglary in The Good?",
+          "positions": [
+            {
+              "view": "It was illegal, and the government did not set it up. It is listed because the files it exposed led to the Church Committee investigations and new limits on the FBI.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -6535,7 +6543,7 @@
     ],
     "review_notes": [
       "New entry: open every source and check each claim before publishing.",
-      "Not a government action (citizens did it): Joshua to decide whether it stays in The Good."
+      "Add a source tying the break-in to the Church Committee (for example the committee report)."
     ],
     "scale": {
       "killed": null,
