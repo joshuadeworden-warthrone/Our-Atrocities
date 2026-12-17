@@ -4,7 +4,7 @@
   var T = window.THREE;
   if (!T) return;
 
-  var cache = {};
+  var cache = {}, hitMat = null;
   function geo(key, make) { return cache[key] || (cache[key] = make()); }
   function mat(color, opts) {
     opts = opts || {};
@@ -61,10 +61,15 @@
       shaft.position.y = -0.35; head.position.y = 0.8; g.add(shaft); g.add(head);
       g.rotation.z = -Math.PI / 2; var w = new T.Group(); w.add(g); return w;
     },
-    'enslavement-forced-labor': function (c) {
-      var g = new T.Group(), link = geo('link', function () { return new T.TorusGeometry(0.62, 0.2, 12, 32); });
-      var a = new T.Mesh(link, mat(c, { metal: 0.8, rough: 0.25 })), b = new T.Mesh(link, mat(c, { metal: 0.8, rough: 0.25 }));
-      a.position.x = -0.45; b.position.x = 0.45; b.rotation.y = Math.PI / 2; g.add(a); g.add(b); return g;
+    'enslavement-forced-labor': function () {
+      // Silver chain: three interlocking links, whatever the category color.
+      var g = new T.Group(), link = geo('chainlink', function () { return new T.TorusGeometry(0.5, 0.15, 14, 36); });
+      var steel = mat('#c9ced8', { metal: 1, rough: 0.16, glow: 0.18 });
+      for (var i = 0; i < 3; i++) {
+        var l = new T.Mesh(link, steel); l.scale.set(1.25, 0.8, 1);
+        l.position.x = (i - 1) * 0.92; if (i % 2) l.rotation.x = Math.PI / 2; g.add(l);
+      }
+      g.rotation.z = Math.PI / 7; return g;
     },
     'repression': function (c) {
       var m = new T.Mesh(geo('hex', function () { return new T.CylinderGeometry(1.1, 1.1, 0.45, 6); }), mat(c, { flat: true }));
@@ -144,7 +149,7 @@
   };
   var GLYPHS = {
     'genocide': '◆', 'massacre': '▼', 'war-crime': '✕', 'torture-detention': '▣', 'forced-removal': '➤',
-    'enslavement-forced-labor': '∞', 'repression': '⬢', 'famine': '◡', 'covert-intervention': '⬟', 'covert-program': '◉',
+    'enslavement-forced-labor': '⛓\uFE0E', 'repression': '⬢', 'famine': '◡', 'covert-intervention': '⬟', 'covert-program': '◉',
     'human-experimentation': '⬮', 'protest-resistance': '★', 'theory': '?', 'conquest-occupation': '⚑\uFE0E',
     'rights-law': '▥', 'welfare-opportunity': '⌂', 'humanitarian-aid': '✚', 'environment-health': '❦\uFE0E', 'redress-apology': '♥\uFE0E', 'justice-accountability': '⚖\uFE0E'
   };
@@ -168,6 +173,9 @@
     var spin = new T.Group();
     spin.add(build(color));
     outer.add(spin);
+    // Invisible, slightly larger target so small or crowded icons are easy to click.
+    var hit = new T.Mesh(geo('hit', function () { return new T.SphereGeometry(1.7, 10, 8); }), hitMat || (hitMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })));
+    outer.add(hit);
     var glow = new T.Sprite(new T.SpriteMaterial({ map: glowTexture(), color: color, transparent: true, opacity: opts.theory ? 0.3 : 0.6, blending: T.AdditiveBlending, depthWrite: false }));
     glow.scale.set(5, 5, 1); glow.userData.glow = true; spin.add(glow);
     if (opts.now) {

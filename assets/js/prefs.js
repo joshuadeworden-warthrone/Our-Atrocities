@@ -85,7 +85,7 @@
     'This is a pre-release. Every event is still being checked, and you can report errors from any event.':
       'Esta es una versión preliminar. Todos los eventos se siguen revisando y puedes informar de errores desde cualquier evento.',
     'Browse the lessons': 'Ver las lecciones', 'Explore on my own': 'Explorar por mi cuenta', 'Read the evidence standard': 'Leer el criterio de pruebas',
-    'Evidence standard': 'Criterio de pruebas', 'Report an error': 'Informar de un error',
+    'Evidence standard': 'Criterio de pruebas', 'Report an error': 'Informar de un error', 'Suggest an event': 'Sugerir un evento', 'Share today\'s story': 'Compartir la historia de hoy', 'Story of the day': 'Historia del día',
     'Pre-release: every event is still under review.': 'Versión preliminar: todos los eventos siguen en revisión.',
     'This week in history': 'Esta semana en la historia', 'On this day': 'Tal día como hoy',
     'This account describes killing and abuse in factual detail.': 'Este relato describe asesinatos y abusos con detalle factual.',

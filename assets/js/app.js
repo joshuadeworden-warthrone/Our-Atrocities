@@ -8,7 +8,7 @@
     ['war-crime', 'War crime', '#e0a458'],
     ['torture-detention', 'Torture and detention abuse', '#c45bd6'],
     ['forced-removal', 'Forced removal and internment', '#4f9dde'],
-    ['enslavement-forced-labor', 'Enslavement and forced labor', '#9b6b43'],
+    ['enslavement-forced-labor', 'Enslavement and forced labor', '#b9c0cc'],
     ['repression', 'Repression', '#7bc47f'],
     ['famine', 'Famine', '#c9a227'],
     ['covert-intervention', 'Covert intervention', '#8a8fa3'],
@@ -447,7 +447,7 @@
       var g = groups[k]; if (g.length < 2) return;
       g.forEach(function (e, i) {
         if (i === 0) return;
-        var a = i * 2.39996, r = 0.55 * Math.sqrt(i);
+        var a = i * 2.39996, r = 0.75 * Math.sqrt(i);
         e._lat = e.location.lat + r * Math.sin(a);
         e._lng = e.location.lng + r * Math.cos(a) / Math.max(0.3, Math.cos(e.location.lat * Math.PI / 180));
       });
@@ -509,7 +509,7 @@
         var dy = plat(o) - la, dx = (((plng(o) - lo) + 540) % 360 - 180) * k;
         if (dx * dx + dy * dy < r * r) n++;
       });
-      var f = Math.max(0.38, Math.min(1, 1 / Math.sqrt(1 + n * 0.45)));
+      var f = Math.max(0.26, Math.min(1, 1 / Math.sqrt(1 + n * 0.7)));
       // Sub-events (with a parent) only appear once you zoom in, unless one is open.
       if (e.parent && alt > 1.1 && state.event !== e.id && !(tour.active && tourEventId === e.id)) f = 0.001;
       crowdFactor[e.id] = f;
@@ -673,7 +673,7 @@
         esc(src.publisher) + '. <span class="notes">' + esc(TIER_NAMES[src.tier] || '') + arch + '</span></li>';
     }).join('') + '</ol>';
     h += '<p class="notes">Last checked ' + esc(e.last_checked) + '. <a href="events/' + esc(e.id) + '.html">Permanent page</a> · ' +
-      '<a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=' + encodeURIComponent('Correction: ' + e.title) + '" rel="noopener" target="_blank">Report an error</a></p>';
+      '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
     return h;
   }
   function ordered() {
@@ -804,7 +804,7 @@
     }).join('') + '</ol>';
     h += '<div class="story-nav"><button type="button" data-card="1">Share card</button></div>';
     h += '<p class="notes">' + (p.last_checked ? 'Last checked ' + esc(p.last_checked) + '. ' : '') +
-      '<a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?title=' + encodeURIComponent('Correction: ' + p.name) + '" rel="noopener" target="_blank">Report an error</a></p>';
+      '<a href="' + reportUrl(p.name, 'people/' + p.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
     return h;
   }
   function openPerson(id, opts) {
@@ -830,6 +830,10 @@
   }
 
   /* ---------- Share cards (image for social media) ---------- */
+  var REPO = 'https://github.com/joshuadeworden-warthrone/Our-Atrocities';
+  function reportUrl(title, path) {
+    return REPO + '/issues/new?template=report-error.yml&title=' + encodeURIComponent('Correction: ' + title) + '&page=' + encodeURIComponent(title + ' (' + siteBase() + path + ')');
+  }
   function siteBase() { var m = document.querySelector('meta[name="oa-site"]'); if (m && m.content) return m.content; return (document.baseURI || location.href).split('#')[0].split('?')[0].replace(/[^/]*$/, ''); }
   function sourceNames(x) {
     var seen = {}, out = [];
@@ -928,11 +932,17 @@
     panel.innerHTML = '<div class="otd-head"><b>' + esc(title) + '</b><button type="button" class="icon" data-close aria-label="Close">&times;</button></div>' +
       (items.length ? '<ol>' + items.map(function (x) {
         return '<li><button type="button" data-go="' + esc(x.e.id) + '"><span class="yr">' + x.year + (items.exact ? '' : '<small>' + esc(fmtMd(x.md)) + '</small>') + '</span><span><b>' + esc(x.e.title) + '</b><br>' + esc(x.text) + '</span></button></li>';
-      }).join('') + '</ol>' : '<p class="notes">No dated events on the map fall on this day yet. Check back tomorrow.</p>');
+      }).join('') + '</ol><button type="button" class="primary otd-share" data-share-day>Share today\'s story</button>' : '<p class="notes">No dated events on the map fall on this day yet. Check back tomorrow.</p>');
     document.body.appendChild(panel);
     b.addEventListener('click', function () { panel.hidden = !panel.hidden; });
     panel.addEventListener('click', function (ev) {
       if (ev.target.closest('[data-close]')) { panel.hidden = true; return; }
+      if (ev.target.closest('[data-share-day]')) {
+        // One post a day: a share card for today's top story, labelled with the date.
+        var x = items[0], d = eventCardData(x.e);
+        d.eyebrow = (items.exact ? 'On this day, ' + label : 'This week in history') + ' · ' + x.year;
+        openShareCard(d); return;
+      }
       var g = ev.target.closest('[data-go]'); if (g) { if (window.innerWidth <= 700) panel.hidden = true; openStory(g.getAttribute('data-go')); }
     });
   }
