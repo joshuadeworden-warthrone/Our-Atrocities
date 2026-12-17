@@ -11112,9 +11112,9 @@
     "evidence_strength": "disproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "Between July 1969 and December 1972, NASA's Apollo program landed 12 astronauts on the Moon in six missions (Apollo 11, 12, 14, 15, 16 and 17). The idea that the landings were staged began with Bill Kaysing's self-published 1976 book 'We Never Went to the Moon' and spread through a 2001 Fox TV special, Bart Sibrel's films and, later, YouTube and TikTok. Believers argue the U.S. faked the landings to beat the Soviet Union in the Cold War space race, and point to photos, video and gaps in the record. Polls have found that around 5 to 10 percent of Americans doubt the landings. This entry lays out each major claim in its strongest form, then the evidence on it, so you can judge for yourself.",
-      "who_was_affected": "No direct victims. The claim targets the 12 astronauts who walked on the Moon and the roughly 400,000 people who worked on Apollo. Buzz Aldrin was repeatedly confronted; in 2002, after Bart Sibrel called him 'a coward, a liar and a thief' to his face, the 72-year-old Aldrin punched him, and prosecutors declined to charge him.",
-      "what_the_records_show": "The landings left physical evidence that anyone can test today, and much of it comes from outside NASA, including from the Soviet Union, the U.S.'s main rival, which tracked the missions and never claimed they were faked. Apollo crews brought back 382 kilograms (842 pounds) of Moon rock and soil, studied by scientists in dozens of countries; it matches samples the Soviet Union's robot Luna probes later returned. Observatories have bounced lasers off reflectors the astronauts left since August 1969, and still do. Since 2009 NASA's Lunar Reconnaissance Orbiter has photographed all six landing sites, showing the landers, rover tracks and the astronauts' footpaths; India's Chandrayaan-2 orbiter photographed the Apollo 11 and 12 landers in 2021, and Japan's Kaguya orbiter detected the 'halo' left by the Apollo 15 engine in 2008. In April 2026 NASA's Artemis II carried four astronauts, including a Canadian, around the Moon, the first crewed lunar flight since 1972.",
+      "what_happened": "Between July 1969 and December 1972, NASA's Apollo program landed 12 astronauts on the Moon in six missions (Apollo 11, 12, 14, 15, 16 and 17). The claim that the landings were staged has circulated since the 1970s through books, TV specials, hoax films such as Bart Sibrel's and, later, YouTube and TikTok. Believers argue the U.S. faked the landings to beat the Soviet Union in the space race, and point to photos, video and gaps in the record. This entry lays out each major claim, then the evidence on it, so you can judge for yourself.",
+      "who_was_affected": "No direct victims. The claim targets the 12 astronauts who walked on the Moon and the people who worked on Apollo. Hoax filmmaker Bart Sibrel repeatedly confronted astronauts, demanding they swear on a Bible; in 2002 Buzz Aldrin punched him after one such confrontation.",
+      "what_the_records_show": "The landings left physical evidence, some of it checked outside NASA. NASA's Lunar Reconnaissance Orbiter began photographing the Apollo landing sites in 2009, and its sharper 2011 images of the Apollo 12, 14 and 17 sites show the descent stages, science equipment and the paths the astronauts walked. Orbiters from other countries have since imaged the Apollo 11 site too, including India's Chandrayaan-2 and Japanese and Chinese missions. Apollo crews also brought back lunar samples studied by scientists around the world. In April 2026 NASA's Artemis II carried four astronauts, including Canadian Jeremy Hansen, on a flyby of the Moon, the first people to travel to the Moon in more than half a century.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -11125,7 +11125,7 @@
               "source_id": "s5"
             },
             {
-              "view": "A separate clip shows Neil Armstrong declining to swear on a Bible for Bart Sibrel, a hoax filmmaker who ambushed astronauts. Refusing a stranger's demand is not an admission.",
+              "view": "A separate clip shows Neil Armstrong declining to swear on a Bible for Bart Sibrel, a conspiracy filmmaker who ambushed astronauts. Refusing a stranger's demand is not an admission.",
               "source_id": "s6"
             }
           ]
@@ -11140,18 +11140,18 @@
         "publisher": "NASA Scientific Visualization Studio",
         "url": "https://svs.gsfc.nasa.gov/10818/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
         "tier": 2,
         "title": "LROC's First Look at the Apollo Landing Sites",
         "publisher": "Arizona State University, Lunar Reconnaissance Orbiter Camera team",
-        "url": "https://www.lroc.asu.edu/images/157",
+        "url": "https://lroc.im-ldi.com/images/157",
         "archived_url": "",
         "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "link_status": "old lroc.asu.edu URL now redirects here 2026-12-17; not yet re-read"
       },
       {
         "id": "s3",
@@ -11160,8 +11160,8 @@
         "publisher": "Royal Museums Greenwich (Royal Observatory)",
         "url": "https://www.rmg.co.uk/stories/space-astronomy/moon-landing-conspiracy-theories-debunked",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -11170,8 +11170,8 @@
         "publisher": "PetaPixel",
         "url": "https://petapixel.com/2024/07/24/which-country-captured-the-best-photo-of-the-apollo-11-landing-site",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; supports Chandrayaan-2, Japanese and Chinese images of the Apollo 11 site only 2026-12-17"
       },
       {
         "id": "s5",
@@ -11180,8 +11180,8 @@
         "publisher": "Snopes",
         "url": "https://www.snopes.com/fact-check/buzz-aldrin-moon-admission/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s6",
@@ -11190,8 +11190,8 @@
         "publisher": "Logically Facts",
         "url": "https://www.logicallyfacts.com/en/fact-check/false-video-shows-man-exposing-astronaut-neil-armstrong-for-the-fake-moon-landing",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s7",
@@ -11200,8 +11200,8 @@
         "publisher": "NASA",
         "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s8",
@@ -11215,11 +11215,15 @@
       }
     ],
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1, s3-s7. Cut claims none of the sources contain (sample mass, lasers, Soviet tracking, Kaysing/Fox, polling, Aldrin charges); Artemis II wording matched to NASA ('more than half a century'). Still in review for s8 replacement."
       }
     ],
     "theory": {
@@ -11319,11 +11323,9 @@
       "What evidence would change your mind about the landings, in either direction?"
     ],
     "review_notes": [
-      "Replace s8 (Wikipedia, not citable) with JAXA's 2008 Kaguya release, ISRO's 2021 Chandrayaan-2 release and Bender et al., Science (1973) before publishing.",
-      "Kaysing (1976) and the 2001 Fox special need their own sources; the RMG page gives context only.",
-      "Confirm the 5-10% polling figure (Gallup 1999; YouGov 2019) and the 600 million TV audience.",
-      "Featured entry at Joshua's request (Dec 17 2026). Evidence label unchanged: evidence still refutes the claim.",
-      "Archive every source link on web.archive.org before publishing."
+      "s8 is Wikipedia (not citable): replace it or remove it. Its claims (Kaguya 2008 Apollo 15 halo, Chandrayaan-2 Apollo 12 image) were cut from the text until sourced.",
+      "Cut until sourced (primary or Tier 2): 382 kg of samples, laser reflectors still in use, Soviet tracking, Luna sample match, Kaysing's 1976 book, the 2001 Fox special, 5-10% polling, and prosecutors declining to charge Aldrin. RMG (s3) does not contain them.",
+      "Re-read s2 at its new address (lroc.im-ldi.com)."
     ],
     "claims": [
       {
@@ -11410,7 +11412,8 @@
           "s4"
         ]
       }
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "nine-eleven-inside-job",
@@ -12317,7 +12320,7 @@
     "evidence_strength": "unproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "'Deep state' comes from the Turkish 'derin devlet,' a term for networks of military, intelligence and criminal figures inside the Turkish state, some of which were exposed in investigations there. In the U.S. it became popular around 2016 for the claim that unelected officials, especially in the FBI and CIA, secretly work together to run the government and overturn the choices of elected leaders. People across politics use it, with different targets.",
+      "what_happened": "'Deep state' comes from the Turkish 'derin devlet,' a term popularized by Turkey's 1996 Susurluk scandal, which exposed ties between security officials, politicians and organized crime. In the U.S. it spread in the late 2010s, used in Breitbart pieces in December 2016 and in President Trump's inner circle by early 2017, for the claim that unelected officials, especially in the FBI and CIA, secretly work together to run the government and overturn the choices of elected leaders. People across politics use it, with different targets.",
       "who_was_affected": "The claim targets federal employees as a group. Real abuses by agencies (below) did affect individuals and the public.",
       "what_the_records_show": "The record does show agencies overstepping. The Church Committee in 1975 and 1976 documented decades of illegal spying and covert action hidden from Congress and presidents (see COINTELPRO and the domestic spying entries). In December 2019 the Justice Department Inspector General found 17 significant errors and omissions in the FBI's surveillance applications on a Trump campaign adviser, while finding the investigation itself was properly opened and finding no documentary evidence that political bias drove that decision. Officials leak, resist policies and sometimes act without authority. What no investigation has found is a single coordinated network that secretly controls the U.S. government.",
       "what_those_responsible_said": [],
@@ -12345,8 +12348,8 @@
         "publisher": "U.S. Department of Justice, Office of the Inspector General",
         "url": "https://live-doj.oversight.gov/sites/default/files/2020-08/2019-12-09.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened 2026-12-17: PDF and OIG landing page load, but text of findings not readable here; '17 significant errors' and predication findings still to confirm"
       },
       {
         "id": "s2",
@@ -12365,8 +12368,8 @@
         "publisher": "War on the Rocks",
         "url": "https://warontherocks.com/2019/02/how-the-deep-state-came-to-america-a-history/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "related": [
@@ -12374,11 +12377,15 @@
       "operation-chaos-shamrock-minaret",
       "nsa-mass-surveillance-2013"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s3 (War on the Rocks, Gingeras): origin rewritten to Susurluk 1996 and the 2016-17 US spread as the source states. s1 findings could not be read here; left in review."
       }
     ],
     "theory": {
@@ -12412,10 +12419,11 @@
       "Who should oversee intelligence agencies, and how would you know if oversight is working?"
     ],
     "review_notes": [
-      "Add the 2023 Durham report as Tier 1 and the Turkish Susurluk scandal (1996) for the term's origin.",
-      "Confirm '17 significant errors and omissions' wording in s1.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "Confirm in s1 (OIG report, Executive Summary/Ch. 12) the '17 significant errors and omissions' wording, the finding that the investigation was opened with an authorized purpose and sufficient predication, and 'no documentary or testimonial evidence' of political bias. The PDF text could not be read from this environment.",
+      "Church Committee Book III (s2): intelligence.senate.gov PDF did not load; swap to the AARC copy and confirm.",
+      "Optional: add the 2023 Durham report as Tier 1."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "israel-us-policy-influence",
