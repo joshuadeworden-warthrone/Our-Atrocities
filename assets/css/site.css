@@ -323,7 +323,6 @@ figure.thumb img { display: block; width: 100%; height: 150px; object-fit: cover
 .legend .glyph { width: 14px; text-align: center; font-size: 13px; text-shadow: 0 0 6px currentColor; }
 
 /* ---------- Lessons (collection cards) ---------- */
-.lessons-btn { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, #0d1220); }
 .lessons { position: fixed; inset: 0; z-index: 60; background: rgba(3,5,10,.78); padding: 70px 18px 18px; overflow-y: auto; }
 .lessons[hidden] { display: none; }
 .lessons-card { max-width: 1100px; margin: 0 auto; }
@@ -399,3 +398,33 @@ body.now-mode .topbar::after { content: "Now: ongoing events and cases before th
 #toggle-facts[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, #0d1220); }
 .topics[data-section=facts] { border-color: transparent; }
 body:has(#topics:not([hidden])) .topbar { z-index: 57; background: var(--bg); }
+
+/* ---------- Header tabs, actions and right-hand filters ---------- */
+.views { align-items: center; }
+.tabs { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: rgba(11,16,28,.85); margin-right: 6px; }
+.tabs .section-btn { border: 1px solid transparent; background: transparent; border-radius: 999px; padding: 6px 14px; color: #c3c9d6; transition: background .15s ease, color .15s ease; }
+.tabs .section-btn:hover { color: #fff; background: rgba(255,255,255,.06); }
+.tabs .section-btn[aria-pressed=true] { color: #fff; font-weight: 600; }
+#toggle-facts[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 26%, #0d1220); }
+.action-btn span { font-size: 10px; margin-right: 3px; color: var(--accent); }
+#toggle-filters[aria-expanded=true] { border-color: var(--accent); }
+.filters { left: auto; right: 14px; z-index: 58; transform: translateX(120%); box-shadow: -10px 0 30px -10px rgba(0,0,0,.6); }
+.filters.open { transform: none; }
+.filters .checks .glyph { width: 14px; text-align: center; display: inline-block; }
+.field[hidden] { display: none; }
+@media (min-width: 701px) {
+  body.filters-open .story { right: 330px; }
+  body.filters-open .topics[data-section=covert], body.filters-open .topics[data-section=facts] { padding-right: 340px; }
+  body.filters-open .legend { display: none; }
+}
+@media (max-width: 700px) {
+  .filters { left: 0; right: 0; transform: translateY(110%); }
+  .filters.open { transform: none; }
+  .tabs { margin-right: 2px; }
+  .tabs .section-btn { padding: 5px 9px; }
+}
+body:has(#topics:not([hidden])) .topbar::after { display: none; }
+body:has(#topics:not([hidden])) .foot { display: none; }
+@media (max-width: 700px) {
+  .topics[data-section=covert], .topics[data-section=facts] { padding-top: 104px; }
+}

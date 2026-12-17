@@ -18,19 +18,21 @@
     </div>
   </div>
   <nav class="views" aria-label="View">
-    <button type="button" id="start-tour-top" class="lessons-btn">Lessons</button>
+    <div class="tabs" role="group" aria-label="Sections">
     <button type="button" id="toggle-facts" class="section-btn" data-section="" aria-pressed="true">Facts &amp; atrocities</button>
     <button type="button" id="toggle-covert" class="section-btn" data-section="covert" aria-pressed="false" title="Documented secret programs, and theories checked against the record">Covert &amp; theories</button>
     <button type="button" id="toggle-good" class="section-btn" data-section="good" aria-pressed="false" hidden title="Things the U.S. government did that helped people">The good</button>
     <button type="button" id="toggle-now" class="section-btn" data-section="now" aria-pressed="false" hidden title="Current events and cases in court">Now</button>
-    <button type="button" id="open-about">About</button>
+    </div>
+    <button type="button" id="start-tour-top" class="action-btn"><span aria-hidden="true">▶</span> Lessons</button>
+    <button type="button" id="open-about" class="action-btn">About</button>
     <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters">Filters <span id="filter-count"></span></button>
   </nav>
 </header>
 
 <aside id="filters" class="filters" aria-label="Filters">
   <div class="filters-head">
-    <h2>Filter events</h2>
+    <h2 id="filters-title">Filter events</h2>
     <button type="button" id="close-filters" class="icon" aria-label="Close filters">&times;</button>
   </div>
   <label class="field">Search
@@ -44,16 +46,16 @@
       <label>To <input type="number" id="f-to" inputmode="numeric"></label>
     </div>
   </fieldset>
-  <label class="field">Responsible party
+  <label class="field" id="f-party-label">Responsible party 
     <select id="f-party"><option value="">Any</option></select>
   </label>
   <label class="field">Where it happened
     <select id="f-country"><option value="">Anywhere</option></select>
   </label>
-  <label class="field">U.S. state
+  <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
-  <label class="field">At least this many killed
+  <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
       <option value="100">100</option>
