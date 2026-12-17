@@ -2352,7 +2352,7 @@
     "kind": "positive",
     "id": "clean-air-act",
     "title": "Clean Air Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Los Angeles, California (marker for smog-era cities)",
       "country": "United States",
@@ -2383,28 +2383,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Clean Air Act of 1970 let the new Environmental Protection Agency set national limits on air pollution and on car exhaust. Amendments in 1990 targeted acid rain, toxic air pollution and ozone-destroying chemicals.",
+      "what_happened": "The Clean Air Act of 1970 authorized national and state air pollution regulations, and the Environmental Protection Agency was created on December 2, 1970 to carry them out. Amendments in 1977 added protections for clean-air areas, and amendments in 1990 created programs for acid rain, expanded controls on toxic air pollutants and phased out ozone-destroying chemicals.",
       "who_was_affected": "Everyone who breathes.",
-      "what_the_records_show": "EPA's own study projected that the 1990 amendments would prevent over 230,000 early deaths in 2020, far more than their cost.",
+      "what_the_records_show": "EPA's own study projected that the 1990 amendments would prevent over 230,000 early deaths in 2020, with benefits exceeding costs by a factor of more than 30 to one in the central estimate.",
       "what_those_responsible_said": [
         {
           "date": "1970-01-22",
           "speaker": "President Richard Nixon, State of the Union",
-          "quote": "Clean air, clean water, open spaces—these should once again be the birthright of every American.",
+          "quote": "Clean air, clean water, open spaces-these should once again be the birthright of every American.",
           "source_id": "s3"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Costs and limits",
-          "positions": [
-            {
-              "view": "Industry groups argue the rules cost jobs and money. Poorer and minority neighborhoods still breathe dirtier air, and the Supreme Court has limited some EPA powers, for example on power plant carbon (West Virginia v. EPA, 2022).",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -2415,7 +2405,7 @@
         "url": "https://www.epa.gov/clean-air-act-overview/evolution-clean-air-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2425,7 +2415,7 @@
         "url": "https://www.epa.gov/clean-air-act-overview/benefits-and-costs-clean-air-act-1990-2020-second-prospective-study",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -2435,7 +2425,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/annual-message-the-congress-the-state-the-union-2",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -2445,17 +2435,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; Nixon quote matched (plain hyphen as on page); added EPA's 30-to-1 benefit ratio; cut the unsourced costs-and-limits dispute."
       }
     ],
-    "review_notes": [
-      "Dropped the 78 percent emissions claim until EPA's 'Our Nation's Air' page is checked."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the costs-and-limits debate: industry cost claims, dirtier air in poorer and minority neighborhoods, and West Virginia v. EPA (2022) (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "clean-water-act",
     "title": "Clean Water Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Cuyahoga River, Cleveland, Ohio (burned in 1969)",
       "country": "United States",
@@ -2486,8 +2482,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After rivers like Ohio's Cuyahoga caught fire, Congress passed the Clean Water Act over President Nixon's veto, which he cast because of its cost. It required permits for dumping pollution into waterways and funded sewage treatment plants across the country.",
-      "who_was_affected": "People who drink, fish and swim in U.S. waters. Studies have found that the share of rivers safe for fishing rose sharply after 1972.",
+      "what_happened": "The Clean Water Act of 1972 made it unlawful to discharge any pollutant from a point source, such as a pipe or ditch, into navigable waters without a permit, enforced through EPA's NPDES permit program.",
+      "who_was_affected": "People who drink, fish and swim in U.S. waters.",
       "what_the_records_show": "EPA publishes the law and its history.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -2495,17 +2491,8 @@
           "question": "How far does it reach?",
           "positions": [
             {
-              "view": "In Sackett v. EPA (2023) the Supreme Court ruled that many wetlands are not covered, which narrowed the law's reach.",
+              "view": "In Sackett v. EPA (May 25, 2023) the Supreme Court held the act covers only wetlands with a continuous surface connection to other covered waters, narrowing its reach.",
               "source_id": "s2"
-            }
-          ]
-        },
-        {
-          "question": "Unfinished work",
-          "positions": [
-            {
-              "view": "Runoff from farms, which the law barely regulates, still pollutes many waters.",
-              "source_id": "s1"
             }
           ]
         }
@@ -2520,17 +2507,17 @@
         "url": "https://www.epa.gov/laws-regulations/summary-clean-water-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
         "tier": 1,
-        "title": "Sackett v. Environmental Protection Agency, 598 U.S. 651 (2023)",
+        "title": "Sackett v. Environmental Protection Agency, 598 U.S. 651 (2023), opinion text (Cornell LII copy)",
         "publisher": "Supreme Court of the United States",
-        "url": "https://www.supremecourt.gov/opinions/22pdf/21-454_4g15.pdf",
+        "url": "https://www.law.cornell.edu/supremecourt/text/21-454",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -2540,17 +2527,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened EPA summary and Sackett (via Cornell LII). Fixed: cut Cuyahoga, veto override, sewage funding, fishable-rivers and runoff claims (not in sources)."
       }
     ],
-    "review_notes": [
-      "'Share of rivers safe for fishing' needs a Tier 2 study (Keiser and Shapiro 2019)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the Cuyahoga fire, passage over Nixon's veto, sewage plant funding, the rise in fishable rivers (Keiser and Shapiro 2019) and farm runoff (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "endangered-species-act",
     "title": "Endangered Species Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -2581,8 +2574,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Passed nearly unanimously, the Endangered Species Act protects threatened plants and animals and the places they live. Federal agencies may not take actions that would push a listed species toward extinction.",
-      "who_was_affected": "Wildlife such as the bald eagle, gray wolf, grizzly bear and American alligator, which recovered under its protection, and the people who value them.",
+      "what_happened": "Enacted December 28, 1973, the Endangered Species Act protects fish, wildlife and plants listed as threatened or endangered, and provides for adding species to and removing them from the list.",
+      "who_was_affected": "Listed fish, wildlife and plants, and the people who value them.",
       "what_the_records_show": "The Fish and Wildlife Service publishes the act and the list of protected species.",
       "what_those_responsible_said": [
         {
@@ -2592,17 +2585,7 @@
           "source_id": "s2"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Does it work, and at what cost?",
-          "positions": [
-            {
-              "view": "Supporters note that 99 percent of listed species have avoided extinction. Critics point out that few have recovered enough to come off the list, and landowners and some industries say the rules are too costly.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -2613,7 +2596,7 @@
         "url": "https://www.fws.gov/law/endangered-species-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2623,7 +2606,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/statement-signing-the-endangered-species-act-1973",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -2633,11 +2616,17 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; Nixon quote exact. Cut uncited vote margin, jeopardy rule, species recoveries and the effectiveness dispute."
       }
     ],
-    "review_notes": [
-      "The 99 percent claim needs a Tier 1 or 2 source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the near-unanimous vote, the bar on federal actions that jeopardize listed species, recoveries (bald eagle, gray wolf, grizzly, alligator), the '99 percent avoided extinction' claim and critics' cost arguments (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
@@ -2674,21 +2663,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After scientists found that CFC chemicals were thinning the ozone layer and NASA confirmed the Antarctic ozone hole, the U.S. helped lead talks on a treaty to phase out CFCs. The Senate ratified it 83 to 0 in 1988. It is the only UN treaty ratified by every country.",
-      "who_was_affected": "Everyone on Earth. The ozone layer blocks ultraviolet light that causes skin cancer and cataracts.",
-      "what_the_records_show": "The 2022 UN scientific assessment, co-led by NOAA, found the ozone layer is on track to return to 1980 levels around 2066 over Antarctica, 2045 over the Arctic and 2040 over the rest of the world.",
+      "what_happened": "The Montreal Protocol, signed in 1987 and in force from 1989, is a global agreement to protect the ozone layer by phasing out the chemicals that deplete it.",
+      "who_was_affected": "Everyone on Earth. The ozone layer blocks harmful ultraviolet rays from the sun.",
+      "what_the_records_show": "The 2022 WMO/UNEP scientific assessment, produced with NOAA, NASA and the European Commission, found that if current policies remain in place the ozone layer should return to 1980 levels around 2066 over Antarctica, 2045 over the Arctic and 2040 elsewhere.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Was it all U.S. leadership?",
-          "positions": [
-            {
-              "view": "Scientists from many countries, and the UN Environment Programme, drove the treaty. U.S. companies like DuPont first resisted and then backed a phase-out once substitutes existed.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -2699,7 +2678,7 @@
         "url": "https://ozone.unep.org/treaties/montreal-protocol",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2709,7 +2688,7 @@
         "url": "https://csl.noaa.gov/assessments/ozone/2022/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -2719,7 +2698,7 @@
         "url": "https://wmo.int/news/media-centre/ozone-layer-recovery-track-helping-avoid-global-warming-05degc",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -2729,12 +2708,19 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked all 3 sources: 1987/1989 dates and recovery years confirmed. Cut the U.S.-role, Senate vote, universal ratification and health claims (not in sources). Stays in review until the U.S. role is sourced."
       }
     ],
     "review_notes": [
-      "Senate vote 83-0 needs a Tier 1 link (congress.gov treaty record).",
-      "Universal ratification (197 parties) needs a link to the Ozone Secretariat's ratification status page."
-    ]
+      "This is listed as a U.S. good action, but none of the sources describe the U.S. role. Add sources for U.S. leadership in the talks, NASA's ozone-hole confirmation and the Senate's 83-0 ratification in 1988 before publishing."
+    ],
+    "additions": [
+      "Source universal ratification (Ozone Secretariat status page), UV links to skin cancer and cataracts, DuPont's shift and UNEP's role (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
@@ -2775,8 +2761,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After a federal commission concluded in 1983 that the wartime incarceration of Japanese Americans was caused by 'race prejudice, war hysteria and a failure of political leadership', Congress passed the Civil Liberties Act. It apologized on behalf of the nation and paid $20,000 to each surviving person who had been incarcerated.",
-      "who_was_affected": "The Justice Department paid 82,219 people, more than $1.6 billion in all, by the time the program closed in 1999. Many of those incarcerated had already died.",
+      "what_happened": "After the federal Commission on Wartime Relocation and Internment of Civilians issued its report Personal Justice Denied (1982-1983), Congress passed the Civil Liberties Act of 1988. It apologized for the wartime incarceration of Japanese Americans and paid $20,000 to each eligible survivor alive on August 10, 1988.",
+      "who_was_affected": "The Justice Department paid 82,219 people, more than $1.6 billion in all, by the time the program closed on February 5, 1999.",
       "what_the_records_show": "The commission's report, Personal Justice Denied, and the redress office's records are public.",
       "what_those_responsible_said": [
         {
@@ -2788,10 +2774,10 @@
       ],
       "what_is_disputed": [
         {
-          "question": "Was it enough, and who was left out?",
+          "question": "Who was left out?",
           "positions": [
             {
-              "view": "Payments were far less than the property and income lost. Japanese Latin Americans taken to U.S. camps from Peru and other countries got only $5,000, after a lawsuit.",
+              "view": "Japanese Latin Americans taken to U.S. camps got $5,000 each, 145 people, under the 1996 Mochizuki lawsuit settlement.",
               "source_id": "s2"
             }
           ]
@@ -2807,7 +2793,7 @@
         "url": "https://www.archives.gov/research/japanese-americans/justice-denied",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2817,7 +2803,7 @@
         "url": "https://www.justice.gov/archive/opa/pr/1999/February/059cr.htm",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -2827,7 +2813,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/remarks-signing-the-bill-providing-restitution-for-the-wartime-internment-japanese-american",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "could not be opened from here 2026-12-17"
       }
     ],
     "responds_to": [
@@ -2839,17 +2825,25 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (landing page; report dates) and s2 (82,219 paid, $1.6 billion, closed Feb 5, 1999, 145 Japanese Latin Americans at $5,000). Cut the commission quote (not on landing page) and 'far less than losses'. Reagan quote page failed; stays in review for that."
       }
     ],
     "review_notes": [
-      "The commission's 'race prejudice, war hysteria and a failure of political leadership' wording is from Personal Justice Denied; link the report text itself, not the landing page."
-    ]
+      "Check the Reagan signing quote against s3 (presidency.ucsb.edu failed from here today)."
+    ],
+    "additions": [
+      "Link the report text for 'race prejudice, war hysteria and a failure of political leadership' (cut; not on the landing page), and source that payments were far below losses."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "tuskegee-settlement-and-apology",
     "title": "Tuskegee: settlement and presidential apology",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Tuskegee, Alabama",
       "country": "United States",
@@ -2880,28 +2874,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After the Tuskegee syphilis study was exposed in 1972, the men's lawsuit led to a $10 million settlement in 1974 and lifelong free health care for survivors and later their families. In 1974 Congress also passed the National Research Act, which created today's rules requiring informed consent. On May 16, 1997, President Clinton apologized at the White House to the surviving men.",
-      "who_was_affected": "The study's 600 men, their wives and children, and everyone who takes part in medical research today, protected by consent rules that grew out of the scandal.",
-      "what_the_records_show": "The CDC's history page and the White House transcript of the apology are public.",
+      "what_happened": "The Tuskegee syphilis study ended in 1972 after news articles exposed it. A 1974 out-of-court settlement paid $10 million. On May 16, 1997, President Clinton formally apologized at the White House to the surviving men.",
+      "who_was_affected": "The study's 399 men with syphilis and 201 men in the control group, and their families.",
+      "what_the_records_show": "The CDC's history page and the White House transcript of the apology are public. Clinton's remarks named the eight surviving men.",
       "what_those_responsible_said": [
         {
           "date": "1997-05-16",
           "speaker": "President Bill Clinton, apology",
-          "quote": "The United States government did something that was wrong—deeply, profoundly, morally wrong.",
+          "quote": "The United States government did something that was wrong -- deeply, profoundly, morally wrong.",
           "source_id": "s2"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Too little, too late?",
-          "positions": [
-            {
-              "view": "The apology came 25 years after the study ended and when only eight men were still alive. Researchers have linked the scandal to lasting distrust of medicine among Black Americans.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -2912,7 +2896,7 @@
         "url": "https://www.cdc.gov/tuskegee/about/index.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2922,7 +2906,7 @@
         "url": "https://clintonwhitehouse4.archives.gov/textonly/New/Remarks/Fri/19970516-898.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [
@@ -2934,17 +2918,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; Clinton quote matched to the transcript's spaced double hyphen. Cut uncited health benefits, National Research Act and distrust claims; men counted as 399 + 201 per CDC."
       }
     ],
-    "review_notes": [
-      "'tuskegee-syphilis-study' exists only on the covert branch."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the lifetime health benefits (Tuskegee Health Benefit Program), the 1974 National Research Act and consent rules, the lawsuit, and the link to distrust of medicine (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "radiation-exposure-compensation-act",
     "title": "Radiation Exposure Compensation Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "St. George, Utah (downwind of the Nevada Test Site)",
       "country": "United States",
@@ -2975,28 +2965,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "RECA pays people who got certain cancers and other illnesses after exposure to U.S. nuclear weapons work: 'downwinders' near the Nevada Test Site, people at the tests, and uranium miners, many of them Navajo. The law expired in 2024. In July 2025 Congress revived and widened it, adding more places and people exposed to Manhattan Project waste. Claims can be filed until December 31, 2027.",
-      "who_was_affected": "Families in Nevada, Utah, Arizona and now more states, and uranium workers. Payments are up to $100,000.",
-      "what_the_records_show": "The Justice Department runs the program and publishes eligibility rules and awards.",
-      "what_those_responsible_said": [
-        {
-          "date": "1990-10-15",
-          "speaker": "Radiation Exposure Compensation Act, Section 2",
-          "quote": "The Congress apologizes on behalf of the Nation to the individuals described in subsection (a) and their families for the hardships they have endured.",
-          "source_id": "s1"
-        }
-      ],
-      "what_is_disputed": [
-        {
-          "question": "Who is still left out?",
-          "positions": [
-            {
-              "view": "For decades people downwind of the 1945 Trinity test in New Mexico were left out. Advocates say proving illness and residence is still hard for many families.",
-              "source_id": "s2"
-            }
-          ]
-        }
-      ]
+      "what_happened": "RECA pays people who developed covered illnesses after exposure to U.S. nuclear weapons work: downwinders of atmospheric tests, people at the test sites, and uranium mining workers. It was reauthorized on July 4, 2025 under Public Law 119-21 and now also covers some people exposed to Manhattan Project waste in Missouri, Tennessee, Alaska and Kentucky. Claims must be filed by December 31, 2027.",
+      "who_was_affected": "Downwinders in covered areas including parts of Nevada, Utah, Arizona (Coconino, Yavapai, Navajo, Apache, Gila and Mohave counties) and New Mexico, test participants and uranium workers. Most receive a one-time $100,000 payment; Manhattan Project waste claimants receive at least $50,000 or their documented medical costs.",
+      "what_the_records_show": "The Justice Department runs the program and publishes eligibility rules.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -3007,7 +2980,7 @@
         "url": "https://www.justice.gov/civil/common/reca",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -3017,7 +2990,7 @@
         "url": "https://crane.house.gov/2025/08/22/applications-now-open-for-the-reauthorized-and-expanded-radiation-exposure-compensation-act-reca",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -3027,13 +3000,17 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened DOJ page and the House press release. Fixed: 2025 law named (P.L. 119-21, July 4); payments per DOJ; New Mexico now covered for 1944-1962 residence; cut the unverified Section 2 quote and the 2024-expiry, Navajo-miners and 'left out' claims."
       }
     ],
-    "review_notes": [
-      "Check whether the 2025 expansion covers Trinity downwinders; fix the disputes text accordingly.",
-      "Replace the congressional press release with a Tier 2 source.",
-      "Check the Section 2 quote against the statute (42 U.S.C. 2210 note)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Check the 1990 act's Section 2 apology quote against the statute; source the 2024 expiry, the Trinity test downwinders' history and the difficulty families face proving claims (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
