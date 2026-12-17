@@ -3011,146 +3011,6 @@
     ]
   },
   {
-    "id": "jfk-assassination-conspiracy",
-    "title": "JFK assassination: was there a second gunman?",
-    "status": "review",
-    "location": {
-      "name": "Dealey Plaza, Dallas, Texas",
-      "country": "United States",
-      "lat": 32.7788,
-      "lng": -96.8084,
-      "precision": "exact"
-    },
-    "date": {
-      "start": "1963-11-22",
-      "end": "1963-11-22",
-      "display": "November 22, 1963"
-    },
-    "responsible": [
-      {
-        "party": "United States",
-        "unit": "Accused by various theories: CIA, FBI, organized crime, Cuba or the Soviet Union; none established"
-      }
-    ],
-    "type": {
-      "primary": "covert-program",
-      "secondary": []
-    },
-    "scale": {
-      "killed": null,
-      "affected": null,
-      "notes": ""
-    },
-    "evidence_strength": "unproven",
-    "content_warning": false,
-    "sections": {
-      "what_happened": "President John F. Kennedy was shot and killed in Dallas on November 22, 1963. Lee Harvey Oswald was arrested and was himself shot dead two days later by Jack Ruby. Polls have long shown most Americans believe more than one person was involved.",
-      "who_was_affected": "President Kennedy; Texas Governor John Connally was wounded; police officer J.D. Tippit was killed by Oswald the same day, according to the Warren Commission.",
-      "what_the_records_show": "The Warren Commission (1964) concluded Oswald acted alone. The House Select Committee on Assassinations (1979) agreed Oswald fired the shots that killed Kennedy, but said he was 'probably assassinated as a result of a conspiracy,' resting heavily on a police radio recording it read as showing a fourth shot from the grassy knoll. A 1982 National Academy of Sciences panel found that recording was made about a minute after the shooting, and the Justice Department in 1988 found no persuasive evidence of a conspiracy. Releases of remaining files under the 1992 JFK Records Act, through 2025, showed the CIA and FBI withheld information about their earlier contact with and monitoring of Oswald.",
-      "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Did anyone act with Oswald?",
-          "positions": [
-            {
-              "view": "The Warren Commission and the Justice Department found no credible evidence of a second shooter.",
-              "source_id": "s1"
-            },
-            {
-              "view": "The House Select Committee concluded a conspiracy was probable, though its main evidence was later undermined.",
-              "source_id": "s2"
-            }
-          ]
-        }
-      ]
-    },
-    "sources": [
-      {
-        "id": "s1",
-        "tier": 1,
-        "title": "Report of the President's Commission on the Assassination of President Kennedy (Warren Commission), 1964",
-        "publisher": "U.S. National Archives",
-        "url": "https://www.archives.gov/research/jfk/warren-commission-report/",
-        "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
-      },
-      {
-        "id": "s2",
-        "tier": 1,
-        "title": "Report of the Select Committee on Assassinations, U.S. House of Representatives (1979)",
-        "publisher": "U.S. National Archives",
-        "url": "https://www.archives.gov/research/jfk/select-committee-report/",
-        "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
-      },
-      {
-        "id": "s3",
-        "tier": 1,
-        "title": "JFK Assassination Records Collection",
-        "publisher": "U.S. Government Publishing Office",
-        "url": "https://www.govinfo.gov/features/jfk-assassination-records-collection",
-        "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
-      }
-    ],
-    "related": [
-      "cia-assassination-plots"
-    ],
-    "last_checked": "2026-12-16",
-    "changelog": [
-      {
-        "date": "2026-12-16",
-        "change": "Created for the covert programs and theories section"
-      }
-    ],
-    "theory": {
-      "claim": "Kennedy was killed by a conspiracy, possibly involving U.S. agencies.",
-      "what_is_supported": [
-        {
-          "text": "The CIA and FBI withheld information about Oswald from investigators.",
-          "sources_for": [
-            "s3"
-          ]
-        },
-        {
-          "text": "A congressional committee concluded a conspiracy was probable in 1979.",
-          "sources_for": [
-            "s2"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "The acoustic evidence of a second gunman was discredited in 1982.",
-          "sources_for": [
-            "s2"
-          ]
-        },
-        "No released record shows that a U.S. agency planned or carried out the assassination."
-      ]
-    },
-    "declassified": [
-      {
-        "date": "1992",
-        "what": "JFK Assassination Records Collection Act requires release of records",
-        "source_id": "s3"
-      },
-      {
-        "date": "2017 to 2025",
-        "what": "Large releases of remaining withheld files",
-        "source_id": "s3"
-      }
-    ],
-    "review_notes": [
-      "Add NAS 1982 report ('Reexamination of Acoustic Evidence in the Kennedy Assassination') as Tier 1.",
-      "Confirm what the 2025 releases showed with a Tier 2 news source; the summary sentence is cautious but unsourced in detail.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
-  },
-  {
     "id": "mlk-assassination-conspiracy",
     "title": "Martin Luther King Jr. assassination: conspiracy questions",
     "status": "review",
@@ -4759,6 +4619,516 @@
       "Active story: the second Epstein files law was set to take effect Dec 16-17, 2026; recheck status and any new releases before publishing.",
       "Confirm the victims' compensation count (Epstein Victims' Compensation Program final report, 2021).",
       "Abuse start date 'about 1994' needs a court-record source (Maxwell indictment covers 1994-2004).",
+      "Archive every source link on web.archive.org before publishing."
+    ]
+  },
+  {
+    "id": "jfk-assassination-conspiracy",
+    "title": "JFK assassination: what the records show",
+    "status": "review",
+    "location": {
+      "name": "Dealey Plaza, Dallas, Texas",
+      "country": "United States",
+      "lat": 32.7788,
+      "lng": -96.8084,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1963-11-22",
+      "end": "1963-11-22",
+      "display": "November 22, 1963"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Accused by various theories: CIA, FBI, organized crime, Cuba or the Soviet Union; none established. CIA withholding of records is documented."
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "President John F. Kennedy was shot and killed while riding in a motorcade through Dealey Plaza in Dallas at 12:30 p.m. on November 22, 1963. Lee Harvey Oswald, a former Marine who had defected to the Soviet Union in 1959 and returned in 1962, was arrested that afternoon after killing Dallas police officer J.D. Tippit. Investigators said he fired three shots from the sixth floor of the Texas School Book Depository, where he worked. Two days later nightclub owner Jack Ruby shot Oswald dead in the Dallas police basement on live television, so Oswald never stood trial. Polls have long shown that most Americans believe more than one person was involved.",
+      "who_was_affected": "President Kennedy; Texas Governor John Connally, who was seriously wounded; officer J.D. Tippit, killed by Oswald according to the Warren Commission; and the nation, which lost a president and, many argue, trust in its government.",
+      "what_the_records_show": "Four official reviews reached different conclusions. The Warren Commission (1964) found Oswald acted alone and that one bullet wounded both Kennedy and Connally. The House Select Committee on Assassinations (1979) agreed Oswald fired the fatal shots but said Kennedy was 'probably assassinated as a result of a conspiracy,' based mainly on a police radio recording it read as showing a fourth shot from the grassy knoll. A 1982 National Academy of Sciences panel found that recording was made about a minute after the shooting, and the Justice Department in 1988 found no persuasive evidence of a conspiracy. The 1992 JFK Records Act required release of all records; large releases followed in 2017, 2022 and 2023, and in March 2025 the National Archives released more than 77,000 more pages. Historians said those pages revealed much about CIA operations in Latin America but nothing that contradicted the lone-gunman finding. In November 2026 a House Oversight task force reported that the CIA had gathered about 180 pages on Oswald before the assassination, that its later description of him as an 'unknown quantity' served as a cover story, and that three CIA officials gave false or misleading accounts to investigators. The task force said it could not solve the crime and did not address conspiracy theories.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Did anyone act with Oswald?",
+          "positions": [
+            {
+              "view": "The Warren Commission and the Justice Department found no credible evidence of a second shooter.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The House Select Committee concluded a conspiracy was probable, though its main evidence was later undermined.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Did the CIA hide what it knew about Oswald?",
+          "positions": [
+            {
+              "view": "The 2026 House task force found the CIA knew more about Oswald than it told the Warren Commission and that officials misled later investigators.",
+              "source_id": "s4"
+            },
+            {
+              "view": "The same report found no evidence that the CIA officer it examined most closely knew of or took part in the assassination.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "Could one bullet have wounded both Kennedy and Connally (the 'single bullet')?",
+          "positions": [
+            {
+              "view": "The Warren Commission and the House committee's experts said yes.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Critics, including some commission members at the time, doubted it.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Report of the President's Commission on the Assassination of President Kennedy (Warren Commission), 1964",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/research/jfk/warren-commission-report/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Report of the Select Committee on Assassinations, U.S. House of Representatives (1979)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/research/jfk/select-committee-report/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "JFK Assassination Records Collection",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/features/jfk-assassination-records-collection",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Task Force on the Declassification of Federal Secrets: Staff Report on the JFK Assassination Records (November 30, 2026)",
+        "publisher": "U.S. House Committee on Oversight and Government Reform",
+        "url": "https://oversight.house.gov/wp-content/uploads/2026/11/Task-Force-JFK-Report.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read in part 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Declassified JFK files provide 'enhanced clarity' on CIA actions, historian says (March 2025)",
+        "publisher": "Harvard Gazette",
+        "url": "https://news.harvard.edu/gazette/story/2025/03/declassified-jfk-files-provide-enhanced-clarity-on-cia-actions-historian-says/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "related": [
+      "cia-assassination-plots",
+      "lincoln-assassination"
+    ],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created for the covert programs and theories section"
+      }
+    ],
+    "theory": {
+      "claim": "Kennedy was killed by a conspiracy, possibly involving U.S. agencies.",
+      "what_is_supported": [
+        {
+          "text": "The CIA watched Oswald closely before the assassination and hid how much it knew.",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "CIA officials gave false or misleading accounts to later investigators.",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "A congressional committee concluded a conspiracy was probable in 1979.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "The acoustic evidence for a second gunman was discredited in 1982.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "No released record shows that a U.S. agency planned or carried out the assassination.",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        "Specific named second shooters (for example on the grassy knoll) have never been identified with evidence."
+      ]
+    },
+    "declassified": [
+      {
+        "date": "1992",
+        "what": "JFK Assassination Records Collection Act requires release of all records",
+        "source_id": "s3"
+      },
+      {
+        "date": "2017 to 2023",
+        "what": "Large releases of withheld files; about 15% of the collection still redacted in 2017",
+        "source_id": "s4"
+      },
+      {
+        "date": "2025-03-18",
+        "what": "National Archives releases more than 77,000 pages",
+        "source_id": "s5"
+      },
+      {
+        "date": "2026-11-30",
+        "what": "House Oversight task force report on CIA handling of Oswald records",
+        "source_id": "s4"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1959-10",
+        "event": "Oswald defects to the Soviet Union; he returns to the U.S. in June 1962.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1963-09",
+        "event": "Oswald visits the Cuban and Soviet embassies in Mexico City; the CIA monitors the visits.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1963-11-22",
+        "event": "Kennedy is shot in Dealey Plaza at 12:30 p.m.; Oswald is arrested after killing officer Tippit.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1963-11-24",
+        "event": "Jack Ruby shoots Oswald in the Dallas police basement.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1964-09-24",
+        "event": "Warren Commission report: Oswald acted alone.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1979",
+        "event": "House committee: a conspiracy was 'probable.'",
+        "source_id": "s2"
+      },
+      {
+        "date": "1982",
+        "event": "National Academy of Sciences rejects the acoustic evidence for a fourth shot.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2025-03-18",
+        "event": "More than 77,000 pages released.",
+        "source_id": "s5"
+      },
+      {
+        "date": "2026-11-30",
+        "event": "House task force says the CIA misled investigators about Oswald.",
+        "source_id": "s4"
+      }
+    ],
+    "questions_to_consider": [
+      "If an agency hid information but did not commit the crime, why might people still conclude it was involved?",
+      "Oswald was killed before trial. How does the lack of a trial change what we can know?"
+    ],
+    "review_notes": [
+      "Add NAS 1982 report ('Reexamination of Acoustic Evidence in the Kennedy Assassination') and the 1988 DOJ conclusion as Tier 1.",
+      "Confirm the task force's quoted phrases against the PDF page numbers; the report's recommendations chapter was not read.",
+      "Add Executive Order 14176 (January 2025) as the basis for the 2025 release.",
+      "Archive every source link on web.archive.org before publishing."
+    ]
+  },
+  {
+    "id": "lincoln-assassination",
+    "title": "Lincoln assassination: a proven conspiracy, and the theories beyond it",
+    "status": "review",
+    "location": {
+      "name": "Ford's Theatre, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8967,
+      "lng": -77.0257,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1865-04-14",
+      "end": "1865-07-07",
+      "display": "April 14 to July 7, 1865"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "John Wilkes Booth and co-conspirators, Confederate sympathizers; Confederate government involvement alleged but not proven"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 1,
+        "high": 1,
+        "note": "President Lincoln; Booth was killed during capture and four conspirators were executed"
+      },
+      "affected": null,
+      "notes": "Seward and four others in his house were wounded."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On the night of April 14, 1865, five days after Robert E. Lee's surrender, actor and Confederate sympathizer John Wilkes Booth shot President Abraham Lincoln in the head at Ford's Theatre. Lincoln died the next morning. The same night, Lewis Powell stabbed Secretary of State William Seward at his home, and George Atzerodt, assigned to kill Vice President Andrew Johnson, lost his nerve. Booth had first organized a plot in 1864 to kidnap Lincoln and take him to Richmond as a bargaining chip; a kidnapping attempt failed around March 17, 1865, and on April 14 Booth turned the plan to murder. Booth fled into Maryland and Virginia with David Herold and was shot dead at the Garrett farm in Virginia on April 26.",
+      "who_was_affected": "President Lincoln; Secretary Seward, his sons Frederick and Augustus and others in the Seward house, who were wounded; and the four people hanged and four imprisoned, at least one of whose guilt is still debated.",
+      "what_the_records_show": "The conspiracy is proven. A military commission tried eight people over about seven weeks in May and June 1865, hearing 366 witnesses. All were convicted. Mary Surratt, Lewis Powell, David Herold and George Atzerodt were hanged on July 7, 1865; Mary Surratt was the first woman executed by the federal government, and five commission members asked for clemency for her, which President Johnson denied. Samuel Mudd, Samuel Arnold and Michael O'Laughlen received life sentences and Edman Spangler six years; O'Laughlen died in prison in 1867 and Johnson pardoned the others in 1869. John Surratt fled abroad, was caught in Egypt and tried in a civilian court in 1867; the jury could not agree and he went free. In 1866 the Supreme Court ruled in Ex parte Milligan that civilians may not be tried by military courts where civil courts are open, which has led many historians to question the commission's legitimacy.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was Mary Surratt part of the plot?",
+          "positions": [
+            {
+              "view": "The commission found she helped the conspirators, citing testimony that she delivered items and messages used in Booth's escape.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Some historians argue the evidence against her was thin and came from witnesses facing charges themselves.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Was the Confederate government behind it?",
+          "positions": [
+            {
+              "view": "The government charged Confederate leaders including Jefferson Davis with involvement in 1865 but never tried them, and no order from Richmond has been found.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Some historians argue Confederate secret service agents were involved in Booth's earlier kidnapping plot; others say the evidence does not reach the assassination.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Was Samuel Mudd a conspirator or only a doctor who set Booth's leg?",
+          "positions": [
+            {
+              "view": "He was convicted, and evidence showed he had met Booth before the assassination.",
+              "source_id": "s1"
+            },
+            {
+              "view": "His descendants campaigned for decades to clear his name, arguing he was a doctor doing his duty.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Lincoln Conspirators",
+        "publisher": "National Park Service, Ford's Theatre National Historic Site",
+        "url": "https://home.nps.gov/foth/learn/historyculture/the-lincoln-conspirators.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Fact or Fiction? (James M. McPherson, Perspectives on History, January 2004)",
+        "publisher": "American Historical Association",
+        "url": "https://www.historians.org/perspectives-article/fact-or-fiction-january-2004/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Assassin's Escape: Following John Wilkes Booth",
+        "publisher": "National Park Service, Ford's Theatre National Historic Site",
+        "url": "https://www.nps.gov/foth/learn/historyculture/the-assassin-s-escape.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "The Assassination of President Lincoln and the Trial of the Conspirators (Benn Pitman, official record, 1865)",
+        "publisher": "Internet Archive",
+        "url": "https://archive.org/details/conspiracytrialf01poor/page/226/mode/2up",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The Lincoln Murder Conspiracies (William Hanchett, 1983)",
+        "publisher": "University of Illinois Press",
+        "url": "https://www.press.uillinois.edu/books/?id=p013614",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      }
+    ],
+    "related": [
+      "jfk-assassination-conspiracy"
+    ],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created for the covert programs and theories section"
+      }
+    ],
+    "theory": {
+      "claim": "The assassination was organized by people beyond Booth's group, such as War Secretary Edwin Stanton, the Confederate government, or the Catholic Church, or Booth escaped and someone else was killed in his place.",
+      "what_is_supported": [
+        {
+          "text": "Booth led a real conspiracy of at least eight people, first to kidnap and then to kill.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Some historians argue Confederate agents were connected to the earlier kidnapping plot.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "That Stanton arranged the killing. The theory began in Otto Eisenschiml's 1937 book and historians have found no evidence for it.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "That Jesuits or the Catholic Church were behind it, or that Booth escaped. William Hanchett's 1983 study took these apart.",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Documents said to prove these theories in later books could not be found or verified.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ]
+    },
+    "declassified": [
+      {
+        "date": "1865",
+        "what": "Trial testimony published (Pitman and Poore editions)",
+        "source_id": "s4"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1864-08",
+        "event": "Booth begins recruiting a group to kidnap Lincoln.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1865-03-17",
+        "event": "Kidnapping attempt fails when Lincoln changes his plans.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1865-04-14",
+        "event": "Booth shoots Lincoln at Ford's Theatre; Powell attacks Seward; Atzerodt does not attack Johnson.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1865-04-15",
+        "event": "Lincoln dies at 7:22 a.m. in the Petersen House across the street.",
+        "source_id": "s3"
+      },
+      {
+        "date": "1865-04-26",
+        "event": "Booth is shot and killed at the Garrett farm, Virginia; Herold surrenders.",
+        "source_id": "s3"
+      },
+      {
+        "date": "1865-05",
+        "event": "Military commission trial of eight defendants begins.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1865-07-07",
+        "event": "Mary Surratt, Powell, Herold and Atzerodt are hanged.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1867",
+        "event": "John Surratt's civilian trial ends in a hung jury.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1869",
+        "event": "President Johnson pardons Mudd, Arnold and Spangler.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "The Lincoln conspiracy was real. Why might that make people more open to bigger theories about it?",
+      "Was it fair to try civilians in a military court in 1865? What did the Supreme Court say a year later?"
+    ],
+    "review_notes": [
+      "Add Ex parte Milligan (71 U.S. 2, 1866) as a Tier 1 source.",
+      "Add a Tier 2 source for the Confederate secret service argument (Tidwell, Hall and Gaddy, Come Retribution, 1988) and a critic (Edward Steers Jr., Blood on the Moon, 2001).",
+      "Mudd and Surratt dispute positions currently cite the NPS page only; add historians on each side.",
+      "Confirm 'first woman executed by the federal government' with a second source.",
       "Archive every source link on web.archive.org before publishing."
     ]
   }
