@@ -22043,6 +22043,10 @@
       {
         "date": "2026-12-17",
         "change": "Added Baghdad 1258 detail (Hülegü's own estimate of 200,000+ killed; the caliph's death) from History Today (s4)."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Added the 1226-1227 destruction of Western Xia (s5, s6)."
       }
     ],
     "id": "mongol-conquests",
@@ -22079,7 +22083,7 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In the 13th century Mongol armies conquered most of Eurasia. Cities that resisted were often sacked and their people killed, as Ibn al-Athir described during the invasion of Central Asia and Iran that began in 1218. In 1258 Hülegü's army besieged and brutally sacked Baghdad, causing enormous loss of life, and executed the Abbasid caliph. In China, the population of the former Song lands fell by about half by 1291.",
+      "what_happened": "In the 13th century Mongol armies conquered most of Eurasia. Cities that resisted were often sacked and their people killed, as Ibn al-Athir described during the invasion of Central Asia and Iran that began in 1218. In 1258 Hülegü's army besieged and brutally sacked Baghdad, causing enormous loss of life, and executed the Abbasid caliph. In China, the population of the former Song lands fell by about half by 1291. At the very end of Genghis Khan's life, in 1226 to 1227, his armies destroyed the Tangut state of Western Xia; its last emperor surrendered the capital, Zhongxing, and the Mongols destroyed the imperial mausoleums. [s5] [s6]",
       "who_was_affected": "Populations across Central Asia, Iran, Iraq and China, among others.",
       "what_the_records_show": "The main records are chronicles written in Persian, Arabic, Chinese and other languages, some by people who lived through the invasions. The Arab historian Ibn al-Athir (died 1233) called the invasion 'the greatest catastrophe' and wrote that the invaders 'spared none, slaying women and men and children.' Historian Nicholas Morton describes Hülegü's forces 'brutally sacking' Baghdad in 1258, 'causing enormous loss of life.' For China, demographic research finds that the population of the former Song territory fell by about half by 1291. The siege of Baghdad ended on February 10, 1258; by Hülegü's own estimate his forces killed more than 200,000 inhabitants, and the caliph was put to death, most likely by being wrapped in a carpet and trampled. [s4]",
       "what_those_responsible_said": [],
@@ -22135,10 +22139,31 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The Tanguts (Daniel C. Waugh)",
+        "publisher": "Silk Road Seattle, University of Washington",
+        "url": "https://depts.washington.edu/silkroad/exhibit/tanguts/essay.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s6",
+        "tier": 3,
+        "title": "Xi Xia (China Five Thousand Years)",
+        "publisher": "Chinese Culture (chiculture.org.hk)",
+        "url": "https://chiculture.org.hk/index.php/en/china-five-thousand-years/3512",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Dec 17: Joshua's list also named the House of Wisdom libraries and the Mongol devastation of Sichuan (population said to fall from 13 million to under 1 million); not added until sourced."
+      "Dec 17: Joshua's list also named the House of Wisdom libraries and the Mongol devastation of Sichuan (population said to fall from 13 million to under 1 million); not added until sourced.",
+      "Dec 17: Joshua's list says Genghis Khan ordered the whole Tangut population wiped out; not added until a scholarly source confirms it. The 30-40 million total is still not adopted."
     ],
     "us_role": {
       "bucket": "none",
@@ -22664,6 +22689,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified: Florentine Codex quotes and Cholula account checked; Spanish 'plot' claim and uncited Cortés letters moved to additions"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Added Cholula date and death-toll range (s3) and the Toxcatl date (s4)."
       }
     ],
     "id": "conquest-of-mexico",
@@ -22696,14 +22725,14 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Deaths at Cholula, at the Toxcatl festival and in the siege of Tenochtitlan are not reliably counted; a smallpox epidemic struck the city in 1520."
+      "notes": "At Cholula on October 18, 1519, Cortés reported about 3,000 dead in a few hours; accusers at his 1529 trial claimed up to 20,000. Deaths at the Toxcatl festival (May 22, 1520) and in the siege of Tenochtitlan are not reliably counted; a smallpox epidemic struck the city in 1520."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
       "what_happened": "In 1519 a Spanish expedition under Hernán Cortés landed on the Gulf coast of Mexico and marched inland with Indigenous allies, above all the Tlaxcalans, who were enemies of the Mexica (Aztecs). At Cholula, the Spaniards and their allies gathered the city's nobles and men in a courtyard, blocked the exits and killed them. In May 1520, during the Toxcatl festival in Tenochtitlan, Spanish soldiers attacked unarmed celebrants in the temple courtyard. After the Spaniards were driven out, smallpox swept the city. Cortés returned with a large Indigenous army and besieged Tenochtitlan, which fell on August 13, 1521, after months of fighting and starvation.",
       "who_was_affected": "The people of Cholula and Tenochtitlan, and the wider Mexica empire. The Spanish conquest was followed by the collapse of central Mexico's Indigenous population, mainly from epidemics.",
-      "what_the_records_show": "Book 12 of the Florentine Codex, compiled in Nahuatl and Spanish under the friar Bernardino de Sahagún from Mexica accounts, records the conquest from the Mexica side. On Cholula it says: 'Without warning, they were treacherously and deceitfully slain.' On the Toxcatl festival: 'Then they stabbed everyone with iron lances and struck them with iron swords.'",
+      "what_the_records_show": "Book 12 of the Florentine Codex, compiled in Nahuatl and Spanish under the friar Bernardino de Sahagún from Mexica accounts, records the conquest from the Mexica side. On Cholula it says: 'Without warning, they were treacherously and deceitfully slain.' On the Toxcatl festival: 'Then they stabbed everyone with iron lances and struck them with iron swords.' The Cholula massacre took place on October 18, 1519: Cortés wrote of about 3,000 dead in a few hours, while accusers at his 1529 trial claimed up to 20,000. [s3] The Toxcatl attack came on May 22, 1520. [s4]",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -22737,6 +22766,26 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened; confirms Toxcatl date (May 22, 1520) and the codex quote; Tier 3, carries no numbers 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Morir de mala muerte: De la cumbre del Popocatépetl al juicio por la matanza de Cholula (Gibran Bautista y Lugo)",
+        "publisher": "Noticonquista, UNAM",
+        "url": "https://www.noticonquista.unam.mx/sites/default/files/2019-10/lugo_-_matanza_de_cholula_-_final.pdf",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 3,
+        "title": "Remembering the Toxcatl Massacre (Bérénice Gaillemin, 2020)",
+        "publisher": "Smarthistory",
+        "url": "https://smarthistory.org/toxcatl-massacre",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [],
@@ -34555,6 +34604,530 @@
       "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
       "The Flower Wars (ritual wars against Tlaxcala and others) are named but not yet sourced.",
       "Needs the chronicles of Durán and Tezozómoc (Tier 1) and recent Templo Mayor archaeology (tzompantli finds)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "qing-conquest-of-ming",
+      "xinjiang-uyghur-detention"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (early modern batch from Joshua's list)"
+      }
+    ],
+    "id": "dzungar-genocide",
+    "title": "Qing destruction of the Dzungars (Zunghars)",
+    "location": {
+      "name": "Dzungaria (northern Xinjiang)",
+      "country": "China",
+      "lat": 44.5,
+      "lng": 84.0,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1755",
+      "end": "1758",
+      "display": "1755 to 1758"
+    },
+    "responsible": [
+      {
+        "party": "Qing dynasty",
+        "unit": "Armies sent by the Qianlong Emperor"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "The review here says 'tens, if not hundreds, of thousands' of Mongol lives were lost within two years. Popular lists give 500,000 to 800,000 dead, about 80% of the Dzungars, counting smallpox; those numbers need a scholarly source."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In 1755 Qing troops advanced deep into the steppe to finish the war that the Qianlong Emperor's father and grandfather had fought against the Zunghar (Dzungar) Mongols. Within two years, amid tribal infighting and a smallpox epidemic, tens if not hundreds of thousands of Zunghar lives had been lost and their lands annexed. Historian Peter Perdue calls the outcome 'the final solution' of the Zunghar problem. [s1]",
+      "who_was_affected": "The Zunghar (Dzungar) Oirat Mongols.",
+      "what_the_records_show": "Peter Perdue's China Marches West (2005) is the standard history; this entry draws on a review of it. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Tens, if not hundreds, of thousands, per the review; higher totals of 500,000 to 800,000 are common online but not yet sourced here.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The final steppe for Qianlong (L. J. Newby reviews Peter Perdue's China Marches West, 2006)",
+        "publisher": "Times Higher Education",
+        "url": "https://www.timeshighereducation.com/books/the-final-steppe-for-qianlong/207041.article",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Joshua's figures (500,000 to 800,000; 80%; Qianlong's order to kill adult men) need Perdue's book or the Qing records themselves before they go in the text."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (early modern batch from Joshua's list)"
+      }
+    ],
+    "id": "war-in-the-vendee",
+    "title": "War in the Vendée and the infernal columns",
+    "location": {
+      "name": "Vendée, western France",
+      "country": "France",
+      "lat": 46.67,
+      "lng": -1.43,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1793-03-11",
+      "end": "1796-03-29",
+      "display": "March 1793 to March 1796"
+    },
+    "responsible": [
+      {
+        "party": "French First Republic",
+        "unit": "Republican armies, the 'infernal columns' under General Louis-Marie Turreau, and representative Jean-Baptiste Carrier at Nantes"
+      },
+      {
+        "party": "Vendéan royalist and Catholic rebels",
+        "unit": "Catholic and Royal Army (Machecoul massacre, March 1793)"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime",
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 170000,
+        "high": 170000,
+        "note": "At least 170,000 Vendée inhabitants killed, about 20% of the population (World History Encyclopedia)"
+      },
+      "affected": null,
+      "notes": "About 50,000 were killed by the infernal columns. Under Carrier, 1,100 to 4,000 prisoners were drowned in the Loire at Nantes."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "A royalist and Catholic uprising in the Vendée began with the Machecoul massacre on March 11, 1793. In January 1794 twelve Republican columns of 2,000 to 3,000 men entered the region under General Turreau, who told his officers that 'all will be put to the sword.' At Nantes, Republicans under Carrier spent the winter of 1793 to 1794 drowning thousands of Vendéan prisoners in the Loire. The war ended with the execution of the rebel leader Charette on March 29, 1796. [s1]",
+      "who_was_affected": "Vendéan civilians and rebels, and Republican supporters killed by the rebels.",
+      "what_the_records_show": "At least 170,000 Vendée inhabitants were killed, about 20% of the population, including about 50,000 by the infernal columns. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "Was it genocide?",
+          "positions": [
+            {
+              "view": "Some historians call it one of the first modern genocides; the label is still hotly debated. The government meant to kill the rebels, not the whole population, but guerrilla war blurred those lines.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "War in the Vendée (Harrison W. Mark, 2022)",
+        "publisher": "World History Encyclopedia",
+        "url": "https://www.worldhistory.org/War_in_the_Vendee",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Joshua also asked for the Reign of Terror (about 17,000 official executions); add as its own entry or here once sourced.",
+      "Needs a Tier 2 source (e.g. the Cambridge World History of Genocide chapter 'Vicious civil war in the French Revolution') and Secher's and his critics' positions."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "timur-conquests"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (early modern batch from Joshua's list)"
+      }
+    ],
+    "id": "nader-shah-sack-of-delhi",
+    "title": "Nader Shah's massacre in Delhi",
+    "location": {
+      "name": "Delhi",
+      "country": "India",
+      "lat": 28.656,
+      "lng": 77.241,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1739-03",
+      "end": "1739-03",
+      "display": "March 1739"
+    },
+    "responsible": [
+      {
+        "party": "Afsharid Persia",
+        "unit": "Nader Shah's army"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "conquest-occupation"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 20000,
+        "high": 30000,
+        "note": "Common estimate; the source here says around 30,000 had been killed when Nader ordered a halt"
+      },
+      "affected": null,
+      "notes": "Most of the treasure later in the Iranian crown jewels, including gems from the Peacock Throne, was looted from Delhi in 1739."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After defeating the Mughal army at Karnal, Nader Shah of Persia entered Delhi in 1739. When townspeople and nobles rose against his troops, he ordered a massacre in parts of the city; around 30,000 people had been killed by the time he ordered it to stop. His army carried off the treasure of the Mughal capital, including the Peacock Throne's gems. [s1]",
+      "who_was_affected": "The people of Delhi.",
+      "what_the_records_show": "Persian and Mughal chronicles and European reports. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Around 30,000 in the source here; estimates range from 20,000 upward.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "The scourge of Delhi (Irfan Husain, January 24, 2009)",
+        "publisher": "Dawn",
+        "url": "https://www.dawn.com/news/440760",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Needs a Tier 2 history (e.g. Axworthy, The Sword of Persia) and a contemporary account."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "japan-war-crimes-asia"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (early modern batch from Joshua's list)"
+      }
+    ],
+    "id": "imjin-war",
+    "title": "Japanese invasions of Korea (Imjin War)",
+    "location": {
+      "name": "Korean peninsula (marker at Seoul)",
+      "country": "South Korea",
+      "lat": 37.57,
+      "lng": 126.98,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1592",
+      "end": "1598",
+      "display": "1592 to 1598"
+    },
+    "responsible": [
+      {
+        "party": "Japan under Toyotomi Hideyoshi",
+        "unit": "Invasion armies"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 125000,
+        "high": null,
+        "note": "At least 125,000 Koreans died (World History Encyclopedia); popular totals of over 1 million are not yet sourced"
+      },
+      "affected": {
+        "low": 60000,
+        "high": 70000,
+        "note": "Koreans taken to Japan as prisoners"
+      },
+      "notes": "Samurai cut off noses and ears of victims and sent them to Japan as proof of kills; they are buried in the Mimizuka mound in Kyoto."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Toyotomi Hideyoshi invaded Korea in 1592, taking Seoul on June 12, and invaded again in 1597. The campaigns ended after Hideyoshi died on September 18, 1598. Samurai often cut off the noses and ears of their victims and sent them to Japan as proof of their kills. [s1]",
+      "who_was_affected": "Korean civilians and soldiers, and the 60,000 to 70,000 Koreans taken to Japan as prisoners, including potters forced to work there. [s1]",
+      "what_the_records_show": "The wars caused the deaths of at least 125,000 Koreans. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "At least 125,000 per the source here; popular totals of over 1 million combine battle, famine and disease and are not yet sourced.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "The Japanese Invasion of Korea, 1592-8 CE (Mark Cartwright, 2019)",
+        "publisher": "World History Encyclopedia",
+        "url": "https://www.worldhistory.org/article/1398/the-japanese-invasion-of-korea-1592-8-ce/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Needs Korean sources (e.g. Yu Seong-ryong's Jingbirok) and a Tier 2 history (Hawley, The Imjin War)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "rhineland-and-black-death-pogroms"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (early modern batch from Joshua's list)"
+      }
+    ],
+    "id": "khmelnytsky-uprising-massacres",
+    "title": "Khmelnytsky uprising and the massacres of 1648",
+    "location": {
+      "name": "Ukraine (then Poland-Lithuania)",
+      "country": "Ukraine",
+      "lat": 49.0,
+      "lng": 31.0,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1648",
+      "end": "1657",
+      "display": "1648 to 1657"
+    },
+    "responsible": [
+      {
+        "party": "Zaporozhian Cossacks and allied rebels",
+        "unit": "Under Bohdan Khmelnytsky"
+      },
+      {
+        "party": "Crimean Tatars",
+        "unit": "Allied forces, raids and captive-taking"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Traditional figures from Jewish chronicles such as Natan Hannover's Abyss of Despair run to 100,000 Jews or more. Historian Shaul Stampfer argues the losses were immense but far lower, that many deaths came from disease, hunger and Tatar raids, and that most Jews fled and survived."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In 1648 Bohdan Khmelnytsky led a Cossack rebellion against Polish-Lithuanian rule in Ukraine. Rebels killed Jews, Polish nobles and Catholic clergy in towns across the region, and many more died of disease, hunger and Tatar raids. [s1]",
+      "who_was_affected": "Jews, Poles and Catholics in Ukraine, and Ukrainians caught in the war.",
+      "what_the_records_show": "Jewish chronicles, above all Natan Hannover's Abyss of Despair, describe a few massacres vividly and were written to provoke grief and repentance rather than to count. Stampfer concludes that 'the impression of destruction was greater than the destruction itself' and that the Jewish population recovered within a century. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many Jews were killed?",
+          "positions": [
+            {
+              "view": "Chronicles give 100,000 or more; Stampfer's demographic estimate is far lower, though still immense.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Jewish Population Losses in the Course of the Khmelnytsky Uprising (Shaul Stampfer, Judaica Ukrainica 4, 2015)",
+        "publisher": "Judaica Ukrainica (National University of Kyiv-Mohyla Academy)",
+        "url": "https://judaicaukrainica.ukma.edu.ua/sites/default/files/files/JU_4_2015_Stampfer(1).pdf",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Stampfer's exact numbers were not readable in the copy fetched; add them. Joshua's 40,000 to 100,000 range is not adopted yet. Add the Polish Catholic toll once sourced."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (early modern batch from Joshua's list)"
+      }
+    ],
+    "id": "cromwellian-conquest-of-ireland",
+    "title": "Cromwellian conquest of Ireland",
+    "location": {
+      "name": "Ireland (marker at Drogheda)",
+      "country": "Ireland",
+      "lat": 53.717,
+      "lng": -6.35,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1649-08",
+      "end": "1653",
+      "display": "August 1649 to 1653"
+    },
+    "responsible": [
+      {
+        "party": "English Commonwealth (Parliament)",
+        "unit": "New Model Army under Oliver Cromwell, then Henry Ireton and Edmund Ludlow"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "massacre",
+        "famine",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Up to 25% of the population died in 1650 to 1652, largely from deliberately induced famine and the disease that followed (Down Survey, Trinity College Dublin). Wider totals for all of Ireland's wars of 1642 to 1658 run to about 600,000."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Cromwell landed in August 1649 with 12,000 troops and a siege train, and his army carried out the notorious massacres at Drogheda and Wexford late that year. The war lasted until the last formal surrenders in 1653. A July 1653 order transplanted Catholic landowners across the Shannon to Connacht, and Catholics lost all land east of the river. [s1]",
+      "who_was_affected": "Irish Catholics and royalists, and the civilian population.",
+      "what_the_records_show": "Up to 25% of the population died in 1650 to 1652, largely from deliberately induced famine, which spread dysentery and plague. Before the war almost 70% of the land was held by Catholic landowners. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Up to a quarter of the population in 1650 to 1652; the numbers killed at Drogheda and Wexford are argued over.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Cromwellian Conquest",
+        "publisher": "Down Survey of Ireland, Trinity College Dublin",
+        "url": "https://downsurvey.tchpc.tcd.ie/history.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Needs Cromwell's own letters on Drogheda (Tier 1) and the debate over civilian deaths there."
     ]
   }
 ]
