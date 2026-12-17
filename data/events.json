@@ -1016,13 +1016,17 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened s1 (USHMM) and s2 (Yad Vashem, Himmler's Posen speech): six million and the breakdown, and the Himmler quote confirmed. Cut 'two thirds of Europe's Jews' (not in s1) and the UN resolution sentence (source would not open)."
       }
     ],
     "id": "holocaust",
@@ -1065,8 +1069,8 @@
     "content_warning": true,
     "sections": {
       "what_happened": "Nazi Germany and its collaborators carried out the systematic, state-organized killing of European Jews. Persecution began in 1933 with laws that stripped Jews of rights. From 1941, mobile killing units shot Jews in mass executions in the occupied Soviet Union, and from late 1941 to 1945 Jews from across Europe were deported to killing centers such as Auschwitz-Birkenau, Treblinka, Sobibor, Belzec, Chelmno and Majdanek.",
-      "who_was_affected": "About six million Jews, roughly two thirds of the Jews living in Europe before the war. Nazi Germany also persecuted and killed Roma and Sinti (see separate entry), disabled people, Polish and Soviet civilians, Soviet prisoners of war, gay men and political opponents.",
-      "what_the_records_show": "German records survived in large numbers: transport lists, Einsatzgruppen reports and SS correspondence. Many were entered as evidence at the International Military Tribunal at Nuremberg (1945 to 1946). In a speech to SS officers recorded on October 4, 1943, Heinrich Himmler described the killing of Jews openly. The UN General Assembly designated January 27 as International Holocaust Remembrance Day in 2005 (resolution 60/7).",
+      "who_was_affected": "About six million Jews. Nazi Germany also persecuted and killed Roma and Sinti (see separate entry), disabled people, Polish and Soviet civilians, Soviet prisoners of war, gay men and political opponents.",
+      "what_the_records_show": "German records survived in large numbers: transport lists, Einsatzgruppen reports and SS correspondence. Many were entered as evidence at the International Military Tribunal at Nuremberg (1945 to 1946). In a speech to SS officers recorded on October 4, 1943, Heinrich Himmler described the killing of Jews openly.",
       "what_those_responsible_said": [
         {
           "date": "1943-10-04",
@@ -1080,7 +1084,7 @@
           "question": "How precise is the death toll?",
           "positions": [
             {
-              "view": "USHMM gives six million, built from Nazi records, prewar and postwar census data and Jewish community records. It notes no single document accounts for every death.",
+              "view": "USHMM gives six million, built from Nazi German records, prewar and postwar demographic studies, and records created by Jews during and after the war. It notes no single document accounts for every death.",
               "source_id": "s1"
             }
           ]
@@ -1095,8 +1099,8 @@
         "publisher": "United States Holocaust Memorial Museum",
         "url": "https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1105,34 +1109,29 @@
         "publisher": "Yad Vashem",
         "url": "https://yadvashem.org/docs/himmler-speech-to-officers-poznan",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
-      },
-      {
-        "id": "s3",
-        "tier": 1,
-        "title": "UN General Assembly resolution 60/7, Holocaust remembrance (2005)",
-        "publisher": "United Nations",
-        "url": "https://undocs.org/A/RES/60/7",
-        "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "UNGA resolution 60/7 link and date (1 November 2005) not opened; verify.",
-      "Consider adding the Nuremberg IMT judgment (Avalon Project, Yale) as a second Tier 1 source.",
-      "Spans many countries; a single marker at Auschwitz-Birkenau stands in for the whole. Multi-location support would help."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Re-add UN General Assembly resolution 60/7 (2005, Holocaust Remembrance Day) once the UN document can be opened; it was removed because undocs.org failed here.",
+      "Source 'two thirds of Europe's prewar Jews' (cut) and add the Nuremberg IMT judgment as a second Tier 1 source."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 and s2 (USHMM). Text limited to what they say; noted the two USHMM pages differ (250,000-500,000 vs 'up to a quarter million'); cut sterilization, Serbia, and the 1982 recognition dispute until sourced. Needs Tier 1."
       }
     ],
     "id": "roma-sinti-genocide",
@@ -1174,7 +1173,7 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Nazi Germany classified Roma and Sinti as racially inferior, registered them, sterilized many and deported them to ghettos and camps. Einsatzgruppen shot Roma in the occupied Soviet Union and Serbia, and thousands were murdered at Auschwitz-Birkenau, where the 'Gypsy family camp' was liquidated in August 1944.",
+      "what_happened": "Nazi Germany classified Roma and Sinti as racially inferior. Roma from the Greater German Reich died in ghettos and killing centers in occupied Poland, Roma were hunted down and massacred in occupied Soviet territory, and thousands were murdered at Auschwitz-Birkenau, where the 'Gypsy family camp' was liquidated in a single night in August 1944.",
       "who_was_affected": "Roma and Sinti across German-occupied and allied Europe. Estimates of the dead run from at least 250,000 to as many as 500,000.",
       "what_the_records_show": "Nazi race-registration files, deportation orders and camp records document the persecution. The USHMM bases its range on surviving German records and postwar studies.",
       "what_those_responsible_said": [],
@@ -1183,16 +1182,7 @@
           "question": "How many were killed?",
           "positions": [
             {
-              "view": "USHMM gives at least 250,000 and possibly 500,000. Records are thinner than for Jewish victims because many Roma were killed in shootings that were not fully reported.",
-              "source_id": "s1"
-            }
-          ]
-        },
-        {
-          "question": "When was it recognized as genocide?",
-          "positions": [
-            {
-              "view": "Postwar West German courts and compensation offices long treated Roma persecution as crime prevention rather than racial persecution. West Germany formally acknowledged it as racially motivated genocide in 1982 (see review notes).",
+              "view": "USHMM's victim-numbers page gives at least 250,000 and possibly as many as 500,000; its 2019 press release says 'up to a quarter million'.",
               "source_id": "s1"
             }
           ]
@@ -1207,8 +1197,8 @@
         "publisher": "United States Holocaust Memorial Museum",
         "url": "https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1217,24 +1207,28 @@
         "publisher": "United States Holocaust Memorial Museum",
         "url": "https://www.ushmm.org/information/press/press-releases/museum-marks-75th-anniversary-of-liquidation-of-roma-camp-at-auschwitz",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Needs a Tier 1 source (for example a Nazi decree such as Himmler's December 16, 1942 Auschwitz order) before publishing.",
-      "1982 West German recognition (Chancellor Helmut Schmidt) is from memory; verify and add a source.",
-      "USHMM press release on the Roma camp not opened."
-    ]
+      "Needs a Tier 1 source (e.g. Himmler's December 16, 1942 Auschwitz order).",
+      "Cut until sourced: sterilization, Einsatzgruppen shootings in Serbia, why records are thinner, and West Germany's 1982 recognition (with the postwar non-recognition dispute)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources. Fixed: the 1.5-2.2 million range wasn't in any source; scale set to Yale's 1.7 million (21%); Cham conviction nuance stated as the judgment does; cut monks (unsourced); quote dated to May 2013 only."
       }
     ],
     "id": "cambodia-khmer-rouge",
@@ -1266,9 +1260,9 @@
     },
     "scale": {
       "killed": {
-        "low": 1500000,
-        "high": 2200000,
-        "note": "Excess deaths from execution, starvation, forced labor and disease; see disputed section"
+        "low": 1700000,
+        "high": 1700000,
+        "note": "About 1.7 million, about 21% of the population (Yale Cambodian Genocide Program); other estimates differ"
       },
       "affected": null,
       "notes": "Genocide convictions cover the Cham and Vietnamese groups; most deaths were Khmer and are classed as crimes against humanity."
@@ -1277,11 +1271,11 @@
     "content_warning": true,
     "sections": {
       "what_happened": "After taking Phnom Penh on April 17, 1975, the Khmer Rouge emptied the cities and forced the population into agricultural labor camps. The regime executed people seen as enemies, including former officials, educated people and members of ethnic and religious minorities, and many more died of starvation, overwork and untreated disease, until Vietnamese forces ousted the regime in January 1979.",
-      "who_was_affected": "Cambodians of all backgrounds, with particular targeting of the Cham Muslim minority, ethnic Vietnamese, Buddhist monks, and people linked to the previous government.",
-      "what_the_records_show": "The UN-backed Extraordinary Chambers in the Courts of Cambodia (ECCC) convicted the two most senior surviving leaders, Nuon Chea and Khieu Samphan, of genocide on November 16, 2018. Nuon Chea was convicted of genocide against the Vietnamese and Cham, Khieu Samphan against the Vietnamese only. Both received life sentences.",
+      "who_was_affected": "Cambodians of all backgrounds, with particular targeting of the Cham Muslim and ethnic Vietnamese minorities and people linked to the previous government.",
+      "what_the_records_show": "The UN-backed Extraordinary Chambers in the Courts of Cambodia (ECCC) convicted the two most senior surviving leaders, Nuon Chea and Khieu Samphan, of genocide on November 16, 2018. Nuon Chea was convicted of genocide against the Vietnamese and the Cham (the latter as a superior, since the court could not find his own genocidal intent toward the Cham); Khieu Samphan against the Vietnamese only. Both received life sentences.",
       "what_those_responsible_said": [
         {
-          "date": "2013-05-30",
+          "date": "2013-05",
           "speaker": "Nuon Chea, deputy secretary of the Communist Party of Kampuchea, at trial",
           "quote": "As a leader, I must take responsibility for the damage, the danger to my nation.",
           "source_id": "s3"
@@ -1292,7 +1286,7 @@
           "question": "Is the whole Khmer Rouge period a genocide?",
           "positions": [
             {
-              "view": "The ECCC found genocidal intent only toward the Cham and Vietnamese. It could not find intent toward the Cham on the part of Khieu Samphan.",
+              "view": "The ECCC found genocide against the Cham and Vietnamese groups, but could not find genocidal intent toward the Cham itself; Khieu Samphan was found not responsible for genocide against the Cham.",
               "source_id": "s1"
             },
             {
@@ -1305,7 +1299,7 @@
           "question": "How many died?",
           "positions": [
             {
-              "view": "Estimates of excess deaths run from about 1.5 million to 2.2 million. The Yale Cambodian Genocide Program estimates about 1.7 million.",
+              "view": "The Yale Cambodian Genocide Program estimates about 1.7 million deaths, about 21 percent of the population; other estimates differ.",
               "source_id": "s2"
             }
           ]
@@ -1320,8 +1314,8 @@
         "publisher": "Extraordinary Chambers in the Courts of Cambodia (via DC-Cam)",
         "url": "https://d.dccam.org/Archives/Chronology/pdf/Summary_of_Judgement_Case_002-02_EN.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1330,8 +1324,8 @@
         "publisher": "Yale University Genocide Studies Program",
         "url": "https://macmillan.yale.edu/gsp/cambodian-genocide-program",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -1340,24 +1334,29 @@
         "publisher": "NPR",
         "url": "https://www.npr.org/sections/thetwo-way/2013/05/31/187559587/top-khmer-rouge-leaders-apologize-for-regimes-atrocities",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "1.5 to 2.2 million range and Yale's 1.7 million are from memory; verify against the 2009 ECCC demographic expert report (Ewa Tabeau) and Yale.",
-      "Nuon Chea quote date: NPR article dated May 31, 2013; exact date of the remark not given. Verify via ECCC transcript.",
-      "Appeal judgment (2022) upheld Khieu Samphan's genocide conviction; add source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the 2009 ECCC demographic report (Tabeau) for a sourced range, the 2022 appeal judgment, and a source for the targeting of Buddhist monks (cut).",
+      "Second 'is it genocide' position (1948 Convention excludes political groups) cites Yale; add a legal source that states it."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1, s3, s4: Akayesu 'first-ever' judgment and rape finding, Kambanda plea and RTLM quote, HRW figures confirmed. Fixed: '100 days' to HRW's '13 weeks'; cut the census figure, roadblocks and lists (not in sources). s2 still unopened."
       }
     ],
     "id": "rwanda-genocide-tutsi",
@@ -1390,7 +1389,7 @@
       "killed": {
         "low": 500000,
         "high": 800000,
-        "note": "HRW: at least 500,000; UN officials: up to 800,000; Rwandan government census later counted 1,074,017"
+        "note": "HRW: at least 500,000; UN officials: up to 800,000"
       },
       "affected": null,
       "notes": "HRW says the dead were about three quarters of Rwanda's Tutsi population."
@@ -1398,8 +1397,8 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After President Juvénal Habyarimana's plane was shot down on April 6, 1994, Hutu extremist leaders in the army, government and militias began organized killings of Tutsi and of Hutu who opposed them. Roadblocks, lists of targets and radio broadcasts directed the killing across the country for about 100 days, until the Rwandan Patriotic Front took control in July.",
-      "who_was_affected": "Tutsi civilians were the main target. Moderate Hutu, including politicians and journalists, were also killed. Sexual violence against Tutsi women was widespread.",
+      "what_happened": "After President Juvénal Habyarimana's plane was shot down, Hutu extremist leaders in the army, government and militias began organized killings of Tutsi and of Hutu who opposed them on April 6, 1994. Radio, including RTLM, which the interim prime minister called 'an indispensable weapon in the fight against the enemy,' drove the killing across the country for 13 weeks, until the Rwandan Patriotic Front took control in July.",
+      "who_was_affected": "Tutsi civilians were the main target; Human Rights Watch says the dead were three quarters of Rwanda's Tutsi population. Moderate Hutu were also killed. The UN tribunal found rape and sexual violence were used as acts of genocide.",
       "what_the_records_show": "The UN International Criminal Tribunal for Rwanda delivered the first judgment by an international court for genocide on September 2, 1998, convicting Jean-Paul Akayesu, mayor of Taba. It held that rape can be an act of genocide. Former Prime Minister Jean Kambanda pleaded guilty to genocide on May 1, 1998.",
       "what_those_responsible_said": [
         {
@@ -1418,7 +1417,7 @@
               "source_id": "s4"
             },
             {
-              "view": "UN officials spoke of up to 800,000; the Rwandan government's 2002 census counted 1,074,017 (see review notes).",
+              "view": "UN officials spoke of up to 800,000 killed.",
               "source_id": "s4"
             }
           ]
@@ -1433,8 +1432,8 @@
         "publisher": "UN International Criminal Tribunal for Rwanda",
         "url": "https://unictr.irmct.org/en/news/historic-judgement-finds-akayesu-guilty-genocide",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1443,8 +1442,8 @@
         "publisher": "UN International Criminal Tribunal for Rwanda",
         "url": "https://static.un.org/en/preventgenocide/rwanda/pdf/AKAYESU - JUDGEMENT.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+        "checked": "2026-12-17",
+        "link_status": "not opened 2026-12-17; claims are carried by s1 (ICTR release on the same judgment)"
       },
       {
         "id": "s3",
@@ -1453,8 +1452,8 @@
         "publisher": "UN International Criminal Tribunal for Rwanda",
         "url": "https://unictr.irmct.org/en/news/ex-rwandan-prime-minister-jean-kambanda-pleads-guilty-genocide",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -1463,14 +1462,17 @@
         "publisher": "ReliefWeb / Human Rights Watch",
         "url": "https://reliefweb.int/report/rwanda/least-500000-died-rwanda-genocide-report-says",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Kambanda quote describes radio station RTLM; the tribunal's release reports it as part of his admitted conduct. Find a fuller statement in the plea judgment.",
-      "1,074,017 figure (Rwandan Ministry of Local Government census, 2002) is from memory; verify."
-    ]
+      "Open s2 (Akayesu judgment PDF) or remove it; its facts are covered by s1."
+    ],
+    "additions": [
+      "Source the Rwandan government's 2002 census count (1,074,017, cut) and the roadblocks and target lists (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
