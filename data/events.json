@@ -13723,6 +13723,16 @@
         "archived_url": "",
         "checked": "2026-12-16",
         "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "United States Interventions: What For? (John Coatsworth, ReVista, Spring 2005)",
+        "publisher": "Harvard University, David Rockefeller Center for Latin American Studies",
+        "url": "https://revista.drclas.harvard.edu/united-states-interventions/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "related": [
@@ -13738,6 +13748,10 @@
       {
         "date": "2026-12-17",
         "change": "National Security Archive source checked; three details still need a source."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Added Coatsworth's ReVista table (s3) as a source for the U.S. role paragraph."
       }
     ],
     "declassified": [
@@ -13752,7 +13766,10 @@
     ],
     "us_role": {
       "bucket": "perpetrated",
-      "text": "The United States is listed as responsible: Central Intelligence Agency (PBSuccess)."
+      "text": "The United States is listed as responsible: Central Intelligence Agency (PBSuccess). Historian John Coatsworth lists Guatemala 1954 among 17 direct U.S. interventions that changed Latin American governments between 1898 and 1994. [s3]",
+      "source_ids": [
+        "s3"
+      ]
     },
     "verified_on": "2026-12-17"
   },
@@ -22022,6 +22039,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified: opened all 3 sources; Ibn al-Athir quotes, Morton on Baghdad and the Song population halving confirmed. Cut the uncited 'chroniclers exaggerate' position and chronology details (moved to additions)."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Added Baghdad 1258 detail (Hülegü's own estimate of 200,000+ killed; the caliph's death) from History Today (s4)."
       }
     ],
     "id": "mongol-conquests",
@@ -22060,7 +22081,7 @@
     "sections": {
       "what_happened": "In the 13th century Mongol armies conquered most of Eurasia. Cities that resisted were often sacked and their people killed, as Ibn al-Athir described during the invasion of Central Asia and Iran that began in 1218. In 1258 Hülegü's army besieged and brutally sacked Baghdad, causing enormous loss of life, and executed the Abbasid caliph. In China, the population of the former Song lands fell by about half by 1291.",
       "who_was_affected": "Populations across Central Asia, Iran, Iraq and China, among others.",
-      "what_the_records_show": "The main records are chronicles written in Persian, Arabic, Chinese and other languages, some by people who lived through the invasions. The Arab historian Ibn al-Athir (died 1233) called the invasion 'the greatest catastrophe' and wrote that the invaders 'spared none, slaying women and men and children.' Historian Nicholas Morton describes Hülegü's forces 'brutally sacking' Baghdad in 1258, 'causing enormous loss of life.' For China, demographic research finds that the population of the former Song territory fell by about half by 1291.",
+      "what_the_records_show": "The main records are chronicles written in Persian, Arabic, Chinese and other languages, some by people who lived through the invasions. The Arab historian Ibn al-Athir (died 1233) called the invasion 'the greatest catastrophe' and wrote that the invaders 'spared none, slaying women and men and children.' Historian Nicholas Morton describes Hülegü's forces 'brutally sacking' Baghdad in 1258, 'causing enormous loss of life.' For China, demographic research finds that the population of the former Song territory fell by about half by 1291. The siege of Baghdad ended on February 10, 1258; by Hülegü's own estimate his forces killed more than 200,000 inhabitants, and the caliph was put to death, most likely by being wrapped in a carpet and trampled. [s4]",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -22104,9 +22125,21 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Baghdad Sacked by the Mongols",
+        "publisher": "History Today",
+        "url": "https://www.historytoday.com/archive/months-past/baghdad-sacked-mongols",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [],
+    "review_notes": [
+      "Dec 17: Joshua's list also named the House of Wisdom libraries and the Mongol devastation of Sichuan (population said to fall from 13 million to under 1 million); not added until sourced."
+    ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
@@ -25289,6 +25322,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Added Coatsworth's ReVista table (s3) as a source for the U.S. role paragraph."
       }
     ],
     "id": "chile-coup-1973",
@@ -25355,11 +25392,24 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "United States Interventions: What For? (John Coatsworth, ReVista, Spring 2005)",
+        "publisher": "Harvard University, David Rockefeller Center for Latin American Studies",
+        "url": "https://revista.drclas.harvard.edu/united-states-interventions/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The CIA worked to weaken and remove Allende from 1970, and the US then supported the military government."
+      "text": "The CIA worked to weaken and remove Allende from 1970, and the US then supported the military government. Historian John Coatsworth lists Chile 1973 among 24 indirect U.S. interventions, where local actors led but U.S. support was decisive. [s3]",
+      "source_ids": [
+        "s3"
+      ]
     },
     "review_notes": [
       "New entry: open every source and check each claim before publishing.",
@@ -33553,6 +33603,958 @@
         "date": "2026-12-17",
         "change": "Created from Joshua's notes. People are named only where court or official records name them; the church's denials are included."
       }
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "three-kingdoms-wars",
+      "huang-chao-guangzhou-massacre"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (medieval batch from Joshua's list)"
+      }
+    ],
+    "id": "an-lushan-rebellion",
+    "title": "An Lushan rebellion and the collapse of Tang China",
+    "location": {
+      "name": "Northern China (marker at Chang'an, now Xi'an)",
+      "country": "China",
+      "lat": 34.27,
+      "lng": 108.95,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0755",
+      "end": "0763",
+      "display": "755 to 763"
+    },
+    "responsible": [
+      {
+        "party": "An Lushan and Shi Siming's Yan state",
+        "unit": "Rebel armies"
+      },
+      {
+        "party": "Tang dynasty",
+        "unit": "Imperial armies and allied Uyghur forces"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "famine"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Popular lists give up to 36 million deaths, read from the drop in the Tang census. Historians consider that too high: the census records are misleading and incomplete, and the fall in registered taxpayers reflects death, migration and lost record-keeping together, so no death toll can be read from it."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In 755 the Tang general An Lushan rebelled and on February 5, 756 crowned himself emperor of a new Yan dynasty. He was killed by his own lieutenants in early 757, but the war went on under Shi Siming and others until 763. The fighting, sieges and famine devastated northern China and broke the Tang dynasty's power. [s1]",
+      "who_was_affected": "Civilians, farmers and soldiers across northern China.",
+      "what_the_records_show": "The Tang tax base shrank to about a third of its earlier size because of death, migration and inadequate record-keeping. Some writers place the death toll as high as 36 million, a figure generally considered too high. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Popular lists read up to 36 million deaths from the census drop.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Historians say the census collapse also reflects flight and lost registration, so the real toll is unknown.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "The end of China's golden age (2021)",
+        "publisher": "The China Project",
+        "url": "https://thechinaproject.com/2021/02/03/the-end-of-chinas-golden-age/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Handled like the Three Kingdoms entry: census drop, not a death range.",
+      "Needs Tier 2 (e.g. Cambridge History of China vol. 3) and the census figures themselves."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "an-lushan-rebellion"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (medieval batch from Joshua's list)"
+      }
+    ],
+    "id": "huang-chao-guangzhou-massacre",
+    "title": "Huang Chao's rebellion and the Guangzhou massacre",
+    "location": {
+      "name": "Guangzhou",
+      "country": "China",
+      "lat": 23.13,
+      "lng": 113.26,
+      "precision": "city"
+    },
+    "date": {
+      "start": "0874",
+      "end": "0884",
+      "display": "874 to 884 (Guangzhou taken about 878 to 879)"
+    },
+    "responsible": [
+      {
+        "party": "Huang Chao's rebel army",
+        "unit": "Rebel forces"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "The Arab writer Abu Zayd al-Sirafi reported 120,000 Muslims, Jews, Christians and Zoroastrians killed at Guangzhou, apart from Chinese residents, a figure he said came from tax records of foreign residents. It is one writer's number, not a count."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "The rebellion led by Huang Chao spread across Tang China from 874 and helped bring the dynasty down. His army besieged Guangzhou, a great port with large communities of foreign merchants, took the city about 878 to 879 and, in Abu Zayd's words, 'put its people to the sword.' [s1]",
+      "who_was_affected": "Guangzhou's people, including Arab, Persian, Jewish, Christian and Zoroastrian merchant communities.",
+      "what_the_records_show": "Abu Zayd al-Sirafi wrote that 'experts on Chinese affairs' put the number of Muslims, Jews, Christians and Zoroastrians massacred at 120,000, 'quite apart from the native Chinese,' and that the figure came from tax records of non-Chinese residents. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Abu Zayd reported 120,000 foreign residents killed; no independent count exists.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Jews massacred in Guangzhou: Abu Zayd's account (878)",
+        "publisher": "Chinese Jews (Sino-Judaic history site)",
+        "url": "https://www.chinesejews.com/jews-massacred",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Needs a scholarly translation of Abu Zayd (Akhbar al-Sin wa'l-Hind) and a Tier 2 history of the rebellion."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "siege-of-jerusalem-70",
+      "rhineland-and-black-death-pogroms"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (medieval batch from Joshua's list)"
+      }
+    ],
+    "id": "crusader-massacres-jerusalem-acre",
+    "title": "Crusader massacres: Jerusalem 1099 and Acre 1191",
+    "location": {
+      "name": "Jerusalem",
+      "country": "Israel; Palestine",
+      "lat": 31.778,
+      "lng": 35.235,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1099-07-15",
+      "end": "1191-08-20",
+      "display": "July 15, 1099 (Jerusalem) and August 20, 1191 (Acre)"
+    },
+    "responsible": [
+      {
+        "party": "First Crusade armies",
+        "unit": "Crusader forces at Jerusalem, 1099"
+      },
+      {
+        "party": "Richard I of England",
+        "unit": "Third Crusade army at Acre, 1191"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Fulcher of Chartres, a crusader chronicler, wrote that almost 10,000 were killed in the Temple of Solomon alone in 1099. The Itinerarium says 2,700 Muslim hostages were beheaded at Acre in 1191. Totals for the Crusades as a whole are not reliable."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On July 15, 1099 the armies of the First Crusade broke into Jerusalem and killed its Muslim and Jewish inhabitants; crusader chroniclers themselves described the slaughter. [s1] During the Third Crusade, after Acre surrendered, King Richard I ordered 2,700 Muslim hostages led out of the city and beheaded on August 20, 1191, when ransom talks with Saladin stalled. [s2]",
+      "who_was_affected": "Muslim and Jewish residents of Jerusalem; Muslim prisoners held at Acre.",
+      "what_the_records_show": "The Gesta Francorum says the crusaders 'waded in blood up to their ankles' in the Temple of Solomon; Raymond of Aguilers wrote that men 'rode in blood up to their knees and bridle reins'; Fulcher of Chartres wrote that 'in this temple almost ten thousand were killed' and that 'neither women nor children were spared.' [s1] The Itinerarium Peregrinorum says Richard 'ordered that two thousand seven hundred of the vanquished Turkish hostages be led out of the city and decapitated.' [s2]",
+      "what_is_disputed": [
+        {
+          "question": "How many died at Jerusalem?",
+          "positions": [
+            {
+              "view": "The chroniclers' images of blood are literary; Fulcher's 'almost ten thousand' in the Temple is the only explicit count in these accounts.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Fall of Jerusalem, 1099: Gesta Francorum, Raymond d'Aguiliers, Fulcher of Chartres",
+        "publisher": "Fordham University, Internet Medieval Sourcebook",
+        "url": "https://sourcebooks.web.fordham.edu/source/cde-jlem.asp",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Richard I: The Massacre of the Saracen Hostages at Acre, 1191 (Itinerarium Peregrinorum, trans. Brundage)",
+        "publisher": "Fordham University, Internet Medieval Sourcebook",
+        "url": "https://sourcebooks.web.fordham.edu/source/1191hostages.asp",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Joshua's list also named the 1291 Mamluk sack of Acre; left out until sourced.",
+      "Add Baha ad-Din's account of Acre (Muslim side) and a Tier 2 history (e.g. Asbridge, Kedar on the 1099 massacre)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (medieval batch from Joshua's list)"
+      }
+    ],
+    "id": "nika-riots-massacre",
+    "title": "Nika riots and the Hippodrome massacre",
+    "location": {
+      "name": "Hippodrome, Constantinople (Istanbul)",
+      "country": "Turkey",
+      "lat": 41.0058,
+      "lng": 28.9756,
+      "precision": "city"
+    },
+    "date": {
+      "start": "0532-01",
+      "end": "0532-01-18",
+      "display": "January 532"
+    },
+    "responsible": [
+      {
+        "party": "Byzantine Empire",
+        "unit": "Troops under Belisarius and Mundus, on Justinian I's orders"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 30000,
+        "high": 30000,
+        "note": "Traditional figure from Byzantine writers; no independent count"
+      },
+      "affected": null,
+      "notes": "About 30,000 killed in one day is the figure usually given, from Byzantine writers; there is no independent count."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In January 532 rioting by the chariot-racing factions in Constantinople turned into a revolt against Emperor Justinian I. After Empress Theodora, according to Procopius, urged him not to flee, Justinian sent the generals Belisarius and Mundus to the Hippodrome where the crowd had gathered. The soldiers sealed the exits and slaughtered the people trapped inside. [s1]",
+      "who_was_affected": "Citizens of Constantinople gathered in the Hippodrome.",
+      "what_the_records_show": "By the end of the day, about 30,000 people lay dead. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "About 30,000 is the traditional figure; it comes from Byzantine writers, not a count.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "What Was the Nika Riot?",
+        "publisher": "TheCollector",
+        "url": "https://www.thecollector.com/what-was-the-nika-riot/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Needs Procopius, History of the Wars I.24 (Tier 1) and a Tier 2 history."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (medieval batch from Joshua's list)"
+      }
+    ],
+    "id": "zanj-rebellion",
+    "title": "Zanj rebellion of enslaved East Africans in Iraq",
+    "location": {
+      "name": "Lower Iraq (marker near Basra)",
+      "country": "Iraq",
+      "lat": 30.51,
+      "lng": 47.81,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0869",
+      "end": "0883",
+      "display": "869 to 883"
+    },
+    "responsible": [
+      {
+        "party": "Abbasid Caliphate",
+        "unit": "Armies under al-Muwaffaq"
+      },
+      {
+        "party": "Zanj rebels",
+        "unit": "Led by Ali ibn Muhammad"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "The rebellion led to the deaths of tens of thousands. Popular lists give 500,000 to 2.5 million; that range is not supported by the source here."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Enslaved Black laborers, mostly of East African origin, rose up in the marshes of lower Iraq, where they were forced to clear salt flats, under the leadership of Ali ibn Muhammad. The revolt lasted about 14 years until the Abbasid general al-Muwaffaq besieged the rebels' capital and Ali was killed in battle in 883. [s1]",
+      "who_was_affected": "Enslaved workers in southern Iraq and the towns and villages caught in the war.",
+      "what_the_records_show": "The rebellion led to the deaths of tens of thousands. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Tens of thousands, per the source here; larger popular figures (500,000 to 2.5 million) rest on al-Tabari's chronicle numbers.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "What Was the Zanj Rebellion?",
+        "publisher": "JSTOR Daily",
+        "url": "https://daily.jstor.org/what-was-the-zanj-rebellion",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Joshua's 500,000 to 2.5 million range is in the notes as a popular figure, not adopted.",
+      "Needs al-Tabari (Tier 1) and Popovic, The Revolt of African Slaves in Iraq (Tier 2)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (medieval batch from Joshua's list)"
+      }
+    ],
+    "id": "albigensian-crusade-beziers",
+    "title": "Albigensian Crusade and the massacre at Béziers",
+    "location": {
+      "name": "Béziers",
+      "country": "France",
+      "lat": 43.344,
+      "lng": 3.215,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1209",
+      "end": "1229",
+      "display": "1209 to 1229 (Béziers: July 22, 1209)"
+    },
+    "responsible": [
+      {
+        "party": "Catholic Church and northern French crusaders",
+        "unit": "Crusade called by Pope Innocent III"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime",
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "About 10,000 killed at Béziers in 1209 is the figure given in the source here; some accounts say 20,000. Totals for the whole crusade (sometimes 200,000 to 1,000,000) are not reliable."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Pope Innocent III called a crusade against the Cathars, a Christian movement the Church declared heretical, in southern France. At Béziers in 1209 the city's inhabitants, around 10,000 people, were slaughtered, although the city probably had only some 700 Cathars. The war went on until the Treaty of Paris in 1229; at Lavaur up to 400 Cathars were burned to death. [s1]",
+      "who_was_affected": "Cathars and the Catholic townspeople of Languedoc who lived among them.",
+      "what_the_records_show": "Chronicles of the crusade and the papal legate's report. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died at Béziers?",
+          "positions": [
+            {
+              "view": "About 10,000 in the source here; other accounts give up to 20,000.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Albigensian Crusade",
+        "publisher": "World History Encyclopedia",
+        "url": "https://www.worldhistory.org/Albigensian_Crusade/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "The 'Kill them all, God will know his own' line comes from Caesarius of Heisterbach, writing decades later; not used until sourced.",
+      "Needs the legate Arnaud Amalric's letter (Tier 1) and a Tier 2 history (e.g. Sumption, Pegg)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (medieval batch from Joshua's list)"
+      }
+    ],
+    "id": "harrying-of-the-north",
+    "title": "Harrying of the North",
+    "location": {
+      "name": "Yorkshire",
+      "country": "United Kingdom",
+      "lat": 54.0,
+      "lng": -1.5,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1069",
+      "end": "1070",
+      "display": "Winter of 1069 to 1070"
+    },
+    "responsible": [
+      {
+        "party": "Kingdom of England (Normans)",
+        "unit": "William the Conqueror's army"
+      }
+    ],
+    "type": {
+      "primary": "famine",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "The chronicler Orderic Vitalis claimed 100,000 died of famine; historians are suspicious of the round figure but find tens of thousands believable. In 1086 Domesday Book still recorded a third of Yorkshire's land as 'waste'."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After a northern rebellion backed by a Danish army, William the Conqueror sent raiding parties across the north of England shortly after Christmas 1069 to destroy villages, food and livestock. Famine followed. [s1]",
+      "who_was_affected": "The people of Yorkshire and the north of England.",
+      "what_the_records_show": "Orderic Vitalis claimed as many as 100,000 people died of famine in the following months. John of Worcester wrote of people reduced to eating human flesh, and Symeon of Durham that no village remained inhabited between York and Durham. In 1086 one third of the land in Yorkshire was still recorded as 'waste'. [s1] A 2023 chapter in the Cambridge World History of Genocide argues it was a routine military operation with unusually severe consequences, including a regional famine and a refugee crisis. [s2]",
+      "what_is_disputed": [
+        {
+          "question": "How many died, and was it meant to kill?",
+          "positions": [
+            {
+              "view": "Orderic's 100,000 is suspect; tens of thousands is believable.",
+              "source_id": "s1"
+            },
+            {
+              "view": "C. P. Lewis argues the harrying was a routine campaign with unusually severe results and a probably localized famine.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The Harrying of the North",
+        "publisher": "History Today",
+        "url": "https://www.historytoday.com/archive/history-matters/harrying-north",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "William the Conqueror's Harrying of the North, 1069-1070 (C. P. Lewis, Cambridge World History of Genocide, vol. I, 2023)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/books/cambridge-world-history-of-genocide/william-the-conquerors-harrying-of-the-north-10691070/5BE39C5AD40691CBA4D57F97B6D51ECB",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Only the Cambridge chapter's summary was read, not the full chapter."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (medieval batch from Joshua's list)"
+      }
+    ],
+    "id": "massacre-of-verden",
+    "title": "Massacre of Verden",
+    "location": {
+      "name": "Verden an der Aller",
+      "country": "Germany",
+      "lat": 52.92,
+      "lng": 9.23,
+      "precision": "city"
+    },
+    "date": {
+      "start": "0782",
+      "end": "0782",
+      "display": "782"
+    },
+    "responsible": [
+      {
+        "party": "Frankish kingdom",
+        "unit": "Charlemagne"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime",
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 4500,
+        "high": 4500,
+        "note": "Royal Frankish Annals, the only source; some historians doubt it"
+      },
+      "affected": null,
+      "notes": "4,500 is the Royal Frankish Annals' number, the only source for the event."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "During Charlemagne's wars against the pagan Saxons, the Royal Frankish Annals record that after a Saxon revolt in 782 the Saxon leaders surrendered those responsible and Charlemagne had them executed, 'four thousand five hundred of them.' [s1]",
+      "who_was_affected": "Saxon prisoners.",
+      "what_the_records_show": "The Royal Frankish Annals are the only source for the event. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "Did it happen as recorded?",
+          "positions": [
+            {
+              "view": "Some historians question whether it happened or think the chronicler exaggerated; others find 4,500 plausible given the size of armies then.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Was Charlemagne a mass murderer?",
+        "publisher": "Medievalists.net",
+        "url": "https://www.medievalists.net/2014/02/was-charlemagne-a-mass-murderer/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Needs the Royal Frankish Annals text (Tier 1)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "holocaust",
+      "crusader-massacres-jerusalem-acre"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (medieval batch from Joshua's list)"
+      }
+    ],
+    "id": "rhineland-and-black-death-pogroms",
+    "title": "Crusade massacres of 1096 and the Black Death pogroms",
+    "location": {
+      "name": "Rhineland (marker at Mainz)",
+      "country": "Germany",
+      "lat": 49.99,
+      "lng": 8.27,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1096",
+      "end": "1351",
+      "display": "1096 and 1348 to 1351"
+    },
+    "responsible": [
+      {
+        "party": "Crusader bands and local mobs",
+        "unit": "First Crusade, 1096"
+      },
+      {
+        "party": "Town councils and mobs",
+        "unit": "Black Death pogroms, 1348 to 1351"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "No reliable death totals. Germany's Federal Agency for Civic Education says some 300 Jewish communities in the Holy Roman Empire were destroyed in the plague pogroms, two-thirds of those in western and central Europe."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In 1096 crusader bands heading east attacked the Jewish communities of the Rhineland, including Speyer, Worms and Mainz; many Jews chose death over murder or forced baptism. When the Black Death struck in 1348 to 1350, Jews were accused of poisoning wells to cause the plague, and communities across the Holy Roman Empire were burned, massacred or expelled. [s1]",
+      "who_was_affected": "Jewish communities of the Rhineland and of central and western Europe.",
+      "what_the_records_show": "Some 300 communities in the Empire were destroyed during the plague pogroms and only 58 places were spared. [s1]",
+      "what_is_disputed": [],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "10. bis 14. Jahrhundert: Bedrohte Blütezeit (Jüdisches Leben in Deutschland)",
+        "publisher": "Bundeszentrale für politische Bildung (German Federal Agency for Civic Education)",
+        "url": "https://www.bpb.de/izpb/7653/10-bis-14-jahrhundert-bedrohte-bluetezeit",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Source is in German. Needs Hebrew crusade chronicles (Solomon bar Samson) and Strasbourg 1349 records for named events and numbers."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (medieval batch from Joshua's list)"
+      }
+    ],
+    "id": "massacre-of-the-latins",
+    "title": "Massacre of the Latins in Constantinople",
+    "location": {
+      "name": "Constantinople (Istanbul)",
+      "country": "Turkey",
+      "lat": 41.01,
+      "lng": 28.98,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1182",
+      "end": "1182",
+      "display": "1182"
+    },
+    "responsible": [
+      {
+        "party": "Constantinople crowds",
+        "unit": "During Andronikos I Komnenos's seizure of power"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "No reliable count. The figure of 60,000 often quoted is the estimated size of the Latin community, not the death toll."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In 1182, as Andronikos Komnenos marched on Constantinople and the regent he opposed was overthrown, mobs in the city massacred the Latins (Western Catholic merchants and residents, mostly Italian), who had been favored by the old regime. [s1]",
+      "who_was_affected": "Genoese, Pisan and other Latin residents of Constantinople.",
+      "what_the_records_show": "Byzantine and Latin chronicles, including Eustathius of Thessalonica and William of Tyre. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "No count survives; 60,000 is the community's estimated size.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Andronicus I Comnenus (A.D. 1183-1185), by Andrew Stone",
+        "publisher": "De Imperatoribus Romanis (online encyclopedia of Roman emperors)",
+        "url": "https://roman-emperors.sites.luc.edu/andycomn.htm",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Joshua's 60,000 killed figure is the community size, corrected. Needs William of Tyre / Eustathius (Tier 1)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "conquest-of-mexico"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (medieval batch from Joshua's list)"
+      }
+    ],
+    "id": "aztec-templo-mayor-sacrifices",
+    "title": "Aztec human sacrifice and the 1487 Templo Mayor dedication",
+    "location": {
+      "name": "Templo Mayor, Tenochtitlan (Mexico City)",
+      "country": "Mexico",
+      "lat": 19.435,
+      "lng": -99.1313,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1487",
+      "end": "1487",
+      "display": "1487 (and the wider practice, about 1428 to 1521)"
+    },
+    "responsible": [
+      {
+        "party": "Aztec (Mexica) Empire",
+        "unit": "Rulers and priests of Tenochtitlan"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Spanish-era accounts claimed 80,400 people were put to death at a single temple dedication. Scholars think the Spanish grossly overstated this; that many would have depopulated much of central Mexico. Chemical tests at the site confirm that human sacrifice took place."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "The Aztec Empire sacrificed captives, many taken in wars with neighboring states, at temples in Tenochtitlan. The rededication of the Templo Mayor in 1487 became the most famous example, with victims 'slaughtered in vast numbers.' [s1]",
+      "who_was_affected": "War captives and others offered as sacrifices.",
+      "what_the_records_show": "The Spanish claimed '80,400 humans were put to death at a single temple dedication.' Chemical tests of surfaces at the site show blood traces, supporting that sacrifice took place. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many were sacrificed in 1487?",
+          "positions": [
+            {
+              "view": "Spanish accounts give 80,400; scholars say the Spanish grossly overstated it and the true number is unknown.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The Greatest Aztec (National Geographic magazine, 2010)",
+        "publisher": "National Geographic",
+        "url": "https://www.nationalgeographic.com/magazine/article/greatest-aztec",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "The Flower Wars (ritual wars against Tlaxcala and others) are named but not yet sourced.",
+      "Needs the chronicles of Durán and Tezozómoc (Tier 1) and recent Templo Mayor archaeology (tzompantli finds)."
     ]
   }
 ]
