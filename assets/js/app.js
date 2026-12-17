@@ -48,6 +48,7 @@
   var partyColor = {};
   var PARTY_PALETTE = ['#e0a458', '#4f9dde', '#d7263d', '#7bc47f', '#c45bd6', '#f2e94e', '#f46036', '#5fd3c6', '#9b6b43', '#8a8fa3'];
   var zoomScale = 1, zoomTimer = null;
+  var learning = {}, media = {};
   var placeFeatures = null, places = { aliases: {}, states: {}, countries: {} };
   var yearMin = 1500, yearMax = new Date().getFullYear();
 
@@ -429,6 +430,7 @@
     }).join('');
     h += '<span class="tag">Evidence: ' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span>';
     h += '<span class="tag">Killed: ' + esc(killedText(e)) + '</span>';
+    h += figureHtml(e, false);
     if (e.evidence_strength === 'disproven') h += '<div class="banner theory disproven"><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim. It is listed so readers can see what the evidence shows.</div>';
     else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
     if (e.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
@@ -478,6 +480,7 @@
     if (qs.length) {
       h += '<h3>Questions to consider</h3><ul class="questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';
     }
+    h += learningHtml(e);
     h += '<h3>Check for yourself</h3><ol>' + (e.sources || []).map(function (src) {
       var arch = src.archived_url ? ' · <a href="' + esc(src.archived_url) + '" rel="noopener" target="_blank">archived copy</a>' : '';
       return '<li id="src-' + esc(e.id) + '-' + esc(src.id) + '"><a href="' + esc(src.url) + '" rel="noopener" target="_blank">' + esc(src.title) + '</a>, ' +
@@ -558,6 +561,7 @@
     Array.prototype.forEach.call(el.querySelectorAll('[data-go]'), function (b) {
       b.addEventListener('click', function () { if (tour.active) endTour(); openStory(b.getAttribute('data-go')); });
     });
+    bindLearning(e, el);
     var sb = el.querySelector('[data-share]');
     if (sb) sb.addEventListener('click', function () { share(e, sb); });
     if (!opts || !opts.noFly) flyTo(e);
@@ -794,16 +798,19 @@
     var byId = {};
     events.forEach(function (e) { byId[e.id] = e; });
     return def.steps.filter(function (s) { return byId[s.event]; }).map(function (s) {
-      return { event: byId[s.event], text: s.text, question: s.question, reflect: s.reflect };
+      return { event: byId[s.event], text: s.text, chapter: s.chapter || '' };
     });
   }
   function loadProgress(name) {
-    try { return JSON.parse(localStorage.getItem('oa-tour-' + name)) || { i: -1, answers: {}, notes: {} }; }
-    catch (e) { return { i: -1, answers: {}, notes: {} }; }
+    try { return JSON.parse(localStorage.getItem('oa-tour-' + name + '-pos')) || { i: -1 }; }
+    catch (e) { return { i: -1 }; }
   }
   function saveProgress() {
-    try { localStorage.setItem('oa-tour-' + tour.name, JSON.stringify(tour.progress)); } catch (e) {}
+    try { localStorage.setItem('oa-tour-' + tour.name + '-pos', JSON.stringify({ i: tour.i })); } catch (e) {}
   }
+  var study = (function () { try { return JSON.parse(localStorage.getItem('oa-learning')) || {}; } catch (e) { return {}; } })();
+  study.answers = study.answers || {}; study.notes = study.notes || {};
+  function saveStudy() { try { localStorage.setItem('oa-learning', JSON.stringify(study)); } catch (e) {} }
   function startTour(name, resume) {
     var def = tours[name];
     if (!def) return;
@@ -812,7 +819,7 @@
     if (state.view !== 'globe') setView('globe');
     var progress = loadProgress(name);
     var steps = tourSteps(def);
-    tour = { active: true, name: name, def: def, steps: steps, i: -1, progress: progress };
+    tour = { active: true, name: name, def: def, steps: steps, i: -1 };
     if (resume && progress.i >= 0 && progress.i < steps.length) tour.i = progress.i;
     document.body.classList.add('touring');
     $('tour').hidden = false;
@@ -832,18 +839,18 @@
   function renderDots() {
     var n = tour.steps.length;
     $('tour-dots').innerHTML = tour.steps.map(function (s, k) {
-      var cls = k === tour.i ? 'current' : (k < tour.i || tour.progress.answers[s.event.id] != null ? 'done' : '');
-      var q = s.question, a = tour.progress.answers[s.event.id];
+      var cls = k === tour.i ? 'current' : (k < tour.i ? 'done' : '');
+      var q = (learning[s.event.id] || {}).question, a = study.answers[s.event.id];
       if (q && a === q.answer) cls += ' correct';
       return '<button type="button" role="tab" class="' + cls + '" data-i="' + k + '" aria-label="Stop ' + (k + 1) + ' of ' + n + ': ' + esc(s.event.title) + '"' +
         (k === tour.i ? ' aria-selected="true"' : '') + ' title="' + esc(s.event.title) + '"></button>';
     }).join('');
   }
-  function quizHtml(s) {
-    var q = s.question; if (!q) return '';
-    var a = tour.progress.answers[s.event.id];
+  function quizHtml(e) {
+    var q = (learning[e.id] || {}).question; if (!q) return '';
+    var a = study.answers[e.id];
     var answered = a != null;
-    var h = '<div class="quiz"><h3>Quick check</h3><p>' + esc(q.prompt) + '</p><div class="opts">';
+    var h = '<div class="quiz"><h4>Check your understanding</h4><p>' + esc(q.prompt) + '</p><div class="opts">';
     q.options.forEach(function (o, k) {
       var cls = answered ? (k === q.answer ? 'right' : (k === a ? 'wrong' : '')) : '';
       h += '<button type="button" data-opt="' + k + '" class="' + cls + '"' + (answered ? ' disabled' : '') + '>' + esc(o) + '</button>';
@@ -852,33 +859,61 @@
     if (answered) h += '<p class="feedback"><b>' + (a === q.answer ? 'Correct.' : 'Not quite.') + '</b> ' + esc(q.explain) + '</p>';
     return h + '</div>';
   }
-  function reflectHtml(s) {
-    if (!s.reflect) return '';
-    var note = tour.progress.notes[s.event.id] || '';
-    return '<div class="reflect"><h3>Think about it</h3><p>' + esc(s.reflect) + '</p>' +
-      '<label class="visually-hidden" for="tour-note">Your thoughts</label>' +
-      '<textarea id="tour-note" placeholder="Write a sentence or two. Your notes stay on this device.">' + esc(note) + '</textarea>' +
-      '<span class="saved" id="tour-saved"></span></div>';
+  function reflectHtml(e) {
+    var r = (learning[e.id] || {}).reflect; if (!r) return '';
+    var note = study.notes[e.id] || '';
+    return '<div class="reflect"><h4>Think about it</h4><p>' + esc(r) + '</p>' +
+      '<label class="visually-hidden" for="story-note">Your thoughts</label>' +
+      '<textarea id="story-note" placeholder="Write a sentence or two. Your notes stay on this device.">' + esc(note) + '</textarea>' +
+      '<span class="saved" id="story-saved"></span></div>';
+  }
+  function learningHtml(e) {
+    var q = quizHtml(e), r = reflectHtml(e);
+    return q || r ? '<h3>Learn more</h3>' + q + r : '';
+  }
+  function bindLearning(e, root) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-opt]'), function (b) {
+      b.addEventListener('click', function () {
+        study.answers[e.id] = parseInt(b.getAttribute('data-opt'), 10); saveStudy();
+        var box = root.querySelector('.quiz'); var tmp = document.createElement('div'); tmp.innerHTML = quizHtml(e);
+        box.replaceWith(tmp.firstChild); bindLearning(e, root);
+        var fb = root.querySelector('.quiz .feedback'); if (fb) fb.scrollIntoView({ block: 'nearest' });
+        if (tour.active) renderDots();
+      });
+    });
+    var ta = root.querySelector('#story-note'), timer;
+    if (ta && !ta._bound) {
+      ta._bound = true;
+      ta.addEventListener('input', function () {
+        study.notes[e.id] = ta.value; clearTimeout(timer);
+        timer = setTimeout(function () { saveStudy(); var sv = $('story-saved'); if (sv) sv.textContent = 'Saved on this device'; }, 400);
+      });
+    }
+  }
+  function figureHtml(e, small) {
+    var m = (media[e.id] || [])[0]; if (!m) return '';
+    return '<figure class="' + (small ? 'thumb' : 'photo') + '"><img src="' + esc(m.src) + '" alt="' + esc(m.alt || '') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()">' +
+      (small ? '' : '<figcaption>' + esc(m.caption || '') + ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.credit || 'Source') + '</a></figcaption>') + '</figure>';
   }
   function summaryHtml() {
-    var asked = tour.steps.filter(function (s) { return s.question; });
-    var right = asked.filter(function (s) { return tour.progress.answers[s.event.id] === s.question.answer; }).length;
-    var notes = tour.steps.filter(function (s) { return (tour.progress.notes[s.event.id] || '').trim(); });
-    var h = '<p>You visited ' + tour.steps.length + ' stops.</p>';
-    if (asked.length) h += '<div class="summary-score">' + right + ' of ' + asked.length + '</div><p>quick checks answered correctly.</p>';
+    var asked = tour.steps.filter(function (s) { return (learning[s.event.id] || {}).question && study.answers[s.event.id] != null; });
+    var right = asked.filter(function (s) { return study.answers[s.event.id] === learning[s.event.id].question.answer; }).length;
+    var notes = tour.steps.filter(function (s) { return (study.notes[s.event.id] || '').trim(); });
+    var h = '<p>You moved through ' + tour.steps.length + ' turning points.</p>';
+    if (asked.length) h += '<div class="summary-score">' + right + ' of ' + asked.length + '</div><p>questions answered correctly in the full stories.</p>';
+    else h += '<p class="notes">Open any stop\'s full story to answer its question and add your own notes.</p>';
     if (notes.length) {
       h += '<h3 class="tour-step">Your notes</h3><dl class="summary-notes">' + notes.map(function (s) {
-        return '<dt>' + esc(s.event.title) + '</dt><dd>' + esc(tour.progress.notes[s.event.id]) + '</dd>';
+        return '<dt>' + esc(s.event.title) + '</dt><dd>' + esc(study.notes[s.event.id]) + '</dd>';
       }).join('') + '</dl><p><button type="button" id="copy-notes">Copy my notes</button></p>';
     }
     h += '<p>' + esc(tour.def.outro) + '</p>';
-    h += '<p><button type="button" id="tour-restart" class="link">Start over and clear my answers</button></p>';
     return h;
   }
   function renderTour() {
     var n = tour.steps.length, i = tour.i;
     var intro = i < 0, outro = i >= n;
-    tour.progress.i = i; saveProgress();
+    saveProgress();
     renderDots();
     $('tour-back').disabled = intro;
     $('tour-read').hidden = intro || outro;
@@ -888,9 +923,7 @@
       tourEventId = null;
       $('tour-step').textContent = 'Guided tour · ' + n + ' stops';
       $('tour-title').textContent = tour.def.title;
-      var saved = loadProgress(tour.name);
-      body.innerHTML = '<p>' + esc(tour.def.intro) + '</p>' +
-        (Object.keys(saved.answers).length ? '<p class="notes">Your earlier answers and notes are saved on this device.</p>' : '');
+      body.innerHTML = '<p>' + esc(tour.def.intro) + '</p>';
       if (globe) { globe.arcsData([]); if (tour.def.start) { flight++; globe.controls().autoRotate = false; globe.pointOfView(tour.def.start, 1600); } }
     } else if (outro) {
       tourEventId = null;
@@ -901,41 +934,25 @@
       flyOut({ lat: 30, lng: -100, altitude: 2.6 });
       var cn = $('copy-notes');
       if (cn) cn.addEventListener('click', function () {
-        var txt = tour.steps.filter(function (s) { return (tour.progress.notes[s.event.id] || '').trim(); })
-          .map(function (s) { return s.event.title + '\n' + s.reflect + '\n' + tour.progress.notes[s.event.id]; }).join('\n\n');
+        var txt = tour.steps.filter(function (s) { return (study.notes[s.event.id] || '').trim(); })
+          .map(function (s) { return s.event.title + '\n' + ((learning[s.event.id] || {}).reflect || '') + '\n' + study.notes[s.event.id]; }).join('\n\n');
         if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { cn.textContent = 'Copied'; });
         else prompt('Copy your notes', txt);
       });
-      $('tour-restart').addEventListener('click', function () {
-        tour.progress = { i: -1, answers: {}, notes: {} }; saveProgress(); goTo(-1);
-      });
+
     } else {
       var s = tour.steps[i];
       tourEventId = s.event.id;
-      $('tour-step').textContent = 'Stop ' + (i + 1) + ' of ' + n + ' · ' + s.event.date.display;
+      $('tour-step').textContent = (s.chapter ? s.chapter + ' · ' : '') + s.event.date.display + ' · ' + (i + 1) + ' of ' + n;
       $('tour-title').textContent = s.event.title;
-      body.innerHTML = '<p>' + esc(s.text) + '</p>' + quizHtml(s) + reflectHtml(s);
+      body.innerHTML = figureHtml(s.event, true) + '<p>' + esc(s.text) + '</p>' +
+        ((learning[s.event.id] || {}).question ? '<p class="notes">The full story has a question to check your understanding.</p>' : '');
       $('story').hidden = true;
       if (globe) {
         setNodes(shown.indexOf(s.event) === -1 ? shown.concat([s.event]) : shown);
         globe.arcsData(i > 0 ? [arcBetween(tour.steps[i - 1].event, s.event)] : []);
         flyTo(s.event);
       }
-      Array.prototype.forEach.call(body.querySelectorAll('[data-opt]'), function (b) {
-        b.addEventListener('click', function () {
-          tour.progress.answers[s.event.id] = parseInt(b.getAttribute('data-opt'), 10);
-          saveProgress();
-          var top = body.scrollTop;
-          renderTour();
-          var fb = body.querySelector('.feedback'); if (fb) fb.scrollIntoView({ block: 'nearest' });
-        });
-      });
-      var ta = $('tour-note'), timer;
-      if (ta) ta.addEventListener('input', function () {
-        tour.progress.notes[s.event.id] = ta.value;
-        clearTimeout(timer);
-        timer = setTimeout(function () { saveProgress(); var sv = $('tour-saved'); if (sv) sv.textContent = 'Saved on this device'; }, 400);
-      });
     }
     renderHistogram();
     $('tour').scrollTop = 0;
@@ -1010,7 +1027,12 @@
 
   fetch('data/tours.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     .then(function (t) { tours = t || {}; return fetch('data/places.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); })
-    .then(function (pl) { if (pl) places = { aliases: pl.aliases || {}, states: pl.states || {}, countries: pl.countries || {} }; return fetch('data/events.json'); })
+    .then(function (pl) {
+      if (pl) places = { aliases: pl.aliases || {}, states: pl.states || {}, countries: pl.countries || {} };
+      var opt = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
+      return Promise.all([opt('data/learning.json'), opt('data/media.json')]);
+    })
+    .then(function (lm) { learning = (lm[0] && lm[0].events) || {}; media = (lm[1] && lm[1].events) || {}; return fetch('data/events.json'); })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
     .catch(function (err) {

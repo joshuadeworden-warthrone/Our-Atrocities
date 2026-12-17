@@ -1,0 +1,50 @@
+{
+  "_note": "Pictures shown in stories and on tour stops. Only public-domain or openly licensed images, with credit and a link to the source record.",
+  "events": {
+    "columbus-hispaniola": [
+      {
+        "src": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437645/1914010/main-image",
+        "alt": "Painted portrait of a man in dark clothing, traditionally said to be Christopher Columbus",
+        "caption": "Portrait of a Man, Said to be Christopher Columbus, by Sebastiano del Piombo, 1519. No authentic portrait of Columbus made in his lifetime is known.",
+        "credit": "The Metropolitan Museum of Art, public domain",
+        "link": "https://www.metmuseum.org/art/collection/search/437645"
+      }
+    ],
+    "american-civil-war": [
+      {
+        "src": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/53800/53819v.jpg",
+        "alt": "Crowded prison stockade at Andersonville with makeshift shelters",
+        "caption": "Andersonville Prison, Georgia, photographed from the stockade by A. J. Riddle, August 17, 1864.",
+        "credit": "Library of Congress, no known restrictions",
+        "link": "https://www.loc.gov/item/2017650848/"
+      }
+    ],
+    "tulsa-race-massacre": [
+      {
+        "src": "https://tile.loc.gov/storage-services/service/pnp/anrc/14700/14738v.jpg",
+        "alt": "Burned ruins of buildings in the Greenwood district of Tulsa",
+        "caption": "Ruins after the massacre, Tulsa, Oklahoma, June 1921.",
+        "credit": "American National Red Cross collection, Library of Congress, no known restrictions",
+        "link": "https://www.loc.gov/item/2017679760/"
+      }
+    ],
+    "japanese-american-incarceration": [
+      {
+        "src": "https://docsteach.org/wp-content/uploads/documents/246441124329/primary_11529_20201120124520.jpg",
+        "alt": "A young girl at the Manzanar camp",
+        "caption": "A young girl at Manzanar Relocation Center, photographed by Dorothea Lange for the War Relocation Authority, July 2, 1942.",
+        "credit": "National Archives (NAID 538013), public domain",
+        "link": "https://docsteach.org/documents/document/girl-manzanar"
+      }
+    ],
+    "hiroshima-nagasaki": [
+      {
+        "src": "https://www.trumanlibrary.gov/sites/default/files/styles/tiff_conversion/public/photographs/2024/2023-142.tif.jpg?itok=aLpivhfM",
+        "alt": "Mushroom cloud rising over Hiroshima",
+        "caption": "The mushroom cloud over Hiroshima, August 6, 1945. This print is signed by four members of the Enola Gay crew.",
+        "credit": "Harry S. Truman Library, public domain",
+        "link": "https://trumanlibrary.gov/photograph-records/2023-142"
+      }
+    ]
+  }
+}
