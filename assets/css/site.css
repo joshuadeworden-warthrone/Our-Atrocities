@@ -527,3 +527,16 @@ a:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline: 2px 
 }
 
 .otd-share { display: block; width: calc(100% - 24px); margin: 4px 12px 12px; }
+
+/* Text-only reading page (events/<id>.html?view=text) */
+.text-view #globe, .text-view .timeline, .text-view .legend, .text-view .filters, .text-view .story .close { display: none !important; }
+.text-view, .text-view body { overflow: auto !important; height: auto !important; }
+.text-view .story { position: static; width: min(760px, calc(100vw - 28px)); margin: 96px auto 60px; max-height: none; bottom: auto; overflow: visible; }
+
+.t-controls { display: flex; align-items: center; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+.t-controls > button { font-size: 12px; padding: 3px 8px; }
+.t-eras { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.t-eras button { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #0d1220; }
+.t-eras button.on { background: var(--accent); color: #111; }
+@media (max-width: 700px) { .t-eras { margin-left: 0; } }
+.text-view .story, .text-view .story * { scroll-margin-top: 110px; }

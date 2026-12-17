@@ -100,7 +100,7 @@
     'Learn more': 'Saber más', 'Check your understanding': 'Comprueba lo que has entendido', 'Think about it': 'Piénsalo', 'Your thoughts': 'Tus ideas',
     'Write a sentence or two. Your notes stay on this device.': 'Escribe una o dos frases. Tus notas se guardan en este dispositivo.',
     'Check for yourself': 'Compruébalo tú mismo', 'Primary record': 'Registro primario', 'Investigation or scholarship': 'Investigación o estudio académico',
-    'Journalism': 'Periodismo', 'Permanent page': 'Página permanente', '← Earlier': '← Anterior', 'Later →': 'Posterior →',
+    'Journalism': 'Periodismo', 'Text-only page': 'Página solo texto', '▶ Play': '▶ Reproducir', '❚❚ Pause': '❚❚ Pausa', 'Before 1500': 'Antes de 1500', '2000–now': '2000–hoy', 'Step back in time': 'Retroceder en el tiempo', 'Step forward in time': 'Avanzar en el tiempo', 'Move through time': 'Recorrer el tiempo', 'Jump to an era': 'Ir a una época', 'View on the globe': 'Ver en el globo', 'Play': 'Reproducir', 'Pause': 'Pausa', 'All': 'Todo', '← Earlier': '← Anterior', 'Later →': 'Posterior →',
     'Share link': 'Compartir enlace', 'Share card': 'Compartir tarjeta', 'Share this story': 'Compartir esta historia', 'Download image': 'Descargar imagen',
     'Copy link': 'Copiar enlace', 'Share': 'Compartir', 'Part of': 'Parte de', 'Go deeper': 'Profundizar', 'How they are remembered': 'Cómo se les recuerda',
     'Afterward': 'Después', 'More stories': 'Más historias', 'Sources': 'Fuentes', 'What this answered': 'A qué respondió esto',
