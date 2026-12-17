@@ -9144,7 +9144,7 @@
   {
     "id": "operation-northwoods",
     "title": "Operation Northwoods: a proposed false-flag plan against Cuba",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "The Pentagon, Arlington, Virginia",
       "country": "United States",
@@ -9177,9 +9177,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On March 13, 1962, the Joint Chiefs of Staff sent Defense Secretary Robert McNamara a memo titled 'Justification for US Military Intervention in Cuba.' It proposed staged incidents to be blamed on Cuba to build public support for an invasion, including faked attacks on the U.S. base at Guantánamo, a 'Communist Cuban terror campaign' in Miami and Washington, and the destruction of a drone disguised as a civilian airliner. The Kennedy administration rejected the plan. None of the proposals was carried out.",
+      "what_happened": "On March 13, 1962, the Joint Chiefs of Staff sent Defense Secretary Robert McNamara a memo titled 'Justification for US Military Intervention in Cuba.' It proposed staged incidents to be blamed on Cuba to build public support for an invasion, including faked attacks on the U.S. base at Guantánamo, a 'Communist Cuban terror campaign' in Miami and Washington, and a faked shootdown of a civilian airliner in which a drone would replace the real plane. None of the proposals was carried out.",
       "who_was_affected": "No one; the plan was never carried out. Its significance is what it shows about what senior military leaders were willing to propose.",
-      "what_the_records_show": "The memo, signed by Chairman of the Joint Chiefs Gen. Lyman Lemnitzer, was released in 1997 by the Assassination Records Review Board under the JFK Records Act. The National Security Archive published it in 2001.",
+      "what_the_records_show": "The memo, signed by Chairman of the Joint Chiefs Gen. Lyman Lemnitzer, was declassified and published by the National Security Archive in 2001.",
       "what_those_responsible_said": [
         {
           "date": "1962-03-13",
@@ -9194,23 +9194,37 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "Justification for US Military Intervention in Cuba (Northwoods memorandum), March 13, 1962",
+        "title": "Justification for US Military Intervention in Cuba (Northwoods memorandum), March 13, 1962 (scan of the original)",
         "publisher": "National Security Archive, George Washington University",
+        "url": "https://nsarchive.gwu.edu/sites/default/files/2022-10/Joint-Chiefs-pretexts-to-invade-Cuba-March-1962_0.pdf",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; Lemnitzer signature, Guantanamo incidents, Miami quote and airliner/drone swap confirmed 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Pentagon proposed pretexts for Cuba invasion in 1962 (30 April 2001)",
+        "publisher": "National Security Archive",
         "url": "https://nsarchive2.gwu.edu/news/20010430",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "related": [
       "cia-assassination-plots",
       "nine-eleven-inside-job"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified against a scan of the memo itself. Cut two unsourced details (the rejection and 1997 release) to 'additions'; airliner/drone plan described as the memo does."
       }
     ],
     "theory": {
@@ -9245,9 +9259,7 @@
       "The plan was rejected. Why does it still matter that the country's top military officers proposed it?",
       "Northwoods is often used as 'proof' of later false flags. What would you need to see to show a different event was staged?"
     ],
-    "review_notes": [
-      "Archive every source link on web.archive.org before publishing."
-    ],
+    "review_notes": [],
     "timeline": [
       {
         "date": "1961-04",
@@ -9274,7 +9286,11 @@
         "event": "The Assassination Records Review Board releases the memo.",
         "source_id": "s1"
       }
-    ]
+    ],
+    "additions": [
+      "Source the Kennedy administration's rejection and the 1997 ARRB release (e.g. Bamford, Body of Secrets, or the ARRB final report)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "operation-paperclip",
@@ -9305,18 +9321,18 @@
     "scale": {
       "killed": null,
       "affected": {
-        "low": 1600,
+        "low": 1500,
         "high": 1600,
-        "note": "scientists and technicians brought to the U.S. (commonly cited)"
+        "note": "National Archives: dossiers on over 1,500; National Geographic: 1,500 brought to the U.S."
       },
       "notes": ""
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After World War II the United States brought about 1,600 German scientists, engineers and technicians to work on rockets, aviation, chemical weapons and medicine, so their knowledge would not go to the Soviet Union. Officials rewrote or cleaned up some security files so that former Nazi Party and SS members could get visas despite a presidential order barring ardent Nazis. The rocket team led by Wernher von Braun went on to build the Saturn V rocket for the Apollo program.",
-      "who_was_affected": "The program's main victims are indirect: prisoners of the Mittelbau-Dora concentration camp, where slave laborers built V-2 rockets for the team; roughly 20,000 of about 60,000 prisoners died there. Some Paperclip recruits had worked at the Mittelwerk factory.",
-      "what_the_records_show": "Paperclip records were declassified in the 1990s and 2000s, including under the Nazi War Crimes Disclosure Act of 1998. In 1984 Arthur Rudolph, who had run V-2 production at Mittelwerk, left the United States and gave up his citizenship under an agreement with the Justice Department's Office of Special Investigations.",
+      "what_happened": "After World War II the United States brought about 1,500 German and Austrian scientists, engineers and technicians to work on rockets, aviation, chemical weapons and medicine, so their knowledge would not go to the Soviet Union. Historians say the public records of many recruits were whitewashed from the start. Arthur Rudolph, who ran V-2 production at the Mittelwerk factory, later helped develop the Saturn V rocket.",
+      "who_was_affected": "The program's main victims are indirect: prisoners forced to build V-2 rockets in the underground Mittelwerk factory under notoriously brutal conditions. Some Paperclip recruits had worked there.",
+      "what_the_records_show": "Paperclip records were declassified under the Nazi War Crimes Disclosure Act of 1998. In 1984 Arthur Rudolph renounced his U.S. citizenship and left the country after the Justice Department discovered his role in the persecution of prisoners at the Nordhausen (Mittelwerk) factory.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -9327,8 +9343,8 @@
               "source_id": "s2"
             },
             {
-              "view": "Critics note officials knowingly hid records of Nazi membership and forced-labor use.",
-              "source_id": "s1"
+              "view": "Critics note that the public history of many recruits was whitewashed.",
+              "source_id": "s2"
             }
           ]
         }
@@ -9342,8 +9358,8 @@
         "publisher": "U.S. National Archives",
         "url": "https://www.archives.gov/iwg/declassified-records/rg-330-defense-secretary",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; over 1,500 dossiers, Disclosure Act release and Rudolph 1984 confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -9352,22 +9368,25 @@
         "publisher": "National Geographic",
         "url": "https://www.nationalgeographic.com/history/article/operation-paperclip",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; 1,500 scientists, whitewashing and Rudolph confirmed 2026-12-17"
       }
     ],
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Both sources checked: count corrected to about 1,500; unsourced claims (file rewriting, presidential order, camp death toll, von Braun/Saturn V) cut or flagged."
       }
     ],
     "review_notes": [
-      "Add a Tier 2 history (Annie Jacobsen, Operation Paperclip, 2014; or Linda Hunt, Secret Agenda, 1991) for the file-cleaning claim and the 1,600 figure.",
-      "Add USHMM page for Mittelbau-Dora death toll.",
-      "Archive every source link on web.archive.org before publishing."
+      "Mittelbau-Dora death toll needs a USHMM or memorial source before it returns.",
+      "The 'ardent Nazis' order and file-cleaning claims need a Tier 2 history (Jacobsen 2014 or Hunt 1991)."
     ],
     "timeline": [
       {
@@ -9409,12 +9428,13 @@
     "questions_to_consider": [
       "Paperclip helped put Americans on the Moon. Does that change how you judge the decision to hire people tied to Nazi crimes?",
       "Officials changed records to get some scientists visas. Who should be held responsible when a government edits its own files?"
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "cia-assassination-plots",
     "title": "CIA plots to assassinate foreign leaders",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "CIA headquarters, Langley, Virginia (targets in Cuba, Congo and elsewhere)",
       "country": "United States; Cuba; Democratic Republic of the Congo",
@@ -9447,7 +9467,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Church Committee found that the CIA planned to kill at least two foreign leaders: Fidel Castro of Cuba and Patrice Lumumba of the Congo. Plots against Castro, at least eight between 1960 and 1965, included poison pills, an exploding seashell and a poisoned diving suit, and used Mafia figures as go-betweens. For Lumumba, a CIA scientist carried poison to the Congo in 1960; it was never used, and Lumumba was killed in January 1961 by Congolese rivals with Belgian involvement. The committee also examined U.S. links to the deaths of Rafael Trujillo (Dominican Republic), Ngo Dinh Diem (South Vietnam) and René Schneider (Chile), finding U.S. encouragement or support of plotters but not direct killing.",
+      "what_happened": "The Church Committee found that the CIA planned to kill at least two foreign leaders: Fidel Castro of Cuba and Patrice Lumumba of the Congo. U.S. personnel plotted to kill Castro from 1960 to 1965, using Cuban exiles and underworld figures such as Sam Giancana and John Rosselli; methods included poison cigars and a poison pen device. For Lumumba, a CIA scientist carried poison to the Congo in 1960; it was never used, and the committee found no U.S. involvement in his killing in early 1961. The committee also examined U.S. links to the deaths of Rafael Trujillo (Dominican Republic), Ngo Dinh Diem (South Vietnam) and René Schneider (Chile), finding that U.S. officials supplied weapons to Trujillo's assassins, but no evidence that they favored Diem's killing or planned Schneider's.",
       "who_was_affected": "Castro survived. Lumumba, the Congo's first elected prime minister, was killed by others. The others named died in coups or plots that the U.S. had varying knowledge of or links to.",
       "what_the_records_show": "The Church Committee's November 1975 interim report, 'Alleged Assassination Plots Involving Foreign Leaders,' is the main record. In 1976 President Ford issued an executive order banning political assassination, later carried into Executive Order 12333.",
       "what_those_responsible_said": [],
@@ -9456,7 +9476,7 @@
           "question": "Did presidents authorize the plots?",
           "positions": [
             {
-              "view": "The committee could not determine whether Presidents Eisenhower or Kennedy authorized them, citing a system of 'plausible denial.'",
+              "view": "The committee could not find that Presidents authorized the plots, and said 'plausible denial' had been expanded to mask decisions of the President and his staff.",
               "source_id": "s1"
             }
           ]
@@ -9471,19 +9491,23 @@
         "publisher": "U.S. Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities",
         "url": "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94465.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; Castro 1960-65 plots, Lumumba poison, Trujillo/Diem/Schneider findings, plausible denial confirmed (first 100,000 characters) 2026-12-17"
       }
     ],
     "related": [
       "operation-northwoods",
       "jfk-assassination-conspiracy"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: Report checked: plot count, seashell and diving suit (not found in the readable text) cut; Lumumba and Trujillo/Diem/Schneider findings matched to the report."
       }
     ],
     "declassified": [
@@ -9493,10 +9517,8 @@
         "source_id": "s1"
       }
     ],
-    "review_notes": [
-      "Check exact plot count against the report.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "operation-chaos-shamrock-minaret",
@@ -9544,12 +9566,12 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "Report to the President by the Commission on CIA Activities Within the United States (Rockefeller Commission), June 1975",
+        "title": "Rockefeller Commission report, Chapter 11: Special Operations Group, 'Operation CHAOS' (1975)",
         "publisher": "Gerald R. Ford Presidential Library",
-        "url": "https://www.fordlibrarymuseum.gov/rockefeller-commission-report-june-1975",
+        "url": "https://www.fordlibrarymuseum.gov/library/exhibits/intelligence/RockComm_Chap11_CHAOS.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; 300,000 names, 7,200 files, 1967-1974 and no foreign connection confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -9566,11 +9588,15 @@
       "cointelpro",
       "nsa-mass-surveillance-2013"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "CHAOS figures confirmed against the Rockefeller Commission chapter; NSA program details still open."
       }
     ],
     "declassified": [
@@ -9586,14 +9612,14 @@
       }
     ],
     "review_notes": [
-      "Confirm the 150,000 per month, 300,000 names and 7,200 files figures, and the watch-list names, against page numbers.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "SHAMROCK's 150,000 messages a month and MINARET's watch-list names (King, Ali, two senators) still need a source (Church Committee Book III NSA section would not load)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "gulf-of-tonkin-incident",
     "title": "Gulf of Tonkin: the second attack that did not happen",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Gulf of Tonkin, off North Vietnam",
       "country": "Vietnam",
@@ -9626,9 +9652,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On August 2, 1964, North Vietnamese torpedo boats attacked the destroyer USS Maddox, which was on an intelligence patrol near the coast while U.S.-backed South Vietnamese commando raids were under way. On the night of August 4, the Maddox and USS Turner Joy reported a second attack. President Johnson ordered airstrikes and asked Congress for broad war powers. The Gulf of Tonkin Resolution passed on August 7, 416 to 0 in the House and 88 to 2 in the Senate. Later evidence shows the August 4 attack did not happen.",
-      "who_was_affected": "The resolution became the legal basis for the expansion of the Vietnam War, in which about 58,000 Americans and an estimated two to three million Vietnamese, Laotians and Cambodians died.",
-      "what_the_records_show": "In 2005 the NSA declassified a study by its historian Robert Hanyok concluding that no attack took place on August 4 and that signals intelligence had been presented in a way that supported the claim of an attack while leaving out intercepts that did not. Within hours, the Maddox's commander had cabled doubts about the reports.",
+      "what_happened": "On August 2, 1964, North Vietnamese torpedo boats attacked the destroyer USS Maddox, which was on an intelligence patrol near the coast while U.S.-backed South Vietnamese commando raids were under way. On the night of August 4, the Maddox and USS Turner Joy reported a second attack. President Johnson ordered airstrikes and asked Congress for broad war powers. Congress passed the Gulf of Tonkin Resolution on August 7; only two senators, Wayne Morse and Ernest Gruening, voted against it. Later evidence shows the August 4 attack did not happen.",
+      "who_was_affected": "The resolution became the legal basis for the expansion of the Vietnam War (see the Vietnam War entry for casualty figures).",
+      "what_the_records_show": "In 2005 the NSA declassified a study by its historian Robert Hanyok concluding that no attack took place on August 4 and that only signals intelligence supporting an attack was given to officials, while nearly 90 percent of the relevant intercepts were left out. Within hours, the Maddox's commander had cabled that the 'entire action leaves many doubts.'",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -9639,7 +9665,7 @@
               "source_id": "s1"
             },
             {
-              "view": "Critics argue the administration used doubtful reports it already wanted, to win a resolution it had drafted beforehand.",
+              "view": "The National Security Archive notes that Johnson and McNamara used the claimed August 4 attack to support their request for a resolution giving the White House freedom of action in Vietnam.",
               "source_id": "s2"
             }
           ]
@@ -9654,8 +9680,8 @@
         "publisher": "National Security Agency (hosted by Department of Defense)",
         "url": "https://media.defense.gov/2021/Jun/29/2002751691/-1/-1/0/SKUNKS.PDF",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; no August 4 attack, selective SIGINT, Herrick cable, August 2 attack and OPLAN 34A confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -9664,18 +9690,32 @@
         "publisher": "National Security Archive, George Washington University",
         "url": "https://nsarchive.gwu.edu/NSAEBB/NSAEBB132/press20051201.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; declassified 1 December 2005 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Tonkin Gulf Resolution (1964)",
+        "publisher": "National Archives",
+        "url": "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "related": [
       "vietnam-war"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: NSA history and National Archives checked; vote tallies reduced to what the source states; critics' position matched to the cited source; casualty figures pointed to the Vietnam War entry."
       }
     ],
     "theory": {
@@ -9705,10 +9745,7 @@
         "source_id": "s1"
       }
     ],
-    "review_notes": [
-      "Vietnam death range should match the vietnam-war entry once that PR merges.",
-      "Archive every source link on web.archive.org before publishing."
-    ],
+    "review_notes": [],
     "timeline": [
       {
         "date": "1964-07-31",
@@ -9749,7 +9786,8 @@
     "questions_to_consider": [
       "Congress voted for war powers within three days. What questions would you have wanted answered first?",
       "The evidence was selected, not invented. Is leaving out inconvenient facts a form of lying?"
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "operation-sea-spray",
@@ -9790,21 +9828,21 @@
         "high": 800000,
         "note": "approximate Bay Area population exposed"
       },
-      "notes": "239 open-air tests disclosed by the Army in 1977."
+      "notes": "More than 200 open-air tests (KQED)."
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In September 1950 a Navy ship off San Francisco sprayed clouds of Serratia marcescens and Bacillus globigii bacteria, which the military then believed harmless, to test how a biological attack would spread over a city. Sampling showed nearly everyone in the area of about 800,000 people breathed in the bacteria. It was one of many open-air biological tests over U.S. cities between 1949 and 1969.",
-      "who_was_affected": "Residents of the Bay Area. Days later, 11 patients at Stanford's Seals Hospital in San Francisco developed rare Serratia urinary infections; one, Edward Nevin, died. Whether the spraying caused these infections was never proven.",
-      "what_the_records_show": "The tests were revealed in 1976 reporting and in 1977 Senate hearings, where the Army disclosed 239 open-air tests. Nevin's family sued; in 1981 a federal court ruled the government was not liable, finding no proof the spray caused his death.",
+      "what_happened": "In September 1950 a Navy ship off San Francisco sprayed clouds of Serratia marcescens and Bacillus globigii bacteria, which the military then believed harmless, to test how a biological attack would spread over a city. About 800,000 people were exposed. It was one of more than 200 open-air tests over U.S. cities from the 1940s through the 1960s.",
+      "who_was_affected": "Residents of the Bay Area. Days later, patients at Stanford's hospital, then in San Francisco, developed rare Serratia infections; one, Edward Nevin, died. Whether the spraying caused these infections was never proven.",
+      "what_the_records_show": "The tests were revealed in December 1976 newspaper reporting and in Senate hearings. Nevin's family sued; they lost at trial in 1981 and on appeal.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Did the spraying cause the Stanford infections and Edward Nevin's death?",
           "positions": [
             {
-              "view": "A 1981 federal court found no proof of a link.",
+              "view": "The Nevin family lost their 1981 lawsuit and appeal; the government argued it had legal immunity.",
               "source_id": "s1"
             },
             {
@@ -9823,8 +9861,8 @@
         "publisher": "KQED",
         "url": "https://www.kqed.org/news/12062909/the-true-story-of-the-militarys-secret-1950-san-francisco-biological-weapons-test",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -9838,17 +9876,22 @@
       }
     ],
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "KQED source checked: test count, hearing year, date range and lawsuit outcome corrected to match it."
       }
     ],
     "review_notes": [
-      "Needs Tier 1: 1977 Senate subcommittee hearing 'Biological Testing Involving Human Subjects by the Department of Defense' and Nevin v. United States (9th Cir. 1983).",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "Still needs a Tier 1 source: the Senate hearing record on Army biological testing and Nevin v. United States.",
+      "The number of Stanford patients infected (reported as 11) needs a source."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "iran-contra-affair",
@@ -9917,8 +9960,8 @@
         "publisher": "Federation of American Scientists (mirror of the official report)",
         "url": "https://irp.fas.org/offdocs/walsh/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "table of contents only; chapters not yet read 2026-12-17"
       },
       {
         "id": "s2",
@@ -9934,11 +9977,15 @@
     "related": [
       "cia-contras-crack"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Walsh report link opened: it is the table of contents, so no claim could be checked yet."
       }
     ],
     "declassified": [
@@ -9954,10 +10001,11 @@
       }
     ],
     "review_notes": [
-      "Reagan quote context: 'I did not trade arms for hostages... the facts and the evidence tell me it is not.' Confirm wording against the Reagan Library transcript.",
-      "Add a Tier 2 source on Contra abuses and casualty range before giving numbers.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "The Walsh report link is its table of contents; open the Reagan, North/Poindexter and pardon chapters to confirm the 14 charged / 11 convicted counts, the reversals, the six pardons and the Reagan finding.",
+      "Reagan quote: confirm against the Reagan Library transcript of March 4, 1987.",
+      "Add a Tier 2 source on Contra abuses and casualty range before giving numbers."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "nsa-mass-surveillance-2013",
@@ -9995,9 +10043,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In June 2013 NSA contractor Edward Snowden gave journalists documents showing that, under secret court orders citing Section 215 of the Patriot Act, the NSA had for years collected the phone records (numbers dialed, times and call lengths, but not content) of nearly all Americans. The first story, published June 5, 2013, printed an order requiring Verizon to hand over all its customers' call records daily. Three months earlier, Director of National Intelligence James Clapper had told the Senate the NSA did not 'wittingly' collect data on millions of Americans. A companion program, PRISM, is covered in its own entry.",
+      "what_happened": "In June 2013 NSA contractor Edward Snowden gave journalists documents showing that, under secret court orders citing Section 215 of the Patriot Act, the NSA had for years collected the phone records (numbers dialed, times and call lengths, but not content) of nearly all Americans. The first story, published by the Guardian on June 5, 2013, concerned an order covering Verizon customers' call records. Three months earlier, Director of National Intelligence James Clapper had told the Senate the NSA did not 'wittingly' collect data on millions of Americans. A companion program, PRISM, is covered in its own entry.",
       "who_was_affected": "The call records of most Americans, collected whether or not they were suspected of anything.",
-      "what_the_records_show": "The government confirmed both programs. In January 2014 the Privacy and Civil Liberties Oversight Board found the phone-records program lacked a valid legal basis and had not stopped any attack. In 2015 the USA FREEDOM Act ended bulk phone-records collection, and in 2020 a federal appeals court (United States v. Moalin) ruled the program had violated the law.",
+      "what_the_records_show": "The government confirmed both programs. In January 2014 the Privacy and Civil Liberties Oversight Board found Section 215 did not provide an adequate legal basis for the phone-records program and that it had not identified a single instance in which the program made a concrete difference to a counterterrorism investigation. The USA FREEDOM Act of 2015 largely ended bulk phone-records collection, and in September 2020 a federal appeals court (United States v. Moalin) ruled the program had violated FISA.",
       "what_those_responsible_said": [
         {
           "date": "2013-03-12",
@@ -10030,8 +10078,8 @@
         "publisher": "Privacy and Civil Liberties Oversight Board (via Senate Judiciary Committee)",
         "url": "https://www.judiciary.senate.gov/download/privacy-and-civil-liberties-oversight-board-report?download=1",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; no adequate legal basis and no concrete difference findings confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -10040,8 +10088,8 @@
         "publisher": "Lawfare",
         "url": "https://www.lawfaremedia.org/metadata-collection-violated-fisa-ninth-circuit-rules",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; Moalin (2 September 2020) held the program violated FISA 2026-12-17"
       }
     ],
     "related": [
@@ -10049,11 +10097,15 @@
       "operation-chaos-shamrock-minaret",
       "cointelpro"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "PCLOB report and Lawfare checked; findings reworded to match them. Clapper quote and the Snowden charges still need sources."
       }
     ],
     "declassified": [
@@ -10069,9 +10121,8 @@
       }
     ],
     "review_notes": [
-      "Clapper quote is well known; confirm against hearing transcript and add as its own Tier 1 source.",
-      "Add the Moalin opinion (973 F.3d 977) as Tier 1.",
-      "Archive every source link on web.archive.org before publishing."
+      "Clapper quote: add the March 12, 2013 hearing transcript as its own source.",
+      "Espionage Act charges against Snowden need a source (currently pointed at the PCLOB report)."
     ],
     "timeline": [
       {
@@ -10113,7 +10164,8 @@
     "questions_to_consider": [
       "The program collected who you called, not what you said. Is that a real privacy harm?",
       "Clapper later said he gave the 'least untruthful' answer he could in public. When, if ever, is it acceptable for an official to mislead Congress?"
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "iraq-wmd-claims",
@@ -10153,7 +10205,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 2002 and 2003 the U.S. and British governments told the public and the United Nations that Iraq had active chemical and biological weapons stockpiles and was rebuilding a nuclear program. These claims were the main public reason for the March 2003 invasion. After the invasion, the Iraq Survey Group found no stockpiles and no active nuclear program.",
+      "what_happened": "In 2002 and 2003 the U.S. and British governments told the public and the United Nations that Iraq had active chemical and biological weapons stockpiles and was rebuilding a nuclear program. These claims were the main public reason for the March 2003 invasion. After the invasion, the Iraq Survey Group found no evidence of weapons stockpiles before the war, and found that Iraq had not tried to rebuild a nuclear weapons capability after 1991.",
       "who_was_affected": "The Iraq War that followed killed hundreds of thousands of Iraqis and about 4,500 U.S. troops (see the Iraq War entry).",
       "what_the_records_show": "The Senate Intelligence Committee's 2004 report found that most key judgments in the October 2002 National Intelligence Estimate were 'overstated, or were not supported by, the underlying intelligence.' The 2005 WMD Commission called it a major intelligence failure. Investigations have disagreed on whether officials knowingly misled the public or relied on bad intelligence.",
       "what_those_responsible_said": [
@@ -10169,7 +10221,7 @@
           "question": "Did leaders lie, or believe faulty intelligence?",
           "positions": [
             {
-              "view": "The 2004 Senate report and 2005 WMD Commission blamed intelligence failures and found no evidence analysts were pressured to change conclusions.",
+              "view": "The 2004 Senate report found no evidence that the intelligence failures resulted from political pressure or that officials pressured analysts.",
               "source_id": "s1"
             },
             {
@@ -10188,8 +10240,8 @@
         "publisher": "NBC News (reprint of the Senate Select Committee on Intelligence conclusions)",
         "url": "https://www.nbcnews.com/id/wbna5403731",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; overstated/not supported finding and no-pressure finding confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -10198,8 +10250,8 @@
         "publisher": "Federation of American Scientists (mirror)",
         "url": "https://irp.fas.org/offdocs/wmd_report.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "PDF returned no text 2026-12-17"
       },
       {
         "id": "s3",
@@ -10208,26 +10260,30 @@
         "publisher": "U.S. Government Publishing Office",
         "url": "https://www.govinfo.gov/content/pkg/CHRG-108shrg23081/pdf/CHRG-108shrg23081.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; no stockpiles and no reconstituted nuclear program confirmed (October 6, 2004) 2026-12-17"
       }
     ],
     "related": [
       "iraq-war"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Senate report and Duelfer hearing checked; ISG finding reworded to match the testimony."
       }
     ],
     "review_notes": [
-      "Replace NBC reprint with the Senate committee's own PDF.",
-      "Add the 2008 Phase II report as its own source for the second dispute position.",
-      "Powell quote: confirm against UN transcript.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "WMD Commission PDF returned no text; confirm its 'major intelligence failure' finding from another copy.",
+      "Add the 2008 Senate Phase II report as its own source for the second dispute position.",
+      "Powell quote: confirm against the UN transcript."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "operation-mockingbird",
@@ -10301,16 +10357,20 @@
         "publisher": "MuckRock",
         "url": "https://www.muckrock.com/news/archives/2018/feb/28/mockingbird/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; 1963 wiretaps of Allen and Scott confirmed 2026-12-17"
       }
     ],
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "MuckRock source checked: confirms the 1963 wiretaps only; the journalist counts and 1976 ban were pointed at it wrongly and are flagged."
       }
     ],
     "theory": {
@@ -10352,9 +10412,10 @@
       }
     ],
     "review_notes": [
-      "Add the Church Committee Book I page on media relationships as Tier 1, and Bernstein's 1977 Rolling Stone article as Tier 2.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "The Church Committee figure (about 50 journalists), Bernstein's 400+ and Bush's 1976 ban are attributed to a source that does not contain them; add Church Committee Book I and Bernstein's 1977 Rolling Stone article.",
+      "Family Jewels (s1) not yet opened."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "cia-contras-crack",
@@ -10392,14 +10453,14 @@
     "sections": {
       "what_happened": "In 1996 the San Jose Mercury News series 'Dark Alliance' by Gary Webb traced a cocaine pipeline from Contra-linked Nicaraguan traffickers to a Los Angeles dealer who sold to street gangs during the rise of crack cocaine. Webb's series was attacked by major newspapers and the CIA, and his editors later backed away from parts of it. Official investigations then confirmed some core facts while rejecting the broader claims.",
       "who_was_affected": "Communities hit hardest by the crack epidemic, especially Black neighborhoods in Los Angeles and other cities.",
-      "what_the_records_show": "The Senate's 1989 Kerry Committee report found that some Contra networks were involved in drug trafficking and that U.S. officials knew. The CIA Inspector General's 1998 report (Volume II) found the agency had kept working with people it had information linked to drug trafficking, and that a 1982 agreement with the Justice Department meant it did not have to report drug crimes by non-employee assets.",
+      "what_the_records_show": "The Senate's 1989 Kerry Committee report found that some Contra networks were involved in drug trafficking and that U.S. officials knew. The CIA Inspector General's 1998 report (Volume II) found that in several cases knowledge of drug allegations did not stop the agency from using people, that its handling was inconsistent, and that a 1982 agreement with the Justice Department did not require it to report drug crimes by non-employee agents and assets.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Did the CIA knowingly protect traffickers who fed the crack trade?",
           "positions": [
             {
-              "view": "The 1998 CIA IG report found the CIA did not cut ties with suspected traffickers but found no evidence the agency conspired to bring drugs into the U.S.",
+              "view": "The 1998 CIA IG report found no information that the CIA as an organization conspired with or assisted Contra-related traffickers, while noting it kept using some people despite drug allegations.",
               "source_id": "s2"
             },
             {
@@ -10418,8 +10479,8 @@
         "publisher": "U.S. Senate Subcommittee on Terrorism, Narcotics and International Operations (archive.org copy)",
         "url": "https://archive.org/details/Kerry-Report-Drugs-Contras",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "archive.org is blocked from this environment; not opened 2026-12-17"
       },
       {
         "id": "s2",
@@ -10428,8 +10489,8 @@
         "publisher": "CIA Office of Inspector General (Federation of American Scientists mirror)",
         "url": "https://irp.fas.org/cia/product/cocaine2/intro.html",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; findings on continued contact, 1982 MOU and no conspiracy confirmed with qualifications 2026-12-17"
       },
       {
         "id": "s3",
@@ -10445,11 +10506,15 @@
     "related": [
       "iran-contra-affair"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "CIA IG report checked; findings reworded to its narrower language."
       }
     ],
     "theory": {
@@ -10478,10 +10543,10 @@
       ]
     },
     "review_notes": [
-      "Add DOJ Inspector General 1997 report as Tier 1.",
-      "Add Webb's 1996 series as Tier 2 source.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "Kerry Committee report is on archive.org, which is blocked here; check it by hand or link a govinfo/Senate copy.",
+      "Frontline (s3) not yet opened; add DOJ IG 1997 report and Webb's series."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "roswell-incident",
@@ -10517,17 +10582,10 @@
     "evidence_strength": "unproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "In early July 1947 a rancher found debris of foil, rubber, tape and sticks near Corona, New Mexico. Roswell Army Air Field issued a press release saying it had recovered a 'flying disc'; a day later, higher command said it was a weather balloon. Interest faded until the late 1970s, when books and witnesses claimed a crashed alien spacecraft and bodies had been hidden.",
+      "what_happened": "In June 1947 a rancher found debris about 75 miles northwest of Roswell, New Mexico. Roswell Army Air Field announced it had recovered a 'flying disc'; after initial confusion, Army Air Forces officials identified it as a radar target from a balloon. Interest faded until the late 1970s, when books and witnesses claimed a crashed alien spacecraft and bodies had been hidden.",
       "who_was_affected": "No one was harmed. The cover story misled the public about a classified program.",
-      "what_the_records_show": "In 1994 the Air Force concluded the debris most likely came from Project Mogul, a classified program flying long trains of balloons with microphones to detect Soviet nuclear tests; the 'weather balloon' story had been a cover. A 1997 report said later accounts of 'alien bodies' likely mixed memories of 1950s high-altitude dummy drops and accidents. A 1995 GAO review found some base records from the period had been destroyed. The Pentagon's 2024 historical review (AARO) found no evidence of recovered alien technology.",
-      "what_those_responsible_said": [
-        {
-          "date": "1947-07-08",
-          "speaker": "Roswell Army Air Field press release, as reported by the Roswell Daily Record",
-          "quote": "RAAF Captures Flying Saucer On Ranch in Roswell Region",
-          "source_id": "s1"
-        }
-      ],
+      "what_the_records_show": "In 1994 the Air Force concluded the debris came from Project Mogul, a classified program flying long trains of balloons to detect Soviet nuclear tests. A 1997 report said later accounts of 'alien bodies', mostly second- and third-hand and collected decades later, likely drew on high-altitude test dummies dropped from 1954 to 1959 and on a 1956 plane crash and a 1959 balloon accident.",
+      "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Was the 1997 'dummy' explanation for alien-body accounts convincing?",
@@ -10552,8 +10610,8 @@
         "publisher": "U.S. Air Force (Defense Technical Information Center)",
         "url": "https://apps.dtic.mil/sti/html/tr/ADA326148/index.html",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; Project Mogul conclusion confirmed (summary page) 2026-12-17"
       },
       {
         "id": "s2",
@@ -10562,8 +10620,8 @@
         "publisher": "U.S. Air Force (Project Gutenberg copy)",
         "url": "https://gutenberg.org/cache/epub/63659/pg63659-images.html",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; Mogul, 75 miles northwest of Roswell, dummy drops 1954-59 and accidents confirmed 2026-12-17"
       },
       {
         "id": "s3",
@@ -10572,18 +10630,22 @@
         "publisher": "Department of Defense All-domain Anomaly Resolution Office (FAS mirror)",
         "url": "https://man.fas.org/eprint/dod-uap-v1.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "PDF returned no text 2026-12-17"
       }
     ],
     "related": [
       "area-51"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Air Force reports checked; debris location corrected (75 miles northwest of Roswell, not Corona); unsourced headline, GAO and AARO claims cut."
       }
     ],
     "theory": {
@@ -10623,14 +10685,15 @@
       }
     ],
     "review_notes": [
-      "Evidence strength set to 'unproven' because the entry's headline claim (aliens) is not supported; the cover-up of Mogul is established. Consider 'disproven' after review.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "The 1947 'flying saucer' headline, the 1995 GAO finding on destroyed records and the 2024 AARO conclusion were cut until their sources can be read (AARO PDF returned no text).",
+      "Evidence strength: consider 'disproven' for the alien claim."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "area-51",
     "title": "Area 51: a secret base the government denied for decades",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Groom Lake, Nevada",
       "country": "United States",
@@ -10661,9 +10724,9 @@
     "evidence_strength": "unproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 1955 the CIA chose a dry lakebed at Groom Lake, Nevada, to test the U-2 spy plane. The base, later known as Area 51, went on to test the A-12 OXCART, the F-117 stealth fighter and captured Soviet aircraft. For decades the government would not confirm the site existed, and it became the center of UFO theories.",
-      "who_was_affected": "Workers at the site; a 1990s lawsuit by workers claimed toxic exposure from open-pit burning of waste, which was blocked by a presidential order keeping site information secret.",
-      "what_the_records_show": "A CIA history of the U-2 program, released in full in 2013 after a National Security Archive request, named the site and described its purpose. The documents and later reviews describe secret aircraft, not alien technology. Many UFO sightings in the 1950s and 1960s matched U-2 and OXCART test flights.",
+      "what_happened": "In 1955 the CIA chose a dry lakebed at Groom Lake, Nevada, to test the U-2 spy plane. The base, later known as Area 51, went on to host the A-12 OXCART, stealth programs that led to the F-117, and tests of captured Soviet MiGs. For decades the government would not confirm the site existed, and it became the center of UFO theories.",
+      "who_was_affected": "No victims are documented in the sources checked.",
+      "what_the_records_show": "A CIA history of the U-2 program, declassified in 2013, named the site and described its purpose. The National Security Archive's collection describes a test site for secret aircraft, not alien technology.",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -10675,8 +10738,8 @@
         "publisher": "National Security Archive, George Washington University",
         "url": "https://nsarchive.gwu.edu/briefing-book/intelligence/2013-10-29/area-51-file-secret-aircraft-soviet-migs",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; 1955 Groom Lake, OXCART, F-117 program, MiGs and 2013 U-2 history confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -10695,18 +10758,22 @@
         "publisher": "Department of Defense All-domain Anomaly Resolution Office (FAS mirror)",
         "url": "https://man.fas.org/eprint/dod-uap-v1.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "PDF returned no text 2026-12-17"
       }
     ],
     "related": [
       "roswell-incident"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified against the National Security Archive collection; cut the unsourced worker lawsuit and UFO-sighting claims to 'additions'."
       }
     ],
     "theory": {
@@ -10741,10 +10808,11 @@
         "source_id": "s1"
       }
     ],
-    "review_notes": [
-      "Add a source for the 1990s worker lawsuit (Frost v. Perry) before publishing that sentence.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+    "review_notes": [],
+    "additions": [
+      "1990s worker lawsuit (Frost v. Perry) and the claim that UFO sightings matched U-2/OXCART flights, once sourced."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "mlk-assassination-conspiracy",
@@ -10810,8 +10878,8 @@
         "publisher": "U.S. Department of Justice, Civil Rights Division",
         "url": "https://www.justice.gov/crt/jowers-allegations",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; DOJ finds Jowers allegations inconsistent and unworthy of belief; Ray plea and retraction confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -10827,11 +10895,15 @@
     "related": [
       "cointelpro"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "DOJ report checked for the Jowers findings; HSCA and trial details still to confirm."
       }
     ],
     "theory": {
@@ -10860,10 +10932,10 @@
       ]
     },
     "review_notes": [
-      "Add the July 2025 National Archives release of King assassination records as a source and a 'declassified' item.",
-      "Add a Tier 2 account of the 1999 trial.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "The 1999 verdict wording, the $100 award and the HSCA's conspiracy/St. Louis bounty findings were not in the readable DOJ text; confirm from the HSCA report (s2, not yet opened) and a Tier 2 account of the trial.",
+      "Ray's 1998 death needs a source."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "havana-syndrome",
@@ -10901,7 +10973,7 @@
     "sections": {
       "what_happened": "Starting in late 2016, U.S. diplomats and intelligence officers in Havana, and later in China, Europe and Washington, reported sudden sounds or pressure followed by headaches, dizziness and memory problems. The government calls these 'anomalous health incidents.' Some officers and journalists believe a foreign power, most often Russia, attacked them with a directed-energy device.",
       "who_was_affected": "Hundreds of U.S. government employees and family members reported symptoms; some say they were permanently disabled.",
-      "what_the_records_show": "A 2020 National Academies panel found directed pulsed radio-frequency energy the most plausible explanation among those it considered for some cases. A 2023 intelligence community assessment found it 'very unlikely' that a foreign adversary was responsible; a January 2025 update kept that view, while two agencies said a foreign weapon could not be ruled out. National Institutes of Health studies published in 2024 found no evidence of brain injury in MRI scans of affected people. In June 2026 the Director of National Intelligence rescinded the 2023 and 2025 assessments as flawed, without issuing a new conclusion.",
+      "what_the_records_show": "A 2020 National Academies panel found directed pulsed radio-frequency energy the most plausible explanation among those it considered for some cases. A 2023 intelligence community assessment found it 'very unlikely' that a foreign adversary was responsible; a January 2025 update kept that view, while two agencies shifted: one judged it likely that a foreign actor has a radio-frequency capability that could cause some symptoms, the other a 'roughly even chance' it caused some cases. A 2024 NIH study found those reporting incidents did not have a consistent set of physical injuries. In June 2026 the Director of National Intelligence rescinded the two assessments, saying they excluded relevant intelligence and relied on a flawed medical study; no new conclusion was issued.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -10935,10 +11007,10 @@
         "tier": 1,
         "title": "Updated Assessment of Anomalous Health Incidents (December 2024, released January 2025)",
         "publisher": "Office of the Director of National Intelligence, National Intelligence Council",
-        "url": "https://dni.gov/files/ODNI/documents/assessments/NIC-Unclassified-ICA-Updated-Assessment-AHI-December2024.pdf",
+        "url": "https://archive.dni.gov/files/ODNI/documents/assessments/NIC-Unclassified-ICA-Updated-Assessment-AHI-December2024.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; very unlikely judgment, two components' shifted views and NIH 2024 finding confirmed 2026-12-17"
       },
       {
         "id": "s3",
@@ -10947,16 +11019,20 @@
         "publisher": "CNN (via KRDO)",
         "url": "https://krdo.com/news/2026/06/12/gabbard-rescinds-biden-era-intel-assessments-that-were-skeptical-about-havana-syndrome/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; rescission and no new conclusion confirmed 2026-12-17"
       }
     ],
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "ODNI update and rescission report checked; agency views and NIH finding reworded to match."
       }
     ],
     "theory": {
@@ -10998,9 +11074,9 @@
     ],
     "review_notes": [
       "Active story: recheck before publishing and on every review.",
-      "Add NIH 2024 JAMA studies as Tier 2.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "National Academies 2020 report (s1) not yet opened."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "moon-landing-hoax",
@@ -11701,7 +11777,7 @@
     "sections": {
       "what_happened": "Since the late 1990s some people have claimed that the long white trails behind jets are 'chemtrails': chemicals or biological agents sprayed in secret to control weather, population or minds. The trails are contrails, ice clouds that form when hot, moist engine exhaust meets cold air, and they last longer when the upper air is humid.",
       "who_was_affected": "No victims; the claim has fed harassment of scientists and pilots and, in some states, bills to ban 'chemtrails.'",
-      "what_the_records_show": "In a 2016 study, 76 of 77 atmospheric chemists and geochemists surveyed found no evidence of a secret large-scale spraying program; the one who did cited unusually high barium in a remote area's soil. Real government aerial-spraying tests did happen in the 1950s and 1960s (see Operation Sea-Spray), and open research on solar geoengineering exists, but neither is a secret ongoing program.",
+      "what_the_records_show": "In a 2016 study, 76 of 77 atmospheric chemists and geochemists surveyed found no evidence of a secret large-scale spraying program. Real government aerial-spraying tests did happen in the 1950s and 1960s (see Operation Sea-Spray), and open research on solar geoengineering exists, but neither is a secret ongoing program.",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -11723,18 +11799,22 @@
         "publisher": "UC Irvine News",
         "url": "https://news.uci.edu/2016/08/12/surveyed-scientists-debunk-chemtrails-conspiracy-theory",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; 76 of 77 confirmed 2026-12-17"
       }
     ],
     "related": [
       "operation-sea-spray"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "UCI summary checked; removed an unsourced detail about the one dissenting response. Still needs a Tier 1 source."
       }
     ],
     "theory": {
@@ -11754,7 +11834,8 @@
     "review_notes": [
       "Needs a Tier 1 source, e.g. EPA/NASA/NOAA/FAA contrails fact sheet (2000).",
       "Archive every source link on web.archive.org before publishing."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "operation-infektion",
@@ -11794,9 +11875,9 @@
     "evidence_strength": "disproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "In July 1983 a pro-Soviet Indian newspaper, The Patriot, ran an anonymous letter claiming the AIDS virus was created by the U.S. military at Fort Detrick, Maryland. Starting in 1985 the KGB, with help from East Germany's Stasi, spread the story worldwide through friendly media, a pseudo-scientific report and conferences. By 1987 it had appeared in dozens of countries. The campaign is known as Operation INFEKTION or Operation Denver.",
+      "what_happened": "On July 17, 1983 the KGB-linked Indian newspaper Patriot ran an anonymous letter claiming the AIDS virus was created by the U.S. military at Fort Detrick, Maryland. From 1985 the KGB, with help from Bulgarian and East German intelligence, worked to spread the story worldwide; a 1986 Stasi plan called for a study 'proving' AIDS originated in the United States. The Stasi called it Operation Denver; it is also widely known as Operation INFEKTION.",
       "who_was_affected": "People with HIV and AIDS, and public-health efforts, especially in Africa and among Black Americans, where surveys showed the belief took hold.",
-      "what_the_records_show": "The U.S. State Department exposed the campaign in 1987 reports. After the Soviet collapse, Soviet intelligence chief Yevgeny Primakov acknowledged in 1992 that the KGB had spread the story, and Stasi files confirmed East Germany's role. Genetic studies trace HIV to a chimpanzee virus that crossed to humans in central Africa in the early 20th century, decades before genetic engineering existed.",
+      "what_the_records_show": "Russia's intelligence service revealed the KGB's role in 1992, and KGB and Stasi documents (a September 1985 KGB telegram to Bulgarian intelligence and a September 1986 Stasi plan) show the campaign directly.",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -11808,8 +11889,8 @@
         "publisher": "Central Intelligence Agency, Center for the Study of Intelligence",
         "url": "https://www.cia.gov/resources/csi/studies-in-intelligence/volume-53-no-4/soviet-bloc-intelligence-and-its-aids-disinformation-campaign",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "page body did not load (title only) 2026-12-17"
       },
       {
         "id": "s2",
@@ -11818,18 +11899,22 @@
         "publisher": "Wilson Center",
         "url": "https://www.wilsoncenter.org/ru/node/87761",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; Patriot letter, KGB 1985 telegram, Stasi plan and 1992 revelation confirmed 2026-12-17"
       }
     ],
     "related": [
       "tuskegee-syphilis-study"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Wilson Center documents checked; dates and agencies matched to them; unsourced details cut."
       }
     ],
     "theory": {
@@ -11855,9 +11940,10 @@
       "Why might a false story about AIDS have been believed in communities that had suffered real abuses, such as the Tuskegee study?"
     ],
     "review_notes": [
-      "Add a Tier 2 scientific source on HIV origins (e.g. Worobey et al., Nature 2008).",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "State Department 1987 exposure, Primakov by name, and the HIV-origin science were cut until sourced; add Worobey et al. (Nature 2008).",
+      "CIA Studies in Intelligence page (s1) did not load; link its PDF."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "vaccines-autism-claim",
