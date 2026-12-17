@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qing conquest of the Ming | Our Atrocities</title>
 <meta name="description" content="The Manchu state in the northeast, which took the dynasty name Qing in 1636, fought the Ming dynasty for decades.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <!-- seo:start -->
 <link rel="canonical" href="https://joshuadeworden-warthrone.github.io/Our-Atrocities/events/qing-conquest-of-ming.html">
 <meta name="oa-site" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/">
@@ -49,7 +49,7 @@
     <form id="theia-form" class="theia-form" autocomplete="off">
       <span class="theia-eye" aria-hidden="true"></span>
       <label for="theia-q" class="sr-only">Ask Theia about the documented record</label>
-      <input type="search" id="theia-q" placeholder="Ask Theia: massacres by the U.S. in the 1800s" aria-controls="theia-panel" aria-expanded="false" enterkeyhint="search">
+      <input type="search" id="theia-q" placeholder="Ask Theia, e.g. CIA coups" aria-controls="theia-panel" aria-expanded="false" enterkeyhint="search">
       <kbd class="theia-kbd" aria-hidden="true">/</kbd>
     </form>
     <div id="theia-panel" class="theia-panel" hidden>
@@ -64,9 +64,12 @@
     <button type="button" id="toggle-good" class="section-btn" data-section="good" aria-pressed="false" hidden title="Things the U.S. government did that helped people">The Good</button>
     <button type="button" id="toggle-now" class="section-btn" data-section="now" aria-pressed="false" hidden title="Current events and cases in court">Now</button>
     </div>
+    <div id="more-menu" class="more-menu">
     <button type="button" id="start-tour-top" class="action-btn"><span aria-hidden="true">▶</span> Lessons</button>
     <button type="button" id="open-about" class="action-btn">About</button>
+    </div>
     <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters">Filters <span id="filter-count"></span></button>
+    <button type="button" id="more-btn" class="more-btn" aria-expanded="false" aria-controls="more-menu" aria-label="More: lessons, about, settings">&#8943;</button>
   </nav>
 </header>
 
@@ -119,7 +122,16 @@
       <option value="party">Responsible party</option>
     </select>
   </label>
+  <label class="field">Region
+    <select id="f-region"><option value="">Anywhere</option></select>
+  </label>
   <fieldset class="field"><legend>Evidence strength</legend><div id="f-evidence" class="checks"></div></fieldset>
+  <fieldset class="field"><legend>Only show events that have</legend><div id="f-has" class="checks">
+    <label><input type="checkbox" value="t1"> A primary record (Tier 1 source)</label>
+    <label><input type="checkbox" value="dc"> Declassified records</label>
+    <label><input type="checkbox" value="ps"> A personal story</label>
+    <label><input type="checkbox" value="sub"> Sub-incidents</label>
+  </div></fieldset>
   <div class="filters-foot">
     <span id="result-count" aria-live="polite"></span>
     <button type="button" id="reset-filters">Reset</button>

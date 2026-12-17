@@ -77,7 +77,7 @@
   var DEFAULT_FROM = 1900;
 
   function defaultState() {
-    return { q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
+    return { q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', region: '', has: [], killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
   }
 
   // How the United States relates to each event (Joshua, Dec 17: make the US-first lens explicit).
@@ -88,6 +88,38 @@
     ['none', 'Little or no U.S. role', 'Our sources show little or no direct U.S. role.']
   ];
   var US_ROLE = {}; US_ROLES.forEach(function (r) { US_ROLE[r[0]] = r; });
+  // Region from the event's country (first listed); a few cross-border entries fall back to coordinates.
+  var REGIONS = {
+    'North America': ['United States', 'Canada', 'Mexico'],
+    'Central America & Caribbean': ['Cuba', 'Dominican Republic', 'El Salvador', 'Guatemala', 'Haiti', 'Nicaragua', 'Panama', 'Honduras', 'Puerto Rico', 'Grenada', 'Jamaica'],
+    'South America': ['Argentina', 'Chile', 'Venezuela', 'Brazil', 'Colombia', 'Peru', 'Bolivia', 'Paraguay', 'Uruguay', 'Ecuador'],
+    'Europe': ['Austria', 'Belgium', 'Bosnia and Herzegovina', 'Czechia', 'East Germany', 'France', 'Germany', 'Kosovo', 'Netherlands', 'Poland', 'Russia', 'Soviet Union', 'Ukraine', 'United Kingdom', 'Serbia', 'Spain', 'Italy', 'Ireland'],
+    'Middle East & North Africa': ['Iran', 'Iraq', 'Israel', 'Kuwait', 'Lebanon', 'Libya', 'Palestine', 'Saudi Arabia', 'Syria', 'Turkey', 'Yemen', 'Egypt', 'Algeria', 'Jordan'],
+    'Sub-Saharan Africa': ['Benin', 'Democratic Republic of the Congo', 'Ethiopia', 'Mali', 'Namibia', 'Nigeria', 'Rwanda', 'Somalia', 'Sudan', 'Tanzania', 'Uganda', 'South Africa', 'Burundi', 'Kenya', 'Angola', 'Eritrea'],
+    'Central & South Asia': ['Afghanistan', 'Bangladesh', 'India', 'Kazakhstan', 'Pakistan', 'Sri Lanka', 'Turkmenistan', 'Uzbekistan'],
+    'East & Southeast Asia': ['Cambodia', 'China', 'Indonesia', 'Japan', 'Laos', 'Myanmar', 'North Korea', 'Philippines', 'South Korea', 'Thailand', 'Timor-Leste', 'Vietnam', 'Taiwan'],
+    'Oceania & Pacific': ['Marshall Islands', 'Australia', 'New Zealand', 'Guam', 'Samoa']
+  };
+  var regionOfCountry = {};
+  Object.keys(REGIONS).forEach(function (r) { REGIONS[r].forEach(function (c) { regionOfCountry[c] = r; }); });
+  function regionOf(e) {
+    var c = countries(e)[0];
+    if (c && regionOfCountry[c]) return regionOfCountry[c];
+    var la = e.location.lat, ln = e.location.lng;
+    if (ln < -30) return la < 12 ? 'South America' : 'North America';
+    if (ln > 110 && la < -10) return 'Oceania & Pacific';
+    if (la > 36 && ln < 45) return 'Europe';
+    if (ln > 60) return la > 0 ? 'East & Southeast Asia' : 'Oceania & Pacific';
+    return la < 12 && ln < 52 ? 'Sub-Saharan Africa' : 'Middle East & North Africa';
+  }
+  var hasChildren = {};
+  function hasFeature(e, k) {
+    if (k === 't1') return (e.sources || []).some(function (s) { return s.tier === 1; });
+    if (k === 'dc') return !!(e.declassified && e.declassified.length);
+    if (k === 'ps') return typeof peopleFor === 'function' && peopleFor(e.id).length > 0;
+    if (k === 'sub') return !!hasChildren[e.id];
+    return true;
+  }
   function usRole(e) { return e.us_role && US_ROLE[e.us_role.bucket] ? e.us_role.bucket : ''; }
 
   function esc(s) {
@@ -139,6 +171,8 @@
     s.color = p.get('color') === 'party' ? 'party' : 'type';
     s.usstate = p.get('state') || '';
     s.usrole = US_ROLE[p.get('us')] ? p.get('us') : '';
+    s.region = REGIONS[p.get('region')] ? p.get('region') : '';
+    s.has = (p.get('has') || '').split(',').filter(function (k) { return ['t1', 'dc', 'ps', 'sub'].indexOf(k) !== -1; });
     s.section = SECTIONS[p.get('section')] ? p.get('section') : '';
     s.covert = s.section === 'covert';
     return s;
@@ -159,6 +193,8 @@
     if (state.color === 'party') p.set('color', 'party');
     if (state.usstate) p.set('state', state.usstate);
     if (state.usrole) p.set('us', state.usrole);
+    if (state.region) p.set('region', state.region);
+    if (state.has.length) p.set('has', state.has.join(','));
     if (state.section) p.set('section', state.section);
     var h = p.toString();
     history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
@@ -189,6 +225,8 @@
   function filterRest(e) {
     if (state.usstate && e._state !== state.usstate) return false;
     if (state.usrole && usRole(e) !== state.usrole) return false;
+    if (state.region && regionOf(e) !== state.region) return false;
+    for (var hi = 0; hi < state.has.length; hi++) if (!hasFeature(e, state.has[hi])) return false;
     if (state.q) {
       var hay = [e.title, e.location && e.location.name, e.location && e.location.country,
         (e.responsible || []).map(function (r) { return r.party + ' ' + (r.unit || ''); }).join(' ')].join(' ').toLowerCase();
@@ -215,6 +253,8 @@
     if (state.country) n++;
     if (state.usstate) n++;
     if (state.usrole) n++;
+    if (state.region) n++;
+    n += state.has.length;
     if (state.killed) n++;
     if (state.evidence.length) n++;
     return n;
@@ -281,6 +321,8 @@
     $('f-color').value = state.color;
     $('f-state').value = state.usstate;
     $('f-usrole').value = state.usrole;
+    $('f-region').value = state.region;
+    Array.prototype.forEach.call($('f-has').querySelectorAll('input'), function (i) { i.checked = state.has.indexOf(i.value) !== -1; });
     document.body.classList.toggle('covert-mode', state.covert);
     document.body.classList.toggle('good-mode', state.section === 'good');
     document.body.classList.toggle('now-mode', state.section === 'now');
@@ -316,6 +358,11 @@
     $('f-country').addEventListener('change', function () { state.country = this.value; update(); });
     $('f-state').addEventListener('change', function () { state.usstate = this.value; update(); });
     $('f-usrole').addEventListener('change', function () { state.usrole = this.value; update(); });
+    $('f-region').innerHTML = '<option value="">Anywhere</option>' + Object.keys(REGIONS).map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('');
+    $('f-region').addEventListener('change', function () { state.region = this.value; update(); });
+    $('f-has').addEventListener('change', function () {
+      state.has = Array.prototype.filter.call(this.querySelectorAll('input'), function (i) { return i.checked; }).map(function (i) { return i.value; }); update();
+    });
     if (events.some(isGood)) $('toggle-good').hidden = false;
     if (events.some(isNow)) $('toggle-now').hidden = false;
     Array.prototype.forEach.call(document.querySelectorAll('.section-btn'), function (b) {
@@ -547,19 +594,37 @@
   }
 
   /* ---------- Legend ---------- */
+  var legendOpen = false;
   function renderLegend() {
+    var lg = $('legend');
+    lg.setAttribute('aria-hidden', 'false');
+    var rows;
     if (state.color === 'party') {
-      $('legend').innerHTML = Object.keys(partyColor).slice(0, 10).map(function (p) {
-        return '<div><span class="swatch" style="background:' + partyColor[p] + '"></span>' + esc(p) + '</div>';
+      rows = Object.keys(partyColor).slice(0, 10).map(function (p) {
+        return '<div class="lg-row"><span class="swatch" style="background:' + partyColor[p] + '"></span>' + esc(p) + '</div>';
       }).join('');
-      return;
+    } else {
+      // Only the types that appear in the current section; clicking a row filters the map to it.
+      var used = {};
+      events.filter(inSection).forEach(function (e) { used[e.type.primary] = 1; });
+      rows = TYPES.filter(function (t) { return used[t[0]]; }).map(function (t) {
+        var gl = window.OAIcons ? window.OAIcons.glyphs[t[0]] : '';
+        var on = state.types.indexOf(t[0]) !== -1;
+        return '<button type="button" class="lg-row" data-type="' + esc(t[0]) + '" aria-pressed="' + on + '" title="Show only this type (click again to clear)">' +
+          (gl ? '<span class="glyph" style="color:' + t[2] + '">' + gl + '</span>' : '<span class="swatch" style="background:' + t[2] + '"></span>') + esc(t[1]) + '</button>';
+      }).join('');
     }
-    var used = {};
-    events.filter(inSection).forEach(function (e) { used[e.type.primary] = 1; });
-    $('legend').innerHTML = TYPES.filter(function (t) { return used[t[0]]; }).map(function (t) {
-      var gl = window.OAIcons ? window.OAIcons.glyphs[t[0]] : '';
-      return '<div>' + (gl ? '<span class="glyph" style="color:' + t[2] + '">' + gl + '</span>' : '<span class="swatch" style="background:' + t[2] + '"></span>') + esc(t[1]) + '</div>';
-    }).join('');
+    lg.classList.toggle('collapsed', !legendOpen);
+    lg.innerHTML = '<button type="button" class="legend-head" aria-expanded="' + legendOpen + '">Map key <span aria-hidden="true">' + (legendOpen ? '&#9662;' : '&#9652;') + '</span></button><div class="legend-rows">' + rows + '</div>';
+  }
+  function setupLegend() {
+    $('legend').addEventListener('click', function (ev) {
+      if (ev.target.closest('.legend-head')) { legendOpen = !legendOpen; renderLegend(); return; }
+      var r = ev.target.closest('button[data-type]'); if (!r) return;
+      var t = r.getAttribute('data-type');
+      state.types = state.types.length === 1 && state.types[0] === t ? [] : [t];
+      syncControls(); renderLegend(); update();
+    });
   }
 
   /* ---------- Story panel ---------- */
@@ -609,11 +674,9 @@
     }
     return h;
   }
-  function storyHtml(e) {
-    var s = e.sections || {};
+  // Title, date, place, responsible party and tags: shown on the story and above a content note.
+  function storyHead(e) {
     var good = isGood(e);
-    var T = good ? { who_was_affected: 'Who benefited', what_those_responsible_said: 'What officials said', what_is_disputed: 'Limits and debates' } : {};
-    var title = function (k) { return T[k] || SECTION_TITLES[k]; };
     var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
     h += '<h2><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
     var par = e.parent && events.find(function (x) { return x.id === e.parent; });
@@ -627,6 +690,14 @@
     h += '<span class="tag">Evidence: ' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span>';
     if (good) { var helped = amountText(e.scale && e.scale.affected); if (helped) h += '<span class="tag good">Helped: ' + esc(helped) + '</span>'; }
     else h += '<span class="tag">Killed: ' + esc(killedText(e)) + '</span>';
+    return h;
+  }
+  function storyHtml(e) {
+    var s = e.sections || {};
+    var good = isGood(e);
+    var T = good ? { who_was_affected: 'Who benefited', what_those_responsible_said: 'What officials said', what_is_disputed: 'Limits and debates' } : {};
+    var title = function (k) { return T[k] || SECTION_TITLES[k]; };
+    var h = storyHead(e);
     h += figureHtml(e, false);
     if (e.evidence_strength === 'disproven') h += '<div class="banner theory disproven"><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim. It is listed so readers can see what the evidence shows.</div>';
     else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
@@ -777,8 +848,7 @@
     if (window.OAIcons) window.OAIcons.setActive(id);
     var el = $('story');
     if (e.content_warning && !acknowledged[id]) {
-      el.innerHTML = '<button type="button" class="icon close" aria-label="Close">&times;</button>' +
-        '<div class="warning"><h2>' + esc(e.title) + '</h2><p>This account describes killing and abuse in factual detail.</p>' +
+      el.innerHTML = storyHead(e) + '<div class="warning"><p><b>Content note.</b> This account describes killing and abuse in factual detail.</p>' +
         '<button type="button" id="ack">Continue reading</button></div>';
     } else {
       el.innerHTML = storyHtml(e) + navHtml(e);
@@ -1145,7 +1215,16 @@
     $('about').addEventListener('click', function (ev) { if (ev.target === $('about')) close(); });
     var seen = false;
     try { seen = localStorage.getItem('oa-seen-about') === '1'; } catch (e) {}
-    if (!seen && !state.event && !state.person) open();
+    if (!seen && !state.event && !state.person) {
+      var hint = document.createElement('div');
+      hint.className = 'first-hint'; hint.setAttribute('role', 'status');
+      hint.innerHTML = 'Click any marker to read what the records show. <button type="button" class="link">About this map</button> <button type="button" class="icon" aria-label="Dismiss">&times;</button>';
+      document.body.appendChild(hint);
+      var gone = function () { hint.remove(); try { localStorage.setItem('oa-seen-about', '1'); } catch (e) {} };
+      hint.querySelector('.link').addEventListener('click', function () { gone(); open(); });
+      hint.querySelector('.icon').addEventListener('click', gone);
+      new MutationObserver(function () { if (!$('story').hidden) gone(); }).observe($('story'), { attributes: true, attributeFilter: ['hidden'] });
+    }
     return close;
   }
   function refreshColors() {
@@ -1154,6 +1233,8 @@
 
   /* ---------- Topic cards (Covert & theories) ---------- */
   var TOPIC_GROUPS = [
+    ['Corporate Cover-ups', function (e) { return !isTheory(e) && /tobacco/i.test(e.id); }],
+    ['Political Cover-ups', function (e) { return !isTheory(e) && /watergate|nayirah|iran-contra|iraq-wmd/i.test(e.id); }],
     ['Documented Secret Programs', function (e) { return !isTheory(e) && e.type.primary === 'covert-program'; }],
     ['Human Experimentation', function (e) { return !isTheory(e) && e.type.primary === 'human-experimentation'; }],
     ['Covert Interventions Abroad', function (e) { return !isTheory(e) && e.type.primary === 'covert-intervention'; }],
@@ -1161,8 +1242,9 @@
     ['Unproven Theories', function (e) { return e.evidence_strength === 'unproven'; }],
     ['Disproven Theories', function (e) { return e.evidence_strength === 'disproven'; }]
   ];
-  // Featured cases, in the order Joshua listed them. Matched on id or title so new entries slot in by name.
-  var FEATURED = [[/mkultra/i], [/tuskegee/i], [/prism/i, /nsa-mass/i], [/cointelpro/i], [/watergate/i], [/tobacco/i], [/northwoods/i], [/tonkin/i], [/paperclip/i], [/nayirah/i], [/moon-landing/i], [/rothschild/i]];
+  // Featured files (Joshua, Dec 17). Matched on id or title so new entries slot in by name.
+  // Six declassified files, then three disproven theories, so readers see real secrets beside myths.
+  var FEATURED = [[/mkultra/i], [/cointelpro/i], [/northwoods/i], [/tonkin/i], [/ajax/i], [/prism/i, /nsa-mass/i], [/moon-landing/i], [/nine-eleven-inside-job/i], [/rothschild/i]];
   function featuredList(pool) {
     var out = [];
     FEATURED.forEach(function (slot) {
@@ -1542,6 +1624,7 @@
     showTopics(false);
     setNodes(shown);
     renderHistogram();
+    if (state.color !== "party") renderLegend();
     flyOut();
   }
   function goTo(i) { tour.i = i; renderTour(); }
@@ -1664,6 +1747,7 @@
       }
     }
     renderHistogram();
+    if (state.color !== "party") renderLegend();
     $('tour').scrollTop = 0;
   }
   function arcBetween(a, b) {
@@ -1698,6 +1782,7 @@
     shown = events.filter(matches);
     if (globe) setNodes(shown);
     renderHistogram();
+    if (state.color !== "party") renderLegend();
     if (!$('topics').hidden) renderTopics();
     var n = activeFilterCount();
     $('filter-count').textContent = n ? '(' + n + ')' : '';
@@ -1707,6 +1792,7 @@
 
   function init(data) {
     events = data.filter(function (e) { return e.location && typeof e.location.lat === 'number'; });
+    events.forEach(function (e) { if (e.parent) hasChildren[e.parent] = true; });
     state = readHash();
     setupFilters();
     setupTimeline();
@@ -1731,6 +1817,19 @@
     if (state.event) openStory(state.event); else if (state.person) openPerson(state.person);
     showTopics(false);
     setupOnThisDay();
+    setupLegend();
+    var views = document.querySelector('.views');
+    $('more-btn').addEventListener('click', function (ev) {
+      ev.stopPropagation(); var open = !views.classList.contains('more-open');
+      views.classList.toggle('more-open', open); this.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (ev) {
+      if (views.classList.contains('more-open') && !ev.target.closest('#more-menu')) { views.classList.remove('more-open'); $('more-btn').setAttribute('aria-expanded', 'false'); }
+      else if (ev.target.closest('#more-menu button')) { views.classList.remove('more-open'); $('more-btn').setAttribute('aria-expanded', 'false'); }
+    });
+    // Hide the legend and timeline while a story is open.
+    var syncOpen = function () { document.body.classList.toggle('story-open', !$('story').hidden); };
+    new MutationObserver(syncOpen).observe($('story'), { attributes: true, attributeFilter: ['hidden'] }); syncOpen();
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     window.addEventListener('hashchange', function () {
       state = readHash(); refreshFilterOptions(); fitSectionToEvent(); syncControls(); renderLegend(); refreshColors(); update();
