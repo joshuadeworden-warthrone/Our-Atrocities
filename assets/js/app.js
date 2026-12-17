@@ -28,7 +28,7 @@
     good: { eyebrow: 'The good', title: 'What the government got right', sub: 'Laws, aid and redress that helped people, with their limits shown too.' },
     now: { eyebrow: 'Now', title: 'Current events and cases in court', sub: 'Ongoing events, with dated updates and where the courts stand.' }
   };
-  var FACTS_CFG = { eyebrow: 'Facts & atrocities', title: 'Documented atrocities', sub: 'Each entry is built from primary records, investigations and scholarship. Pick one to read the full story, or close this to explore the globe.' };
+  var FACTS_CFG = { eyebrow: 'Facts & atrocities', title: 'Documented atrocities', sub: 'Built from primary records, investigations and scholarship. Each card is a marker on the globe.' };
   var COURT_STAGES = { investigation: 'Under investigation', warrant: 'Arrest warrant', trial: 'On trial', verdict: 'Verdict', closed: 'Closed' };
   var NOW_STATUS = { ongoing: 'Ongoing', 'in-court': 'In court', recent: 'Recent' };
   var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention'];
@@ -825,6 +825,17 @@
     if (state.section === 'good') return '';
     return '<span class="badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span>';
   }
+  function compactCard(e) {
+    var rv = revealedYear(e);
+    return '<button type="button" class="topic-card" data-go="' + esc(e.id) + '" style="--c:' + markerColor(e) + '">' +
+      '<span class="card-top"><span class="card-glyph">' + esc(glyph(e)) + '</span>' + cardBadge(e) + '</span>' +
+      '<b>' + esc(e.title) + '</b><span class="yrs">' + esc(e.date.display) + (rv && state.section === 'covert' ? ' · came to light ' + rv : '') + '</span>' +
+      '<span class="teaser">' + esc(teaser(e)) + '</span></button>';
+  }
+  function groupHtml(title, list, featured) {
+    return '<section class="topic-group' + (featured ? ' featured' : '') + '"><h3>' + esc(title) + ' <small>' + list.length + '</small></h3><div class="topic-grid">' +
+      list.map(compactCard).join('') + '</div></section>';
+  }
   function renderTopics() {
     var pool = events.filter(matches);
     var used = {};
@@ -833,20 +844,8 @@
       groups = TYPES.filter(function (t) { return GOOD_TYPES.indexOf(t[0]) === -1; }).map(function (t) { return [t[1], function (e) { return e.type.primary === t[0]; }]; })
         .concat([['Other', function () { return true; }]]);
     }
-    if (state.section === 'covert' || !state.section) {
-      var feat = state.section ? featuredList(pool) : [];
-      feat.forEach(function (e) { used[e.id] = 1; });
-      var fh = feat.length ? '<section class="topic-group"><h3>Featured files <small>' + feat.length + '</small></h3><div class="lesson-grid">' + feat.map(fileCard).join('') + '</div></section>' : '';
-      var rest = groups.map(function (g) {
-        var list = pool.filter(function (e) { return !used[e.id] && g[1](e); });
-        list.forEach(function (e) { used[e.id] = 1; });
-        if (!list.length) return '';
-        list.sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
-        return '<section class="topic-group"><h3>' + esc(g[0]) + ' <small>' + list.length + '</small></h3><div class="lesson-grid">' + list.map(fileCard).join('') + '</div></section>';
-      }).join('');
-      $('topics-body').innerHTML = (fh + rest) || '<p class="notes">No topics match the current filters.</p>';
-      return;
-    }
+    var feat = state.section === 'covert' ? featuredList(pool) : [];
+    feat.forEach(function (e) { used[e.id] = 1; });
     var byDate = state.section === 'now';
     var html = groups.map(function (g) {
       var list = pool.filter(function (e) { return !used[e.id] && g[1](e); });
@@ -854,14 +853,9 @@
       if (!list.length) return '';
       if (byDate) list.sort(function (a, b) { return lastUpdate(b).localeCompare(lastUpdate(a)); });
       else list.sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
-      return '<section class="topic-group"><h3>' + esc(g[0]) + ' <small>' + list.length + '</small></h3><div class="topic-grid">' +
-        list.map(function (e) {
-          return '<button type="button" class="topic-card" data-go="' + esc(e.id) + '" style="--c:' + markerColor(e) + '">' +
-            cardBadge(e) +
-            '<b>' + esc(e.title) + '</b><span class="yrs">' + esc(e.date.display) + '</span>' +
-            '<span class="teaser">' + esc(teaser(e)) + '</span></button>';
-        }).join('') + '</div></section>';
+      return groupHtml(g[0], list);
     }).join('');
+    if (feat.length) html = groupHtml('Featured files', feat, true) + html;
     $('topics-body').innerHTML = html || '<p class="notes">No topics match the current filters.</p>';
   }
   function setSection(sec) {
@@ -886,9 +880,18 @@
   function setupTopics() {
     $('topics-body').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-go]'); if (!b) return;
-      if (window.innerWidth <= 700 || state.section === 'covert' || !state.section) showTopics(false);
+      if (window.innerWidth <= 700) showTopics(false);
       openStory(b.getAttribute('data-go'));
     });
+    var hovered = null;
+    $('topics-body').addEventListener('mouseover', function (ev) {
+      var b = ev.target.closest('[data-go]'), e = b && events.find(function (x) { return x.id === b.getAttribute('data-go'); });
+      var obj = e ? iconCache[iconKey(e)] : null;
+      if (obj === hovered) return;
+      if (hovered && window.OAIcons) window.OAIcons.setHover(hovered, false);
+      hovered = obj; if (hovered && window.OAIcons) window.OAIcons.setHover(hovered, true);
+    });
+    $('topics-body').addEventListener('mouseleave', function () { if (hovered && window.OAIcons) window.OAIcons.setHover(hovered, false); hovered = null; });
     $('topics-close').addEventListener('click', function () { showTopics(false); });
     $('topics-open').addEventListener('click', function () { showTopics(true); });
   }
