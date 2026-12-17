@@ -142,6 +142,13 @@
       [-0.95, 0.95].forEach(function (x) { var p = new T.Mesh(pan, m); p.position.set(x, 0.35, 0); g.add(p); });
       return g;
     },
+    'science-security': function (c) {
+      var g = new T.Group(), m = mat(c, { glow: 0.6, metal: 0.4 });
+      g.add(new T.Mesh(geo('nucleus', function () { return new T.SphereGeometry(0.32, 16, 12); }), m));
+      var ring = geo('orbit', function () { return new T.TorusGeometry(1, 0.07, 8, 32); });
+      [0, Math.PI / 3, -Math.PI / 3].forEach(function (r) { var o = new T.Mesh(ring, m); o.rotation.x = Math.PI / 2; o.rotation.y = r; g.add(o); });
+      return g;
+    },
     'theory': function (c) {
       var g = new T.Group();
       g.add(new T.Mesh(geo('ico', function () { return new T.IcosahedronGeometry(1.1); }), mat(c, { wire: true, glow: 0.8 })));
@@ -153,7 +160,7 @@
     'genocide': '◆', 'massacre': '▼', 'war-crime': '✕', 'torture-detention': '▣', 'forced-removal': '➤',
     'enslavement-forced-labor': '⛓\uFE0E', 'repression': '⬢', 'famine': '◡', 'covert-intervention': '⬟', 'covert-program': '◉',
     'human-experimentation': '⬮', 'protest-resistance': '★', 'theory': '?', 'conquest-occupation': '⚑\uFE0E',
-    'rights-law': '▥', 'welfare-opportunity': '⌂', 'humanitarian-aid': '✚', 'environment-health': '❦\uFE0E', 'redress-apology': '♥\uFE0E', 'justice-accountability': '⚖\uFE0E'
+    'rights-law': '▥', 'welfare-opportunity': '⌂', 'humanitarian-aid': '✚', 'environment-health': '❦\uFE0E', 'redress-apology': '♥\uFE0E', 'justice-accountability': '⚖\uFE0E', 'science-security': '⚛\uFE0E'
   };
 
   // Soft glow halo behind each icon.
