@@ -1555,7 +1555,7 @@
     "kind": "positive",
     "id": "universal-declaration-of-human-rights",
     "title": "Universal Declaration of Human Rights",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Palais de Chaillot, Paris (where it was adopted)",
       "country": "France",
@@ -1586,28 +1586,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Eleanor Roosevelt, appointed to the UN by President Truman, chaired the commission that drafted the Universal Declaration of Human Rights. The UN General Assembly adopted it on December 10, 1948, with 48 votes for, none against and 8 abstentions.",
-      "who_was_affected": "People everywhere. It is the base of most later human rights treaties and is quoted in many national constitutions.",
+      "what_happened": "Eleanor Roosevelt chaired the drafting committee for the Universal Declaration of Human Rights. The UN General Assembly adopted it in Paris on December 10, 1948 (resolution 217 A), with none against and eight abstentions.",
+      "who_was_affected": "People everywhere. The UN says the Declaration inspired and paved the way for more than seventy human rights treaties, and it has been translated into over 500 languages.",
       "what_the_records_show": "The UN publishes the text and the drafting history.",
       "what_those_responsible_said": [
         {
           "date": "1948-12-09",
-          "speaker": "Eleanor Roosevelt, address to the UN General Assembly",
-          "quote": "This Universal Declaration of Human Rights may well become the international Magna Carta for all men everywhere.",
-          "source_id": "s3"
+          "speaker": "Eleanor Roosevelt, address to the UN General Assembly in Paris",
+          "quote": "This Universal Declaration of Human Rights may well become the international Magna Carta of all men everywhere.",
+          "source_id": "s4"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Did the U.S. live up to it?",
-          "positions": [
-            {
-              "view": "At the time the U.S. still had legal segregation, and U.S. leaders insisted the declaration not be binding. The U.S. has not ratified several later human rights treaties.",
-              "source_id": "s2"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -1618,7 +1608,7 @@
         "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1628,7 +1618,7 @@
         "url": "https://www.un.org/en/about-us/udhr/history-of-the-declaration",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -1638,7 +1628,17 @@
         "url": "https://erpapers.columbian.gwu.edu/universal-declaration-human-rights",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "could not be opened from here 2026-12-17; quote confirmed via s4"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Universal Declaration of Human Rights (Women Take the Lead exhibit)",
+        "publisher": "Roosevelt House Public Policy Institute at Hunter College",
+        "url": "https://roosevelthouse.hunter.cuny.edu/womentakethelead/exhibit/eleanor-roosevelt-human-rights/universal-declaration-of-human-rights",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -1648,15 +1648,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened UN pages and Roosevelt House. Fixed: quote said 'Magna Carta for all men', original is 'of all men'; cut uncited 48 votes and the US-record dispute; added UN's 'more than seventy treaties' line."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source: Truman appointed her; the 48 votes in favor; US segregation at the time, US insistence the declaration not be binding, and treaties the US hasn't ratified (all cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "marshall-plan",
     "title": "Marshall Plan",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Hôtel de Talleyrand, Paris (Marshall Plan European headquarters)",
       "country": "France",
@@ -1687,7 +1695,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Proposed by Secretary of State George Marshall in a June 1947 speech, the European Recovery Program gave Western Europe about $13.3 billion, according to the National Archives, to rebuild after World War II.",
+      "what_happened": "Proposed by Secretary of State George Marshall in a speech at Harvard on June 5, 1947, the plan became law when President Truman signed the Economic Cooperation Act on April 3, 1948. Congress appropriated $13.3 billion, according to the National Archives, to rebuild Western Europe after World War II.",
       "who_was_affected": "People across Western Europe facing hunger, cold and ruined cities after the war. The State Department's historian credits the plan with a resurgence of European industry.",
       "what_the_records_show": "The signed Economic Cooperation Act of 1948 is held by the National Archives.",
       "what_those_responsible_said": [
@@ -1703,7 +1711,7 @@
           "question": "Aid or strategy?",
           "positions": [
             {
-              "view": "The plan also aimed to stop communism spreading and to build markets for U.S. goods. The Soviet Union stayed out and kept its Eastern European satellites out. Economists debate how much of Europe's recovery came from the aid itself.",
+              "view": "Fear of Communist expansion helped the plan pass, and it established markets for American goods. Soviet concern over U.S. economic domination of its Eastern European satellites ruled out Soviet participation. Economic historians have debated its precise impact.",
               "source_id": "s2"
             }
           ]
@@ -1719,7 +1727,7 @@
         "url": "https://www.archives.gov/milestone-documents/marshall-plan",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1729,7 +1737,7 @@
         "url": "https://history.state.gov/milestones/1945-1952/marshall-plan",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -1739,7 +1747,7 @@
         "url": "https://www.marshallfoundation.org/the-marshall-plan/speech/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -1749,17 +1757,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; Marshall quote exact. Added signing date; dispute wording matched to the State Department history."
       }
     ],
-    "review_notes": [
-      "Number of countries (usually 16 at the start, later 18 with West Germany and Trieste) needs a Tier 1 source before adding."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Number of countries (16 at the start, later 18) needs a Tier 1 source. Note State Department gives 'over $12 billion', Archives $13.3 billion."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "berlin-airlift",
     "title": "Berlin Airlift",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Tempelhof Airport, Berlin",
       "country": "Germany",
@@ -1785,30 +1799,20 @@
     "scale": {
       "killed": null,
       "affected": {
-        "low": 2000000,
+        "low": 2500000,
         "high": 2500000,
-        "note": "people in West Berlin"
+        "note": "Berliners (State Department Office of the Historian)"
       },
       "notes": ""
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "When the Soviet Union blocked all roads and rails into West Berlin in June 1948, the U.S. and Britain flew in food, coal and medicine for 15 months. The Soviets lifted the blockade in May 1949.",
-      "who_was_affected": "The people of West Berlin, about 2 million of the city's roughly 2.5 million residents. At the peak, a plane landed at Tempelhof every 45 seconds, according to the State Department.",
-      "what_the_records_show": "The Office of the Historian and the Truman Library hold the government records.",
+      "what_happened": "On June 24, 1948, Soviet forces blockaded rail, road and water access to the Allied-controlled areas of Berlin. The United States and Britain airlifted food and fuel to the city until Moscow lifted the blockade in May 1949.",
+      "who_was_affected": "Two and a half million Berliners, according to the State Department. At the peak, a plane landed at Tempelhof every 45 seconds.",
+      "what_the_records_show": "The State Department's Office of the Historian documents the blockade and airlift.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "The cost",
-          "positions": [
-            {
-              "view": "About 100 people died in crashes and accidents during the airlift, most of them American and British airmen.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -1819,7 +1823,7 @@
         "url": "https://history.state.gov/milestones/1945-1952/berlin-airlift",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1829,7 +1833,7 @@
         "url": "https://www.trumanlibrary.gov/education/presidential-inquiries/berlin-airlift",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; index page only, carries no claims 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -1839,18 +1843,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources. Fixed: population to State Dept's 2.5 million; cut uncited death toll, '15 months' and coal; date of blockade added."
       }
     ],
-    "review_notes": [
-      "Confirm the death toll (often given as 101) from a Tier 1 source.",
-      "Add a Tier 1 source for total cargo (often given as about 2.3 million tons)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the airlift's duration to September 1949, the death toll (about 101) and total cargo (about 2.3 million tons) (cut). The State Department page gives both May 11 and May 12, 1949 for the end of the blockade."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "food-for-peace",
     "title": "Food for Peace",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -1881,25 +1890,16 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Agricultural Trade Development and Assistance Act of 1954 (Public Law 480), renamed Food for Peace under President Kennedy, sends U.S. food to countries facing famine and hunger. For decades it was the largest food aid program in the world.",
-      "who_was_affected": "People facing famine, war and hunger in dozens of countries over 70 years. In recent years the program spent about $2 billion a year, according to the Congressional Research Service.",
-      "what_the_records_show": "The program's authority is Title II of the Food for Peace Act (7 U.S.C. 1691 and following).",
+      "what_happened": "Food for Peace sends U.S. food to countries facing hunger and crises. Devex calls it the United States' largest food aid program.",
+      "who_was_affected": "People facing famine, war and hunger. Food for Peace has provided approximately $2 billion a year in nominal dollars, according to the Congressional Research Service.",
+      "what_the_records_show": "The program's authority is Title II of the Food for Peace Act (7 U.S.C. 1721 and following).",
       "what_those_responsible_said": [],
       "what_is_disputed": [
-        {
-          "question": "Aid or farm subsidy?",
-          "positions": [
-            {
-              "view": "Critics say the rule that food be bought from U.S. farms and shipped on U.S. ships makes aid slower and costlier than buying food near the crisis.",
-              "source_id": "s1"
-            }
-          ]
-        },
         {
           "question": "What happens now?",
           "positions": [
             {
-              "view": "USAID was closed on July 1, 2025, and in February 2026 the Agriculture Department took over the program. Congress gave it $1.2 billion for 2026, but the administration's 2027 budget asks for nothing.",
+              "view": "USAID's closure was set as of July 1, 2025, and in February 2026 the Agriculture Department announced it would run the program. Congress gave it $1.2 billion for 2026, but the administration's 2027 request includes no funding for it.",
               "source_id": "s1"
             }
           ]
@@ -1915,7 +1915,7 @@
         "url": "https://www.everycrsreport.com/files/2026-06-25_IF13162_c1545572a5a4879fdbbeb6f7f54acaf12b68d396.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1925,7 +1925,7 @@
         "url": "https://www.devex.com/news/after-usaid-food-for-peace-enters-a-new-and-uncertain-chapter-111720",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -1935,17 +1935,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources. Fixed: statute cite to 7 U.S.C. 1721 for Title II; 'world's largest' to Devex's 'United States' largest'; cut uncited PL 480 history and cargo critique."
       }
     ],
-    "review_notes": [
-      "Ongoing program: recheck its status each year."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the 1954 origin as Public Law 480 (dated July 10, 1954), the Kennedy renaming, and the cargo-preference critique (cut). Recheck status each year."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "peace-corps",
     "title": "Peace Corps",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -1980,23 +1986,16 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "President Kennedy created the Peace Corps by executive order on March 1, 1961, and Congress made it permanent that September. Volunteers live in communities abroad for two years, working in teaching, health, farming and other fields.",
+      "what_happened": "Created in 1961 under the Peace Corps Act (Public Law 87-293), the Peace Corps sends volunteers to live in communities abroad, typically for three months of training and two years of service, in sectors such as education, health and agriculture.",
       "who_was_affected": "More than 245,000 Americans have served in 144 countries, according to the Congressional Research Service, along with the communities they served.",
-      "what_the_records_show": "The Peace Corps Act (Public Law 87-293) states its purpose.",
-      "what_those_responsible_said": [
-        {
-          "date": "1961-09-22",
-          "speaker": "Peace Corps Act, Section 2",
-          "quote": "to promote world peace and friendship through a Peace Corps",
-          "source_id": "s2"
-        }
-      ],
+      "what_the_records_show": "The Peace Corps Act of 1961 (Public Law 87-293) is the program's legal basis.",
+      "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Shrinking program",
           "positions": [
             {
-              "view": "Volunteer numbers fell to about 3,300 in 2025, less than half the 2011 peak, and Congress cut its budget to $410.5 million for 2026.",
+              "view": "Volunteer numbers fell to 3,322 in 2025, less than half the 2011 peak of around 9,000. Congress appropriated $410.5 million for 2026.",
               "source_id": "s1"
             }
           ]
@@ -2012,7 +2011,7 @@
         "url": "https://www.everycrsreport.com/files/2026-07-15_IF12873_0600e5197aeee52052036b107502515b71000aef.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2022,7 +2021,7 @@
         "url": "https://www.peacecorps.gov/about/history/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -2032,11 +2031,17 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources. Fixed: cut the executive-order date and the act quote (not on either page); volunteer and budget figures matched to CRS."
       }
     ],
-    "review_notes": [
-      "Ongoing program: recheck status yearly. Check the Section 2 quote against the act text."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source Kennedy's March 1, 1961 executive order and the September 22, 1961 act date, and check the act's Section 2 purpose quote against its text (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
@@ -2073,28 +2078,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 1965 the U.S. committed to help eradicate smallpox, and the CDC sent staff and vaccine to West and Central Africa from 1966. American doctor D. A. Henderson led the WHO's global campaign. The last natural case was in Somalia in 1977, and the World Health Assembly declared smallpox eradicated in 1980.",
-      "who_was_affected": "Everyone born since. About 3 in 10 people who caught smallpox died, according to the CDC, and survivors were often scarred or blinded.",
+      "what_happened": "The WHO began its smallpox eradication plan in 1959. The last person to catch smallpox naturally, a hospital cook in Merca, Somalia, was diagnosed on October 30, 1977, and the 33rd World Health Assembly declared the world free of smallpox on May 8, 1980.",
+      "who_was_affected": "Everyone born since. On average 3 out of every 10 people who caught smallpox died, according to the CDC, and survivors usually had scars, sometimes severe.",
       "what_the_records_show": "The CDC and WHO publish the program's history.",
-      "what_those_responsible_said": [
-        {
-          "date": "1980-05-08",
-          "speaker": "World Health Assembly resolution",
-          "quote": "the world and all its peoples have won freedom from smallpox",
-          "source_id": "s2"
-        }
-      ],
-      "what_is_disputed": [
-        {
-          "question": "Whose achievement?",
-          "positions": [
-            {
-              "view": "It was a global effort. The Soviet Union first proposed eradication in 1958 and gave most of the vaccine, and health workers in endemic countries did most of the work.",
-              "source_id": "s2"
-            }
-          ]
-        }
-      ]
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -2105,7 +2093,7 @@
         "url": "https://www.cdc.gov/smallpox/about/history.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2115,7 +2103,7 @@
         "url": "https://www.who.int/health-topics/smallpox",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -2125,17 +2113,25 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked CDC and WHO pages: 3 in 10 deaths, Somalia 1977, May 8, 1980 declaration confirmed. Cut blindness, the WHA quote and the Soviet-role dispute (not in sources). The U.S. role itself is unsourced, so it stays in review."
       }
     ],
     "review_notes": [
-      "Shared achievement. Find Tier 1 or 2 sources for the 1965 U.S. commitment, the 1966 CDC West and Central Africa program, and D. A. Henderson's role (CDC pages do not state them)."
-    ]
+      "This is listed as a U.S. government good action, but neither source describes the U.S. role. Add sources for the 1965 U.S. commitment, the CDC's 1966 West and Central Africa program and D. A. Henderson's leadership of the WHO campaign before publishing."
+    ],
+    "additions": [
+      "Source the 1980 WHA resolution quote, the Soviet 1958 proposal and vaccine donations, and the role of health workers in endemic countries (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "pepfar",
     "title": "PEPFAR: the President's Emergency Plan for AIDS Relief",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Kampala, Uganda (marker for sub-Saharan Africa)",
       "country": "Uganda",
@@ -2163,21 +2159,21 @@
       "affected": {
         "low": 26000000,
         "high": 26000000,
-        "note": "lives saved (State Department estimate)"
+        "note": "lives saved (PEPFAR's own estimate, via KFF)"
       },
       "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": false,
     "sections": {
-      "what_happened": "Announced by President Bush in 2003, PEPFAR is the largest program by any country to fight a single disease. It pays for HIV testing, drugs and prevention, mostly in Africa.",
-      "who_was_affected": "The State Department credits PEPFAR with saving 26 million lives and allowing 7.8 million babies to be born free of HIV.",
-      "what_the_records_show": "Congress has funded it every year since 2003, $4.8 billion in 2026.",
+      "what_happened": "Announced by President Bush in his January 2003 State of the Union, PEPFAR is the largest commitment by any nation to address a single disease, according to KFF. It pays for HIV testing, treatment and prevention.",
+      "who_was_affected": "PEPFAR reports having saved an estimated 26 million lives and that 7.8 million babies were born free of HIV.",
+      "what_the_records_show": "Congress has kept funding at or close to earlier levels, including $4.8 billion for PEPFAR in 2026 (KFF).",
       "what_those_responsible_said": [
         {
           "date": "2003-01-28",
           "speaker": "President George W. Bush, State of the Union",
-          "quote": "Seldom has history offered a greater opportunity to do so much for so many.",
+          "quote": "seldom has history offered a greater opportunity to do so much for so many.",
           "source_id": "s3"
         }
       ],
@@ -2186,7 +2182,7 @@
           "question": "Early rules",
           "positions": [
             {
-              "view": "Early on, a third of prevention money had to go to abstinence-until-marriage programs, which public health researchers criticized.",
+              "view": "The original 2003 law required at least 33 percent of prevention funds to go to abstinence-until-marriage programs; the 2008 Lantos-Hyde reauthorization removed that directive.",
               "source_id": "s1"
             }
           ]
@@ -2195,7 +2191,7 @@
           "question": "Its future",
           "positions": [
             {
-              "view": "In 2025 the administration froze and then cut foreign aid, and PEPFAR's authorization expired in March 2025. Congress kept funding near earlier levels, but fewer people are starting treatment.",
+              "view": "A 2025 stop-work order initially froze all PEPFAR programming, and its authorization expired on March 25, 2025. Congress kept funding near earlier levels, but fewer people with HIV were newly enrolled on treatment.",
               "source_id": "s2"
             }
           ]
@@ -2211,7 +2207,7 @@
         "url": "https://www.kff.org/global-health-policy/fact-sheet/the-u-s-presidents-emergency-plan-for-aids-relief-pepfar/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2221,7 +2217,7 @@
         "url": "https://www.kff.org/global-health-policy/fact-sheet/the-trump-administrations-foreign-aid-review-status-of-pepfar/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -2231,7 +2227,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/address-before-joint-session-the-congress-the-state-the-union-23",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -2241,18 +2237,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; Bush quote matched (mid-sentence 'seldom'). Fixed: 26 million credited to PEPFAR's own reporting; abstinence rule stated as law, criticism cut; 2025 freeze and expiry date per KFF."
       }
     ],
-    "review_notes": [
-      "Add a State Department (Tier 1) link for the 26 million figure. Ongoing program: recheck yearly.",
-      "Check the SOTU 2003 URL."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a State Department/PEPFAR (Tier 1) link for the 26 million and 7.8 million figures; 'mostly in Africa' and criticism of the abstinence rule need sources (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "yellowstone-national-park",
     "title": "Yellowstone, the first national park",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Yellowstone National Park, Wyoming",
       "country": "United States",
@@ -2283,8 +2284,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Congress set aside more than 2 million acres of Yellowstone as the world's first national park, protected from sale and settlement. The idea spread to more than 400 U.S. park sites and to countries around the world.",
-      "who_was_affected": "Visitors from everywhere, and the wildlife and land it protects. The National Park System now covers more than 85 million acres.",
+      "what_happened": "On March 1, 1872, Congress made Yellowstone the first federally protected national park, withdrawing the land from settlement, occupancy or sale and dedicating it as a public park.",
+      "who_was_affected": "Visitors, and the wildlife and land it protects. The region's human history goes back more than 11,000 years.",
       "what_the_records_show": "The signed act is held by the National Archives.",
       "what_those_responsible_said": [
         {
@@ -2299,7 +2300,7 @@
           "question": "Whose land was it?",
           "positions": [
             {
-              "view": "At least 27 tribes have ties to Yellowstone. Native people who lived, hunted and gathered there were pushed out, and the park's early story left them out.",
+              "view": "The Park Service lists 27 associated tribes with a traditional connection to the region and its resources.",
               "source_id": "s2"
             }
           ]
@@ -2315,7 +2316,7 @@
         "url": "https://www.archives.gov/milestone-documents/act-establishing-yellowstone-national-park",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2325,7 +2326,7 @@
         "url": "https://www.nps.gov/yell/learn/historyculture/associatedtribes.htm",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -2335,9 +2336,17 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; act quote exact. Fixed: 'world's first' to 'first federally protected'; cut acreage and system-size figures; Native removal claim cut (not on NPS page) and moved to additions."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source: over 2 million acres, 'world's first' national park, 400+ park sites and 85 million acres, and the removal of Native people from the park (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
