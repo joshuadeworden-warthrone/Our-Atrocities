@@ -137,7 +137,8 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -238,7 +239,8 @@
         "link_status": "opened and read; Jackson quote matches transcript word for word 2026-12-17"
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -361,7 +363,8 @@
       "1860 census figure (nearly 4 million) still needs a Census Bureau source.",
       "Senate disclaimer (S.Con.Res. 26, 2009) still needs its own source.",
       "Scope: may work better as an overview linked to specific events."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -503,7 +506,8 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -635,7 +639,8 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -748,7 +753,8 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -870,7 +876,8 @@
       "Grand jury headline (s3) could not be opened; check the DOJ appendix by hand or replace with the original grand jury report.",
       "Excavation status since 2020 needs a current source.",
       "Responsible-party filter: decide whether to allow 'state/local government' separately from 'United States'."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -1005,7 +1012,8 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -2764,7 +2772,8 @@
     ],
     "review_notes": [
       "Evidence strength stays 'contested' under the evidence standard because the ICJ has not ruled on the merits and Israel rejects the finding. The killing, destruction and famine themselves are well documented."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -8508,7 +8517,8 @@
       "Lexington Addiction Research Center details (Harris Isbell; prisoners given LSD for up to 77 days) need a Tier 1/2 source before adding numbers.",
       "Add John Marks, The Search for the 'Manchurian Candidate' (1979) and Stephen Kinzer, Poisoner in Chief (2019) as Tier 2.",
       "Check whether the U.S. government is a defendant in the 2025 Quebec class action."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "cointelpro",
@@ -8723,7 +8733,8 @@
         "event": "Church Committee Book III documents the program in detail.",
         "source_id": "s1"
       }
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "tuskegee-syphilis-study",
@@ -8896,7 +8907,8 @@
         "event": "President Clinton apologizes at the White House.",
         "source_id": "s2"
       }
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "guatemala-syphilis-experiments",
@@ -9012,7 +9024,8 @@
     "review_notes": [
       "Read the full commission report PDF to confirm the 1,308 figure and add its exact language; add Reverby's 2011 article as Tier 2.",
       "The 2011 lawsuit dismissal (sovereign immunity) needs a source."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "us-human-radiation-experiments",
@@ -9125,7 +9138,8 @@
     ],
     "review_notes": [
       "None of the specific claims (4,000 experiments, 18 plutonium injections, Fernald, prisoners, Clinton apology wording, $4.8 million settlement) could be confirmed from the two linked pages. Link the report chapters themselves (ehss.energy.gov or the GWU copy) and the Clinton remarks (govinfo Public Papers, October 3, 1995)."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "operation-northwoods",
@@ -14526,7 +14540,9 @@
         "source_id": "s2"
       }
     ],
-    "review_notes": "Sanction dates for individual judges (June 2025, August 2025, August 2026) come from UN News link titles; confirm against OFAC actions before publishing. Primary type justice-accountability is new (UI thread adding it)."
+    "review_notes": [
+      "Sanction dates for individual judges (June 2025, August 2025, August 2026) come from UN News link titles; confirm against OFAC actions before publishing. Primary type justice-accountability is new (UI thread adding it)."
+    ]
   },
   {
     "status": "review",
@@ -14661,7 +14677,9 @@
         }
       ]
     },
-    "review_notes": "Need a Tier 1 source (SOUTHCOM releases or the UN rapporteur's report itself) before publishing; currently Tier 2 only. Evidence strength set to well-documented: the strikes are acknowledged; identities and legality are disputed."
+    "review_notes": [
+      "Need a Tier 1 source (SOUTHCOM releases or the UN rapporteur's report itself) before publishing; currently Tier 2 only. Evidence strength set to well-documented: the strikes are acknowledged; identities and legality are disputed."
+    ]
   },
   {
     "status": "review",
@@ -14796,7 +14814,9 @@
         }
       ]
     },
-    "review_notes": "Ceasefire dates and the overall casualty range need a Tier 1 source (UN report A/HRC/61 series). The rights-group civilian figure is a floor; no upper bound found yet. War-powers vote details to confirm."
+    "review_notes": [
+      "Ceasefire dates and the overall casualty range need a Tier 1 source (UN report A/HRC/61 series). The rights-group civilian figure is a floor; no upper bound found yet. War-powers vote details to confirm."
+    ]
   },
   {
     "status": "review",
@@ -14925,7 +14945,9 @@
         }
       ]
     },
-    "review_notes": "Needs Tier 1: link the UN mission report PDF once confirmed, and the Pentagon investigation when released. Victim photos must not be used (evidence standard 6). Trump's March 9 words are a fragment; check full quote."
+    "review_notes": [
+      "Needs Tier 1: link the UN mission report PDF once confirmed, and the Pentagon investigation when released. Victim photos must not be used (evidence standard 6). Trump's March 9 words are a fragment; check full quote."
+    ]
   },
   {
     "status": "review",
@@ -15032,7 +15054,9 @@
         }
       ]
     },
-    "review_notes": "Type conquest-occupation comes from PR #3; ask Joshua if he prefers another type. Casualty figure is a single anonymous-sourced floor; find an official or HRW count. Need Tier 1 (War Powers report text)."
+    "review_notes": [
+      "Type conquest-occupation comes from PR #3; ask Joshua if he prefers another type. Casualty figure is a single anonymous-sourced floor; find an official or HRW count. Need Tier 1 (War Powers report text)."
+    ]
   },
   {
     "status": "review",
@@ -15155,7 +15179,9 @@
         }
       ]
     },
-    "review_notes": "Need Tier 1: medical examiner ruling and any charging decision. Confirm Trump quote date. Victims are named because they are widely public; keep wording respectful."
+    "review_notes": [
+      "Need Tier 1: medical examiner ruling and any charging decision. Confirm Trump quote date. Victims are named because they are widely public; keep wording respectful."
+    ]
   },
   {
     "status": "review",
@@ -15271,7 +15297,9 @@
         }
       ]
     },
-    "review_notes": "Update to the full FY2026 total (ended Sept 30, 2026) and cite ICE's detainee death reporting page as Tier 1. Map pin is a placeholder at El Paso."
+    "review_notes": [
+      "Update to the full FY2026 total (ended Sept 30, 2026) and cite ICE's detainee death reporting page as Tier 1. Map pin is a placeholder at El Paso."
+    ]
   },
   {
     "status": "review",
@@ -15360,7 +15388,9 @@
         }
       ]
     },
-    "review_notes": "Needs sources for the June and October 2025 days and an independent crowd estimate (e.g. Crowd Counting Consortium). No Tier 1 exists for protests; note that."
+    "review_notes": [
+      "Needs sources for the June and October 2025 days and an independent crowd estimate (e.g. Crowd Counting Consortium). No Tier 1 exists for protests; note that."
+    ]
   },
   {
     "status": "review",
@@ -15479,7 +15509,9 @@
         }
       ]
     },
-    "review_notes": "HRANA link is an early count (538); replace with its final report. Add UN mission report as Tier 1. Confirm internet blackout source."
+    "review_notes": [
+      "HRANA link is an early count (538); replace with its final report. Add UN mission report as Tier 1. Confirm internet blackout source."
+    ]
   },
   {
     "status": "review",
@@ -15606,7 +15638,9 @@
         "source_id": "s2"
       }
     ],
-    "review_notes": "Confirm arrest date (March 11 or 12, 2025) and count wording from the ICC case information sheet. Quote is shortened from a longer statement."
+    "review_notes": [
+      "Confirm arrest date (March 11 or 12, 2025) and count wording from the ICC case information sheet. Quote is shortened from a longer statement."
+    ]
   },
   {
     "status": "review",
@@ -15727,7 +15761,9 @@
         }
       ]
     },
-    "review_notes": "Need the inquiry report itself (Tier 1). 197 gunshot deaths vs 'majority from gunshots' headline is inconsistent; check report."
+    "review_notes": [
+      "Need the inquiry report itself (Tier 1). 197 gunshot deaths vs 'majority from gunshots' headline is inconsistent; check report."
+    ]
   },
   {
     "status": "review",
@@ -15843,7 +15879,9 @@
         "source_id": "s1"
       }
     ],
-    "review_notes": "Non-state/de facto authority: Taliban are the de facto government, so evidence standard 1.2 is met. Taliban quote needed from a direct source."
+    "review_notes": [
+      "Non-state/de facto authority: Taliban are the de facto government, so evidence standard 1.2 is met. Taliban quote needed from a direct source."
+    ]
   },
   {
     "id": "nine-eleven-unresolved-questions",
@@ -16298,7 +16336,8 @@
     "review_notes": [
       "Policy question for Joshua: Hamas is a non-state armed group that governed Gaza de facto. Evidence standard 1.2 requires a state or a group acting for or alongside one (same question as ISIS and the RSF).",
       "Ghazi Hamad quote comes via a MEMRI translation reported by the Times of Israel; find the LBC broadcast or a second independent translation."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -16435,7 +16474,8 @@
       }
     ],
     "review_notes": [],
-    "parent": "gaza-genocide-allegation"
+    "parent": "gaza-genocide-allegation",
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -16527,7 +16567,8 @@
     "review_notes": [
       "Needs a Tier 1 source: OHCHR's own statements (July and August 2025) and a final count through the October 2025 ceasefire."
     ],
-    "parent": "gaza-genocide-allegation"
+    "parent": "gaza-genocide-allegation",
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -16641,7 +16682,8 @@
       }
     ],
     "review_notes": [],
-    "parent": "gaza-genocide-allegation"
+    "parent": "gaza-genocide-allegation",
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -16745,7 +16787,8 @@
     "review_notes": [
       "No Tier 1 source yet: add the published U.S. or French intelligence assessment, or say in 'What the records show' that no official investigation has been made public.",
       "Responsible party is disputed; 'Israel' is set only because the schema requires a party. Needs a 'disputed' responsible value (globe thread)."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -16857,7 +16900,8 @@
     "review_notes": [
       "Need a Tier 1 source: the IDF's August 2026 statement or PRCS's own records and call recording.",
       "Death count of nine is inferred from Al Jazeera's account (six relatives, Hind, two paramedics); find a source that names or counts all victims."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -16963,7 +17007,8 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -17051,7 +17096,8 @@
     "review_notes": [
       "Israel's position on the Nasser graves has been removed until a dated IDF statement is found.",
       "Check whether any independent investigation has since reported."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -17139,7 +17185,8 @@
     "review_notes": [
       "Add OHCHR's own statement of 11 June 2024 as a Tier 1 source (UN page failed to load).",
       "Add Israel's casualty estimate and stated justification, with a dated source."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -17241,7 +17288,8 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -17347,7 +17395,8 @@
     ],
     "review_notes": [
       "Add the IDF statement itself as a Tier 1 source."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -17475,7 +17524,9 @@
         "source_id": "s2"
       }
     ],
-    "review_notes": "Confirm exact flight dates (March 15-16, 2025) and July 2025 exchange date from a Tier 1 court filing. Case name to confirm."
+    "review_notes": [
+      "Confirm exact flight dates (March 15-16, 2025) and July 2025 exchange date from a Tier 1 court filing. Case name to confirm."
+    ]
   },
   {
     "status": "review",
@@ -17586,7 +17637,9 @@
         }
       ]
     },
-    "review_notes": "s1 is news coverage of the order; replace with the Supreme Court order itself (Tier 1). Add D.C. and Memphis status. Map pin at Chicago as the case that reached the Supreme Court."
+    "review_notes": [
+      "s1 is news coverage of the order; replace with the Supreme Court order itself (Tier 1). Add D.C. and Memphis status. Map pin at Chicago as the case that reached the Supreme Court."
+    ]
   },
   {
     "status": "review",
@@ -17694,7 +17747,10 @@
         }
       ]
     },
-    "review_notes": "Single Tier 2 source; add Lebanese Health Ministry and UN (UNIFIL/OHCHR) Tier 1. Need a direct Israeli government statement. Update toll to December."
+    "review_notes": [
+      "Single Tier 2 source; add Lebanese Health Ministry and UN (UNIFIL/OHCHR) Tier 1. Need a direct Israeli government statement. Update toll to December."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -17795,7 +17851,9 @@
         }
       ]
     },
-    "review_notes": "Add OHCHR report and IIMM (UN Myanmar mechanism) report as Tier 1. Avoid naming the 2021 coup leader unless a court finding is cited."
+    "review_notes": [
+      "Add OHCHR report and IIMM (UN Myanmar mechanism) report as Tier 1. Avoid naming the 2021 coup leader unless a court finding is cited."
+    ]
   },
   {
     "status": "review",
@@ -17897,7 +17955,9 @@
         }
       ]
     },
-    "review_notes": "Rwanda's denial needs a direct source. Add Treasury sanctions notice (Tier 1). Non-state M23 acts with a state (Rwanda) so standard 1.2 is met."
+    "review_notes": [
+      "Rwanda's denial needs a direct source. Add Treasury sanctions notice (Tier 1). Non-state M23 acts with a state (Rwanda) so standard 1.2 is met."
+    ]
   },
   {
     "status": "review",
@@ -17999,7 +18059,9 @@
         }
       ]
     },
-    "review_notes": "Gangs are non-state; included because state security forces cause about 40% of deaths (standard 1.2). Speaker quote has no exact date. Add 2025 annual total."
+    "review_notes": [
+      "Gangs are non-state; included because state security forces cause about 40% of deaths (standard 1.2). Speaker quote has no exact date. Add 2025 annual total."
+    ]
   },
   {
     "status": "review",
@@ -18076,7 +18138,9 @@
         }
       ]
     },
-    "review_notes": "Single source and single incident; consider widening to the Moura massacre (2022, UN found 500+ killed) as the anchor event. Coordinates approximate."
+    "review_notes": [
+      "Single source and single incident; consider widening to the Moura massacre (2022, UN found 500+ killed) as the anchor event. Coordinates approximate."
+    ]
   },
   {
     "status": "review",
@@ -18166,7 +18230,8 @@
     "review_notes": [
       "Needs a Tier 1 source, for example the British government's 1946 statement to Parliament or the Mandate inquiry.",
       "Irgun is a non-state militia; see the open question on evidence standard section 1.2. Begin later became Israel's prime minister."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -18265,7 +18330,8 @@
       "Needs a Tier 1 source: the ICRC delegate Jacques de Reynier's report, or the 1948 British report to the UN.",
       "Morris's 100 to 110 figure is from memory; cite the book's page.",
       "Irgun and Lehi are non-state militias; see the open question on evidence standard section 1.2."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -18386,7 +18452,8 @@
       "Morris's characterization of Plan Dalet is from memory; check the book.",
       "Add Lydda and Ramle expulsions (July 1948) with a source, since the marker sits at Lydda.",
       "Include Jewish communities attacked in the same war (for example Gush Etzion, May 1948) as related events for completeness."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -18491,7 +18558,8 @@
     ],
     "review_notes": [
       "Add UN Security Council resolution 2334 (2016) and settler population figures with sources."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -18599,7 +18667,8 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -18695,7 +18764,8 @@
     ],
     "review_notes": [
       "Israel's position (Hamas used the protests as cover; troops fired to prevent breaches) needs a dated, sourced statement, e.g. the MFA response to A/HRC/40/74."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -18787,7 +18857,8 @@
     "review_notes": [
       "Add OCHA's total deaths (Palestinians and Israeli soldiers) from an opened source.",
       "Add Israel's and Hamas's stated positions with dated sources."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -18866,7 +18937,8 @@
       "Primary responsible party set to Hamas for filtering; the groups are listed in the unit field. Consider separate party entries.",
       "Add a Tier 1 source (Israeli government or B'Tselem casualty data) and a total for 2000 to 2005.",
       "Add statements by the groups claiming attacks."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "gaza-war-arms-and-funding",
@@ -19050,6 +19122,7 @@
       "whofundedgenocide.com is Tier 3 and anonymous; it is shown only to explain where the larger figure comes from. Its 'manufactured consensus' page would not load.",
       "Verify UDP 2024 totals and Cori Bush spending in FEC filings (committee C00799031), and add primary results with a source.",
       "May 2024 Biden pause on 2,000-pound bombs and 2025 emergency sales without congressional review were cut until sourced."
-    ]
+    ],
+    "verified_on": "2026-12-17"
   }
 ]
