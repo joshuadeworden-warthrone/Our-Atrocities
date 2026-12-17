@@ -1290,7 +1290,7 @@
     "scale": {
       "killed": {
         "low": 1700,
-        "high": 1700
+        "high": null
       },
       "affected": null,
       "notes": "Human rights groups estimated more than 1,700 civilians killed in Iran by the end of April 2026, over 1,000 of them in the first five days. Lebanon's Health Ministry reports more than 4,300 killed by Israeli strikes there since early March (civilians and fighters not separated)."
@@ -1375,7 +1375,7 @@
         }
       ]
     },
-    "review_notes": "Ceasefire dates and the overall casualty range need a Tier 1 source (UN report A/HRC/61 series). The rights-group civilian figure is a floor; no upper bound found yet. War-powers vote details to confirm. scale.killed has no known upper bound; high set equal to low (a floor), see notes."
+    "review_notes": "Ceasefire dates and the overall casualty range need a Tier 1 source (UN report A/HRC/61 series). The rights-group civilian figure is a floor; no upper bound found yet. War-powers vote details to confirm."
   },
   {
     "status": "review",
@@ -1545,7 +1545,7 @@
     "scale": {
       "killed": {
         "low": 40,
-        "high": 40
+        "high": null
       },
       "affected": null,
       "notes": "No official casualty count. An unnamed official told the New York Times at least 40 people were killed."
@@ -1611,7 +1611,7 @@
         }
       ]
     },
-    "review_notes": "Type conquest-occupation comes from PR #3; ask Joshua if he prefers another type. Casualty figure is a single anonymous-sourced floor; find an official or HRW count. Need Tier 1 (War Powers report text). scale.killed has no known upper bound; high set equal to low (a floor), see notes."
+    "review_notes": "Type conquest-occupation comes from PR #3; ask Joshua if he prefers another type. Casualty figure is a single anonymous-sourced floor; find an official or HRW count. Need Tier 1 (War Powers report text)."
   },
   {
     "status": "review",
@@ -1775,7 +1775,7 @@
     "scale": {
       "killed": {
         "low": 49,
-        "high": 49
+        "high": null
       },
       "affected": {
         "low": 60000,
@@ -1850,7 +1850,7 @@
         }
       ]
     },
-    "review_notes": "Update to the full FY2026 total (ended Sept 30, 2026) and cite ICE's detainee death reporting page as Tier 1. Map pin is a placeholder at El Paso. scale.killed has no known upper bound; high set equal to low (a floor), see notes."
+    "review_notes": "Update to the full FY2026 total (ended Sept 30, 2026) and cite ICE's detainee death reporting page as Tier 1. Map pin is a placeholder at El Paso."
   },
   {
     "status": "review",
@@ -1986,7 +1986,7 @@
       },
       "affected": {
         "low": 25000,
-        "high": 25000
+        "high": null
       },
       "notes": "Iranian government: 3,038 to 3,117 killed, 25,000 injured. HRANA: 4,519 killed (4,251 protesters, 197 security personnel), with 9,049 more deaths under review. UN mission says real figures are much higher."
     },
@@ -2058,7 +2058,7 @@
         }
       ]
     },
-    "review_notes": "HRANA link is an early count (538); replace with its final report. Add UN mission report as Tier 1. Confirm internet blackout source. scale.affected has no known upper bound; high set equal to low (a floor), see notes."
+    "review_notes": "HRANA link is an early count (538); replace with its final report. Add UN mission report as Tier 1. Confirm internet blackout source."
   },
   {
     "status": "review",
@@ -2226,7 +2226,7 @@
     "scale": {
       "killed": {
         "low": 518,
-        "high": 518
+        "high": null
       },
       "affected": null,
       "notes": "Government Commission of Inquiry: 518 dead (505 civilians, 16 security personnel), 21 of them children. Opposition and rights groups have suggested higher figures."
@@ -2306,7 +2306,7 @@
         }
       ]
     },
-    "review_notes": "Need the inquiry report itself (Tier 1). 197 gunshot deaths vs 'majority from gunshots' headline is inconsistent; check report. scale.killed has no known upper bound; high set equal to low (a floor), see notes."
+    "review_notes": "Need the inquiry report itself (Tier 1). 197 gunshot deaths vs 'majority from gunshots' headline is inconsistent; check report."
   },
   {
     "status": "review",
