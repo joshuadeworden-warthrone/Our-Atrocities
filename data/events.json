@@ -2233,11 +2233,15 @@
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified all 4 sources. Fixed: cut the uncited El Geneina/Masalit 2023 line; added war start date, Zaghawa and Fur targeting, enforced disappearances per UN; February report wording matched. Left in review only for the non-state policy question."
       }
     ],
     "id": "sudan-rsf-genocide",
@@ -2275,9 +2279,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Since war broke out between Sudan's army and the Rapid Support Forces in April 2023, the RSF and allied militias have attacked non-Arab communities in Darfur, including mass killings of Masalit in El Geneina, West Darfur, in 2023. After an 18-month siege, the RSF took El Fasher, North Darfur, in October 2025, followed by mass killings, rape and abductions.",
-      "who_was_affected": "Masalit, Zaghawa and other non-Arab civilians in Darfur. OHCHR reported more than 6,000 people killed in three days after El Fasher fell.",
-      "what_the_records_show": "On January 7, 2025, the US Secretary of State determined that members of the RSF and allied militias had committed genocide in Sudan. The UN Fact-Finding Mission for Sudan reported in February 2026 that the El Fasher assault bore 'hallmarks of genocide' and in July 2026 that the atrocities in El Fasher bear the markers of genocide.",
+      "what_happened": "War broke out between Sudan's army and the Rapid Support Forces (RSF) on April 15, 2023. The RSF and allied militias have attacked communities on an ethnic basis in Darfur, killing men and boys for their ethnicity. After an 18-month siege, the RSF took El Fasher, North Darfur, in late October 2025, followed by mass killings, gang rapes, abductions and enforced disappearances.",
+      "who_was_affected": "Zaghawa, Fur and other non-Arab civilians in Darfur. OHCHR reported that the RSF killed more than 6,000 people in three days after El Fasher fell; UN investigators say tens of thousands have been killed in Darfur since April 2023.",
+      "what_the_records_show": "On January 7, 2025, the US Secretary of State concluded that members of the RSF and allied militias had committed genocide in Sudan. The UN Fact-Finding Mission for Sudan described 'hallmarks of genocide' in El Fasher in a report presented to the Human Rights Council in February 2026, and on July 8, 2026 said the atrocities in El Fasher bear the markers of genocide.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -2288,7 +2292,7 @@
               "source_id": "s1"
             },
             {
-              "view": "The RSF denies the abuses and says the accounts were manufactured by its enemies.",
+              "view": "The RSF has denied such abuses, saying the accounts were manufactured by its enemies (as reported by Al Jazeera).",
               "source_id": "s3"
             }
           ]
@@ -2303,8 +2307,8 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2026/07/1167897",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2313,8 +2317,8 @@
         "publisher": "US Department of State (via GlobalSecurity.org)",
         "url": "https://www.globalsecurity.org/military/library/news/2025/01/mil-250107-state02.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -2323,8 +2327,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/7/9/un-probe-finds-mass-killings-gang-rapes-by-sudans-rsf-amount-to-genocide",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -2333,24 +2337,32 @@
         "publisher": "UN Geneva",
         "url": "https://www.ungeneva.org/en/news-media/news/2026/02/116043/sudan-hallmarks-genocide-found-el-fasher-un-investigators-detail",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "The RSF is a paramilitary at war with Sudan's government, not a state. Check that it meets evidence standard section 1.2 ('a state, or a group acting for or alongside a state').",
-      "Ongoing event: figures will change. Add a death range once a credible overall estimate exists.",
-      "Quote the RSF denial directly with a date; Al Jazeera only paraphrases it."
-    ]
+      "Policy question for Joshua: the RSF is a paramilitary at war with Sudan's government, not a state. Decide whether it meets evidence standard section 1.2 ('a state, or a group acting for or alongside a state'). All claims now check against the sources."
+    ],
+    "additions": [
+      "Source the 2023 mass killings of Masalit in El Geneina, West Darfur (cut, not in these sources).",
+      "Quote the RSF denial directly with a date; Al Jazeera only paraphrases it.",
+      "Add an overall death range once a credible estimate exists."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified all 4 sources. Fixed: 'devil-worshippers' (Brookings says that is a wrong accusation; UN says ISIS called them pagan); men and boys over 12 who refused to convert; children placed with fighters (not 'indoctrinated as fighters'); quote spelling matched; Frankfurt case wording matched Amnesty. Left in review only for the non-state policy question."
       }
     ],
     "id": "yazidi-genocide",
@@ -2396,14 +2408,14 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On August 3, 2014, ISIS attacked the Sinjar region of northern Iraq, home to most of the world's Yazidis. Fighters executed men and older boys, abducted thousands of women and girls into sexual slavery, took boys for indoctrination as fighters, and besieged tens of thousands who fled onto Mount Sinjar.",
-      "who_was_affected": "Yazidis, a religious minority ISIS called devil-worshippers. A household survey estimated 3,100 killed and 6,800 kidnapped in the first days and weeks.",
-      "what_the_records_show": "The UN Commission of Inquiry on Syria concluded on June 16, 2016 that ISIS was committing genocide against the Yazidis. ISIS openly described the enslavement in its own magazine, Dabiq, in October 2014. On November 30, 2021, the Higher Regional Court in Frankfurt, Germany, issued the first court judgment for genocide against the Yazidis, convicting a former ISIS member over the death of a five-year-old Yazidi girl he held as a slave.",
+      "what_happened": "On August 3, 2014, ISIS attacked the Sinjar region of northern Iraq. Fighters killed Yazidi men and boys over 12 who refused to convert, held women and girls in sexual slavery, and placed children with ISIS fighters, cutting them off from their community's beliefs. Tens of thousands of Yazidis were trapped on Mount Sinjar without water, food or shelter.",
+      "who_was_affected": "Yazidis, a religious minority ISIS called pagans and polytheists. A household survey estimated 3,100 killed and 6,800 kidnapped in the attack, which unfolded over just a few days.",
+      "what_the_records_show": "The UN Commission of Inquiry on Syria concluded on June 16, 2016 that ISIS was committing genocide against the Yazidis. ISIS openly described the enslavement in its own online magazine in October 2014. On November 30, 2021, the Higher Regional Court in Frankfurt, Germany, issued the first court judgment for genocide against the Yazidis, convicting a former ISIS member who bought a Yazidi woman and her five-year-old daughter as slaves and let the girl die.",
       "what_those_responsible_said": [
         {
           "date": "2014-10",
-          "speaker": "Dabiq, ISIS English-language magazine, issue 4 (as quoted by Brookings)",
-          "quote": "This large-scale enslavement of mushrik families is probably the first since the abandonment of this Shari'ah law.",
+          "speaker": "ISIS online magazine, issue 4 (as quoted by Brookings, October 14, 2014)",
+          "quote": "This large-scale enslavement of mushrik families is probably the first since the abandonment of this Sharī'ah law.",
           "source_id": "s4"
         }
       ],
@@ -2427,8 +2439,8 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/node/532312",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2437,8 +2449,8 @@
         "publisher": "PLOS Medicine",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5423550",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -2447,8 +2459,8 @@
         "publisher": "Amnesty International",
         "url": "https://amnesty.org/en/latest/news/2021/11/germany-iraq-worlds-first-judgment-on-crime-of-genocide-against-the-yazidis",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -2457,15 +2469,19 @@
         "publisher": "Brookings Institution",
         "url": "https://www.brookings.edu/2014/10/14/satans-slaves-why-isis-wants-to-enslave-a-religious-minority-in-iraq/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "ISIS is a non-state group that declared itself a state. Check against evidence standard section 1.2.",
+      "Policy question for Joshua: ISIS is a non-state group that declared itself a state. Decide whether it meets evidence standard section 1.2. All claims now check against the sources."
+    ],
+    "additions": [
       "Add the full UN COI report 'They came to destroy' (A/HRC/32/CRP.2) and UNITAD's 2021 findings as Tier 1 sources.",
-      "Killed scale uses the survey's confidence interval; other estimates (for example the Kurdistan Region's) run higher."
-    ]
+      "Source that most of the world's Yazidis lived in Sinjar (cut).",
+      "Other death estimates (for example the Kurdistan Region's) run higher; add with source."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
@@ -2837,11 +2853,15 @@
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (3.9 million and 0.6 million confirmed), s2 (catalog only), s3 (Zakharova quote confirmed, undated). Cut the 3.5 million placeholder, the 2006 law/other-states line and the uncited other-region famine line; Commission finding not yet readable."
       }
     ],
     "id": "holodomor",
@@ -2872,9 +2892,9 @@
     },
     "scale": {
       "killed": {
-        "low": 3500000,
+        "low": 3900000,
         "high": 3900000,
-        "note": "Rudnytskyi et al. (2015): 3.9 million direct famine losses in Ukraine; low end needs a second source"
+        "note": "Rudnytskyi et al. (2015): 3.9 million excess deaths in Ukraine; a second estimate is needed for a range"
       },
       "affected": null,
       "notes": "Total losses including 0.6 million lost births: 4.5 million (Rudnytskyi et al.)."
@@ -2883,14 +2903,15 @@
     "content_warning": true,
     "sections": {
       "what_happened": "During forced collectivization of agriculture, Soviet authorities set grain quotas for Ukraine that could not be met, seized grain and other food, blacklisted villages that fell short, and in January 1933 restricted peasants from leaving Ukraine and the Kuban in search of food. Millions starved.",
-      "who_was_affected": "Ukrainian peasants above all. A 2015 demographic study estimates 3.9 million direct famine deaths in Ukraine. Famine also struck Kazakhstan, the Volga region and the North Caucasus.",
-      "what_the_records_show": "Soviet decrees on grain procurement, blacklisting and travel restrictions survive in archives opened after 1991. The US Commission on the Ukraine Famine reported to Congress in 1988 that Stalin and those around him committed genocide against Ukrainians. Ukraine recognized the Holodomor as genocide by law in 2006, and many other states have followed.",
+      "who_was_affected": "Ukrainian peasants above all. A 2015 demographic study (Rudnytskyi and colleagues) estimates 3.9 million excess deaths in Ukraine, plus 0.6 million lost births.",
+      "what_the_records_show": "The US Commission on the Ukraine Famine adopted its report to Congress on April 19, 1988. Soviet decrees on grain procurement, blacklisting and travel restrictions survive in archives opened after 1991 (source needed).",
       "what_those_responsible_said": [
         {
           "date": "2017-11",
-          "speaker": "Maria Zakharova, spokeswoman of the Russian Ministry of Foreign Affairs (as reported)",
-          "quote": "contradicts historical facts",
-          "source_id": "s3"
+          "speaker": "Maria Zakharova, spokeswoman of the Russian Ministry of Foreign Affairs, on Ukraine's use of 'the genocide of Ukrainians' (as reported)",
+          "quote": "politically charged",
+          "source_id": "s3",
+          "note": "She also said the phrase 'contradicts historical facts.'"
         }
       ],
       "what_is_disputed": [
@@ -2917,8 +2938,8 @@
         "publisher": "Canadian Studies in Population / Harvard Ukrainian Research Institute",
         "url": "https://gis.huri.harvard.edu/publications/demography-man-made-human-catastrophe-case-massive-famine-ukraine-1932%E2%80%931933",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2927,8 +2948,8 @@
         "publisher": "Commission on the Ukraine Famine (catalogue record)",
         "url": "https://catalog.hathitrust.org/Record/001291139",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "not opened: cited from catalogue or search listing, verify before publishing"
+        "checked": "2026-12-17",
+        "link_status": "catalog record opened 2026-12-17: confirms title and April 19, 1988 adoption; report text not read"
       },
       {
         "id": "s3",
@@ -2937,25 +2958,30 @@
         "publisher": "Acton Institute, Transatlantic Blog",
         "url": "https://acton.org/publications/transatlantic/2017/11/27/russia-still-denies-holodomor-was-genocide",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Source s3 is a commentary blog (Tier 3). Replace with the Russian MFA's own statement and a Davies and Wheatcroft citation (The Years of Hunger, 2004).",
-      "1988 Commission finding wording is from memory; open the report and quote it.",
-      "Ukraine's 2006 law and the list of recognizing states need sources.",
-      "Low end of death range (3.5 million) is a placeholder; find a second demographic estimate."
-    ]
+      "Open the 1988 Commission report text (HathiTrust full view) and quote its genocide finding; the catalog record doesn't state it.",
+      "Source the grain quotas, blacklisting and January 1933 travel restrictions (Tier 1 decrees or a Tier 2 history).",
+      "Source 'Famine also struck Kazakhstan, the Volga region and the North Caucasus' (cut for now) and Ukraine's 2006 law.",
+      "Dispute position 2 (Davies and Wheatcroft) cites s3, which doesn't mention them; add their book. s3 is Tier 3."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources. Fixed: Archer Blood did not sign the dissent telegram (20 officers did; principal officer didn't); quotes now exact; cut uncited Operation Searchlight/Hindus-targeted/Hamoodur Rahman/300,000 claims; rape figure attributed to Bangladesh's official history."
       }
     ],
     "id": "bangladesh-1971",
@@ -2987,30 +3013,26 @@
     },
     "scale": {
       "killed": {
-        "low": 300000,
+        "low": null,
         "high": 3000000,
-        "note": "Range is very wide and disputed; Bangladesh's official figure is three million"
+        "note": "Bangladesh official figure: nearly three million; lower estimates need sources"
       },
       "affected": null,
-      "notes": "About ten million refugees fled to India (needs source)."
+      "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On March 25, 1971, the Pakistan Army launched Operation Searchlight to crush the Bengali nationalist movement in East Pakistan. Over the following nine months, troops and allied militias killed civilians, including students and intellectuals, targeted Hindus, and committed widespread rape. The war ended with Pakistan's surrender to Indian and Bangladeshi forces on December 16, 1971.",
-      "who_was_affected": "Bengali civilians, with Hindus specifically targeted. Death estimates range from about 300,000 to the official Bangladeshi figure of three million.",
-      "what_the_records_show": "In early April 1971, 20 officers of the US Consulate in Dacca, led by Consul General Archer Blood, sent a formal dissent telegram objecting that the US government had failed to denounce atrocities to which, they wrote, the term genocide applied. Pakistan's own Hamoodur Rahman Commission, which reported in 1974, acknowledged killings by the army.",
+      "what_happened": "From March 1971, the Pakistan Army waged a campaign to crush the Bengali nationalist movement in East Pakistan. Over the following nine months, troops killed civilians, Hindus among them, and Bangladesh's official history says nearly half a million women were raped. The war ended in December 1971 with the creation of Bangladesh.",
+      "who_was_affected": "Bengali civilians, Hindus among them. Bangladesh's official history puts the dead at nearly three million.",
+      "what_the_records_show": "In 1971, 20 officers of the US Consulate General in Dacca signed a formal dissent telegram saying 'Our government has failed to denounce atrocities' and that 'the overworked term genocide is applicable.' Pakistan has not apologized for its army's 1971 atrocities.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many were killed?",
           "positions": [
             {
-              "view": "Bangladesh's official history says nearly three million died.",
-              "source_id": "s2"
-            },
-            {
-              "view": "Pakistan's Hamoodur Rahman Commission put deaths far lower, and some scholars give a few hundred thousand (see review notes).",
+              "view": "Bangladesh's official history says nearly three million died. Lower estimates exist (source needed).",
               "source_id": "s2"
             }
           ]
@@ -3019,7 +3041,7 @@
           "question": "Was it genocide?",
           "positions": [
             {
-              "view": "US diplomats on the ground used the term in April 1971, and Bangladesh recognizes it as genocide. Pakistan does not.",
+              "view": "US diplomats on the ground used the term in 1971. Pakistan has not apologized for the army's atrocities.",
               "source_id": "s1"
             }
           ]
@@ -3034,8 +3056,8 @@
         "publisher": "US Department of State, Office of the Historian",
         "url": "https://history.state.gov/historicaldocuments/frus1969-76v11/d19",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -3044,25 +3066,31 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/features/2011/4/29/book-film-greeted-with-fury-among-bengalis",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Hamoodur Rahman Commission figure (about 26,000 deaths) is from memory; open the report and cite it directly.",
-      "Need a scholarly Tier 2 source for the lower bound of 300,000 and for the dispute (for example R.J. Rummel or Sarmila Bose, Dead Reckoning, 2011).",
-      "Need a statement from Pakistan's government (for example the 1974 tripartite agreement or later official positions).",
-      "Bangladesh's International Crimes Tribunal convictions are domestic and themselves disputed; consider adding."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source Operation Searchlight (March 25, 1971), the targeting of students, intellectuals and Hindus, and Pakistan's December 16 surrender (cut).",
+      "Add a scholarly lower bound (e.g. 300,000) and the Hamoodur Rahman Commission's figure with sources (cut).",
+      "Source about ten million refugees to India.",
+      "Add a statement from Pakistan's government; note Bangladesh's International Crimes Tribunal convictions."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources. Morgenthau cable dated August 11, 1915 with exact phrase; Biden statement confirms April 24, 1915 arrests and 1.5 million. Cut uncited 600,000 low end, Deir ez-Zor, 1919 courts-martial, scholars/states count and Turkey's relocation argument."
       }
     ],
     "id": "armenian-genocide",
@@ -3094,9 +3122,9 @@
     },
     "scale": {
       "killed": {
-        "low": 600000,
+        "low": null,
         "high": 1500000,
-        "note": "Range of scholarly estimates; US presidential statement (2021) cites 1.5 million"
+        "note": "US presidential statement (2021): 1.5 million; lower scholarly estimates need sources"
       },
       "affected": null,
       "notes": ""
@@ -3104,9 +3132,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Beginning on April 24, 1915, with the arrest of Armenian community leaders in Constantinople, the Ottoman government deported Armenians from Anatolia toward the Syrian desert. Men were often killed outright, and women, children and the elderly died on death marches and in camps around Deir ez-Zor from killing, starvation and disease.",
-      "who_was_affected": "Ottoman Armenians. Estimates of the dead run from about 600,000 to 1.5 million.",
-      "what_the_records_show": "US Ambassador Henry Morgenthau reported to Washington in 1915 on what he described as an attempt to exterminate a race. Ottoman courts-martial in 1919 tried and convicted some leaders. US President Joe Biden formally recognized the Armenian genocide on April 24, 2021.",
+      "what_happened": "Beginning on April 24, 1915, with the arrest of Armenian intellectuals and community leaders in Constantinople, the Ottoman government deported Armenians from their homes into the arid interior. According to the US presidential statement of 2021, 1.5 million Armenians were deported, massacred, or marched to their deaths.",
+      "who_was_affected": "Ottoman Armenians. The US government cites 1.5 million dead; lower scholarly estimates exist (source needed).",
+      "what_the_records_show": "On August 11, 1915, US Ambassador Henry Morgenthau cabled Washington that the deportations were an 'attempt to exterminate a race.' US President Joe Biden formally recognized the Armenian genocide on April 24, 2021, the first US president to do so.",
       "what_those_responsible_said": [
         {
           "date": "2021-04-24",
@@ -3120,11 +3148,11 @@
           "question": "Was it genocide?",
           "positions": [
             {
-              "view": "Most genocide scholars, the International Association of Genocide Scholars, and dozens of states including the United States recognize it as genocide.",
+              "view": "The United States formally recognized it as genocide in 2021.",
               "source_id": "s2"
             },
             {
-              "view": "Turkey rejects the term and says the deaths occurred amid wartime relocation, civil conflict and disease affecting many groups.",
+              "view": "Turkey's Foreign Ministry said the US statement 'distorts the historical facts.'",
               "source_id": "s3"
             }
           ]
@@ -3133,7 +3161,7 @@
           "question": "How many died?",
           "positions": [
             {
-              "view": "Estimates range from about 600,000 to 1.5 million; the US presidential statement uses 1.5 million.",
+              "view": "The US presidential statement uses 1.5 million.",
               "source_id": "s2"
             }
           ]
@@ -3148,8 +3176,8 @@
         "publisher": "US Department of State, Office of the Historian (FRUS 1915 Supplement)",
         "url": "https://history.state.gov/historicaldocuments/frus1915Supp/d1406",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -3158,8 +3186,8 @@
         "publisher": "The American Presidency Project, UC Santa Barbara",
         "url": "https://www.presidency.ucsb.edu/documents/statement-armenian-remembrance-day-13",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -3168,24 +3196,31 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2021/4/24/reactions-to-biden-recognition-of-armenian-genocide",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Low end of 600,000 needs a scholarly source (for example Guenter Lewy); 1.5 million is the Armenian and US figure.",
-      "1919 Ottoman courts-martial need a source.",
-      "Morgenthau's July 16, 1915 cable ('a campaign of race extermination') is held in the Dole Archives but its page did not show the text; verify before quoting."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source a scholarly lower bound (e.g. about 600,000, Guenter Lewy) and the IAGS / other states' recognition (cut).",
+      "Source the 1919 Ottoman courts-martial and the Deir ez-Zor camps (cut).",
+      "Add Turkey's own argument (wartime relocation, civil conflict, disease) with a source; it was cut because s3 doesn't say it.",
+      "Morgenthau's July 16, 1915 cable ('a campaign of race extermination') could be added once its text is read."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1: IAGS December 16, 2007 resolution and 80 percent vote confirmed. Cut Seyfo, labor battalions, Greece/Sweden recognition (not in source). Still needs a Tier 1 source."
       }
     ],
     "id": "assyrian-greek-genocides",
@@ -3223,7 +3258,7 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Alongside the Armenian genocide, Ottoman forces and allied irregulars massacred and deported Assyrian (Syriac and Chaldean) Christians in southeastern Anatolia and northwestern Persia, an event Assyrians call Seyfo ('the sword'). Greek Orthodox communities in Pontus and western Anatolia were subjected to deportations, labor battalions and death marches through 1923.",
+      "what_happened": "Alongside the Armenian genocide, Ottoman forces carried out a campaign against Assyrian (Syriac and Chaldean) and Greek Orthodox (Pontian and Anatolian) Christians, involving mass executions, death marches and starvation, according to the International Association of Genocide Scholars.",
       "who_was_affected": "Assyrian and Greek Orthodox Christians of the Ottoman Empire.",
       "what_the_records_show": "In December 2007 the International Association of Genocide Scholars passed a resolution, with over 80 percent of voting members in favor, stating that the Ottoman campaign constituted a genocide against Armenians, Assyrians, and Pontian and Anatolian Greeks.",
       "what_those_responsible_said": [],
@@ -3232,11 +3267,11 @@
           "question": "Is the genocide label settled?",
           "positions": [
             {
-              "view": "The IAGS recognizes both as genocide, as do several states, including Greece and Sweden (see review notes).",
+              "view": "The IAGS recognizes both as genocide.",
               "source_id": "s1"
             },
             {
-              "view": "Turkey rejects the term. These events are less studied than the Armenian genocide and death tolls are poorly documented.",
+              "view": "Turkey rejects the term (source needed). Death tolls are poorly documented.",
               "source_id": "s1"
             }
           ]
@@ -3251,8 +3286,8 @@
         "publisher": "greek-genocide.net (reproducing the IAGS release)",
         "url": "https://greek-genocide.net/index.php/overview/internal/press-release-international-asociation-of-genocide-scholars-2007",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read (advocacy site reproducing the IAGS release); claims checked 2026-12-17"
       }
     ],
     "review_notes": [
@@ -3260,7 +3295,11 @@
       "Source s1 is an advocacy site reproducing the IAGS release; find the IAGS's own copy.",
       "Death ranges for Assyrians and Greeks need two Tier 2 sources each (for example David Gaunt for Assyrians).",
       "May be better as two separate events. Joshua to decide."
-    ]
+    ],
+    "additions": [
+      "Source 'Seyfo', northwestern Persia, labor battalions, the 1923 end date, and recognition by Greece and Sweden (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "published",
