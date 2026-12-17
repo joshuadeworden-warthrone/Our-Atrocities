@@ -4578,7 +4578,7 @@
     "status": "review",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [
       "anfal-campaign"
     ],
@@ -4586,6 +4586,10 @@
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 4)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (UNSC 582) and s2 (Kurzman): quote and all death figures confirmed. Chemical-weapons attribution flagged for a source."
       }
     ],
     "id": "iran-iraq-war",
@@ -4650,8 +4654,8 @@
         "publisher": "United Nations Digital Library",
         "url": "https://digitallibrary.un.org/record/116401/files/S_RES_582%281986%29-EN.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -4660,27 +4664,33 @@
         "publisher": "University of North Carolina at Chapel Hill",
         "url": "https://kurzman.unc.edu/death-tolls-of-the-iran-iraq-war",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add the UN Secretary-General mission reports on chemical weapons (S/16433, 1984; S/17911, 1986) as Tier 1; they name Iraq as the user.",
-      "Add documented Iranian violations (for example treatment of POWs, use of child soldiers) with sources, or explain if none meet the standard.",
-      "Add the Halabja attack (March 16, 1988) as a linked event if PR 1's Anfal entry does not cover it.",
-      "Related id anfal-campaign comes from PR 1."
-    ]
+      "Attribution of chemical weapons use to Iraq (mustard gas, nerve agents, use against Kurds) needs a source: Resolution 582 (s1) deplores chemical weapons use without naming Iraq. Add the UN Secretary-General mission reports (S/16433, 1984; S/17911, 1986).",
+      "Add documented Iranian violations (POW treatment, child soldiers) with sources, or explain if none meet the standard."
+    ],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [],
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 4)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (UN News) and s2 (NBC): 617 violations, 21 groups/8 states, genocide wording and death-toll range confirmed; abuses now worded to the UN summary; cut 'Rwanda rejected the report'. Needs Tier 1."
       }
     ],
     "id": "second-congo-war",
@@ -4727,7 +4737,7 @@
       "notes": "At least 30,000 children were recruited or used by armed forces and groups (UN Mapping Report)."
     },
     "sections": {
-      "what_happened": "In 1998, Rwanda and Uganda backed a rebellion against Congo's president Laurent-Désiré Kabila, and Angola, Zimbabwe and Namibia sent troops to defend him. Armies of several states and dozens of Congolese armed groups fought over territory and mineral wealth, mostly in eastern Congo. All sides massacred civilians, used mass rape, and recruited children. A transitional government formed in 2003, but fighting in the east has continued.",
+      "what_happened": "In 1998, Rwanda and Uganda backed a rebellion against Congo's president Laurent-Désiré Kabila, and Angola, Zimbabwe and Namibia sent troops to defend him. Armies of several states and dozens of Congolese armed groups fought over territory and mineral wealth, mostly in eastern Congo. The UN found massacres of civilians, apparently systematic rape by all combatant forces, and the recruitment of at least 30,000 children. A transitional government formed in 2003, but fighting in the east has continued.",
       "who_was_affected": "Congolese civilians, especially in the eastern provinces; Rwandan Hutu refugees who fled to Congo after 1994; children recruited as fighters; women and girls subjected to sexual violence.",
       "what_the_records_show": "The UN's 2010 Mapping Report documented 617 of the most serious violations of human rights and humanitarian law between 1993 and 2003, by at least 21 Congolese armed groups and the forces of eight other states. It said some attacks by Rwanda's army and allies on Hutu refugees 'may have committed acts which could constitute crimes of genocide', a question it said only a competent court could decide.",
       "what_those_responsible_said": [],
@@ -4749,7 +4759,7 @@
           "question": "Did Rwanda's army commit genocide against Hutu refugees?",
           "positions": [
             {
-              "view": "The UN Mapping Report said some acts could constitute genocide if proven in court. Rwanda rejected the report.",
+              "view": "The UN Mapping Report said Rwandan forces and their local allies may have committed acts which could constitute genocide, a question only a competent court can decide.",
               "source_id": "s1"
             }
           ]
@@ -4764,8 +4774,8 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2010/10/354522",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -4774,27 +4784,33 @@
         "publisher": "NBC News",
         "url": "https://www.nbcnews.com/id/wbna34958903",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add the UN Mapping Report itself (digitallibrary.un.org record 709895) as Tier 1.",
-      "'Rwanda rejected the report' is not yet sourced; add Rwanda's 2010 official response or remove.",
-      "Add ICJ judgment DRC v. Uganda (2005) as Tier 1 for Ugandan violations.",
-      "Ongoing M23 fighting (2021 onward) may need its own entry."
-    ]
+      "Needs Tier 1: the UN Mapping Report itself (digitallibrary.un.org record 709895) or the ICJ's DRC v. Uganda judgment (2005).",
+      "'Rwanda rejected the report' was cut (not in s1); restore with Rwanda's 2010 response if wanted."
+    ],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [],
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 4)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (UN News on OHCHR) and s2 (Arms Control Association): figures, OPCW findings and the 'misleading' quote confirmed. '1.5% of pre-war population' corrected to 'total population'; unsourced weapon list cut. Needs Tier 1."
       }
     ],
     "id": "syrian-civil-war",
@@ -4836,13 +4852,13 @@
       "killed": {
         "low": 306887,
         "high": 306887,
-        "note": "Civilians killed as a direct result of war operations, March 2011 to March 2021 (OHCHR, 2022): 143,350 documented individually plus 163,537 estimated statistically. About 1.5 percent of Syria's pre-war population."
+        "note": "Civilians killed as a direct result of war operations, March 2011 to March 2021 (OHCHR, 2022): 143,350 documented individually plus 163,537 estimated statistically. About 1.5 percent of Syria's total population (OHCHR)."
       },
       "affected": null,
       "notes": "Does not include combatants or deaths after March 2021."
     },
     "sections": {
-      "what_happened": "In March 2011, Syrian security forces met peaceful protests with force, and the uprising became a civil war involving the government, many armed opposition groups, Kurdish-led forces, the Islamic State, and foreign states including Russia, Iran, Turkey and a U.S.-led coalition. Civilians were killed by air strikes, barrel bombs, sieges and chemical weapons. The war's main phase ended when the Assad government fell in December 2024.",
+      "what_happened": "In March 2011, Syrian security forces met peaceful protests with force, and the uprising became a civil war involving the government, many armed opposition groups, Kurdish-led forces, the Islamic State, and foreign states including Russia, Iran, Turkey and a U.S.-led coalition. Over 300,000 civilians were killed in the first ten years, including in chemical attacks that the OPCW attributed to the Syrian air force. The war's main phase ended when the Assad government fell in December 2024.",
       "who_was_affected": "Syrian civilians across the country; detainees in government prisons; people under siege; millions of refugees and displaced people.",
       "what_the_records_show": "The UN Human Rights Office estimated in 2022 that 306,887 civilians were killed from March 2011 to March 2021. The Organisation for the Prohibition of Chemical Weapons' Investigation and Identification Team found in April 2020 that the Syrian Arab Air Force used sarin and chlorine in attacks on Ltamenah on March 24, 25 and 30, 2017, and that such operations occur only on orders from the highest levels of the armed forces.",
       "what_those_responsible_said": [
@@ -4873,8 +4889,8 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2022/06/1121532",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -4883,27 +4899,34 @@
         "publisher": "Arms Control Association",
         "url": "https://www.armscontrol.org/blog/2020-04-13/opcw-investigation-confirms-syria-responsible-three-chemical-attacks-2017",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add the OPCW IIT first report (S/1867/2020) and OHCHR report A/HRC/50/68 as Tier 1.",
-      "The fall of the Assad government (Dec 8, 2024) and foreign participants are stated without a source; add one.",
-      "Add the UN Commission of Inquiry on Syria findings on detention, torture and sieges, and the Islamic State's crimes (the Yazidi genocide entry in PR 1 covers part of this).",
-      "Non-state perpetrators (ISIS, opposition groups): check against evidence standard rule 1.2."
-    ]
+      "Needs Tier 1: the OPCW IIT first report (S/1867/2020) and OHCHR report A/HRC/50/68.",
+      "Cut until sourced: barrel bombs, sieges and the 2011 protest origin as causes of death. Add the UN Commission of Inquiry on detention, torture and sieges."
+    ],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it.",
+      "Non-state perpetrators (ISIS, opposition groups): same open question on standard 1.2."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [],
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 4)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; ICC warrants, Commission of Inquiry quote and 15,172/41,378 confirmed. Fixed: deportation claim limited to children, attributed to the ICC warrants; cut 'UN says actual numbers are likely higher' (the summary says only 'at least')."
       }
     ],
     "id": "russia-ukraine-war",
@@ -4936,13 +4959,13 @@
       "killed": {
         "low": 15172,
         "high": 15172,
-        "note": "Verified civilian deaths, 'at least 15,172', with 41,378 injured, February 24, 2022 to about February 2026 (UN Human Rights Monitoring Mission in Ukraine). The UN says actual numbers are likely higher."
+        "note": "Verified civilian deaths, 'at least 15,172', with 41,378 injured, February 24, 2022 to about February 2026 (UN Human Rights Monitoring Mission in Ukraine, as summarized on ReliefWeb)."
       },
       "affected": null,
       "notes": "Military deaths are not included and are not reliably published by either side."
     },
     "sections": {
-      "what_happened": "Russia launched a full-scale invasion of Ukraine on February 24, 2022. Russian forces have struck cities and energy infrastructure with missiles and drones, occupied parts of Ukraine, and deported or transferred Ukrainian civilians, including children. The war was continuing as of December 2026.",
+      "what_happened": "Russia launched a full-scale invasion of Ukraine on February 24, 2022. Russian forces have struck cities and energy infrastructure with missiles and drones, occupied parts of Ukraine, and, according to International Criminal Court warrants, unlawfully deported Ukrainian children to Russia. The war was continuing as of December 2026.",
       "who_was_affected": "Ukrainian civilians, especially in frontline regions and occupied territories; children transferred to Russia; prisoners of war and detained civilians.",
       "what_the_records_show": "The International Criminal Court issued arrest warrants on March 17, 2023 for President Vladimir Putin and Children's Rights Commissioner Maria Lvova-Belova for the war crime of unlawful deportation of children. In October 2025, the UN Independent International Commission of Inquiry on Ukraine found that Russian short-range drone attacks on civilians along more than 300 km of the Dnipro River amount to 'the crimes against humanity of murder and of forcible transfer of population.' UN monitors verified at least 15,172 civilians killed by early 2026.",
       "what_those_responsible_said": [],
@@ -4966,8 +4989,8 @@
         "publisher": "UN OCHA, via ReliefWeb",
         "url": "https://reliefweb.int/report/ukraine/four-years-full-scale-invasion-ukraine-key-facts-and-findings-february-2026",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -4976,8 +4999,8 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2023/03/1134732",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -4986,29 +5009,31 @@
         "publisher": "UN Independent International Commission of Inquiry on Ukraine, via UN Ukraine",
         "url": "https://ukraine.un.org/en/304119-russian-authorities-committed-crimes-against-humanity-targeting-civilian-population-through",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Ongoing war: casualty figures need updating each month from HRMMU; set a re-check schedule.",
-      "Add the ICC press release itself (icc-cpi.int did not load from the research container) as Tier 1.",
-      "Add Russian government statements (e.g., denial of targeting civilians, response to the ICC warrants) with sources.",
-      "Add Bucha (2022) and the Mariupol theatre strike as linked events.",
-      "Consider whether 2014-2022 (Crimea, Donbas) needs its own entry.",
-      "date.end is set to the current year (2026) so year filters include the ongoing war; update yearly."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Ongoing: update HRMMU civilian figures monthly.",
+      "Add the ICC press release itself as Tier 1, Russian government statements, Bucha and Mariupol theatre as linked events."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [],
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 4)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (AP/PBS) and s2 (The National): figures and Abiy quote confirmed. Fixed: summary executions were reported, not a finding; Bachelet's attribution caveated as she did; cut unsourced massacre/Afar claims. Needs Tier 1."
       }
     ],
     "id": "tigray-war",
@@ -5056,9 +5081,9 @@
       "notes": "More than 1,300 rapes were reported to authorities by mid-2021, likely far fewer than the real number."
     },
     "sections": {
-      "what_happened": "Fighting began in November 2020 between Ethiopia's federal government and the Tigray People's Liberation Front, which governed Tigray. Eritrean forces and Amhara regional forces fought alongside the federal army. Civilians were killed in massacres and summary executions, women and girls were raped, and food and crops were looted and destroyed while the region was under a blockade. Tigray forces also committed abuses against civilians, including in the Amhara and Afar regions. The war ended with a peace agreement signed in Pretoria on November 2, 2022.",
+      "what_happened": "Fighting began in November 2020 between Ethiopia's federal government and the Tigray People's Liberation Front, which governed Tigray. Eritrean forces and Amhara regional forces fought alongside the federal army. A joint UN-Ethiopian investigation found torture, arbitrary detention and gang rapes by all sides, and looting of food and crops while the region was under a blockade; reports of summary executions continued. Tigray forces detained and tortured Amhara civilians. The war ended with a peace agreement signed in Pretoria on November 2, 2022.",
       "who_was_affected": "Civilians in Tigray, and in neighboring Amhara and Afar; people who died of hunger and lack of medical care under the blockade; survivors of sexual violence; detainees.",
-      "what_the_records_show": "A joint investigation by the UN Human Rights Office and the Ethiopian Human Rights Commission, released November 3, 2021, found abuses by 'all sides', including torture, arbitrary detention, summary executions and gang rapes, up to late June 2021. It could not confirm deliberate starvation as a weapon of war. UN High Commissioner Michelle Bachelet said most violations were linked to Ethiopian and Eritrean forces.",
+      "what_the_records_show": "A joint investigation by the UN Human Rights Office and the Ethiopian Human Rights Commission, released November 3, 2021, found abuses by 'all sides', including torture, arbitrary detention and gang rapes, up to late June 2021. It could not confirm deliberate starvation as a weapon of war. UN High Commissioner Michelle Bachelet said the large numbers of violations were linked to the Ethiopian and Eritrean defense forces, though the report itself does not say so explicitly.",
       "what_those_responsible_said": [
         {
           "date": "2021-11-03",
@@ -5096,8 +5121,8 @@
         "publisher": "PBS NewsHour",
         "url": "https://www.pbs.org/newshour/world/u-n-report-says-ethiopias-war-marked-by-extreme-brutality",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -5106,27 +5131,34 @@
         "publisher": "The National",
         "url": "https://thenationalnews.com/world/africa/2023/01/16/tigray-death-toll-could-be-as-high-as-600000-african-union-envoy-says",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add the OHCHR-EHRC joint report itself (digitallibrary.un.org record 3947207) as Tier 1.",
-      "Add the UN International Commission of Human Rights Experts on Ethiopia (2022) findings, which went further than the joint report.",
-      "Add the Axum massacre (Nov 2020) as a linked event.",
-      "Non-state party (TPLF): check against evidence standard rule 1.2; TPLF was Tigray's regional government at the start."
-    ]
+      "Needs Tier 1: the OHCHR-EHRC joint report (digitallibrary.un.org record 3947207) and the UN International Commission of Human Rights Experts on Ethiopia (2022).",
+      "Cut until sourced: massacres (e.g. Axum) and abuses in Afar."
+    ],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it.",
+      "Non-state party (TPLF): same open question on standard 1.2."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [],
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 5, US wars)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; 11,500 deaths, NPS quote, Wallabout Bay, HMS Jersey and VA's 4,435 confirmed. Fixed: prisoners were soldiers, sailors, privateers and civilians (not 'mostly sailors and privateers'); causes of death worded to NPS."
       }
     ],
     "id": "american-revolutionary-war",
@@ -5165,8 +5197,8 @@
       "notes": "British, Loyalist and Native American deaths are not yet sourced."
     },
     "sections": {
-      "what_happened": "The war between Great Britain and its rebelling American colonies began at Lexington and Concord on April 19, 1775 and ended with the Treaty of Paris on September 3, 1783. From 1776, the British held captured American soldiers and sailors on decommissioned ships, most notably in Wallabout Bay off Brooklyn, New York. Prisoners died there in large numbers from disease, starvation and overcrowding.",
-      "who_was_affected": "American prisoners of war, mostly sailors and privateers, held on British prison ships such as HMS Jersey. More died in captivity than in battle.",
+      "what_happened": "The war between Great Britain and its rebelling American colonies began at Lexington and Concord on April 19, 1775 and ended with the Treaty of Paris on September 3, 1783. From 1776, the British held captured American soldiers and sailors on decommissioned ships, most notably in Wallabout Bay off Brooklyn, New York. Thousands of prisoners died there of smallpox, malnutrition and neglect.",
+      "who_was_affected": "American soldiers, sailors, privateers and civilians held on British prison ships such as HMS Jersey. More died there (over 11,500) than the 4,435 Americans recorded killed in battle.",
       "what_the_records_show": "The National Park Service states that more than 11,500 prisoners died on the prison ships, where 'squalor, deprivation, and overcrowding made survival unlikely.' U.S. Veterans Affairs records 4,435 American battle deaths in the whole war.",
       "what_those_responsible_said": [],
       "what_is_disputed": []
@@ -5179,8 +5211,8 @@
         "publisher": "National Park Service",
         "url": "https://www.nps.gov/articles/000/prison-ship-martyrs.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -5189,26 +5221,31 @@
         "publisher": "U.S. Department of Veterans Affairs",
         "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source for the prison ships (for example contemporary British or Continental Congress records on prisoner exchange).",
-      "Abuses by American forces are missing: persecution of Loyalists, and the 1779 Sullivan expedition's destruction of Haudenosaunee towns. Add with sources (Gnadenhutten 1782 is covered by the massacres thread).",
-      "Add 'what those responsible said' for both sides."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it.",
+      "Add Tier 1 records on the prison ships, abuses by American forces (Loyalist persecution, the 1779 Sullivan expedition), and statements from both sides."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [],
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 5, US wars)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; River Raisin quote, townspeople and hospital burning, and 2,260 U.S. battle deaths confirmed. Small wording fix on the British guard."
       }
     ],
     "id": "war-of-1812",
@@ -5251,7 +5288,7 @@
       "notes": ""
     },
     "sections": {
-      "what_happened": "The United States declared war on Great Britain on June 18, 1812, over British trade restrictions, the impressment of American sailors, and British support for Native nations resisting U.S. expansion. Fighting took place along the Canadian border, on the Great Lakes, in the Chesapeake and on the Gulf Coast. After the Battle of Frenchtown on the River Raisin in January 1813, Native warriors allied with Britain killed at least 60 wounded American prisoners whom the British had left behind. The war ended with the Treaty of Ghent, which took effect in February 1815.",
+      "what_happened": "The United States declared war on Great Britain on June 18, 1812, over British trade restrictions, the impressment of American sailors, and British support for Native nations resisting U.S. expansion. Fighting took place along the Canadian border, on the Great Lakes, in the Chesapeake and on the Gulf Coast. After the Battle of Frenchtown on the River Raisin in January 1813, Native warriors allied with Britain killed at least 60 wounded American soldiers whom the British had left behind with only a small guard. The war ended with the Treaty of Ghent, which took effect in February 1815.",
       "who_was_affected": "Soldiers and militia on all sides, wounded prisoners, civilians in border towns, and Native nations whose lands were at stake.",
       "what_the_records_show": "The National Park Service records that at Frenchtown, Native warriors 'killed at least 60 of the remaining soldiers', as well as some French townspeople, and burned houses used as hospitals. 'Remember the Raisin!' became an American rallying cry. U.S. Veterans Affairs records 2,260 U.S. battle deaths.",
       "what_those_responsible_said": [],
@@ -5265,8 +5302,8 @@
         "publisher": "National Park Service",
         "url": "https://www.nps.gov/articles/riverraisin.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -5275,21 +5312,22 @@
         "publisher": "U.S. Department of Veterans Affairs",
         "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Thin entry: needs Tier 1 sources and both sides' conduct (U.S. burning of York/Toronto and Newark 1813; British burning of Washington 1814; raids in the Chesapeake).",
-      "The Creek War (1813-14) and the conquest of Native lands belong with the massacres and conquests thread; link when those ids exist.",
-      "Consider evidence strength 'well-documented' vs 'established' once Tier 1 records are added."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it. (including the war's causes)",
+      "Add Tier 1 sources and both sides' conduct: U.S. burning of York and Newark (1813), British burning of Washington (1814), Chesapeake raids; link the Creek War."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [
       "slavery-united-states"
     ],
@@ -5297,6 +5335,10 @@
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 5, US wars)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1-s4 and s6: Hacker range, Andersonville quote, Wirz verdict and Fort Pillow facts confirmed. Cut 'deadliest prison' and the unsourced Confederate POW policy line; s5 still to read."
       }
     ],
     "id": "american-civil-war",
@@ -5340,8 +5382,8 @@
       "notes": "Nearly 13,000 of 45,000 Union prisoners died at Andersonville; 26,000 to 31,000 Union soldiers died in Confederate prisons overall (U.S. Veterans Affairs)."
     },
     "sections": {
-      "what_happened": "Eleven slave states seceded to preserve slavery, and war began when Confederate forces fired on Fort Sumter on April 12, 1861. It was the deadliest war in U.S. history. Prisoners on both sides died in large numbers from disease, starvation and exposure; the Confederate prison at Andersonville, Georgia was the deadliest. Confederate forces refused to treat Black Union soldiers as prisoners of war, and at Fort Pillow, Tennessee, on April 12, 1864, troops under Maj. Gen. Nathan Bedford Forrest killed Black Union soldiers, including, by survivors' accounts, after they surrendered. The main Confederate armies surrendered in April and May 1865, and slavery was abolished by the Thirteenth Amendment.",
-      "who_was_affected": "Soldiers on both sides, prisoners of war, Black Union soldiers singled out for killing or re-enslavement, and civilians in the path of armies.",
+      "what_happened": "Eleven slave states seceded to preserve slavery, and war began when Confederate forces fired on Fort Sumter on April 12, 1861. It was the deadliest war in U.S. history. Prisoners on both sides died in large numbers from disease, starvation and exposure; at the Confederate prison at Andersonville, Georgia, nearly 13,000 of 45,000 prisoners died. At Fort Pillow, Tennessee, on April 12, 1864, troops under Maj. Gen. Nathan Bedford Forrest killed Black Union soldiers, including, by survivors' accounts, after they surrendered. The main Confederate armies surrendered in April and May 1865, and slavery was abolished by the Thirteenth Amendment.",
+      "who_was_affected": "Soldiers on both sides, prisoners of war, Black Union soldiers singled out for killing, and civilians in the path of armies.",
       "what_the_records_show": "At Andersonville, 'nearly 13,000 died from disease, poor sanitation, malnutrition, overcrowding, or exposure' of about 45,000 prisoners (National Park Service). The camp's commander, Henry Wirz, was tried by military commission, 'convicted of conspiracy and murder' in violation of the laws of war, and executed on November 10, 1865. Congress's Joint Committee on the Conduct of the War took testimony from Fort Pillow survivors (Senate Report No. 63, May 1864); more than 300 Black soldiers were reported killed.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -5373,8 +5415,8 @@
         "publisher": "Binghamton University",
         "url": "https://discovere.binghamton.edu/news/civilwar-3826.html",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -5383,8 +5425,8 @@
         "publisher": "National Park Service, Andersonville National Historic Site",
         "url": "https://www.nps.gov/ande/learn/historyculture/camp_sumter_history.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -5393,8 +5435,8 @@
         "publisher": "National Park Service, Andersonville National Historic Site",
         "url": "https://www.nps.gov/ande/learn/historyculture/thewirztrial.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -5403,8 +5445,8 @@
         "publisher": "U.S. National Archives, Rediscovering Black History blog",
         "url": "https://rediscovering-black-history.blogs.archives.gov/2014/04/08/fort-pillow-150th-anniversary/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s5",
@@ -5413,8 +5455,8 @@
         "publisher": "Project Gutenberg (transcription of U.S. Congress report)",
         "url": "https://www.gutenberg.org/ebooks/41787",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "not yet read 2026-12-17"
       },
       {
         "id": "s6",
@@ -5423,16 +5465,20 @@
         "publisher": "U.S. Department of Veterans Affairs",
         "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "s5 found by search but not yet read in full; read and quote the committee's findings.",
-      "Add Union prison deaths (e.g., Elmira, Camp Douglas) with sources for balance.",
-      "Add the Lieber Code (General Orders No. 100, 1863) as context, and the Confederate policy on Black prisoners (Confederate Congress, May 1863) as Tier 1.",
-      "Add 'what those responsible said' (e.g., Forrest's own report)."
-    ]
+      "Read s5 (Joint Committee report, Gutenberg) and quote its findings.",
+      "Source the cause of secession ('to preserve slavery', e.g. the states' secession declarations) and the Confederate policy on Black prisoners (Confederate Congress, May 1863); the latter was cut until sourced.",
+      "Andersonville 'the deadliest' prison was cut (NPS page doesn't say it)."
+    ],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it.",
+      "Add Union prison deaths (Elmira, Camp Douglas) and Forrest's own report."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
