@@ -168,7 +168,7 @@
   }
   var live = [];
   // Icons sit at objectAltitude 0.03 of a 100-unit globe radius = 3 units above the surface.
-  var SURFACE = 3, LIFT = 1.25;
+  var SURFACE = 3, LIFT = 1.45;
   var globalScale = 1;
   function make(e, type, color, opts) {
     opts = opts || {};
@@ -238,6 +238,25 @@
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+
+  // Brand logo: the red genocide icon (octahedron and ring), turning on its x axis.
+  function mountLogo(el) {
+    if (!el) return;
+    var size = 34, r;
+    try { r = new T.WebGLRenderer({ alpha: true, antialias: true }); } catch (e) { return; }
+    r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.setSize(size, size);
+    var sc = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 0.1, 50); cam.position.set(0, 0, 6.2);
+    sc.add(new T.AmbientLight(0xffffff, 0.7)); var dl = new T.DirectionalLight(0xffffff, 1.4); dl.position.set(3, 4, 6); sc.add(dl);
+    var icon = BUILDERS.genocide('#e63946'); sc.add(icon);
+    el.classList.add('logo-3d'); el.appendChild(r.domElement);
+    (function spin(now) {
+      var calm = window.OAPrefs && window.OAPrefs.reducedMotion();
+      icon.rotation.x = calm ? 0.35 : now / 1000 * 1.1;
+      icon.children.forEach(function (c) { if (c.userData.orbit && !calm) c.rotation.z = now / 1000 * 1.6; });
+      r.render(sc, cam); requestAnimationFrame(spin);
+    })(0);
+  }
+  mountLogo(document.querySelector('.brand-mark'));
 
   window.OAIcons = {
     make: make, setHover: setHover, setActive: setActive, prune: prune, glyphs: GLYPHS,

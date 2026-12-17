@@ -435,7 +435,7 @@
     controls.autoRotate = !(P.reducedMotion && P.reducedMotion());
     document.addEventListener('oa-prefs', function () { if (P.reducedMotion && P.reducedMotion()) { controls.autoRotate = false; globe.ringsData([]); } else scheduleCrowding(); });
     controls.autoRotateSpeed = 0.35;
-    globe.pointOfView({ lat: 30, lng: -60, altitude: 2.4 });
+    globe.pointOfView({ lat: 39, lng: -98, altitude: 2.3 }); // open over the United States
     var stop = function () { controls.autoRotate = false; };
     $('globe').addEventListener('pointerdown', stop);
     $('globe').addEventListener('wheel', stop, { passive: true });
@@ -1690,8 +1690,12 @@
     fitSectionToEvent();
     syncControls();
     update();
+    // Nothing opens on its own: a reload of the home page drops a story left in the address bar, and the
+    // topics panel stays closed until the reader asks for it. Event pages (events/<id>.html) still open their story.
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    if (nav.type === 'reload' && !window.OA_START && (state.event || state.person)) { state.event = ''; state.person = ''; writeHash(); }
     if (state.event) openStory(state.event); else if (state.person) openPerson(state.person);
-    showTopics(!state.event && !state.person);
+    showTopics(false);
     setupOnThisDay();
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     window.addEventListener('hashchange', function () {
