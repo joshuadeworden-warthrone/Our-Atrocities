@@ -28,6 +28,7 @@
     good: { eyebrow: 'The good', title: 'What the government got right', sub: 'Laws, aid and redress that helped people, with their limits shown too.' },
     now: { eyebrow: 'Now', title: 'Current events and cases in court', sub: 'Ongoing events, with dated updates and where the courts stand.' }
   };
+  var FACTS_CFG = { eyebrow: 'Facts & atrocities', title: 'Documented atrocities', sub: 'Each entry is built from primary records, investigations and scholarship. Pick one to read the full story, or close this to explore the globe.' };
   var COURT_STAGES = { investigation: 'Under investigation', warrant: 'Arrest warrant', trial: 'On trial', verdict: 'Verdict', closed: 'Closed' };
   var NOW_STATUS = { ongoing: 'Ongoing', 'in-court': 'In court', recent: 'Recent' };
   var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention'];
@@ -799,8 +800,12 @@
     var pool = events.filter(matches);
     var used = {};
     var groups = topicGroups();
-    if (state.section === 'covert') {
-      var feat = featuredList(pool);
+    if (!state.section) {
+      groups = TYPES.filter(function (t) { return GOOD_TYPES.indexOf(t[0]) === -1; }).map(function (t) { return [t[1], function (e) { return e.type.primary === t[0]; }]; })
+        .concat([['Other', function () { return true; }]]);
+    }
+    if (state.section === 'covert' || !state.section) {
+      var feat = state.section ? featuredList(pool) : [];
       feat.forEach(function (e) { used[e.id] = 1; });
       var fh = feat.length ? '<section class="topic-group"><h3>Featured files <small>' + feat.length + '</small></h3><div class="lesson-grid">' + feat.map(fileCard).join('') + '</div></section>' : '';
       var rest = groups.map(function (g) {
@@ -835,14 +840,14 @@
     state.section = sec; state.covert = sec === 'covert';
     if (tour.active) endTour();
     syncControls(); renderLegend(); refreshColors(); update();
-    showTopics(!!sec);
+    showTopics(true);
   }
   function showTopics(open) {
-    var on = !!state.section;
+    var on = true;
     if (on) {
-      var cfg = SECTIONS[state.section];
+      var cfg = SECTIONS[state.section] || FACTS_CFG;
       $('topics-eyebrow').textContent = cfg.eyebrow; $('topics-title').textContent = cfg.title; $('topics-sub').textContent = cfg.sub;
-      $('topics').setAttribute('data-section', state.section);
+      $('topics').setAttribute('data-section', state.section || 'facts');
     }
     $('topics').hidden = !(on && open);
     $('topics-open').hidden = !(on && !open);
@@ -851,7 +856,7 @@
   function setupTopics() {
     $('topics-body').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-go]'); if (!b) return;
-      if (window.innerWidth <= 700 || state.section === 'covert') showTopics(false);
+      if (window.innerWidth <= 700 || state.section === 'covert' || !state.section) showTopics(false);
       openStory(b.getAttribute('data-go'));
     });
     $('topics-close').addEventListener('click', function () { showTopics(false); });
@@ -1245,12 +1250,12 @@
     syncControls();
     update();
     if (state.event) openStory(state.event);
-    showTopics(!!state.section && !state.event);
+    showTopics(!state.event);
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     window.addEventListener('hashchange', function () {
       state = readHash(); syncControls(); renderLegend(); refreshColors(); update();
       if (state.event) openStory(state.event); else $('story').hidden = true;
-      showTopics(!!state.section && !state.event);
+      showTopics(!state.event);
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;

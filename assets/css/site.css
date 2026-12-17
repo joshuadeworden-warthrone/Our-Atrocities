@@ -379,18 +379,23 @@ body.now-mode .topbar::after { content: "Now: ongoing events and cases before th
 #globe .noscript { position: absolute; top: 40%; left: 50%; transform: translateX(-50%); max-width: 460px; text-align: center; }
 
 /* ---------- Covert & theories as file cards ---------- */
-.topics[data-section=covert] {
+.topics[data-section=covert], .topics[data-section=facts] {
   top: 0; left: 0; right: 0; bottom: 0; width: auto; max-height: none; border: none; border-radius: 0;
   background: rgba(3,5,10,.86); padding: 70px max(18px, calc((100vw - 1100px) / 2)) 18px; z-index: 55;
 }
-.topics[data-section=covert] .topics-head h2 { font-size: 30px; }
-.topics[data-section=covert] .topic-group h3 { font-size: 13px; margin: 22px 0 10px; }
+.topics[data-section=covert] .topics-head h2, .topics[data-section=facts] .topics-head h2 { font-size: 30px; }
+.topics[data-section=facts] .topic-group h3 { color: var(--accent); }
+.topics[data-section=covert] .topic-group h3, .topics[data-section=facts] .topic-group h3 { font-size: 13px; margin: 22px 0 10px; }
 .file-card .lesson-art { height: 120px; }
 .file-badge { position: absolute; z-index: 2; top: 10px; left: 10px; background: rgba(5,7,13,.8); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
 .file-card .lesson-info p:not(.chapters) { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 @media (max-width: 700px) {
-  .topics[data-section=covert] { padding: 60px 10px 10px; max-height: none; }
-  .topics[data-section=covert] .topics-head h2 { font-size: 24px; }
+  .topics[data-section=covert], .topics[data-section=facts] { padding: 60px 10px 10px; max-height: none; }
+  .topics[data-section=covert] .topics-head h2, .topics[data-section=facts] .topics-head h2 { font-size: 24px; }
   .file-card .lesson-art { height: 80px; }
 }
 .topics[data-section] .topic-group .lesson-card h3 { font-family: Georgia, serif; font-weight: 400; font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--text, #e8ebf2); margin: 0; display: block; }
+
+#toggle-facts[aria-pressed=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, #0d1220); }
+.topics[data-section=facts] { border-color: transparent; }
+body:has(#topics:not([hidden])) .topbar { z-index: 57; background: var(--bg); }
