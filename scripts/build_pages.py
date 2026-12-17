@@ -3,7 +3,7 @@
 These pages let search engines and readers without JavaScript see every event.
 Run from the repository root:  python3 scripts/build_pages.py
 """
-import html, json, pathlib
+import html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "events"
@@ -44,7 +44,7 @@ def killed(ev):
 
 def ref(ev, sid):
     ids = [s["id"] for s in ev.get("sources", [])]
-    return f' <a href="#{e_(sid)}">[{ids.index(sid) + 1}]</a>' if sid in ids else ""
+    return f' <sup class="ref">[{ids.index(sid) + 1}]</sup>' if sid in ids else ""
 
 def event_page(ev):
     s = ev.get("sections", {})
@@ -95,19 +95,93 @@ def event_page(ev):
         arch = f" · <a href='{e_(src['archived_url'])}'>archived copy</a>" if src.get("archived_url") else ""
         b.append(f"<li id='{e_(src['id'])}'><a href='{e_(src['url'])}'>{e_(src['title'])}</a>, {e_(src['publisher'])}. <span class='note'>{e_(TIERS.get(src.get('tier'), ''))}{arch}</span></li>")
     b.append("</ol>")
-    b.append(f"<p class='note'>Last checked {e_(ev.get('last_checked'))}. <a href='../index.html#event={e_(ev['id'])}'>See on the map</a></p>")
-    desc = (s.get("what_happened") or ev["title"])[:155]
-    return page(ev["title"], desc, "\n".join(b), f"events/{ev['id']}.html")
+    b.append(f"<p class='note'>Last checked {e_(ev.get('last_checked'))}.</p>")
+    return "\n".join(b), describe(s.get("what_happened") or ev["title"])
+
+def describe(text, n=158):
+    text = " ".join(str(text).split())
+    return text if len(text) <= n else text[:n - 1].rsplit(" ", 1)[0] + "…"
+
+def site_url():
+    cfg = ROOT / "data" / "site.json"
+    url = json.loads(cfg.read_text(encoding="utf-8")).get("base_url", "") if cfg.exists() else ""
+    return url.rstrip("/") + "/" if url else ""
+
+def og_image(base, oid):
+    return f"{base}assets/og/{oid}.jpg" if (ROOT / "assets" / "og" / f"{oid}.jpg").exists() else f"{base}assets/og/site.jpg"
+
+def seo_head(base, title, desc, path, image, kind="article", jsonld=None):
+    url = base + path
+    h = [f'<link rel="canonical" href="{e_(url)}">', f'<meta name="oa-site" content="{e_(base)}">',
+         f'<meta property="og:type" content="{kind}">', '<meta property="og:site_name" content="Our Atrocities">',
+         f'<meta property="og:title" content="{e_(title)}">', f'<meta property="og:description" content="{e_(desc)}">',
+         f'<meta property="og:url" content="{e_(url)}">', f'<meta property="og:image" content="{e_(image)}">',
+         '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+         '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{e_(title)}">',
+         f'<meta name="twitter:description" content="{e_(desc)}">', f'<meta name="twitter:image" content="{e_(image)}">']
+    if jsonld: h.append('<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/") + '</script>')
+    return "\n".join(h)
+
+def clone(template, base, title, desc, path, image, start, static_html, jsonld):
+    """A copy of the app's index.html that opens at one story, with its own title and preview."""
+    t = template.replace("<head>", '<head>\n<base href="../">', 1)
+    t = re.sub(r"<title>.*?</title>", f"<title>{e_(title)} | Our Atrocities</title>", t, count=1, flags=re.S)
+    t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e_(desc)}">', t, count=1)
+    t = re.sub(r"<!-- seo:start -->.*?<!-- seo:end -->", "<!-- seo:start -->\n" + seo_head(base, title, desc, path, image, "article", jsonld) + "\n<!-- seo:end -->", t, count=1, flags=re.S)
+    t = re.sub(r'<article id="story" class="story" hidden([^>]*)></article>',
+               lambda m: f'<article id="story" class="story static-story"{m.group(1)}>{static_html}</article>', t, count=1)
+    t = t.replace('<script type="module"', '<script>window.OA_START = ' + json.dumps(start) + ';</script>\n<script type="module"', 1)
+    return t
+
+def person_body(p, events_by_id):
+    b = [f"<h1>{e_(p['name'])}</h1>", f"<p class='meta'>{e_(p.get('role', ''))}{(' · ' + e_(p['life'])) if p.get('life') else ''}</p>"]
+    ev = events_by_id.get(p.get("event"))
+    if ev: b.append(f"<p class='meta'>Part of {e_(ev['title'])}</p>")
+    b += [f"<p>{e_(x)}</p>" for x in p.get("story", [])]
+    if p.get("afterward"): b.append(f"<h2>Afterward</h2><p>{e_(p['afterward'])}</p>")
+    b.append("<h2>Sources</h2><ol>" + "".join(f"<li><a href='{e_(s_['url'])}'>{e_(s_['title'])}</a>, {e_(s_.get('publisher', ''))}</li>" for s_ in p.get("sources", [])) + "</ol>")
+    return "\n".join(b)
 
 def main():
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
+    good_path = ROOT / "data" / "good.json"
+    if good_path.exists():
+        g = json.loads(good_path.read_text(encoding="utf-8"))
+        ids = {e["id"] for e in events}
+        events += [e for e in (g if isinstance(g, list) else g.get("events", [])) if e["id"] not in ids]
+    people_path = ROOT / "data" / "people.json"
+    people = json.loads(people_path.read_text(encoding="utf-8")).get("people", []) if people_path.exists() else []
+    base = site_url()
+    index_path = ROOT / "index.html"
+    template = index_path.read_text(encoding="utf-8")
+    # Home page preview tags.
+    home_desc = "A free public 3D globe of documented atrocities, war crimes, covert programs and the good governments did, with every claim linked to its source."
+    template = re.sub(r"<!-- seo:start -->.*?<!-- seo:end -->", "<!-- seo:start -->\n" + seo_head(base, "Our Atrocities: a documented world map", home_desc, "", f"{base}assets/og/site.jpg", "website",
+                      {"@context": "https://schema.org", "@type": "WebSite", "name": "Our Atrocities", "url": base}) + "\n<!-- seo:end -->", template, count=1, flags=re.S)
+    index_path.write_text(template, encoding="utf-8")
     OUT.mkdir(exist_ok=True)
+    by_id = {e["id"]: e for e in events}
     for ev in events:
-        (OUT / f"{ev['id']}.html").write_text(event_page(ev), encoding="utf-8")
+        body, desc = event_page(ev)
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": ev["title"], "description": desc,
+              "dateModified": ev.get("last_checked"), "about": {"@type": "Event", "name": ev["title"], "startDate": str(ev["date"].get("start")),
+              "location": {"@type": "Place", "name": ev["location"].get("name")}}, "image": og_image(base, ev["id"])}
+        (OUT / f"{ev['id']}.html").write_text(clone(template, base, ev["title"], desc, f"events/{ev['id']}.html", og_image(base, ev["id"]),
+                                                   {"event": ev["id"]}, body, ld), encoding="utf-8")
+    pdir = ROOT / "people"; pdir.mkdir(exist_ok=True)
+    for p in people:
+        desc = describe(p.get("summary") or (p.get("story") or [p["name"]])[0])
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["name"], "description": desc, "about": {"@type": "Person", "name": p["name"]}, "image": og_image(base, p["id"])}
+        (pdir / f"{p['id']}.html").write_text(clone(template, base, p["name"] + " — personal story", desc, f"people/{p['id']}.html", og_image(base, p["id"]),
+                                                   {"person": p["id"]}, person_body(p, by_id), ld), encoding="utf-8")
     rows = "".join(f"<li><a href='{e_(ev['id'])}.html'>{e_(ev['title'])}</a> <span class='note'>{e_(ev['date']['display'])}</span></li>"
                    for ev in sorted(events, key=lambda x: str(x["date"]["start"])))
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map.", f"<h1>All events</h1><ul>{rows}</ul>", "events/index.html"), encoding="utf-8")
-    print(f"Wrote {len(events)} event pages")
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html"]
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
+    print(f"Wrote {len(events)} event pages, {len(people)} people pages and sitemap.xml")
 
 if __name__ == "__main__":
     main()

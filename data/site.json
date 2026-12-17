@@ -1,0 +1,4 @@
+{
+  "base_url": "https://joshuadeworden-warthrone.github.io/Our-Atrocities/",
+  "_note": "Change base_url to the custom domain (e.g. https://ouratrocities.org/) and run python3 scripts/build_pages.py. Also add a CNAME file with the bare domain."
+}
