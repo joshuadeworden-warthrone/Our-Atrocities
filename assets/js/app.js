@@ -575,6 +575,18 @@
       if ((e.theory.what_is_supported || []).length) h += '<div class="verdict yes"><b>What the record supports</b><ul>' + e.theory.what_is_supported.map(item).join('') + '</ul></div>';
       if ((e.theory.what_is_not_supported || []).length) h += '<div class="verdict no"><b>What the record does not support</b><ul>' + e.theory.what_is_not_supported.map(item).join('') + '</ul></div>';
     }
+    var cl = (e.claims || []).filter(function (c) { return c.claim; });
+    if (cl.length) {
+      var vClass = function (v) { v = String(v || '').toLowerCase(); return /partly/.test(v) ? 'partly' : /explained|misquoted/.test(v) ? 'explained' : 'false'; };
+      h += '<h3>Claim by claim</h3><div class="claims">' + cl.map(function (c) {
+        var ids = c.sources_for || (c.source_id ? [c.source_id] : []);
+        return '<div class="claim-card"><div class="claim-head"><b>' + esc(c.claim) + '</b>' +
+          (c.verdict ? '<span class="verdict-chip ' + vClass(c.verdict) + '">' + esc(c.verdict) + '</span>' : '') + '</div>' +
+          (c.believers_say ? '<p><span class="claim-label">What believers say</span>' + esc(c.believers_say) + '</p>' : '') +
+          (c.evidence ? '<p><span class="claim-label">What the evidence shows</span>' + esc(c.evidence) + ids.map(function (id) { return sourceRef(e, id); }).join('') + '</p>' : '') +
+          '</div>';
+      }).join('') + '</div>';
+    }
     var dc = (e.declassified || []).filter(function (d) { return d.what; });
     if (dc.length) {
       h += '<h3>How it came to light</h3><ol class="key-dates">' + dc.map(function (d) {
@@ -774,7 +786,7 @@
     ['Disproven theories', function (e) { return e.evidence_strength === 'disproven'; }]
   ];
   // Featured cases, in the order Joshua listed them. Matched on id or title so new entries slot in by name.
-  var FEATURED = [[/mkultra/i], [/tuskegee/i], [/prism/i, /nsa-mass/i], [/cointelpro/i], [/watergate/i], [/tobacco/i], [/northwoods/i], [/tonkin/i], [/paperclip/i], [/nayirah/i]];
+  var FEATURED = [[/mkultra/i], [/tuskegee/i], [/prism/i, /nsa-mass/i], [/cointelpro/i], [/watergate/i], [/tobacco/i], [/northwoods/i], [/tonkin/i], [/paperclip/i], [/nayirah/i], [/moon-landing/i], [/rothschild/i]];
   function featuredList(pool) {
     var out = [];
     FEATURED.forEach(function (slot) {
