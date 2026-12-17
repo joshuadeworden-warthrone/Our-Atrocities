@@ -15669,6 +15669,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from ICC and current-events research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (NPR via KPBS) and s2 (Bloomberg Government): all figures and quotes confirmed. Fixed: the 70% comparison is to Biden's first year; 'highest since record-keeping began' reworded to the record the source gives; critics' position limited to weakened oversight."
       }
     ],
     "id": "ice-detention-deaths-2025",
@@ -15709,9 +15713,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "As immigration detention grew to about 60,000 people, more than 70% above early 2021 levels, deaths in custody rose to the highest level since record-keeping began in 2004.",
+      "what_happened": "As immigration detention grew to about 60,000 people, more than 70% above the first year of the Biden administration, deaths in custody reached a record: 29 in fiscal year 2026 by mid-April, already above the 2004 toll of 28.",
       "who_was_affected": "Detained immigrants and asylum seekers and their families.",
-      "what_the_records_show": "ICE death notices and government data compiled by NPR. An El Paso County medical examiner ruled the death of Geraldo Lunas Campos at Camp East Montana a homicide; the FBI is investigating. ICE issued the required 48-hour interim death notice in only 15 of 49 deaths since January 2025, according to two U.S. senators.",
+      "what_the_records_show": "Government data compiled by NPR; a later Bloomberg Government report counted 37 deaths since fall 2025, the deadliest fiscal year on record. An El Paso County medical examiner ruled the death of Geraldo Lunas Campos at Camp East Montana a homicide; the FBI is investigating. ICE issued the required 48-hour interim death notice in only 15 of 49 deaths since January 2025, according to two U.S. senators.",
       "what_those_responsible_said": [
         {
           "date": "2026-04",
@@ -15735,7 +15739,7 @@
               "source_id": "s1"
             },
             {
-              "view": "Critics and oversight officials say weakened oversight and medical neglect are driving deaths.",
+              "view": "Former agency officials link the rise to weaker oversight after watchdog offices were gutted in 2025.",
               "source_id": "s2"
             }
           ]
@@ -15750,7 +15754,8 @@
         "publisher": "NPR via KPBS",
         "url": "https://www.kpbs.org/news/national/2026/04/17/deaths-of-migrants-in-ice-custody-hit-record-high-under-trump",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -15759,7 +15764,8 @@
         "publisher": "Bloomberg Government",
         "url": "https://news.bgov.com/immigration/immigrant-deaths-in-ice-custody-nearly-double-as-oversight-wanes",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -15774,8 +15780,10 @@
       ]
     },
     "review_notes": [
-      "Update to the full FY2026 total (ended Sept 30, 2026) and cite ICE's detainee death reporting page as Tier 1. Map pin is a placeholder at El Paso."
-    ]
+      "Needs Tier 1: ICE's detainee death reporting page; update to the full FY2026 total (ended Sept 30, 2026).",
+      "'Medical neglect' as a cause was cut until sourced."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
