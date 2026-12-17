@@ -10931,6 +10931,46 @@
         "archived_url": "",
         "checked": "2026-12-16",
         "link_status": "used only to find primary sources; replace before publishing"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Neil Armstrong's remarks at the White House, Apollo 11 25th anniversary (July 20, 1994), video",
+        "publisher": "YouTube (link from Joshua's research doc)",
+        "url": "https://www.youtube.com/watch?v=AA6Z0R9AVK0",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Neil Armstrong interview with Ed Bradley, 60 Minutes (2005), video",
+        "publisher": "YouTube (link from Joshua's research doc)",
+        "url": "https://www.youtube.com/watch?v=wcvNqrTrLwU",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "Apollo 16 'C' rock explained, video",
+        "publisher": "YouTube (link from Joshua's research doc)",
+        "url": "https://www.youtube.com/watch?v=QZm2fpaZAH8",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "How do we know we went to the Moon?",
+        "publisher": "Institute of Physics",
+        "url": "https://www.iop.org/explore-physics/moon/how-do-we-know-we-went-to-the-moon",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
       }
     ],
     "related": [],
@@ -10939,6 +10979,10 @@
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Added five claim cards from Joshua's research doc"
       }
     ],
     "theory": {
@@ -11042,7 +11086,8 @@
       "Kaysing (1976) and the 2001 Fox special need their own sources; the RMG page gives context only.",
       "Confirm the 5-10% polling figure (Gallup 1999; YouGov 2019) and the 600 million TV audience.",
       "Featured entry at Joshua's request (Dec 17 2026). Evidence label unchanged: evidence still refutes the claim.",
-      "Archive every source link on web.archive.org before publishing."
+      "Archive every source link on web.archive.org before publishing.",
+      "Dec 17: five claim cards added from Joshua's research doc (Armstrong 1994 and 2005 quotes, erased tapes, film heat, 'C' rock). Their sources are YouTube links from the doc; replace with official transcripts (CBS, NASA, the 2009 NASA tape report) before publishing."
     ],
     "claims": [
       {
@@ -11127,6 +11172,52 @@
         "sources_for": [
           "s3",
           "s4"
+        ]
+      },
+      {
+        "claim": "Armstrong hinted at a cover-up when he spoke of 'truth's protective layers'.",
+        "believers_say": "At the White House in 1994, Armstrong told students there are breakthroughs for 'those who can remove one of truth's protective layers', read as a coded confession.",
+        "evidence": "In the full speech Armstrong was urging young people to make scientific discoveries. He went straight on to say there are places to go beyond belief and that those challenges are theirs, in many fields, not least space. Nothing in the speech refers to the landings being staged.",
+        "verdict": "Misquoted",
+        "sources_for": [
+          "s9"
+        ]
+      },
+      {
+        "claim": "Armstrong admitted the landing was 'a bit of a sham'.",
+        "believers_say": "Headlines and hoax videos say Armstrong called the mission 'a sham' in a 2005 TV interview.",
+        "evidence": "In the 2005 60 Minutes interview Armstrong used the phrase about the confident thumbs-up he gave cameras before launch, because the crew expected technical problems to delay liftoff. He was not talking about the landing.",
+        "verdict": "Misquoted",
+        "sources_for": [
+          "s10"
+        ]
+      },
+      {
+        "claim": "NASA erased the original Apollo 11 tapes to hide tampering.",
+        "believers_say": "The original high-quality slow-scan TV tapes of the moonwalk are missing, so the evidence was destroyed.",
+        "evidence": "The original slow-scan tapes were among many data tapes NASA wiped and reused during a tape shortage in the 1970s and 1980s. The moonwalk had already been converted and broadcast live worldwide, and copies of the broadcast survive; NASA released restored footage in 2009.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "The camera film would have melted in the lunar heat.",
+        "believers_say": "Surface temperatures of up to 250°F (121°C) and radiation would have ruined ordinary film in the Hasselblad cameras.",
+        "evidence": "The cameras had silver-coated bodies to reflect heat, the film used a thin, durable polyester (Estar) base, and the landings were timed for lunar morning so the Sun was low and the surface had not reached peak temperature. The astronauts were outside for hours, not days.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3",
+          "s12"
+        ]
+      },
+      {
+        "claim": "A rock in an Apollo 16 photo has a letter 'C' on it, so it was a studio prop.",
+        "believers_say": "One print shows a rock marked with a neat 'C', like a labeled prop.",
+        "evidence": "The 'C' does not appear on NASA's original film or on earlier prints. It was a stray hair or fiber on a later copy.",
+        "verdict": "False",
+        "sources_for": [
+          "s11"
         ]
       }
     ]
@@ -11269,6 +11360,16 @@
         "archived_url": "",
         "checked": "2026-12-16",
         "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Federal report responds to Internet's 9/11 theories (Sept 2006)",
+        "publisher": "Government Executive",
+        "url": "https://www.govexec.com/federal-news/2006/09/federal-report-responds-to-internets-911-theories/22652/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
       }
     ],
     "related": [
@@ -11280,6 +11381,10 @@
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Added five claim cards from Joshua's notes; label kept disproven"
       }
     ],
     "theory": {
@@ -11380,7 +11485,8 @@
       "Dancing Israelis: review the FBI case files released through FOIA (FBI Vault / archive copies) before publishing; the entry currently relies on ABC News (2002) and The Forward (2002).",
       "Replace s8 (Tier 3) with the 9/11 Commission's put-options footnote (Chapter 5, note 130).",
       "Larry Silverstein 'pull it' and BBC early-report claims need sources (Silverstein's 2005 statement; BBC editors' 2007 blog).",
-      "Archive every source link on web.archive.org before publishing."
+      "Archive every source link on web.archive.org before publishing.",
+      "Dec 17: five claim cards added from Joshua's notes (jet fuel, South Tower molten flow, squibs, 2009 nano-thermite paper, PNAC). Need sources: NIST FAQ on molten aluminum and squibs, the PNAC report itself, and a source on the Bentham journal editor's resignation. Joshua asked to move the entry out of 'disproven'; kept, because every investigation refutes the core claim (see thread). The documented failures stay in nine-eleven-unresolved-questions."
     ],
     "claims": [
       {
@@ -11457,6 +11563,52 @@
         "sources_for": [
           "s1"
         ]
+      },
+      {
+        "claim": "Jet fuel can't melt steel beams.",
+        "believers_say": "Burning jet fuel reaches about 800 to 1,000°C (1,500 to 1,800°F), but structural steel melts at about 1,500°C (2,750°F), so fire could not have brought the towers down.",
+        "evidence": "Steel does not need to melt to fail. It loses about half its strength at around 600°C (1,100°F). NIST found that the plane impacts stripped fireproofing from the steel, and the fires (mostly office contents, not just jet fuel) heated the floor trusses until they sagged and pulled the outer columns inward until they buckled.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3",
+          "s9"
+        ]
+      },
+      {
+        "claim": "Orange molten metal poured from the South Tower, and molten metal was found in the rubble, so thermite was used.",
+        "believers_say": "Video shows glowing orange liquid pouring from the South Tower before it fell, and workers reported molten metal in the debris pile for weeks.",
+        "evidence": "NIST concluded the flow from the South Tower was most likely molten aluminum from the plane, mixed with burning debris, which glows orange at these temperatures. Hot spots in the rubble are expected in a huge, smoldering, oxygen-starved debris pile. No investigation found thermite or cut columns.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3",
+          "s9"
+        ]
+      },
+      {
+        "claim": "Puffs of debris shot out of windows below the collapse, like demolition charges ('squibs').",
+        "believers_say": "Video shows jets of dust bursting from windows many floors below the falling top section, just like cutter charges.",
+        "evidence": "Engineers explain that the falling floors acted like a piston, forcing air and pulverized concrete out through shafts and weak windows ahead of the collapse. Demolition charges go off before a building starts to fall, not during the fall, and leave cut columns, which investigators did not find.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3",
+          "s9"
+        ]
+      },
+      {
+        "claim": "A 2009 study found unreacted nano-thermite in the World Trade Center dust.",
+        "believers_say": "Niels Harrit, Steven Jones and others reported red-gray chips of military-grade 'nano-thermite' in Ground Zero dust in The Open Chemical Physics Journal.",
+        "evidence": "The paper appeared in a pay-to-publish journal whose editor resigned over it. The dust samples had no verified chain of custody, and the chips' iron oxide and aluminum match the primer paint used on the towers' steel. No independent lab has reproduced the finding, and NIST found no blast damage or severed columns.",
+        "verdict": "Not supported",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "A think tank wanted 'a new Pearl Harbor' a year before 9/11.",
+        "believers_say": "A September 2000 report by the Project for the New American Century said military transformation would be slow without 'some catastrophic and catalyzing event, like a new Pearl Harbor', which shows motive.",
+        "evidence": "The quote is real. The report, Rebuilding America's Defenses, argued for higher defense spending and said change would be slow without such an event. It is a public policy paper; no investigation has found it linked to planning the attacks. Motive is not evidence that someone carried out an act.",
+        "verdict": "Partly true, overstated",
+        "sources_for": []
       }
     ]
   },
@@ -20596,6 +20748,2041 @@
       "Add a sourced death-toll range (for example Hochschild, King Leopold's Ghost, 1998, and Jan Vansina or Guy Vanthemsche for the critique); the 10 million figure is not yet sourced.",
       "Add the Belgian parliament's special commission on the colonial past (2020–2022).",
       "Responsible party 'Congo Free State' is a new value; confirm with the filter list, or list Belgium as well since the King was Belgium's head of state."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "nine-eleven-inside-job",
+      "nine-eleven-unresolved-questions",
+      "afghanistan-war"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "september-11-attacks",
+    "title": "September 11 attacks",
+    "location": {
+      "name": "World Trade Center, New York City; the Pentagon; Shanksville, Pennsylvania",
+      "country": "United States",
+      "lat": 40.7127,
+      "lng": -74.011,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2001-09-11",
+      "end": "2001-09-11",
+      "display": "September 11, 2001"
+    },
+    "responsible": [
+      {
+        "party": "al-Qaeda",
+        "unit": "19 hijackers directed by Osama bin Laden and Khalid Sheikh Mohammed, per the 9/11 Commission"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 2977,
+        "high": 2977,
+        "note": "2,977 victims, not counting the 19 hijackers"
+      },
+      "affected": null,
+      "notes": "Thousands more were injured; many responders later died of illnesses linked to the World Trade Center site."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On the morning of September 11, 2001, 19 al-Qaeda members hijacked four passenger planes. Two were flown into the Twin Towers of the World Trade Center in New York, which collapsed; one hit the Pentagon in Arlington, Virginia; the fourth crashed in a field near Shanksville, Pennsylvania, after passengers fought the hijackers.",
+      "who_was_affected": "2,977 people were killed: passengers and crew, office workers, and more than 400 firefighters, police officers and other first responders. People from more than 90 countries died.",
+      "what_the_records_show": "The National Commission on Terrorist Attacks Upon the United States (the 9/11 Commission) published its final report in July 2004, tracing the plot to al-Qaeda leaders in Afghanistan. Khalid Sheikh Mohammed and others were charged before a U.S. military commission at Guantanamo Bay with offenses including attacking civilians and murder in violation of the law of war. Plea deals agreed in 2024 were withdrawn by the Defense Secretary, and in July 2025 a federal appeals court upheld that withdrawal, so the case continues.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Is it a war crime or a crime of terrorism?",
+          "positions": [
+            {
+              "view": "U.S. military commission charges treat the attacks as violations of the law of war (attacking civilians, murder in violation of the law of war).",
+              "source_id": "s1"
+            },
+            {
+              "view": "Many legal scholars and the UN Security Council describe them as terrorist attacks; whether an armed conflict existed on September 11 is debated.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The 9/11 Commission Report (2004)",
+        "publisher": "National Commission on Terrorist Attacks Upon the United States",
+        "url": "https://www.9-11commission.gov/report/911Report.pdf",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Guantánamo plea deals for accused 9/11 plotters are canceled by federal appeals court (July 11, 2025)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2025/07/11/nx-s1-5464835/guantanamo-gitmo-9-11-plea-deal-ruling",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs the military commission charge sheet (Tier 1) for the law-of-war charges.",
+      "Responsibility statement by bin Laden (2004 video) could go under 'What those responsible said' once sourced.",
+      "Non-state perpetrator: same open policy question as October 7 and ISIS entries."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "cia-assassination-plots"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "indonesia-mass-killings-1965",
+    "title": "Indonesian mass killings of 1965 to 1966",
+    "location": {
+      "name": "Java, Bali and Sumatra, Indonesia",
+      "country": "Indonesia",
+      "lat": -7.25,
+      "lng": 110.4,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1965-10",
+      "end": "1966-07",
+      "display": "October 1965 to mid-1966 (detentions for years after)"
+    },
+    "responsible": [
+      {
+        "party": "Indonesia",
+        "unit": "Army under Suharto, with civilian militias and religious youth groups"
+      },
+      {
+        "party": "United States",
+        "unit": "Supporting: embassy knew of the killings and gave the army lists of Communist Party members, per declassified cables"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 500000,
+        "high": 1000000,
+        "note": "Common scholarly range; some estimates are higher"
+      },
+      "affected": null,
+      "notes": "Hundreds of thousands more were held without trial, some until 1979."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After a failed coup attempt on September 30, 1965 that the army blamed on the Communist Party of Indonesia (PKI), the army under General Suharto and allied militias killed suspected communists across Java, Bali, Sumatra and other islands. Suharto took power and ruled until 1998.",
+      "who_was_affected": "Members and suspected supporters of the PKI, ethnic Chinese Indonesians, labor and peasant organizers, and their families.",
+      "what_the_records_show": "U.S. embassy cables declassified in 2017 show that American officials followed the killings closely and supported the army. Indonesia's National Human Rights Commission (Komnas HAM) found in 2012 that the events were gross human rights violations. In January 2023 President Joko Widodo acknowledged the 1965 to 1966 killings among 12 past gross human rights violations.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many people were killed?",
+          "positions": [
+            {
+              "view": "Most historians give 500,000 to 1,000,000.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Indonesian officials long used much lower numbers; some researchers estimate higher.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Indonesia: Mass Murder 1965, U.S. Embassy files (briefing book, Oct 17, 2017)",
+        "publisher": "National Security Archive",
+        "url": "https://nsarchive.gwu.edu/briefing-book/indonesia/2017-10-17/indonesia-mass-murder-1965-us-embassy-files",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Assessing Risks of Genocide and Politicide (Barbara Harff, Peace and Conflict 2005, Table 8.1)",
+        "publisher": "Genocide Watch (copy)",
+        "url": "http://www.genocide-watch.com/images/AboutGen_Assessing_Risks_of_Genocide_and_Politicide.pdf",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Add Komnas HAM 2012 report and the January 11, 2023 presidential statement as sources.",
+      "'Lists of names' claim (Kadane 1990, Martens) needs its own source."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "armenian-genocide",
+      "assyrian-greek-genocides"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "hamidian-massacres",
+    "title": "Hamidian massacres",
+    "location": {
+      "name": "Eastern Anatolia (Ottoman Empire)",
+      "country": "Turkey",
+      "lat": 38.0,
+      "lng": 40.2,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1894",
+      "end": "1896",
+      "display": "1894 to 1896"
+    },
+    "responsible": [
+      {
+        "party": "Ottoman Empire",
+        "unit": "Government of Sultan Abdul Hamid II, army units and Kurdish Hamidiye irregular cavalry"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 100000,
+        "high": 300000,
+        "note": "Estimates vary widely; both ends need named sources"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Beginning with the crushing of a revolt in Sasun in 1894 and spreading across the eastern provinces in 1895 and 1896, Ottoman troops, Kurdish Hamidiye cavalry and mobs killed Armenians in towns and villages. In August 1896, after Armenian revolutionaries seized the Ottoman Bank in Constantinople, mobs killed thousands of Armenians in the capital.",
+      "who_was_affected": "Armenians across the eastern provinces and in Constantinople; Assyrians in some areas.",
+      "what_the_records_show": "European consuls and missionaries reported the killings at the time. Britain, France and Russia pressed the Sultan for reforms in 1895.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Death toll",
+          "positions": [
+            {
+              "view": "Estimates run from about 100,000 to 300,000.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Hamidian massacres",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Hamidian-massacres",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs Tier 1 (consular reports, British Blue Books) and Tier 2 scholarship (e.g. Suny, Deringil)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "bengal-famine-1943"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "partition-of-india-violence",
+    "title": "Partition of India violence",
+    "location": {
+      "name": "Punjab and Bengal, British India",
+      "country": "India; Pakistan; Bangladesh",
+      "lat": 31.3,
+      "lng": 74.6,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1946-08",
+      "end": "1948",
+      "display": "August 1946 (Calcutta) to early 1948; peak August to October 1947"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Hindu, Muslim and Sikh militias and mobs; some princely state forces; British authorities criticized for the speed of withdrawal"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 200000,
+        "high": 2000000,
+        "note": "Estimates range from about 200,000 to 2 million"
+      },
+      "affected": {
+        "low": 10000000,
+        "high": 20000000,
+        "note": "People displaced across the new borders"
+      },
+      "notes": "Tens of thousands of women were abducted."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "As British rule ended and India and Pakistan were divided in August 1947, sectarian violence in Punjab and Bengal killed huge numbers of people. Trains of refugees were attacked, villages destroyed, and women abducted and assaulted. Some 10 to 20 million people crossed the new borders.",
+      "who_was_affected": "Muslims fleeing to Pakistan and Hindus and Sikhs fleeing to India, especially in Punjab.",
+      "what_the_records_show": "India and Pakistan ran a joint program from December 1947 to recover abducted women. Official death figures were never compiled.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Death toll",
+          "positions": [
+            {
+              "view": "Estimates range from 200,000 to 2 million.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Responsibility",
+          "positions": [
+            {
+              "view": "Historians debate how far British decisions, political leaders and local organizations caused or failed to stop the violence.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Partition of India",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Partition-of-India",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Non-state violence: check against evidence standard 1.2.",
+      "Needs Tier 2 history (e.g. Yasmin Khan, The Great Partition, Yale UP) for both ends of the death range."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "asiatic-vespers",
+    "title": "Asiatic Vespers",
+    "location": {
+      "name": "Ephesus and other cities of Roman Asia (western Anatolia)",
+      "country": "Turkey",
+      "lat": 37.94,
+      "lng": 27.34,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "-0088",
+      "end": "-0088",
+      "display": "88 BCE"
+    },
+    "responsible": [
+      {
+        "party": "Kingdom of Pontus",
+        "unit": "King Mithridates VI, by secret order to the cities of Asia"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 80000,
+        "high": 150000,
+        "note": "Ancient writers: 80,000 (Valerius Maximus, Memnon) to 150,000 (Plutarch)"
+      },
+      "affected": null,
+      "notes": "Ancient numbers cannot be checked and may be exaggerated."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "During his war with Rome, Mithridates VI of Pontus secretly ordered the cities of the Roman province of Asia to kill every Roman and Italian, including women, children and freed slaves, on a set day. Local people carried out the killings; Appian describes people dragged from temples where they had sought refuge.",
+      "who_was_affected": "Roman and Italian settlers and traders in Asia Minor and their households.",
+      "what_the_records_show": "The main accounts are ancient histories written long after: Appian's Mithridatic Wars and Plutarch's Life of Sulla. No other records survive.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Plutarch gives 150,000; other ancient writers give 80,000.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Modern historians treat these figures as unreliable.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Mithridates VI Eupator",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Mithridates-VI-Eupator",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Add Appian (Mithridatic Wars 22-23) and Plutarch (Sulla 24) as Tier 1 ancient sources, with a translation link.",
+      "Pre-modern: shows only when the timeline is moved back.",
+      "Party 'Kingdom of Pontus' is new."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "japan-war-crimes-asia",
+      "world-war-ii"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "manila-massacre-1945",
+    "title": "Manila massacre",
+    "location": {
+      "name": "Manila, Philippines",
+      "country": "Philippines",
+      "lat": 14.59,
+      "lng": 120.975,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1945-02-03",
+      "end": "1945-03-03",
+      "display": "February 3 to March 3, 1945"
+    },
+    "responsible": [
+      {
+        "party": "Japan",
+        "unit": "Imperial Japanese Navy and Army troops defending Manila under Rear Admiral Sanji Iwabuchi"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 100000,
+        "high": 100000,
+        "note": "About 100,000 Filipino civilians died in the Battle of Manila, from Japanese killings and from American and Japanese shelling"
+      },
+      "affected": null,
+      "notes": "Much of the city was destroyed."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "During the month-long battle to retake Manila from Japan, Japanese troops killed large numbers of civilians in the city: in homes, churches, hospitals and schools, with mass rapes and burnings. American artillery and the fighting also killed many civilians.",
+      "who_was_affected": "Filipino civilians and foreign residents of Manila.",
+      "what_the_records_show": "The U.S. military commission that tried General Tomoyuki Yamashita in late 1945 heard extensive testimony on the Manila killings and sentenced him to death; he was hanged in February 1946. The U.S. Supreme Court upheld the trial (In re Yamashita, 1946).",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who caused the deaths?",
+          "positions": [
+            {
+              "view": "Japanese troops carried out deliberate massacres.",
+              "source_id": "s1"
+            },
+            {
+              "view": "A share of the roughly 100,000 deaths came from American artillery; the split is not known.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Battle of Manila",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Battle-of-Manila-1945",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "In re Yamashita, 327 U.S. 1 (1946)",
+        "publisher": "Justia (U.S. Supreme Court)",
+        "url": "https://supreme.justia.com/cases/federal/us/327/1/",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "The doc said all 100,000 were killed by Japanese forces; records show a mix with U.S. shelling, so the text says so.",
+      "Yamashita trial: debate about command responsibility could go in disputed."
+    ],
+    "parent": "japan-war-crimes-asia"
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "st-bartholomews-day-massacre",
+    "title": "St. Bartholomew's Day massacre",
+    "location": {
+      "name": "Paris and other French cities",
+      "country": "France",
+      "lat": 48.86,
+      "lng": 2.34,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1572-08-24",
+      "end": "1572-10",
+      "display": "August 24, 1572, spreading to other cities into October"
+    },
+    "responsible": [
+      {
+        "party": "France",
+        "unit": "Royal court of Charles IX and Catherine de' Medici ordered the killing of Huguenot leaders; Paris militia and Catholic mobs"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 5000,
+        "high": 30000,
+        "note": "About 2,000 to 3,000 in Paris; total in France 5,000 to 30,000"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Days after the wedding of the Protestant Henry of Navarre to the king's sister, the royal court ordered the killing of Huguenot (French Protestant) leaders gathered in Paris, starting with Admiral Gaspard de Coligny on August 24, 1572. Catholic mobs and militia then killed Protestants across the city, and killings spread to Lyon, Rouen, Toulouse, Bordeaux and other towns.",
+      "who_was_affected": "French Protestants (Huguenots), from nobles to artisans.",
+      "what_the_records_show": "Charles IX told the Parlement of Paris that he had ordered the killings to stop a Huguenot plot. Pope Gregory XIII celebrated the news with a Te Deum and a commemorative medal.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was it planned in advance?",
+          "positions": [
+            {
+              "view": "Most historians think the court ordered a targeted strike on leaders that then spread out of control.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Massacre of Saint Bartholomew's Day",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Massacre-of-Saint-Bartholomews-Day",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs Tier 2 history (e.g. Holt, The French Wars of Religion, Cambridge UP).",
+      "Party 'France' is shared with modern France; consider 'Kingdom of France'."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "yangzhou-massacre",
+      "sichuan-massacres",
+      "mongol-conquests"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "qing-conquest-of-ming",
+    "title": "Qing conquest of the Ming",
+    "location": {
+      "name": "China",
+      "country": "China",
+      "lat": 34.3,
+      "lng": 113.0,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1618",
+      "end": "1683",
+      "display": "1618 to 1683"
+    },
+    "responsible": [
+      {
+        "party": "Qing dynasty",
+        "unit": "Manchu armies and allied Han Chinese forces"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Population figures fell by tens of millions, but war, famine, epidemics and collapsed tax registers all play a part; a death toll cannot be read off them."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "The Manchu state in the northeast, which took the dynasty name Qing in 1636, fought the Ming dynasty for decades. After rebels under Li Zicheng took Beijing in 1644 and the last Ming emperor killed himself, Qing armies entered China and conquered it region by region, ending with the surrender of the Zheng regime on Taiwan in 1683.",
+      "who_was_affected": "Chinese civilians in cities that resisted, such as Yangzhou and Jiangyin in 1645; men forced to adopt the Manchu queue hairstyle on pain of death.",
+      "what_the_records_show": "Records include Qing and Ming court documents and eyewitness accounts such as Wang Xiuchu's account of Yangzhou.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Popular lists give about 25 million; historians caution that recorded population fell for many reasons, not only killing.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Qing dynasty",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Qing-dynasty",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "The 25 million figure in the doc comes from non-citable lists; left out until a Tier 2 source gives one.",
+      "Pre-modern: shows only when the timeline is moved back.",
+      "New party 'Qing dynasty'."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "qing-conquest-of-ming"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "yangzhou-massacre",
+    "title": "Yangzhou massacre",
+    "location": {
+      "name": "Yangzhou, Jiangsu, China",
+      "country": "China",
+      "lat": 32.39,
+      "lng": 119.41,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1645-05-20",
+      "end": "1645-05-29",
+      "display": "May 1645 (ten days)"
+    },
+    "responsible": [
+      {
+        "party": "Qing dynasty",
+        "unit": "Army of Prince Dodo, after the city refused to surrender"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 800000,
+        "note": "800,000 is the figure in Wang Xiuchu's eyewitness account; historians consider it far too high"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After the Ming commander Shi Kefa refused to surrender Yangzhou, Qing forces took the city and killed its inhabitants over about ten days.",
+      "who_was_affected": "Residents of Yangzhou and refugees sheltering there.",
+      "what_the_records_show": "The main record is A Record of Ten Days in Yangzhou by survivor Wang Xiuchu, which was banned under the Qing and spread again in the late 1800s.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Death toll",
+          "positions": [
+            {
+              "view": "Wang Xiuchu wrote that more than 800,000 bodies were cremated.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Modern historians think the city could not have held that many people.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Yangzhou",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/place/Yangzhou",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs Tier 2 (e.g. Struve, Voices from the Ming-Qing Cataclysm, Yale UP) for the account and a modern estimate.",
+      "Pre-modern."
+    ],
+    "parent": "qing-conquest-of-ming"
+  },
+  {
+    "status": "review",
+    "related": [
+      "qing-conquest-of-ming"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "sichuan-massacres",
+    "title": "Sichuan massacres of Zhang Xianzhong",
+    "location": {
+      "name": "Sichuan, China",
+      "country": "China",
+      "lat": 30.66,
+      "lng": 104.07,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1644",
+      "end": "1646",
+      "display": "1644 to 1646"
+    },
+    "responsible": [
+      {
+        "party": "Great Western Kingdom (Zhang Xianzhong)",
+        "unit": "Rebel regime that ruled Sichuan from Chengdu"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Sichuan lost most of its recorded population in these decades. Killings by Zhang's regime, Ming and Qing armies, famine, plague and tigers all appear in the sources; the share from Zhang's massacres is unknown. Popular lists give up to 1 million."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "The rebel leader Zhang Xianzhong took Sichuan in 1644 and set up the Great Western Kingdom in Chengdu. Ming-era and Qing accounts describe mass killings of officials, scholars, soldiers and ordinary people until Zhang was killed by Qing forces in 1647.",
+      "who_was_affected": "People of Sichuan, especially in and around Chengdu.",
+      "what_the_records_show": "Most surviving accounts were written by his enemies and by Qing historians, who had reasons to blacken him.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How much is reliable?",
+          "positions": [
+            {
+              "view": "Qing-era histories attribute enormous killings to Zhang.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Historians note the bias of these sources and the other causes of depopulation.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Zhang Xianzhong",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Zhang-Xianzhong",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs Tier 2 history for any number.",
+      "Rebel regime: check against evidence standard 1.2.",
+      "Pre-modern."
+    ],
+    "parent": "qing-conquest-of-ming"
+  },
+  {
+    "status": "review",
+    "related": [
+      "mongol-conquests"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "timur-conquests",
+    "title": "Conquests of Timur (Tamerlane)",
+    "location": {
+      "name": "Central Asia, Persia, India, Anatolia and the Levant",
+      "country": "Uzbekistan; Iran; Iraq; India; Syria; Turkey",
+      "lat": 39.65,
+      "lng": 66.96,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1370",
+      "end": "1405",
+      "display": "1370 to 1405"
+    },
+    "responsible": [
+      {
+        "party": "Timurid Empire",
+        "unit": "Armies of Timur"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Lists often give 15 to 20 million deaths; this rests on chroniclers' numbers and has no agreed scholarly basis. Chroniclers report towers of skulls at Isfahan (1387), Delhi (1398) and Baghdad (1401)."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "From his capital at Samarkand, Timur led campaigns across Persia, the Caucasus, the Golden Horde, northern India, Syria and Anatolia. Cities that resisted were often sacked and their people massacred, as at Isfahan in 1387, Delhi in 1398 and Baghdad in 1401.",
+      "who_was_affected": "Townspeople and soldiers in conquered cities, and captives taken as slaves or craftsmen to Samarkand.",
+      "what_the_records_show": "Accounts come from court histories (Sharaf al-Din Ali Yazdi), opponents' chronicles and the Castilian envoy Ruy González de Clavijo.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Death toll",
+          "positions": [
+            {
+              "view": "Popular lists give 15 to 20 million; historians treat chronicle numbers as unreliable.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Timur",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Timur",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "No death range until a Tier 2 source gives one.",
+      "Pre-modern.",
+      "New party 'Timurid Empire'."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "thirty-years-war",
+    "title": "Thirty Years' War",
+    "location": {
+      "name": "Holy Roman Empire (today mostly Germany and Czechia)",
+      "country": "Germany; Czechia",
+      "lat": 52.13,
+      "lng": 11.62,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1618-05-23",
+      "end": "1648-10-24",
+      "display": "1618 to 1648"
+    },
+    "responsible": [
+      {
+        "party": "Holy Roman Empire",
+        "unit": "Imperial and Catholic League armies"
+      },
+      {
+        "party": "Sweden",
+        "unit": "Swedish armies"
+      },
+      {
+        "party": "France",
+        "unit": "French armies from 1635"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 4500000,
+        "high": 8000000,
+        "note": "Range in the doc (from list sources); needs Tier 2 confirmation"
+      },
+      "affected": null,
+      "notes": "Parts of Germany lost a third or more of their population to war, hunger and disease. About 20,000 of Magdeburg's 25,000 to 30,000 people died in the sack of May 1631."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "A conflict that began as a Protestant revolt in Bohemia in 1618 became a European war fought mostly on German soil. Armies lived off the land, looting, burning and killing civilians; the sack of Magdeburg by imperial and Catholic League troops in 1631 became its best-known atrocity. The Peace of Westphalia ended it in 1648.",
+      "who_was_affected": "Civilians across the Holy Roman Empire, through violence, famine and epidemics spread by armies.",
+      "what_the_records_show": "Records include parish registers, city chronicles and the Peace of Westphalia treaties (1648).",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Death toll",
+          "positions": [
+            {
+              "view": "Older estimates of up to 8 million are now often lowered to about 4.5 to 5 million.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Thirty Years' War",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Thirty-Years-War",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs Tier 2 (e.g. Peter H. Wilson, Europe's Tragedy, Harvard UP) for the death range and Magdeburg numbers.",
+      "Pre-1900: shows when the timeline is moved back."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "menelik-conquests",
+    "title": "Menelik II's southern conquests",
+    "location": {
+      "name": "Southern and western Ethiopia",
+      "country": "Ethiopia",
+      "lat": 7.8,
+      "lng": 39.6,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1878",
+      "end": "1904",
+      "display": "1878 to 1904"
+    },
+    "responsible": [
+      {
+        "party": "Ethiopian Empire",
+        "unit": "Armies of Menelik II (King of Shewa, emperor from 1889)"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "A figure of 5 to 6 million deaths circulates; it comes from contested estimates of population loss through war, famine (1888 to 1892) and disease. No agreed number exists."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Menelik II, first as king of Shewa and then as emperor, expanded his realm south and west, conquering Oromo, Sidama, Wolayta, Kaffa and other peoples. Conquered land was given to soldiers and settlers, and many people were enslaved or made tenant-serfs (the gabbar system).",
+      "who_was_affected": "Oromo, Wolayta, Kaffa, Sidama and other peoples of the south and west.",
+      "what_the_records_show": "European travelers' accounts and Ethiopian chronicles describe the campaigns. The Wolayta campaign (1894) and the Arsi campaign are among the best described.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How should these conquests be described?",
+          "positions": [
+            {
+              "view": "Many Oromo and southern historians describe mass killing, enslavement and land seizure.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Others present them as the unification of Ethiopia; the subject is politically divisive in Ethiopia today.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Menelik II",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Menelik-II",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs Tier 2 scholarship from both sides of the debate before publishing.",
+      "New party 'Ethiopian Empire'."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "mughal-maratha-wars",
+    "title": "Mughal–Maratha wars in the Deccan",
+    "location": {
+      "name": "Deccan plateau, India",
+      "country": "India",
+      "lat": 18.5,
+      "lng": 75.5,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1680",
+      "end": "1707",
+      "display": "1680 to 1707"
+    },
+    "responsible": [
+      {
+        "party": "Mughal Empire",
+        "unit": "Armies of Emperor Aurangzeb"
+      },
+      {
+        "party": "Maratha Kingdom",
+        "unit": "Maratha forces"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "A figure of about 4.6 to 5 million deaths circulates, mostly from famine and plague in the war zone; it has no agreed scholarly source."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Emperor Aurangzeb moved his court to the Deccan and spent his last 27 years fighting the Maratha kingdom and the Deccan sultanates. Armies of hundreds of thousands stripped the land, and famine and plague followed.",
+      "who_was_affected": "Peasants and townspeople of the Deccan.",
+      "what_the_records_show": "Mughal court histories and European company records describe the campaigns and the famine.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Death toll",
+          "positions": [
+            {
+              "view": "The 4.6 to 5 million figure comes from a modern compiler's estimate, not from primary records.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Aurangzeb",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Aurangzeb",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs Tier 2 for any death figure; may not meet the bar for its own entry. Joshua to decide.",
+      "New parties 'Mughal Empire', 'Maratha Kingdom'."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "holodomor",
+      "kazakh-famine"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "russian-famine-1921",
+    "title": "Russian famine of 1921 to 1922",
+    "location": {
+      "name": "Volga region, Soviet Russia",
+      "country": "Russia",
+      "lat": 53.2,
+      "lng": 50.15,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1921",
+      "end": "1922",
+      "display": "1921 to 1922"
+    },
+    "responsible": [
+      {
+        "party": "Soviet Russia",
+        "unit": "Bolshevik government: forced grain requisitioning (prodrazverstka) during the Civil War"
+      }
+    ],
+    "type": {
+      "primary": "famine",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 5000000,
+        "note": "About 5 million is the most cited figure; needs a second source"
+      },
+      "affected": null,
+      "notes": "The American Relief Administration fed up to about 10 million people a day at its peak in 1922."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After years of civil war and forced grain requisitioning that left peasants without reserves, a drought in 1921 brought famine to the Volga and Ural regions. The Soviet government asked for foreign help; the American Relief Administration and other groups ran large relief operations until 1923.",
+      "who_was_affected": "Peasants of the Volga, Urals and Ukraine; many children were left orphaned.",
+      "what_the_records_show": "Soviet appeals for aid, ARA records and Soviet decrees, including the March 1921 switch from requisitioning to a tax in kind (the New Economic Policy).",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Cause",
+          "positions": [
+            {
+              "view": "Historians say requisitioning and war made the drought a mass famine.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Russian famine of 1921",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Russian-famine-of-1921",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs Tier 2 (e.g. Patenaude, The Big Show in Bololand, Stanford UP) and the ARA archive (Hoover Institution).",
+      "New party 'Soviet Russia'; or use 'Soviet Union' (formed Dec 1922)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "hiroshima-nagasaki",
+      "world-war-ii"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "wwii-area-bombing",
+    "title": "Bombing of cities in World War II",
+    "location": {
+      "name": "Tokyo, Dresden, Hamburg, London and other cities",
+      "country": "Japan; Germany; United Kingdom",
+      "lat": 35.69,
+      "lng": 139.79,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1940-09",
+      "end": "1945-08-15",
+      "display": "1940 to 1945"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Army Air Forces, including the March 9 to 10, 1945 firebombing of Tokyo"
+      },
+      {
+        "party": "United Kingdom",
+        "unit": "RAF Bomber Command area bombing of German cities"
+      },
+      {
+        "party": "Germany",
+        "unit": "Luftwaffe bombing of British and other cities (the Blitz)"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "The Tokyo raid of March 9 to 10, 1945 killed roughly 80,000 to 100,000 people. A 2010 Dresden historians' commission found up to 25,000 dead. About 37,000 died in Hamburg in 1943 and about 43,000 British civilians in the Blitz. Totals per country need sources."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "All major powers bombed cities. Germany bombed Warsaw, Rotterdam, London and Coventry. From 1942 Britain's Bomber Command, joined by U.S. air forces, bombed German cities by night to destroy whole urban areas. From March 1945 U.S. B-29s firebombed Japanese cities with incendiaries, beginning with Tokyo. The atomic bombings of Hiroshima and Nagasaki have their own entry.",
+      "who_was_affected": "Civilians in bombed cities, including large numbers of women, children and the elderly.",
+      "what_the_records_show": "Records include RAF and U.S. Army Air Forces orders and damage reports, the U.S. Strategic Bombing Survey (1945 to 1946) and city death registers. No one was tried for bombing cities; the Nuremberg and Tokyo tribunals did not charge it.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Were the raids war crimes?",
+          "positions": [
+            {
+              "view": "Critics say deliberately targeting cities violated the principle of distinction and killed civilians on purpose.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Defenders said they attacked war industry and shortened the war; no treaty then in force specifically banned aerial bombing of cities.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Strategic bombing",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/strategic-bombing",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs the U.S. Strategic Bombing Survey (Tier 1) and the Dresden commission report (2010).",
+      "Marker placed at Tokyo; consider child entries per city."
+    ],
+    "parent": "world-war-ii"
+  },
+  {
+    "status": "review",
+    "related": [
+      "holocaust",
+      "world-war-ii",
+      "gulag"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "nazi-forced-labor",
+    "title": "Nazi forced labor",
+    "location": {
+      "name": "Germany and occupied Europe",
+      "country": "Germany",
+      "lat": 51.45,
+      "lng": 7.01,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1939-09",
+      "end": "1945-05",
+      "display": "1939 to 1945"
+    },
+    "responsible": [
+      {
+        "party": "Nazi Germany",
+        "unit": "Reich labor administration (Fritz Sauckel from 1942), SS camp system, and German companies that used forced labor"
+      }
+    ],
+    "type": {
+      "primary": "enslavement-forced-labor",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 2500000,
+        "high": null,
+        "note": "The doc gives over 2.5 million deaths; needs a source"
+      },
+      "affected": {
+        "low": 12000000,
+        "high": 20000000,
+        "note": "People forced to work for Nazi Germany, by different counting methods"
+      },
+      "notes": "In 2000 to 2007 the German foundation 'Remembrance, Responsibility and Future' paid about 4.4 billion euros to about 1.66 million surviving forced laborers."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "To keep its war economy going, Nazi Germany deported millions of civilians and prisoners of war from occupied Europe to work in factories, farms and mines, and used concentration camp prisoners as slave labor for the SS and private companies. Eastern Europeans and Jews were treated worst; many were worked to death.",
+      "who_was_affected": "Civilians from Poland, the Soviet Union and other occupied countries, Soviet prisoners of war, concentration camp prisoners, and Jews in ghettos and camps.",
+      "what_the_records_show": "The Nuremberg tribunal convicted Fritz Sauckel of war crimes and crimes against humanity for the labor program, and he was hanged in 1946. Later U.S. trials convicted industrialists from Krupp and IG Farben.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many people?",
+          "positions": [
+            {
+              "view": "Counts range from about 12 to over 20 million depending on who is included.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Forced Labor",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/forced-labor-an-overview",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Confirm USHMM URL and numbers; add Nuremberg judgment on Sauckel (Tier 1) and EVZ foundation figures.",
+      "Marker at Essen (Krupp) as a symbolic site."
+    ],
+    "parent": "world-war-ii"
+  },
+  {
+    "status": "review",
+    "related": [
+      "japan-war-crimes-asia",
+      "comfort-women-system"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "romusha-forced-labor",
+    "title": "Japanese forced labor: rōmusha and the Burma Railway",
+    "location": {
+      "name": "Java, Indonesia, and the Thailand–Burma Railway",
+      "country": "Indonesia; Thailand; Myanmar",
+      "lat": 14.02,
+      "lng": 99.53,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1942",
+      "end": "1945",
+      "display": "1942 to 1945"
+    },
+    "responsible": [
+      {
+        "party": "Japan",
+        "unit": "Imperial Japanese Army and occupation administrations"
+      }
+    ],
+    "type": {
+      "primary": "enslavement-forced-labor",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "On the Thailand–Burma Railway (1942 to 1943) about 12,000 of some 60,000 Allied prisoners and an estimated 80,000 to 100,000 Asian laborers died. Numbers for rōmusha across Southeast Asia (often given as millions recruited) are contested."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In occupied Southeast Asia, Japan recruited or forced civilians, called rōmusha, to build railways, airfields and defenses. The best-known project is the Thailand–Burma Railway, built by Allied prisoners of war and Asian laborers under brutal conditions with disease, starvation and beatings.",
+      "who_was_affected": "Javanese, Malay, Tamil, Burmese and other Asian laborers; British, Australian, Dutch and American prisoners of war.",
+      "what_the_records_show": "Postwar Allied trials convicted Japanese and Korean guards and officers for crimes on the railway. Japan's 1951 San Francisco treaty and later agreements set compensation terms.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many rōmusha?",
+          "positions": [
+            {
+              "view": "Estimates of the number recruited and of deaths vary widely and are poorly documented.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Burma Railway",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Burma-Railway",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "The doc's '270,000 Javanese of 4 to 10 million' figures need Tier 2 sources before use.",
+      "Needs Tier 1 (war crimes trial records) and Tier 2 history."
+    ],
+    "parent": "japan-war-crimes-asia"
+  },
+  {
+    "status": "review",
+    "related": [
+      "atlantic-slave-trade-ouidah",
+      "congo-free-state"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "trans-saharan-indian-ocean-slave-trades",
+    "title": "Trans-Saharan, Red Sea and Indian Ocean slave trades",
+    "location": {
+      "name": "North and East Africa, Arabia and the Indian Ocean",
+      "country": "Various",
+      "lat": -6.16,
+      "lng": 39.19,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0650",
+      "end": "1900",
+      "display": "7th to early 20th century"
+    },
+    "responsible": [
+      {
+        "party": "Various",
+        "unit": "Many states and traders over 1,200 years, including North African and Middle Eastern states, the Ottoman Empire and the Omani Sultanate of Zanzibar"
+      }
+    ],
+    "type": {
+      "primary": "enslavement-forced-labor",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 11000000,
+        "high": 17000000,
+        "note": "People taken across the Sahara, Red Sea and Indian Ocean (estimates)"
+      },
+      "notes": "Mortality on Saharan crossings was high but is poorly recorded."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "For over a thousand years, enslaved Africans were taken north across the Sahara and east across the Red Sea and Indian Ocean to North Africa, the Middle East, Persia and South Asia. In the 1800s Zanzibar became a hub of the East African trade, supplying clove plantations and markets abroad. Britain forced the closure of Zanzibar's slave market in 1873.",
+      "who_was_affected": "Africans from West, Central and East Africa, including many women and children taken as domestic workers and concubines.",
+      "what_the_records_show": "Estimates rely on economic historians' reconstructions (for example Ralph Austen) because records are thin. Mauritania became the last country to abolish slavery, in 1981, and made it a crime in 2007.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Scale",
+          "positions": [
+            {
+              "view": "Estimates of 11 to 17 million people over twelve centuries are reconstructions with wide uncertainty.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Slavery: the Islamic world and the Indian Ocean",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/slavery-sociology",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs Tier 2 (Austen; Lovejoy, Transformations in Slavery, Cambridge UP) for the range.",
+      "Party 'Various' is new; consider splitting by era.",
+      "Marker at Zanzibar slave market."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "deir-yassin-massacre",
+      "kafr-qasim-massacre",
+      "nakba-1948"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "qibya-massacre",
+    "title": "Qibya massacre",
+    "location": {
+      "name": "Qibya, West Bank (then Jordanian-ruled)",
+      "country": "Palestine",
+      "lat": 31.98,
+      "lng": 35.01,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1953-10-14",
+      "end": "1953-10-15",
+      "display": "Night of October 14 to 15, 1953"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Unit 101 and paratroopers commanded by Ariel Sharon"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 69,
+        "high": 69,
+        "note": "69 villagers, about two-thirds of them women and children"
+      },
+      "affected": null,
+      "notes": "About 45 houses were blown up."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After a grenade attack killed an Israeli woman and her two children in Yehud, Israeli forces crossed into the Jordanian-held West Bank and attacked the village of Qibya at night, blowing up houses with people inside.",
+      "who_was_affected": "Palestinian villagers of Qibya.",
+      "what_the_records_show": "The UN Security Council in Resolution 101 (November 24, 1953) expressed 'the strongest censure' of the action. Prime Minister David Ben-Gurion said in a radio address that the attack had been carried out by angry Israeli border settlers, which was false.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Did the attackers know people were in the houses?",
+          "positions": [
+            {
+              "view": "Sharon later wrote that he believed the houses were empty.",
+              "source_id": "s1"
+            },
+            {
+              "view": "UN observers and survivors reported people were trapped and killed inside.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Security Council Resolution 101 (1953)",
+        "publisher": "United Nations",
+        "url": "https://undocs.org/S/RES/101(1953)",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Quote the resolution text exactly once the source is opened.",
+      "Ben-Gurion's October 19, 1953 statement needs its own source."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "qibya-massacre",
+      "nakba-1948"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "kafr-qasim-massacre",
+    "title": "Kafr Qasim massacre",
+    "location": {
+      "name": "Kafr Qasim, Israel",
+      "country": "Israel",
+      "lat": 32.11,
+      "lng": 34.98,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1956-10-29",
+      "end": "1956-10-29",
+      "display": "October 29, 1956"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israeli Border Police unit enforcing a curfew"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 48,
+        "high": 49,
+        "note": "48 or 49 Arab citizens of Israel, including children (49 counts an unborn child)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On the first day of the Suez War, Israel imposed a curfew on Arab villages near the Jordanian border, moved up to 5 p.m. without notice. Border Police at Kafr Qasim shot villagers returning from work in the fields who did not know about it.",
+      "who_was_affected": "Arab citizens of Israel from Kafr Qasim: men, women and children.",
+      "what_the_records_show": "An Israeli military court in 1958 convicted eight officers and men; Judge Benjamin Halevy ruled that an order to shoot civilians was 'manifestly illegal', with 'a black flag' flying over it. All sentences were reduced and those convicted were free by 1960. Brigade commander Yissachar Shadmi was fined one piastre. In 2014 President Reuven Rivlin attended the memorial and called it a terrible crime.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Kafr Qasim massacre",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Kafr-Qasim-massacre",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Needs Tier 1 (1958 verdict) and Tier 2; confirm Britannica URL and Rivlin's 2014 words."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "deir-yassin-massacre",
+      "lebanon-war-2026"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "sabra-and-shatila-massacre",
+    "title": "Sabra and Shatila massacre",
+    "location": {
+      "name": "Sabra and Shatila refugee camps, Beirut, Lebanon",
+      "country": "Lebanon",
+      "lat": 33.862,
+      "lng": 35.498,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1982-09-16",
+      "end": "1982-09-18",
+      "display": "September 16 to 18, 1982"
+    },
+    "responsible": [
+      {
+        "party": "Lebanese Phalange militia",
+        "unit": "Christian Lebanese Forces militia units, who did the killing"
+      },
+      {
+        "party": "Israel",
+        "unit": "Army controlled the area, let the militia into the camps and lit them with flares; Kahan Commission found Israeli leaders indirectly responsible"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 460,
+        "high": 3500,
+        "note": "460 (Lebanese prosecutor) to 3,500 (Israeli journalist Amnon Kapeliouk); Israeli intelligence estimated 700 to 800"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After the assassination of Lebanon's president-elect Bashir Gemayel, Israeli forces occupying West Beirut sent Phalangist militiamen into the Sabra and Shatila Palestinian refugee camps. Over about 40 hours the militia killed Palestinian and Lebanese civilians while Israeli troops surrounded the camps.",
+      "who_was_affected": "Palestinian refugees and Lebanese Shia residents of the camps, including women, children and old men.",
+      "what_the_records_show": "Israel's Kahan Commission (February 1983) found the Phalangists directly responsible and Israel 'indirectly responsible'; it found that Defense Minister Ariel Sharon bore personal responsibility, and he resigned as defense minister. The UN General Assembly (Resolution 37/123 D, December 1982) called the massacre an act of genocide.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Death toll",
+          "positions": [
+            {
+              "view": "Counts range from 460 to 3,500.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Israel's responsibility",
+          "positions": [
+            {
+              "view": "The Kahan Commission found indirect responsibility.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The MacBride Commission (1983) and others held Israel more directly responsible as the occupying power.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Report of the Commission of Inquiry into the Events at the Refugee Camps in Beirut (Kahan Report), 1983",
+        "publisher": "Jewish Virtual Library (copy)",
+        "url": "https://www.jewishvirtuallibrary.org/report-of-the-kahan-commission",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Quote Kahan findings exactly once opened.",
+      "Add UNGA 37/123 and MacBride report as sources.",
+      "Non-state primary perpetrator (Phalange): standard 1.2 allows 'acting alongside a state'."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "gaza-war-2014",
+      "gaza-blockade",
+      "gaza-genocide-allegation"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Google Doc topics batch)"
+      }
+    ],
+    "id": "gaza-war-2008-2009",
+    "title": "Gaza War of 2008 to 2009 (Operation Cast Lead)",
+    "location": {
+      "name": "Gaza Strip",
+      "country": "Palestine",
+      "lat": 31.45,
+      "lng": 34.4,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "2008-12-27",
+      "end": "2009-01-18",
+      "display": "December 27, 2008 to January 18, 2009"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israel Defense Forces"
+      },
+      {
+        "party": "Hamas",
+        "unit": "Rocket fire by Hamas and other Palestinian armed groups"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 1166,
+        "high": 1417,
+        "note": "Palestinians killed: 1,166 (Israeli military) to 1,417 (Palestinian Centre for Human Rights); 13 Israelis were killed, 3 of them civilians"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Israel launched a 22-day air and ground offensive in Gaza, saying it aimed to stop rocket fire from Hamas and other groups. Homes, schools, a UN compound and government buildings were hit; white phosphorus was used in populated areas.",
+      "who_was_affected": "Palestinians in Gaza, a majority of them civilians by most counts; Israeli civilians hit by rockets.",
+      "what_the_records_show": "The UN Fact-Finding Mission led by Richard Goldstone (report A/HRC/12/48, September 2009) found that both Israel and Palestinian armed groups had committed acts amounting to war crimes. In April 2011 Goldstone wrote that later Israeli investigations showed civilians were not intentionally targeted as policy; the other three mission members stood by the report.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Did Israel target civilians as policy?",
+          "positions": [
+            {
+              "view": "The 2009 report found deliberate attacks on civilians in some incidents.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Goldstone's 2011 op-ed retreated from this; his co-authors did not.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Report of the United Nations Fact-Finding Mission on the Gaza Conflict (A/HRC/12/48)",
+        "publisher": "UN Human Rights Council",
+        "url": "https://undocs.org/A/HRC/12/48",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "review_notes": [
+      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Add B'Tselem and PCHR counts and Goldstone's April 1, 2011 Washington Post op-ed as sources."
     ]
   }
 ]

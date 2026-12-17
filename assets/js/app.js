@@ -68,9 +68,13 @@
   var learning = {}, media = {}, people = [];
   var placeFeatures = null, places = { aliases: {}, states: {}, countries: {} };
   var yearMin = 1500, yearMax = new Date().getFullYear();
-  // The timeline opens on the modern era. Older events (such as the Mongol conquests) appear when the
+  // "?view=text" shows the story as a plain reading page without the globe (the old
+  // "Permanent page" link opened the same globe view, so it looked like a refresh).
+  var TEXT_VIEW = /[?&]view=text\b/.test(location.search);
+  if (TEXT_VIEW) document.documentElement.classList.add('text-view');
+  // The timeline opens on 1900 to today (Joshua, Dec 17). Older events (such as the Mongol conquests) appear when the
   // reader drags the timeline back, searches for them, or opens one directly.
-  var DEFAULT_FROM = 1492;
+  var DEFAULT_FROM = 1900;
 
   function defaultState() {
     return { q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
@@ -431,7 +435,7 @@
     controls.autoRotate = !(P.reducedMotion && P.reducedMotion());
     document.addEventListener('oa-prefs', function () { if (P.reducedMotion && P.reducedMotion()) { controls.autoRotate = false; globe.ringsData([]); } else scheduleCrowding(); });
     controls.autoRotateSpeed = 0.35;
-    globe.pointOfView({ lat: 30, lng: -60, altitude: 2.4 });
+    globe.pointOfView({ lat: 39, lng: -98, altitude: 2.3 }); // open over the United States
     var stop = function () { controls.autoRotate = false; };
     $('globe').addEventListener('pointerdown', stop);
     $('globe').addEventListener('wheel', stop, { passive: true });
@@ -672,7 +676,8 @@
       return '<li id="src-' + esc(e.id) + '-' + esc(src.id) + '"><a href="' + esc(src.url) + '" rel="noopener" target="_blank">' + esc(src.title) + '</a>, ' +
         esc(src.publisher) + '. <span class="notes">' + esc(TIER_NAMES[src.tier] || '') + arch + '</span></li>';
     }).join('') + '</ol>';
-    h += '<p class="notes">Last checked ' + esc(e.last_checked) + '. <a href="events/' + esc(e.id) + '.html">Permanent page</a> · ' +
+    h += '<p class="notes">Last checked ' + esc(e.last_checked) + '. ' +
+      (TEXT_VIEW ? '<a href="events/' + esc(e.id) + '.html">View on the globe</a>' : '<a href="events/' + esc(e.id) + '.html?view=text" target="_blank" rel="noopener">Text-only page</a>') + ' · ' +
       '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
     return h;
   }
@@ -958,13 +963,72 @@
   }
 
   /* ---------- Timeline ---------- */
-  var BINS = 40;
-  function binOf(y) { return Math.min(BINS - 1, Math.max(0, Math.floor((y - yearMin) / ((yearMax - yearMin + 1) / BINS)))); }
+  // The slider is not linear: recent centuries get more room, so modern events are easy to pick out
+  // even though the data now reaches back to antiquity. Slider positions run 0..1000.
+  var BINS = 48, TL_MAX = 1000, playTimer = null;
+  var TL_SEGS = [[1000, 1], [1500, 1], [1800, 1.6], [1900, 1.8], [1945, 2], [2000, 2.2]];
+  var tlStops = null;
+  function buildStops() {
+    var anchors = [yearMin], weights = [];
+    TL_SEGS.forEach(function (sg) { if (sg[0] > anchors[anchors.length - 1] && sg[0] < yearMax) { anchors.push(sg[0]); weights.push(sg[1]); } });
+    anchors.push(yearMax); weights.push(2.4);
+    var total = weights.reduce(function (a, b) { return a + b; }, 0), pos = 0;
+    tlStops = [[0, anchors[0]]];
+    for (var i = 1; i < anchors.length; i++) { pos += weights[i - 1] / total * TL_MAX; tlStops.push([pos, anchors[i]]); }
+    tlStops[tlStops.length - 1][0] = TL_MAX;
+  }
+  function posToYear(p) {
+    for (var i = 1; i < tlStops.length; i++) {
+      var a = tlStops[i - 1], b = tlStops[i];
+      if (p <= b[0]) return Math.round(a[1] + (b[1] - a[1]) * (p - a[0]) / ((b[0] - a[0]) || 1));
+    }
+    return yearMax;
+  }
+  function yearToPos(y) {
+    if (y <= yearMin) return 0;
+    for (var i = 1; i < tlStops.length; i++) {
+      var a = tlStops[i - 1], b = tlStops[i];
+      if (y <= b[1]) return a[0] + (b[0] - a[0]) * (y - a[1]) / ((b[1] - a[1]) || 1);
+    }
+    return TL_MAX;
+  }
+  function fmtYear(y) { return y < 0 ? (-y) + ' BCE' : String(y); }
+  function binOf(y) { return Math.min(BINS - 1, Math.max(0, Math.floor(yearToPos(y) / TL_MAX * BINS))); }
+  function setRange(from, to) {
+    state.from = from == null || from <= yearMin ? null : from;
+    state.to = to == null || to >= yearMax ? null : to;
+    $('f-from').value = state.from != null ? state.from : '';
+    $('f-to').value = state.to != null ? state.to : '';
+    syncTimeline(); update();
+  }
+  function stopPlay() {
+    if (!playTimer) return;
+    clearInterval(playTimer); playTimer = null;
+    $('t-play').textContent = '\u25B6 Play'; $('t-play').setAttribute('aria-pressed', 'false');
+  }
+  // Move the current window through time. A full-range window is first narrowed to 25 years.
+  function stepTime(dir) {
+    var a = state.from != null ? state.from : yearMin, b = state.to != null ? state.to : yearMax;
+    if (b - a > 60) {
+      // Too wide to "move" through: narrow to a 25-year window first.
+      if (dir > 0) { a = a <= yearMin ? 1900 : a; b = a + 25; } else { b = b >= yearMax ? yearMax : b; a = b - 25; }
+      setRange(a, Math.min(b, yearMax)); return true;
+    }
+    var w = b - a, jump = Math.max(1, Math.round(w / 5)) * dir;
+    if (dir > 0 && b + jump > yearMax) jump = yearMax - b;
+    if (dir < 0 && a + jump < yearMin) jump = yearMin - a;
+    if (!jump) { stopPlay(); return false; }
+    setRange(a + jump, b + jump);
+    return true;
+  }
   function setupTimeline() {
-    [$('t-from'), $('t-to')].forEach(function (r) { r.min = yearMin; r.max = yearMax; r.step = 1; });
+    buildStops();
+    [$('t-from'), $('t-to')].forEach(function (r) { r.min = 0; r.max = TL_MAX; r.step = 1; });
     var onInput = function () {
-      var a = parseInt($('t-from').value, 10), b = parseInt($('t-to').value, 10);
-      if (a > b) { if (this === $('t-from')) { a = b; $('t-from').value = a; } else { b = a; $('t-to').value = b; } }
+      stopPlay();
+      var pa = parseInt($('t-from').value, 10), pb = parseInt($('t-to').value, 10);
+      if (pa > pb) { if (this === $('t-from')) { pa = pb; $('t-from').value = pa; } else { pb = pa; $('t-to').value = pb; } }
+      var a = posToYear(pa), b = posToYear(pb);
       state.from = a <= yearMin ? null : a;
       state.to = b >= yearMax ? null : b;
       $('f-from').value = state.from != null ? state.from : '';
@@ -973,10 +1037,31 @@
     };
     $('t-from').addEventListener('input', onInput);
     $('t-to').addEventListener('input', onInput);
+    $('t-back').addEventListener('click', function () { stopPlay(); stepTime(-1); });
+    $('t-fwd').addEventListener('click', function () { stopPlay(); stepTime(1); });
+    $('t-play').addEventListener('click', function () {
+      if (playTimer) { stopPlay(); return; }
+      if (state.to == null && state.from != null && yearMax - state.from <= 60) setRange(1900, 1925);
+      this.textContent = '\u275A\u275A Pause'; this.setAttribute('aria-pressed', 'true');
+      if (!stepTime(1)) return;
+      playTimer = setInterval(function () { if (!stepTime(1)) stopPlay(); }, 1400);
+    });
+    $('t-eras').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-from]'); if (!b) return;
+      stopPlay();
+      var f = b.getAttribute('data-from'), t = b.getAttribute('data-to');
+      setRange(f === '' ? null : parseInt(f, 10), t === '' ? null : parseInt(t, 10));
+    });
   }
   function syncTimeline() {
-    $('t-from').value = state.from != null ? state.from : yearMin;
-    $('t-to').value = state.to != null ? state.to : yearMax;
+    if (!tlStops) return;
+    $('t-from').value = state.from != null ? yearToPos(state.from) : 0;
+    $('t-to').value = state.to != null ? yearToPos(state.to) : TL_MAX;
+    var f = state.from != null ? state.from : yearMin, t = state.to != null ? state.to : yearMax;
+    Array.prototype.forEach.call(document.querySelectorAll('#t-eras button'), function (b) {
+      var bf = b.getAttribute('data-from'), bt = b.getAttribute('data-to');
+      b.classList.toggle('on', (bf === '' ? yearMin : +bf) === f && (bt === '' ? yearMax : +bt) === t);
+    });
   }
   function renderHistogram() {
     var counts = new Array(BINS).fill(0), on = new Array(BINS).fill(false);
@@ -995,8 +1080,8 @@
     $('histogram').innerHTML = counts.map(function (c, i) {
       return '<div' + (cur[i] ? ' class="cur"' : on[i] ? ' class="on"' : '') + ' style="height:' + Math.round(c / max * 100) + '%"></div>';
     }).join('');
-    $('t-from-label').textContent = state.from != null ? state.from : yearMin;
-    $('t-to-label').textContent = state.to != null ? state.to : yearMax;
+    $('t-from-label').textContent = fmtYear(state.from != null ? state.from : yearMin);
+    $('t-to-label').textContent = fmtYear(state.to != null ? state.to : yearMax);
     $('t-count').textContent = shown.length + ' of ' + pool.length + ' events';
   }
 
@@ -1605,8 +1690,12 @@
     fitSectionToEvent();
     syncControls();
     update();
+    // Nothing opens on its own: a reload of the home page drops a story left in the address bar, and the
+    // topics panel stays closed until the reader asks for it. Event pages (events/<id>.html) still open their story.
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    if (nav.type === 'reload' && !window.OA_START && (state.event || state.person)) { state.event = ''; state.person = ''; writeHash(); }
     if (state.event) openStory(state.event); else if (state.person) openPerson(state.person);
-    showTopics(!state.event && !state.person);
+    showTopics(false);
     setupOnThisDay();
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     window.addEventListener('hashchange', function () {
