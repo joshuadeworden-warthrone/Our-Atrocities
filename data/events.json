@@ -12253,7 +12253,7 @@
       "affected": null,
       "notes": ""
     },
-    "evidence_strength": "disproven",
+    "evidence_strength": "unproven",
     "content_warning": false,
     "sections": {
       "what_happened": "Between July 1969 and December 1972, NASA's Apollo program landed 12 astronauts on the Moon in six missions (Apollo 11, 12, 14, 15, 16 and 17). The claim that the landings were staged has circulated since the 1970s through books, TV specials, hoax films such as Bart Sibrel's and, later, YouTube and TikTok. Believers argue the U.S. faked the landings to beat the Soviet Union in the space race, and point to photos, video and gaps in the record. This entry lays out each major claim, then the evidence on it, so you can judge for yourself.",
@@ -12426,6 +12426,10 @@
       {
         "date": "2026-12-17",
         "change": "Replaced a Wikipedia citation (not citable under the evidence standard) with UC Santa Cruz (laser ranging) and JAXA (Kaguya) sources."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Moved from disproven to unproven at the site editor's decision. Claim card verdicts unchanged. Added 'Why this is listed as unproven' and 'What is missing from the record'."
       }
     ],
     "theory": {
@@ -12662,7 +12666,17 @@
         ]
       }
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "context": [
+      {
+        "title": "Why this is listed as unproven",
+        "text": "No investigation or independent study has found that the landings were staged, and every claim card below keeps its own verdict based on the evidence for that point. The entry is listed as unproven rather than disproven because part of the original record no longer exists and many people still distrust what NASA has released."
+      },
+      {
+        "title": "What is missing from the record",
+        "text": "NASA's original slow-scan videotapes of the Apollo 11 moonwalk are gone: they were among the data tapes wiped and reused during a tape shortage in the 1970s and 1980s. Copies of the live broadcast survive, and NASA released restored footage in 2009. [s3]"
+      }
+    ]
   },
   {
     "id": "nine-eleven-inside-job",
@@ -12699,7 +12713,7 @@
       "affected": null,
       "notes": ""
     },
-    "evidence_strength": "disproven",
+    "evidence_strength": "unproven",
     "content_warning": false,
     "sections": {
       "what_happened": "On September 11, 2001, 19 al-Qaeda hijackers took over four passenger jets. Two hit the World Trade Center's Twin Towers, one hit the Pentagon, and one crashed in a Pennsylvania field after passengers fought back. The 9/11 Commission counted 2,973 people killed. Within hours a third tower, the 47-story World Trade Center 7, which no plane hit, burned and collapsed at 5:21 p.m. The '9/11 Truth' movement argues the U.S. government planned the attacks or knowingly let them happen, and that the towers and WTC 7 were brought down by explosives. Some versions blame Israel. This entry sets out each major claim in its strongest form and the evidence on it. The parts of 9/11 that are genuinely documented or still unresolved, including the intelligence failures and questions about Saudi officials, are in a separate entry, so they are not mixed up with the claims that investigations refuted.",
@@ -12882,6 +12896,36 @@
         "archived_url": "",
         "checked": "",
         "link_status": "not yet opened"
+      },
+      {
+        "id": "s17",
+        "tier": 2,
+        "title": "After 13-year wait, '28 pages' from 9/11 inquiry released (July 2016)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/13-year-wait-28-pages-911-inquiry-will-released",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s18",
+        "tier": 2,
+        "title": "FBI releases declassified record on Saudi nationals and 9/11 hijackers (September 2021)",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/fbi-september-11-hijackers-record-declassified",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s19",
+        "tier": 2,
+        "title": "District Court Denies Saudi Arabia's Motion to Dismiss 9/11 Claims (August 2025)",
+        "publisher": "Transnational Litigation Blog",
+        "url": "https://tlblog.org/district-court-denies-saudi-arabias-motion-to-dismiss-9-11-claims/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "related": [
@@ -12909,6 +12953,10 @@
       {
         "date": "2026-12-17",
         "change": "Expanded the 'dancing Israelis' card; added the 'War Games' painting card"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Moved from disproven to unproven at the site editor's decision. Claim card verdicts unchanged. Added 'Why this is listed as unproven' and 'What is still unknown or withheld' with sources copied from the unresolved-questions entry (s17-s19)."
       }
     ],
     "theory": {
@@ -13004,7 +13052,7 @@
       "Why might some theories about 9/11 shift the blame from the hijackers to Jews or Israel? Who benefits from that?"
     ],
     "review_notes": [
-      "Dec 17: five claim cards added from Joshua's notes (jet fuel, South Tower molten flow, squibs, 2009 nano-thermite paper, PNAC). Need sources: NIST FAQ on molten aluminum and squibs, the PNAC report itself, and a source on the Bentham journal editor's resignation. Joshua asked to move the entry out of 'disproven'; kept, because every investigation refutes the core claim (see thread). The documented failures stay in nine-eleven-unresolved-questions.",
+      "Dec 17: five claim cards added from Joshua's notes (jet fuel, South Tower molten flow, squibs, 2009 nano-thermite paper, PNAC). Need sources: NIST FAQ on molten aluminum and squibs, the PNAC report itself, and a source on the Bentham journal editor's resignation. The documented failures stay in nine-eleven-unresolved-questions.",
       "Dec 17: dancing-Israelis card expanded (company, owner, van contents, arrest statement, TV quote, 71 days, polygraphs, visa deportation) and 'War Games' painting card added from Joshua's notes. The 5 men are not named here: they were never charged. Need direct sources for the van contents, the arrest quote and the Israeli TV quote, and a better source than Yahoo for the painting."
     ],
     "claims": [
@@ -13146,7 +13194,17 @@
     "additions": [
       "Add the Commission's Chapter 5 note on put options as Tier 1, the FBI FOIA file on the five Israelis, Harrit et al. (2009) for the thermite claim, and sources for the Silverstein 'pull it' and BBC early-report claims if the entry covers them."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "context": [
+      {
+        "title": "Why this is listed as unproven",
+        "text": "The site lists this entry as unproven rather than disproven because key records stayed secret for years and some are still redacted. Each claim card below keeps its own verdict based on the evidence for that point: no investigation has found that the U.S. government planned the attacks or that explosives or thermite brought down the towers. [s1] [s2]"
+      },
+      {
+        "title": "What is still unknown or withheld",
+        "text": "U.S. agencies had warnings and failed to act on them before the attacks. [s11] The 2002 congressional inquiry's '28 pages' on possible Saudi support for the hijackers were kept classified for more than 13 years, until July 2016. [s17] An FBI memo from 'Operation Encore' describing support for two hijackers was declassified only in September 2021, with names redacted. [s18] The victims' families' lawsuit against Saudi Arabia is still in court after an August 2025 ruling let it go forward. [s19] The separate entry on the unresolved questions covers these in detail."
+      }
+    ]
   },
   {
     "id": "chemtrails",
