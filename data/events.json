@@ -33095,5 +33095,406 @@
         "change": "Created as a draft: separates the documented Fed history from the claims in the video The American Dream."
       }
     ]
+  },
+  {
+    "id": "operation-snow-white",
+    "title": "Operation Snow White: Scientology's infiltration of U.S. agencies",
+    "status": "review",
+    "location": {
+      "name": "Church of Scientology offices, Hollywood, Los Angeles (searched by the FBI in 1977)",
+      "country": "United States",
+      "lat": 34.0985,
+      "lng": -118.3263,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1974",
+      "end": "1977",
+      "display": "1974 to 1977 (FBI search July 8, 1977)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Church of Scientology's Guardian's Office; officials convicted in federal court include Mary Sue Hubbard and Henning Heldt"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "summary": "In the 1970s the Church of Scientology's Guardian's Office planted an agent in the IRS, bugged an IRS meeting and copied files from federal offices. An FBI search in 1977 exposed it, and church officials were convicted.",
+    "sections": {
+      "what_happened": "In the 1970s the Church of Scientology's Guardian's Office, its legal and intelligence arm, ran covert programs to steal government documents about the church. An internal order, Guardian Order 1361, called for an attack on the IRS, including planting an agent inside it. [s1] A church member, Gerald Wolfe, took a job as a clerk-typist at the IRS. Church operatives bugged an IRS meeting about Scientology on November 1, 1974, took documents from a Justice Department attorney's files, and entered the U.S. Courthouse in Washington at night with false IRS credentials to copy files from a federal prosecutor's office. [s1]",
+      "who_was_affected": "Federal agencies investigating the church, chiefly the IRS and the Justice Department, and critics the church targeted. In Clearwater, Florida, documents seized by the FBI showed plots against the mayor, reporters, a newspaper editor and owner, and local police. [s2]",
+      "what_the_records_show": "After the FBI confronted two operatives in June 1976, church officials arranged a cover-up story and hid Michael Meisner, who was later held under guard; he surrendered in June 1977. [s1] On July 8, 1977, FBI agents searched the church's offices; the appeals court upheld the searches. [s1] Church officials including Mary Sue Hubbard, L. Ron Hubbard's wife, and Henning Heldt were convicted, and in 1981 the U.S. Court of Appeals for the D.C. Circuit upheld the convictions. [s1] The seized documents also included 'Project Normandy,' a plan to 'fully investigate the Clearwater city and county area'; a St. Petersburg Times series based on them won the 1980 Pulitzer Prize for National Reporting. [s2]",
+      "what_those_responsible_said": [
+        {
+          "speaker": "Mary Sue Hubbard, letter to Henning Heldt, as quoted by the appeals court",
+          "quote": "utilize resources to figure out a way to defuse (Meisner) should he turn traitor",
+          "date": "1977",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": []
+    },
+    "claims": [
+      {
+        "claim": "Scientology spied on the U.S. government.",
+        "believers_say": "The church ran a spy operation inside federal agencies.",
+        "evidence": "True. Federal courts found that church operatives infiltrated the IRS, bugged an IRS meeting and copied Justice Department and prosecutors' files, and convicted the officials responsible.",
+        "verdict": "Confirmed",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Up to 5,000 covert agents infiltrated 136 government agencies.",
+        "believers_say": "It was the largest domestic spying plot in U.S. history.",
+        "evidence": "The appeals court ruling describes infiltration of the IRS and Justice Department and the federal courthouse, not these totals. The 5,000 and 136 figures need a primary source before this site repeats them.",
+        "verdict": "Unresolved",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The church planned to take control of Clearwater, Florida.",
+        "believers_say": "'Project Normandy' was a plan to take over the city.",
+        "evidence": "Seized documents include 'Power Project 3: Normandy,' aimed to 'fully investigate the Clearwater city and county area' and to 'distinguish our friends from our enemies.' Covert agents took jobs at local newspapers, agencies and law firms to spy, and the church operated in Clearwater as 'United Churches of Florida.'",
+        "verdict": "Confirmed",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1974-11-01",
+        "event": "Church operatives bug an IRS meeting on Scientology.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1975",
+        "event": "The church arrives in Clearwater, Florida, and buys the Fort Harrison Hotel.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1976-06",
+        "event": "The FBI confronts two operatives; church officials arrange a cover-up.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1977-07-08",
+        "event": "FBI agents search Scientology offices and seize tens of thousands of documents.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1981",
+        "event": "The D.C. Circuit upholds the convictions of church officials.",
+        "source_id": "s1"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "United States v. Heldt, 668 F.2d 1238 (D.C. Cir. 1981)",
+        "publisher": "U.S. Court of Appeals for the D.C. Circuit (via Justia)",
+        "url": "https://law.justia.com/cases/federal/appellate-courts/F2/668/1238/413855/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "When Scientology came to town (St. Petersburg Times series, 1980 Pulitzer Prize for National Reporting)",
+        "publisher": "The Pulitzer Prizes",
+        "url": "https://www.pulitzer.org/article/when-scientology-came-town",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "response",
+      "text": "The operation targeted U.S. agencies, chiefly the IRS and the Justice Department; the FBI exposed it in 1977 and federal prosecutors convicted the officials. [s1]"
+    },
+    "related": [
+      "scientology-compounds-allegations",
+      "cointelpro"
+    ],
+    "review_notes": [
+      "Add the 1979 district court sentencing record (United States v. Hubbard, D.D.C.) for the exact number convicted and sentences; the commonly cited 11 is not yet sourced."
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from Joshua's notes; checked against the D.C. Circuit opinion and the Pulitzer series. The 5,000 agents / 136 agencies figures are marked unresolved."
+      }
+    ]
+  },
+  {
+    "id": "scientology-compounds-allegations",
+    "title": "Scientology's compounds: \"the Hole\", the FBI inquiry and the rumors",
+    "status": "review",
+    "location": {
+      "name": "Church of Scientology International Base (\"Gold Base\"), near Hemet, California",
+      "country": "United States",
+      "lat": 33.8326,
+      "lng": -116.9936,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2003",
+      "end": "",
+      "display": "2003 to today (Clearwater since 1975)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Church of Scientology management, accused by former members; the church denies the allegations and no criminal charges were filed"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "summary": "Former senior Scientology staff describe executives being confined and abused in 'the Hole' at the church's California base. The FBI investigated in 2009 and 2010 but filed no charges, and the church denies the accounts.",
+    "sections": {
+      "what_happened": "Scientology runs its international management from a remote base in the California desert east of Los Angeles. Former senior staff told the Tampa Bay Times that from 2003 the church's leader sent managers to 'the Hole,' an office building of double-wide trailers at the base, where they say windows were blocked, guards stood at the only door, people slept on the floor and executives were made to attack each other and confess. They said 15 to 20 people were held at first and more than 100 by 2007. [s2] The church calls these accounts 'lies and exaggerations' and says its members are not held against their will. [s2]",
+      "who_was_affected": "Members of the Sea Org, the church's full-time religious order, including senior executives, according to former members. [s2]",
+      "what_the_records_show": "The FBI opened a criminal investigation into human trafficking allegations involving the Sea Org in October 2009 and discussed a possible raid on the base; after a May 2010 grand-jury report the case went no further and no charges were filed. [s1] In 2012 a federal appeals court rejected a forced-labor lawsuit by two former Sea Org members, finding they had not shown they were forced and had chances to leave. [s3] In 2013 the Los Angeles police closed a missing-person report about the church leader's wife as unfounded after detectives made contact with her. [s4]",
+      "what_those_responsible_said": [
+        {
+          "speaker": "Karin Pouw, Church of Scientology spokeswoman",
+          "quote": "Any allegation of 'bars' being installed to hold people against their will is false and malicious and is denied.",
+          "date": "2013",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Were executives held against their will in 'the Hole'?",
+          "positions": [
+            {
+              "view": "Former senior staff describe confinement, guards, bars and violence from 2003 to at least 2007.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The church denies it, and no criminal charges followed the FBI's 2009 to 2010 investigation.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "theory": {
+      "claim": "Scientology secretly imprisons members and critics at its compounds.",
+      "what_is_supported": [
+        {
+          "text": "Former executives' detailed, consistent accounts of 'the Hole' were published by the Tampa Bay Times.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The FBI took the trafficking allegations seriously enough to open a criminal investigation in 2009.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The church's documented 1970s spying in Clearwater is real; see Operation Snow White.",
+          "sources_for": [
+            "s6"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "No criminal charges were filed, and a federal appeals court rejected a forced-labor suit.",
+          "sources_for": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "text": "That the leader's wife is missing: police closed the report as unfounded after contacting her.",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "Executives were locked up in 'the Hole' at Gold Base.",
+        "believers_say": "Top managers were confined for months or years in trailers.",
+        "evidence": "Several former senior staff gave detailed accounts to the Tampa Bay Times of confinement and violence from 2003; the church denies them and no charges were filed.",
+        "verdict": "Unresolved",
+        "sources_for": [
+          "s2",
+          "s1"
+        ]
+      },
+      {
+        "claim": "The FBI investigated Scientology for human trafficking.",
+        "believers_say": "Federal agents nearly raided the base.",
+        "evidence": "True: the FBI opened a criminal trafficking investigation in October 2009 and discussed a possible raid, but it ended without charges after May 2010.",
+        "verdict": "Confirmed",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The leader's wife is being held at a secret compound.",
+        "believers_say": "She has not been seen in public since 2007, so she must be imprisoned.",
+        "evidence": "In 2013 Los Angeles police closed a missing-person report as unfounded after detectives made contact with her. Where she lives and whether she is free to leave are not established by any official record.",
+        "verdict": "Unresolved",
+        "sources_for": [
+          "s4"
+        ]
+      },
+      {
+        "claim": "Former members can get their donations back in court.",
+        "believers_say": "Donors were defrauded.",
+        "evidence": "A couple who sued for more than $400,000 in donations were sent to church arbitration and awarded $18,495; in 2021 a federal appeals court upheld that on First Amendment grounds.",
+        "verdict": "Partly true",
+        "sources_for": [
+          "s5"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1975",
+        "event": "The church arrives in Clearwater, Florida.",
+        "source_id": "s6"
+      },
+      {
+        "date": "2003",
+        "event": "Former staff say executives begin to be sent to 'the Hole'.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2009-10",
+        "event": "The FBI opens a human trafficking investigation.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2010-05",
+        "event": "A grand-jury report is filed; the case goes no further.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2012-07-24",
+        "event": "A federal appeals court rejects a forced-labor suit by two former members.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2013-08",
+        "event": "Police close a missing-person report on the leader's wife as unfounded.",
+        "source_id": "s4"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Documents detail FBI investigation of Scientology that never resulted in charges (Tampa Bay Times, May 3, 2017; republished)",
+        "publisher": "Tampa Bay Times via Cult Education Institute",
+        "url": "https://culteducation.com/group/1284-scientology/30085-documents-detail-fbi-investigation-of-scientology-that-never-resulted-in-charges.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Scientology defectors describe violence, humiliation in 'the Hole' (Tampa Bay Times, January 13, 2013; republished)",
+        "publisher": "Tampa Bay Times via Cult Education Institute",
+        "url": "https://culteducation.com/group/1284-scientology/23589-scientology-defectors-describe-violence-humiliation-in-the-hole.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Church of Scientology dodges forced labor suit over Sea Org (July 24, 2012)",
+        "publisher": "Courthouse News Service",
+        "url": "https://www.courthousenews.com/church-of-scientology-dodgesforced-labor-suit-over-sea-org/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "LAPD closes missing person report on wife of Scientology leader (August 9, 2013)",
+        "publisher": "Religion News Service",
+        "url": "https://religionnews.com/2013/08/09/lapd-closes-missing-person-report-on-wife-of-scientology-leader/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Court backs Church of Scientology in ex-member dispute (November 3, 2021)",
+        "publisher": "FOX 13 Tampa Bay",
+        "url": "https://fox13news.com/news/court-backs-church-of-scientology-in-ex-member-dispute",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "When Scientology came to town (St. Petersburg Times series, 1980 Pulitzer Prize for National Reporting)",
+        "publisher": "The Pulitzer Prizes",
+        "url": "https://www.pulitzer.org/article/when-scientology-came-town",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "response",
+      "text": "The FBI investigated trafficking allegations in 2009 and 2010 without filing charges, and federal courts dismissed a forced-labor suit. [s1] [s3]"
+    },
+    "related": [
+      "operation-snow-white"
+    ],
+    "review_notes": [
+      "Super Power Building claims (17-year delay, $145 million cost, city fines, fifth-floor 'perceptics' equipment) left out: the Tampa Bay Times and Houston Chronicle pages would not open here. Add with a working source.",
+      "Reddit and Facebook posts in the notes are not citable; base security claims (towers, armed guards, pursuits) left out until a court record or major outlet is found.",
+      "The 'Scientology speedrunning' TikTok trend and removed door handles: add with the AP or NBC source if wanted.",
+      "Replace culteducation.com republications with tampabay.com originals when they open."
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from Joshua's notes. People are named only where court or official records name them; the church's denials are included."
+      }
+    ]
   }
 ]
