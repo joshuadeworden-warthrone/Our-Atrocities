@@ -482,3 +482,4 @@ body.touring .otd-btn { display: none; }
 @media (max-width: 1250px) and (min-width: 701px) { .brand p { display: none; } .tabs .section-btn { padding: 6px 10px; } }
 .brand h1 { white-space: nowrap; }
 @media (max-width: 1250px) and (min-width: 701px) { .brand h1 { font-size: 17px; letter-spacing: .05em; } }
+.flash { background: rgba(224,164,88,.18); transition: background .6s; }

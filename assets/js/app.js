@@ -104,7 +104,10 @@
   /* ---------- URL state ---------- */
   function readHash() {
     var s = defaultState();
-    var p = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var raw = location.hash.replace(/^#/, '');
+    // Pre-rendered pages (events/<id>.html, people/<id>.html) start the app at their story.
+    if (!raw && window.OA_START) raw = new URLSearchParams(window.OA_START).toString();
+    var p = new URLSearchParams(raw);
     s.q = p.get('q') || '';
     s.types = (p.get('type') || '').split(',').filter(Boolean);
     s.from = p.get('from') ? parseInt(p.get('from'), 10) : null;
@@ -137,7 +140,7 @@
     if (state.usstate) p.set('state', state.usstate);
     if (state.section) p.set('section', state.section);
     var h = p.toString();
-    history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
+    history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
   }
 
   /* ---------- Filtering ---------- */
@@ -673,8 +676,7 @@
       '<button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button></div>';
   }
   function share(e, btn) {
-    var url = location.href.split('#')[0] + 'events/' + e.id + '.html';
-    url = url.replace('index.htmlevents/', 'events/');
+    var url = siteBase() + 'events/' + e.id + '.html';
     if (navigator.share) { navigator.share({ title: e.title, url: url }).catch(function () {}); return; }
     var done = function () { btn.textContent = 'Link copied'; };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link', url); });
@@ -812,7 +814,7 @@
   }
 
   /* ---------- Share cards (image for social media) ---------- */
-  function siteBase() { return location.href.split('#')[0].replace(/index\.html$/, ''); }
+  function siteBase() { var m = document.querySelector('meta[name="oa-site"]'); if (m && m.content) return m.content; return (document.baseURI || location.href).split('#')[0].split('?')[0].replace(/[^/]*$/, ''); }
   function sourceNames(x) {
     var seen = {}, out = [];
     (x.sources || []).slice().sort(function (a, b) { return (a.tier || 9) - (b.tier || 9); }).forEach(function (s) { if (s.publisher && !seen[s.publisher]) { seen[s.publisher] = 1; out.push(s.publisher); } });
@@ -824,7 +826,7 @@
   }
   function personCardData(p, ev) {
     return { eyebrow: 'Personal story' + (ev ? ' · ' + ev.title : ''), title: p.name, date: [p.role, p.life].filter(Boolean).join(' · '),
-      text: p.summary || (p.story || [])[0] || '', color: ev ? markerColor(ev) : '#e0a458', glyph: '●', sources: sourceNames(p), url: siteBase() + '#person=' + p.id, id: p.id };
+      text: p.summary || (p.story || [])[0] || '', color: ev ? markerColor(ev) : '#e0a458', glyph: '●', sources: sourceNames(p), url: siteBase() + 'people/' + p.id + '.html', id: p.id };
   }
   function wrap(ctx, text, maxW, maxLines) {
     var words = String(text).split(/\s+/), lines = [], line = '';
@@ -848,9 +850,9 @@
     wrap(g, d.text, 1060, Math.max(2, Math.min(4, Math.floor((540 - y) / 38)))).forEach(function (l) { g.fillText(l, 70, y); y += 38; });
     g.fillStyle = '#1d2538'; g.fillRect(70, 540, 1060, 1);
     g.font = '20px system-ui, sans-serif'; g.fillStyle = '#9aa3b5';
-    g.fillText(d.sources.length ? 'Sources: ' + d.sources.join(' · ') : 'Every claim links to its source', 70, 578);
+    g.fillText(wrap(g, d.sources.length ? 'Sources: ' + d.sources.join(' · ') : 'Every claim links to its source', 800, 1)[0] || '', 70, 578);
     g.textAlign = 'right'; g.font = '600 22px system-ui, sans-serif'; g.fillStyle = '#e0a458'; g.fillText('OUR ATROCITIES', 1130, 578);
-    g.font = '18px system-ui, sans-serif'; g.fillStyle = '#6f7890'; g.fillText(d.url.replace(/^https?:\/\//, '').slice(0, 70), 1130, 606);
+    g.font = '18px system-ui, sans-serif'; g.fillStyle = '#6f7890'; g.fillText(d.url.replace(/^https?:\/\//, '').slice(0, 95), 1130, 606);
     return c;
   }
   function openShareCard(d) {
@@ -990,7 +992,7 @@
     $('about').addEventListener('click', function (ev) { if (ev.target === $('about')) close(); });
     var seen = false;
     try { seen = localStorage.getItem('oa-seen-about') === '1'; } catch (e) {}
-    if (!seen && !state.event) open();
+    if (!seen && !state.event && !state.person) open();
     return close;
   }
   function refreshColors() {
@@ -1091,6 +1093,14 @@
     }).join('');
     if (feat.length) html = groupHtml('Featured Files', feat, true) + html;
     $('topics-body').innerHTML = html || '<p class="notes">No topics match the current filters.</p>';
+  }
+  // A link straight to one story opens the tab that story belongs to.
+  function fitSectionToEvent() {
+    if (!state.event || state.section) return;
+    var e = events.find(function (x) { return x.id === state.event; }); if (!e) return;
+    if (isGood(e)) state.section = 'good'; else if (isCovert(e)) state.section = 'covert';
+    state.covert = state.section === 'covert';
+    refreshFilterOptions();
   }
   function setSection(sec) {
     if (!$('story').hidden) { $('story').hidden = true; state.event = ''; if (window.OAIcons) window.OAIcons.setActive(null); }
@@ -1219,7 +1229,20 @@
     if (globe) { globe.controls().autoRotate = false; }
   }
 
+  // In-page links like "#src-..." must not follow <base href> on pre-rendered pages.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
+    if (el) { ev.preventDefault(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1500); }
+  });
   window.OurAtrocities = {
+    card: function (id) {
+      var e = events.find(function (x) { return x.id === id; }), p = people.find(function (x) { return x.id === id; });
+      var d = e ? eventCardData(e) : p ? personCardData(p, events.find(function (x) { return x.id === personEvents(p)[0]; })) : null;
+      return d ? drawCard(d).toDataURL('image/jpeg', 0.82) : null;
+    },
+    ids: function () { return { events: events.map(function (e) { return e.id; }), people: people.map(function (p) { return p.id; }) }; },
     openPlace: function (name) {
       if (!placeFeatures) return false;
       var f = placeFeatures.states.concat(placeFeatures.countries).find(function (x) { return x.properties.name === name || countryName(x) === name; });
@@ -1545,6 +1568,7 @@
       globe = null; console.warn('Globe unavailable:', err);
       $('globe').innerHTML = '<p class="noscript">The 3D globe needs WebGL, which this browser does not offer. Every event is still available as a <a href="events/index.html">text page</a>.</p>';
     }
+    fitSectionToEvent();
     syncControls();
     update();
     if (state.event) openStory(state.event); else if (state.person) openPerson(state.person);
@@ -1552,7 +1576,7 @@
     setupOnThisDay();
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     window.addEventListener('hashchange', function () {
-      state = readHash(); refreshFilterOptions(); syncControls(); renderLegend(); refreshColors(); update();
+      state = readHash(); refreshFilterOptions(); fitSectionToEvent(); syncControls(); renderLegend(); refreshColors(); update();
       if (state.event) openStory(state.event); else if (state.person) openPerson(state.person); else $('story').hidden = true;
       showTopics(!state.event && !state.person);
     });
