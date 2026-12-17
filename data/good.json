@@ -891,7 +891,7 @@
     "kind": "positive",
     "id": "morrill-land-grant-act",
     "title": "Morrill Land-Grant College Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -922,8 +922,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Morrill Act gave each loyal state federal land to sell to fund colleges teaching farming, engineering and other practical subjects. A second Morrill Act in 1890 funded colleges for Black students in states that segregated, creating many of today's historically Black land-grant universities.",
-      "who_was_affected": "Generations of students at more than 100 land-grant colleges, including Cornell, Penn State, Ohio State, Texas A&M and Tuskegee.",
+      "what_happened": "The Morrill Act, passed July 2, 1862, granted each state 30,000 acres of federal land per senator and representative, to be sold to fund colleges teaching agriculture and the mechanic arts. States in rebellion could not benefit. A second Morrill Act in 1890 granted money to former Confederate states on condition that they create separate land-grant institutions for Black students or show that admission was not restricted by race.",
+      "who_was_affected": "Generations of students at land-grant colleges, such as Cornell, Clemson, Nebraska and Washington State, and at historically Black institutions funded under the 1890 act.",
       "what_the_records_show": "The signed act is held by the National Archives.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -931,7 +931,7 @@
           "question": "Whose land funded the colleges?",
           "positions": [
             {
-              "view": "A 2020 High Country News investigation traced about 10.7 million acres of grant land to nearly 250 tribes, much of it taken through violence or treaties that paid little or nothing.",
+              "view": "A 2020 High Country News investigation reconstructed about 10.7 million acres of grant land taken from nearly 250 tribes, bands and communities, through over 160 violence-backed land cessions; for more than a quarter of the parcels, not a single dollar was paid.",
               "source_id": "s2"
             }
           ]
@@ -947,7 +947,7 @@
         "url": "https://www.archives.gov/milestone-documents/morrill-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -957,7 +957,7 @@
         "url": "https://www.hcn.org/issues/52-4/indigenous-affairs-education-land-grab-universities/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -967,15 +967,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources. Fixed: 'loyal states' to 'states in rebellion could not benefit'; 1890 act grants money with separate-or-open condition; school list matched to the Archives; HCN wording exact."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source 'more than 100 land-grant colleges' and the other schools named before (Penn State, Ohio State, Texas A&M) (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "pure-food-and-drug-act",
     "title": "Pure Food and Drug Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -1006,7 +1014,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After chemist Harvey Wiley's 'Poison Squad' studies and Upton Sinclair's novel The Jungle exposed unsafe food, Congress banned adulterated and mislabeled food and drugs in interstate trade. The same day it passed the Meat Inspection Act. The law led to today's Food and Drug Administration.",
+      "what_happened": "After Upton Sinclair's novel The Jungle gave the final push for both a meat inspection law and a food and drug law, President Theodore Roosevelt signed the Food and Drugs Act on June 30, 1906. It prohibited interstate transport of unlawful food and drugs, under penalty of seizure. The Bureau of Chemistry enforced it.",
       "who_was_affected": "Every American who eats food or takes medicine.",
       "what_the_records_show": "The FDA's official history describes the act and its enforcement.",
       "what_those_responsible_said": [],
@@ -1015,7 +1023,7 @@
           "question": "Was it strong enough?",
           "positions": [
             {
-              "view": "The 1906 law did not require drugs to be proven safe. After more than 100 people died from a toxic 'Elixir Sulfanilamide' in 1937, Congress passed the stronger 1938 Food, Drug and Cosmetic Act.",
+              "view": "The 1906 law regulated product labeling rather than requiring approval before sale, so drugs did not have to be proven safe.",
               "source_id": "s1"
             }
           ]
@@ -1031,7 +1039,7 @@
         "url": "https://www.fda.gov/about-fda/changes-science-law-and-regulatory-authorities/part-i-1906-food-and-drugs-act-and-its-enforcement",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -1041,15 +1049,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the FDA history. Fixed: cut Poison Squad, same-day Meat Inspection Act, Elixir Sulfanilamide and 'led to today's FDA' (not on page); wording matched."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source Wiley's Poison Squad, the Meat Inspection Act date, the 1937 Elixir Sulfanilamide deaths and the 1938 FD&C Act (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "social-security-act",
     "title": "Social Security Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Social Security Administration headquarters, Woodlawn, Maryland",
       "country": "United States",
@@ -1080,8 +1096,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In the Great Depression, Congress created old-age pensions, unemployment insurance and aid for poor children and blind people. Monthly retirement checks began in 1940. Disability insurance was added in 1956.",
-      "who_was_affected": "Retired and disabled workers, widows and children. Today Social Security pays benefits to about one in five Americans.",
+      "what_happened": "In the Great Depression, Congress passed the Social Security Act, approved August 14, 1935. It created federal old-age benefits paid in monthly installments, and supported state unemployment compensation, aid to dependent children and aid to the blind.",
+      "who_was_affected": "Retired workers, the unemployed, children in need and blind people.",
       "what_the_records_show": "The Social Security Administration's history office publishes the full 1935 act and Roosevelt's signing statement.",
       "what_those_responsible_said": [
         {
@@ -1096,17 +1112,8 @@
           "question": "Who was left out at first?",
           "positions": [
             {
-              "view": "The 1935 act left out farm and household workers, about half the workforce, and a larger share of Black workers. Historians disagree on whether that was meant to exclude Black workers or was done for administrative reasons. The SSA's own research favors the administrative reading.",
+              "view": "The 1935 act excluded about half the workers in the economy, including agricultural and domestic workers: 65 percent of African American workers and 27 percent of white workers. An SSA historian argues this was for tax-collection feasibility and calls the racial-bias thesis unsupported; other historians disagree.",
               "source_id": "s3"
-            }
-          ]
-        },
-        {
-          "question": "Is it secure?",
-          "positions": [
-            {
-              "view": "The program's trustees report that its trust fund will run short in the 2030s unless Congress acts.",
-              "source_id": "s1"
             }
           ]
         }
@@ -1121,7 +1128,7 @@
         "url": "https://www.ssa.gov/history/35act.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1131,7 +1138,7 @@
         "url": "https://www.ssa.gov/history/fdrstmts.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -1141,7 +1148,7 @@
         "url": "https://www.ssa.gov/policy/docs/ssb/v70n4/v70n4p49.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -1151,17 +1158,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 SSA sources; FDR quote exact. Fixed: exclusion figures now 65% Black / 27% white per SSA Bulletin; cut uncited 1940/1956 dates, 'one in five', trust fund projection."
       }
     ],
-    "review_notes": [
-      "Add the trustees report link for the trust fund date."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source: monthly checks began in 1940, disability insurance in 1956, about one in five Americans receive benefits, and the trustees' trust fund projection (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "fair-labor-standards-act",
     "title": "Fair Labor Standards Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -1192,21 +1205,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The FLSA set the first national minimum wage (25 cents an hour), a 44-hour maximum work week that fell to 40 by 1940, overtime pay, and limits on child labor.",
-      "who_was_affected": "Workers in covered jobs. At first the law covered industries employing only about one-fifth of the labor force, according to the Labor Department, but Congress widened it many times.",
+      "what_happened": "Signed by President Roosevelt on June 25, 1938, the Fair Labor Standards Act set the first national minimum wage at 25 cents an hour and a maximum workweek of 44 hours, and banned oppressive child labor.",
+      "who_was_affected": "Workers in covered jobs. At first the law applied to industries employing only about one-fifth of the labor force, according to the Labor Department.",
       "what_the_records_show": "The Department of Labor's history of the act describes its passage and effects.",
-      "what_those_responsible_said": [],
-      "what_is_disputed": [
+      "what_those_responsible_said": [
         {
-          "question": "Who was left out?",
-          "positions": [
-            {
-              "view": "Farm workers and household workers were left out at first, and farm workers still have weaker protections. The federal minimum wage has stayed at $7.25 since 2009.",
-              "source_id": "s1"
-            }
-          ]
+          "date": "1938-06-24",
+          "speaker": "President Franklin D. Roosevelt, fireside chat (opening of a longer sentence)",
+          "quote": "Do not let any calamity-howling executive with an income of $1,000 a day",
+          "source_id": "s2"
         }
-      ]
+      ],
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -1217,7 +1227,7 @@
         "url": "https://www.dol.gov/general/aboutdol/history/flsa1938",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1227,7 +1237,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/fireside-chat-14",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -1237,18 +1247,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened DOL history and the fireside chat. Fixed: cut 40-hour phase-down, overtime, farm/household exclusion and $7.25 (not on DOL page); added the opening of Roosevelt's 'calamity-howling executive' sentence."
       }
     ],
-    "review_notes": [
-      "Check the fireside chat URL and the 300,000 workers figure against the DOL page.",
-      "Roosevelt's June 24, 1938 fireside chat ('calamity-howling executive') is a good quote to add once the full sentence is checked."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the drop to 40 hours by 1940, overtime pay, the exclusion of farm and household workers, and the $7.25 minimum since 2009 (cut). Quote the full fireside-chat sentence."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "gi-bill",
     "title": "GI Bill",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -1279,24 +1294,17 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Servicemen's Readjustment Act paid for World War II veterans' college or job training, gave them a year of unemployment pay, and backed low-cost home loans.",
-      "who_was_affected": "Millions of World War II veterans, who used it for college, job training and home loans.",
+      "what_happened": "Signed by President Roosevelt on June 22, 1944, the Servicemen's Readjustment Act funded World War II veterans' college education and training, unemployment insurance and housing.",
+      "who_was_affected": "About eight million veterans received educational benefits within seven years: about 2.3 million at colleges and universities, 3.5 million in school training and 3.4 million in on-the-job training (National Archives).",
       "what_the_records_show": "The signed act is held by the National Archives.",
-      "what_those_responsible_said": [
-        {
-          "date": "1944-06-22",
-          "speaker": "President Franklin D. Roosevelt, signing statement",
-          "quote": "It gives emphatic notice to the men and women in our armed forces that the American people do not intend to let them down.",
-          "source_id": "s1"
-        }
-      ],
+      "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Did Black veterans get the same benefits?",
           "positions": [
             {
-              "view": "Benefits were run by local and state officials and segregated colleges, so in practice many Black veterans, especially in the South, were denied loans and places in schools. Historian Ira Katznelson called it 'affirmative action' for white Americans.",
-              "source_id": "s3"
+              "view": "Black veterans were often unable to get bank mortgage loans in Black neighborhoods and were largely excluded by discrimination from buying homes in white suburbs, the National Archives says.",
+              "source_id": "s1"
             }
           ]
         }
@@ -1311,7 +1319,7 @@
         "url": "https://www.archives.gov/milestone-documents/servicemens-readjustment-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1321,7 +1329,7 @@
         "url": "https://www.benefits.va.gov/gibill/history.asp",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; general VA page, confirms only GI Bill since 1944 and home loans 2026-12-17"
       },
       {
         "id": "s3",
@@ -1331,7 +1339,7 @@
         "url": "https://wwnorton.com/books/When-Affirmative-Action-Was-White/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened 2026-12-17: publisher's page only gives a one-line description; doesn't carry the GI Bill claims"
       }
     ],
     "responds_to": [],
@@ -1341,17 +1349,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources. Fixed: added the Archives' eight million education figure; Black veterans' exclusion now as the Archives states it (loans and suburbs); cut the unsourced FDR quote and Katznelson characterization."
       }
     ],
-    "review_notes": [
-      "Add the VA figure for veterans who used education benefits (commonly 7.8 million) once a live VA page is found."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Find Roosevelt's 1944 signing statement ('do not intend to let them down', cut: not on the Archives page) and cite Katznelson's book text for local administration of benefits and denials of college places."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "medicare-and-medicaid",
     "title": "Medicare and Medicaid",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Harry S. Truman Library, Independence, Missouri (where it was signed)",
       "country": "United States",
@@ -1382,9 +1396,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "President Johnson signed the Social Security Amendments of 1965 at Harry Truman's library, honoring Truman's push for health insurance. Medicare gave health insurance to Americans 65 and over. Medicaid helped states cover poor families.",
-      "who_was_affected": "Older Americans, about half of whom had no health insurance before 1965, and low-income families and disabled people.",
-      "what_the_records_show": "The signed act is held by the National Archives. Hospitals had to desegregate to receive Medicare money, which helped end segregated hospitals.",
+      "what_happened": "President Johnson signed the Social Security Amendments of 1965 on July 30, 1965, at the Truman Presidential Library in Independence, Missouri, to recognize Harry Truman's early effort for national health insurance. Medicare created health insurance for older Americans; Medicaid, for people with limited income.",
+      "who_was_affected": "Older Americans, of whom only about one in eight had health insurance around 1950, and people with limited income.",
+      "what_the_records_show": "The signed act is held by the National Archives.",
       "what_those_responsible_said": [
         {
           "date": "1965-07-30",
@@ -1393,17 +1407,7 @@
           "source_id": "s2"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Cost and coverage",
-          "positions": [
-            {
-              "view": "Rising costs are a constant debate, and Medicaid coverage still differs a great deal from state to state.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -1414,7 +1418,7 @@
         "url": "https://www.archives.gov/milestone-documents/medicare-and-medicaid-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1424,7 +1428,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/remarks-with-president-truman-the-signing-independence-the-medicare-bill",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -1434,17 +1438,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; Johnson quote exact. Fixed: 'about half uninsured' replaced with the Archives' 'one in eight insured around 1950'; cut uncited hospital desegregation and cost debate."
       }
     ],
-    "review_notes": [
-      "'About half had no insurance' and hospital desegregation need a cited source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the role of Medicare funding in desegregating hospitals, and cost/state-coverage debates (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "nuremberg-trials",
     "title": "Nuremberg trials",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Palace of Justice, Nuremberg",
       "country": "Germany",
@@ -1475,28 +1485,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After World War II, the United States pushed for trials instead of summary executions of Nazi leaders. The International Military Tribunal tried 22 top leaders in 1945 and 1946, with U.S. Justice Robert Jackson as chief prosecutor. U.S. military tribunals then held 12 more trials of doctors, judges, industrialists and SS officers.",
-      "who_was_affected": "Victims of the Holocaust and Nazi war crimes, whose suffering was documented in court. The trials established that leaders can be held personally responsible for crimes against humanity, which later shaped the UN tribunals and the International Criminal Court.",
-      "what_the_records_show": "The tribunal's charter, judgment and trial records are public. Of the 22 tried in the main trial, 12 were sentenced to death and 3 were acquitted.",
+      "what_happened": "After World War II, the International Military Tribunal at Nuremberg tried 22 major Nazi leaders, with U.S. Justice Robert Jackson delivering the American opening statement. The United States then held 12 additional trials of officials, military officers, SS members, medical professionals and industrialists.",
+      "who_was_affected": "Victims of the Holocaust and Nazi crimes, whose suffering was documented in court. The tribunal's charter made official position, even as head of state, no defence against responsibility for crimes against humanity.",
+      "what_the_records_show": "The tribunal's charter is public. The IMT sentenced 12 men to death. Across all the Nuremberg trials, 199 people were tried, 161 convicted and 37 sentenced to death, according to the US Holocaust Memorial Museum.",
       "what_those_responsible_said": [
         {
           "date": "1945-11-21",
-          "speaker": "Robert H. Jackson, U.S. chief prosecutor, opening statement",
+          "speaker": "Robert H. Jackson, U.S. chief prosecutor, opening statement to the tribunal",
           "quote": "That four great nations, flushed with victory and stung with injury stay the hand of vengeance and voluntarily submit their captive enemies to the judgment of the law is one of the most significant tributes that Power has ever paid to Reason.",
           "source_id": "s3"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Was it victors' justice?",
-          "positions": [
-            {
-              "view": "Critics said the Allies judged only the losing side. The Soviet Union sat as judge despite its own crimes, and Allied acts such as the bombing of cities were never tried.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -1507,7 +1507,7 @@
         "url": "https://encyclopedia.ushmm.org/content/en/article/the-nuremberg-trials",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1517,7 +1517,7 @@
         "url": "https://avalon.law.yale.edu/imt/imtconst.asp",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -1527,7 +1527,7 @@
         "url": "https://www.roberthjackson.org/speech-and-writing/opening-statement-before-the-international-military-tribunal/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [
@@ -1539,11 +1539,17 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; Jackson quote exact. Fixed: '3 acquitted' and victors'-justice dispute cut (not in sources); added USHMM totals and Charter Article 7."
       }
     ],
-    "review_notes": [
-      "'holocaust' id exists only on the genocides branch (PR #1)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the US push for trials over summary executions, the 3 acquittals, the 1945-1946 dates, influence on later tribunals and the ICC, and the victors'-justice critique (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
