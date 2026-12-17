@@ -5481,10 +5481,10 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [
       "philippine-american-war"
     ],
@@ -5492,6 +5492,10 @@
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 5, US wars)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources; McKinley quotes confirmed (wording fixed to 'it was not civilized warfare'). VA's 2,061 are non-theater deaths; label corrected."
       }
     ],
     "id": "spanish-american-war",
@@ -5528,7 +5532,7 @@
       "killed": {
         "low": 2446,
         "high": 2446,
-        "note": "U.S. deaths only: 385 in battle and 2,061 other (U.S. Veterans Affairs), mostly from disease. Cuban civilians died 'by tens of thousands' under reconcentration (McKinley, 1898); a sourced range is still needed."
+        "note": "U.S. deaths only: 385 in battle and 2,061 other deaths in service outside the theater (U.S. Veterans Affairs); PBS says fewer than 400 were killed in combat and more than 1,500 died of typhoid in the camps. Cuban civilians died 'by tens of thousands' under reconcentration (McKinley, 1898); a sourced range is still needed."
       },
       "affected": null,
       "notes": ""
@@ -5536,7 +5540,7 @@
     "sections": {
       "what_happened": "From 1895, Cubans fought for independence from Spain. To cut the rebels off from support, Spanish authorities forced rural Cubans into fortified towns and camps (reconcentration), where many died of hunger and disease. After the U.S. battleship Maine exploded in Havana harbor, the United States declared war on Spain in April 1898. U.S. forces won quickly in Cuba, Puerto Rico and the Philippines, and fighting ended on August 12, 1898. Under the Treaty of Paris, Spain ceded Puerto Rico, Guam and the Philippines to the United States, and Cuba came under U.S. occupation. (The war that followed in the Philippines has its own entry.)",
       "who_was_affected": "Cuban rural civilians forced into reconcentration camps; Cuban, Spanish and U.S. soldiers, most of whom died of disease rather than combat.",
-      "what_the_records_show": "In his April 11, 1898 war message, President McKinley described reconcentration and stated, citing official Spanish sources, that mortality among the reconcentrados had 'exceeded 50 per cent of their total number' by March 1897, and called it 'not civilized warfare; it was extermination.' U.S. Veterans Affairs records 385 U.S. battle deaths and 2,061 other deaths.",
+      "what_the_records_show": "In his April 11, 1898 war message, President McKinley described reconcentration and stated, citing official Spanish sources, that mortality among the reconcentrados had 'exceeded 50 per cent of their total number' by March 1897, and said 'it was not civilized warfare; it was extermination.' U.S. Veterans Affairs records 385 U.S. battle deaths and 2,061 other deaths in service outside the war zone.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -5558,8 +5562,8 @@
         "publisher": "The American Presidency Project, UC Santa Barbara",
         "url": "https://www.presidency.ucsb.edu/documents/message-congress-requesting-declaration-war-with-spain",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -5568,8 +5572,8 @@
         "publisher": "PBS American Experience",
         "url": "https://www.pbs.org/wgbh/americanexperience/features/fever-scourge-spanish-american-war",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -5578,26 +5582,31 @@
         "publisher": "U.S. Department of Veterans Affairs",
         "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add a Tier 2 estimate of Cuban reconcentration deaths (for example Geoffrey Jensen or John Lawrence Tone, War and Genocide in Cuba).",
-      "Add Spanish government statements on reconcentration (e.g., Weyler's 1896 orders) for 'what those responsible said'.",
-      "Primary type is forced-removal because Spain's reconcentration is the main documented atrocity; review whether war-crime fits better for consistency with other war entries."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it. (Aug 12 armistice, Treaty of Paris cessions)",
+      "Add a Tier 2 estimate of Cuban reconcentration deaths (Tone, War and Genocide in Cuba) and Weyler's 1896 orders."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [],
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 6, US wars)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; figures and IACHR quote confirmed. Fixed: El Chorrillo lies next to the PDF headquarters (the attack on the neighborhood was without warning); reparation wording and report number; cut unsourced fire, 'thousands homeless' and Afro-Panamanian details."
       }
     ],
     "id": "panama-invasion-1989",
@@ -5634,9 +5643,9 @@
       "notes": "U.S. Southern Command also reported 314 Panamanian military dead."
     },
     "sections": {
-      "what_happened": "On December 20, 1989, the United States invaded Panama to remove and arrest its military ruler, Manuel Noriega. U.S. forces attacked the headquarters of the Panamanian Defense Forces in the densely populated El Chorrillo neighborhood without prior warning, and much of the neighborhood was destroyed by fire and fighting. Noriega surrendered on January 3, 1990.",
-      "who_was_affected": "Panamanian civilians, especially residents of El Chorrillo, a poor and largely Afro-Panamanian neighborhood; thousands were left homeless.",
-      "what_the_records_show": "Americas Watch (now Human Rights Watch) estimated at least 280 to 305 civilian deaths, about 50 percent higher than the Pentagon's original figure of 202. In Report No. 121/18 (October 5, 2018), the Inter-American Commission on Human Rights found that the operation 'did not comply with the basic principles of distinction, necessity, proportionality, and precaution', that the United States violated the right to life, and recommended full reparations.",
+      "what_happened": "On December 20, 1989, the United States invaded Panama to remove and arrest its military ruler, Manuel Noriega. U.S. forces attacked the densely populated El Chorrillo neighborhood, next to the Panamanian Defense Forces' headquarters, without prior warning, and displaced families were left living in shelters.",
+      "who_was_affected": "Panamanian civilians, especially residents of El Chorrillo.",
+      "what_the_records_show": "Americas Watch (now Human Rights Watch) estimated at least 280 to 305 civilian deaths, about 50 percent higher than the Pentagon's original figure of 202. In Report No. 121/18 (October 5, 2018), the Inter-American Commission on Human Rights found that the operation 'did not comply with the basic principles of distinction, necessity, proportionality, and precaution', that the United States violated the rights to life, integrity and personal security of those killed and injured; its earlier merits report (No. 169/17) recommended comprehensive reparation.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -5658,8 +5667,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/legacy/campaigns/iraq/panama91_appen.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -5668,26 +5677,31 @@
         "publisher": "Inter-American Commission on Human Rights, Organization of American States",
         "url": "https://oas.org/en/iachr/media_center/PReleases/2018/258.asp",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add Panama's December 20, 1989 Commission findings (identified victims) for the higher end of the range.",
-      "Add the U.S. government's stated justification (President George H.W. Bush's December 20, 1989 address) for 'what those responsible said'.",
-      "Possibly better typed as a single short war; check against the 1,000 battle-death scope rule (it falls below; included because the US is the priority)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it. (Noriega's surrender, Jan 3, 1990)",
+      "Add a source for the fire damage and homelessness in El Chorrillo, Panama's 2019 commission findings, and Bush's Dec 20, 1989 address."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [],
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 6, US wars)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (UN News) and s2 (HRW): convictions, 700,000 figure, NATO findings and Yugoslav claims confirmed. Wording matched to sources; Milutinović acquittal added; cut unsourced reprisals line. Needs Tier 1."
       }
     ],
     "id": "kosovo-war",
@@ -5734,9 +5748,9 @@
       "notes": ""
     },
     "sections": {
-      "what_happened": "Yugoslav and Serbian forces fought the Kosovo Liberation Army in 1998 and 1999. From March 24, 1999, NATO, led by the United States, bombed Yugoslavia for 78 days to force a withdrawal from Kosovo. During the bombing, Yugoslav and Serbian forces carried out a campaign of killings and mass expulsion of Kosovo Albanians. NATO strikes also killed civilians, including through cluster bombs. Yugoslav forces withdrew in June 1999.",
-      "who_was_affected": "Kosovo Albanians, who were killed and expelled en masse; civilians in Serbia and Kosovo killed in NATO strikes; later, Serbs and Roma in Kosovo targeted in reprisals.",
-      "what_the_records_show": "The International Criminal Tribunal for the former Yugoslavia convicted five senior Serbian and Yugoslav officials in 2009 of crimes against humanity and war crimes, including deportation and forcible transfer, finding that at least 700,000 Kosovo Albanians left Kosovo. Human Rights Watch found that 'NATO committed violations of international humanitarian law' and that about 500 civilians died in 90 incidents of NATO bombing, up to 150 of them from cluster bombs.",
+      "what_happened": "Yugoslav and Serbian forces fought the Kosovo Liberation Army in 1998 and 1999. From March 24, 1999, NATO, led by the United States, bombed Yugoslavia for 78 days to force a withdrawal from Kosovo. During the bombing, Yugoslav and Serbian forces carried out a broad campaign of violence against Kosovo Albanian civilians, including mass deportation. NATO strikes killed about 500 civilians, as many as 150 of them in incidents involving cluster bombs. Yugoslav forces withdrew in June 1999.",
+      "who_was_affected": "Kosovo Albanians, who were attacked and deported en masse; civilians in Serbia and Kosovo killed in NATO strikes.",
+      "what_the_records_show": "The International Criminal Tribunal for the former Yugoslavia convicted five senior Serbian and Yugoslav officials on February 26, 2009 (a sixth, Milan Milutinović, was acquitted) of crimes against humanity and war crimes, including deportation and forcible transfer, finding that at least 700,000 Kosovo Albanians left Kosovo. Human Rights Watch found that 'NATO committed violations of international humanitarian law' and that about 500 civilians died in 90 incidents of NATO bombing, as many as 150 of them in incidents involving cluster bombs.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -5762,8 +5776,8 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2009/02/292492-un-tribunal-convicts-five-top-serbian-officials-war-crimes-kosovo",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -5772,27 +5786,33 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2000/02/07/new-figures-civilian-deaths-kosovo-war",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add the ICTY Milutinovic et al. judgment itself as Tier 1.",
-      "Add total deaths in Kosovo from a Tier 2 source (e.g., Humanitarian Law Center's Kosovo Memory Book).",
-      "Add NATO and U.S. statements on civilian casualties (e.g., the Chinese embassy strike, Grdelica train) and the ICTY prosecutor's 2000 decision not to investigate NATO.",
-      "Location country 'Kosovo' is used even though Kosovo's status is disputed; review naming."
-    ]
+      "Needs Tier 1: the ICTY Milutinović et al. judgment.",
+      "Cut until sourced: reprisals against Serbs and Roma after the war; total deaths in Kosovo (Kosovo Memory Book)."
+    ],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it. (78-day bombing, June withdrawal)"
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [],
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 6, US wars)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (HRW 2012): 72 deaths, NATO responses confirmed; NATO's reason for not investigating stated; cut unsourced reprisals. Needs Tier 1."
       }
     ],
     "id": "libya-2011",
@@ -5833,8 +5853,8 @@
       "notes": ""
     },
     "sections": {
-      "what_happened": "In February 2011, Libyans rose up against Muammar Gaddafi's government, which responded with force. The UN Security Council authorized military action to protect civilians, and from March 19 a U.S.-led and then NATO-led air campaign struck Gaddafi's forces. Rebel forces took Tripoli in August, and Gaddafi was killed in October 2011. NATO air strikes killed civilians in some attacks, and NATO did not investigate them.",
-      "who_was_affected": "Libyan civilians in cities attacked by government forces, civilians killed in NATO strikes, and people targeted in reprisals by both sides.",
+      "what_happened": "In February 2011, Libyans rose up against Muammar Gaddafi's government, which responded with force. The UN Security Council authorized military action to protect civilians, and from March 19 a U.S.-led and then NATO-led air campaign struck Gaddafi's forces. Rebel forces took Tripoli in August, and Gaddafi was killed in October 2011. NATO air strikes killed civilians in some attacks, and NATO said it had no mandate to investigate them on the ground.",
+      "who_was_affected": "Libyan civilians in cities attacked by government forces, and civilians killed in NATO strikes.",
       "what_the_records_show": "Human Rights Watch examined eight NATO air strikes that killed 72 civilians, including 20 women and 24 children, and found NATO had provided no specific information that the targets were military. NATO said it could not conduct post-operation investigations into civilian casualties in Libya.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -5857,21 +5877,24 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2012/05/14/nato-investigate-civilian-deaths-libya",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Thin entry. Needs Tier 1 sources: UN Security Council Resolution 1973 (2011), the UN Commission of Inquiry on Libya (2012), and the ICC arrest warrant for Muammar Gaddafi (June 2011).",
-      "Add abuses by Gaddafi's forces and by rebel forces (e.g., Tawergha expulsion) with sources.",
-      "Overall death toll needs a sourced range."
-    ]
+      "Needs Tier 1: UN Security Council Resolution 1973 (2011), the UN Commission of Inquiry on Libya (2012), and the ICC warrant for Gaddafi (June 2011).",
+      "Add abuses by Gaddafi's forces and by rebel forces (e.g. Tawergha expulsion) with sources; 'reprisals by both sides' was cut until then."
+    ],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "related": [
       "yazidi-genocide",
       "syrian-civil-war",
@@ -5881,6 +5904,10 @@
       {
         "date": "2026-12-16",
         "change": "Created as a war entry (wars research batch 6, US wars)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (AP via NBC) and s2 (Amnesty): Mosul 9,000-11,000 with attribution split, coalition's 326, Raqqa 1,600 'reportedly' killed, 159 admitted, IS human shields confirmed. Needs Tier 1."
       }
     ],
     "id": "war-against-isis",
@@ -5955,8 +5982,8 @@
         "publisher": "NBC News",
         "url": "https://www.nbcnews.com/storyline/isis-uncovered/liberating-mosul-isis-left-more-9-000-civilians-dead-report-n831431",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -5965,16 +5992,18 @@
         "publisher": "Amnesty International",
         "url": "https://www.amnesty.org/en/latest/news/2019/04/syria-unprecedented-investigation-reveals-us-led-coalition-killed-more-than-1600-civilians-in-raqqa-death-trap/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add Tier 1 sources: Combined Joint Task Force-Operation Inherent Resolve civilian casualty reports, and UN (UNAMI/OHCHR) reports on Mosul.",
-      "Add the 2019 Baghuz air strike (New York Times, 2021) and the Pentagon's 2022 Civilian Harm Mitigation plan.",
-      "Non-state party (Islamic State): check against evidence standard rule 1.2.",
-      "Related id yazidi-genocide comes from PR 1."
-    ]
+      "Needs Tier 1: Operation Inherent Resolve civilian casualty reports and UN (UNAMI/OHCHR) reports on Mosul."
+    ],
+    "additions": [
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it (incl. Baghuz, March 2019).",
+      "Add the 2019 Baghuz air strike and the 2022 Civilian Harm Mitigation plan. Non-state party (Islamic State): same open question on standard 1.2."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
