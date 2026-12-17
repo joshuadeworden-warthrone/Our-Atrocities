@@ -81,7 +81,9 @@
       var bowl = new T.Mesh(geo('bowl', function () { return new T.SphereGeometry(1.0, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2); }), mat(c, { rough: 0.35 }));
       bowl.material.side = T.DoubleSide;
       var rim = new T.Mesh(geo('bowlRim', function () { return new T.TorusGeometry(1.0, 0.08, 8, 40); }), mat(c, { glow: 0.7 }));
-      rim.rotation.x = Math.PI / 2; g.add(bowl); g.add(rim); g.rotation.x = 0.5; return g;
+      rim.rotation.x = Math.PI / 2; g.add(bowl); g.add(rim);
+      // Turn the opening toward the viewer (+z points away from the globe), slightly tilted.
+      g.rotation.x = Math.PI / 2 - 0.45; g.position.z = 0.35; return g;
     },
     'covert-intervention': function (c) {
       return new T.Mesh(geo('dodeca', function () { return new T.DodecahedronGeometry(1.05); }), mat(c, { flat: true, glow: 0.15, metal: 0.6 }));
@@ -165,6 +167,8 @@
     glowTex = new T.CanvasTexture(c); return glowTex;
   }
   var live = [];
+  // Icons sit at objectAltitude 0.03 of a 100-unit globe radius = 3 units above the surface.
+  var SURFACE = 3, LIFT = 1.45;
   var globalScale = 1;
   function make(e, type, color, opts) {
     opts = opts || {};
@@ -173,9 +177,16 @@
     var spin = new T.Group();
     spin.add(build(color));
     outer.add(spin);
+    // Ground marker: a thin stem down to a soft ring on the surface, so each icon reads as a pin
+    // standing on its exact location (and never looks sunk into the globe).
+    var stemMat = new T.MeshBasicMaterial({ color: color, transparent: true, opacity: 0.55, depthWrite: false });
+    var stem = new T.Mesh(geo('stem', function () { var c = new T.CylinderGeometry(0.05, 0.05, 1, 6); c.rotateX(Math.PI / 2); c.translate(0, 0, 0.5); return c; }), stemMat);
+    stem.userData.stem = true; outer.add(stem);
+    var ring = new T.Mesh(geo('gring', function () { return new T.RingGeometry(0.55, 0.8, 32); }), new T.MeshBasicMaterial({ color: color, transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false }));
+    ring.userData.ground = true; outer.add(ring);
     // Invisible, slightly larger target so small or crowded icons are easy to click.
     var hit = new T.Mesh(geo('hit', function () { return new T.SphereGeometry(1.7, 10, 8); }), hitMat || (hitMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })));
-    outer.add(hit);
+    hit.position.z = LIFT; outer.add(hit);
     var glow = new T.Sprite(new T.SpriteMaterial({ map: glowTexture(), color: color, transparent: true, opacity: opts.theory ? 0.3 : 0.6, blending: T.AdditiveBlending, depthWrite: false }));
     glow.scale.set(5, 5, 1); glow.userData.glow = true; spin.add(glow);
     if (opts.now) {
@@ -207,7 +218,14 @@
         if (pc.userData.pulse) { if (calm) { pc.material.opacity = 0.5; pc.scale.setScalar(1.4); continue; } var f = (t * 0.7 + u.phase) % 1; pc.scale.setScalar(1 + f * 1.4); pc.material.opacity = 0.85 * (1 - f); }
       }
       u.spin.rotation.y += dt * (0.8 * mo + u.hover * 2.5);
-      u.spin.position.z = Math.sin(t * 1.8 + u.phase) * 0.6 * mo;
+      // Keep the icon (about 2 units tall) floating above the ground; bob gently.
+      u.spin.position.z = LIFT + Math.sin(t * 1.8 + u.phase) * 0.35 * mo;
+      var ground = -SURFACE / s;
+      for (var q = 0; q < o.children.length; q++) {
+        var gc = o.children[q];
+        if (gc.userData.ground) { gc.position.z = ground + 0.02; gc.material.opacity = 0.35 + u.hover * 0.4 + (u.active ? 0.3 : 0); }
+        if (gc.userData.stem) { gc.position.z = ground; gc.scale.z = Math.max(0.01, u.spin.position.z - 1 - ground); }
+      }
       u.spin.traverse(function (m) {
         if (m.userData && m.userData.orbit) m.rotation.z += dt * 1.6 * mo;
         if (m.isSprite) return;
@@ -220,6 +238,25 @@
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+
+  // Brand logo: the red genocide icon (octahedron and ring), turning on its x axis.
+  function mountLogo(el) {
+    if (!el) return;
+    var size = 34, r;
+    try { r = new T.WebGLRenderer({ alpha: true, antialias: true }); } catch (e) { return; }
+    r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.setSize(size, size);
+    var sc = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 0.1, 50); cam.position.set(0, 0, 6.2);
+    sc.add(new T.AmbientLight(0xffffff, 0.7)); var dl = new T.DirectionalLight(0xffffff, 1.4); dl.position.set(3, 4, 6); sc.add(dl);
+    var icon = BUILDERS.genocide('#e63946'); sc.add(icon);
+    el.classList.add('logo-3d'); el.appendChild(r.domElement);
+    (function spin(now) {
+      var calm = window.OAPrefs && window.OAPrefs.reducedMotion();
+      icon.rotation.x = calm ? 0.35 : now / 1000 * 1.1;
+      icon.children.forEach(function (c) { if (c.userData.orbit && !calm) c.rotation.z = now / 1000 * 1.6; });
+      r.render(sc, cam); requestAnimationFrame(spin);
+    })(0);
+  }
+  mountLogo(document.querySelector('.brand-mark'));
 
   window.OAIcons = {
     make: make, setHover: setHover, setActive: setActive, prune: prune, glyphs: GLYPHS,
