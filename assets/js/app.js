@@ -10,6 +10,7 @@
     ['forced-removal', 'Forced removal and internment', '#4f9dde'],
     ['enslavement-forced-labor', 'Enslavement and forced labor', '#9b6b43'],
     ['repression', 'Repression', '#7bc47f'],
+    ['famine', 'Famine', '#c9a227'],
     ['covert-intervention', 'Covert intervention', '#8a8fa3'],
     ['protest-resistance', 'Protest and resistance', '#f2e94e'],
     ['covert-program', 'Covert program', '#5fd3c6'],
