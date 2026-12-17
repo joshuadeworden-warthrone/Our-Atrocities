@@ -2304,6 +2304,10 @@
       {
         "date": "2026-12-17",
         "change": "Rebuilt in depth: ICJ, ICC, UN inquiry, rights groups, scholars, Israel's position, casualty studies, ceasefire"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Rewrote opening to place October 7 in its history; linked historical context events"
       }
     ],
     "id": "gaza-genocide-allegation",
@@ -2319,7 +2323,13 @@
       "gaza-hospital-mass-graves",
       "nuseirat-hostage-raid",
       "rafah-tent-camp-strike",
-      "al-jazeera-journalists-strike"
+      "al-jazeera-journalists-strike",
+      "nakba-1948",
+      "occupation-1967-settlements",
+      "gaza-blockade",
+      "great-march-of-return",
+      "gaza-war-2014",
+      "second-intifada-suicide-bombings"
     ],
     "location": {
       "name": "Gaza Strip",
@@ -2357,7 +2367,7 @@
     },
     "evidence_strength": "contested",
     "sections": {
-      "what_happened": "After the Hamas-led attack on southern Israel on October 7, 2023, Israel declared war on Hamas and imposed a full siege on Gaza. Bombardment and ground operations over two years destroyed most of Gaza's buildings and displaced most of its population, repeatedly. Israel restricted and at times halted the entry of food, fuel and medicine, and in August 2025 the UN-backed famine monitor confirmed famine in Gaza City. A US-brokered ceasefire took effect on October 10, 2025 and the remaining living hostages were released, but Israeli strikes continued: Gaza's health ministry reported about 1,450 Palestinians killed in the following year, and Israeli forces held about 70 percent of the territory.",
+      "what_happened": "The war in Gaza did not begin in 2023. During the 1947 to 1949 war, more than 700,000 Palestinians fled or were expelled from what became Israel, and about 200,000 of them took refuge in Gaza (the Nakba; see linked events). Israel has occupied Gaza, the West Bank and East Jerusalem since 1967; the ICJ found in 2024 that this occupation is unlawful. After Hamas took control of Gaza in 2007, Israel and Egypt imposed a blockade, and Gaza went through wars in 2008 to 2009, 2012, 2014 and 2021, along with the Great March of Return protests of 2018 to 2019. On October 7, 2023, Hamas-led fighters attacked southern Israel, killing about 1,200 people and taking 251 hostages, after Israeli intelligence and political leaders had dismissed warnings of exactly such an attack. Israel then declared war on Hamas and imposed a full siege on Gaza. Bombardment and ground operations over two years destroyed most of Gaza's buildings and displaced most of its population, repeatedly. Israel restricted and at times halted the entry of food, fuel and medicine, and in August 2025 the UN-backed famine monitor confirmed famine in Gaza City. A US-brokered ceasefire took effect on October 10, 2025 and the remaining living hostages were released, but Israeli strikes continued: Gaza's health ministry reported about 1,450 Palestinians killed in the following year, and Israeli forces held about 70 percent of the territory.",
       "who_was_affected": "Palestinians in Gaza. The Gaza Ministry of Health recorded 74,808 people killed as of December 2, 2026 (UN OCHA). A peer-reviewed study in The Lancet estimated 64,260 violent deaths by June 30, 2024, about 41 percent more than the ministry had recorded then, with about 59 percent women, children and older people. An Israeli military intelligence database reported by +972 Magazine and the Guardian listed about 8,900 named militants as dead when the ministry's toll was about 53,000, implying at least 83 percent of the dead were civilians; the army called those figures incorrect. CPJ counts 187 Palestinian journalists killed in Gaza.",
       "what_the_records_show": "International Court of Justice: in South Africa v. Israel, the Court found on January 26, 2024 that at least some of the rights South Africa sought to protect under the Genocide Convention were plausible, and ordered Israel 15 to 2 to take all measures to prevent genocidal acts, and 16 to 1 to enable humanitarian aid and to punish incitement. Israel filed its Counter-Memorial in March 2026 with objections to jurisdiction; an order of May 21, 2026 set South Africa's Reply for November 2027 and Israel's Rejoinder for May 2029, so no ruling on the merits is expected before then. International Criminal Court: on November 21, 2024 it issued arrest warrants for Prime Minister Benjamin Netanyahu and former Defense Minister Yoav Gallant for the war crime of starvation as a method of warfare and the crimes against humanity of murder, persecution and other inhumane acts, from at least October 8, 2023 to May 20, 2024. UN Commission of Inquiry: concluded on September 16, 2025 that Israel has committed genocide, finding four of the five acts in the Convention, and in October 2026 that Israel was continuing to commit genocidal acts despite the ceasefire. Human rights groups: Amnesty International (December 2024), B'Tselem and Physicians for Human Rights Israel (July 2025) concluded Israel is committing genocide; Human Rights Watch (December 2024) found the crime against humanity of extermination and acts of genocide, without concluding that genocidal intent was established. The International Association of Genocide Scholars resolved in September 2025, with 86 percent of voting members in favor, that Israel's actions meet the legal definition of genocide.",
       "what_those_responsible_said": [
@@ -2622,7 +2632,8 @@
       "Add a direct, dated, sourced Israeli government statement disputing the Ministry of Health figures.",
       "OCHA PDF layout was garbled when read; confirm 74,808.",
       "Add the ICC press release itself (icc-cpi.int blocked automated reading) and the full UN COI report A/HRC/60/CRP.3.",
-      "Add Herzog (12 October 2023) and Katz (13 October 2023) statements that the ICJ took note of, from the ICJ order text or South Africa's application."
+      "Add Herzog (12 October 2023) and Katz (13 October 2023) statements that the ICJ took note of, from the ICJ order text or South Africa's application.",
+      "About 200,000 1948 refugees arriving in Gaza is from memory; source it (UNRWA). 2008-09, 2012 and 2021 wars are named without their own entries yet."
     ]
   },
   {
@@ -15886,12 +15897,18 @@
       {
         "date": "2026-12-17",
         "change": "Created from Gaza research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Added documented intelligence failures and the 'allowed to happen' question"
       }
     ],
     "id": "october-7-attack",
     "title": "October 7 attack on southern Israel",
     "related": [
-      "gaza-genocide-allegation"
+      "gaza-genocide-allegation",
+      "second-intifada-suicide-bombings",
+      "gaza-blockade"
     ],
     "location": {
       "name": "Southern Israel near Gaza (marker at Kibbutz Be'eri)",
@@ -15934,7 +15951,7 @@
     "sections": {
       "what_happened": "On October 7, 2023, fighters led by Hamas's armed wing broke through the Gaza perimeter fence and attacked Israeli army posts, kibbutzim, towns and the Nova music festival. They killed about 1,200 people, most of them civilians, and took 251 people to Gaza as hostages.",
       "who_was_affected": "Israeli civilians, including children and older people, foreign workers, and soldiers and police. HRW, using AFP data, counts 815 civilians among 1,195 killed. 251 people were taken hostage; the last 20 living hostages were released in October 2025.",
-      "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024.",
+      "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024. Israel had warnings. More than a year before the attack, Israeli intelligence obtained Hamas's roughly 40-page battle plan, code-named 'Jericho Wall', which officials judged aspirational; in July 2023 a veteran analyst warned that Hamas had trained to carry it out and was dismissed (New York Times, December 2023). Female surveillance soldiers at the Nahal Oz base reported Hamas drills near the fence, including training to kidnap soldiers, and say they got no response; 15 of them were killed and seven taken on October 7. Israel's Shin Bet security agency concluded in March 2025 that a policy of keeping calm with Hamas had allowed a massive buildup, that Qatari money meant for Gaza's civil government was diverted to Hamas's military wing, and that warning signs in the hours before the attack were dismissed. The army's own inquiries, presented in February 2025, also found it had failed.",
       "what_those_responsible_said": [
         {
           "date": "2023-10-24",
@@ -15963,6 +15980,19 @@
             {
               "view": "The UN Commission of Inquiry reported that Israeli forces applied the 'Hannibal Directive' in several locations and killed at least 14 Israeli civilians.",
               "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Did Israel's leaders let the attack happen on purpose?",
+          "positions": [
+            {
+              "view": "Israel's own inquiries, the Shin Bet and press investigations document ignored warnings and a policy of containing Hamas, including allowing Qatari cash into Gaza. These show failure and a deliberate strategy of managing Hamas, but no record shows that anyone chose to let the attack happen. The claim that it was deliberately allowed is unproven.",
+              "source_id": "s6"
+            },
+            {
+              "view": "Prime Minister Netanyahu's office blamed the security services, saying the Shin Bet chief 'did not see fit to wake the Prime Minister', and he has resisted a state commission of inquiry.",
+              "source_id": "s7"
             }
           ]
         }
@@ -16018,13 +16048,45 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Israeli officials repeatedly dismissed warning signs before Hamas attack, report claims (on the NYT 'Jericho Wall' report, 1 December 2023)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/show/israeli-officials-repeatedly-dismissed-warning-signs-before-hamas-attack-report-claims",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "What went wrong? Israel's spy agency lists failures in preventing Oct. 7 attack (5 March 2025)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2025/03/05/nx-s1-5318591/israel-shin-bet-security-failure-october-7-attack",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "They were Israel's eyes on the border, but their warnings about Hamas went unheard (8 October 2024)",
+        "publisher": "NBC News",
+        "url": "https://www.nbcchicago.com/news/national-international/they-were-israels-eyes-on-the-border-but-their-warnings-about-hamas-went-unheard/3567610/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
       }
     ],
     "review_notes": [
       "Hamas is a non-state armed group that governed Gaza de facto. Check against evidence standard section 1.2 (same open question as ISIS and the RSF).",
       "Ghazi Hamad quote comes via a MEMRI translation reported by the Times of Israel; find the LBC broadcast or a second independent translation.",
       "Add the UN SRSG-SVC report itself (A/78/... March 2024) as a Tier 1 source.",
-      "Hostage outcomes (released, killed in captivity, bodies returned) need a current sourced summary."
+      "Hostage outcomes (released, killed in captivity, bodies returned) need a current sourced summary.",
+      "Netanyahu's reported 2019 remarks that money to Hamas was part of a strategy to keep Palestinians divided are widely cited but come from an unnamed source; not included until a primary account is found.",
+      "IDF February 2025 probe findings need their own source."
     ]
   },
   {
@@ -17709,5 +17771,744 @@
       ]
     },
     "review_notes": "Single source and single incident; consider widening to the Moura massacre (2022, UN found 500+ killed) as the anchor event. Coordinates approximate."
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "related": [
+      "gaza-genocide-allegation",
+      "nakba-1948"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as historical context for the Gaza war"
+      }
+    ],
+    "id": "king-david-hotel-bombing",
+    "title": "King David Hotel bombing",
+    "location": {
+      "name": "King David Hotel, Jerusalem (British Mandate administration headquarters)",
+      "country": "Israel",
+      "lat": 31.774,
+      "lng": 35.222,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1946-07-22",
+      "end": "1946-07-22",
+      "display": "July 22, 1946"
+    },
+    "responsible": [
+      {
+        "party": "Irgun (Irgun Zvai Le'umi)",
+        "unit": "Jewish underground militia commanded by Menachem Begin, fighting British rule"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 91,
+        "high": 91,
+        "note": "41 Arabs, 28 Britons, 17 Jews and 5 others (Hoffman)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "The Irgun, a Jewish underground militia fighting British rule in Mandatory Palestine, bombed the wing of the King David Hotel in Jerusalem that housed the British civil administration and army headquarters. Militants disguised as Arab workers planted explosives in the basement.",
+      "who_was_affected": "91 people were killed and nearly 70 injured, most of them civilians: 41 Arabs, 28 Britons, 17 Jews and five others, including clerks, typists and hotel staff.",
+      "what_the_records_show": "Historian Bruce Hoffman describes it as the deadliest terrorist attack of its era. The Irgun said it gave phone warnings that were ignored; Hoffman finds that the warnings arrived only minutes before the blast and never reached senior officials.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was a warning given in time?",
+          "positions": [
+            {
+              "view": "The Irgun and Begin said they gave three warnings and a window of about 25 minutes.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Hoffman finds the warnings reached the hotel about 10 and 5 minutes before the explosion and that claims the British ignored them are unproven.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The Bombing of the King David Hotel, July 1946 (Bruce Hoffman, Small Wars and Insurgencies, 2020)",
+        "publisher": "University of St Andrews research repository",
+        "url": "https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/24114/Hoffman_2020_SWI_BombingKingDavid_AAM.pdf?sequence=1",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source, for example the British government's 1946 statement to Parliament or the Mandate inquiry.",
+      "Irgun is a non-state militia; see the open question on evidence standard section 1.2. Begin later became Israel's prime minister."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "related": [
+      "gaza-genocide-allegation",
+      "nakba-1948"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as historical context for the Gaza war"
+      }
+    ],
+    "id": "deir-yassin-massacre",
+    "title": "Deir Yassin massacre",
+    "location": {
+      "name": "Deir Yassin (now Givat Shaul, Jerusalem)",
+      "country": "Israel",
+      "lat": 31.786,
+      "lng": 35.179,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1948-04-09",
+      "end": "1948-04-09",
+      "display": "April 9, 1948"
+    },
+    "responsible": [
+      {
+        "party": "Irgun and Lehi",
+        "unit": "Zionist militias (Lehi was also called the Stern Gang), in an operation coordinated with the Haganah"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 100,
+        "high": 250,
+        "note": "At least 107 by later counts; a 1948 British report to the UN said about 250"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "Irgun and Lehi fighters attacked the Palestinian village of Deir Yassin west of Jerusalem and killed many of its residents, including women, children and older people, five weeks before Israel declared independence.",
+      "who_was_affected": "Palestinian villagers of Deir Yassin. Estimates of the dead range from about 100 to 250; later counts put it at at least 107.",
+      "what_the_records_show": "A Red Cross representative who entered on April 11 reported about 150 bodies in one cave and about 50 elsewhere. Israeli historian Benny Morris, working from Israeli archives, documents looting, burning of bodies and reports of mutilation and rape, and writes that the massacre was followed by mass flight of Arabs from their towns and villages.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "Early reports, including a British delegation report to the UN, said about 250; later research puts it at about 100 to 110.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The Deir Yassin massacre: Why it still matters 75 years later (9 April 2023)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2023/4/9/the-deir-yassin-massacre-why-it-still-matters-75-years-later",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Birth of the Palestinian Refugee Problem Revisited (Benny Morris, 2004)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/books/birth-of-the-palestinian-refugee-problem-revisited/8AE72A6813CEA7DDDE8F9386313F0D97",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source: the ICRC delegate Jacques de Reynier's report, or the 1948 British report to the UN.",
+      "Morris's 100 to 110 figure is from memory; cite the book's page.",
+      "Irgun and Lehi are non-state militias; see the open question on evidence standard section 1.2."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "related": [
+      "gaza-genocide-allegation",
+      "deir-yassin-massacre",
+      "king-david-hotel-bombing",
+      "occupation-1967-settlements"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as historical context for the Gaza war"
+      }
+    ],
+    "id": "nakba-1948",
+    "title": "The Nakba: Palestinian expulsion and flight",
+    "location": {
+      "name": "Mandatory Palestine and the new State of Israel (marker at Lydda)",
+      "country": "Israel",
+      "lat": 31.951,
+      "lng": 34.888,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1947-11",
+      "end": "1949",
+      "display": "November 1947 to 1949"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Haganah, then the Israel Defense Forces, and the Irgun and Lehi militias"
+      }
+    ],
+    "type": {
+      "primary": "forced-removal",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 700000,
+        "high": 900000,
+        "note": "Palestinians expelled or fled: Amnesty 'more than 700,000'; UNHCR 750,000 to 900,000"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "During the 1947 to 1949 war that followed the UN partition plan and Israel's founding, more than 700,000 Palestinian Arabs fled or were expelled from their homes in the territory that became Israel. Hundreds of villages were depopulated and most were later destroyed, and Israel did not allow refugees to return. Palestinians call this the Nakba ('catastrophe'). Arab states' armies invaded in May 1948, and there was violence by both sides.",
+      "who_was_affected": "Palestinian Arabs from towns and villages across the territory that became Israel, most of whom ended up as refugees in Gaza, the West Bank, Lebanon, Syria and Jordan. Their descendants are registered as refugees with UNRWA.",
+      "what_the_records_show": "The UN General Assembly resolved in December 1948 (resolution 194) that refugees wishing to return to their homes and live at peace should be permitted to do so, and that compensation should be paid to those choosing not to return. Israeli historians working from newly opened Israeli military archives, notably Benny Morris, documented expulsions and atrocities by Jewish forces as well as flight driven by fear and the fighting.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Were Palestinians expelled under a plan, or did they flee the war?",
+          "positions": [
+            {
+              "view": "Benny Morris, from Israeli military archives, found both expulsions and atrocities and flight from fear and fighting, and argues there was no single master plan, though he describes Plan Dalet as permitting expulsions (see review notes).",
+              "source_id": "s3"
+            },
+            {
+              "view": "Historian Ilan Pappé argues the expulsions were a planned ethnic cleansing (see review notes).",
+              "source_id": "s3"
+            },
+            {
+              "view": "The traditional Israeli account says most Palestinians left at the urging of Arab leaders; archival research has largely not supported this (see review notes).",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "About the Nakba",
+        "publisher": "Amnesty International",
+        "url": "https://nakba.amnesty.org/en/about/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The State of the World's Refugees 2006, Box 5.1 (Palestinian refugees)",
+        "publisher": "UNHCR (via UNISPAL)",
+        "url": "https://www.un.org/unispal/?p=204463",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Birth of the Palestinian Refugee Problem Revisited (Benny Morris, 2004)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/books/birth-of-the-palestinian-refugee-problem-revisited/8AE72A6813CEA7DDDE8F9386313F0D97",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Add UN General Assembly resolution 194 text as a Tier 1 source.",
+      "Pappé (The Ethnic Cleansing of Palestine, 2006) and the 'Arab leaders' orders' account need their own citations.",
+      "Morris's characterization of Plan Dalet is from memory; check the book.",
+      "Add Lydda and Ramle expulsions (July 1948) with a source, since the marker sits at Lydda.",
+      "Include Jewish communities attacked in the same war (for example Gush Etzion, May 1948) as related events for completeness."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": false,
+    "related": [
+      "gaza-genocide-allegation",
+      "nakba-1948",
+      "gaza-blockade"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as historical context for the Gaza war"
+      }
+    ],
+    "id": "occupation-1967-settlements",
+    "title": "Occupation of Palestinian territory and settlements",
+    "location": {
+      "name": "West Bank, East Jerusalem and Gaza (marker in the West Bank)",
+      "country": "Palestine",
+      "lat": 31.95,
+      "lng": 35.25,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1967-06",
+      "end": "2026",
+      "display": "June 1967 to present"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israeli government, military administration and settlement authorities"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": [
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "Israel captured the West Bank, East Jerusalem and Gaza in the June 1967 war and has occupied them since, building settlements in the West Bank and East Jerusalem. Israel withdrew its settlers and troops from inside Gaza in 2005 but kept control of its borders, airspace and sea.",
+      "who_was_affected": "Palestinians in the occupied territories, who live under Israeli military rule without citizenship, with restrictions on movement, land and building.",
+      "what_the_records_show": "The International Court of Justice gave an advisory opinion on July 19, 2024, finding 11 to 4 that Israel's continued presence in the Occupied Palestinian Territory is unlawful and must end as rapidly as possible, and 14 to 1 that Israel must cease all new settlement activity, evacuate all settlers and make reparation.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Is the occupation lawful?",
+          "positions": [
+            {
+              "view": "The ICJ found Israel's continued presence unlawful (11 to 4) and its settlements in breach of international law.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Israel rejects the advisory opinion and says the territory is disputed and its presence is needed for security (see review notes).",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Summary of the Advisory Opinion of 19 July 2024 (Legal Consequences arising from the Policies and Practices of Israel in the Occupied Palestinian Territory)",
+        "publisher": "International Court of Justice",
+        "url": "https://icj-cij.org/node/204176",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Israel's response to the opinion needs a dated, sourced statement.",
+      "Add UN Security Council resolution 2334 (2016) and settler population figures with sources."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": false,
+    "related": [
+      "gaza-genocide-allegation",
+      "occupation-1967-settlements",
+      "great-march-of-return"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as historical context for the Gaza war"
+      }
+    ],
+    "id": "gaza-blockade",
+    "title": "Blockade of Gaza",
+    "location": {
+      "name": "Gaza Strip",
+      "country": "Palestine",
+      "lat": 31.4,
+      "lng": 34.4,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2007-06",
+      "end": "2026",
+      "display": "June 2007 to present (restrictions since the 1990s)"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israeli government and military, with Egypt controlling the Rafah crossing"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 2100000,
+        "high": 2100000,
+        "note": "Gaza population (OCHA, 2022)"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "After Hamas took control of Gaza by force in June 2007, Israel sharply tightened existing restrictions on the movement of people and goods in and out of the territory, citing security. Egypt also restricted its Rafah crossing.",
+      "who_was_affected": "Gaza's 2.1 million people. By 2022, OCHA reported unemployment of 46.6 percent, 62 percent of people needing food assistance, power for about half of demand, and 78 percent of piped water unfit to drink.",
+      "what_the_records_show": "OCHA reports that the blockade has raised concern about collective punishment and that UN Security Council resolution 1860 calls for it to be fully lifted.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Is the blockade lawful?",
+          "positions": [
+            {
+              "view": "OCHA notes concern about collective punishment, which is prohibited under the Geneva Conventions.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Israel says the restrictions are needed to stop weapons reaching Hamas and that it lets in enough humanitarian aid.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Gaza Strip: The humanitarian impact of 15 years of the blockade (June 2022)",
+        "publisher": "UN OCHA",
+        "url": "https://www.ochaopt.org/content/gaza-strip-humanitarian-impact-15-years-blockade-june-2022",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Red Cross: Gaza blockade illegal (14 June 2010)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2010/6/14/red-cross-gaza-blockade-illegal",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Add the ICRC's own June 2010 statement as a Tier 1 source (casebook page did not load)."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "related": [
+      "gaza-genocide-allegation",
+      "gaza-blockade"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as historical context for the Gaza war"
+      }
+    ],
+    "id": "great-march-of-return",
+    "title": "Shootings at the Great March of Return protests",
+    "location": {
+      "name": "Gaza perimeter fence",
+      "country": "Palestine",
+      "lat": 31.35,
+      "lng": 34.31,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2018-03-30",
+      "end": "2019-12",
+      "display": "March 2018 to December 2019"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israel Defense Forces snipers and units along the Gaza fence"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": [
+        "protest-resistance",
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 180,
+        "high": 189,
+        "note": "UN Commission of Inquiry: more than 180 Palestinians killed by end of 2018"
+      },
+      "affected": {
+        "low": 6106,
+        "high": 6106,
+        "note": "injured by live ammunition in 2018"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "From March 30, 2018, Palestinians in Gaza held weekly mass protests along the fence with Israel, demanding the right of return and an end to the blockade. Israeli forces responded with live fire.",
+      "who_was_affected": "Protesters, including children, journalists, health workers and people with disabilities. The UN Commission of Inquiry counted more than 180 Palestinians killed and 6,106 wounded by live ammunition in 2018. One Israeli soldier was killed outside the protest sites.",
+      "what_the_records_show": "The UN Commission of Inquiry on the 2018 protests found in February 2019 reasonable grounds to believe Israeli snipers shot at journalists, health workers, children and persons with disabilities, and that Israel committed serious violations of human rights and international humanitarian law.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Were the shootings justified?",
+          "positions": [
+            {
+              "view": "The UN Commission found most of those shot posed no imminent threat (see review notes).",
+              "source_id": "s1"
+            },
+            {
+              "view": "Israel says Hamas used the protests as cover for attacks on the fence and that troops fired to prevent breaches (see review notes).",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Gaza probe finds 'reasonable grounds' Israeli forces committed international human rights violations (28 February 2019)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/node/1033742",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Both positions in the disputed section need direct sourcing: the Commission's report A/HRC/40/74 and Israel's MFA response.",
+      "Upper figure 189 is from memory; confirm."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "related": [
+      "gaza-genocide-allegation",
+      "gaza-blockade"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as historical context for the Gaza war"
+      }
+    ],
+    "id": "gaza-war-2014",
+    "title": "2014 Gaza war",
+    "location": {
+      "name": "Gaza Strip and southern Israel",
+      "country": "Palestine",
+      "lat": 31.45,
+      "lng": 34.42,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2014-07-08",
+      "end": "2014-08-26",
+      "display": "July 8 to August 26, 2014 (51 days)"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israel Defense Forces ('Operation Protective Edge')"
+      },
+      {
+        "party": "Hamas",
+        "unit": "Hamas and other Palestinian armed groups firing rockets and mortars"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 1468,
+        "high": 1468,
+        "note": "civilians: 1,462 Palestinian and 6 Israeli (UN Commission); total deaths higher (see notes)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "During a 51-day war, Israel carried out airstrikes and a ground invasion in Gaza, and Palestinian armed groups fired rockets and mortars at Israel. It followed earlier Gaza wars in 2008 to 2009 and 2012.",
+      "who_was_affected": "The UN Commission of Inquiry reported 1,462 Palestinian civilians killed, about a third of them children, many in their homes; rockets and mortars killed six civilians in Israel and injured at least 1,600 people.",
+      "what_the_records_show": "The UN Commission of Inquiry reported on June 22, 2015 that it had gathered substantial information pointing to possible war crimes by both Israel and Palestinian armed groups.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who is responsible for civilian deaths?",
+          "positions": [
+            {
+              "view": "The UN Commission found possible war crimes by both sides.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Israel says Hamas used civilian areas for military purposes; Hamas's rockets were indiscriminate by design (see review notes).",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "UN Gaza Inquiry finds credible allegations of war crimes (22 June 2015)",
+        "publisher": "UN Office of the High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/un-gaza-inquiry-finds-credible-allegations-of-war-crimes",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Add OCHA's total: about 2,251 Palestinians killed and 67 Israeli soldiers (needs opening OCHA 'Key figures on the 2014 hostilities').",
+      "Consider separate entries for Cast Lead (2008-09, Goldstone report) and 2012."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "related": [
+      "gaza-genocide-allegation",
+      "october-7-attack"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as historical context for the Gaza war"
+      }
+    ],
+    "id": "second-intifada-suicide-bombings",
+    "title": "Suicide bombings against Israeli civilians",
+    "location": {
+      "name": "Israel (marker at Jerusalem)",
+      "country": "Israel",
+      "lat": 31.78,
+      "lng": 35.21,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2000-09-30",
+      "end": "2005",
+      "display": "2000 to 2005 (Second Intifada)"
+    },
+    "responsible": [
+      {
+        "party": "Hamas",
+        "unit": "Hamas, Palestinian Islamic Jihad, al-Aqsa Martyrs' Brigades and the PFLP"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 415,
+        "high": 415,
+        "note": "Israeli and other civilians killed by armed Palestinians, Sept 2000 to Aug 2002 (HRW); later total higher"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "During the Second Intifada, Palestinian armed groups sent suicide bombers into buses, restaurants, markets and other civilian places in Israel.",
+      "who_was_affected": "Israeli and other civilians. HRW counted more than 415 killed and over 2,000 injured by armed Palestinians from September 2000 to August 2002, most by suicide bombings, including 48 suicide bomb attacks on civilians in 2001 to mid-2002.",
+      "what_the_records_show": "Human Rights Watch concluded that the scale and systematic nature of these attacks met the definition of a crime against humanity. It attributed 18 attacks to Hamas, 12 to Islamic Jihad, 13 to the al-Aqsa Martyrs' Brigades and 3 to the PFLP, and found the Palestinian Authority politically responsible for failing to prosecute those involved.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Erased in a Moment: Suicide Bombing Attacks Against Israeli Civilians (15 October 2002)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/report/2002/10/15/erased-moment/suicide-bombing-attacks-against-israeli-civilians",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Primary responsible party set to Hamas for filtering; the groups are listed in the unit field. Consider separate party entries.",
+      "Add a Tier 1 source (Israeli government or B'Tselem casualty data) and a total for 2000 to 2005.",
+      "Add statements by the groups claiming attacks."
+    ]
   }
 ]
