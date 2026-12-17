@@ -205,7 +205,6 @@ body.touring .legend, body.touring .timeline { opacity: .35; }
 .verdict.yes { border-color: #3f7a45; background: #12241a; }
 .verdict.no { border-color: #7a3540; background: #241216; }
 #toggle-covert[aria-pressed=true] { border-color: #5fd3c6; background: #12312e; }
-body.covert-mode .topbar::after { content: "Covert programs and theories: documented secret programs, plus theories checked against the record"; position: absolute; top: 58px; left: 18px; font-size: 12px; color: #5fd3c6; }
 .place-events { list-style: none; padding: 0; }
 .place-events li { margin: 0 0 6px; }
 .place-events button { width: 100%; text-align: left; background: #0d1220; }
@@ -358,8 +357,6 @@ figure.thumb img { display: block; width: 100%; height: 150px; object-fit: cover
 #toggle-now[aria-pressed=true] { border-color: #ff5a5a; background: #3a1418; }
 #toggle-now::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff5a5a; margin-right: 6px; vertical-align: middle; animation: live 1.6s infinite; }
 @keyframes live { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-body.good-mode .topbar::after { content: "The good: laws, aid and redress that helped people, with their limits"; position: absolute; top: 58px; left: 18px; font-size: 12px; color: #6fd08c; }
-body.now-mode .topbar::after { content: "Now: ongoing events and cases before the courts"; position: absolute; top: 58px; left: 18px; font-size: 12px; color: #ff8a8a; }
 @media (max-width: 700px) { body.good-mode .topbar::after, body.now-mode .topbar::after { display: none; } }
 .topics[data-section=good] { border-color: #2f6b40; }
 .topics[data-section=good] .topic-group h3 { color: #6fd08c; }
@@ -442,3 +439,40 @@ body:has(#topics:not([hidden])) .topbar::after { display: none; }
 .part-of { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
 .part-of .link { padding: 0; color: var(--accent); }
 .topic-card .deeper { font-size: 11px; color: var(--accent); letter-spacing: .04em; }
+
+/* ---------- Personal stories ---------- */
+.people-grid { display: grid; gap: 8px; }
+.person-card { display: flex; gap: 12px; text-align: left; align-items: flex-start; padding: 10px; border-radius: 10px; background: linear-gradient(160deg, #161d2f, #0d1220); border: 1px solid var(--line); transition: border-color .15s ease, transform .15s ease; }
+.person-card:hover, .person-card:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
+.person-card .portrait { flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 30%, #3a3020, #141824); border: 1px solid #5a4a2a; }
+.person-card .portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.3); }
+.person-card .initials { font-family: Georgia, serif; font-size: 18px; color: var(--accent); }
+.person-text { display: flex; flex-direction: column; gap: 2px; }
+.person-text b { font-family: Georgia, serif; font-weight: 400; font-size: 17px; }
+.person-text .role { font-size: 12px; color: var(--muted); }
+.person-text .teaser { font-size: 13px; color: #c3c9d6; line-height: 1.4; margin-top: 2px; }
+.person-text .read { font-size: 12px; color: var(--accent); margin-top: 4px; }
+.person-para { font-size: 16px; line-height: 1.7; }
+.remember { margin: 14px 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: #151b2a; border-radius: 0 8px 8px 0; }
+.remember p { margin: 4px 0 0; }
+
+/* ---------- Share card modal ---------- */
+.share-card { max-width: 680px; }
+.share-card img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 8px 0; }
+.btnlike { display: inline-block; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; background: var(--accent); color: #111; }
+#share-modal[hidden] { display: none; }
+
+/* ---------- On this day ---------- */
+.otd-btn { position: fixed; z-index: 15; left: 14px; bottom: 54px; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(13,18,32,.9); }
+.otd-btn b { margin-left: 4px; background: var(--accent); color: #111; border-radius: 999px; padding: 0 7px; font-size: 12px; }
+.otd-btn span { color: var(--accent); }
+.otd { position: fixed; z-index: 45; left: 14px; bottom: 92px; width: min(380px, calc(100vw - 28px)); max-height: 50vh; overflow-y: auto; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.otd[hidden] { display: none; }
+.otd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.otd ol { list-style: none; padding: 0; margin: 0; }
+.otd li button { width: 100%; text-align: left; display: flex; gap: 10px; background: #0d1220; margin-bottom: 6px; font-size: 13px; line-height: 1.35; }
+.otd .yr { font-family: Georgia, serif; font-size: 18px; color: var(--accent); min-width: 48px; }
+@media (max-width: 700px) { body:has(#topics:not([hidden])) .otd-btn { display: none; } }
+body.touring .otd-btn { display: none; }
+@media (max-width: 700px) { .otd-btn { bottom: 112px; font-size: 12px; } .otd { bottom: 150px; } }
+.otd .yr small { display: block; font: 11px system-ui, sans-serif; color: var(--muted); }

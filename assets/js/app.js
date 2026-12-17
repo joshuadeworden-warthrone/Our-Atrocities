@@ -64,7 +64,7 @@
   var partyColor = {};
   var PARTY_PALETTE = ['#e0a458', '#4f9dde', '#d7263d', '#7bc47f', '#c45bd6', '#f2e94e', '#f46036', '#5fd3c6', '#9b6b43', '#8a8fa3'];
   var zoomScale = 1, zoomTimer = null;
-  var learning = {}, media = {};
+  var learning = {}, media = {}, people = [];
   var placeFeatures = null, places = { aliases: {}, states: {}, countries: {} };
   var yearMin = 1500, yearMax = new Date().getFullYear();
 
@@ -114,6 +114,7 @@
     s.killed = parseInt(p.get('killed') || '0', 10) || 0;
     s.evidence = (p.get('evidence') || '').split(',').filter(Boolean);
     s.event = p.get('event') || '';
+    s.person = p.get('person') || '';
     s.color = p.get('color') === 'party' ? 'party' : 'type';
     s.usstate = p.get('state') || '';
     s.section = SECTIONS[p.get('section')] ? p.get('section') : '';
@@ -131,6 +132,7 @@
     if (state.killed) p.set('killed', state.killed);
     if (state.evidence.length) p.set('evidence', state.evidence.join(','));
     if (state.event) p.set('event', state.event);
+    if (state.person) p.set('person', state.person);
     if (state.color === 'party') p.set('color', 'party');
     if (state.usstate) p.set('state', state.usstate);
     if (state.section) p.set('section', state.section);
@@ -318,8 +320,8 @@
       .globeImageUrl('assets/img/earth-blue-marble.jpg')
       .bumpImageUrl('assets/img/earth-topology.png')
       .backgroundImageUrl('assets/img/night-sky.png')
-      .atmosphereColor('#7aa7ff')
-      .atmosphereAltitude(0.18)
+      .atmosphereColor('#6fa8ff')
+      .atmosphereAltitude(0.22)
       .htmlLat(function (e) { return plat(e); })
       .htmlLng(function (e) { return plng(e); })
       .htmlAltitude(0.01)
@@ -357,6 +359,17 @@
       .arcDashAnimateTime(2200)
       .arcAltitudeAutoScale(0.35);
 
+    // Shiny oceans: a water mask drives the specular highlight, so land stays matte.
+    try {
+      var gm = globe.globeMaterial(), T3 = window.THREE;
+      if (gm && T3 && T3.TextureLoader) {
+        new T3.TextureLoader().load('assets/img/earth-water.png', function (tex) {
+          gm.specularMap = tex; gm.specular = new T3.Color('#5f7a9c'); gm.shininess = 18; gm.needsUpdate = true;
+        });
+        gm.bumpScale = 6;
+      }
+    } catch (err) { /* cosmetic only */ }
+    if (typeof globe.showGraticules === 'function') globe.showGraticules(true);
     if (window.topojson) {
       var getJson = function (u) { return fetch(u).then(function (r) { return r.json(); }); };
       var hovered = null;
@@ -630,6 +643,8 @@
     if (qs.length) {
       h += '<h3>Questions to consider</h3><ul class="questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';
     }
+    var ppl = peopleFor(e.id);
+    if (ppl.length) h += '<h3>Personal stories</h3><div class="people-grid">' + ppl.map(personCard).join('') + '</div>';
     var kids = events.filter(function (x) { return x.parent === e.id; }).sort(function (a, b) { return String(a.date.start).localeCompare(String(b.date.start)); });
     if (kids.length) h += '<h3>Go deeper</h3><p class="notes">' + kids.length + ' documented incidents inside this event. Each has its own marker and full story.</p>' + linkList(kids.map(function (x) { return x.id; }));
     var answers = (e.responds_to || []).filter(function (id) { return events.some(function (x) { return x.id === id; }); });
@@ -655,7 +670,7 @@
     return '<div class="story-nav">' +
       (prev ? '<button type="button" data-go="' + esc(prev.id) + '" title="' + esc(prev.title) + '">&larr; Earlier</button>' : '') +
       (next ? '<button type="button" data-go="' + esc(next.id) + '" title="' + esc(next.title) + '">Later &rarr;</button>' : '') +
-      '<button type="button" data-share="1">Share</button></div>';
+      '<button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button></div>';
   }
   function share(e, btn) {
     var url = location.href.split('#')[0] + 'events/' + e.id + '.html';
@@ -725,11 +740,188 @@
     bindLearning(e, el);
     var sb = el.querySelector('[data-share]');
     if (sb) sb.addEventListener('click', function () { share(e, sb); });
+    var cb = el.querySelector('[data-card]');
+    if (cb) cb.addEventListener('click', function () { openShareCard(eventCardData(e)); });
+    bindPeople(el);
     if (!opts || !opts.noFly) flyTo(e);
+  }
+
+  /* ---------- Personal stories ---------- */
+  function personEvents(p) { return [p.event].concat(p.events || []).filter(Boolean); }
+  function peopleFor(id) { return people.filter(function (p) { return personEvents(p).indexOf(id) !== -1; }); }
+  function initials(name) { return String(name || '?').split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase(); }
+  function personCard(p) {
+    var img = p.portrait && p.portrait.src ? '<img src="' + esc(p.portrait.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'initials\',textContent:\'' + esc(initials(p.name)) + '\'}))">' : '<span class="initials">' + esc(initials(p.name)) + '</span>';
+    return '<button type="button" class="person-card" data-person="' + esc(p.id) + '"><span class="portrait">' + img + '</span>' +
+      '<span class="person-text"><b>' + esc(p.name) + '</b><span class="role">' + esc(p.role || '') + '</span>' +
+      (p.summary ? '<span class="teaser">' + esc(p.summary) + '</span>' : '') + '<span class="read">Read their story &rarr;</span></span></button>';
+  }
+  function bindPeople(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-person]'), function (b) {
+      b.addEventListener('click', function () { openPerson(b.getAttribute('data-person')); });
+    });
+  }
+  function personHtml(p) {
+    var evs = personEvents(p).map(function (id) { return events.find(function (x) { return x.id === id; }); }).filter(Boolean);
+    var src = function (sid) { return sourceRef(p, sid); };
+    var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
+    h += '<h2><span class="eyebrow">Personal story' + (evs[0] ? ' · ' + esc(evs[0].title) : '') + '</span>' + esc(p.name) + '</h2>';
+    if (evs.length) h += '<p class="part-of">Part of ' + evs.map(function (x) { return '<button type="button" class="link" data-go="' + esc(x.id) + '">' + esc(x.title) + '</button>'; }).join(' · ') + '</p>';
+    h += '<p class="meta">' + esc(p.role || '') + (p.life ? ' · ' + esc(p.life) : '') + '</p>';
+    if (p.portrait && p.portrait.src) h += '<figure class="photo"><img src="' + esc(p.portrait.src) + '" alt="' + esc(p.portrait.alt || p.name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"><figcaption>' +
+      (p.portrait.link ? '<a href="' + esc(p.portrait.link) + '" target="_blank" rel="noopener">' + esc(p.portrait.credit || 'Source') + '</a>' : esc(p.portrait.credit || '')) + '</figcaption></figure>';
+    if (p.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
+    (p.story || []).forEach(function (para) { h += '<p class="person-para">' + esc(para) + '</p>'; });
+    (p.quotes || []).filter(function (q) { return q.quote; }).forEach(function (q) {
+      h += '<blockquote>“' + esc(q.quote) + '”<cite>' + esc(q.speaker || '') + (q.date ? ', ' + esc(q.date) : '') + src(q.source_id) + '</cite></blockquote>';
+    });
+    if (p.afterward) h += '<h3>Afterward</h3><p>' + esc(p.afterward) + '</p>';
+    if (p.family_wishes || p.remembered_by) h += '<div class="remember"><b>How they are remembered</b><p>' + esc(p.family_wishes || p.remembered_by) + '</p></div>';
+    var tl = (p.timeline || []).filter(function (t) { return t.text; });
+    if (tl.length) h += '<h3>Key dates</h3><ol class="key-dates">' + tl.map(function (t) { return '<li><b>' + esc(t.date) + '</b> ' + esc(t.text) + src(t.source_id) + '</li>'; }).join('') + '</ol>';
+    var others = evs.length ? peopleFor(evs[0].id).filter(function (x) { return x.id !== p.id; }) : [];
+    if (others.length) h += '<h3>More personal stories</h3><div class="people-grid">' + others.map(personCard).join('') + '</div>';
+    h += '<h3>Check for yourself</h3><ol>' + (p.sources || []).map(function (s) {
+      return '<li id="src-' + esc(p.id) + '-' + esc(s.id) + '"><a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.title) + '</a>, ' + esc(s.publisher || '') + '. <span class="notes">' + esc(TIER_NAMES[s.tier] || '') + '</span></li>';
+    }).join('') + '</ol>';
+    h += '<div class="story-nav"><button type="button" data-card="1">Share card</button></div>';
+    h += '<p class="notes">' + (p.last_checked ? 'Last checked ' + esc(p.last_checked) + '. ' : '') +
+      '<a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?title=' + encodeURIComponent('Correction: ' + p.name) + '" rel="noopener" target="_blank">Report an error</a></p>';
+    return h;
+  }
+  function openPerson(id, opts) {
+    var p = people.find(function (x) { return x.id === id; });
+    if (!p) return;
+    var ev = events.find(function (x) { return x.id === personEvents(p)[0]; });
+    state.person = id; state.event = ''; writeHash();
+    if (window.OAIcons) window.OAIcons.setActive(ev ? ev.id : null);
+    var el = $('story');
+    if (p.content_warning && !acknowledged['p:' + id]) {
+      el.innerHTML = '<button type="button" class="icon close" aria-label="Close">&times;</button><div class="warning"><h2>' + esc(p.name) + '</h2><p>This story describes violence and loss.</p><button type="button" id="ack">Continue reading</button></div>';
+    } else el.innerHTML = personHtml(p);
+    if (window.innerWidth <= 700) { $('filters').classList.remove('open'); }
+    el.hidden = false; el.scrollTop = 0; el.focus();
+    var ack = $('ack');
+    if (ack) ack.addEventListener('click', function () { acknowledged['p:' + id] = true; openPerson(id, { noFly: true }); });
+    el.querySelector('.close').addEventListener('click', function () { state.person = ''; closeStory(); });
+    Array.prototype.forEach.call(el.querySelectorAll('[data-go]'), function (b) { b.addEventListener('click', function () { state.person = ''; openStory(b.getAttribute('data-go')); }); });
+    bindPeople(el);
+    var cb = el.querySelector('[data-card]');
+    if (cb) cb.addEventListener('click', function () { openShareCard(personCardData(p, ev)); });
+    if ((!opts || !opts.noFly) && (p.location || ev)) flyTo(p.location && typeof p.location.lat === 'number' ? { location: p.location } : ev);
+  }
+
+  /* ---------- Share cards (image for social media) ---------- */
+  function siteBase() { return location.href.split('#')[0].replace(/index\.html$/, ''); }
+  function sourceNames(x) {
+    var seen = {}, out = [];
+    (x.sources || []).slice().sort(function (a, b) { return (a.tier || 9) - (b.tier || 9); }).forEach(function (s) { if (s.publisher && !seen[s.publisher]) { seen[s.publisher] = 1; out.push(s.publisher); } });
+    return out.slice(0, 3);
+  }
+  function eventCardData(e) {
+    return { eyebrow: ((typeInfo[e.type.primary] || {}).label || '') + (isTheory(e) ? ' · ' + evidenceLabel[e.evidence_strength] : ''), title: e.title, date: e.date.display + ' · ' + (e.location.name || ''),
+      text: teaser(e), color: markerColor(e), glyph: glyph(e), sources: sourceNames(e), url: siteBase() + 'events/' + e.id + '.html', id: e.id };
+  }
+  function personCardData(p, ev) {
+    return { eyebrow: 'Personal story' + (ev ? ' · ' + ev.title : ''), title: p.name, date: [p.role, p.life].filter(Boolean).join(' · '),
+      text: p.summary || (p.story || [])[0] || '', color: ev ? markerColor(ev) : '#e0a458', glyph: '●', sources: sourceNames(p), url: siteBase() + '#person=' + p.id, id: p.id };
+  }
+  function wrap(ctx, text, maxW, maxLines) {
+    var words = String(text).split(/\s+/), lines = [], line = '';
+    words.forEach(function (w) { var t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+    if (line) lines.push(line);
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
+    return lines;
+  }
+  function drawCard(d) {
+    var c = document.createElement('canvas'); c.width = 1200; c.height = 630;
+    var g = c.getContext('2d');
+    var bg = g.createLinearGradient(0, 0, 1200, 630); bg.addColorStop(0, '#0b1120'); bg.addColorStop(1, '#05070d'); g.fillStyle = bg; g.fillRect(0, 0, 1200, 630);
+    var halo = g.createRadialGradient(1030, 150, 10, 1030, 150, 260); halo.addColorStop(0, hexA(d.color, 0.45)); halo.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = halo; g.fillRect(700, 0, 500, 450);
+    g.fillStyle = d.color; g.fillRect(0, 0, 14, 630);
+    g.font = '120px serif'; g.textAlign = 'center'; g.fillStyle = d.color; g.fillText(d.glyph, 1030, 195); g.textAlign = 'left';
+    g.font = '600 22px system-ui, sans-serif'; g.fillStyle = d.color; g.fillText(String(d.eyebrow).toUpperCase().slice(0, 70), 70, 90);
+    g.font = '58px Georgia, serif'; g.fillStyle = '#ffffff';
+    var tl = wrap(g, d.title, 860, 3), y = 165; tl.forEach(function (l) { g.fillText(l, 70, y); y += 66; });
+    g.font = '24px system-ui, sans-serif'; g.fillStyle = '#9aa3b5'; g.fillText(wrap(g, d.date, 1060, 1)[0] || '', 70, y + 6); y += 56;
+    g.font = '27px system-ui, sans-serif'; g.fillStyle = '#d5dae4';
+    wrap(g, d.text, 1060, Math.max(2, Math.min(4, Math.floor((540 - y) / 38)))).forEach(function (l) { g.fillText(l, 70, y); y += 38; });
+    g.fillStyle = '#1d2538'; g.fillRect(70, 540, 1060, 1);
+    g.font = '20px system-ui, sans-serif'; g.fillStyle = '#9aa3b5';
+    g.fillText(d.sources.length ? 'Sources: ' + d.sources.join(' · ') : 'Every claim links to its source', 70, 578);
+    g.textAlign = 'right'; g.font = '600 22px system-ui, sans-serif'; g.fillStyle = '#e0a458'; g.fillText('OUR ATROCITIES', 1130, 578);
+    g.font = '18px system-ui, sans-serif'; g.fillStyle = '#6f7890'; g.fillText(d.url.replace(/^https?:\/\//, '').slice(0, 70), 1130, 606);
+    return c;
+  }
+  function openShareCard(d) {
+    var m = $('share-modal');
+    if (!m) {
+      m = document.createElement('div'); m.id = 'share-modal'; m.className = 'about'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+      document.body.appendChild(m);
+      m.addEventListener('click', function (ev) { if (ev.target === m || ev.target.closest('[data-close]')) m.hidden = true; });
+    }
+    var c = drawCard(d), url = c.toDataURL('image/png');
+    m.innerHTML = '<div class="about-card share-card"><h2>Share this story</h2><img src="' + url + '" alt="Share card for ' + esc(d.title) + '">' +
+      '<p class="notes">The card links back to the full story and its sources.</p><div class="about-actions">' +
+      '<a class="primary btnlike" download="our-atrocities-' + esc(d.id) + '.png" href="' + url + '">Download image</a>' +
+      '<button type="button" id="share-copy">Copy link</button>' + (navigator.share ? '<button type="button" id="share-native">Share…</button>' : '') +
+      '<button type="button" class="link" data-close="1">Close</button></div></div>';
+    m.hidden = false;
+    $('share-copy').addEventListener('click', function () { var b = this; if (navigator.clipboard) navigator.clipboard.writeText(d.url).then(function () { b.textContent = 'Link copied'; }); else prompt('Copy this link', d.url); });
+    var sn = $('share-native');
+    if (sn) sn.addEventListener('click', function () {
+      c.toBlob(function (blob) {
+        var file = new File([blob], 'our-atrocities-' + d.id + '.png', { type: 'image/png' });
+        var data = { title: d.title, text: d.title + ' (with sources)', url: d.url };
+        if (navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
+        navigator.share(data).catch(function () {});
+      });
+    });
+  }
+
+  /* ---------- On this day ---------- */
+  function onThisDay(now) {
+    var md = function (d) { return ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+    var days = {}, out = [];
+    for (var k = -3; k <= 3; k++) { var d = new Date(now); d.setDate(d.getDate() + k); days[md(d)] = k; }
+    var add = function (e, date, text) { var m = String(date || '').match(/^(\d{4})-(\d\d-\d\d)/); if (m && days[m[2]] != null) out.push({ e: e, year: parseInt(m[1], 10), text: text, off: days[m[2]], md: m[2] }); };
+    events.filter(function (e) { return !isTheory(e) || state.covert; }).forEach(function (e) {
+      add(e, e.date.start, 'Began: ' + e.title); if (e.date.end !== e.date.start) add(e, e.date.end, 'Ended: ' + e.title);
+      (e.timeline || []).forEach(function (t) { add(e, t.date, t.event); });
+      (e.declassified || []).forEach(function (t) { add(e, t.date, t.what); });
+    });
+    var seen = {};
+    out = out.filter(function (x) { var k = x.e.id + x.year + x.text; if (seen[k]) return false; seen[k] = 1; return true; });
+    var exact = out.filter(function (x) { return x.off === 0; });
+    var list = exact.length ? exact : out;
+    list.exact = !!exact.length;
+    return list.sort(function (a, b) { return a.year - b.year; });
+  }
+  function setupOnThisDay() {
+    var now = new Date(), items = onThisDay(now);
+    var label = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+    var fmtMd = function (m) { var d = new Date(2000, parseInt(m.slice(0, 2), 10) - 1, parseInt(m.slice(3), 10)); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+    var title = items.exact || !items.length ? 'On this day, ' + label : 'This week in history';
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'otd-btn'; b.className = 'otd-btn';
+    b.innerHTML = '<span aria-hidden="true">◷</span> On this day · ' + esc(label) + (items.length ? ' <b>' + items.length + '</b>' : '');
+    if (!items.exact && items.length) b.innerHTML = '<span aria-hidden="true">◷</span> This week in history <b>' + items.length + '</b>';
+    document.body.appendChild(b);
+    var panel = document.createElement('div'); panel.id = 'otd'; panel.className = 'otd'; panel.hidden = true;
+    panel.innerHTML = '<div class="otd-head"><b>' + esc(title) + '</b><button type="button" class="icon" data-close aria-label="Close">&times;</button></div>' +
+      (items.length ? '<ol>' + items.map(function (x) {
+        return '<li><button type="button" data-go="' + esc(x.e.id) + '"><span class="yr">' + x.year + (items.exact ? '' : '<small>' + esc(fmtMd(x.md)) + '</small>') + '</span><span><b>' + esc(x.e.title) + '</b><br>' + esc(x.text) + '</span></button></li>';
+      }).join('') + '</ol>' : '<p class="notes">No dated events on the map fall on this day yet. Check back tomorrow.</p>');
+    document.body.appendChild(panel);
+    b.addEventListener('click', function () { panel.hidden = !panel.hidden; });
+    panel.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-close]')) { panel.hidden = true; return; }
+      var g = ev.target.closest('[data-go]'); if (g) { if (window.innerWidth <= 700) panel.hidden = true; openStory(g.getAttribute('data-go')); }
+    });
   }
   function closeStory() {
     var wasOpen = !$('story').hidden;
     $('story').hidden = true;
+    if (state.person) { state.person = ''; }
     if (wasOpen && !tour.active) flyOut();
     if (tour.active) $('tour').hidden = false;
     state.event = ''; writeHash();
@@ -1082,9 +1274,43 @@
         (chapters.length > 1 ? '<p class="chapters">' + chapters.map(esc).join(' · ') + '</p>' : '') +
         '<div class="lesson-progress" aria-label="' + pct + '% complete"><span style="width:' + pct + '%"></span></div>' +
         '<button type="button" class="primary" data-lesson="' + esc(l.key) + '">' + esc(cta) + '</button>' +
+        ' <button type="button" class="link" data-worksheet="' + esc(l.key) + '">Printable worksheet</button>' +
         (at > 0 ? ' <button type="button" class="link" data-restart="' + esc(l.key) + '">Start over</button>' : '') +
         '</div></article>';
     }).join('') || '<p class="notes">Lessons will appear here once their events are on the map.</p>';
+  }
+  // Teacher mode: a print-ready worksheet with an answer key on its own page.
+  function openWorksheet(key) {
+    var def = tours[key]; if (!def) return;
+    var steps = tourSteps(def), base = siteBase();
+    var lines = function (n) { return '<div class="lines">' + new Array(n + 1).join('<span></span>') + '</div>'; };
+    var keyRows = [];
+    var body = steps.map(function (s, i) {
+      var e = s.event, L = learning[e.id] || {}, q = L.question;
+      var h = '<section class="stop"><h2>' + (i + 1) + '. ' + esc(e.title) + '</h2><p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name || '') + (s.chapter ? ' · ' + esc(s.chapter) : '') + '</p>' +
+        '<p>' + esc(s.text) + '</p><p class="src">Full story and sources: ' + esc(base + 'events/' + e.id + '.html') + '</p>';
+      if (q) {
+        h += '<p class="q"><b>Question.</b> ' + esc(q.prompt) + '</p><ol type="A">' + q.options.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol>';
+        keyRows.push('<li><b>' + (i + 1) + '. ' + esc(e.title) + ':</b> ' + String.fromCharCode(65 + q.answer) + '. ' + esc(q.options[q.answer]) + ' <span class="ex">' + esc(q.explain || '') + '</span></li>');
+      } else {
+        h += '<p class="q"><b>Question.</b> In one sentence, who was responsible and what do the records show?</p>' + lines(2);
+      }
+      h += '<p class="q"><b>Think about it.</b> ' + esc(L.reflect || (e.questions_to_consider || [])[0] || 'What surprised you most, and why?') + '</p>' + lines(3);
+      return h + '</section>';
+    }).join('');
+    var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Worksheet: ' + esc(def.title) + '</title><style>' +
+      'body{font:15px/1.5 Georgia,serif;color:#111;max-width:760px;margin:30px auto;padding:0 20px}h1{font-size:26px;margin:0}h2{font-size:18px;margin:22px 0 2px}' +
+      '.meta,.src{color:#555;font:12px system-ui,sans-serif}.q{margin:8px 0 4px}.lines span{display:block;border-bottom:1px solid #999;height:26px}' +
+      '.head{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:10px}.name{font:13px system-ui}' +
+      '.stop{break-inside:avoid}.key{break-before:page}.ex{color:#444;font-size:13px}.bar{margin:10px 0}@media print{.bar{display:none}}</style></head><body>' +
+      '<div class="bar"><button onclick="window.print()">Print or save as PDF</button></div>' +
+      '<div class="head"><div><h1>' + esc(def.title) + '</h1><div class="meta">Our Atrocities · lesson worksheet · ' + steps.length + ' stops</div></div><div class="name">Name ____________________<br><br>Date _____________</div></div>' +
+      '<p>' + esc(def.intro || '') + '</p>' + ((def.learn || []).length ? '<p><b>You will learn:</b></p><ul>' + def.learn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      body + '<section class="key"><h1>Answer key</h1><ol style="list-style:none;padding:0">' + (keyRows.join('') || '<li>Open questions only: answers vary.</li>') + '</ol>' +
+      '<p class="meta">Every summary comes from the event\'s full story, which links to court records, government archives and scholarship. Site: ' + esc(base) + '</p></section></body></html>';
+    var w = window.open('', '_blank');
+    if (!w) { alert('Allow pop-ups to open the worksheet.'); return; }
+    w.document.open(); w.document.write(html); w.document.close();
   }
   function openLessons() {
     closeAboutPanel();
@@ -1097,6 +1323,8 @@
     $('lessons-close').addEventListener('click', function () { $('lessons').hidden = true; });
     $('lessons').addEventListener('click', function (ev) {
       if (ev.target === $('lessons')) { $('lessons').hidden = true; return; }
+      var ws = ev.target.closest('[data-worksheet]');
+      if (ws) { openWorksheet(ws.getAttribute('data-worksheet')); return; }
       var b = ev.target.closest('[data-lesson]'), r = ev.target.closest('[data-restart]');
       if (r) { try { localStorage.removeItem('oa-tour-' + r.getAttribute('data-restart') + '-pos'); } catch (e) {} startTour(r.getAttribute('data-restart'), false); }
       else if (b) startTour(b.getAttribute('data-lesson'), true);
@@ -1319,16 +1547,20 @@
     }
     syncControls();
     update();
-    if (state.event) openStory(state.event);
-    showTopics(!state.event);
+    if (state.event) openStory(state.event); else if (state.person) openPerson(state.person);
+    showTopics(!state.event && !state.person);
+    setupOnThisDay();
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     window.addEventListener('hashchange', function () {
       state = readHash(); refreshFilterOptions(); syncControls(); renderLegend(); refreshColors(); update();
-      if (state.event) openStory(state.event); else $('story').hidden = true;
-      showTopics(!state.event);
+      if (state.event) openStory(state.event); else if (state.person) openPerson(state.person); else $('story').hidden = true;
+      showTopics(!state.event && !state.person);
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;
+      var sm = $('share-modal'), od = $('otd');
+      if (sm && !sm.hidden) { sm.hidden = true; return; }
+      if (od && !od.hidden) { od.hidden = true; return; }
       if (!$('about').hidden) closeAbout(); else if (!$('lessons').hidden) $('lessons').hidden = true; else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
     });
   }
@@ -1344,7 +1576,8 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (main) {
       var opt = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-      return Promise.all([opt('data/good.json'), opt('data/current-patches.json')]).then(function (extra) {
+      return Promise.all([opt('data/good.json'), opt('data/current-patches.json'), opt('data/people.json')]).then(function (extra) {
+        people = (extra[2] && (extra[2].people || (Array.isArray(extra[2]) ? extra[2] : []))) || [];
         var all = main.slice(), seen = {};
         all.forEach(function (e) { seen[e.id] = 1; });
         var good = extra[0] && (Array.isArray(extra[0]) ? extra[0] : extra[0].events || []);
