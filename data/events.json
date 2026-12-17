@@ -18510,5 +18510,184 @@
       "Add a Tier 1 source (Israeli government or B'Tselem casualty data) and a total for 2000 to 2005.",
       "Add statements by the groups claiming attacks."
     ]
+  },
+  {
+    "id": "gaza-war-arms-and-funding",
+    "title": "Who supplied and funded the Gaza war",
+    "status": "review",
+    "parent": "gaza-genocide-allegation",
+    "location": {
+      "name": "Gaza Strip (weapons and money came mainly from the United States and Germany)",
+      "country": "Palestine",
+      "lat": 31.42,
+      "lng": 34.38,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2023-10-07",
+      "end": "2026",
+      "display": "October 2023 to present"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Biden and Trump administrations (State Department, Defense Department) and Congress, which approved aid and arms sales"
+      },
+      {
+        "party": "Germany",
+        "unit": "Federal government, which licensed arms exports until it halted those usable in Gaza in August 2025"
+      },
+      {
+        "party": "Israel",
+        "unit": "Government and Israel Defense Forces, which used the weapons"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": "At least $21.7 billion in US military aid to Israel from October 2023 to September 2025",
+      "notes": "This entry records who supplied weapons and money. Deaths are counted in the main Gaza entry."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Israel's war in Gaza was fought largely with weapons from abroad. From 2020 to 2024, 66% of Israel's major arms imports came from the United States and 33% from Germany, according to SIPRI. After October 7, 2023, the United States sent at least $21.7 billion in military aid in two years, on top of the $3.8 billion a year it already gives under a 2016 agreement. It supplied the F-15, F-16 and F-35 jets, Apache helicopters, 2,000-pound MK-84 bombs, BLU-109 bunker busters, JDAM guidance kits, Hellfire missiles and Small Diameter Bombs. In May 2024 the Biden administration paused one shipment of 2,000-pound bombs; in January 2025 the Trump administration released it, and in February and March 2025 it pushed further sales through without the usual congressional review. Germany halted exports usable in Gaza in August 2025, and the UK suspended some licences in September 2024. In July 2025 the UN Special Rapporteur on the occupied Palestinian territories named companies she said profit from or enable the war. In the United States, pro-Israel lobby groups spent heavily in elections against members of Congress who criticized the war.",
+      "who_was_affected": "Palestinians in Gaza, on whom the weapons were used. US and European taxpayers, whose governments paid for or licensed the arms. Members of Congress targeted by election spending.",
+      "what_the_records_show": "US aid. The Congressional Research Service reports that the 2016 agreement commits $38 billion for 2019 to 2028 ($33 billion in Foreign Military Financing and $5 billion for missile defense), and that the US has approved tens of billions of dollars in new sales since October 7. A Brown University Costs of War study by William Hartung counts at least $21.7 billion in military aid from October 7, 2023 to September 2025: $17.9 billion in the first year and $3.8 billion in the second. That includes $8.1 billion in Foreign Military Financing, $6.2 billion for missile defense, $4.4 billion to replace US stocks sent to Israel and $2 billion for offshore procurement. The study counts a further $9.65 to $12.07 billion for US military operations in the region.\n\nUS government finding. In May 2024 the State Department's report under National Security Memorandum 20 said it was \"reasonable to assess\" that US weapons had been used in ways inconsistent with international humanitarian law, but found no single case it could confirm and kept supplying arms.\n\nOther suppliers. SIPRI reports that Germany halted exports usable in Gaza in August 2025, Italy says it grants no new licences, and the UK suspended about 30 licences in September 2024 but kept supplying F-35 parts through a global pool. A UK High Court challenge to the F-35 exception was dismissed in June 2025.\n\nCompanies. The UN Special Rapporteur Francesca Albanese's July 2025 report (A/HRC/59/23) names weapons makers (Lockheed Martin, Leonardo, FANUC), technology firms (Microsoft, Alphabet, Amazon, IBM, Palantir), heavy machinery makers whose equipment is used in demolitions (Caterpillar, HD Hyundai, Volvo), and banks, insurers and asset managers (BNP Paribas, Barclays, BlackRock, Vanguard, Allianz, AXA). These are the rapporteur's allegations, not court findings.\n\nElection spending. AIPAC's super PAC, United Democracy Project, and allied groups spent about $14.5 million against Representative Jamaal Bowman in the June 2024 primary, which he lost, and millions more against Representative Cori Bush, who also lost.",
+      "what_those_responsible_said": [
+        {
+          "date": "2024-06",
+          "speaker": "Marshall Wittmann, AIPAC spokesman",
+          "quote": "George Latimer is a progressive, pro-Israel candidate while Jamaal Bowman has refused to support the Jewish state.",
+          "source_id": "s5"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Does supplying weapons make a country complicit?",
+          "positions": [
+            {
+              "view": "The UN Special Rapporteur argues that states and companies supplying arms and services share responsibility under international law.",
+              "source_id": "s4"
+            },
+            {
+              "view": "The US government found it \"reasonable to assess\" violations but no confirmed case requiring it to stop, and kept supplying arms.",
+              "source_id": "s6"
+            },
+            {
+              "view": "A UK court dismissed the challenge to F-35 parts exports, finding that it was a matter for ministers.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "How much lobby money went into US elections?",
+          "positions": [
+            {
+              "view": "The advocacy site whofundedgenocide.com says 44 pro-Israel PACs raised about $564 million in 2022 to 2026. It is anonymous, and it says its own member scorecard is hand-compiled and not checked against FEC records. Not citable until checked against FEC filings.",
+              "source_id": "s7"
+            },
+            {
+              "view": "News reports from FEC filings put spending by AIPAC's super PAC and allies against Bowman at about $14.5 million in 2024.",
+              "source_id": "s5"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "U.S. Military Aid and Arms Transfers to Israel, October 2023 - September 2025 (William Hartung, October 7, 2025)",
+        "publisher": "Costs of War, Brown University, and Quincy Institute",
+        "url": "https://costsofwar.watson.brown.edu/sites/default/files/2025-10/Hartung_US_Military_Aid_to_Israel_Oct.20.pdf",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "UN report lists companies complicit in Israel's 'genocide': Who are they? (July 1, 2025), on report A/HRC/59/23",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2025/7/1/un-report-lists-companies-complicit-in-israels-genocide-who-are-they",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "AIPAC leads unprecedented $14.5 million campaign against Bowman in NY primary",
+        "publisher": "Times of Israel",
+        "url": "https://www.timesofisrael.com/aipac-leads-unprecedented-14-5-million-campaign-against-bowman-in-ny-primary/amp/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "US report finds possible Israeli violations of international law in Gaza (May 10, 2024), on the NSM-20 report",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/amp/news/2024/5/10/us-report-punts-on-possible-israeli-violations-of-international-law-in-gaza",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "not opened: verify before publishing"
+      },
+      {
+        "id": "s7",
+        "tier": 3,
+        "title": "Who Funded Genocide (anonymous advocacy site by the Archive Genocide team)",
+        "publisher": "whofundedgenocide.com",
+        "url": "https://whofundedgenocide.com/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "related": [
+      "gaza-genocide-allegation",
+      "october-7-attack",
+      "gaza-famine-starvation"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from Joshua's request to show who funded the war; whofundedgenocide.com used for leads only"
+      }
+    ],
+    "review_notes": [
+      "Schema stretch: this records suppliers and funders, not an incident. Typed war-crime (the arms supply was open, not covert); a 'support' or 'complicity' type may be better.",
+      "Cite the NSM-20 report itself (state.gov) and the UN report A/HRC/59/23 itself instead of news coverage once those hosts can be reached.",
+      "Verify UDP 2024 totals and the Cori Bush figure directly in FEC filings (committee C00799031) before publishing.",
+      "Companies named by the Special Rapporteur have not been given a right of reply here; add their responses where public.",
+      "whofundedgenocide.com is Tier 3 and anonymous; it is shown only to explain where the larger figure comes from. Its 'manufactured consensus' page would not load."
+    ]
   }
 ]
