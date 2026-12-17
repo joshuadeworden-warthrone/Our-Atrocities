@@ -10355,13 +10355,13 @@
     },
     "date": {
       "start": "1969",
-      "end": "1972",
-      "display": "1969 to 1972 (claim since the 1970s)"
+      "end": "",
+      "display": "1969 to 1972 (claim since 1976)"
     },
     "responsible": [
       {
         "party": "United States",
-        "unit": "Accused by the theory: NASA; not supported"
+        "unit": "Accused by the theory: NASA and the U.S. government; not supported"
       }
     ],
     "type": {
@@ -10376,11 +10376,25 @@
     "evidence_strength": "disproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "Between July 1969 and December 1972, NASA's Apollo program landed 12 astronauts on the Moon in six missions. Since the 1970s, some people have claimed the landings were faked on Earth, pointing to photos that show no stars, a flag that appears to wave, and shadows at odd angles.",
-      "who_was_affected": "No victims. The claim targets the astronauts and the roughly 400,000 people who worked on Apollo.",
-      "what_the_records_show": "The landings are supported by 382 kilograms of Moon rock and soil studied by scientists worldwide, retroreflectors left on the surface that observatories still bounce lasers off, independent tracking by other countries including the Soviet Union, and photos taken from lunar orbit by NASA's Lunar Reconnaissance Orbiter since 2009 that show the landers, rover tracks and astronauts' footpaths. The 'anomalies' have ordinary explanations: short camera exposures that do not capture stars, and a rod sewn into the flag's top edge.",
+      "what_happened": "Between July 1969 and December 1972, NASA's Apollo program landed 12 astronauts on the Moon in six missions (Apollo 11, 12, 14, 15, 16 and 17). The idea that the landings were staged began with Bill Kaysing's self-published 1976 book 'We Never Went to the Moon' and spread through a 2001 Fox TV special, Bart Sibrel's films and, later, YouTube and TikTok. Believers argue the U.S. faked the landings to beat the Soviet Union in the Cold War space race, and point to photos, video and gaps in the record. Polls have found that around 5 to 10 percent of Americans doubt the landings. This entry lays out each major claim in its strongest form, then the evidence on it, so you can judge for yourself.",
+      "who_was_affected": "No direct victims. The claim targets the 12 astronauts who walked on the Moon and the roughly 400,000 people who worked on Apollo. Buzz Aldrin was repeatedly confronted; in 2002, after Bart Sibrel called him 'a coward, a liar and a thief' to his face, the 72-year-old Aldrin punched him, and prosecutors declined to charge him.",
+      "what_the_records_show": "The landings left physical evidence that anyone can test today, and much of it comes from outside NASA, including from the Soviet Union, the U.S.'s main rival, which tracked the missions and never claimed they were faked. Apollo crews brought back 382 kilograms (842 pounds) of Moon rock and soil, studied by scientists in dozens of countries; it matches samples the Soviet Union's robot Luna probes later returned. Observatories have bounced lasers off reflectors the astronauts left since August 1969, and still do. Since 2009 NASA's Lunar Reconnaissance Orbiter has photographed all six landing sites, showing the landers, rover tracks and the astronauts' footpaths; India's Chandrayaan-2 orbiter photographed the Apollo 11 and 12 landers in 2021, and Japan's Kaguya orbiter detected the 'halo' left by the Apollo 15 engine in 2008. In April 2026 NASA's Artemis II carried four astronauts, including a Canadian, around the Moon, the first crewed lunar flight since 1972.",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "Is there an authentic recording of an Apollo astronaut admitting the landing was fake?",
+          "positions": [
+            {
+              "view": "No. The viral clip of an astronaut telling a child 'we didn't go there' is Buzz Aldrin at a 2015 book event, answering why no one has gone back since 1972; the clip cuts off the rest of his answer.",
+              "source_id": "s5"
+            },
+            {
+              "view": "A separate clip shows Neil Armstrong declining to swear on a Bible for Bart Sibrel, a hoax filmmaker who ambushed astronauts. Refusing a stranger's demand is not an admission.",
+              "source_id": "s6"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -10402,6 +10416,66 @@
         "archived_url": "",
         "checked": "2026-12-16",
         "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Moon landings were faked? Moon landing conspiracy theories debunked",
+        "publisher": "Royal Museums Greenwich (Royal Observatory)",
+        "url": "https://www.rmg.co.uk/stories/space-astronomy/moon-landing-conspiracy-theories-debunked",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Which Country Captured the Best Photo of the Apollo 11 Landing Site? (2024; India, China, Japan and U.S. images)",
+        "publisher": "PetaPixel",
+        "url": "https://petapixel.com/2024/07/24/which-country-captured-the-best-photo-of-the-apollo-11-landing-site",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Buzz Aldrin moon admission (fact check)",
+        "publisher": "Snopes",
+        "url": "https://www.snopes.com/fact-check/buzz-aldrin-moon-admission/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "False: Video shows man exposing astronaut Neil Armstrong for the fake moon landing",
+        "publisher": "Logically Facts",
+        "url": "https://www.logicallyfacts.com/en/fact-check/false-video-shows-man-exposing-astronaut-neil-armstrong-for-the-fake-moon-landing",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "NASA welcomes record-setting Artemis II moonfarers back to Earth (April 2026)",
+        "publisher": "NASA",
+        "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Third-party evidence for Apollo Moon landings: Kaguya (JAXA 2008), Chandrayaan-1 (Current Science 2009), retroreflector results (Bender et al., Science 1973)",
+        "publisher": "Compiled from the cited primary sources",
+        "url": "https://en.wikipedia.org/wiki/Third-party_evidence_for_Apollo_Moon_landings",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "used only to find primary sources; replace before publishing"
       }
     ],
     "related": [],
@@ -10414,20 +10488,192 @@
     ],
     "theory": {
       "claim": "The Apollo Moon landings were staged on Earth.",
-      "what_is_supported": [],
-      "what_is_not_supported": [
+      "what_is_supported": [
         {
-          "text": "Orbital photos show the landing sites and equipment.",
+          "text": "Some viral clips appear to show astronauts admitting it, but they are edited or misdescribed.",
           "sources_for": [
-            "s1"
+            "s5",
+            "s6"
           ]
         },
-        "Moon samples, working retroreflectors and independent tracking all confirm the landings."
+        "NASA did erase and reuse some original Apollo 11 broadcast tapes in the 1970s and 1980s, which hoax believers point to. The broadcast copies, film and photos survive."
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "Orbiters from the U.S., India and Japan have photographed or detected the landing sites.",
+          "sources_for": [
+            "s1",
+            "s4"
+          ]
+        },
+        {
+          "text": "Moon samples, working laser reflectors and Soviet tracking all confirm the landings.",
+          "sources_for": [
+            "s3",
+            "s8"
+          ]
+        }
       ]
     },
+    "timeline": [
+      {
+        "date": "1961-05-25",
+        "event": "President Kennedy asks Congress to land a man on the Moon before the decade is out.",
+        "source_id": "s3"
+      },
+      {
+        "date": "1969-07-20",
+        "event": "Apollo 11's Armstrong and Aldrin land; about 600 million people watch on TV.",
+        "source_id": "s3"
+      },
+      {
+        "date": "1969-08-01",
+        "event": "Lick Observatory in California bounces a laser off the Apollo 11 reflector.",
+        "source_id": "s8"
+      },
+      {
+        "date": "1972-12",
+        "event": "Apollo 17, the last landing; 382 kg of samples have been returned in total.",
+        "source_id": "s6"
+      },
+      {
+        "date": "1976",
+        "event": "Bill Kaysing self-publishes 'We Never Went to the Moon,' starting the hoax theory.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2001-02",
+        "event": "Fox airs 'Conspiracy Theory: Did We Land on the Moon?'",
+        "source_id": "s3"
+      },
+      {
+        "date": "2002-09",
+        "event": "Bart Sibrel confronts Buzz Aldrin, who punches him; no charges are filed.",
+        "source_id": "s6"
+      },
+      {
+        "date": "2008",
+        "event": "Japan's Kaguya orbiter detects the Apollo 15 landing site's engine-blast halo.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2009-07-17",
+        "event": "NASA's Lunar Reconnaissance Orbiter releases its first photos of the landing sites.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2015",
+        "event": "Buzz Aldrin tells a child at a book event 'we didn't go there' about why no one has returned; the cut clip goes viral in 2018.",
+        "source_id": "s5"
+      },
+      {
+        "date": "2021-09-03",
+        "event": "India releases Chandrayaan-2 photos of the Apollo 11 and 12 landers.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2026-04-01",
+        "event": "Artemis II launches four astronauts around the Moon, returning April 10.",
+        "source_id": "s7"
+      }
+    ],
+    "questions_to_consider": [
+      "The Soviet Union was racing the U.S. to the Moon and watching closely. Why do you think it never claimed the landings were fake?",
+      "A clip can be real but cut so it means the opposite. How would you check the full context of a viral video?",
+      "What evidence would change your mind about the landings, in either direction?"
+    ],
     "review_notes": [
-      "Add sources for the retroreflector experiments and Moon sample totals.",
+      "Replace s8 (Wikipedia, not citable) with JAXA's 2008 Kaguya release, ISRO's 2021 Chandrayaan-2 release and Bender et al., Science (1973) before publishing.",
+      "Kaysing (1976) and the 2001 Fox special need their own sources; the RMG page gives context only.",
+      "Confirm the 5-10% polling figure (Gallup 1999; YouGov 2019) and the 600 million TV audience.",
+      "Featured entry at Joshua's request (Dec 17 2026). Evidence label unchanged: evidence still refutes the claim.",
       "Archive every source link on web.archive.org before publishing."
+    ],
+    "claims": [
+      {
+        "claim": "The flag waves, but there is no wind on the Moon.",
+        "believers_say": "Video shows the flag moving, so it must have been filmed in air on Earth.",
+        "evidence": "The flag hung from a horizontal rod sewn into its top edge, which kept it spread out. It moves only while astronauts twist the pole to plant it, then stops completely. In air it would slow and flutter; in vacuum it swings and stops abruptly, which is what the film shows. The wrinkles are fold lines from being packed for four days.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "There are no stars in the photos.",
+        "believers_say": "The black sky should be full of stars; leaving them out avoided mistakes in a fake star map.",
+        "evidence": "The astronauts landed in lunar daytime, with the ground and their white suits in full sunlight. Cameras set for bright sunlit scenes use fast shutter speeds that cannot record faint stars. Photos of the Earth's sunlit surface from the International Space Station show the same black, starless sky.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "Shadows point in different directions, so there were multiple studio lights.",
+        "believers_say": "One Sun should cast parallel shadows; different angles mean spotlights.",
+        "evidence": "Parallel shadows look non-parallel in photos because of perspective and uneven ground, the same way railway tracks seem to meet. Multiple light sources would cast multiple shadows from each object, which the photos do not show.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "The astronauts could not have survived the Van Allen radiation belts.",
+        "believers_say": "The radiation belts around Earth would have killed anyone passing through.",
+        "evidence": "Apollo's path crossed the thinner edges of the belts in a few hours. Dosimeters worn by every crew recorded doses well below those that cause radiation sickness. The belts are dangerous for long exposure, not for a fast crossing.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "An astronaut admitted it was fake when a child asked.",
+        "believers_say": "A video shows an Apollo astronaut telling a young girl 'we didn't go there.'",
+        "evidence": "This is Buzz Aldrin at a 2015 National Book Festival event, answering 8-year-old Zoey's question about why no one had been back to the Moon in so long. 'We didn't go there' meant no one went back after 1972; in the rest of the answer, cut from the viral clip, he blames cost and says he did what the President asked. No recording exists of Neil Armstrong saying the landing was fake. A separate clip shows Armstrong refusing Bart Sibrel's demand to swear on a Bible.",
+        "verdict": "Misquoted",
+        "sources_for": [
+          "s5",
+          "s6"
+        ]
+      },
+      {
+        "claim": "The landing engine left no blast crater, and there is no dust on the lander's feet.",
+        "believers_say": "A rocket engine landing should blast a crater and cover the footpads in dust.",
+        "evidence": "The descent engine was throttled down to about a quarter of its power for landing and spread its thrust over a wide area in low gravity, onto a thin layer of dust over hard ground. Photos show the dust blown away in streaks under the lander, and the 'blast zone' halos are visible from orbit today.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s1",
+          "s8"
+        ]
+      },
+      {
+        "claim": "1960s computers were too weak to get to the Moon.",
+        "believers_say": "A phone today is millions of times more powerful than the Apollo Guidance Computer.",
+        "evidence": "Spaceflight navigation is mostly physics that can be worked out in advance; much of the heavy computing was done on large mainframes on Earth and radioed up. The onboard computer only needed to run a few well-tested programs. The Soviet Union reached the Moon with robots using similar technology.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "If we went in 1969, why did no one go back for over 50 years?",
+        "believers_say": "Going back would be easy if the technology really existed.",
+        "evidence": "Apollo cost about $25 billion (several hundred billion in today's money) at a time when Congress was willing to pay to beat the Soviets. After 1972 funding went to Skylab, the Space Shuttle and the space station. When NASA was funded to go back, it did: Artemis II flew four astronauts around the Moon in April 2026.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s7"
+        ]
+      },
+      {
+        "claim": "Hundreds of thousands of people could have been fooled or kept silent.",
+        "believers_say": "NASA controlled everything, so it could fake it.",
+        "evidence": "About 400,000 people worked on Apollo, and the landings were tracked by independent observatories, radio amateurs and the Soviet Union. In more than 50 years no participant has produced evidence of a fake, and the physical evidence (rocks, reflectors, orbital photos from other countries) does not depend on trusting NASA.",
+        "verdict": "Not supported",
+        "sources_for": [
+          "s3",
+          "s4"
+        ]
+      }
     ]
   },
   {
@@ -11385,19 +11631,19 @@
   },
   {
     "id": "rothschild-conspiracy-myth",
-    "title": "The Rothschild conspiracy myth",
+    "title": "The Rothschilds: real history and the conspiracy myth",
     "status": "review",
     "location": {
-      "name": "Paris, France (where the 1846 pamphlet appeared)",
-      "country": "France; United Kingdom",
-      "lat": 48.8566,
-      "lng": 2.3522,
+      "name": "Frankfurt, Germany (the Judengasse, where the family began)",
+      "country": "Germany; United Kingdom; France; Austria",
+      "lat": 50.1109,
+      "lng": 8.6821,
       "precision": "representative"
     },
     "date": {
-      "start": "1846",
+      "start": "1744",
       "end": "",
-      "display": "1846 to today"
+      "display": "1744 to today (myth since 1846)"
     },
     "responsible": [
       {
@@ -11417,11 +11663,25 @@
     "evidence_strength": "disproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Rothschilds were a Jewish banking family from Frankfurt whose five brothers set up banks in Frankfurt, London, Paris, Vienna and Naples in the early 1800s and became major lenders to European governments. From the 1840s on, writers claimed the family secretly ran governments, started wars for profit and controlled the world's money. The best-known story says Nathan Rothschild learned of Wellington's victory at Waterloo early in 1815 and tricked the London market to make a fortune.",
-      "who_was_affected": "Jewish people generally: the myth became a core part of modern antisemitism and was used in Nazi propaganda. It still circulates online, often as code for broader claims about Jews.",
-      "what_the_records_show": "The Waterloo story began in an 1846 Paris pamphlet signed 'Satan' by the writer Georges Dairnvaell; the market-trick detail was added in 1913. Historical research, summarized by the Rothschild Archive, finds Nathan was not at Waterloo, was not the first in London to hear the news, and that the key government bond did not crash; he probably made a modest profit. The Nazi regime made the story into a 1940 propaganda film. Like the forged 'Protocols of the Elders of Zion' (1903, exposed as plagiarism by The Times of London in 1921), it presents a supposed secret Jewish plan for which no evidence exists.",
+      "what_happened": "The Rothschilds are a real and once enormously powerful banking family, and their history is well documented. Mayer Amschel Rothschild (1744-1812) grew up in the Judengasse, the walled Jewish ghetto of Frankfurt, and became a court financial agent for the rulers of Hesse. His five sons set up linked banks in Frankfurt, London (Nathan, 1810), Paris (James, 1812), Vienna (Salomon) and Naples (Carl, 1821). In the 1800s, before large public central banks and international bond markets, the Rothschild houses were the biggest lenders to European governments. Their real power produced a myth: that the family, and through it 'the Jews,' secretly control governments, central banks, the media and wars. This entry sets out the documented history and each major claim of the myth, with the evidence on it.",
+      "who_was_affected": "Jewish people worldwide. The myth became a core part of modern antisemitism; the Nazis used it in propaganda, and it still circulates as shorthand for claims that Jews secretly run the world. The family itself was targeted: in 1938 the Nazis seized the Vienna bank and held Louis von Rothschild prisoner for a year.",
+      "what_the_records_show": "Documented, real influence: the Rothschilds supplied gold to pay Wellington's army in 1814-15; Nathan pioneered the modern international government bond with a Prussian loan in 1818; the London house supplied gold to the Bank of England during an 1825 bank run; Lionel raised funds for Irish famine relief in 1846-47 and lent the British government about £4 million in 1875 to buy the Suez Canal shares. They won rights for Jews in public life: Lionel became the first practising Jewish member of Parliament in 1858 after an 11-year fight over the oath. Edmond de Rothschild funded early Jewish farming settlements in Palestine from the 1880s, and the 1917 Balfour Declaration, Britain's promise of a Jewish 'national home,' was written as a letter to Walter, 2nd Lord Rothschild. Their dominance faded in the 20th century as governments, central banks and large public banks grew. Today Rothschild & Co is a mid-sized, family-controlled advisory firm (revenue a little over €3 billion a year); in 2023 the family took it private for about €3.7 billion, a fraction of the size of the largest U.S. banks.",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "How powerful were the Rothschilds at their peak?",
+          "positions": [
+            {
+              "view": "Historians agree that in the 1800s they were the most important private bankers in Europe and that governments depended on their loans.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Historians also agree that their power was public and commercial, limited by competitors and governments, and declined sharply after 1900. No historian supports the claim of secret world control.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -11437,6 +11697,16 @@
       {
         "id": "s2",
         "tier": 2,
+        "title": "Rothschild timeline",
+        "publisher": "The Rothschild Archive",
+        "url": "https://www.rothschildarchive.org/exhibitions/timeline",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
         "title": "Protocols of the Elders of Zion",
         "publisher": "U.S. Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/protocols-of-the-elders-of-zion",
@@ -11445,7 +11715,37 @@
         "link_status": "opened and read 2026-12-16"
       },
       {
-        "id": "s3",
+        "id": "s4",
+        "tier": 2,
+        "title": "\"Permit me to issue and control the money of a nation, and I care not who makes its laws\" (quote history)",
+        "publisher": "Barry Popik, The Big Apple (etymology research)",
+        "url": "https://barrypopik.com/blog/permit_me_to_issue_and_control_the_money_of_a_nation_and_i_care_not_who_mak",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Who owns the Federal Reserve?",
+        "publisher": "Board of Governors of the Federal Reserve System",
+        "url": "https://federalreserve.gov/faqs/about_14986.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Rothschild family plans to take Rothschild & Co private (February 2023)",
+        "publisher": "The Irish Times",
+        "url": "https://www.irishtimes.com/business/2023/02/06/rothschild-family-plans-to-take-rothschild-co-private/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s7",
         "tier": 2,
         "title": "The History of Antisemitic Conspiracy Theories, from the Rothschilds to George Soros (2023)",
         "publisher": "TIME",
@@ -11468,31 +11768,196 @@
     "theory": {
       "claim": "The Rothschild family secretly controls world banking, governments and wars.",
       "what_is_supported": [
-        "The Rothschilds were among the most important bankers in 19th-century Europe and lent to many governments, openly."
+        {
+          "text": "The Rothschilds were the most important private bankers in 19th-century Europe and lent to many governments, openly.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The family played a real, public role in early Zionism and the Balfour Declaration.",
+          "sources_for": [
+            "s2"
+          ]
+        }
       ],
       "what_is_not_supported": [
         {
-          "text": "The Waterloo market-trick story. Research shows it was invented and later embellished.",
+          "text": "The Waterloo market-trick story. Research shows it was invented in 1846 and embellished later.",
           "sources_for": [
             "s1"
           ]
         },
         {
-          "text": "That the family, or Jews generally, secretly control governments or finance. This is an antisemitic myth with no evidence.",
+          "text": "The famous 'control a nation's money' quote. It first appears in 1908 unattributed and is first pinned on Mayer Amschel in 1934.",
           "sources_for": [
-            "s2"
+            "s4"
+          ]
+        },
+        {
+          "text": "That the family, or Jews generally, secretly control governments, central banks or wars. This is an antisemitic myth with no evidence.",
+          "sources_for": [
+            "s3"
           ]
         }
       ]
     },
+    "timeline": [
+      {
+        "date": "1744",
+        "event": "Mayer Amschel Rothschild is born in the Frankfurt Jewish ghetto.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1810",
+        "event": "Nathan establishes N M Rothschild in London.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1814",
+        "event": "The Rothschilds start moving gold to pay Wellington's army.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1815-06-18",
+        "event": "Battle of Waterloo; Nathan hears of the victory, likely after others, and makes a modest profit.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1822",
+        "event": "The Austrian Emperor makes the five brothers barons.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1846",
+        "event": "A Paris pamphlet signed 'Satan' invents the Waterloo story and attacks James de Rothschild.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1858",
+        "event": "Lionel de Rothschild becomes the first practising Jewish MP.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1875",
+        "event": "Lionel lends Britain about £4 million to buy Suez Canal shares.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1903",
+        "event": "The forged 'Protocols of the Elders of Zion' is published in Russia.",
+        "source_id": "s3"
+      },
+      {
+        "date": "1917-11-02",
+        "event": "The Balfour Declaration is addressed to Walter, 2nd Lord Rothschild.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1934",
+        "event": "The fake 'control a nation's money' quote is first attributed to Mayer Amschel, 122 years after his death.",
+        "source_id": "s4"
+      },
+      {
+        "date": "1938-03",
+        "event": "Nazis seize the Vienna bank and imprison Louis von Rothschild.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1940",
+        "event": "Nazi Germany releases the propaganda film 'Die Rothschilds.'",
+        "source_id": "s1"
+      },
+      {
+        "date": "2023",
+        "event": "The family takes Rothschild & Co private.",
+        "source_id": "s6"
+      }
+    ],
     "questions_to_consider": [
-      "Why do you think a story about one bank in 1815 is still repeated today?",
-      "What clues can help you spot when a conspiracy theory is a coded attack on a group of people?"
+      "The Rothschilds really were powerful in the 1800s. How does a true fact become the seed of a false story?",
+      "Why might a myth about one family be used to blame a whole people?",
+      "If someone shows you a quote, how would you check whether the person really said it?"
     ],
     "review_notes": [
-      "The Rothschild Archive is the family's own archive; add an independent Tier 2 history (Niall Ferguson, The House of Rothschild, 1998).",
-      "s1 tier: treat as Tier 2 with that caveat, or downgrade.",
+      "The Rothschild Archive is the family's own archive; add an independent Tier 2 history (Niall Ferguson, The House of Rothschild, 1998) for each documented fact.",
+      "Confirm current Rothschild & Co revenue figure (about €3 billion a year) and the 2023 deal value from the firm's annual report.",
+      "Featured entry at Joshua's request (Dec 17 2026). Evidence label unchanged: no evidence supports the myth's core claims.",
       "Archive every source link on web.archive.org before publishing."
+    ],
+    "claims": [
+      {
+        "claim": "Nathan Rothschild used early news of Waterloo to trick the market and seize Britain's finances.",
+        "believers_say": "Nathan learned of the victory first, spread a false rumour that Britain had lost, bought up bonds cheaply and made a vast fortune.",
+        "evidence": "The story first appears in an 1846 Paris pamphlet signed 'Satan' by the writer Georges Dairnvaell; the market-trick detail was added in 1913. Nathan was not at Waterloo, others in London had the news before him, and the key government bond did not crash. He probably made a modest profit. The Nazis made the story into a 1940 film.",
+        "verdict": "False",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Mayer Amschel said: 'Let me issue and control a nation's money, and I care not who makes its laws.'",
+        "believers_say": "A Rothschild openly admitted the family's plan to rule through money.",
+        "evidence": "No source from Mayer Amschel's lifetime contains it. A similar unattributed 'maxim of the money lenders' appears in 1908 congressional hearings; it was first pinned on Mayer Amschel in 1934 and 1935, more than 120 years after his death.",
+        "verdict": "Fabricated",
+        "sources_for": [
+          "s4"
+        ]
+      },
+      {
+        "claim": "The Rothschilds own the U.S. Federal Reserve.",
+        "believers_say": "The Federal Reserve is privately owned, and the Rothschilds are among its secret owners.",
+        "evidence": "The 12 regional Federal Reserve Banks are required by law to issue stock to the commercial banks in their districts that are members; that stock cannot be sold or traded and carries no control like normal shares. The Board of Governors in Washington is a federal agency whose members are appointed by the President and confirmed by the Senate. No Rothschild entity owns or controls it.",
+        "verdict": "False",
+        "sources_for": [
+          "s5"
+        ]
+      },
+      {
+        "claim": "The Rothschilds own most of the world's central banks.",
+        "believers_say": "All but a handful of countries have Rothschild-controlled central banks.",
+        "evidence": "Central banks are government institutions, or owned by governments and domestic banks under national law. Lists of 'Rothschild central banks' that circulate online give no ownership records.",
+        "verdict": "False",
+        "sources_for": [
+          "s5"
+        ]
+      },
+      {
+        "claim": "The Rothschilds fund both sides of every war and start wars for profit.",
+        "believers_say": "Wars create debt, and the family profits from lending to all sides.",
+        "evidence": "In the 1800s the Rothschilds lent to many governments, sometimes rivals at different times, as major banks did. Wars often hurt them: bond prices fell, branches in enemy countries were cut off, and the Nazis seized their Austrian bank. No document shows the family starting a war.",
+        "verdict": "Not supported",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "The Rothschilds are worth hundreds of trillions of dollars.",
+        "believers_say": "The family's hidden fortune dwarfs any listed billionaire.",
+        "evidence": "The family's fortune was split among many descendants over 200 years. Rothschild & Co was valued at about €3.7 billion when the family took it private in 2023. Claims of trillions have no source and exceed the total wealth of most countries.",
+        "verdict": "False",
+        "sources_for": [
+          "s6"
+        ]
+      },
+      {
+        "claim": "The Rothschilds created Israel.",
+        "believers_say": "Rothschild money and influence were behind Israel's creation.",
+        "evidence": "There is a real basis: Edmond de Rothschild funded Jewish farming settlements in Palestine from the 1880s, and the 1917 Balfour Declaration was a letter to Walter Rothschild. But the declaration was British government policy, and Israel's founding in 1948 came after the Holocaust, a UN partition vote and a war. One family's role does not make it a secret plot.",
+        "verdict": "Partly true, overstated",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "The Rothschilds are part of a secret Jewish plan to rule the world.",
+        "believers_say": "Rothschild power is proof of a wider Jewish conspiracy.",
+        "evidence": "This idea comes from the 'Protocols of the Elders of Zion,' a 1903 Russian forgery exposed in 1921 as plagiarised from an 1864 French satire that did not mention Jews. Henry Ford spread it in the U.S. in the 1920s, and the Nazis used it to justify persecution and genocide.",
+        "verdict": "Fabricated",
+        "sources_for": [
+          "s3"
+        ]
+      }
     ]
   },
   {
