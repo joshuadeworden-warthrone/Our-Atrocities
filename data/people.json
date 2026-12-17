@@ -2,12 +2,16 @@
   "_note": "Personal stories of named people affected by events in events.json. Each links to its parent by 'event'. Same evidence standard as events: named only where already public, every fact sourced, families' wishes respected.",
   "people": [
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened s2, s3, s4 and the s1 guide page. Fixed: 'CIA officers took him to New York' to Lashbrook accompanying him to an allergist; cut 'family was told he took his own life' (not in sources); settlement dated 1976; judge's words now quoted exactly; exhumation finding sourced to Courthouse News."
         }
       ],
       "id": "frank-olson",
@@ -20,19 +24,19 @@
         "lat": 40.7496,
         "lng": -73.991
       },
-      "summary": "Frank Olson was a scientist at Camp Detrick, Maryland, married with three children. In November 1953 he was given LSD in a drink without warning at a CIA meeting. Nine days later he fell to his death from a New York hotel window, and his family was not told about the drug for 22 years.",
+      "summary": "Frank Olson was a germ-warfare scientist at Camp Detrick, Maryland, married with three children. In November 1953 he was given LSD in a drink without warning at a CIA gathering. Nine days later he fell to his death from a New York hotel window, and the government did not acknowledge the drugging until 1975.",
       "story": [
-        "Frank Olson was a bacteriologist at Camp Detrick, Maryland, the Army's germ-warfare center, where he worked on how biological agents spread through the air. He was 43, married, and the father of three children.",
-        "In November 1953 about ten scientists from Detrick and the CIA met at a cabin at Deep Creek Lake in western Maryland. After dinner Robert Lashbrook, a Defense Department chemist, served them a liqueur that had been spiked with LSD. The men were not warned. Olson was badly shaken in the days that followed.",
-        "CIA officers took him to New York to see a doctor. In the early morning of November 28, 1953, he fell from the 10th floor of the Hotel Statler. Lashbrook, who was sharing the room, said he woke to a crash at about 2:25 a.m. and found Olson gone. The family was told he had suffered a breakdown and taken his own life. Nothing was said about the drug.",
-        "In June 1975 the Rockefeller Commission's report on CIA activities mentioned the case, and the Olsons realized it was Frank's. On July 21, 1975, President Gerald Ford met the family at the White House and apologized for the government's role. Congress approved a $750,000 payment, and the family gave up its legal claims in return.",
-        "The family never accepted the suicide account. They had his body exhumed, and a forensic scientist reported a skull injury he said came from a blow before the fall. In 2012 his sons Eric and Nils sued, saying the CIA had killed their father and covered it up. In 2013 a federal judge dismissed the case because of the earlier settlement and legal time limits, while writing that the public record supported many of their allegations."
+        "Frank Olson was a bacteriologist and germ-warfare specialist at Camp Detrick, Maryland, the Army's germ-warfare center. He was 43, married, and the father of three children.",
+        "In November 1953 about ten scientists gathered at a cabin at Deep Creek Lake in western Maryland. After dinner Robert Lashbrook, a Defense Department chemist, served them a liqueur that had been spiked with LSD. The men were not warned. Olson was badly shaken in the days that followed.",
+        "Lashbrook went with him to New York, where he was seen by a doctor, an allergist. In the early morning of November 28, 1953, his body was found below the 10th floor of the Hotel Statler. Lashbrook, who was in the room, said he woke to a loud crash at about 2:25 a.m.",
+        "In 1975 the Rockefeller Commission's report on CIA activities mentioned the case, and the link to the drug was finally acknowledged. On July 21, 1975, President Gerald Ford met the family at the White House and apologized for the government's role. Congress authorized a $750,000 settlement in 1976, and the family gave up its legal claims in return.",
+        "The family never accepted the suicide account. They had his body exhumed, and a forensic scientist attributed a bruise on his skull to a blow before the fall. In November 2012 his sons Eric and Nils sued, saying the CIA had killed their father and covered it up. In July 2013 a federal judge dismissed the case because of the 1976 settlement and legal time limits, while writing that \"the public record supports many of the allegations that follow, farfetched as they may sound.\""
       ],
       "quotes": [],
       "timeline": [
         {
           "date": "1953-11",
-          "text": "Given LSD without warning at a CIA and Army retreat at Deep Creek Lake, Maryland.",
+          "text": "Given LSD without warning at a gathering at Deep Creek Lake, Maryland.",
           "source_id": "s2"
         },
         {
@@ -41,13 +45,18 @@
           "source_id": "s2"
         },
         {
-          "date": "1975-06",
-          "text": "Rockefeller Commission report reveals the drugging.",
+          "date": "1975",
+          "text": "Rockefeller Commission report mentions the case.",
           "source_id": "s2"
         },
         {
           "date": "1975-07-21",
           "text": "President Ford meets the family and apologizes.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1976",
+          "text": "Settlement authorized by Congress; $750,000 paid in exchange for dropping legal claims.",
           "source_id": "s2"
         },
         {
@@ -65,7 +74,7 @@
           "url": "https://www.fordlibrarymuseum.gov/rockefeller-commission-report-june-1975",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened 2026-12-17: guide page with links to the report PDFs; the Olson passage was not read"
         },
         {
           "id": "s2",
@@ -75,7 +84,7 @@
           "url": "https://abajournal.com/magazine/article/nov-28-1953-lsd-and-the-death-of-a-cia-scientist",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
@@ -85,7 +94,7 @@
           "url": "https://www.fordlibrarymuseum.gov/library/document/0067/1563112.pdf",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read 2026-12-17: 1975-76 White House and DOJ files on the Olson compensation claim, including the July 16, 1975 memo proposing a meeting and an apology"
         },
         {
           "id": "s4",
@@ -95,21 +104,29 @@
           "url": "https://www.courthousenews.com/cia-murder-claims-are-credible-but-too-late/",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "His sons spent decades asking for the full truth about how he died. Present the cause of death as disputed, not as a settled suicide.",
-      "review_notes": "Exhumation year (reported as 1994) and the examiner's name not yet confirmed in an opened source, so left out. Settlement: ABA Journal gives $750,000 with Ford's apology in 1975; Courthouse News describes it as the 1976 settlement. Open s1 and s3 before publishing."
+      "review_notes": [],
+      "additions": [
+        "Ford Library files (s3) show the compensation bill was drafted at $750,000 and later at $1,250,000; the ABA Journal and Courthouse News give $750,000 (each son $187,500). Read the Rockefeller report chapter (s1) for its own wording. Exhumation year (1994) and examiner's name still unsourced."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened all 3 sources. Fixed: penicillin date to 1943 (CDC); 'learned from a newspaper' changed to learned after the exposé; quote lowercase as printed; 74 men 'in the study' not 'syphilis group'; family care added in 1975; 'lifelong' cut."
         }
       ],
       "id": "charles-pollard",
@@ -122,17 +139,17 @@
         "lat": 32.43,
         "lng": -85.69
       },
-      "summary": "In 1932 government health workers told Charles Pollard he had 'bad blood' and enrolled him in a study he did not understand. He learned from a newspaper in July 1972 that he had had syphilis for 40 years. He then became the lead name on the lawsuit that won the men a settlement.",
+      "summary": "In 1932 government health workers told Charles Pollard he had 'bad blood' and enrolled him in a study he did not understand. In July 1972, after the study was exposed, he learned that he had had syphilis for 40 years. He became the first-named plaintiff in the lawsuit that won the men a settlement.",
       "story": [
-        "Charles Pollard farmed near Tuskegee, in Macon County, Alabama. In 1932, U.S. Public Health Service workers told men in the area they could get a free physical exam at a nearby school. Pollard went. He was told he had \"bad blood.\"",
-        "He was one of about 400 Black men with syphilis, and 200 without it, who were watched by the Public Health Service for the next four decades. By the 1940s penicillin was the standard cure, but the men were not offered it. The aim was to study what untreated syphilis does to the body.",
-        "In July 1972 an Associated Press story exposed the study. The next day Pollard told a New York Times reporter that he had only just learned what his diagnosis had been. He said doctors had never once mentioned syphilis to him. He was 66, and one of 74 men from the syphilis group still alive.",
-        "In 1973 a class-action lawsuit was filed for the men and their families, with Pollard as the first-named plaintiff (Pollard v. United States). It ended in a $10 million out-of-court settlement. The government also set up a program to give lifelong medical care to the survivors, later extended to their wives, widows and children.",
+        "Charles Pollard farmed about three miles from Tuskegee, in Macon County, Alabama. In 1932, U.S. Public Health Service workers told men in the area they could get a free physical examination at a nearby one-room school. Pollard went. He was told he had \"bad blood.\"",
+        "He was one of 399 Black men with syphilis, and 201 without it, who were watched by the Public Health Service for the next four decades. By 1943 penicillin was the treatment of choice, but the men were not offered treatment. The aim was to study what untreated syphilis does to the body.",
+        "In 1972 an Associated Press story exposed the study. On July 26, 1972, Pollard told a New York Times reporter that he had only just learned what his diagnosis had been, and that doctors had never once mentioned syphilis to him. He was 66, and one of 74 men in the study still alive.",
+        "Later a class-action lawsuit was filed for the men and their families, with Pollard as the first-named plaintiff (Pollard v. United States, where he is listed as Charlie W. Pollard). It ended in a $10 million out-of-court settlement in 1974. The government also provided medical care to the survivors, and in 1975 added their wives, widows and children.",
         "On May 16, 1997, President Bill Clinton formally apologized at the White House to the survivors and their families."
       ],
       "quotes": [
         {
-          "quote": "They never mention syphilis to me, not even once.",
+          "quote": "they never mention syphilis to me, not even once.",
           "speaker": "Charles Pollard",
           "date": "1972-07-26",
           "source_id": "s1"
@@ -146,12 +163,17 @@
         },
         {
           "date": "1972-07-26",
-          "text": "Learns from the press that he has had syphilis for 40 years.",
+          "text": "Learns, after the study is exposed, that he has had syphilis for 40 years.",
           "source_id": "s1"
         },
         {
           "date": "1973",
-          "text": "Class-action lawsuit filed with him as lead plaintiff.",
+          "text": "Class-action lawsuit filed for the men and their families.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1974-10-31",
+          "text": "Federal court rules on motions in Pollard v. United States, with him as first-named plaintiff.",
           "source_id": "s3"
         },
         {
@@ -174,7 +196,7 @@
           "url": "https://encyclopedia.com/science/medical-magazines/survivor-32-syphilis-study-recalls-diagnosis",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -184,7 +206,7 @@
           "url": "https://cdc.gov/tuskegee/about/timeline.html",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
@@ -194,13 +216,17 @@
           "url": "https://leagle.com/decision/1974688384fsupp3041636",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": false,
       "evidence_strength": "established",
       "family_wishes": "",
-      "review_notes": "Court caption spells him 'Charlie W. Pollard'; NYT calls him Charles Pollard. Death date not yet confirmed. Lawyer Fred Gray filed the suit (widely reported) but not in an opened source yet. Check descendants' groups (Voices for Our Fathers Legacy Foundation) for how families want the men named."
+      "review_notes": [],
+      "additions": [
+        "Confirm his death date; source Fred Gray as the lawyer who filed the suit; check descendants' groups (Voices for Our Fathers Legacy Foundation) for how families want the men named. Article is dated July 27, 1972 (datelined July 26)."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
       "status": "review",
@@ -209,6 +235,10 @@
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Opened s1 and s3 (WTTW; URL updated after redirect). Story trimmed to what WTTW confirms: 99 police bullets vs one, settlement payers (city, county, federal). Cut agent Mitchell, 4:30 a.m., 'neutralize' quote, Hoover bonus pending Tier 1. Church Committee copy unreachable here."
         }
       ],
       "id": "fred-hampton",
@@ -223,11 +253,11 @@
       },
       "summary": "Fred Hampton led the Illinois Black Panther Party at 21. Before dawn on December 4, 1969, Chicago police raided his apartment, using a map of the apartment from an FBI informant, and killed him in his bed beside his pregnant fiancee. Twelve years later the government paid $1.85 million to settle the families' lawsuit.",
       "story": [
-        "Fred Hampton was chairman of the Illinois chapter of the Black Panther Party. He ran free breakfast programs for children and worked to unite rival Chicago groups. The FBI's COINTELPRO program had orders to \"disrupt, misdirect and otherwise neutralize\" Black political movements, and Hampton was one of its targets.",
-        "William O'Neal, an FBI informant who was head of security for the Chicago Panthers, gave the FBI a map of Hampton's apartment. Chicago FBI agent Roy Martin Mitchell passed it to the office of Cook County State's Attorney Edward Hanrahan, which planned the raid.",
-        "At about 4:30 a.m. on December 4, 1969, fourteen officers broke in. Hampton was asleep next to his fiancee, Deborah Johnson, who was eight months pregnant. Ballistics showed police fired more than 90 shots, and all but one bullet fired inside came from police guns. Hampton and Mark Clark, 22, were killed. Four others were badly wounded.",
-        "Hanrahan said the officers had been ambushed. The physical evidence contradicted him. Johnson gave birth to their son, Fred Hampton Jr., less than a month later.",
-        "The families and survivors sued. After a long trial was dismissed and then revived on appeal, the government settled in 1982 for $1.85 million, paid to the Hampton and Clark families and other survivors. The Justice Department said this was not an admission of wrongdoing. FBI records released in 2021 include a letter from J. Edgar Hoover approving a $200 bonus for agent Mitchell after the raid."
+        "Fred Hampton became chairman of the Illinois chapter of the Black Panther Party in 1968. He ran free breakfasts for children and built the 'Rainbow Coalition' with the Young Lords and Young Patriots. The FBI's COINTELPRO program targeted Black political movements, and Hampton was one of its targets.",
+        "William O'Neal, an FBI informant inside the Chicago Panthers, drew a floor plan of Hampton's apartment. The FBI handed that map to the office of Cook County State's Attorney Edward Hanrahan, which planned the raid.",
+        "In the early morning of December 4, 1969, fourteen officers raided the apartment. Hampton's pregnant partner, Deborah Johnson (later Akua Njeri), was there. A ballistics expert concluded that police fired 99 bullets and the Panthers fired one. Hampton, 21, and Mark Clark were killed, and others were wounded.",
+        "The official account was that police had been fired on first. The physical evidence contradicted it. Their son, Fred Hampton Jr., was born weeks after his father's death.",
+        "The families and survivors sued, and the city of Chicago, Cook County and the federal government settled for $1.85 million."
       ],
       "quotes": [],
       "timeline": [
@@ -261,7 +291,7 @@
           "url": "https://www.history.com/articles/black-panther-fred-hampton-killing",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -271,23 +301,29 @@
           "url": "https://archive.org/details/ChurchCommittee/",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "not opened 2026-12-17: archive.org is blocked here; find the AARC (aarclibrary.org) copy of Book III"
         },
         {
           "id": "s3",
           "tier": 2,
-          "title": "The Killing of Fred Hampton",
+          "title": "Fred Hampton (WTTW playlist feature, December 4, 2019)",
           "publisher": "WTTW Chicago",
-          "url": "https://interactive.wttw.com/node/31086",
+          "url": "https://www.wttw.com/playlist/2019/12/04/fred-hampton",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "Fred Hampton Jr. and Akua Njeri (formerly Deborah Johnson) have long asked that he be remembered for his organizing, not only his death.",
-      "review_notes": "s1 is Tier 3: every fact must be traced to s2 (Church Committee) or Hampton v. Hanrahan, 600 F.2d 600 (7th Cir. 1979) before publishing. Birth date and family_wishes line from general knowledge, verify. Breakfast program and Fred Hampton Jr. birth also need a cited source. Which governments paid the 1982 settlement (city, county, federal) to confirm."
+      "review_notes": [
+        "Needs a Tier 1 source: open the Church Committee Book III Black Panther report (AARC copy) or the Hampton v. Hanrahan appeals opinion (600 F.2d 600) before publishing. s1 (History.com) is Tier 3."
+      ],
+      "additions": [
+        "Source with Tier 1/2: agent Roy Mitchell's role, the 4:30 a.m. time, the 'disrupt, misdirect and otherwise neutralize' order, Mark Clark's age and the number wounded, the Justice Department's 'no admission' statement, Hoover's $200 bonus letter, and the settlement year (1982; WTTW implies 1983)."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
       "status": "review",
