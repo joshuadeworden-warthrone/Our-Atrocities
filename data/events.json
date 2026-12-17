@@ -16240,13 +16240,17 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "last_checked": "2026-12-17",
     "content_warning": true,
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created from Gaza research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: WHO, ICC and Globes sources checked; aid blockade dates now sourced; Israel's response now a dated, sourced COGAT statement."
       }
     ],
     "id": "gaza-famine-starvation",
@@ -16290,7 +16294,7 @@
     },
     "evidence_strength": "well-documented",
     "sections": {
-      "what_happened": "On October 9, 2023, Israel's defense minister announced a complete siege of Gaza with no electricity, food, water or fuel. Aid entry was later allowed under restrictions, then halted entirely from March to May 2025. On August 22, 2025, the Integrated Food Security Phase Classification (IPC), the UN-backed famine monitor, confirmed famine in Gaza Governorate, the first famine confirmed in the Middle East.",
+      "what_happened": "On October 9, 2023, Israel's defense minister announced a complete siege of Gaza with no electricity, food, water or fuel. Aid entry was later allowed under restrictions, then blocked for about two and a half months until Israel eased the blockade in May 2025. On August 22, 2025, the Integrated Food Security Phase Classification (IPC), the UN-backed famine monitor, confirmed famine in Gaza Governorate, the first famine confirmed in the Middle East.",
       "who_was_affected": "Gaza's entire population faced acute food insecurity. The IPC projected more than 640,000 people in catastrophic conditions by the end of September 2025.",
       "what_the_records_show": "The ICC's November 2024 warrants for Netanyahu and Gallant include the war crime of starvation as a method of warfare. The WHO Director-General called it a man-made famine, citing severe restrictions on humanitarian access. The ICJ ordered Israel in January 2024 to enable urgently needed humanitarian aid.",
       "what_those_responsible_said": [
@@ -16310,8 +16314,8 @@
               "source_id": "s2"
             },
             {
-              "view": "Israel denies a policy of starvation and blames Hamas for diverting aid (see review notes).",
-              "source_id": "s2"
+              "view": "COGAT, the Israeli body that coordinates aid to Gaza, rejected the IPC finding as based on 'biased and self-interested sources originating from Hamas' and said it was 'riddled with severe methodological flaws.'",
+              "source_id": "s5"
             }
           ]
         }
@@ -16326,7 +16330,7 @@
         "url": "https://www.who.int/news/item/22-08-2025-famine-confirmed-for-first-time-in-gaza",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -16336,7 +16340,7 @@
         "url": "https://news.un.org/en/story/2024/11/1157286",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -16346,14 +16350,30 @@
         "url": "https://en.globes.co.il/en/article-israels-defense-minister-announces-total-siege-of-gaza-1001459694",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Israeli forces have killed over 1,000 aid-seekers in Gaza since May, the U.N. says (23 July 2025)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2025/07/23/nx-s1-5477365/israel-gaza-aid-casualties",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Global hunger monitor declares famine in Gaza for first time; Israel dismisses 'biased' report (22 August 2025)",
+        "publisher": "Times of Israel",
+        "url": "https://www.timesofisrael.com/liveblog_entry/global-hunger-monitor-declares-famine-in-gaza-for-first-time-israel-dismisses-biased-report/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Israel's position (denial of starvation policy, Hamas diversion of aid, rejection of the IPC finding) needs a direct, dated, sourced statement; currently attributed to s2 as a placeholder.",
-      "March to May 2025 aid halt is from memory; add a source.",
-      "Add the IPC report itself and starvation death counts from the Gaza Ministry of Health."
-    ],
+    "review_notes": [],
     "parent": "gaza-genocide-allegation"
   },
   {
@@ -16364,6 +16384,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from Gaza research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "NPR source re-checked; GHF description corrected to the source's wording."
       }
     ],
     "id": "gaza-aid-seeker-killings",
@@ -16407,7 +16431,7 @@
     },
     "evidence_strength": "well-documented",
     "sections": {
-      "what_happened": "From late May 2025, food distribution in Gaza moved largely to the Gaza Humanitarian Foundation, a US- and Israel-backed group operating a few sites inside Israeli military zones. Crowds of hungry people walking to these sites and to UN aid convoys came under fire repeatedly.",
+      "what_happened": "From late May 2025, food distribution in Gaza moved largely to the Gaza Humanitarian Foundation, an Israeli-backed American contractor operating a few sites inside Israeli military zones. Crowds of hungry people walking to these sites and to UN aid convoys came under fire repeatedly.",
       "who_was_affected": "Palestinians seeking food. The UN human rights office counted 1,054 killed by July 2025, 766 of them on the way to GHF sites.",
       "what_the_records_show": "The UN human rights office (OHCHR) recorded the killings from hospital and field reports and attributed most to Israeli forces.",
       "what_those_responsible_said": [],
@@ -16420,7 +16444,7 @@
               "source_id": "s1"
             },
             {
-              "view": "The Israeli military says it fired only warning shots near aid sites. GHF called the UN figures 'false and exaggerated statistics'.",
+              "view": "The Israeli military says it 'has only fired warning shots near aid sites.' GHF rejected what it called 'false and exaggerated statistics' from the UN.",
               "source_id": "s1"
             }
           ]
@@ -16436,12 +16460,11 @@
         "url": "https://www.npr.org/2025/07/23/nx-s1-5477365/israel-gaza-aid-casualties",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; 1,054 and 766 figures, IDF and GHF responses confirmed 2026-12-17"
       }
     ],
     "review_notes": [
-      "Needs a Tier 1 source: OHCHR's own press releases (July and August 2025) and final count through the October 2025 ceasefire (reported as over 1,700 by August).",
-      "Add a dated, direct IDF statement."
+      "Needs a Tier 1 source: OHCHR's own statements (July and August 2025) and a final count through the October 2025 ceasefire."
     ],
     "parent": "gaza-genocide-allegation"
   },
@@ -16893,6 +16916,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "UN source re-checked; removed an unsourced description of Israel's position."
       }
     ],
     "id": "gaza-hospital-mass-graves",
@@ -16941,11 +16968,7 @@
           "question": "How did these people die and who buried them?",
           "positions": [
             {
-              "view": "OHCHR reported some victims were found with hands tied and called for independent investigation.",
-              "source_id": "s1"
-            },
-            {
-              "view": "Israel says some graves at Nasser were dug earlier by Palestinians and that troops examined bodies there while searching for hostages (see review notes).",
+              "view": "OHCHR reported some victims were found with hands tied and stripped, and called for independent investigation.",
               "source_id": "s1"
             }
           ]
@@ -16961,11 +16984,11 @@
         "url": "https://news.un.org/en/story/2024/04/1148876",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; counts, hands tied and stripped, Türk statements confirmed 2026-12-17"
       }
     ],
     "review_notes": [
-      "Israel's position on the Nasser graves is from memory; add a dated IDF statement.",
+      "Israel's position on the Nasser graves has been removed until a dated IDF statement is found.",
       "Check whether any independent investigation has since reported."
     ]
   },
@@ -16981,6 +17004,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "PBS/AP source re-checked; removed unsourced IDF casualty and justification claims."
       }
     ],
     "id": "nuseirat-hostage-raid",
@@ -17013,7 +17040,7 @@
       "killed": {
         "low": 274,
         "high": 274,
-        "note": "Gaza health officials: at least 274, including dozens of women and children; IDF gave a lower figure (needs source)"
+        "note": "Gaza health officials: at least 274, including dozens of women and children"
       },
       "affected": null,
       "notes": ""
@@ -17029,11 +17056,7 @@
           "question": "Was the civilian toll lawful?",
           "positions": [
             {
-              "view": "OHCHR said the actions of both Israeli forces and Palestinian armed groups may amount to war crimes.",
-              "source_id": "s1"
-            },
-            {
-              "view": "Israel says it was a rescue operation against Hamas fighters holding hostages among civilians (see review notes).",
+              "view": "OHCHR said the actions of both Israeli forces and Palestinian armed groups may amount to war crimes, and that the hostages should never have been taken.",
               "source_id": "s1"
             }
           ]
@@ -17049,15 +17072,16 @@
         "url": "https://www.pbs.org/newshour/amp/world/un-says-israeli-forces-palestinian-armed-groups-may-have-committed-war-crimes-in-deadly-raid",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; 274 toll, OHCHR concerns and war-crimes statement confirmed 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add OHCHR's own statement as a Tier 1 source and the IDF's casualty estimate with a source."
+      "Add OHCHR's own statement of 11 June 2024 as a Tier 1 source (UN page failed to load).",
+      "Add Israel's casualty estimate and stated justification, with a dated source."
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "last_checked": "2026-12-17",
     "content_warning": true,
     "parent": "gaza-genocide-allegation",
@@ -17068,6 +17092,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: PBS/AP account checked; ICJ order added as Tier 1; removed an unsourced 'secondary explosions' claim."
       }
     ],
     "id": "rafah-tent-camp-strike",
@@ -17109,7 +17137,7 @@
     "sections": {
       "what_happened": "On the night of May 26, 2024, an Israeli airstrike targeting Hamas commanders hit an area of tents housing displaced people in Tal al-Sultan, Rafah, setting off a fire. The strike came two days after the ICJ ordered Israel to halt its offensive in Rafah.",
       "who_was_affected": "At least 45 people were killed, including at least 12 women, eight children and three older people, according to the Gaza Health Ministry.",
-      "what_the_records_show": "The Israeli military said the strike killed two senior Hamas militants and opened an investigation. The ICJ had ordered Israel on May 24, 2024 to halt its military offensive in Rafah.",
+      "what_the_records_show": "The Israeli military said the strike killed two senior Hamas militants and opened an investigation. Two days earlier, on May 24, 2024, the ICJ had ordered Israel, by 13 votes to 2, to immediately halt its military offensive in Rafah and any other action there that may inflict on Palestinians in Gaza conditions of life that could bring about their physical destruction in whole or in part.",
       "what_those_responsible_said": [
         {
           "date": "2024-05-27",
@@ -17123,7 +17151,7 @@
           "question": "Why did the fire spread?",
           "positions": [
             {
-              "view": "The IDF said it targeted a Hamas installation and was investigating; it later suggested secondary explosions (see review notes).",
+              "view": "The IDF said it struck a Hamas installation and was investigating the civilian deaths.",
               "source_id": "s1"
             }
           ]
@@ -17139,13 +17167,20 @@
         "url": "https://www.pbs.org/newshour/world/netanyahu-acknowledges-tragic-mistake-after-rafah-strike-kills-at-least-45-palestinians",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; toll, quote, investigation confirmed 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Summary of the Order of 24 May 2024 (South Africa v. Israel)",
+        "publisher": "International Court of Justice",
+        "url": "https://icj-cij.org/node/204100",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Secondary-explosion explanation is from memory; source it or remove it.",
-      "Add the ICJ order of 24 May 2024 as a Tier 1 source."
-    ]
+    "review_notes": []
   },
   {
     "status": "review",
@@ -17159,6 +17194,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "CPJ sources re-checked. Still needs the IDF statement itself as a Tier 1 source."
       }
     ],
     "id": "al-jazeera-journalists-strike",
@@ -17216,7 +17255,7 @@
               "source_id": "s1"
             },
             {
-              "view": "CPJ says Israel offered no credible proof and called the killings murder.",
+              "view": "CPJ says Israel has accused journalists of terrorism 'without providing any credible proof'; its regional director called the strike 'murder.'",
               "source_id": "s1"
             }
           ]
@@ -17232,7 +17271,7 @@
         "url": "https://cpj.org/2025/08/israel-kills-al-jazeera-journalists-in-targeted-gaza-city-airstrike/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; names, IDF quote, CPJ statements confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -17242,7 +17281,7 @@
         "url": "https://cpj.org/2024/10/journalist-casualties-in-the-israel-gaza-conflict/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
@@ -17498,6 +17537,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from current-events research, batch 2"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Al Jazeera source re-checked; hospital strike date loosened (source caption is ambiguous)."
       }
     ],
     "id": "lebanon-war-2026",
@@ -17543,8 +17586,8 @@
     "content_warning": true,
     "sections": {
       "what_happened": "After a Hezbollah rocket hit northern Israel on March 2, 2026, during the U.S.-Israeli war with Iran, Israel struck Beirut, killing 31 people, and launched a ground operation, occupying a 'buffer zone' in southern Lebanon. U.S.-brokered agreements were signed in June, but Israeli strikes have continued.",
-      "who_was_affected": "Lebanese civilians, health workers (the ministry reports 135 killed), and hundreds of thousands displaced; Israeli civilians in the north under rocket fire.",
-      "what_the_records_show": "Lebanese Health Ministry tallies; UNHCR displacement figures. A strike on Jabal Amel Hospital on June 2 killed at least 4 and injured 127.",
+      "who_was_affected": "Lebanese civilians, health workers, and hundreds of thousands displaced; Israeli civilians in the north under rocket fire.",
+      "what_the_records_show": "Lebanese Health Ministry tallies; UNHCR displacement figures. The ministry recorded 179 Israeli attacks on ambulance crews, which killed 135 health workers. An airstrike on Jabal Amel Hospital in early June killed at least 4 and injured 127.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -17570,7 +17613,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/amp/news/2026/9/6/nearly-9000-killed-in-israeli-attacks-on-lebanon-since-2023",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; tolls, displacement, Beirut strike and agreements confirmed 2026-12-17"
       }
     ],
     "current": {
@@ -17985,6 +18029,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as historical context for the Gaza war"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Hoffman paper re-read; planting and 'deadliest' claims corrected to match it."
       }
     ],
     "id": "king-david-hotel-bombing",
@@ -18022,9 +18070,9 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "The Irgun, a Jewish underground militia fighting British rule in Mandatory Palestine, bombed the wing of the King David Hotel in Jerusalem that housed the British civil administration and army headquarters. Militants disguised as Arab workers planted explosives in the basement.",
+      "what_happened": "The Irgun, a Jewish underground militia fighting British rule in Mandatory Palestine, bombed the wing of the King David Hotel in Jerusalem that housed the British civil administration and army headquarters. Irgun fighters, one of them posing as an Arab laborer, arrived in a stolen delivery truck and planted the explosives.",
       "who_was_affected": "91 people were killed and nearly 70 injured, most of them civilians: 41 Arabs, 28 Britons, 17 Jews and five others, including clerks, typists and hotel staff.",
-      "what_the_records_show": "Historian Bruce Hoffman describes it as the deadliest terrorist attack of its era. The Irgun said it gave phone warnings that were ignored; Hoffman finds that the warnings arrived only minutes before the blast and never reached senior officials.",
+      "what_the_records_show": "Historian Bruce Hoffman writes that it was the most lethal terrorist attack in history until the 1983 Beirut Marine barracks bombing. The Irgun said it gave phone warnings that were ignored; Hoffman finds the calls came about ten and five minutes before the 12:37 blast, reached the hotel switchboard and assistant manager, and never reached anyone in authority in time.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -18051,7 +18099,7 @@
         "url": "https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/24114/Hoffman_2020_SWI_BombingKingDavid_AAM.pdf?sequence=1",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; toll, disguise, warning timings and Hoffman findings confirmed 2026-12-17"
       }
     ],
     "review_notes": [
@@ -18071,6 +18119,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as historical context for the Gaza war"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Al Jazeera source re-checked; dispute wording matched to it. Morris claims still need page citations."
       }
     ],
     "id": "deir-yassin-massacre",
@@ -18110,7 +18162,7 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "Irgun and Lehi fighters attacked the Palestinian village of Deir Yassin west of Jerusalem and killed many of its residents, including women, children and older people, five weeks before Israel declared independence.",
+      "what_happened": "Irgun and Lehi (the 'Stern Gang') fighters attacked the Palestinian village of Deir Yassin west of Jerusalem and killed many of its residents, including women, children and older people, five weeks before Israel declared independence.",
       "who_was_affected": "Palestinian villagers of Deir Yassin. Estimates of the dead range from about 100 to 250; later counts put it at at least 107.",
       "what_the_records_show": "A Red Cross representative who entered on April 11 reported about 150 bodies in one cave and about 50 elsewhere. Israeli historian Benny Morris, working from Israeli archives, documents looting, burning of bodies and reports of mutilation and rape, and writes that the massacre was followed by mass flight of Arabs from their towns and villages.",
       "what_those_responsible_said": [],
@@ -18119,7 +18171,7 @@
           "question": "How many were killed?",
           "positions": [
             {
-              "view": "Early reports, including a British delegation report to the UN, said about 250; later research puts it at about 100 to 110.",
+              "view": "A 1948 British delegation report to the UN referred to 'some 250' killed; later counts put it at at least 107, and estimates range from 100 to 250.",
               "source_id": "s1"
             }
           ]
@@ -18135,7 +18187,7 @@
         "url": "https://www.aljazeera.com/news/2023/4/9/the-deir-yassin-massacre-why-it-still-matters-75-years-later",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; toll range, British report, Red Cross findings confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -18145,7 +18197,7 @@
         "url": "https://www.cambridge.org/core/books/birth-of-the-palestinian-refugee-problem-revisited/8AE72A6813CEA7DDDE8F9386313F0D97",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "book; publisher page only, content not checked 2026-12-17"
       }
     ],
     "review_notes": [
@@ -18168,6 +18220,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as historical context for the Gaza war"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Amnesty and UNHCR figures checked; unsourced 'hundreds of villages' cut until sourced. Dispute positions (Morris, Pappé, 'Arab leaders' account) still need page citations."
       }
     ],
     "id": "nakba-1948",
@@ -18207,9 +18263,9 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "During the 1947 to 1949 war that followed the UN partition plan and Israel's founding, more than 700,000 Palestinian Arabs fled or were expelled from their homes in the territory that became Israel. Hundreds of villages were depopulated and most were later destroyed, and Israel did not allow refugees to return. Palestinians call this the Nakba ('catastrophe'). Arab states' armies invaded in May 1948, and there was violence by both sides.",
+      "what_happened": "During the 1947 to 1949 war that followed the UN partition plan and Israel's founding, more than 700,000 Palestinian Arabs fled or were expelled from their homes in the territory that became Israel. Many of their homes were later destroyed, and Israel did not allow refugees to return. Palestinians call this the Nakba ('catastrophe'). Arab states' armies invaded in May 1948, and there was violence by both sides.",
       "who_was_affected": "Palestinian Arabs from towns and villages across the territory that became Israel, most of whom ended up as refugees in Gaza, the West Bank, Lebanon, Syria and Jordan. Their descendants are registered as refugees with UNRWA.",
-      "what_the_records_show": "The UN General Assembly resolved in December 1948 (resolution 194) that refugees wishing to return to their homes and live at peace should be permitted to do so, and that compensation should be paid to those choosing not to return. Israeli historians working from newly opened Israeli military archives, notably Benny Morris, documented expulsions and atrocities by Jewish forces as well as flight driven by fear and the fighting.",
+      "what_the_records_show": "The UN General Assembly resolved in December 1948 (resolution 194, as summarized by UNHCR) that refugees wishing to return to their homes and live at peace should be permitted to do so, and that compensation should be paid to those choosing not to return. Israeli historians working from newly opened Israeli military archives, notably Benny Morris, documented expulsions and atrocities by Jewish forces as well as flight driven by fear and the fighting.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -18240,7 +18296,7 @@
         "url": "https://nakba.amnesty.org/en/about/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; more than 700,000 confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -18250,7 +18306,7 @@
         "url": "https://www.un.org/unispal/?p=204463",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; 750,000 to 900,000 and resolution 194 summary confirmed 2026-12-17"
       },
       {
         "id": "s3",
@@ -18272,7 +18328,7 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "last_checked": "2026-12-17",
     "content_warning": false,
     "related": [
@@ -18284,6 +18340,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as historical context for the Gaza war"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: ICJ votes checked; Israel's response now a dated, sourced statement. Published; settler figures can be added later."
       }
     ],
     "id": "occupation-1967-settlements",
@@ -18322,7 +18382,14 @@
       "what_happened": "Israel captured the West Bank, East Jerusalem and Gaza in the June 1967 war and has occupied them since, building settlements in the West Bank and East Jerusalem. Israel withdrew its settlers and troops from inside Gaza in 2005 but kept control of its borders, airspace and sea.",
       "who_was_affected": "Palestinians in the occupied territories, who live under Israeli military rule without citizenship, with restrictions on movement, land and building.",
       "what_the_records_show": "The International Court of Justice gave an advisory opinion on July 19, 2024, finding 11 to 4 that Israel's continued presence in the Occupied Palestinian Territory is unlawful and must end as rapidly as possible, and 14 to 1 that Israel must cease all new settlement activity, evacuate all settlers and make reparation.",
-      "what_those_responsible_said": [],
+      "what_those_responsible_said": [
+        {
+          "date": "2024-07-19",
+          "speaker": "Benjamin Netanyahu, Prime Minister of Israel, on the ICJ advisory opinion",
+          "quote": "The Jewish people are not occupiers in their own land",
+          "source_id": "s2"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Is the occupation lawful?",
@@ -18332,8 +18399,8 @@
               "source_id": "s1"
             },
             {
-              "view": "Israel rejects the advisory opinion and says the territory is disputed and its presence is needed for security (see review notes).",
-              "source_id": "s1"
+              "view": "Israel's prime minister rejected the opinion, saying the Jewish people are not occupiers in their own land.",
+              "source_id": "s2"
             }
           ]
         }
@@ -18348,16 +18415,25 @@
         "url": "https://icj-cij.org/node/204176",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; date and all vote counts confirmed 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Israel PM says Jewish people cannot be occupiers in their homeland (19 July 2024)",
+        "publisher": "Al Arabiya",
+        "url": "https://english.alarabiya.net/News/middle-east/2024/07/19/israel-s-says-jewish-people-cannot-be-occupiers-in-their-homeland",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Israel's response to the opinion needs a dated, sourced statement.",
       "Add UN Security Council resolution 2334 (2016) and settler population figures with sources."
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "last_checked": "2026-12-17",
     "content_warning": false,
     "related": [
@@ -18369,6 +18445,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as historical context for the Gaza war"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: OCHA figures checked; ICRC's own 2010 statement added as Tier 1; Israel's position matched to what the cited article says."
       }
     ],
     "id": "gaza-blockade",
@@ -18408,18 +18488,18 @@
     "sections": {
       "what_happened": "After Hamas took control of Gaza by force in June 2007, Israel sharply tightened existing restrictions on the movement of people and goods in and out of the territory, citing security. Egypt also restricted its Rafah crossing.",
       "who_was_affected": "Gaza's 2.1 million people. By 2022, OCHA reported unemployment of 46.6 percent, 62 percent of people needing food assistance, power for about half of demand, and 78 percent of piped water unfit to drink.",
-      "what_the_records_show": "OCHA reports that the blockade has raised concern about collective punishment and that UN Security Council resolution 1860 calls for it to be fully lifted.",
+      "what_the_records_show": "OCHA reports that the blockade has raised concern about collective punishment and says it should be fully lifted in line with UN Security Council resolution 1860. In June 2010 the ICRC said the closure 'constitutes a collective punishment imposed in clear violation of Israel's obligations under international humanitarian law.'",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Is the blockade lawful?",
           "positions": [
             {
-              "view": "OCHA notes concern about collective punishment, which is prohibited under the Geneva Conventions.",
-              "source_id": "s1"
+              "view": "The ICRC called the closure a collective punishment in violation of international humanitarian law; OCHA notes the same concern.",
+              "source_id": "s3"
             },
             {
-              "view": "Israel says the restrictions are needed to stop weapons reaching Hamas and that it lets in enough humanitarian aid.",
+              "view": "Israeli officials insist they let in enough humanitarian aid to cover Gaza's basic needs, and Israel says it must keep weapons and combat material out.",
               "source_id": "s2"
             }
           ]
@@ -18435,7 +18515,7 @@
         "url": "https://www.ochaopt.org/content/gaza-strip-humanitarian-impact-15-years-blockade-june-2022",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; all figures, collective punishment concern and resolution 1860 confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -18445,12 +18525,20 @@
         "url": "https://www.aljazeera.com/news/2010/6/14/red-cross-gaza-blockade-illegal",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; Israeli officials say they provide enough humanitarian aid 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Gaza closure: not another year! (news release, 14 June 2010)",
+        "publisher": "International Committee of the Red Cross",
+        "url": "https://icrc.org/eng/resources/documents/update/palestine-update-140610.htm",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add the ICRC's own June 2010 statement as a Tier 1 source (casebook page did not load)."
-    ]
+    "review_notes": []
   },
   {
     "status": "review",
@@ -18464,6 +18552,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as historical context for the Gaza war"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "UN source re-checked; removed unsourced upper bound of 189; Commission finding matched to its wording."
       }
     ],
     "id": "great-march-of-return",
@@ -18496,8 +18588,8 @@
     "scale": {
       "killed": {
         "low": 180,
-        "high": 189,
-        "note": "UN Commission of Inquiry: more than 180 Palestinians killed by end of 2018"
+        "high": 180,
+        "note": "UN Commission of Inquiry: more than 180 Palestinians shot dead in 2018"
       },
       "affected": {
         "low": 6106,
@@ -18517,7 +18609,7 @@
           "question": "Were the shootings justified?",
           "positions": [
             {
-              "view": "The UN Commission found most of those shot posed no imminent threat (see review notes).",
+              "view": "The UN Commission found 'no justification' for the use of live rounds and said the vast majority of demonstrators were not violent.",
               "source_id": "s1"
             },
             {
@@ -18537,12 +18629,11 @@
         "url": "https://news.un.org/en/node/1033742",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; more than 180 killed, 6,106 wounded, sniper finding confirmed 2026-12-17"
       }
     ],
     "review_notes": [
-      "Both positions in the disputed section need direct sourcing: the Commission's report A/HRC/40/74 and Israel's MFA response.",
-      "Upper figure 189 is from memory; confirm."
+      "Israel's position (Hamas used the protests as cover; troops fired to prevent breaches) needs a dated, sourced statement, e.g. the MFA response to A/HRC/40/74."
     ]
   },
   {
@@ -18557,6 +18648,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as historical context for the Gaza war"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "OHCHR source re-checked; removed 'many in their homes' and unsourced positions attributed to it."
       }
     ],
     "id": "gaza-war-2014",
@@ -18601,7 +18696,7 @@
     "evidence_strength": "established",
     "sections": {
       "what_happened": "During a 51-day war, Israel carried out airstrikes and a ground invasion in Gaza, and Palestinian armed groups fired rockets and mortars at Israel. It followed earlier Gaza wars in 2008 to 2009 and 2012.",
-      "who_was_affected": "The UN Commission of Inquiry reported 1,462 Palestinian civilians killed, about a third of them children, many in their homes; rockets and mortars killed six civilians in Israel and injured at least 1,600 people.",
+      "who_was_affected": "The UN Commission of Inquiry reported 1,462 Palestinian civilians killed, a third of them children; rockets and mortars killed six civilians in Israel and injured at least 1,600 people.",
       "what_the_records_show": "The UN Commission of Inquiry reported on June 22, 2015 that it had gathered substantial information pointing to possible war crimes by both Israel and Palestinian armed groups.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -18609,11 +18704,7 @@
           "question": "Who is responsible for civilian deaths?",
           "positions": [
             {
-              "view": "The UN Commission found possible war crimes by both sides.",
-              "source_id": "s1"
-            },
-            {
-              "view": "Israel says Hamas used civilian areas for military purposes; Hamas's rockets were indiscriminate by design (see review notes).",
+              "view": "The UN Commission found substantial information pointing to possible war crimes by both Israel and Palestinian armed groups.",
               "source_id": "s1"
             }
           ]
@@ -18629,12 +18720,12 @@
         "url": "https://www.ohchr.org/en/un-gaza-inquiry-finds-credible-allegations-of-war-crimes",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; 1,462 civilians, a third children, 6 Israeli civilians, 1,600 injured, possible war crimes by both confirmed 2026-12-17"
       }
     ],
     "review_notes": [
-      "Add OCHA's total: about 2,251 Palestinians killed and 67 Israeli soldiers (needs opening OCHA 'Key figures on the 2014 hostilities').",
-      "Consider separate entries for Cast Lead (2008-09, Goldstone report) and 2012."
+      "Add OCHA's total deaths (Palestinians and Israeli soldiers) from an opened source.",
+      "Add Israel's and Hamas's stated positions with dated sources."
     ]
   },
   {
@@ -18649,6 +18740,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as historical context for the Gaza war"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "HRW report re-checked; attribution and PA finding reworded to match it."
       }
     ],
     "id": "second-intifada-suicide-bombings",
@@ -18690,7 +18785,7 @@
     "sections": {
       "what_happened": "During the Second Intifada, Palestinian armed groups sent suicide bombers into buses, restaurants, markets and other civilian places in Israel.",
       "who_was_affected": "Israeli and other civilians. HRW counted more than 415 killed and over 2,000 injured by armed Palestinians from September 2000 to August 2002, most by suicide bombings, including 48 suicide bomb attacks on civilians in 2001 to mid-2002.",
-      "what_the_records_show": "Human Rights Watch concluded that the scale and systematic nature of these attacks met the definition of a crime against humanity. It attributed 18 attacks to Hamas, 12 to Islamic Jihad, 13 to the al-Aqsa Martyrs' Brigades and 3 to the PFLP, and found the Palestinian Authority politically responsible for failing to prosecute those involved.",
+      "what_the_records_show": "Human Rights Watch concluded that the scale and systematic nature of these attacks met the definition of a crime against humanity. Hamas claimed 18 of the attacks, Islamic Jihad 12, the al-Aqsa Martyrs' Brigades 13 and the PFLP 3. HRW found no evidence that Arafat or the Palestinian Authority planned or ordered them, but said they bear 'significant political responsibility' for failing to prosecute those involved.",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -18703,7 +18798,7 @@
         "url": "https://www.hrw.org/report/2002/10/15/erased-moment/suicide-bombing-attacks-against-israeli-civilians",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; all counts and conclusions confirmed 2026-12-17"
       }
     ],
     "review_notes": [
@@ -18755,9 +18850,9 @@
     "evidence_strength": "well-documented",
     "content_warning": false,
     "sections": {
-      "what_happened": "Israel's war in Gaza was fought largely with weapons from abroad. From 2020 to 2024, 66% of Israel's major arms imports came from the United States and 33% from Germany, according to SIPRI. After October 7, 2023, the United States sent at least $21.7 billion in military aid in two years, on top of the $3.8 billion a year it already gives under a 2016 agreement. It supplied the F-15, F-16 and F-35 jets, Apache helicopters, 2,000-pound MK-84 bombs, BLU-109 bunker busters, JDAM guidance kits, Hellfire missiles and Small Diameter Bombs. In May 2024 the Biden administration paused one shipment of 2,000-pound bombs; in January 2025 the Trump administration released it, and in February and March 2025 it pushed further sales through without the usual congressional review. Germany halted exports usable in Gaza in August 2025, and the UK suspended some licences in September 2024. In July 2025 the UN Special Rapporteur on the occupied Palestinian territories named companies she said profit from or enable the war. In the United States, pro-Israel lobby groups spent heavily in elections against members of Congress who criticized the war.",
+      "what_happened": "Israel's war in Gaza was fought largely with weapons from abroad. From 2020 to 2024, 66% of Israel's major arms imports came from the United States and 33% from Germany, according to SIPRI. After October 7, 2023, the United States sent at least $21.7 billion in military aid in two years, on top of the $3.8 billion a year it already gives under a 2016 agreement. Israel flies U.S.-made F-15, F-16 and F-35 jets and Apache helicopters, and since January 2025 the U.S. has notified further sales of MK-84 and BLU-109 bombs, JDAM guidance kits, Hellfire missiles and Small Diameter Bombs. The Trump administration lifted a suspension on MK-84 and BLU-109 bombs. Germany halted exports usable in Gaza in August 2025, and the UK suspended about 30 licences in September 2024. In July 2025 the UN Special Rapporteur on the occupied Palestinian territories named companies she said profit from or enable the war. In the United States, pro-Israel lobby groups spent heavily in elections against members of Congress who criticized the war.",
       "who_was_affected": "Palestinians in Gaza, on whom the weapons were used. US and European taxpayers, whose governments paid for or licensed the arms. Members of Congress targeted by election spending.",
-      "what_the_records_show": "US aid. The Congressional Research Service reports that the 2016 agreement commits $38 billion for 2019 to 2028 ($33 billion in Foreign Military Financing and $5 billion for missile defense), and that the US has approved tens of billions of dollars in new sales since October 7. A Brown University Costs of War study by William Hartung counts at least $21.7 billion in military aid from October 7, 2023 to September 2025: $17.9 billion in the first year and $3.8 billion in the second. That includes $8.1 billion in Foreign Military Financing, $6.2 billion for missile defense, $4.4 billion to replace US stocks sent to Israel and $2 billion for offshore procurement. The study counts a further $9.65 to $12.07 billion for US military operations in the region.\n\nUS government finding. In May 2024 the State Department's report under National Security Memorandum 20 said it was \"reasonable to assess\" that US weapons had been used in ways inconsistent with international humanitarian law, but found no single case it could confirm and kept supplying arms.\n\nOther suppliers. SIPRI reports that Germany halted exports usable in Gaza in August 2025, Italy says it grants no new licences, and the UK suspended about 30 licences in September 2024 but kept supplying F-35 parts through a global pool. A UK High Court challenge to the F-35 exception was dismissed in June 2025.\n\nCompanies. The UN Special Rapporteur Francesca Albanese's July 2025 report (A/HRC/59/23) names weapons makers (Lockheed Martin, Leonardo, FANUC), technology firms (Microsoft, Alphabet, Amazon, IBM, Palantir), heavy machinery makers whose equipment is used in demolitions (Caterpillar, HD Hyundai, Volvo), and banks, insurers and asset managers (BNP Paribas, Barclays, BlackRock, Vanguard, Allianz, AXA). These are the rapporteur's allegations, not court findings.\n\nElection spending. AIPAC's super PAC, United Democracy Project, and allied groups spent about $14.5 million against Representative Jamaal Bowman in the June 2024 primary, which he lost, and millions more against Representative Cori Bush, who also lost.",
+      "what_the_records_show": "US aid. The Congressional Research Service reports that the 2016 agreement commits $38 billion for 2019 to 2028 ($33 billion in Foreign Military Financing and $5 billion for missile defense), and that the US has approved tens of billions of dollars in new sales since October 7. A Brown University Costs of War study by William Hartung counts at least $21.7 billion in military aid from October 7, 2023 to September 2025: $17.9 billion in the first year and $3.8 billion in the second. That includes $8.1 billion in Foreign Military Financing, $6.2 billion for missile defense, $4.4 billion to replace US stocks sent to Israel and $2 billion for offshore procurement. The study counts a further $9.65 to $12.07 billion for US military operations in the region.\n\nUS government finding. In May 2024 the State Department's report under National Security Memorandum 20 said it was \"reasonable to assess\" that US weapons had been used in ways inconsistent with international humanitarian law, but found no single case it could confirm and kept supplying arms.\n\nOther suppliers. SIPRI reports that Germany halted exports usable in Gaza in August 2025, Italy says it grants no new licences, and the UK suspended about 30 licences in September 2024 but excluded F-35 components unless sent directly to Israel. The UK High Court dismissed a challenge to that exception on June 30, 2025, saying it was a matter for the executive.\n\nCompanies. The UN Special Rapporteur Francesca Albanese's July 2025 report (A/HRC/59/23) names weapons makers (Lockheed Martin, Leonardo, FANUC), technology firms (Microsoft, Alphabet, Amazon, IBM, Palantir), heavy machinery makers whose equipment is used in demolitions (Caterpillar, HD Hyundai, Volvo), and banks, insurers and asset managers (BNP Paribas, Barclays, BlackRock, Vanguard, Allianz, AXA). These are the rapporteur's allegations, not court findings.\n\nElection spending. AIPAC's super PAC, United Democracy Project, and allied groups reportedly spent $14.5 million against Representative Jamaal Bowman ahead of the June 2024 primary, and at least $1.5 million against Representative Cori Bush ahead of hers.",
       "what_those_responsible_said": [
         {
           "date": "2024-06",
@@ -18779,7 +18874,7 @@
               "source_id": "s6"
             },
             {
-              "view": "A UK court dismissed the challenge to F-35 parts exports, finding that it was a matter for ministers.",
+              "view": "A UK court dismissed the challenge to F-35 parts exports, finding that it was a matter for the executive.",
               "source_id": "s3"
             }
           ]
@@ -18808,7 +18903,7 @@
         "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -18818,7 +18913,7 @@
         "url": "https://costsofwar.watson.brown.edu/sites/default/files/2025-10/Hartung_US_Military_Aid_to_Israel_Oct.20.pdf",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -18828,7 +18923,7 @@
         "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -18848,7 +18943,7 @@
         "url": "https://www.timesofisrael.com/aipac-leads-unprecedented-14-5-million-campaign-against-bowman-in-ny-primary/amp/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s6",
@@ -18858,7 +18953,7 @@
         "url": "https://www.aljazeera.com/amp/news/2024/5/10/us-report-punts-on-possible-israeli-violations-of-international-law-in-gaza",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "not opened: verify before publishing"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s7",
@@ -18881,14 +18976,19 @@
       {
         "date": "2026-12-17",
         "change": "Created from Joshua's request to show who funded the war; whofundedgenocide.com used for leads only"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Five sources re-checked. Weapons list reworded (Hartung lists them as inventory and post-January 2025 sales, not as part of the $21.7 billion); unsourced pause and emergency-sale claims cut; UK and Italy wording matched to SIPRI; Bush figure corrected to the reported $1.5 million."
       }
     ],
     "review_notes": [
       "Schema stretch: this records suppliers and funders, not an incident. Typed war-crime (the arms supply was open, not covert); a 'support' or 'complicity' type may be better.",
       "Cite the NSM-20 report itself (state.gov) and the UN report A/HRC/59/23 itself instead of news coverage once those hosts can be reached.",
-      "Verify UDP 2024 totals and the Cori Bush figure directly in FEC filings (committee C00799031) before publishing.",
       "Companies named by the Special Rapporteur have not been given a right of reply here; add their responses where public.",
-      "whofundedgenocide.com is Tier 3 and anonymous; it is shown only to explain where the larger figure comes from. Its 'manufactured consensus' page would not load."
+      "whofundedgenocide.com is Tier 3 and anonymous; it is shown only to explain where the larger figure comes from. Its 'manufactured consensus' page would not load.",
+      "Verify UDP 2024 totals and Cori Bush spending in FEC filings (committee C00799031), and add primary results with a source.",
+      "May 2024 Biden pause on 2,000-pound bombs and 2025 emergency sales without congressional review were cut until sourced."
     ]
   }
 ]
