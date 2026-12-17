@@ -32143,5 +32143,432 @@
     "review_notes": [
       "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
     ]
+  },
+  {
+    "id": "federal-reserve-american-dream-claims",
+    "title": "The Federal Reserve: real history and the \"American Dream\" myths",
+    "status": "review",
+    "location": {
+      "name": "Jekyll Island, Georgia (where the Fed's blueprint was drafted)",
+      "country": "United States",
+      "lat": 31.0596,
+      "lng": -81.4212,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1910-11",
+      "end": "",
+      "display": "1910 to today (Fed created 1913)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "The theory accuses the Federal Reserve and private bankers of secretly owning the U.S. money supply and draining the public through debt and taxes; the record does not support that"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "summary": "A secret 1910 meeting on Jekyll Island did draft the Federal Reserve's blueprint. Popular videos such as The American Dream mix that real history with myths about who owns the Fed, a fake Jefferson quote and JFK's Executive Order 11110.",
+    "sections": {
+      "what_happened": "In November 1910, Senator Nelson Aldrich and five financiers and officials (A. Piatt Andrew, Henry Davison, Arthur Shelton, Frank Vanderlip and Paul Warburg) met in secret at the Jekyll Island Club in Georgia, travelling under a duck-hunting cover and using only first names. They drafted a plan for a central \"Reserve Association\" with regional branches. Participants denied the meeting for about twenty years. [s1] The Aldrich plan stalled, but the Federal Reserve Act that President Woodrow Wilson signed on December 23, 1913 closely followed its technical design, with a different political structure. [s1] [s2] Popular videos such as the animated film The American Dream retell this history and add claims about Fed ownership, the Rothschilds, Thomas Jefferson and John F. Kennedy. This entry separates the documented record from those claims.",
+      "who_was_affected": "Everyone who uses U.S. dollars: the Fed sets monetary policy, and inflation erodes savings. The theory also feeds the antisemitic Rothschild myth, which this site covers separately.",
+      "what_the_records_show": "The Fed is not owned by anyone in the ordinary sense. Member banks must hold stock in their regional Reserve Bank, but the Reserve Banks are not run for profit, and the Board of Governors is a federal agency whose members are appointed by the President and confirmed by the Senate. [s3] By law the Reserve Banks pass their net earnings to the U.S. Treasury after expenses, required dividends and a limited surplus. [s3] Between 2011 and 2021 those remittances totalled over $920 billion; they stopped in September 2022, when interest costs exceeded income, and resume once the shortfall is paid down. [s4] The Government Accountability Office reviews Fed activities every year, and outside auditors audit the Board's and Reserve Banks' financial statements. [s5] Commercial banks do create most money by making loans, as the Bank of England has explained. [s6]",
+      "what_those_responsible_said": [
+        {
+          "speaker": "Board of Governors of the Federal Reserve System",
+          "quote": "The Federal Reserve System is not \"owned\" by anyone.",
+          "date": "",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Is the Fed accountable enough?",
+          "positions": [
+            {
+              "view": "The Fed says the Board reports to and is directly accountable to Congress, and that the GAO and outside auditors review it every year.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Critics, including the video, argue that a central bank this powerful should face more direct public control. That is a policy debate, not evidence of secret private ownership.",
+              "source_id": "s5"
+            }
+          ]
+        }
+      ]
+    },
+    "theory": {
+      "claim": "The Federal Reserve is a private bank owned by private stockholders that creates money from debt, keeps the interest, and uses the IRS to collect it from taxpayers; JFK tried to bypass it and was killed for it.",
+      "what_is_supported": [
+        {
+          "text": "The 1910 Jekyll Island meeting was real, secret, and drafted the blueprint for the Fed.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Andrew Jackson vetoed the recharter of the Second Bank of the United States in 1832, and the bank's federal charter ended in 1836.",
+          "sources_for": [
+            "s7"
+          ]
+        },
+        {
+          "text": "Banks create most money when they lend.",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "U.S. capital gains tax applies to nominal gains, so part of what is taxed can be inflation rather than real gain.",
+          "sources_for": [
+            "s12"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "That private shareholders own the Fed and keep its profits. Net earnings go to the Treasury by law.",
+          "sources_for": [
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "text": "Jefferson's 'homeless on the continent their fathers conquered' quote. It is not in his writings; it first appears in 1933.",
+          "sources_for": [
+            "s8"
+          ]
+        },
+        {
+          "text": "That JFK's Executive Order 11110 bypassed the Fed. It dealt with silver certificates while silver money was being phased out, and Reagan revoked it in 1987.",
+          "sources_for": [
+            "s9",
+            "s10",
+            "s11"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "The Fed is a private bank, 'as federal as Federal Express,' owned by private stockholders.",
+        "believers_say": "Member banks hold Fed stock, so bankers own the Fed and profit from it.",
+        "evidence": "Member banks must hold stock in their regional Reserve Bank, but it is a condition of membership, not ownership of a profit-making firm. The Board of Governors is a federal agency appointed by the President and confirmed by the Senate. The Fed calls itself a system 'not owned by anyone.'",
+        "verdict": "Partly true",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "The Fed lends money to the government and keeps the interest, collected from taxpayers.",
+        "believers_say": "Taxes pay interest on money the Fed created from nothing.",
+        "evidence": "By law the Reserve Banks send net earnings, including interest on Treasury securities they hold, back to the Treasury. Remittances totalled over $920 billion from 2011 to 2021. They paused in September 2022 because the Fed's costs exceeded its income.",
+        "verdict": "False",
+        "sources_for": [
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "claim": "The IRS was created in 1913 to collect the Fed's interest.",
+        "believers_say": "The income tax and the Fed arrived the same year, so they are one scheme.",
+        "evidence": "The 16th Amendment allowing an income tax was ratified in 1913, the same year as the Fed. But the Commissioner of Internal Revenue dates to 1862, and the name Internal Revenue Service dates to 1953. The records show no link between the two beyond timing.",
+        "verdict": "Partly true",
+        "sources_for": [
+          "s13"
+        ]
+      },
+      {
+        "claim": "Jefferson warned private banks would leave Americans 'homeless on the continent their fathers conquered.'",
+        "believers_say": "A Founding Father predicted the Fed.",
+        "evidence": "Monticello's editors have not found it in Jefferson's writings. It first appears in 1933, and the words 'inflation' and 'deflation' in it are not documented until after his lifetime. Jefferson did write, in 1816, that banking establishments are 'more dangerous than standing armies.'",
+        "verdict": "Misquoted",
+        "sources_for": [
+          "s8"
+        ]
+      },
+      {
+        "claim": "Rothschild faked news of Waterloo to seize Britain's debt.",
+        "believers_say": "A banker crashed the market with false news and bought it cheap.",
+        "evidence": "The story was invented in an 1846 pamphlet. Nathan Rothschild did trade around Waterloo but made a modest profit. See this site's entry on the Rothschild myth.",
+        "verdict": "False",
+        "sources_for": [
+          "s14"
+        ]
+      },
+      {
+        "claim": "JFK's Executive Order 11110 let the Treasury bypass the Fed, and LBJ reversed it after his death.",
+        "believers_say": "Kennedy was about to issue real money and was killed to stop it.",
+        "evidence": "EO 11110 (June 4, 1963) delegated authority over silver certificates. The same day Kennedy signed Public Law 88-36, which repealed the silver purchase acts and let the Fed issue $1 and $2 notes so silver certificates could be phased out. LBJ did not revoke the order; Reagan revoked that section in Executive Order 12608 in 1987.",
+        "verdict": "False",
+        "sources_for": [
+          "s9",
+          "s10",
+          "s11"
+        ]
+      },
+      {
+        "claim": "JFK's 'monolithic and ruthless conspiracy' speech was about the Fed.",
+        "believers_say": "Kennedy warned the public about secret bankers.",
+        "evidence": "The line is from his April 27, 1961 address to newspaper publishers about Cold War secrecy. The speech does not mention the Federal Reserve or banks.",
+        "verdict": "Misquoted",
+        "sources_for": [
+          "s15"
+        ]
+      },
+      {
+        "claim": "Banks create money out of debt.",
+        "believers_say": "Loans create new money, which drives inflation.",
+        "evidence": "True in outline: the Bank of England explains that most money is created when commercial banks make loans, and that the total depends ultimately on central bank monetary policy.",
+        "verdict": "Confirmed",
+        "sources_for": [
+          "s6"
+        ]
+      },
+      {
+        "claim": "Inflation makes you pay capital gains tax on gains that aren't real.",
+        "believers_say": "Sell a house or gold bought decades ago and you're taxed on inflation.",
+        "evidence": "Current law taxes the full nominal gain, which can include inflation. Yale's Budget Lab notes offsets: lower rates, tax only on sale, and stepped-up basis at death.",
+        "verdict": "Partly true",
+        "sources_for": [
+          "s12"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1816",
+        "event": "Congress charters the Second Bank of the United States for twenty years.",
+        "source_id": "s7"
+      },
+      {
+        "date": "1832",
+        "event": "Andrew Jackson vetoes the bank's recharter; Congress cannot override.",
+        "source_id": "s7"
+      },
+      {
+        "date": "1836",
+        "event": "The Second Bank's federal charter ends.",
+        "source_id": "s7"
+      },
+      {
+        "date": "1862",
+        "event": "Congress creates the Commissioner of Internal Revenue and the first income tax.",
+        "source_id": "s13"
+      },
+      {
+        "date": "1910-11",
+        "event": "The secret Jekyll Island meeting drafts the Aldrich plan.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1913",
+        "event": "The 16th Amendment is ratified, allowing a federal income tax.",
+        "source_id": "s13"
+      },
+      {
+        "date": "1913-12-23",
+        "event": "Woodrow Wilson signs the Federal Reserve Act.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1961-04-27",
+        "event": "JFK's 'President and the Press' speech on Cold War secrecy.",
+        "source_id": "s15"
+      },
+      {
+        "date": "1963-06-04",
+        "event": "JFK signs Executive Order 11110 and Public Law 88-36 on silver.",
+        "source_id": "s9"
+      },
+      {
+        "date": "1987-09-09",
+        "event": "Reagan's Executive Order 12608 revokes the EO 11110 provision.",
+        "source_id": "s11"
+      },
+      {
+        "date": "2022-09",
+        "event": "Fed remittances to the Treasury pause as interest costs exceed income.",
+        "source_id": "s4"
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The Meeting at Jekyll Island",
+        "publisher": "Federal Reserve History (Federal Reserve System)",
+        "url": "https://www.federalreservehistory.org/essays/jekyll-island-conference",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Federal Reserve Act Signed by President Wilson",
+        "publisher": "Federal Reserve History (Federal Reserve System)",
+        "url": "https://www.federalreservehistory.org/essays/federal-reserve-act-signed",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Who owns the Federal Reserve?",
+        "publisher": "Board of Governors of the Federal Reserve System",
+        "url": "https://federalreserve.gov/faqs/about_14986.htm",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The Fed's Remittances to the Treasury: Explaining the 'Deferred Asset' (Nov 2023)",
+        "publisher": "Federal Reserve Bank of St. Louis",
+        "url": "https://www.stlouisfed.org/on-the-economy/2023/nov/fed-remittances-treasury-explaining-deferred-asset",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Does the Federal Reserve ever get audited?",
+        "publisher": "Board of Governors of the Federal Reserve System",
+        "url": "https://www.federalreserve.gov/faqs/about_12784.htm",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Money creation in the modern economy (Quarterly Bulletin 2014 Q1)",
+        "publisher": "Bank of England",
+        "url": "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "The Second Bank of the United States",
+        "publisher": "Federal Reserve History (Federal Reserve System)",
+        "url": "https://www.federalreservehistory.org/essays/second-bank-of-the-us",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Private Banks (Spurious Quotation)",
+        "publisher": "Thomas Jefferson Foundation (Monticello)",
+        "url": "https://www.monticello.org/encyclopedia/private-banks-spurious-quotation",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Executive Order 11110 (June 4, 1963)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/executive-order-11110-amendment-executive-order-no-10289-amended-relating-the-performance",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Public Law 88-36, 77 Stat. 54 (June 4, 1963)",
+        "publisher": "U.S. Government Publishing Office (govinfo)",
+        "url": "https://www.govinfo.gov/content/pkg/STATUTE-77/pdf/STATUTE-77-Pg54.pdf",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "Executive Order 12608 (September 9, 1987)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/executive-order-12608-elimination-unnecessary-executive-orders-and-technical-amendments",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "Indexing Capital Gains to Inflation (March 2026)",
+        "publisher": "The Budget Lab at Yale",
+        "url": "https://budgetlab.yale.edu/research/indexing-capital-gains-inflation",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s13",
+        "tier": 1,
+        "title": "Historical Highlights of the IRS",
+        "publisher": "Internal Revenue Service",
+        "url": "https://www.irs.gov/node/2697",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "Nathan Rothschild and the Battle of Waterloo",
+        "publisher": "The Rothschild Archive",
+        "url": "https://www.rothschildarchive.org/materials/nathan_and_waterloo.pdf",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s15",
+        "tier": 1,
+        "title": "Address before the American Newspaper Publishers Association (April 27, 1961)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/node/234755",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "related": [
+      "rothschild-conspiracy-myth",
+      "jfk-assassination-conspiracy"
+    ],
+    "last_checked": "2026-12-17",
+    "review_notes": [
+      "Draft from Joshua's notes on the video The American Dream (Dec 17). All 15 sources opened and checked once; needs a second read before publishing.",
+      "s14 was checked for the Rothschild entry, not re-read here.",
+      "EO 12608 revokes 'Section 1(j)' of EO 10289; the link to EO 11110's added subparagraph (j) is inferred from both texts. Confirm with a Federal Register or CRS source.",
+      "Jackson's 'I killed the bank' and 'den of vipers and thieves' lines are not sourced here (attribution is shaky); left out on purpose."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as a draft: separates the documented Fed history from the claims in the video The American Dream."
+      }
+    ]
   }
 ]
