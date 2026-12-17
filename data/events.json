@@ -35129,5 +35129,351 @@
       "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
       "Needs Cromwell's own letters on Drogheda (Tier 1) and the debate over civilian deaths there."
     ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "hamidian-massacres"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (19th-century batch from Joshua's list)"
+      }
+    ],
+    "id": "circassian-genocide",
+    "title": "Circassian genocide and expulsion",
+    "location": {
+      "name": "Circassia (marker at Sochi)",
+      "country": "Russia",
+      "lat": 43.6,
+      "lng": 39.73,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1864",
+      "end": "1864",
+      "display": "1864 (the war's final phase; expulsions planned from 1857)"
+    },
+    "responsible": [
+      {
+        "party": "Russian Empire",
+        "unit": "Armies of Alexander II; expulsion plan of War Minister Dmitry Milyutin"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "forced-removal",
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 600000,
+        "high": 600000,
+        "note": "Smithsonian figure for deaths from starvation, exposure, drowning and massacres; popular estimates of 1 to 1.5 million are not yet sourced"
+      },
+      "affected": null,
+      "notes": "Hundreds of thousands of Circassians were deported to the Ottoman Empire, many dying of disease and drowning on overcrowded boats across the Black Sea."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "At the end of Russia's long war in the northwest Caucasus, Alexander II expelled the Circassian people in 1864. War Minister Milyutin had argued from 1857 that removal would 'cleanse the land of hostile elements.' Hundreds of thousands were sent across the Black Sea to the Ottoman Empire on overcrowded boats, and about 600,000 died from starvation, exposure, drowning and massacres. The final events took place near Sochi. [s1]",
+      "who_was_affected": "The Circassian (Adyghe) people and neighboring peoples of the northwest Caucasus.",
+      "what_the_records_show": "About 600,000 people died from starvation, exposure, drowning and massacres. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died, and is it genocide?",
+          "positions": [
+            {
+              "view": "About 600,000 per the source here; Circassian groups and some historians give 1 to 1.5 million. Whether to call it genocide is debated.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "150 Years Ago, Sochi Was the Site of a Horrific Ethnic Cleansing (Carolyn Harris, February 7, 2014)",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/history/150-years-ago-Sochi-was-the-site-horrific-ethnic-cleansing-180949675/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Joshua's 1 to 1.5 million is in the dispute, not adopted. Recognition status (Georgia 2011; Russia's position) needs a source.",
+      "Needs a Tier 2 history (e.g. Richmond, The Circassian Genocide, 2013)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "congo-free-state"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (19th-century batch from Joshua's list)"
+      }
+    ],
+    "id": "french-conquest-of-algeria",
+    "title": "French conquest of Algeria",
+    "location": {
+      "name": "Algeria (marker at Algiers)",
+      "country": "Algeria",
+      "lat": 36.75,
+      "lng": 3.06,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1830",
+      "end": "1852",
+      "display": "1830 to 1852 (conquest continued to 1872 and beyond)"
+    },
+    "responsible": [
+      {
+        "party": "France",
+        "unit": "French army of Africa"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "massacre",
+        "famine"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 400000,
+        "high": 500000,
+        "note": "Historian Alain Ruscio's estimate for 1830 to 1852, based on demographer Kamel Kateb; Kateb counts about 825,000 deaths from 1830 to 1872"
+      },
+      "affected": null,
+      "notes": "Most deaths came from razzias (raids that seized or destroyed crops and herds), famine and epidemics, including cholera."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "France invaded Algeria in 1830 and spent decades conquering it. Raids called razzias destroyed villages, crops and herds; in June 1845 French troops smoked hundreds of people to death in the caves of the Dahra. Rural Algerians died of famine and epidemics, including cholera, previously unknown there. [s1] Historian William Gallois describes 'the organised system of massacres perpetrated in Algeria' and the 'slow violence' that destroyed communities and identities. [s2]",
+      "who_was_affected": "Algerian Arab and Berber (Amazigh) communities.",
+      "what_the_records_show": "Alain Ruscio estimates 400,000 to 500,000 Algerian deaths between 1830 and 1852; demographer Kamel Kateb counts about 825,000 deaths from 1830 to 1872. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "Was it genocide?",
+          "positions": [
+            {
+              "view": "Gallois notes that the question has been deeply contentious in Western scholarship, while Algerian accounts tend to take it as given; his 2023 chapter is titled 'The Genocidal French Conquest of Algeria'.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Première guerre d'Algérie (1830-1852): interview with historian Alain Ruscio (January 28, 2025)",
+        "publisher": "RetroNews (Bibliothèque nationale de France)",
+        "url": "https://www.retronews.fr/colonies/interview/2025/01/28/premiere-guerre-dalgerie-1830-1852",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Genocidal French Conquest of Algeria, 1830-1847 (William Gallois, Cambridge World History of Genocide, vol. II, 2023)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/books/abs/cambridge-world-history-of-genocide/genocidal-french-conquest-of-algeria-18301847/1ABDDCF0B6095E529D93760938B40101",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "s1 is in French. Only the Cambridge abstract was read."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "herero-nama-genocide"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (19th-century batch from Joshua's list)"
+      }
+    ],
+    "id": "cape-san-genocide",
+    "title": "Extermination of the Cape San",
+    "location": {
+      "name": "Northern Cape frontier (marker near the Sneeuberg)",
+      "country": "South Africa",
+      "lat": -31.9,
+      "lng": 24.5,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1770",
+      "end": "1890",
+      "display": "About 1770 to the late 1800s"
+    },
+    "responsible": [
+      {
+        "party": "Dutch Cape Colony, then British Cape Colony",
+        "unit": "Settler commandos (armed, mounted militias)"
+      }
+    ],
+    "type": {
+      "primary": "genocide",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "No reliable count. Historian Mohamed Adhikari argues settler violence brought about the virtual extinction of the Cape San."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "As Dutch-speaking pastoralists pushed into the interior of the Cape, they dispossessed its San inhabitants. In response to San resistance, colonists formed commandos, armed and mounted militia units created with the express purpose of destroying San bands. [s1]",
+      "who_was_affected": "The San (once called 'Bushmen') hunter-gatherer peoples of the Cape.",
+      "what_the_records_show": "Pervasive settler violence ensured the virtual extinction of the Cape San peoples. [s1]",
+      "what_is_disputed": [],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The Anatomy of a South African Genocide: The Extermination of the Cape San Peoples (Mohamed Adhikari)",
+        "publisher": "UCT Press (open access)",
+        "url": "https://openuctpress.uct.ac.za/uctpress/catalog/book/30",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Dates are approximate (the commando era peaked in the 1770s to 1790s; violence continued into the 1800s). Add forced labor of captured women and children from Adhikari's text."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "us-occupation-of-haiti"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (19th-century batch from Joshua's list)"
+      }
+    ],
+    "id": "haiti-massacre-1804",
+    "title": "1804 massacre of the French in Haiti",
+    "location": {
+      "name": "Haiti (Port-au-Prince, Jérémie, Cap-Haïtien and other towns)",
+      "country": "Haiti",
+      "lat": 18.54,
+      "lng": -72.34,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1804-02",
+      "end": "1804-04",
+      "display": "February to April 1804"
+    },
+    "responsible": [
+      {
+        "party": "Empire of Haiti (newly independent)",
+        "unit": "Orders of Jean-Jacques Dessalines"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 2000,
+        "high": null,
+        "note": "'Could have reached at least 2,000'; the exact number is uncertain (Carolyn Fick, BnF)"
+      },
+      "affected": null,
+      "notes": "Whites deemed useful to the country were spared, including priests, doctors, skilled workers and Polish soldiers who had deserted to the Haitian side."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Months after Haiti won independence from France, ending a war in which French forces under Leclerc and Rochambeau had committed mass atrocities, Dessalines ordered the arrest of remaining French people on February 29, 1804. In April 1804 the killings targeted all remaining French people suspected of having taken part in those atrocities. [s1]",
+      "who_was_affected": "French residents who remained in Haiti.",
+      "what_the_records_show": "The exact number of victims remains uncertain but could have reached at least 2,000. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died, and was it genocide?",
+          "positions": [
+            {
+              "view": "At least 2,000 per historian Carolyn Fick; some writers call it a genocide, others a reprisal for French atrocities in the war of independence.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Jean-Jacques Dessalines and the Independence of Haiti (Carolyn Fick, April 2025)",
+        "publisher": "Bibliothèque nationale de France (France-Amériques heritage site)",
+        "url": "https://heritage.bnf.fr/france-ameriques/en/jean-jacques-dessalines-and-independence-haiti",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Add Philippe Girard's work and a source on the French atrocities of 1802-1803 (drownings, dogs) for context; the genocide-label debate needs its own source."
+    ]
   }
 ]
