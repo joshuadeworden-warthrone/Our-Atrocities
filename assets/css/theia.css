@@ -137,3 +137,19 @@
 @media (max-width: 700px) { .topbar .views { order: 3; } }
 body.theia-open .topbar { z-index: 90; }
 body.theia-open .theia { z-index: 92; }
+
+/* While a Theia search filters the globe (#ask=...): what was asked, how many show, and a way back. */
+.ask-chip {
+  position: fixed; bottom: 168px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px;
+  max-width: calc(100vw - 24px); padding: 5px 6px 5px 12px; border-radius: 999px; font-size: 13px;
+  background: rgba(13, 18, 32, 0.94); border: 1px solid #6b5a28; box-shadow: 0 6px 24px rgba(0,0,0,.45);
+}
+.ask-chip[hidden] { display: none; }
+.ask-chip .theia-eye { width: 18px; height: 11px; }
+.ask-chip .ask-q { background: none; border: 0; padding: 0; color: #f3ead2; font: inherit; font-weight: 600; cursor: pointer;
+  max-width: 36vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-chip .ask-q:hover, .ask-chip .ask-q:focus-visible { color: #f0c85a; text-decoration: underline; }
+.ask-chip .ask-n { color: var(--muted); white-space: nowrap; }
+.ask-chip .ask-clear { border-radius: 999px; padding: 3px 10px; font-size: 12px; border-color: #6b5a28; }
+body.theia-open .ask-chip { display: none; }
+@media (max-width: 700px) { .ask-chip { bottom: auto; top: 98px; } .ask-chip .ask-q { max-width: 44vw; } }

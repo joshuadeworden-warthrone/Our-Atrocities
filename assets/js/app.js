@@ -85,7 +85,7 @@
   var DEFAULT_FROM = 1900;
 
   function defaultState() {
-    return { q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', region: '', has: [], killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
+    return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', region: '', has: [], killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
   }
 
   // How the United States relates to each event (Joshua, Dec 17: make the US-first lens explicit).
@@ -167,6 +167,7 @@
     if (!raw && window.OA_START) raw = new URLSearchParams(window.OA_START).toString();
     var p = new URLSearchParams(raw);
     s.q = p.get('q') || '';
+    s.ask = p.get('ask') || '';
     s.types = (p.get('type') || '').split(',').filter(Boolean);
     s.from = p.get('from') === 'all' ? null : p.get('from') ? parseInt(p.get('from'), 10) : DEFAULT_FROM;
     s.to = p.get('to') ? parseInt(p.get('to'), 10) : null;
@@ -187,6 +188,7 @@
   }
   function writeHash() {
     var p = new URLSearchParams();
+    if (state.ask) p.set('ask', state.ask);
     if (state.q) p.set('q', state.q);
     if (state.types.length) p.set('type', state.types.join(','));
     if (state.from == null) p.set('from', 'all');
@@ -223,7 +225,23 @@
     if (state.covert) return isCovert(e);
     return true;
   }
+  // A Theia search (#ask=<question>) shows exactly Theia's answer on the globe, across every tab and era.
+  // Theia ranks the entries; app.js only asks it for the ids. Other filters can still narrow the set.
+  var askCache = { q: '', ids: null };
+  function askIds() {
+    if (!state.ask) return null;
+    if (askCache.q === state.ask) return askCache.ids;
+    askCache.q = state.ask; askCache.ids = null;
+    var q = state.ask;
+    if (window.Theia && window.Theia.mapIds) window.Theia.mapIds(q).then(function (ids) {
+      if (askCache.q !== q) return;
+      askCache.ids = {}; ids.forEach(function (id) { askCache.ids[id] = 1; });
+      update();
+    });
+    return null;
+  }
   function matches(e) {
+    if (state.ask) { var ids = askIds(); return !ids || (!!ids[e.id] && filterRest(e)); }
     if (!inSection(e)) return false;
     if (state.section === 'now' || state.section === 'good') return filterRest(e);
     if (!state.covert && isTheory(e) && state.evidence.indexOf(e.evidence_strength) === -1) return false;
@@ -254,6 +272,7 @@
   }
   function activeFilterCount() {
     var n = 0;
+    if (state.ask) n++;
     if (state.q) n++;
     if (state.types.length) n++;
     if (state.from !== DEFAULT_FROM || state.to != null) n++;
@@ -1782,6 +1801,26 @@
   var closeAboutPanel = function () {};
 
   /* ---------- Update loop ---------- */
+  // "Theia: <question> · N on the globe · Clear" while a Theia search is filtering the map.
+  function renderAskChip() {
+    var chip = $('ask-chip');
+    if (!chip) {
+      chip = document.createElement('div'); chip.id = 'ask-chip'; chip.className = 'ask-chip'; chip.setAttribute('role', 'status');
+      document.body.appendChild(chip);
+      chip.addEventListener('click', function (ev) {
+        if (ev.target.closest('[data-ask-clear]')) {
+          var keep = state.section; state = defaultState(); state.section = keep; state.covert = keep === 'covert';
+          refreshFilterOptions(); syncControls(); renderLegend(); refreshColors(); $('story').hidden = true; update();
+        } else if (ev.target.closest('[data-ask-edit]') && window.Theia) window.Theia.ask(state.ask);
+      });
+    }
+    chip.hidden = !state.ask;
+    if (!state.ask) return;
+    var ready = !!askIds();
+    chip.innerHTML = '<span class="theia-eye" aria-hidden="true"></span><button type="button" class="ask-q" data-ask-edit title="Open this answer in Theia">' + esc(state.ask) + '</button>' +
+      '<span class="ask-n">' + (ready ? shown.length + ' on the globe' : 'Looking\u2026') + '</span>' +
+      '<button type="button" class="ask-clear" data-ask-clear aria-label="Clear the Theia search from the globe">Clear</button>';
+  }
   function update() {
     shown = events.filter(matches);
     if (globe) setNodes(shown);
@@ -1791,6 +1830,7 @@
     var n = activeFilterCount();
     $('filter-count').textContent = n ? '(' + n + ')' : '';
     $('result-count').textContent = 'Showing ' + shown.length + ' of ' + events.filter(inSection).length + ' events';
+    renderAskChip();
     writeHash();
   }
 

@@ -1556,6 +1556,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited Powell's 2004 testimony (s2) in the U.S. role paragraph."
       }
     ],
     "id": "darfur-genocide",
@@ -1679,11 +1683,11 @@
       }
     ],
     "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Add a source for the U.S. role sentence on the 2005 ICC referral vote."
     ],
     "us_role": {
       "bucket": "response",
-      "text": "In September 2004 Secretary of State Colin Powell told the Senate that genocide had been committed in Darfur. In 2005 the US did not veto the UN Security Council referral of Darfur to the International Criminal Court."
+      "text": "In September 2004 Secretary of State Colin Powell told the Senate that genocide had been committed in Darfur. [s2] In 2005 the US did not veto the UN Security Council referral of Darfur to the International Criminal Court."
     },
     "additions": [
       "Add a Sudanese government or al-Bashir statement (denial) for 'What those responsible said'. The 2004 State Department report in s2 says Khartoum claimed the international community exaggerated the crisis; quote it once the full text is checked."
@@ -1706,6 +1710,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited Clinton's 1999 remarks (s3) in the U.S. role paragraph."
       }
     ],
     "id": "guatemala-maya-genocide",
@@ -1811,11 +1819,11 @@
       }
     ],
     "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Add a source for the U.S. role sentence on aid and counterinsurgency training (the CEH conclusions, s1, likely cover it)."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States gave Guatemala's military governments aid and counterinsurgency training. Visiting Guatemala in 1999, President Clinton said US support for forces that engaged in violent and widespread repression was wrong."
+      "text": "The United States gave Guatemala's military governments aid and counterinsurgency training. Visiting Guatemala in 1999, President Clinton said US support for forces that engaged in violent and widespread repression was wrong. [s3]"
     },
     "additions": [
       "Add a source for Ríos Montt's death in 2018 before the retrial ended (cut), and for Lucas García's role (cut).",
@@ -2236,6 +2244,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (new source: HRW on the March 21 2022 determination)."
       }
     ],
     "id": "rohingya-genocide",
@@ -2334,14 +2346,22 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "Myanmar: US Recognizes Genocide Against Rohingya (March 21, 2022)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2022/03/21/myanmar-us-recognizes-genocide-against-rohingya",
+        "id": "s4",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "archived_url": ""
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "In March 2022 the US Secretary of State determined that Myanmar's military committed genocide and crimes against humanity against the Rohingya."
+      "text": "In March 2022 the US Secretary of State determined that Myanmar's military committed genocide and crimes against humanity against the Rohingya. [s4]"
     },
     "additions": [
       "Add the 2018 UN Fact-Finding Mission report (A/HRC/39/64) for mass rape, burned villages (cut here, unsourced) and its 10,000 estimate.",
@@ -2362,6 +2382,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified all 4 sources. Fixed: cut the uncited El Geneina/Masalit 2023 line; added war start date, Zaghawa and Fur targeting, enforced disappearances per UN; February report wording matched. Left in review only for the non-state policy question."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (s2, the Jan 7 2025 determination)."
       }
     ],
     "id": "sudan-rsf-genocide",
@@ -2462,12 +2486,11 @@
       }
     ],
     "review_notes": [
-      "Policy question for Joshua: the RSF is a paramilitary at war with Sudan's government, not a state. Decide whether it meets evidence standard section 1.2 ('a state, or a group acting for or alongside a state'). All claims now check against the sources.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Policy question for Joshua: the RSF is a paramilitary at war with Sudan's government, not a state. Decide whether it meets evidence standard section 1.2 ('a state, or a group acting for or alongside a state'). All claims now check against the sources."
     ],
     "us_role": {
       "bucket": "response",
-      "text": "In January 2025 the US Secretary of State determined that the Rapid Support Forces and allied militias committed genocide in Sudan."
+      "text": "In January 2025 the US Secretary of State determined that the Rapid Support Forces and allied militias committed genocide in Sudan. [s2]"
     },
     "additions": [
       "Source the 2023 mass killings of Masalit in El Geneina, West Darfur (cut, not in these sources).",
@@ -2637,6 +2660,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "gaza-genocide-allegation",
@@ -2977,15 +3004,34 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s20"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s21"
       }
     ],
     "review_notes": [
-      "Evidence strength stays 'contested' under the evidence standard because the ICJ has not ruled on the merits and Israel rejects the finding. The killing, destruction and famine themselves are well documented.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Evidence strength stays 'contested' under the evidence standard because the ICJ has not ruled on the merits and Israel rejects the finding. The killing, destruction and famine themselves are well documented."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s20] [s21]"
     },
     "verified_on": "2026-12-17"
   },
@@ -3005,6 +3051,10 @@
       {
         "date": "2026-12-17",
         "change": "Added 'famine' as a secondary type (new type from the world atrocities batch)."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the 1988 Report to Congress (s2) in the U.S. role paragraph."
       }
     ],
     "id": "holodomor",
@@ -3110,12 +3160,11 @@
       "Open the 1988 Commission report text (HathiTrust full view) and quote its genocide finding; the catalog record doesn't state it.",
       "Source the grain quotas, blacklisting and January 1933 travel restrictions (Tier 1 decrees or a Tier 2 history).",
       "Source 'Famine also struck Kazakhstan, the Volga region and the North Caucasus' (cut for now) and Ukraine's 2006 law.",
-      "Dispute position 2 (Davies and Wheatcroft) cites s3, which doesn't mention them; add their book. s3 is Tier 3.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Dispute position 2 (Davies and Wheatcroft) cites s3, which doesn't mention them; add their book. s3 is Tier 3."
     ],
     "us_role": {
       "bucket": "response",
-      "text": "The US Commission on the Ukraine Famine, created by Congress, concluded in 1988 that Stalin and those around him committed genocide against Ukrainians in 1932 and 1933."
+      "text": "The US Commission on the Ukraine Famine, created by Congress, concluded in 1988 that Stalin and those around him committed genocide against Ukrainians in 1932 and 1933. [s2]"
     },
     "verified_on": "2026-12-17"
   },
@@ -3135,6 +3184,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the Blood telegram (s1) in the U.S. role paragraph."
       }
     ],
     "id": "bangladesh-1971",
@@ -3224,11 +3277,11 @@
       }
     ],
     "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Add a source for the U.S. role claim that the Nixon administration kept backing Pakistan."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The Nixon administration kept backing Pakistan's government even after US diplomats in Dhaka cabled in April 1971 (the 'Blood telegram') that the US was failing to denounce atrocities."
+      "text": "The Nixon administration kept backing Pakistan's government even after US diplomats in Dhaka cabled in April 1971 (the 'Blood telegram') that the US was failing to denounce atrocities. [s1]"
     },
     "additions": [
       "Source Operation Searchlight (March 25, 1971), the targeting of students, intellectuals and Hindus, and Pakistan's December 16 surrender (cut).",
@@ -14773,6 +14826,10 @@
       {
         "date": "2026-12-17",
         "change": "NPS and McPherson sources checked; NPS confirms the trial facts; the Confederate-involvement dispute was attributed to a source that does not discuss it and is flagged."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (s1); 'military commission in 1865' changed to the NPS wording."
       }
     ],
     "theory": {
@@ -14873,12 +14930,11 @@
     "review_notes": [
       "Confederate-involvement positions were pointed at McPherson's essay, which does not discuss them; add Tidwell et al. (1988) and Steers (2001).",
       "Add Ex parte Milligan (1866) as a source for the legitimacy argument.",
-      "Mudd and Surratt historian positions need their own sources.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Mudd and Surratt historian positions need their own sources."
     ],
     "us_role": {
       "bucket": "response",
-      "text": "The victim was the US president; a US military commission tried the conspirators in 1865."
+      "text": "The victim was the US president; a military tribunal tried the eight remaining conspirators. [s1]"
     },
     "verified_on": "2026-12-17"
   },
@@ -17915,6 +17971,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "gaza-famine-starvation",
@@ -18035,15 +18095,33 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s6"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s7"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "parent": "gaza-genocide-allegation",
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s6] [s7]"
     },
     "verified_on": "2026-12-17"
   },
@@ -18059,6 +18137,10 @@
       {
         "date": "2026-12-17",
         "change": "NPR source re-checked; GHF description corrected to the source's wording."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "gaza-aid-seeker-killings",
@@ -18132,16 +18214,35 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; 1,054 and 766 figures, IDF and GHF responses confirmed 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s2"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s3"
       }
     ],
     "review_notes": [
-      "Needs a Tier 1 source: OHCHR's own statements (July and August 2025) and a final count through the October 2025 ceasefire.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Needs a Tier 1 source: OHCHR's own statements (July and August 2025) and a final count through the October 2025 ceasefire."
     ],
     "parent": "gaza-genocide-allegation",
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s2] [s3]"
     },
     "verified_on": "2026-12-17"
   },
@@ -18161,6 +18262,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "wck-aid-convoy-strike",
@@ -18258,15 +18363,33 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s4"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s5"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "parent": "gaza-genocide-allegation",
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s4] [s5]"
     },
     "verified_on": "2026-12-17"
   },
@@ -18286,6 +18409,10 @@
       {
         "date": "2026-12-17",
         "change": "HRW findings re-checked; low bound of 100 now sourced to the U.S. intelligence estimate."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "U.S. role paragraph now matches and cites s2 ('probably did not')."
       }
     ],
     "id": "al-ahli-hospital-explosion",
@@ -18371,12 +18498,11 @@
     ],
     "review_notes": [
       "No Tier 1 source yet: add the published U.S. or French intelligence assessment, or say in 'What the records show' that no official investigation has been made public.",
-      "Responsible party is disputed; 'Israel' is set only because the schema requires a party. Needs a 'disputed' responsible value (globe thread).",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Responsible party is disputed; 'Israel' is set only because the schema requires a party. Needs a 'disputed' responsible value (globe thread)."
     ],
     "us_role": {
       "bucket": "response",
-      "text": "In October 2023 the US government said its intelligence assessed that Israel was not responsible for the explosion."
+      "text": "In October 2023 US intelligence assessed that Israel probably did not cause the explosion. [s2]"
     },
     "verified_on": "2026-12-17"
   },
@@ -18400,6 +18526,10 @@
       {
         "date": "2026-12-17",
         "change": "Rewritten with Joshua's research: 162nd Division (UN COI, s4 checked), victims named, IDF statements, Washington Post, BBC and CNN sources added; age corrected to five per the UN."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "hind-rajab-killing",
@@ -18560,16 +18690,35 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "from Joshua; site blocked here 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s9"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s10"
       }
     ],
     "review_notes": [
       "Open s5-s8 (blocked here) and check the names of the dead, the IDF quotes, the mother's words and the Washington Post findings.",
-      "s3 Forensic Architecture page needs JavaScript; confirm 335 bullet holes, 64 shots in 6 seconds and the 'not plausible' finding from its report or Al Jazeera's Fault Lines.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "s3 Forensic Architecture page needs JavaScript; confirm 335 bullet holes, 64 shots in 6 seconds and the 'not plausible' finding from its report or Al Jazeera's Fault Lines."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s9] [s10]"
     },
     "verified_on": "2026-12-17"
   },
@@ -18593,6 +18742,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "rafah-paramedics-killing",
@@ -18679,14 +18832,32 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s3"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s4"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s3] [s4]"
     },
     "verified_on": "2026-12-17"
   },
@@ -18706,6 +18877,10 @@
       {
         "date": "2026-12-17",
         "change": "UN source re-checked; removed an unsourced description of Israel's position."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "gaza-hospital-mass-graves",
@@ -18771,16 +18946,35 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; counts, hands tied and stripped, Türk statements confirmed 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s2"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s3"
       }
     ],
     "review_notes": [
       "Israel's position on the Nasser graves has been removed until a dated IDF statement is found.",
-      "Check whether any independent investigation has since reported.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Check whether any independent investigation has since reported."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s2] [s3]"
     },
     "verified_on": "2026-12-17"
   },
@@ -18800,6 +18994,10 @@
       {
         "date": "2026-12-17",
         "change": "PBS/AP source re-checked; removed unsourced IDF casualty and justification claims."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "nuseirat-hostage-raid",
@@ -18865,16 +19063,35 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; 274 toll, OHCHR concerns and war-crimes statement confirmed 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s2"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s3"
       }
     ],
     "review_notes": [
       "Add OHCHR's own statement of 11 June 2024 as a Tier 1 source (UN page failed to load).",
-      "Add Israel's casualty estimate and stated justification, with a dated source.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Add Israel's casualty estimate and stated justification, with a dated source."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s2] [s3]"
     },
     "verified_on": "2026-12-17"
   },
@@ -18898,6 +19115,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "rafah-tent-camp-strike",
@@ -18980,14 +19201,32 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s3"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s4"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s3] [s4]"
     },
     "verified_on": "2026-12-17"
   },
@@ -19007,6 +19246,10 @@
       {
         "date": "2026-12-17",
         "change": "CPJ sources re-checked. Still needs the IDF statement itself as a Tier 1 source."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "al-jazeera-journalists-strike",
@@ -19091,15 +19334,34 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s3"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s4"
       }
     ],
     "review_notes": [
-      "Add the IDF statement itself as a Tier 1 source.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Add the IDF statement itself as a Tier 1 source."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s3] [s4]"
     },
     "verified_on": "2026-12-17"
   },
@@ -20377,6 +20639,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "gaza-blockade",
@@ -20464,14 +20730,32 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s4"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s5"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s4] [s5]"
     },
     "verified_on": "2026-12-17"
   },
@@ -20491,6 +20775,10 @@
       {
         "date": "2026-12-17",
         "change": "UN source re-checked; removed unsourced upper bound of 189; Commission finding matched to its wording."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "great-march-of-return",
@@ -20565,15 +20853,34 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; more than 180 killed, 6,106 wounded, sniper finding confirmed 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s2"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s3"
       }
     ],
     "review_notes": [
-      "Israel's position (Hamas used the protests as cover; troops fired to prevent breaches) needs a dated, sourced statement, e.g. the MFA response to A/HRC/40/74.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Israel's position (Hamas used the protests as cover; troops fired to prevent breaches) needs a dated, sourced statement, e.g. the MFA response to A/HRC/40/74."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s2] [s3]"
     },
     "verified_on": "2026-12-17"
   },
@@ -20593,6 +20900,10 @@
       {
         "date": "2026-12-17",
         "change": "OHCHR source re-checked; removed 'many in their homes' and unsourced positions attributed to it."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "gaza-war-2014",
@@ -20662,16 +20973,35 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; 1,462 civilians, a third children, 6 Israeli civilians, 1,600 injured, possible war crimes by both confirmed 2026-12-17"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s2"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s3"
       }
     ],
     "review_notes": [
       "Add OCHA's total deaths (Palestinians and Israeli soldiers) from an opened source.",
-      "Add Israel's and Hamas's stated positions with dated sources.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Add Israel's and Hamas's stated positions with dated sources."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s2] [s3]"
     },
     "verified_on": "2026-12-17"
   },
@@ -20932,6 +21262,10 @@
       {
         "date": "2026-12-17",
         "change": "Five sources re-checked. Weapons list reworded (Hartung lists them as inventory and post-January 2025 sales, not as part of the $21.7 billion); unsourced pause and emergency-sale claims cut; UK and Italy wording matched to SIPRI; Bush figure corrected to the reported $1.5 million."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (s1, s2)."
       }
     ],
     "review_notes": [
@@ -20940,12 +21274,11 @@
       "Companies named by the Special Rapporteur have not been given a right of reply here; add their responses where public.",
       "whofundedgenocide.com is Tier 3 and anonymous; it is shown only to explain where the larger figure comes from. Its 'manufactured consensus' page would not load.",
       "Verify UDP 2024 totals and Cori Bush spending in FEC filings (committee C00799031), and add primary results with a source.",
-      "May 2024 Biden pause on 2,000-pound bombs and 2025 emergency sales without congressional review were cut until sourced.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "May 2024 Biden pause on 2,000-pound bombs and 2025 emergency sales without congressional review were cut until sourced."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "US administrations and Congress approved the weapons and aid this entry documents."
+      "text": "US administrations and Congress approved the weapons and aid this entry documents. [s1] [s2]"
     },
     "verified_on": "2026-12-17"
   },
@@ -25779,6 +26112,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (Pompeo statement of Jan 19 2021; Public Law 117-78)."
       }
     ],
     "id": "xinjiang-uyghur-detention",
@@ -25842,15 +26179,34 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "unverified: not yet opened"
+      },
+      {
+        "tier": 1,
+        "title": "Determination of the Secretary of State on Atrocities in Xinjiang (January 19, 2021)",
+        "publisher": "U.S. Department of State (via GlobalSecurity.org)",
+        "url": "https://www.globalsecurity.org/wmd/library/news/china/2021/01/china-210119-state01.htm",
+        "id": "s2",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "archived_url": ""
+      },
+      {
+        "tier": 1,
+        "title": "Uyghur Forced Labor Prevention Act, Public Law 117-78, 135 Stat. 1525 (December 23, 2021)",
+        "publisher": "U.S. Government Publishing Office (govinfo)",
+        "url": "https://www.govinfo.gov/link/statute/135/1525",
+        "id": "s3",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "archived_url": ""
       }
     ],
     "us_role": {
       "bucket": "response",
-      "text": "In January 2021 the US State Department determined that China was committing genocide and crimes against humanity in Xinjiang; Congress passed the Uyghur Forced Labor Prevention Act in 2021."
+      "text": "In January 2021 the US State Department determined that China was committing genocide and crimes against humanity in Xinjiang. [s2] Congress passed the Uyghur Forced Labor Prevention Act in 2021. [s3]"
     },
     "review_notes": [
       "New entry: open every source and check each claim before publishing.",
-      "Add the State Department determination and UFLPA as sources for the U.S. role.",
       "Add the scale of detention (estimates of up to about a million) with sources."
     ]
   },
@@ -26287,6 +26643,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "U.S. role paragraph rewritten to what s1 states; the claim that the embassy supplied PKI lists was cut until sourced."
       }
     ],
     "id": "indonesia-mass-killings-1965",
@@ -26376,12 +26736,11 @@
     "review_notes": [
       "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
       "Add Komnas HAM 2012 report and the January 11, 2023 presidential statement as sources.",
-      "'Lists of names' claim (Kadane 1990, Martens) needs its own source.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "'Lists of names' claim (Kadane 1990, Martens) needs its own source."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The US embassy knew of the killings and gave the army lists of Communist Party members, according to declassified cables."
+      "text": "The US government had detailed knowledge of the army's campaign of mass killing, and embassy diplomats kept a record of which Communist Party leaders were executed, according to declassified cables. [s1]"
     }
   },
   {
@@ -26674,6 +27033,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (s1, s2); narrowed 'commissions tried commanders' to the Yamashita case in s2."
       }
     ],
     "id": "manila-massacre-1945",
@@ -26759,13 +27122,12 @@
     "review_notes": [
       "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
       "The doc said all 100,000 were killed by Japanese forces; records show a mix with U.S. shelling, so the text says so.",
-      "Yamashita trial: debate about command responsibility could go in disputed.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Yamashita trial: debate about command responsibility could go in disputed."
     ],
     "parent": "japan-war-crimes-asia",
     "us_role": {
       "bucket": "response",
-      "text": "The massacre took place as US and Filipino forces fought to retake Manila; US military commissions later tried Japanese commanders."
+      "text": "The massacre took place as US and Filipino forces fought to retake Manila. [s1] A US military commission later tried General Tomoyuki Yamashita for atrocities by troops under his command. [s2]"
     }
   },
   {
@@ -28221,6 +28583,10 @@
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
       }
     ],
     "id": "gaza-war-2008-2009",
@@ -28295,16 +28661,35 @@
         "archived_url": "",
         "checked": "",
         "link_status": "not yet opened"
+      },
+      {
+        "tier": 2,
+        "title": "How top arms exporters have responded to the war in Gaza: 2025 update (October 3, 2025)",
+        "publisher": "SIPRI",
+        "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s2"
+      },
+      {
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview (IN12695, June 4, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "id": "s3"
       }
     ],
     "review_notes": [
       "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
-      "Add B'Tselem and PCHR counts and Goldstone's April 1, 2011 Washington Post op-ed as sources.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Add B'Tselem and PCHR counts and Goldstone's April 1, 2011 Washington Post op-ed as sources."
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's largest supplier of weapons and military aid."
+      "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons. [s2] [s3]"
     }
   },
   {
