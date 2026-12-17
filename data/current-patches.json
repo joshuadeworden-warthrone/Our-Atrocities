@@ -6,12 +6,12 @@
       "updates": [
         {
           "date": "2026-12-14",
-          "text": "UN monitors verify 2,087 civilians killed and 12,390 injured in government-held areas from June to November 2026, 76% more than a year earlier and the highest in four years.",
+          "text": "UN monitors verify at least 2,087 civilians killed and 12,390 injured in government-controlled areas from June 1 to November 30, 2026, a 76% rise on the same period a year earlier and the highest since the 2022 invasion.",
           "source_id": "c2"
         },
         {
-          "date": "2026-12-12",
-          "text": "Holiday ceasefire proposed after a Trump–Putin call; a prisoner exchange of more than 3,400 agreed in Abu Dhabi.",
+          "date": "2026-12-11",
+          "text": "The US announces holiday truces after a Trump–Putin call; a US representative says more than 3,400 prisoners will return home, as agreed in Abu Dhabi.",
           "source_id": "c2"
         }
       ]
@@ -34,7 +34,8 @@
         "publisher": "International Criminal Court",
         "url": "https://www.icc-cpi.int/news/statement-prosecutor-karim-khan-kc-issuance-arrest-warrants-against-president-vladimir-putin",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "could not be opened from here 2026-12-17 (icc-cpi.int fails); warrant also covered in the event's own sources"
       },
       {
         "id": "c2",
@@ -43,7 +44,8 @@
         "publisher": "The National",
         "url": "https://www.thenationalnews.com/news/2026/12/14/ukraine-war-is-spreading-as-civilian-casualties-reach-four-year-high-un-warns/",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ]
   },
@@ -54,17 +56,17 @@
       "updates": [
         {
           "date": "2025-07-13",
-          "text": "UN Human Rights Office: 875 Palestinians killed while seeking food since late May 2025, most near Gaza Humanitarian Foundation sites.",
+          "text": "UN Human Rights Office: as of July 13, 2025, 875 people killed while trying to get food since the GHF hubs opened on May 27, 674 of them near GHF sites.",
           "source_id": "c4"
         },
         {
           "date": "2026-06-17",
-          "text": "Gaza Health Ministry: more than 1,000 Palestinians killed by Israeli fire since the October 2025 ceasefire.",
+          "text": "Palestinian Health Ministry: Israeli attacks have killed 1,005 Palestinians since the October ceasefire.",
           "source_id": "c2"
         },
         {
           "date": "2026-12-13",
-          "text": "Deadly Israeli strikes continue despite the ceasefire; total Palestinian death toll reported above 73,000.",
+          "text": "Israeli strikes continue despite the year-old ceasefire; the Palestinian Health Ministry puts the total death toll at 74,893.",
           "source_id": "c3"
         }
       ]
@@ -75,7 +77,7 @@
         "case": "Situation in the State of Palestine: Netanyahu and Gallant",
         "stage": "warrant",
         "date": "2024-11-21",
-        "summary": "Warrants for war crimes including starvation as a method of warfare, and crimes against humanity.",
+        "summary": "Arrest warrants issued for Benjamin Netanyahu and Yoav Gallant.",
         "source_id": "c1"
       },
       {
@@ -83,7 +85,7 @@
         "case": "Situation in the State of Palestine",
         "stage": "warrant",
         "date": "2025-12-15",
-        "summary": "Appeals Chamber, 3 to 2, rejected Israel's appeal; the warrants stay in force.",
+        "summary": "Appeals Chamber, 3 to 2, rejected Israel's appeal on complementarity; the warrants stay in force.",
         "source_id": "c1"
       }
     ],
@@ -95,7 +97,8 @@
         "publisher": "Ynet News",
         "url": "https://www.ynetnews.com/article/hkzm2apzbx",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "c2",
@@ -104,7 +107,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/6/17/death-toll-in-gaza-since-ceasefire-with-israel-goes-past-1000",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "c3",
@@ -113,7 +117,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/12/13/israeli-forces-kill-palestinian-girl-as-deadly-attacks-continue-in-gaza",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "c4",
@@ -122,7 +127,8 @@
         "publisher": "UN in Palestine",
         "url": "https://palestine.un.org/en/node/298044",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ]
   },
@@ -133,12 +139,12 @@
       "updates": [
         {
           "date": "2026-01-28",
-          "text": "Fighting moves to Kordofan: RSF drone strikes kill dozens in Dilling after the army breaks a nearly two-year siege; Kadugli remains besieged with famine confirmed.",
+          "text": "Fighting moves to South Kordofan: an RSF drone attack kills dozens in Dilling, local media report, after the army says it broke a nearly two-year siege; famine is confirmed in besieged Kadugli.",
           "source_id": "c3"
         },
         {
           "date": "2026-02-19",
-          "text": "UN Fact-Finding Mission says the RSF's October 2025 takeover of El Fasher bears 'hallmarks of genocide.'",
+          "text": "UN Fact-Finding Mission describes 'hallmarks of genocide' in El Fasher, taken by the RSF in late October 2025, in a report for the Human Rights Council.",
           "source_id": "c2"
         }
       ]
@@ -149,8 +155,8 @@
         "case": "Prosecutor v. Ali Muhammad Ali Abd-Al-Rahman ('Ali Kushayb')",
         "stage": "verdict",
         "date": "2025-12-09",
-        "summary": "First ICC conviction for Darfur crimes (2003–2004); sentenced to 20 years.",
-        "source_id": "c1"
+        "summary": "Ali Kushayb, convicted in October 2025 in the ICC's first Darfur verdict (crimes in 2003–2004), sentenced to 20 years.",
+        "source_id": "c4"
       }
     ],
     "sources_add": [
@@ -161,7 +167,8 @@
         "publisher": "International Criminal Court",
         "url": "https://www.icc-cpi.int/news/ali-muhammad-ali-abd-al-rahman-ali-kushayb-sentenced-20-years-imprisonment",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "could not be opened from here 2026-12-17 (icc-cpi.int fails); 20-year sentence on Dec 9, 2025 confirmed by UN News (Chinese edition)"
       },
       {
         "id": "c2",
@@ -170,7 +177,8 @@
         "publisher": "UN Geneva",
         "url": "https://www.ungeneva.org/en/news-media/news/2026/02/116043/sudan-hallmarks-genocide-found-el-fasher-un-investigators-detail",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "c3",
@@ -179,7 +187,18 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/1/29/dozens-killed-in-rsf-drone-attack-in-war-torn-sudans-south-kordofan",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "c4",
+        "tier": 1,
+        "title": "Darfur: ICC convicts Janjaweed leader of war crimes and crimes against humanity (6 October 2025)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2025/10/1166040",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ]
   },
@@ -213,7 +232,8 @@
         "publisher": "International Court of Justice (via Refworld)",
         "url": "https://www.refworld.org/sites/default/files/2026-11/178-20261119-pre-01-00-en.pdf",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ]
   },
@@ -224,8 +244,8 @@
         "case": "Situation in Afghanistan",
         "stage": "investigation",
         "date": "2021-09-27",
-        "summary": "Prosecutor resumed the investigation but 'deprioritised' alleged crimes by U.S. forces and the CIA to focus on the Taliban and Islamic State.",
-        "source_id": "c1"
+        "summary": "The prosecutor asked the judges to let him resume the investigation, focusing on the Taliban and Islamic State Khorasan and 'deprioritising' other aspects, including alleged crimes by U.S. forces and the CIA.",
+        "source_id": "c2"
       }
     ],
     "sources_add": [
@@ -236,7 +256,18 @@
         "publisher": "International Criminal Court",
         "url": "https://www.icc-cpi.int/news/statement-prosecutor-international-criminal-court-karim-khan-qc-following-application",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "could not be opened from here 2026-12-17 (icc-cpi.int fails)"
+      },
+      {
+        "id": "c2",
+        "tier": 2,
+        "title": "ICC prosecutor leaves US forces out of new Afghanistan probe (27 September 2021)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2021/9/27/icc-prosecutor-targets-taliban-isis-k-in-afghanistan-probe",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ]
   },
@@ -247,12 +278,12 @@
       "updates": [
         {
           "date": "2026-08",
-          "text": "Fighting between the federal government and the TPLF resumes, breaking the 2022 ceasefire and spreading to Afar and Amhara.",
+          "text": "Fighting between the federal government and the TPLF erupts in August; in September large-scale fighting breaks the 2022 ceasefire and spreads to Afar and Amhara.",
           "source_id": "c1"
         },
         {
           "date": "2026-12-11",
-          "text": "HRW: Ethiopian army shelling of Alamata and Maichew in September killed or wounded at least 62 civilians; calls for a war-crimes investigation.",
+          "text": "HRW: Ethiopian forces' shelling of Alamata and Maichew in late September killed or wounded at least 62 civilians; it calls for a war-crimes investigation.",
           "source_id": "c1"
         }
       ]
@@ -265,7 +296,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/12/11/human-rights-watch-urges-probe-into-alleged-war-crimes-in-ethiopias-tigray",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ]
   }
