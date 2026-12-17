@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,13 +177,16 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>American Revolutionary War</h1>
 <p class='meta'>1775 to 1783 · Thirteen Colonies (marker at Wallabout Bay, Brooklyn, site of the British prison ships)<br>Responsible: Great Britain (British Army and Royal Navy (prison ships))<br>Type: War crime, Torture and detention abuse · Evidence: well-documented · Killed: 11,500</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: Perpetrated by the U.S..</b> The war that founded the United States: Continental and state forces fought Britain and its Native allies.</p>
 <h2>What happened</h2><p>The war between Great Britain and its rebelling American colonies began at Lexington and Concord on April 19, 1775 and ended with the Treaty of Paris on September 3, 1783. From 1776, the British held captured American soldiers and sailors on decommissioned ships, most notably in Wallabout Bay off Brooklyn, New York. Thousands of prisoners died there of smallpox, malnutrition and neglect.</p>
 <h2>Who was affected</h2><p>American soldiers, sailors, privateers and civilians held on British prison ships such as HMS Jersey. More died there (over 11,500) than the 4,435 Americans recorded killed in battle.</p>
 <h2>What the records show</h2><p>The National Park Service states that more than 11,500 prisoners died on the prison ships, where &#x27;squalor, deprivation, and overcrowding made survival unlikely.&#x27; U.S. Veterans Affairs records 4,435 American battle deaths in the whole war.</p>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.nps.gov/articles/000/prison-ship-martyrs.htm'>Prison Ship Martyrs</a>, National Park Service. <span class='note'>Investigation or scholarship</span></li>
-<li id='s2'><a href='https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf'>America&#x27;s Wars (fact sheet)</a>, U.S. Department of Veterans Affairs. <span class='note'>Primary record</span></li>
+<li id='s2'><a href='https://webarchive.library.unt.edu/web/20170119050306/http://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf'>America&#x27;s Wars (fact sheet) (archived copy; the va.gov original now returns 404)</a>, U.S. Department of Veterans Affairs. <span class='note'>Primary record · <a href='https://web.archive.org/web/2021/https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf'>archived copy</a></span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-16</b> Created as a war entry (wars research batch 5, US wars)</li><li><b>2026-12-17</b> Verified: opened both sources; 11,500 deaths, NPS quote, Wallabout Bay, HMS Jersey and VA&#x27;s 4,435 confirmed. Fixed: prisoners were soldiers, sailors, privateers and civilians (not &#x27;mostly sailors and privateers&#x27;); causes of death worded to NPS.</li><li><b>2026-12-17</b> VA &#x27;America&#x27;s Wars&#x27; fact sheet link was dead (404); pointed to an archived copy.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -192,13 +212,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

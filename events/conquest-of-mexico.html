@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,15 +177,19 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Spanish conquest of the Aztec Empire: Cholula, Toxcatl and Tenochtitlan</h1>
 <p class='meta'>1519 to August 13, 1521 · Tenochtitlan (Mexico City), Mexico<br>Responsible: Spain (Expedition led by Hernán Cortés, with Tlaxcalan and other Indigenous allies)<br>Type: Conquest and occupation, Massacre · Evidence: well-documented · Killed: Not estimated</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: Little or no U.S. role.</b> The sources gathered for this entry record little or no direct US role.</p>
 <h2>What happened</h2><p>In 1519 a Spanish expedition under Hernán Cortés landed on the Gulf coast of Mexico and marched inland with Indigenous allies, above all the Tlaxcalans, who were enemies of the Mexica (Aztecs). At Cholula, the Spaniards and their allies gathered the city&#x27;s nobles and men in a courtyard, blocked the exits and killed them. In May 1520, during the Toxcatl festival in Tenochtitlan, Spanish soldiers attacked unarmed celebrants in the temple courtyard. After the Spaniards were driven out, smallpox swept the city. Cortés returned with a large Indigenous army and besieged Tenochtitlan, which fell on August 13, 1521, after months of fighting and starvation.</p>
 <h2>Who was affected</h2><p>The people of Cholula and Tenochtitlan, and the wider Mexica empire. The Spanish conquest was followed by the collapse of central Mexico&#x27;s Indigenous population, mainly from epidemics.</p>
 <h2>What the records show</h2><p>Book 12 of the Florentine Codex, compiled in Nahuatl and Spanish under the friar Bernardino de Sahagún from Mexica accounts, records the conquest from the Mexica side. On Cholula it says: &#x27;Without warning, they were treacherously and deceitfully slain.&#x27; On the Toxcatl festival: &#x27;Then they stabbed everyone with iron lances and struck them with iron swords.&#x27;</p>
 <h2>What is disputed</h2>
 <p><b>Why did the Cholula killings happen?</b></p><ul><li>The Mexica account in the Florentine Codex says the Tlaxcalans persuaded the Spaniards to attack. Spanish accounts give a different reason; a source for them has not yet been added. <sup class="ref">[1]</sup></li></ul>
+<h2>Related events</h2><ul><li><a href='colonization-of-the-americas.html'>European colonization of the Americas and the collapse of Indigenous populations</a></li><li><a href='columbus-hispaniola.html'>Columbus&#x27;s rule of Hispaniola and the enslavement of the Taíno</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.historians.org/resource/mexica-account-of-cholula-massacre/'>Mexica account of the Cholula massacre (Florentine Codex, Book 12, ch. 11), from Nancy Fitch, The Conquest of Mexico</a>, American Historical Association. <span class='note'>Primary record</span></li>
 <li id='s2'><a href='https://www.getty.edu/news/remembering-the-toxcatl-massacre-the-beginning-of-the-end-of-aztec-supremacy'>Remembering the Toxcatl Massacre: The Beginning of the End of Aztec Supremacy (Bérénice Gaillemin, 2020)</a>, Getty News. <span class='note'>Reference</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-17</b> Created (major world atrocities research batch)</li><li><b>2026-12-17</b> Verified: Florentine Codex quotes and Cholula account checked; Spanish &#x27;plot&#x27; claim and uncited Cortés letters moved to additions</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -194,13 +215,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

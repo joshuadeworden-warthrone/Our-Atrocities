@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -171,11 +188,13 @@
 <h2>What the record supports</h2><ul><li>U.S. intelligence and law enforcement agencies have repeatedly broken laws and hidden actions from elected officials. <sup class="ref">[2]</sup></li><li>The FBI made serious errors in surveillance applications against a 2016 campaign adviser. <sup class="ref">[1]</sup></li></ul>
 <h2>What the record does not support</h2><ul><li>That these cases are run by one coordinated group that secretly controls the government. <sup class="ref">[1]</sup></li><li>That &#x27;deep state&#x27; explains political outcomes in general; the claim is usually too vague to test.</li></ul>
 <h2>Questions to consider</h2><ul><li>What is the difference between showing that an agency broke the rules and showing that a secret group runs the country?</li><li>Who should oversee intelligence agencies, and how would you know if oversight is working?</li></ul>
+<h2>Related events</h2><ul><li><a href='cointelpro.html'>COINTELPRO: FBI campaign against U.S. activist groups</a></li><li><a href='operation-chaos-shamrock-minaret.html'>Domestic spying: CIA Operation CHAOS and NSA SHAMROCK and MINARET</a></li><li><a href='nsa-mass-surveillance-2013.html'>NSA bulk phone-records collection (Section 215), revealed by Snowden</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://live-doj.oversight.gov/sites/default/files/2020-08/2019-12-09.pdf'>Review of Four FISA Applications and Other Aspects of the FBI&#x27;s Crossfire Hurricane Investigation (December 2019)</a>, U.S. Department of Justice, Office of the Inspector General. <span class='note'>Primary record</span></li>
 <li id='s2'><a href='https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94755-iii.pdf'>Final Report, Book III (Church Committee), 1976</a>, U.S. Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities. <span class='note'>Primary record</span></li>
 <li id='s3'><a href='https://warontherocks.com/2019/02/how-the-deep-state-came-to-america-a-history/'>How the Deep State Came to America: A History (2019)</a>, War on the Rocks. <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-16</b> Created for the covert programs and theories section</li><li><b>2026-12-17</b> Checked s3 (War on the Rocks, Gingeras): origin rewritten to Susurluk 1996 and the 2016-17 US spread as the source states. s1 findings could not be read here; left in review.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -201,13 +220,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

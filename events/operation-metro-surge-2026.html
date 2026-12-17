@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,8 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Operation Metro Surge Killings, Minneapolis</h1>
 <p class='meta'>December 1, 2025 to February 12, 2026 · Minneapolis–Saint Paul, Minnesota<br>Responsible: United States (U.S. Immigration and Customs Enforcement; U.S. Border Patrol (Department of Homeland Security))<br>Type: Repression · Evidence: well-documented · Killed: 2</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: Perpetrated by the U.S..</b> The United States is listed as responsible: U.S. Immigration and Customs Enforcement; U.S. Border Patrol (Department of Homeland Security).</p>
 <p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>On December 1, 2025, the Department of Homeland Security began an immigration enforcement surge in the Twin Cities, home to the largest Somali community in the U.S. On January 7, 2026, an ICE officer shot and killed Renée Good, 37, a U.S. citizen and mother of three, in her car; bystanders filmed it. On January 24, a Border Patrol agent shot and killed Alex Pretti, 37, a U.S. citizen and VA intensive-care nurse, after he stepped between agents and a woman; bystander video shows him holding only a phone, agents appearing to disarm him of a holstered, licensed gun, and then several shots into his back. Border czar Tom Homan announced the end of the operation on February 12.</p>
 <h2>Who was affected</h2><p>Renée Good and Alex Pretti and their families; about 4,000 people arrested; Somali and Latino residents; protesters and journalists, some later charged.</p>
@@ -169,10 +188,12 @@
 <blockquote>“You can&#x27;t have guns. You can&#x27;t walk in with guns.”<br><span class='note'>Donald Trump, U.S. President, on Pretti, 2026-01 <sup class="ref">[1]</sup></span></blockquote>
 <h2>What is disputed</h2>
 <p><b>Were the shootings self-defense?</b></p><ul><li>Vice President Vance said the officer fired in self-defense because Good was trying to hit him with her car; officials said Pretti was armed (he carried a licensed, holstered gun). <sup class="ref">[1]</sup></li><li>Videos make the Good account unclear, and agents appear to have disarmed Pretti before the first shot; his attorney says murder charges are warranted. <sup class="ref">[1]</sup></li></ul>
+<h2>Related events</h2><ul><li><a href='ice-detention-deaths-2025.html'>Record Deaths in Immigration Detention</a></li><li><a href='no-kings-protests.html'>No Kings Protests</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.pbs.org/newshour/nation/a-timeline-of-trumps-immigration-crackdown-in-minnesota'>A timeline of Trump&#x27;s immigration crackdown in Minnesota</a>, PBS NewsHour. <span class='note'>Investigation or scholarship</span></li>
 <li id='s2'><a href='https://fox9.com/news/ice-shootings-where-do-minnesotas-criminal-investigations-stand-aug-20-2026'>ICE shootings: Where do Minnesota&#x27;s criminal investigations stand?</a>, FOX 9. <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-17</b> Created from ICC and current-events research</li><li><b>2026-12-17</b> Checked s1 (PBS timeline) and s2 (Fox 9). Fixed: the medical examiner, prosecutor departures and expert claims are not in the sources and were cut; self-defense positions attributed (Vance) and Pretti&#x27;s gun described as the source does; added that no charges were filed for the two deaths.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -198,13 +219,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,15 +177,18 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Operation PBSuccess: the CIA-backed coup in Guatemala</h1>
 <p class='meta'>June 18 to 27, 1954 · Guatemala City, Guatemala<br>Responsible: United States (Central Intelligence Agency (PBSuccess))<br>Type: Covert intervention, Covert program · Evidence: established · Killed: Not estimated</p>
+<p><b>U.S. relationship: Perpetrated by the U.S..</b> The United States is listed as responsible: Central Intelligence Agency (PBSuccess).</p>
 <p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>Guatemala&#x27;s elected president, Jacobo Árbenz, carried out a land reform that took unused land from large owners, including the U.S.-based United Fruit Company. The Eisenhower administration saw him as a communist risk. The CIA organized, armed and trained a small rebel force under Carlos Castillo Armas, ran a radio propaganda station and used CIA-flown planes to bomb targets. Árbenz resigned on June 27, 1954, and Castillo Armas took power.</p>
 <h2>Who was affected</h2><p>Árbenz and his supporters, many of whom were jailed, exiled or killed. The land reform was reversed. The coup began decades of military rule and the civil war in which state forces later committed genocide against the Maya (see the separate entry).</p>
 <h2>What the records show</h2><p>The CIA released its internal history of the operation (by Nicholas Cullather) and related files in 1997, including a training manual discussing assassination. The State Department published a FRUS retrospective volume on Guatemala in 2003.</p>
 <h2>How it came to light</h2><ol><li><b>1997-05</b> CIA releases its history of PBSuccess and related files <sup class="ref">[1]</sup></li></ol>
+<h2>Related events</h2><ul><li><a href='guatemala-maya-genocide.html'>Genocide against the Maya in Guatemala</a></li><li><a href='operation-ajax-iran-1953.html'>Operation Ajax: the CIA-backed coup in Iran</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://nsarchive2.gwu.edu/NSAEBB/NSAEBB4/'>CIA and Assassinations: The Guatemala 1954 Documents</a>, National Security Archive, George Washington University. <span class='note'>Primary record</span></li>
 <li id='s2'><a href='https://www.sup.org/books/history/secret-history'>Secret History: The CIA&#x27;s Classified Account of Its Operations in Guatemala, 1952-1954 (Nicholas Cullather, 1999)</a>, Stanford University Press. <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-16</b> Created for the covert programs and theories section</li><li><b>2026-12-17</b> National Security Archive source checked; three details still need a source.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -194,13 +214,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

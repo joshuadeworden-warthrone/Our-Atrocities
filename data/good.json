@@ -827,19 +827,10 @@
     "content_warning": false,
     "sections": {
       "what_happened": "Passed on May 20, 1862, the Homestead Act offered 160 acres of public land to adult citizens, people who had declared their intention to become citizens, and heads of families who lived on and improved it for five years. Homesteaders included immigrants, landless farmers, single women and formerly enslaved people. It remained in effect until 1976, and until 1986 in Alaska.",
-      "who_was_affected": "The National Park Service says nearly four million homesteaders settled land across 30 states over 123 years.",
+      "who_was_affected": "The National Park Service says nearly four million homesteaders settled land across 30 states over 123 years [s2]. The cost fell on Native nations: the Park Service links the act to the 1830 Indian Removal Act and notes that to American Indians, the land was home [s2].",
       "what_the_records_show": "The signed act is held by the National Archives. The National Park Service reports that about 270 million acres, roughly 10 percent of U.S. land, passed to private owners through it.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
-        {
-          "question": "Whose land was it?",
-          "positions": [
-            {
-              "view": "The Park Service links the act to the 1830 Indian Removal Act and notes that to American Indians, the land was home.",
-              "source_id": "s2"
-            }
-          ]
-        },
         {
           "question": "Who really benefited?",
           "positions": [
@@ -884,6 +875,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified: opened both sources. Fixed: eligibility per the act; speculators point now sourced to the Archives (80 of 500 million acres to homesteaders); Native-land view reworded to what NPS says; cut 1.6 million claims and 'family wealth'."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Stated the harm to Native nations alongside the benefits, instead of only under Limits and debates."
       }
     ],
     "review_notes": [],
@@ -928,20 +923,10 @@
     "content_warning": false,
     "sections": {
       "what_happened": "The Morrill Act, passed July 2, 1862, granted each state 30,000 acres of federal land per senator and representative, to be sold to fund colleges teaching agriculture and the mechanic arts. States in rebellion could not benefit. A second Morrill Act in 1890 granted money to former Confederate states on condition that they create separate land-grant institutions for Black students or show that admission was not restricted by race.",
-      "who_was_affected": "Generations of students at land-grant colleges, such as Cornell, Clemson, Nebraska and Washington State, and at historically Black institutions funded under the 1890 act.",
+      "who_was_affected": "Generations of students at land-grant colleges, such as Cornell, Clemson, Nebraska and Washington State, and at historically Black institutions funded under the 1890 act. The colleges were funded with land taken from Native nations: a 2020 High Country News investigation reconstructed about 10.7 million acres of grant land taken from nearly 250 tribes, bands and communities, through over 160 violence-backed land cessions; for more than a quarter of the parcels, not a single dollar was paid [s2].",
       "what_the_records_show": "The signed act is held by the National Archives.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Whose land funded the colleges?",
-          "positions": [
-            {
-              "view": "A 2020 High Country News investigation reconstructed about 10.7 million acres of grant land taken from nearly 250 tribes, bands and communities, through over 160 violence-backed land cessions; for more than a quarter of the parcels, not a single dollar was paid.",
-              "source_id": "s2"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -976,6 +961,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified: opened both sources. Fixed: 'loyal states' to 'states in rebellion could not benefit'; 1890 act grants money with separate-or-open condition; school list matched to the Archives; HCN wording exact."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Stated that the grant land was taken from Native nations alongside the benefits, instead of only under Limits and debates."
       }
     ],
     "review_notes": [],

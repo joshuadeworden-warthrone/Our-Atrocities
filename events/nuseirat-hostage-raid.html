@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,15 +177,19 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Nuseirat hostage rescue raid</h1>
 <p class='meta'>June 8, 2024 · Nuseirat refugee camp<br>Responsible: Israel (Israel Defense Forces and police special units)<br>Type: War crime, Massacre · Evidence: well-documented · Killed: 274</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: U.S.-backed or complicit.</b> The United States is Israel&#x27;s largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war.</p>
 <p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>Israeli special forces raided two buildings in the crowded Nuseirat refugee camp in daylight and rescued four Israeli hostages, under heavy air and ground fire.</p>
 <h2>Who was affected</h2><p>Four hostages were freed. Gaza health officials said at least 274 Palestinians were killed, including dozens of women and children.</p>
 <h2>What the records show</h2><p>The UN human rights office said Israel&#x27;s conduct raised serious concerns about proportionality, distinction and precaution, that Palestinian armed groups holding hostages in densely populated areas put civilians at added risk, and that the actions of both parties may amount to war crimes.</p>
 <h2>What is disputed</h2>
 <p><b>Was the civilian toll lawful?</b></p><ul><li>OHCHR said the actions of both Israeli forces and Palestinian armed groups may amount to war crimes, and that the hostages should never have been taken. <sup class="ref">[1]</sup></li></ul>
+<h2>Related events</h2><ul><li><a href='gaza-genocide-allegation.html'>Gaza war: genocide findings and war crimes</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.pbs.org/newshour/amp/world/un-says-israeli-forces-palestinian-armed-groups-may-have-committed-war-crimes-in-deadly-raid'>UN says Israeli forces, Palestinian armed groups may have committed war crimes in deadly raid (11 June 2024)</a>, PBS NewsHour (AP). <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-17</b> Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)</li><li><b>2026-12-17</b> PBS/AP source re-checked; removed unsourced IDF casualty and justification claims.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -194,13 +215,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

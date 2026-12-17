@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,9 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Rohingya genocide</h1>
 <p class='meta'>October 2016 to late 2017 (main operations from August 25, 2017) · Northern Rakhine State (marker at Maungdaw)<br>Responsible: Myanmar (Myanmar armed forces (Tatmadaw) and security forces, with local militias)<br>Type: Genocide, Massacre, Forced removal and internment · Evidence: established · Killed: At least 6,700</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: U.S. witness, relief or response.</b> In March 2022 the US Secretary of State determined that Myanmar&#x27;s military committed genocide and crimes against humanity against the Rohingya.</p>
+<p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>After attacks by the Arakan Rohingya Salvation Army on August 25, 2017, Myanmar&#x27;s military, police and local militias launched &#x27;clearance operations&#x27; in northern Rakhine State. Civilians were killed, including people burned to death in their homes, and more than 647,000 Rohingya fled to Bangladesh by mid-December 2017.</p>
 <h2>Who was affected</h2><p>The Rohingya, a mostly Muslim minority. MSF surveys estimate at least 6,700 were killed by violence in the first month, including at least 730 children under five. About 1.2 million Rohingya refugees now live mainly in camps in Cox&#x27;s Bazar, Bangladesh.</p>
 <h2>What the records show</h2><p>On November 19, 2026, the International Court of Justice ruled 9 to 6 in The Gambia v. Myanmar that Myanmar committed genocide against the Rohingya group in northern Rakhine State during the 2017 operations. It ordered Myanmar to prosecute those responsible, give assurances of non-repetition, make restitution including safe return, and pay compensation.</p>
@@ -172,6 +192,7 @@
 <li id='s2'><a href='https://www.msf.org/myanmarbangladesh-msf-surveys-estimate-least-6700-rohingya-were-killed-during-attacks-myanmar'>MSF: At least 6,700 Rohingya killed during attacks in Myanmar (14 December 2017)</a>, Médecins Sans Frontières. <span class='note'>Investigation or scholarship</span></li>
 <li id='s3'><a href='https://www.khaosodenglish.com/news/international/2026/11/20/myanmar-dismisses-the-un-courts-ruling-on-its-responsibility-for-rohingya-genocide-as-unfair/'>Myanmar dismisses the UN court&#x27;s ruling on its responsibility for Rohingya genocide as &#x27;unfair&#x27;</a>, Khaosod English (AP). <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-16</b> Created from the largest-genocides research list</li><li><b>2026-12-17</b> Verified: opened s1 and s3; MSF page moved to msf.org copy. Fixed: attacks were by ARSA (police posts not in sources); cut mass rape and burned villages (unsourced here, see additions); placeholder 10,000 upper bound removed; refugees now 647,000 by Dec 2017 (MSF) and 1.2 million today (Khaosod/AP); quote marked as two joined passages.</li><li><b>2026-12-17</b> Back to review after merging main: text added on main (see review notes) is not yet sourced.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -197,13 +218,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

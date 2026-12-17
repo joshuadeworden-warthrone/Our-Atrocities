@@ -489,7 +489,8 @@ body.touring .otd-btn { display: none; }
 .skip-link { position: fixed; left: 12px; top: -60px; z-index: 200; background: var(--accent); color: #111; padding: 10px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; }
 .skip-link:focus { top: 12px; }
 a:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.settings-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; min-width: 38px; }
+.settings-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; min-width: 42px; height: 34px; align-self: center; }
+.settings-btn svg { width: 20px; height: 20px; }
 .settings .about-card { position: relative; width: min(460px, 100%); max-height: calc(100vh - 36px); overflow: auto; }
 .settings .close { position: absolute; top: 12px; right: 12px; }
 .set-group { border: 0; padding: 0; margin: 14px 0 0; }
@@ -525,3 +526,33 @@ a:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline: 2px 
   .brand h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .views button { padding: 5px 8px; }
 }
+
+.otd-share { display: block; width: calc(100% - 24px); margin: 4px 12px 12px; }
+
+/* U.S. relationship (us_role) */
+.us-role { margin: 10px 0 4px; padding: 8px 12px; border-left: 3px solid #e0a458; background: rgba(224,164,88,.07); border-radius: 0 8px 8px 0; }
+.us-role p { margin: 6px 0 0; }
+.tag.us-perpetrated { border-color: #e05858; }
+.tag.us-backed { border-color: #e0a458; }
+.tag.us-response { border-color: #58a6e0; }
+.tag.us-none { border-color: #7a7f8c; }
+blockquote.summary { font-style: normal; }
+details.changelog { margin: 12px 0; font-size: 14px; }
+details.changelog summary { cursor: pointer; color: var(--muted, #9aa3b5); }
+/* Text-only reading page (events/<id>.html?view=text) */
+.text-view #globe, .text-view .timeline, .text-view .legend, .text-view .filters, .text-view .story .close { display: none !important; }
+.text-view, .text-view body { overflow: auto !important; height: auto !important; }
+.text-view .story { position: static; width: min(760px, calc(100vw - 28px)); margin: 96px auto 60px; max-height: none; bottom: auto; overflow: visible; }
+
+.t-controls { display: flex; align-items: center; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+.t-controls > button { font-size: 12px; padding: 3px 8px; }
+.t-eras { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.t-eras button { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #0d1220; }
+.t-eras button.on { background: var(--accent); color: #111; }
+@media (max-width: 700px) { .t-eras { margin-left: 0; } }
+.text-view .story, .text-view .story * { scroll-margin-top: 110px; }
+
+/* 3D logo (rendered by icons.js; the CSS diamond stays as the fallback) */
+.brand-mark.logo-3d { width: 34px; height: 34px; clip-path: none; background: none; filter: drop-shadow(0 0 8px rgba(230,57,70,.55)); }
+.brand-mark.logo-3d canvas { display: block; width: 34px !important; height: 34px !important; }
+@media (max-width: 700px) { .brand-mark.logo-3d, .brand-mark.logo-3d canvas { width: 26px !important; height: 26px !important; } }

@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,7 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>NSA bulk phone-records collection (Section 215), revealed by Snowden</h1>
 <p class='meta'>2001 to 2015 (revealed June 2013) · NSA headquarters, Fort Meade, Maryland<br>Responsible: United States (National Security Agency, under orders of the Foreign Intelligence Surveillance Court)<br>Type: Covert program, Repression · Evidence: established · Killed: Not estimated</p>
+<p><b>U.S. relationship: Perpetrated by the U.S..</b> The United States is listed as responsible: National Security Agency, under orders of the Foreign Intelligence Surveillance Court.</p>
 <p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>In June 2013 NSA contractor Edward Snowden gave journalists documents showing that, under secret court orders citing Section 215 of the Patriot Act, the NSA had for years collected the phone records (numbers dialed, times and call lengths, but not content) of nearly all Americans. The first story, published by the Guardian on June 5, 2013, concerned an order covering Verizon customers&#x27; call records. Three months earlier, Director of National Intelligence James Clapper had told the Senate the NSA did not &#x27;wittingly&#x27; collect data on millions of Americans. A companion program, PRISM, is covered in its own entry.</p>
 <h2>Who was affected</h2><p>The call records of most Americans, collected whether or not they were suspected of anything.</p>
@@ -171,10 +189,12 @@
 <h2>How it came to light</h2><ol><li><b>2013-06-05</b> First reports from Snowden&#x27;s documents published <sup class="ref">[1]</sup></li><li><b>2014-01-23</b> PCLOB report on the phone-records program <sup class="ref">[1]</sup></li></ol>
 <h2>Key dates</h2><ol><li><b>2001-10</b> Patriot Act passes; Section 215 lets the FBI seek business records for terrorism investigations. <sup class="ref">[1]</sup></li><li><b>2006-05</b> The secret Foreign Intelligence Surveillance Court first approves bulk phone-records collection under Section 215. <sup class="ref">[1]</sup></li><li><b>2013-03-12</b> DNI Clapper tells the Senate the NSA does not &#x27;wittingly&#x27; collect data on millions of Americans. <sup class="ref">[1]</sup></li><li><b>2013-06-05</b> The Guardian publishes the Verizon order, the first Snowden story. <sup class="ref">[1]</sup></li><li><b>2014-01-23</b> Privacy board finds the program had no valid legal basis and had not stopped any attack. <sup class="ref">[1]</sup></li><li><b>2015-06-02</b> USA FREEDOM Act ends bulk collection; records stay with phone companies. <sup class="ref">[1]</sup></li><li><b>2020-09-02</b> Appeals court rules in United States v. Moalin that the program was unlawful. <sup class="ref">[2]</sup></li></ol>
 <h2>Questions to consider</h2><ul><li>The program collected who you called, not what you said. Is that a real privacy harm?</li><li>Clapper later said he gave the &#x27;least untruthful&#x27; answer he could in public. When, if ever, is it acceptable for an official to mislead Congress?</li></ul>
+<h2>Related events</h2><ul><li><a href='prism-section-702.html'>PRISM: NSA collection from U.S. tech companies (Section 702)</a></li><li><a href='operation-chaos-shamrock-minaret.html'>Domestic spying: CIA Operation CHAOS and NSA SHAMROCK and MINARET</a></li><li><a href='cointelpro.html'>COINTELPRO: FBI campaign against U.S. activist groups</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.judiciary.senate.gov/download/privacy-and-civil-liberties-oversight-board-report?download=1'>Report on the Telephone Records Program Conducted under Section 215 of the USA PATRIOT Act (January 2014)</a>, Privacy and Civil Liberties Oversight Board (via Senate Judiciary Committee). <span class='note'>Primary record</span></li>
 <li id='s2'><a href='https://www.lawfaremedia.org/metadata-collection-violated-fisa-ninth-circuit-rules'>Metadata Collection Violated FISA, Ninth Circuit Rules (2020)</a>, Lawfare. <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-16</b> Created for the covert programs and theories section</li><li><b>2026-12-17</b> PCLOB report and Lawfare checked; findings reworded to match them. Clapper quote and the Snowden charges still need sources.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -200,13 +220,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

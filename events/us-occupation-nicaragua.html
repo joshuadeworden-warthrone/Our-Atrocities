@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,8 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>U.S. occupation of Nicaragua</h1>
 <p class='meta'>1912 to 1933 (with a break in 1925-26) · Nicaragua (marker at Managua)<br>Responsible: United States (U.S. Marine Corps (2nd Marine Brigade, Marine aviation); Marine-led Guardia Nacional)<br>Type: Conquest and occupation, War crime · Evidence: well-documented · Killed: Not estimated</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: Perpetrated by the U.S..</b> The United States is listed as responsible: U.S. Marine Corps (2nd Marine Brigade, Marine aviation); Marine-led Guardia Nacional.</p>
 <p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>After a civil war in 1926, more than 2,000 Marines and sailors landed in Nicaragua in 1927 and organized a Nicaraguan National Guard trained and led largely by Marine and Navy officers. Augusto César Sandino led a five-year guerrilla war against the Marines. Marine aviators attacked Sandino&#x27;s forces at Ocotal in July 1927, and Marine pilots used dive-bombing tactics against the Sandinistas. The last Marines left on January 2, 1933.</p>
 <h2>Who was affected</h2><p>Nicaraguans, especially in the northern Segovias region where most fighting and air attacks took place.</p>
@@ -168,10 +187,12 @@
 <blockquote>“The air attack was the deciding factor in our favor.”<br><span class='note'>Capt. G. D. Hatfield, U.S. Marine Corps, on Ocotal, 1927-07 <sup class="ref">[1]</sup></span></blockquote>
 <h2>What is disputed</h2>
 <p><b>How many Nicaraguan civilians did air attacks kill?</b></p><ul><li>Marine histories credit air power with defeating Sandino&#x27;s attack and give no civilian figures; Nicaraguan accounts report civilian deaths at Ocotal. Sources needed. <sup class="ref">[1]</sup></li></ul>
+<h2>Related events</h2><ul><li><a href='us-occupation-of-haiti.html'>U.S. occupation of Haiti</a></li><li><a href='us-occupation-dominican-republic.html'>U.S. occupation of the Dominican Republic</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.usmcu.edu/Outreach/Marine-Corps-University-Press/MCH/Marine-Corps-History-Summer-2016/The-Marine-AirGround-Task-Force-in-Nicaragua/'>The Marine Air-Ground Task Force in Nicaragua (Lt. Col. Micheal D. Russ)</a>, Marine Corps History, Marine Corps University Press. <span class='note'>Investigation or scholarship</span></li>
 <li id='s2'><a href='https://www.usni.org/magazines/naval-history-magazine/2021/august/never-known-day-peace'>&#x27;Never Known a Day of Peace&#x27; (Mark R. Folse, Naval History, August 2021)</a>, U.S. Naval Institute. <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-16</b> Created (US massacres and conquests batch 1)</li><li><b>2026-12-17</b> Checked s1 (Marine Corps University) and s2 (Naval History). Hatfield quote, 1927 landing, Guard and Jan 2, 1933 exit confirmed; cut claims neither source contains. Needs Tier 1 and a source on harm.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -197,13 +218,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

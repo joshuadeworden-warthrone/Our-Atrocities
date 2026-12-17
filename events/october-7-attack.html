@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,8 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>October 7 attack on southern Israel</h1>
 <p class='meta'>October 7, 2023 · Southern Israel near Gaza (marker at Kibbutz Be&#x27;eri)<br>Responsible: Hamas (Izz al-Din al-Qassam Brigades, with at least four other Palestinian armed groups)<br>Type: Massacre, War crime · Evidence: established · Killed: 1,195 to 1,200</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: U.S. witness, relief or response.</b> Americans were among those killed and taken hostage. The United States then sent military support to Israel.</p>
 <p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>On October 7, 2023, fighters led by Hamas&#x27;s armed wing broke through the Gaza perimeter fence and attacked Israeli army posts, kibbutzim, towns and the Nova music festival. They killed about 1,200 people, most of them civilians, and took 251 people to Gaza as hostages.</p>
 <h2>Who was affected</h2><p>Israeli civilians, including children and older people, foreign workers, and soldiers and police. HRW, using AFP data, counts 815 civilians among 1,195 killed. 251 civilians and security personnel were taken hostage; the last 20 living hostages were released in October 2025.</p>
@@ -170,6 +189,7 @@
 <p><b>Did Hamas target civilians and commit sexual violence?</b></p><ul><li>Hamas told HRW its forces were instructed not to target civilians and to follow international law. HRW found evidence to the contrary in many cases. <sup class="ref">[2]</sup></li><li>Hamas denies the sexual violence allegations; the UN team found reasonable grounds to believe they occurred. <sup class="ref">[3]</sup></li></ul>
 <p><b>Did Israeli forces kill some Israelis that day?</b></p><ul><li>The UN Commission of Inquiry reported that Israeli forces applied the &#x27;Hannibal Directive&#x27; in several locations and killed at least 14 Israeli civilians. <sup class="ref">[1]</sup></li></ul>
 <p><b>Did Israel&#x27;s leaders let the attack happen on purpose?</b></p><ul><li>Israel&#x27;s own inquiries, the Shin Bet and press investigations document ignored warnings and a policy of containing Hamas, including allowing Qatari cash into Gaza. These show failure and a deliberate strategy of managing Hamas, but no record shows that anyone chose to let the attack happen. The claim that it was deliberately allowed is unproven. <sup class="ref">[6]</sup></li><li>Prime Minister Netanyahu&#x27;s office blamed the security services, saying the Shin Bet chief &#x27;did not see fit to wake the Prime Minister&#x27;, and he has resisted a state commission of inquiry. <sup class="ref">[7]</sup></li></ul>
+<h2>Related events</h2><ul><li><a href='gaza-genocide-allegation.html'>Gaza war: genocide findings and war crimes</a></li><li><a href='second-intifada-suicide-bombings.html'>Suicide bombings against Israeli civilians</a></li><li><a href='gaza-blockade.html'>Blockade of Gaza</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://news.un.org/en/story/2024/06/1150946'>UN Commission of Inquiry finds war crimes by Israel and Palestinian armed groups (12 June 2024)</a>, UN News. <span class='note'>Primary record</span></li>
 <li id='s2'><a href='https://www.hrw.org/news/2024/07/17/october-7-crimes-against-humanity-war-crimes-hamas-led-groups'>October 7 Crimes Against Humanity, War Crimes by Hamas-led Groups (17 July 2024)</a>, Human Rights Watch. <span class='note'>Investigation or scholarship</span></li>
@@ -182,6 +202,7 @@
 <li id='s9'><a href='https://www.pbs.org/newshour/world/israels-army-admits-failures-on-oct-7-and-says-it-underestimated-hamas-capabilities'>Israel&#x27;s army admits failures on Oct. 7 and says it underestimated Hamas capabilities (27 February 2025)</a>, PBS NewsHour / AP. <span class='note'>Investigation or scholarship</span></li>
 <li id='s10'><a href='https://www.axios.com/2025/10/13/israel-gaza-peace-deal-hostages-freed-hamas'>All 20 surviving hostages freed by Hamas under Gaza peace deal (13 October 2025)</a>, Axios. <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-17</b> Created from Gaza research</li><li><b>2026-12-17</b> Added documented intelligence failures and the &#x27;allowed to happen&#x27; question</li><li><b>2026-12-17</b> All eight sources re-checked claim by claim; analyst warning reworded to match the report; army inquiry and hostage release now sourced. Two items remain.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -207,13 +228,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

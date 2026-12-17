@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,7 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Gulf of Tonkin: the second attack that did not happen</h1>
 <p class='meta'>August 2 to 7, 1964 · Gulf of Tonkin, off North Vietnam<br>Responsible: United States (Johnson administration; U.S. Navy; National Security Agency)<br>Type: Covert program, Covert intervention · Evidence: established · Killed: Not estimated</p>
+<p><b>U.S. relationship: Perpetrated by the U.S..</b> The United States is listed as responsible: Johnson administration; U.S. Navy; National Security Agency.</p>
 <h2>What happened</h2><p>On August 2, 1964, North Vietnamese torpedo boats attacked the destroyer USS Maddox, which was on an intelligence patrol near the coast while U.S.-backed South Vietnamese commando raids were under way. On the night of August 4, the Maddox and USS Turner Joy reported a second attack. President Johnson ordered airstrikes and asked Congress for broad war powers. Congress passed the Gulf of Tonkin Resolution on August 7; only two senators, Wayne Morse and Ernest Gruening, voted against it. Later evidence shows the August 4 attack did not happen.</p>
 <h2>Who was affected</h2><p>The resolution became the legal basis for the expansion of the Vietnam War (see the Vietnam War entry for casualty figures).</p>
 <h2>What the records show</h2><p>In 2005 the NSA declassified a study by its historian Robert Hanyok concluding that no attack took place on August 4 and that only signals intelligence supporting an attack was given to officials, while nearly 90 percent of the relevant intercepts were left out. Within hours, the Maddox&#x27;s commander had cabled that the &#x27;entire action leaves many doubts.&#x27;</p>
@@ -171,11 +189,13 @@
 <h2>How it came to light</h2><ol><li><b>2005-11-30</b> NSA releases Hanyok&#x27;s study and the 1964 intercepts <sup class="ref">[1]</sup></li></ol>
 <h2>Key dates</h2><ol><li><b>1964-07-31</b> South Vietnamese commandos, under a U.S.-run program, raid North Vietnamese islands. <sup class="ref">[1]</sup></li><li><b>1964-08-02</b> North Vietnamese boats attack USS Maddox; the attack is real and one U.S. plane fires on the boats. <sup class="ref">[1]</sup></li><li><b>1964-08-04</b> Maddox and Turner Joy report a second attack in bad weather at night. It did not happen. <sup class="ref">[1]</sup></li><li><b>1964-08-04</b> The Maddox&#x27;s commander cables doubts; President Johnson orders airstrikes and addresses the nation. <sup class="ref">[2]</sup></li><li><b>1964-08-07</b> Congress passes the Gulf of Tonkin Resolution, 416-0 and 88-2. <sup class="ref">[2]</sup></li><li><b>1965-03</b> U.S. combat troops land in Vietnam. <sup class="ref">[2]</sup></li><li><b>2005-11-30</b> NSA declassifies its own history concluding no attack occurred on August 4. <sup class="ref">[1]</sup></li></ol>
 <h2>Questions to consider</h2><ul><li>Congress voted for war powers within three days. What questions would you have wanted answered first?</li><li>The evidence was selected, not invented. Is leaving out inconvenient facts a form of lying?</li></ul>
+<h2>Related events</h2><ul><li><a href='vietnam-war.html'>Vietnam War (with the bombing of Laos)</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://media.defense.gov/2021/Jun/29/2002751691/-1/-1/0/SKUNKS.PDF'>Skunks, Bogies, Silent Hounds, and the Flying Fish: The Gulf of Tonkin Mystery, 2-4 August 1964 (Robert J. Hanyok, declassified 2005)</a>, National Security Agency (hosted by Department of Defense). <span class='note'>Primary record</span></li>
 <li id='s2'><a href='https://nsarchive.gwu.edu/NSAEBB/NSAEBB132/press20051201.htm'>Gulf of Tonkin Intelligence Skewed According to Official History and Intercepts (2005)</a>, National Security Archive, George Washington University. <span class='note'>Investigation or scholarship</span></li>
 <li id='s3'><a href='https://www.archives.gov/milestone-documents/tonkin-gulf-resolution'>Tonkin Gulf Resolution (1964)</a>, National Archives. <span class='note'>Primary record</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-16</b> Created for the covert programs and theories section</li><li><b>2026-12-17</b> Verified: NSA history and National Archives checked; vote tallies reduced to what the source states; critics&#x27; position matched to the cited source; casualty figures pointed to the Vietnam War entry.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -201,13 +221,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

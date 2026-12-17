@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,9 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Darfur genocide</h1>
 <p class='meta'>2003 to 2005 (violence continued after) · Darfur region, Sudan<br>Responsible: Sudan (Government of Sudan armed forces and the Janjaweed militias it armed)<br>Type: Genocide, Massacre, Forced removal and internment · Evidence: well-documented · Killed: 200,000 to 300,000</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: U.S. witness, relief or response.</b> In September 2004 Secretary of State Colin Powell told the Senate that genocide had been committed in Darfur. In 2005 the US did not veto the UN Security Council referral of Darfur to the International Criminal Court.</p>
+<p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>After rebels attacked Sudanese government military posts in February 2003, Sudan&#x27;s government forces and allied Janjaweed militias killed civilians and destroyed villages across Darfur. By 2008 the UN said more than 2.7 million people had been driven from their homes.</p>
 <h2>Who was affected</h2><p>Fur, Masalit and Zaghawa civilians. The UN estimated in 2008 that as many as 300,000 people had died since early 2003, including from disease and malnutrition.</p>
 <h2>What the records show</h2><p>On September 9, 2004, US Secretary of State Colin Powell told the Senate Foreign Relations Committee that genocide had been committed in Darfur and that the Government of Sudan and the Janjaweed bore responsibility. In February 2005 a UN Commission of Inquiry concluded that the government had not pursued a policy of genocide but that crimes against humanity and war crimes had been committed. On July 12, 2010, the International Criminal Court found reasonable grounds to believe President Omar al-Bashir responsible for three counts of genocide.</p>
@@ -173,6 +193,7 @@
 <li id='s4'><a href='https://news.un.org/en/story/2010/07/344502'>Darfur: ICC charges Sudanese President with genocide (12 July 2010)</a>, UN News. <span class='note'>Primary record</span></li>
 <li id='s5'><a href='https://news.un.org/en/story/2005/02/127392'>UN commission finds Sudanese Government responsible for crimes in Darfur (1 February 2005)</a>, UN News. <span class='note'>Primary record</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-16</b> Created from the largest-genocides research list</li><li><b>2026-12-17</b> Verified: opened s2, s3 and two new UN News sources (s4 warrant, s5 2005 Commission of Inquiry). Fixed: displacement now UN&#x27;s 2.7 million (2008); &#x27;burned&#x27; to &#x27;destroyed&#x27; villages as the sources say; Commission finding now sourced. ICC page (s1) unreachable here.</li><li><b>2026-12-17</b> Back to review after merging main: text added on main (see review notes) is not yet sourced.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -198,13 +219,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

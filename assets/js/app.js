@@ -8,7 +8,7 @@
     ['war-crime', 'War crime', '#e0a458'],
     ['torture-detention', 'Torture and detention abuse', '#c45bd6'],
     ['forced-removal', 'Forced removal and internment', '#4f9dde'],
-    ['enslavement-forced-labor', 'Enslavement and forced labor', '#9b6b43'],
+    ['enslavement-forced-labor', 'Enslavement and forced labor', '#b9c0cc'],
     ['repression', 'Repression', '#7bc47f'],
     ['famine', 'Famine', '#c9a227'],
     ['covert-intervention', 'Covert intervention', '#8a8fa3'],
@@ -68,13 +68,27 @@
   var learning = {}, media = {}, people = [];
   var placeFeatures = null, places = { aliases: {}, states: {}, countries: {} };
   var yearMin = 1500, yearMax = new Date().getFullYear();
-  // The timeline opens on the modern era. Older events (such as the Mongol conquests) appear when the
+  // "?view=text" shows the story as a plain reading page without the globe (the old
+  // "Permanent page" link opened the same globe view, so it looked like a refresh).
+  var TEXT_VIEW = /[?&]view=text\b/.test(location.search);
+  if (TEXT_VIEW) document.documentElement.classList.add('text-view');
+  // The timeline opens on 1900 to today (Joshua, Dec 17). Older events (such as the Mongol conquests) appear when the
   // reader drags the timeline back, searches for them, or opens one directly.
-  var DEFAULT_FROM = 1492;
+  var DEFAULT_FROM = 1900;
 
   function defaultState() {
-    return { q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
+    return { q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
   }
+
+  // How the United States relates to each event (Joshua, Dec 17: make the US-first lens explicit).
+  var US_ROLES = [
+    ['perpetrated', 'Perpetrated by the U.S.', 'The United States (or colonial powers on what is now U.S. soil) carried it out.'],
+    ['backed', 'U.S.-backed or complicit', 'The United States supported those responsible: coups, funding, arms, training or diplomatic cover.'],
+    ['response', 'U.S. witness, relief or response', 'The United States witnessed, reported, sent relief, responded or formally recognized it.'],
+    ['none', 'Little or no U.S. role', 'Our sources show little or no direct U.S. role.']
+  ];
+  var US_ROLE = {}; US_ROLES.forEach(function (r) { US_ROLE[r[0]] = r; });
+  function usRole(e) { return e.us_role && US_ROLE[e.us_role.bucket] ? e.us_role.bucket : ''; }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -124,6 +138,7 @@
     s.person = p.get('person') || '';
     s.color = p.get('color') === 'party' ? 'party' : 'type';
     s.usstate = p.get('state') || '';
+    s.usrole = US_ROLE[p.get('us')] ? p.get('us') : '';
     s.section = SECTIONS[p.get('section')] ? p.get('section') : '';
     s.covert = s.section === 'covert';
     return s;
@@ -143,6 +158,7 @@
     if (state.person) p.set('person', state.person);
     if (state.color === 'party') p.set('color', 'party');
     if (state.usstate) p.set('state', state.usstate);
+    if (state.usrole) p.set('us', state.usrole);
     if (state.section) p.set('section', state.section);
     var h = p.toString();
     history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
@@ -172,6 +188,7 @@
   }
   function filterRest(e) {
     if (state.usstate && e._state !== state.usstate) return false;
+    if (state.usrole && usRole(e) !== state.usrole) return false;
     if (state.q) {
       var hay = [e.title, e.location && e.location.name, e.location && e.location.country,
         (e.responsible || []).map(function (r) { return r.party + ' ' + (r.unit || ''); }).join(' ')].join(' ').toLowerCase();
@@ -197,6 +214,7 @@
     if (state.party) n++;
     if (state.country) n++;
     if (state.usstate) n++;
+    if (state.usrole) n++;
     if (state.killed) n++;
     if (state.evidence.length) n++;
     return n;
@@ -243,6 +261,8 @@
     $('f-killed-field').hidden = good;
     if (good) state.killed = 0;
     $('f-state-field').hidden = !Object.keys(ss).length;
+    $('f-usrole-field').hidden = good || !pool.some(usRole);
+    if ($('f-usrole-field').hidden) state.usrole = '';
     var cfg = SECTIONS[state.section] || FACTS_CFG;
     $('filters-title').textContent = 'Filter: ' + cfg.eyebrow;
   }
@@ -260,6 +280,7 @@
     $('f-killed').value = String(state.killed);
     $('f-color').value = state.color;
     $('f-state').value = state.usstate;
+    $('f-usrole').value = state.usrole;
     document.body.classList.toggle('covert-mode', state.covert);
     document.body.classList.toggle('good-mode', state.section === 'good');
     document.body.classList.toggle('now-mode', state.section === 'now');
@@ -294,6 +315,7 @@
     $('f-party').addEventListener('change', function () { state.party = this.value; update(); });
     $('f-country').addEventListener('change', function () { state.country = this.value; update(); });
     $('f-state').addEventListener('change', function () { state.usstate = this.value; update(); });
+    $('f-usrole').addEventListener('change', function () { state.usrole = this.value; update(); });
     if (events.some(isGood)) $('toggle-good').hidden = false;
     if (events.some(isNow)) $('toggle-now').hidden = false;
     Array.prototype.forEach.call(document.querySelectorAll('.section-btn'), function (b) {
@@ -431,7 +453,7 @@
     controls.autoRotate = !(P.reducedMotion && P.reducedMotion());
     document.addEventListener('oa-prefs', function () { if (P.reducedMotion && P.reducedMotion()) { controls.autoRotate = false; globe.ringsData([]); } else scheduleCrowding(); });
     controls.autoRotateSpeed = 0.35;
-    globe.pointOfView({ lat: 30, lng: -60, altitude: 2.4 });
+    globe.pointOfView({ lat: 39, lng: -98, altitude: 2.3 }); // open over the United States
     var stop = function () { controls.autoRotate = false; };
     $('globe').addEventListener('pointerdown', stop);
     $('globe').addEventListener('wheel', stop, { passive: true });
@@ -447,7 +469,7 @@
       var g = groups[k]; if (g.length < 2) return;
       g.forEach(function (e, i) {
         if (i === 0) return;
-        var a = i * 2.39996, r = 0.55 * Math.sqrt(i);
+        var a = i * 2.39996, r = 0.75 * Math.sqrt(i);
         e._lat = e.location.lat + r * Math.sin(a);
         e._lng = e.location.lng + r * Math.cos(a) / Math.max(0.3, Math.cos(e.location.lat * Math.PI / 180));
       });
@@ -509,7 +531,7 @@
         var dy = plat(o) - la, dx = (((plng(o) - lo) + 540) % 360 - 180) * k;
         if (dx * dx + dy * dy < r * r) n++;
       });
-      var f = Math.max(0.38, Math.min(1, 1 / Math.sqrt(1 + n * 0.45)));
+      var f = Math.max(0.26, Math.min(1, 1 / Math.sqrt(1 + n * 0.7)));
       // Sub-events (with a parent) only appear once you zoom in, unless one is open.
       if (e.parent && alt > 1.1 && state.event !== e.id && !(tour.active && tourEventId === e.id)) f = 0.001;
       crowdFactor[e.id] = f;
@@ -544,6 +566,16 @@
   function sourceRef(e, sid) {
     var i = (e.sources || []).findIndex(function (s) { return s.id === sid; });
     return i === -1 ? '' : ' <a href="#src-' + esc(e.id) + '-' + esc(sid) + '" class="ref">[' + (i + 1) + ']</a>';
+  }
+  // Turn inline markers like [s3] in a sentence into numbered links to the source list.
+  function cited(e, text) {
+    return esc(text).replace(/\s*\[(s\d+)\]/g, function (m, sid) { return sourceRef(e, sid); });
+  }
+  function usRoleHtml(e) {
+    var b = usRole(e); if (!b) return '';
+    var r = e.us_role, ids = r.source_ids || [];
+    return '<div class="us-role"><span class="tag us-' + b + '">' + esc(US_ROLE[b][1]) + '</span>' +
+      (r.text ? '<p><b>The U.S. role.</b> ' + cited(e, r.text) + ids.map(function (id) { return sourceRef(e, id); }).join('') + '</p>' : '') + '</div>';
   }
   function amountText(a) {
     if (a == null) return '';
@@ -600,15 +632,17 @@
     else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
     if (e.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
 
+    h += usRoleHtml(e);
     h += nowHtml(e);
     ['what_happened', 'who_was_affected', 'what_the_records_show'].forEach(function (k) {
-      if (s[k]) h += '<h3>' + title(k) + '</h3><p>' + esc(s[k]) + '</p>';
+      if (s[k]) h += '<h3>' + title(k) + '</h3><p>' + cited(e, s[k]) + '</p>';
     });
-    var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote; });
+    var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote || q.summary; });
     if (said.length) {
       h += '<h3>' + title('what_those_responsible_said') + '</h3>';
       said.forEach(function (q) {
-        h += '<blockquote>“' + esc(q.quote) + '”<cite>' + esc(q.speaker) + (q.date ? ', ' + esc(q.date) : '') + sourceRef(e, q.source_id) + '</cite></blockquote>';
+        var cite = '<cite>' + esc(q.speaker) + (q.date ? ', ' + esc(q.date) : '') + sourceRef(e, q.source_id) + '</cite>';
+        h += q.quote ? '<blockquote>“' + esc(q.quote) + '”' + cite + '</blockquote>' : '<blockquote class="summary">' + cited(e, q.summary) + cite + '</blockquote>';
       });
     }
     var disp = (s.what_is_disputed || []).filter(function (d) { return d.question; });
@@ -616,7 +650,7 @@
       h += '<h3>' + title('what_is_disputed') + '</h3>';
       disp.forEach(function (d) {
         h += '<p><b>' + esc(d.question) + '</b></p><ul>' + (d.positions || []).map(function (p) {
-          return '<li>' + esc(p.view) + sourceRef(e, p.source_id) + '</li>';
+          return '<li>' + cited(e, p.view) + sourceRef(e, p.source_id) + '</li>';
         }).join('') + '</ul>';
       });
     }
@@ -651,7 +685,7 @@
     var tl = (e.timeline || []).filter(function (t) { return t.event; });
     if (tl.length) {
       h += '<h3>Key dates</h3><ol class="key-dates">' + tl.map(function (t) {
-        return '<li><b>' + esc(t.date) + '</b> ' + esc(t.event) + sourceRef(e, t.source_id) + '</li>';
+        return '<li><b>' + esc(t.date) + '</b> ' + cited(e, t.event) + sourceRef(e, t.source_id) + '</li>';
       }).join('') + '</ol>';
     }
     var qs = (e.questions_to_consider || []).filter(Boolean);
@@ -666,14 +700,19 @@
     if (answers.length) h += '<h3>What this answered</h3>' + linkList(answers);
     var responses = events.filter(function (x) { return (x.responds_to || []).indexOf(e.id) !== -1; }).map(function (x) { return x.id; });
     if (responses.length) h += '<h3>What was done about it</h3>' + linkList(responses);
+    var rel = (e.related || []).filter(function (id) { return id !== e.id && events.some(function (x) { return x.id === id; }); });
+    if (rel.length) h += '<h3>Related events</h3>' + linkList(rel);
     h += learningHtml(e);
     h += '<h3>Check for yourself</h3><ol>' + (e.sources || []).map(function (src) {
       var arch = src.archived_url ? ' · <a href="' + esc(src.archived_url) + '" rel="noopener" target="_blank">archived copy</a>' : '';
       return '<li id="src-' + esc(e.id) + '-' + esc(src.id) + '"><a href="' + esc(src.url) + '" rel="noopener" target="_blank">' + esc(src.title) + '</a>, ' +
         esc(src.publisher) + '. <span class="notes">' + esc(TIER_NAMES[src.tier] || '') + arch + '</span></li>';
     }).join('') + '</ol>';
-    h += '<p class="notes">Last checked ' + esc(e.last_checked) + '. <a href="events/' + esc(e.id) + '.html">Permanent page</a> · ' +
-      '<a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=' + encodeURIComponent('Correction: ' + e.title) + '" rel="noopener" target="_blank">Report an error</a></p>';
+    var log = (e.changelog || []).filter(function (c) { return c.change; });
+    if (log.length) h += '<details class="changelog"><summary>Change log (' + log.length + ')</summary><ol>' + log.map(function (c) { return '<li><b>' + esc(c.date) + '</b> ' + esc(c.change) + '</li>'; }).join('') + '</ol></details>';
+    h += '<p class="notes">Last checked ' + esc(e.last_checked) + '. ' +
+      (TEXT_VIEW ? '<a href="events/' + esc(e.id) + '.html">View on the globe</a>' : '<a href="events/' + esc(e.id) + '.html?view=text" target="_blank" rel="noopener">Text-only page</a>') + ' · ' +
+      '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
     return h;
   }
   function ordered() {
@@ -804,7 +843,7 @@
     }).join('') + '</ol>';
     h += '<div class="story-nav"><button type="button" data-card="1">Share card</button></div>';
     h += '<p class="notes">' + (p.last_checked ? 'Last checked ' + esc(p.last_checked) + '. ' : '') +
-      '<a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?title=' + encodeURIComponent('Correction: ' + p.name) + '" rel="noopener" target="_blank">Report an error</a></p>';
+      '<a href="' + reportUrl(p.name, 'people/' + p.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
     return h;
   }
   function openPerson(id, opts) {
@@ -830,6 +869,10 @@
   }
 
   /* ---------- Share cards (image for social media) ---------- */
+  var REPO = 'https://github.com/joshuadeworden-warthrone/Our-Atrocities';
+  function reportUrl(title, path) {
+    return REPO + '/issues/new?template=report-error.yml&title=' + encodeURIComponent('Correction: ' + title) + '&page=' + encodeURIComponent(title + ' (' + siteBase() + path + ')');
+  }
   function siteBase() { var m = document.querySelector('meta[name="oa-site"]'); if (m && m.content) return m.content; return (document.baseURI || location.href).split('#')[0].split('?')[0].replace(/[^/]*$/, ''); }
   function sourceNames(x) {
     var seen = {}, out = [];
@@ -928,11 +971,17 @@
     panel.innerHTML = '<div class="otd-head"><b>' + esc(title) + '</b><button type="button" class="icon" data-close aria-label="Close">&times;</button></div>' +
       (items.length ? '<ol>' + items.map(function (x) {
         return '<li><button type="button" data-go="' + esc(x.e.id) + '"><span class="yr">' + x.year + (items.exact ? '' : '<small>' + esc(fmtMd(x.md)) + '</small>') + '</span><span><b>' + esc(x.e.title) + '</b><br>' + esc(x.text) + '</span></button></li>';
-      }).join('') + '</ol>' : '<p class="notes">No dated events on the map fall on this day yet. Check back tomorrow.</p>');
+      }).join('') + '</ol><button type="button" class="primary otd-share" data-share-day>Share today\'s story</button>' : '<p class="notes">No dated events on the map fall on this day yet. Check back tomorrow.</p>');
     document.body.appendChild(panel);
     b.addEventListener('click', function () { panel.hidden = !panel.hidden; });
     panel.addEventListener('click', function (ev) {
       if (ev.target.closest('[data-close]')) { panel.hidden = true; return; }
+      if (ev.target.closest('[data-share-day]')) {
+        // One post a day: a share card for today's top story, labelled with the date.
+        var x = items[0], d = eventCardData(x.e);
+        d.eyebrow = (items.exact ? 'On this day, ' + label : 'This week in history') + ' · ' + x.year;
+        openShareCard(d); return;
+      }
       var g = ev.target.closest('[data-go]'); if (g) { if (window.innerWidth <= 700) panel.hidden = true; openStory(g.getAttribute('data-go')); }
     });
   }
@@ -948,13 +997,72 @@
   }
 
   /* ---------- Timeline ---------- */
-  var BINS = 40;
-  function binOf(y) { return Math.min(BINS - 1, Math.max(0, Math.floor((y - yearMin) / ((yearMax - yearMin + 1) / BINS)))); }
+  // The slider is not linear: recent centuries get more room, so modern events are easy to pick out
+  // even though the data now reaches back to antiquity. Slider positions run 0..1000.
+  var BINS = 48, TL_MAX = 1000, playTimer = null;
+  var TL_SEGS = [[1000, 1], [1500, 1], [1800, 1.6], [1900, 1.8], [1945, 2], [2000, 2.2]];
+  var tlStops = null;
+  function buildStops() {
+    var anchors = [yearMin], weights = [];
+    TL_SEGS.forEach(function (sg) { if (sg[0] > anchors[anchors.length - 1] && sg[0] < yearMax) { anchors.push(sg[0]); weights.push(sg[1]); } });
+    anchors.push(yearMax); weights.push(2.4);
+    var total = weights.reduce(function (a, b) { return a + b; }, 0), pos = 0;
+    tlStops = [[0, anchors[0]]];
+    for (var i = 1; i < anchors.length; i++) { pos += weights[i - 1] / total * TL_MAX; tlStops.push([pos, anchors[i]]); }
+    tlStops[tlStops.length - 1][0] = TL_MAX;
+  }
+  function posToYear(p) {
+    for (var i = 1; i < tlStops.length; i++) {
+      var a = tlStops[i - 1], b = tlStops[i];
+      if (p <= b[0]) return Math.round(a[1] + (b[1] - a[1]) * (p - a[0]) / ((b[0] - a[0]) || 1));
+    }
+    return yearMax;
+  }
+  function yearToPos(y) {
+    if (y <= yearMin) return 0;
+    for (var i = 1; i < tlStops.length; i++) {
+      var a = tlStops[i - 1], b = tlStops[i];
+      if (y <= b[1]) return a[0] + (b[0] - a[0]) * (y - a[1]) / ((b[1] - a[1]) || 1);
+    }
+    return TL_MAX;
+  }
+  function fmtYear(y) { return y < 0 ? (-y) + ' BCE' : String(y); }
+  function binOf(y) { return Math.min(BINS - 1, Math.max(0, Math.floor(yearToPos(y) / TL_MAX * BINS))); }
+  function setRange(from, to) {
+    state.from = from == null || from <= yearMin ? null : from;
+    state.to = to == null || to >= yearMax ? null : to;
+    $('f-from').value = state.from != null ? state.from : '';
+    $('f-to').value = state.to != null ? state.to : '';
+    syncTimeline(); update();
+  }
+  function stopPlay() {
+    if (!playTimer) return;
+    clearInterval(playTimer); playTimer = null;
+    $('t-play').textContent = '\u25B6 Play'; $('t-play').setAttribute('aria-pressed', 'false');
+  }
+  // Move the current window through time. A full-range window is first narrowed to 25 years.
+  function stepTime(dir) {
+    var a = state.from != null ? state.from : yearMin, b = state.to != null ? state.to : yearMax;
+    if (b - a > 60) {
+      // Too wide to "move" through: narrow to a 25-year window first.
+      if (dir > 0) { a = a <= yearMin ? 1900 : a; b = a + 25; } else { b = b >= yearMax ? yearMax : b; a = b - 25; }
+      setRange(a, Math.min(b, yearMax)); return true;
+    }
+    var w = b - a, jump = Math.max(1, Math.round(w / 5)) * dir;
+    if (dir > 0 && b + jump > yearMax) jump = yearMax - b;
+    if (dir < 0 && a + jump < yearMin) jump = yearMin - a;
+    if (!jump) { stopPlay(); return false; }
+    setRange(a + jump, b + jump);
+    return true;
+  }
   function setupTimeline() {
-    [$('t-from'), $('t-to')].forEach(function (r) { r.min = yearMin; r.max = yearMax; r.step = 1; });
+    buildStops();
+    [$('t-from'), $('t-to')].forEach(function (r) { r.min = 0; r.max = TL_MAX; r.step = 1; });
     var onInput = function () {
-      var a = parseInt($('t-from').value, 10), b = parseInt($('t-to').value, 10);
-      if (a > b) { if (this === $('t-from')) { a = b; $('t-from').value = a; } else { b = a; $('t-to').value = b; } }
+      stopPlay();
+      var pa = parseInt($('t-from').value, 10), pb = parseInt($('t-to').value, 10);
+      if (pa > pb) { if (this === $('t-from')) { pa = pb; $('t-from').value = pa; } else { pb = pa; $('t-to').value = pb; } }
+      var a = posToYear(pa), b = posToYear(pb);
       state.from = a <= yearMin ? null : a;
       state.to = b >= yearMax ? null : b;
       $('f-from').value = state.from != null ? state.from : '';
@@ -963,10 +1071,31 @@
     };
     $('t-from').addEventListener('input', onInput);
     $('t-to').addEventListener('input', onInput);
+    $('t-back').addEventListener('click', function () { stopPlay(); stepTime(-1); });
+    $('t-fwd').addEventListener('click', function () { stopPlay(); stepTime(1); });
+    $('t-play').addEventListener('click', function () {
+      if (playTimer) { stopPlay(); return; }
+      if (state.to == null && state.from != null && yearMax - state.from <= 60) setRange(1900, 1925);
+      this.textContent = '\u275A\u275A Pause'; this.setAttribute('aria-pressed', 'true');
+      if (!stepTime(1)) return;
+      playTimer = setInterval(function () { if (!stepTime(1)) stopPlay(); }, 1400);
+    });
+    $('t-eras').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-from]'); if (!b) return;
+      stopPlay();
+      var f = b.getAttribute('data-from'), t = b.getAttribute('data-to');
+      setRange(f === '' ? null : parseInt(f, 10), t === '' ? null : parseInt(t, 10));
+    });
   }
   function syncTimeline() {
-    $('t-from').value = state.from != null ? state.from : yearMin;
-    $('t-to').value = state.to != null ? state.to : yearMax;
+    if (!tlStops) return;
+    $('t-from').value = state.from != null ? yearToPos(state.from) : 0;
+    $('t-to').value = state.to != null ? yearToPos(state.to) : TL_MAX;
+    var f = state.from != null ? state.from : yearMin, t = state.to != null ? state.to : yearMax;
+    Array.prototype.forEach.call(document.querySelectorAll('#t-eras button'), function (b) {
+      var bf = b.getAttribute('data-from'), bt = b.getAttribute('data-to');
+      b.classList.toggle('on', (bf === '' ? yearMin : +bf) === f && (bt === '' ? yearMax : +bt) === t);
+    });
   }
   function renderHistogram() {
     var counts = new Array(BINS).fill(0), on = new Array(BINS).fill(false);
@@ -985,8 +1114,8 @@
     $('histogram').innerHTML = counts.map(function (c, i) {
       return '<div' + (cur[i] ? ' class="cur"' : on[i] ? ' class="on"' : '') + ' style="height:' + Math.round(c / max * 100) + '%"></div>';
     }).join('');
-    $('t-from-label').textContent = state.from != null ? state.from : yearMin;
-    $('t-to-label').textContent = state.to != null ? state.to : yearMax;
+    $('t-from-label').textContent = fmtYear(state.from != null ? state.from : yearMin);
+    $('t-to-label').textContent = fmtYear(state.to != null ? state.to : yearMax);
     $('t-count').textContent = shown.length + ' of ' + pool.length + ' events';
   }
 
@@ -1595,8 +1724,12 @@
     fitSectionToEvent();
     syncControls();
     update();
+    // Nothing opens on its own: a reload of the home page drops a story left in the address bar, and the
+    // topics panel stays closed until the reader asks for it. Event pages (events/<id>.html) still open their story.
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    if (nav.type === 'reload' && !window.OA_START && (state.event || state.person)) { state.event = ''; state.person = ''; writeHash(); }
     if (state.event) openStory(state.event); else if (state.person) openPerson(state.person);
-    showTopics(!state.event && !state.person);
+    showTopics(false);
     setupOnThisDay();
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     window.addEventListener('hashchange', function () {

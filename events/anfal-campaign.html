@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,9 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Anfal campaign against the Kurds</h1>
 <p class='meta'>February to September 1988 (wider campaign 1986 to 1989) · Iraqi Kurdistan (marker in the Germian region)<br>Responsible: Iraq (Ba&#x27;ath Party Northern Bureau under Ali Hassan al-Majid; Iraqi army and Kurdish &#x27;jash&#x27; auxiliaries)<br>Type: Genocide, War crime, Forced removal and internment · Evidence: established · Killed: 50,000 to 180,000</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: U.S. witness, relief or response.</b> The United States supported Iraq during the Iran-Iraq war. After the 1988 chemical attacks on Kurds, the Senate passed a Prevention of Genocide Act to sanction Iraq, but it did not become law.</p>
+<p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>In eight stages between February 23 and September 6, 1988, Iraqi forces under Ali Hassan al-Majid attacked Kurdish rural areas declared &#x27;prohibited areas.&#x27; The army used chemical weapons and destroyed some 2,000 villages between 1987 and 1989. Men and teenage boys were routinely killed en masse, and many thousands of women and children also died.</p>
 <h2>Who was affected</h2><p>Rural Kurdish civilians in northern Iraq. Assyrian and Chaldean Christians in the zones were treated even more severely, Human Rights Watch found, and Turkmen were not spared. HRW&#x27;s most conservative estimate is 50,000 dead.</p>
 <h2>What the records show</h2><p>Human Rights Watch&#x27;s 1993 report &#x27;Genocide in Iraq&#x27;, based on several tons of captured Iraqi government documents, concluded the regime committed genocide. Audio recordings of al-Majid&#x27;s meetings, recovered in 1991, document his own words. On June 24, 2007, an Iraqi court sentenced al-Majid to death for crimes including genocide.</p>
@@ -174,6 +194,7 @@
 <li id='s3'><a href='https://www.aljazeera.com/news/2007/6/24/chemical-ali-sentenced-to-death'>&#x27;Chemical Ali&#x27; sentenced to death (24 June 2007)</a>, Al Jazeera. <span class='note'>Investigation or scholarship</span></li>
 <li id='s4'><a href='https://www.rferl.org/amp/1077300.html'>Iraqi Court Sentences &#x27;Chemical Ali&#x27; To Death (June 24, 2007)</a>, Radio Free Europe/Radio Liberty. <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-16</b> Created from the largest-genocides research list</li><li><b>2026-12-17</b> Verified: opened all sources plus RFE/RL on the verdict. Fixed: &#x27;thousands of villages&#x27; to HRW&#x27;s &#x27;some 2,000&#x27;; women and children also killed, not only held; Assyrians/Turkmen wording per HRW; 182,000 replaced by prosecutors&#x27; 180,000; al-Majid&#x27;s &#x27;I did not make a mistake&#x27; was said during the trial, not at sentencing; 1987/1988 date caveat added.</li><li><b>2026-12-17</b> Back to review after merging main: text added on main (see review notes) is not yet sourced.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -199,13 +220,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

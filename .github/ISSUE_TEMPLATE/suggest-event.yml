@@ -1,0 +1,37 @@
+name: Suggest an event
+description: Tell us about an event, a person's story, or a government action that helped people.
+title: "Suggestion: "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Every suggestion is checked against the [evidence standard](https://github.com/joshuadeworden-warthrone/Our-Atrocities/blob/main/docs/evidence-standard.md) before it goes on the map. Sources matter most: court records, government archives, official inquiries, scholars and established news outlets. Please don't share private details about living people.
+  - type: dropdown
+    id: section
+    attributes:
+      label: Which part of the site?
+      options: ["Facts & Atrocities", "Covert & Theories", "The Good", "Now (current events)", "A personal story", "Not sure"]
+    validations: { required: true }
+  - type: input
+    id: what
+    attributes: { label: What happened?, description: "A short name, for example: Ludlow Massacre, 1914" }
+    validations: { required: true }
+  - type: input
+    id: where-when
+    attributes: { label: Where and when?, placeholder: "Ludlow, Colorado, April 20, 1914" }
+  - type: textarea
+    id: summary
+    attributes: { label: In a few sentences, description: Who was involved and what the records say. }
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: One link per line. Primary records first if you have them.
+      placeholder: |
+        https://...
+        https://...
+    validations: { required: true }
+  - type: input
+    id: who
+    attributes: { label: Your role (optional), placeholder: "Teacher, student, researcher, family member..." }

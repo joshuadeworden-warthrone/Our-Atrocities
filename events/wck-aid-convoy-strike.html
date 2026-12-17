@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,9 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Strike on World Central Kitchen aid convoy</h1>
 <p class='meta'>April 1, 2024 · Coastal road, Deir al-Balah<br>Responsible: Israel (Israel Defense Forces drone strikes)<br>Type: War crime · Evidence: established · Killed: 7</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: U.S.-backed or complicit.</b> The United States is Israel&#x27;s largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war.</p>
+<p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>Israeli drones struck three vehicles of a World Central Kitchen convoy in succession as it left a warehouse in Deir al-Balah after delivering food, killing all seven aid workers. WCK says the team was traveling in a deconflicted zone and had coordinated its movements with the Israeli military.</p>
 <h2>Who was affected</h2><p>Seven World Central Kitchen workers: three British citizens, a Polish citizen, an Australian, a Canadian-American dual citizen, and their Palestinian driver.</p>
 <h2>What the records show</h2><p>The Israeli military&#x27;s own investigation found the forces misidentified the vehicles as carrying Hamas operatives and that the strikes violated orders and standard operating procedures. It removed a major and a reserve colonel from their posts and formally reprimanded three more senior officers.</p>
@@ -167,11 +187,13 @@
 <blockquote>“The incident should not have occurred.”<br><span class='note'>Israel Defense Forces, on its investigation (as reported by CBS News), 2024-04-05 <sup class="ref">[1]</sup></span></blockquote>
 <h2>What is disputed</h2>
 <p><b>Was it a mistake or a war crime?</b></p><ul><li>The IDF says it was a mistaken identification and disciplined officers. <sup class="ref">[2]</sup></li><li>World Central Kitchen rejected an internal inquiry alone and demanded an independent commission to investigate the killings. <sup class="ref">[1]</sup></li></ul>
+<h2>Related events</h2><ul><li><a href='gaza-genocide-allegation.html'>Gaza war: genocide findings and war crimes</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.cbsnews.com/news/israel-gaza-world-central-kitchen-idf-fires-officers-investigation-blames-mistaken-id/'>Israeli military fires 2 officers as probe blames World Central Kitchen deaths on &#x27;mistaken identification&#x27;</a>, CBS News. <span class='note'>Investigation or scholarship</span></li>
 <li id='s2'><a href='https://www.idf.il/190614'>Conclusions of the investigation into the incident in which WCK employees were killed (5 April 2024)</a>, Israel Defense Forces. <span class='note'>Primary record</span></li>
 <li id='s3'><a href='https://wck.org/news/gaza-team-update'>7 WCK team members killed in Gaza (2 April 2024)</a>, World Central Kitchen. <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-17</b> Created from Gaza research</li><li><b>2026-12-17</b> Verified: Added the IDF&#x27;s own findings (Tier 1) and WCK&#x27;s statement; coordination claim now attributed to WCK.</li><li><b>2026-12-17</b> Back to review after merging main: text added on main (see review notes) is not yet sourced.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -197,13 +219,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

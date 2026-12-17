@@ -1,0 +1,22 @@
+name: Report an error
+description: Something on the site is wrong, missing, out of date, or badly sourced.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: page
+    attributes: { label: Which event or story?, description: The title or the link to its page. }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options: ["A fact is wrong", "A number is wrong", "A quote is wrong or misattributed", "A source link is broken", "A source doesn't say what we claim", "Something important is missing", "It's out of date", "Other"]
+    validations: { required: true }
+  - type: textarea
+    id: detail
+    attributes: { label: What should it say instead?, description: Quote the part that's wrong if you can. }
+    validations: { required: true }
+  - type: textarea
+    id: sources
+    attributes: { label: Sources that show the correction, description: One link per line. }

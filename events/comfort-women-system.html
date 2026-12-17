@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,9 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Japanese military &#x27;comfort women&#x27; system</h1>
 <p class='meta'>1930s to 1945 · Comfort stations across occupied Asia (marker at Seoul, Korea)<br>Responsible: Japan (Imperial Japanese Army and Navy, with private recruiters working for the military)<br>Type: Enslavement and forced labor, War crime · Evidence: established · Killed: Not estimated</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: U.S. witness, relief or response.</b> In 2007 the US House passed H.Res. 121 calling on Japan to formally acknowledge and apologize for the system.</p>
+<p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>Between 1932 and 1945 the Japanese military set up and ran &#x27;comfort stations&#x27; near its troops across occupied Asia, where women and girls were held and forced into sexual service for soldiers. Many were deceived with promises of jobs, and in China, the Philippines and Indonesia the military kidnapped local women. Women came from Korea, China, Taiwan, the Philippines, Indonesia, Japan and elsewhere.</p>
 <h2>Who was affected</h2><p>Women and girls across Asia and the Pacific, mostly Korean, Chinese, Taiwanese, Filipina, Indonesian and Japanese. Experts&#x27; estimates run from tens of thousands to hundreds of thousands.</p>
 <h2>What the records show</h2><p>In 1993, after a government study, Chief Cabinet Secretary Yohei Kono stated that &#x27;The then Japanese military was, directly or indirectly, involved in the establishment and management of the comfort stations&#x27; and that women were &#x27;in many cases ... recruited against their own will, through coaxing, coercion, etc.&#x27; A 1996 report to the UN Commission on Human Rights by Special Rapporteur Radhika Coomaraswamy concluded that the practice &#x27;should be considered a clear case of sexual slavery&#x27; and urged Japan to accept legal responsibility.</p>
@@ -169,11 +189,13 @@
 <h2>What is disputed</h2>
 <p><b>Was it a system of sexual slavery, and does Japan owe legal compensation?</b></p><ul><li>The 1996 UN Special Rapporteur report calls it sexual slavery and says Japan should accept legal responsibility and pay compensation. <sup class="ref">[2]</sup></li><li>Japan&#x27;s government apologized in 1993 and set up the Asian Women&#x27;s Fund in 1995; some victims accepted its atonement money while others refused it, and some Japanese nationalists, including members of parliament, reject any wrongdoing. <sup class="ref">[3]</sup></li></ul>
 <p><b>How many women were held?</b></p><ul><li>There are no official figures, so estimates are built from troop numbers and other assumptions and range widely. <sup class="ref">[3]</sup></li></ul>
+<h2>Related events</h2><ul><li><a href='japan-war-crimes-asia.html'>Japanese war crimes in Asia and the Pacific, 1937–1945</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.mofa.go.jp/files/100002846.pdf'>Details of Exchanges Between Japan and the Republic of Korea Regarding the Comfort Women Issue (2014), including the text of the Kono Statement of Aug 4, 1993</a>, Ministry of Foreign Affairs of Japan. <span class='note'>Primary record</span></li>
 <li id='s2'><a href='https://hrlibrary.umn.edu/commission/country52/53-add1.htm'>Report on the mission to the DPRK, the Republic of Korea and Japan on the issue of military sexual slavery in wartime (E/CN.4/1996/53/Add.1)</a>, UN Commission on Human Rights, Special Rapporteur Radhika Coomaraswamy. <span class='note'>Primary record</span></li>
 <li id='s3'><a href='https://apjjf.org/asia-pacific-journal-feature/4829/article'>Fact Sheet on Japanese Military &#x27;Comfort Women&#x27; (2015)</a>, The Asia-Pacific Journal: Japan Focus. <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-17</b> Created (major world atrocities research batch)</li><li><b>2026-12-17</b> Verified: opened all 3 sources; Kono quotes, 1993 date and UN &#x27;clear case of sexual slavery&#x27; confirmed. Fixed: 1932 start date and recruitment methods per the fact sheet; Asian Women&#x27;s Fund wording (&#x27;atonement money&#x27;); 200,000 marked as victims&#x27; figure.</li><li><b>2026-12-17</b> Back to review after merging main: text added on main (see review notes) is not yet sourced.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -199,13 +221,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

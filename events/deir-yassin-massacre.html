@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,16 +177,20 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Deir Yassin massacre</h1>
 <p class='meta'>April 9, 1948 · Deir Yassin (now Givat Shaul, Jerusalem)<br>Responsible: Irgun and Lehi (Zionist militias (Lehi was also called the Stern Gang), in an operation coordinated with the Haganah)<br>Type: Massacre, Forced removal and internment · Evidence: established · Killed: 100 to 250</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: Little or no U.S. role.</b> The sources gathered for this entry record little or no direct US role.</p>
 <p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>Irgun and Lehi (the &#x27;Stern Gang&#x27;) fighters attacked the Palestinian village of Deir Yassin west of Jerusalem and killed many of its residents, including women, children and older people, five weeks before Israel declared independence.</p>
 <h2>Who was affected</h2><p>Palestinian villagers of Deir Yassin. Estimates of the dead range from about 100 to 250; later counts put it at at least 107.</p>
 <h2>What the records show</h2><p>A Red Cross representative who entered on April 11 reported about 150 bodies in one cave and about 50 elsewhere. Israeli historian Benny Morris, working from Israeli archives, documents looting, burning of bodies and reports of mutilation and rape, and writes that the massacre was followed by mass flight of Arabs from their towns and villages.</p>
 <h2>What is disputed</h2>
 <p><b>How many were killed?</b></p><ul><li>A 1948 British delegation report to the UN referred to &#x27;some 250&#x27; killed; later counts put it at at least 107, and estimates range from 100 to 250. <sup class="ref">[1]</sup></li></ul>
+<h2>Related events</h2><ul><li><a href='gaza-genocide-allegation.html'>Gaza war: genocide findings and war crimes</a></li><li><a href='nakba-1948.html'>The Nakba: Palestinian expulsion and flight</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.aljazeera.com/news/2023/4/9/the-deir-yassin-massacre-why-it-still-matters-75-years-later'>The Deir Yassin massacre: Why it still matters 75 years later (9 April 2023)</a>, Al Jazeera. <span class='note'>Investigation or scholarship</span></li>
 <li id='s2'><a href='https://www.cambridge.org/core/books/birth-of-the-palestinian-refugee-problem-revisited/8AE72A6813CEA7DDDE8F9386313F0D97'>The Birth of the Palestinian Refugee Problem Revisited (Benny Morris, 2004)</a>, Cambridge University Press. <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-17</b> Created as historical context for the Gaza war</li><li><b>2026-12-17</b> Al Jazeera source re-checked; dispute wording matched to it. Morris claims still need page citations.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -195,13 +216,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

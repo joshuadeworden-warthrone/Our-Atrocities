@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,8 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Genocide against the Tutsi in Rwanda</h1>
 <p class='meta'>April 7 to mid-July 1994 · Rwanda (marker at the Kigali Genocide Memorial)<br>Responsible: Rwanda (Interim government, Rwandan Armed Forces, Interahamwe and Impuzamugambi militias, local officials)<br>Type: Genocide, Massacre · Evidence: established · Killed: 500,000 to 800,000</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: U.S. witness, relief or response.</b> The United States did not intervene and avoided the word genocide while the killing went on. In Kigali in 1998, President Clinton said the international community, including the US, did not act quickly enough.</p>
 <p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>After President Juvénal Habyarimana&#x27;s plane was shot down, Hutu extremist leaders in the army, government and militias began organized killings of Tutsi and of Hutu who opposed them on April 6, 1994. Radio, including RTLM, which the interim prime minister called &#x27;an indispensable weapon in the fight against the enemy,&#x27; drove the killing across the country for 13 weeks, until the Rwandan Patriotic Front took control in July.</p>
 <h2>Who was affected</h2><p>Tutsi civilians were the main target; Human Rights Watch says the dead were three quarters of Rwanda&#x27;s Tutsi population. Moderate Hutu were also killed. The UN tribunal found rape and sexual violence were used as acts of genocide.</p>
@@ -170,10 +189,11 @@
 <p><b>How many were killed?</b></p><ul><li>Human Rights Watch&#x27;s detailed study estimates at least 500,000. <sup class="ref">[4]</sup></li><li>UN officials spoke of up to 800,000 killed. <sup class="ref">[4]</sup></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://unictr.irmct.org/en/news/historic-judgement-finds-akayesu-guilty-genocide'>Historic judgement finds Akayesu guilty of genocide (2 September 1998)</a>, UN International Criminal Tribunal for Rwanda. <span class='note'>Primary record</span></li>
-<li id='s2'><a href='https://static.un.org/en/preventgenocide/rwanda/pdf/AKAYESU - JUDGEMENT.pdf'>The Prosecutor v. Jean-Paul Akayesu, Judgement</a>, UN International Criminal Tribunal for Rwanda. <span class='note'>Primary record</span></li>
+<li id='s2'><a href='https://static.un.org/en/preventgenocide/rwanda/pdf/AKAYESU%20-%20JUDGEMENT.pdf'>The Prosecutor v. Jean-Paul Akayesu, Judgement</a>, UN International Criminal Tribunal for Rwanda. <span class='note'>Primary record</span></li>
 <li id='s3'><a href='https://unictr.irmct.org/en/news/ex-rwandan-prime-minister-jean-kambanda-pleads-guilty-genocide'>Ex-Rwandan Prime Minister Jean Kambanda pleads guilty to genocide</a>, UN International Criminal Tribunal for Rwanda. <span class='note'>Primary record</span></li>
 <li id='s4'><a href='https://reliefweb.int/report/rwanda/least-500000-died-rwanda-genocide-report-says'>At least 500,000 died in Rwanda genocide, report says (on HRW&#x27;s Leave None to Tell the Story)</a>, ReliefWeb / Human Rights Watch. <span class='note'>Investigation or scholarship</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-16</b> Created from the largest-genocides research list</li><li><b>2026-12-17</b> Checked s1, s3, s4: Akayesu &#x27;first-ever&#x27; judgment and rape finding, Kambanda plea and RTLM quote, HRW figures confirmed. Fixed: &#x27;100 days&#x27; to HRW&#x27;s &#x27;13 weeks&#x27;; cut the census figure, roadblocks and lists (not in sources). s2 still unopened.</li><li><b>2026-12-17</b> Fixed the Akayesu judgment link (spaces in the URL).</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -199,13 +219,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

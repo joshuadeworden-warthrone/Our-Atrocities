@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,6 +177,8 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Vietnam War (with the bombing of Laos)</h1>
 <p class='meta'>1965 to 1975 (U.S. combat role); U.S. advisers from the 1950s · Vietnam, with Laos and Cambodia (marker in central Vietnam)<br>Responsible: United States (U.S. armed forces); South Vietnam (Army of the Republic of Vietnam and allied forces); North Vietnam (People&#x27;s Army of Vietnam); National Liberation Front (Viet Cong)<br>Type: War crime, Massacre · Evidence: well-documented · Killed: 791,000 to 1,141,000</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: Perpetrated by the U.S..</b> The United States is listed as responsible: U.S. armed forces.</p>
 <h2>What happened</h2><p>The United States sent combat troops to South Vietnam in 1965 to fight the North Vietnamese army and the Viet Cong, and bombed North Vietnam, Laos and Cambodia. U.S. forces killed civilians in ground operations, including the My Lai massacre, and in air and artillery strikes. Declassified Army records show hundreds of soldiers went unpunished for crimes against Vietnamese civilians. Communist forces assassinated tens of thousands of South Vietnamese civilians (39,000 by historian Guenter Lewy&#x27;s estimate), and during the 1968 Tet Offensive at least 3,000 people were killed in Huế. In Laos, the U.S. dropped some 270 million cluster bomblets, about 80 million of which did not explode. The war ended with the fall of Saigon on April 30, 1975.</p>
 <h2>Who was affected</h2><p>Civilians in North and South Vietnam, Laos and Cambodia; soldiers on all sides. Unexploded ordnance continues to kill and maim people in Laos.</p>
 <h2>What the records show</h2><p>Declassified Army records reported by the Los Angeles Times (Nick Turse and Deborah Nelson) show hundreds of soldiers went unpunished for crimes against Vietnamese civilians. Lewy, cited by the World Peace Foundation, estimates 65,000 North Vietnamese civilians were killed by U.S. bombing and 39,000 civilians assassinated by communist forces. Texas Tech University&#x27;s Vietnam Center states that mass graves showed at least 3,000 people were killed in Huế in 1968, with at least 2,000 more unaccounted for.</p>
@@ -168,13 +187,15 @@
 <h2>What is disputed</h2>
 <p><b>How many people died?</b></p><ul><li>A 1995 demographic study estimated 966,000 Vietnamese war deaths (plus or minus 175,000), not split by civilian and military; a U.S. Senate subcommittee figure for South Vietnamese civilian deaths (415,000) is twice Thayer&#x27;s estimate (195,000). <sup class="ref">[1]</sup></li></ul>
 <p><b>Were abuses like My Lai isolated?</b></p><ul><li>Declassified Army records reported by the Los Angeles Times show hundreds of soldiers went unpunished for crimes against Vietnamese civilians, suggesting My Lai was not isolated. <sup class="ref">[2]</sup></li></ul>
+<h2>Related events</h2><ul><li><a href='my-lai-massacre.html'>My Lai Massacre</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://sites.tufts.edu/atrocityendings/page/14'>Vietnam: 1965–1975 (Mass Atrocity Endings)</a>, World Peace Foundation, Tufts University. <span class='note'>Investigation or scholarship</span></li>
 <li id='s2'><a href='https://www.ire.org/war-crimes-in-vietnam-went-unpunished'>Civilian killings went unpunished (Nick Turse and Deborah Nelson, Los Angeles Times, August 6, 2006), summary</a>, Investigative Reporters and Editors. <span class='note'>Investigation or scholarship</span></li>
 <li id='s3'><a href='https://www.vietnam.ttu.edu/exhibits/Tet68/hue5.php'>The Tet Offensive: Huế</a>, The Vietnam Center and Archive, Texas Tech University. <span class='note'>Investigation or scholarship</span></li>
 <li id='s4'><a href='https://obamawhitehouse.archives.gov/the-press-office/2016/09/07/remarks-president-obama-cooperative-orthotic-and-prosthetic-enterprise'>Remarks by President Obama at Cooperative Orthotic and Prosthetic Enterprise (COPE) Centre, September 7, 2016</a>, The White House (Obama Administration archive), National Archives. <span class='note'>Primary record</span></li>
-<li id='s5'><a href='https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf'>America&#x27;s Wars (fact sheet)</a>, U.S. Department of Veterans Affairs. <span class='note'>Primary record</span></li>
+<li id='s5'><a href='https://webarchive.library.unt.edu/web/20170119050306/http://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf'>America&#x27;s Wars (fact sheet) (archived copy; the va.gov original now returns 404)</a>, U.S. Department of Veterans Affairs. <span class='note'>Primary record · <a href='https://web.archive.org/web/2021/https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf'>archived copy</a></span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-16</b> Created as a war entry (wars research batch 2)</li><li><b>2026-12-17</b> Verified: opened all 5 sources; Tufts figures, Huế figures, Obama quotes and VA figures confirmed. Fixed: &#x27;Army investigators substantiated hundreds of abuses&#x27; reworded to what the LA Times summary says (&#x27;hundreds of soldiers went unpunished&#x27;); Working Group name removed (not in the source); Lewy&#x27;s 39,000 named.</li><li><b>2026-12-17</b> VA &#x27;America&#x27;s Wars&#x27; fact sheet link was dead (404); pointed to an archived copy.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -200,13 +221,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 

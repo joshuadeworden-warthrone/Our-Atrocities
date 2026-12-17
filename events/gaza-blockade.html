@@ -95,6 +95,15 @@
   <label class="field" id="f-state-field">U.S. state
     <select id="f-state"><option value="">Any</option></select>
   </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
   <label class="field" id="f-killed-field">At least this many killed
     <select id="f-killed">
       <option value="0">Any</option>
@@ -128,6 +137,14 @@
       <input type="range" id="t-to" aria-label="Latest year">
     </div>
     <div class="t-labels"><span id="t-from-label"></span><span id="t-count"></span><span id="t-to-label"></span></div>
+    <div class="t-controls">
+      <button type="button" id="t-back" class="icon" aria-label="Step back in time" title="Step back in time">&#9664;</button>
+      <button type="button" id="t-play" aria-pressed="false" title="Move through time">&#9654; Play</button>
+      <button type="button" id="t-fwd" class="icon" aria-label="Step forward in time" title="Step forward in time">&#9654;</button>
+      <div id="t-eras" class="t-eras" role="group" aria-label="Jump to an era">
+        <button type="button" data-from="" data-to="">All</button><button type="button" data-from="" data-to="1499">Before 1500</button><button type="button" data-from="1500" data-to="1799">1500s&ndash;1700s</button><button type="button" data-from="1800" data-to="1899">1800s</button><button type="button" data-from="1900" data-to="1945">1900&ndash;1945</button><button type="button" data-from="1946" data-to="1999">1946&ndash;1999</button><button type="button" data-from="2000" data-to="">2000&ndash;now</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -160,16 +177,20 @@
 
 <article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Blockade of Gaza</h1>
 <p class='meta'>June 2007 to present (restrictions since the 1990s) · Gaza Strip<br>Responsible: Israel (Israeli government and military, with Egypt controlling the Rafah crossing)<br>Type: Repression · Evidence: established · Killed: Not estimated</p>
+<p><b>U.S. relationship: U.S.-backed or complicit.</b> The United States is Israel&#x27;s largest supplier of weapons and military aid; see the entry on arms and funding for the Gaza war.</p>
+<p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>
 <h2>What happened</h2><p>After Hamas took control of Gaza by force in June 2007, Israel sharply tightened existing restrictions on the movement of people and goods in and out of the territory, citing security. Egypt also restricted its Rafah crossing.</p>
 <h2>Who was affected</h2><p>Gaza&#x27;s 2.1 million people. By 2022, OCHA reported unemployment of 46.6 percent, 62 percent of people needing food assistance, power for about half of demand, and 78 percent of piped water unfit to drink.</p>
 <h2>What the records show</h2><p>OCHA reports that the blockade has raised concern about collective punishment and says it should be fully lifted in line with UN Security Council resolution 1860. In June 2010 the ICRC said the closure &#x27;constitutes a collective punishment imposed in clear violation of Israel&#x27;s obligations under international humanitarian law.&#x27;</p>
 <h2>What is disputed</h2>
 <p><b>Is the blockade lawful?</b></p><ul><li>The ICRC called the closure a collective punishment in violation of international humanitarian law; OCHA notes the same concern. <sup class="ref">[3]</sup></li><li>Israeli officials insist they let in enough humanitarian aid to cover Gaza&#x27;s basic needs, and Israel says it must keep weapons and combat material out. <sup class="ref">[2]</sup></li></ul>
+<h2>Related events</h2><ul><li><a href='gaza-genocide-allegation.html'>Gaza war: genocide findings and war crimes</a></li><li><a href='occupation-1967-settlements.html'>Occupation of Palestinian territory and settlements</a></li><li><a href='great-march-of-return.html'>Shootings at the Great March of Return protests</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.ochaopt.org/content/gaza-strip-humanitarian-impact-15-years-blockade-june-2022'>Gaza Strip: The humanitarian impact of 15 years of the blockade (June 2022)</a>, UN OCHA. <span class='note'>Primary record</span></li>
 <li id='s2'><a href='https://www.aljazeera.com/news/2010/6/14/red-cross-gaza-blockade-illegal'>Red Cross: Gaza blockade illegal (14 June 2010)</a>, Al Jazeera. <span class='note'>Investigation or scholarship</span></li>
 <li id='s3'><a href='https://icrc.org/eng/resources/documents/update/palestine-update-140610.htm'>Gaza closure: not another year! (news release, 14 June 2010)</a>, International Committee of the Red Cross. <span class='note'>Primary record</span></li>
 </ol>
+<h2>Change log</h2><ol><li><b>2026-12-17</b> Created as historical context for the Gaza war</li><li><b>2026-12-17</b> Verified: OCHA figures checked; ICRC&#x27;s own 2010 statement added as Tier 1; Israel&#x27;s position matched to what the cited article says.</li><li><b>2026-12-17</b> Back to review after merging main: text added on main (see review notes) is not yet sourced.</li></ol>
 <p class='note'>Last checked 2026-12-17.</p></article>
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
@@ -195,13 +216,15 @@
       <button type="button" id="about-tour" class="primary">Browse the lessons</button>
       <button type="button" id="about-start">Explore on my own</button>
       <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">Read the evidence standard</a>
+      <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a>
     </div>
   </div>
 </div>
 
 <footer class="foot">
   <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/blob/main/docs/evidence-standard.md">Evidence standard</a> ·
-  <a href="https://github.com/joshuadeworden-warthrone/our-atrocities/issues/new?title=Correction%3A%20">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
   <span>Pre-release: every event is still under review.</span>
 </footer>
 
