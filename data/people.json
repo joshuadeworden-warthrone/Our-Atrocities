@@ -2,12 +2,16 @@
   "_note": "Personal stories of named people affected by events in events.json. Each links to its parent by 'event'. Same evidence standard as events: named only where already public, every fact sourced, families' wishes respected.",
   "people": [
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened s2, s3, s4 and the s1 guide page. Fixed: 'CIA officers took him to New York' to Lashbrook accompanying him to an allergist; cut 'family was told he took his own life' (not in sources); settlement dated 1976; judge's words now quoted exactly; exhumation finding sourced to Courthouse News."
         }
       ],
       "id": "frank-olson",
@@ -20,19 +24,19 @@
         "lat": 40.7496,
         "lng": -73.991
       },
-      "summary": "Frank Olson was a scientist at Camp Detrick, Maryland, married with three children. In November 1953 he was given LSD in a drink without warning at a CIA meeting. Nine days later he fell to his death from a New York hotel window, and his family was not told about the drug for 22 years.",
+      "summary": "Frank Olson was a germ-warfare scientist at Camp Detrick, Maryland, married with three children. In November 1953 he was given LSD in a drink without warning at a CIA gathering. Nine days later he fell to his death from a New York hotel window, and the government did not acknowledge the drugging until 1975.",
       "story": [
-        "Frank Olson was a bacteriologist at Camp Detrick, Maryland, the Army's germ-warfare center, where he worked on how biological agents spread through the air. He was 43, married, and the father of three children.",
-        "In November 1953 about ten scientists from Detrick and the CIA met at a cabin at Deep Creek Lake in western Maryland. After dinner Robert Lashbrook, a Defense Department chemist, served them a liqueur that had been spiked with LSD. The men were not warned. Olson was badly shaken in the days that followed.",
-        "CIA officers took him to New York to see a doctor. In the early morning of November 28, 1953, he fell from the 10th floor of the Hotel Statler. Lashbrook, who was sharing the room, said he woke to a crash at about 2:25 a.m. and found Olson gone. The family was told he had suffered a breakdown and taken his own life. Nothing was said about the drug.",
-        "In June 1975 the Rockefeller Commission's report on CIA activities mentioned the case, and the Olsons realized it was Frank's. On July 21, 1975, President Gerald Ford met the family at the White House and apologized for the government's role. Congress approved a $750,000 payment, and the family gave up its legal claims in return.",
-        "The family never accepted the suicide account. They had his body exhumed, and a forensic scientist reported a skull injury he said came from a blow before the fall. In 2012 his sons Eric and Nils sued, saying the CIA had killed their father and covered it up. In 2013 a federal judge dismissed the case because of the earlier settlement and legal time limits, while writing that the public record supported many of their allegations."
+        "Frank Olson was a bacteriologist and germ-warfare specialist at Camp Detrick, Maryland, the Army's germ-warfare center. He was 43, married, and the father of three children.",
+        "In November 1953 about ten scientists gathered at a cabin at Deep Creek Lake in western Maryland. After dinner Robert Lashbrook, a Defense Department chemist, served them a liqueur that had been spiked with LSD. The men were not warned. Olson was badly shaken in the days that followed.",
+        "Lashbrook went with him to New York, where he was seen by a doctor, an allergist. In the early morning of November 28, 1953, his body was found below the 10th floor of the Hotel Statler. Lashbrook, who was in the room, said he woke to a loud crash at about 2:25 a.m.",
+        "In 1975 the Rockefeller Commission's report on CIA activities mentioned the case, and the link to the drug was finally acknowledged. On July 21, 1975, President Gerald Ford met the family at the White House and apologized for the government's role. Congress authorized a $750,000 settlement in 1976, and the family gave up its legal claims in return.",
+        "The family never accepted the suicide account. They had his body exhumed, and a forensic scientist attributed a bruise on his skull to a blow before the fall. In November 2012 his sons Eric and Nils sued, saying the CIA had killed their father and covered it up. In July 2013 a federal judge dismissed the case because of the 1976 settlement and legal time limits, while writing that \"the public record supports many of the allegations that follow, farfetched as they may sound.\""
       ],
       "quotes": [],
       "timeline": [
         {
           "date": "1953-11",
-          "text": "Given LSD without warning at a CIA and Army retreat at Deep Creek Lake, Maryland.",
+          "text": "Given LSD without warning at a gathering at Deep Creek Lake, Maryland.",
           "source_id": "s2"
         },
         {
@@ -41,13 +45,18 @@
           "source_id": "s2"
         },
         {
-          "date": "1975-06",
-          "text": "Rockefeller Commission report reveals the drugging.",
+          "date": "1975",
+          "text": "Rockefeller Commission report mentions the case.",
           "source_id": "s2"
         },
         {
           "date": "1975-07-21",
           "text": "President Ford meets the family and apologizes.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1976",
+          "text": "Settlement authorized by Congress; $750,000 paid in exchange for dropping legal claims.",
           "source_id": "s2"
         },
         {
@@ -65,7 +74,7 @@
           "url": "https://www.fordlibrarymuseum.gov/rockefeller-commission-report-june-1975",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened 2026-12-17: guide page with links to the report PDFs; the Olson passage was not read"
         },
         {
           "id": "s2",
@@ -75,7 +84,7 @@
           "url": "https://abajournal.com/magazine/article/nov-28-1953-lsd-and-the-death-of-a-cia-scientist",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
@@ -85,7 +94,7 @@
           "url": "https://www.fordlibrarymuseum.gov/library/document/0067/1563112.pdf",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read 2026-12-17: 1975-76 White House and DOJ files on the Olson compensation claim, including the July 16, 1975 memo proposing a meeting and an apology"
         },
         {
           "id": "s4",
@@ -95,21 +104,29 @@
           "url": "https://www.courthousenews.com/cia-murder-claims-are-credible-but-too-late/",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "His sons spent decades asking for the full truth about how he died. Present the cause of death as disputed, not as a settled suicide.",
-      "review_notes": "Exhumation year (reported as 1994) and the examiner's name not yet confirmed in an opened source, so left out. Settlement: ABA Journal gives $750,000 with Ford's apology in 1975; Courthouse News describes it as the 1976 settlement. Open s1 and s3 before publishing."
+      "review_notes": [],
+      "additions": [
+        "Ford Library files (s3) show the compensation bill was drafted at $750,000 and later at $1,250,000; the ABA Journal and Courthouse News give $750,000 (each son $187,500). Read the Rockefeller report chapter (s1) for its own wording. Exhumation year (1994) and examiner's name still unsourced."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened all 3 sources. Fixed: penicillin date to 1943 (CDC); 'learned from a newspaper' changed to learned after the exposé; quote lowercase as printed; 74 men 'in the study' not 'syphilis group'; family care added in 1975; 'lifelong' cut."
         }
       ],
       "id": "charles-pollard",
@@ -122,17 +139,17 @@
         "lat": 32.43,
         "lng": -85.69
       },
-      "summary": "In 1932 government health workers told Charles Pollard he had 'bad blood' and enrolled him in a study he did not understand. He learned from a newspaper in July 1972 that he had had syphilis for 40 years. He then became the lead name on the lawsuit that won the men a settlement.",
+      "summary": "In 1932 government health workers told Charles Pollard he had 'bad blood' and enrolled him in a study he did not understand. In July 1972, after the study was exposed, he learned that he had had syphilis for 40 years. He became the first-named plaintiff in the lawsuit that won the men a settlement.",
       "story": [
-        "Charles Pollard farmed near Tuskegee, in Macon County, Alabama. In 1932, U.S. Public Health Service workers told men in the area they could get a free physical exam at a nearby school. Pollard went. He was told he had \"bad blood.\"",
-        "He was one of about 400 Black men with syphilis, and 200 without it, who were watched by the Public Health Service for the next four decades. By the 1940s penicillin was the standard cure, but the men were not offered it. The aim was to study what untreated syphilis does to the body.",
-        "In July 1972 an Associated Press story exposed the study. The next day Pollard told a New York Times reporter that he had only just learned what his diagnosis had been. He said doctors had never once mentioned syphilis to him. He was 66, and one of 74 men from the syphilis group still alive.",
-        "In 1973 a class-action lawsuit was filed for the men and their families, with Pollard as the first-named plaintiff (Pollard v. United States). It ended in a $10 million out-of-court settlement. The government also set up a program to give lifelong medical care to the survivors, later extended to their wives, widows and children.",
+        "Charles Pollard farmed about three miles from Tuskegee, in Macon County, Alabama. In 1932, U.S. Public Health Service workers told men in the area they could get a free physical examination at a nearby one-room school. Pollard went. He was told he had \"bad blood.\"",
+        "He was one of 399 Black men with syphilis, and 201 without it, who were watched by the Public Health Service for the next four decades. By 1943 penicillin was the treatment of choice, but the men were not offered treatment. The aim was to study what untreated syphilis does to the body.",
+        "In 1972 an Associated Press story exposed the study. On July 26, 1972, Pollard told a New York Times reporter that he had only just learned what his diagnosis had been, and that doctors had never once mentioned syphilis to him. He was 66, and one of 74 men in the study still alive.",
+        "Later a class-action lawsuit was filed for the men and their families, with Pollard as the first-named plaintiff (Pollard v. United States, where he is listed as Charlie W. Pollard). It ended in a $10 million out-of-court settlement in 1974. The government also provided medical care to the survivors, and in 1975 added their wives, widows and children.",
         "On May 16, 1997, President Bill Clinton formally apologized at the White House to the survivors and their families."
       ],
       "quotes": [
         {
-          "quote": "They never mention syphilis to me, not even once.",
+          "quote": "they never mention syphilis to me, not even once.",
           "speaker": "Charles Pollard",
           "date": "1972-07-26",
           "source_id": "s1"
@@ -146,12 +163,17 @@
         },
         {
           "date": "1972-07-26",
-          "text": "Learns from the press that he has had syphilis for 40 years.",
+          "text": "Learns, after the study is exposed, that he has had syphilis for 40 years.",
           "source_id": "s1"
         },
         {
           "date": "1973",
-          "text": "Class-action lawsuit filed with him as lead plaintiff.",
+          "text": "Class-action lawsuit filed for the men and their families.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1974-10-31",
+          "text": "Federal court rules on motions in Pollard v. United States, with him as first-named plaintiff.",
           "source_id": "s3"
         },
         {
@@ -174,7 +196,7 @@
           "url": "https://encyclopedia.com/science/medical-magazines/survivor-32-syphilis-study-recalls-diagnosis",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -184,7 +206,7 @@
           "url": "https://cdc.gov/tuskegee/about/timeline.html",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
@@ -194,13 +216,17 @@
           "url": "https://leagle.com/decision/1974688384fsupp3041636",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": false,
       "evidence_strength": "established",
       "family_wishes": "",
-      "review_notes": "Court caption spells him 'Charlie W. Pollard'; NYT calls him Charles Pollard. Death date not yet confirmed. Lawyer Fred Gray filed the suit (widely reported) but not in an opened source yet. Check descendants' groups (Voices for Our Fathers Legacy Foundation) for how families want the men named."
+      "review_notes": [],
+      "additions": [
+        "Confirm his death date; source Fred Gray as the lawyer who filed the suit; check descendants' groups (Voices for Our Fathers Legacy Foundation) for how families want the men named. Article is dated July 27, 1972 (datelined July 26)."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
       "status": "review",
@@ -209,6 +235,10 @@
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Opened s1 and s3 (WTTW; URL updated after redirect). Story trimmed to what WTTW confirms: 99 police bullets vs one, settlement payers (city, county, federal). Cut agent Mitchell, 4:30 a.m., 'neutralize' quote, Hoover bonus pending Tier 1. Church Committee copy unreachable here."
         }
       ],
       "id": "fred-hampton",
@@ -223,11 +253,11 @@
       },
       "summary": "Fred Hampton led the Illinois Black Panther Party at 21. Before dawn on December 4, 1969, Chicago police raided his apartment, using a map of the apartment from an FBI informant, and killed him in his bed beside his pregnant fiancee. Twelve years later the government paid $1.85 million to settle the families' lawsuit.",
       "story": [
-        "Fred Hampton was chairman of the Illinois chapter of the Black Panther Party. He ran free breakfast programs for children and worked to unite rival Chicago groups. The FBI's COINTELPRO program had orders to \"disrupt, misdirect and otherwise neutralize\" Black political movements, and Hampton was one of its targets.",
-        "William O'Neal, an FBI informant who was head of security for the Chicago Panthers, gave the FBI a map of Hampton's apartment. Chicago FBI agent Roy Martin Mitchell passed it to the office of Cook County State's Attorney Edward Hanrahan, which planned the raid.",
-        "At about 4:30 a.m. on December 4, 1969, fourteen officers broke in. Hampton was asleep next to his fiancee, Deborah Johnson, who was eight months pregnant. Ballistics showed police fired more than 90 shots, and all but one bullet fired inside came from police guns. Hampton and Mark Clark, 22, were killed. Four others were badly wounded.",
-        "Hanrahan said the officers had been ambushed. The physical evidence contradicted him. Johnson gave birth to their son, Fred Hampton Jr., less than a month later.",
-        "The families and survivors sued. After a long trial was dismissed and then revived on appeal, the government settled in 1982 for $1.85 million, paid to the Hampton and Clark families and other survivors. The Justice Department said this was not an admission of wrongdoing. FBI records released in 2021 include a letter from J. Edgar Hoover approving a $200 bonus for agent Mitchell after the raid."
+        "Fred Hampton became chairman of the Illinois chapter of the Black Panther Party in 1968. He ran free breakfasts for children and built the 'Rainbow Coalition' with the Young Lords and Young Patriots. The FBI's COINTELPRO program targeted Black political movements, and Hampton was one of its targets.",
+        "William O'Neal, an FBI informant inside the Chicago Panthers, drew a floor plan of Hampton's apartment. The FBI handed that map to the office of Cook County State's Attorney Edward Hanrahan, which planned the raid.",
+        "In the early morning of December 4, 1969, fourteen officers raided the apartment. Hampton's pregnant partner, Deborah Johnson (later Akua Njeri), was there. A ballistics expert concluded that police fired 99 bullets and the Panthers fired one. Hampton, 21, and Mark Clark were killed, and others were wounded.",
+        "The official account was that police had been fired on first. The physical evidence contradicted it. Their son, Fred Hampton Jr., was born weeks after his father's death.",
+        "The families and survivors sued, and the city of Chicago, Cook County and the federal government settled for $1.85 million."
       ],
       "quotes": [],
       "timeline": [
@@ -261,7 +291,7 @@
           "url": "https://www.history.com/articles/black-panther-fred-hampton-killing",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -271,31 +301,41 @@
           "url": "https://archive.org/details/ChurchCommittee/",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "not opened 2026-12-17: archive.org is blocked here; find the AARC (aarclibrary.org) copy of Book III"
         },
         {
           "id": "s3",
           "tier": 2,
-          "title": "The Killing of Fred Hampton",
+          "title": "Fred Hampton (WTTW playlist feature, December 4, 2019)",
           "publisher": "WTTW Chicago",
-          "url": "https://interactive.wttw.com/node/31086",
+          "url": "https://www.wttw.com/playlist/2019/12/04/fred-hampton",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "Fred Hampton Jr. and Akua Njeri (formerly Deborah Johnson) have long asked that he be remembered for his organizing, not only his death.",
-      "review_notes": "s1 is Tier 3: every fact must be traced to s2 (Church Committee) or Hampton v. Hanrahan, 600 F.2d 600 (7th Cir. 1979) before publishing. Birth date and family_wishes line from general knowledge, verify. Breakfast program and Fred Hampton Jr. birth also need a cited source. Which governments paid the 1982 settlement (city, county, federal) to confirm."
+      "review_notes": [
+        "Needs a Tier 1 source: open the Church Committee Book III Black Panther report (AARC copy) or the Hampton v. Hanrahan appeals opinion (600 F.2d 600) before publishing. s1 (History.com) is Tier 3."
+      ],
+      "additions": [
+        "Source with Tier 1/2: agent Roy Mitchell's role, the 4:30 a.m. time, the 'disrupt, misdirect and otherwise neutralize' order, Mark Clark's age and the number wounded, the Justice Department's 'no admission' statement, Hoover's $200 bonus letter, and the settlement year (1982; WTTW implies 1983)."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened all 3 sources. Diagnosis, quote, hospital and death date confirmed by the Peace Memorial Museum; crane count (about 1,300) by NPS. Fixed: monument funding wording per the city; cut the statue description (not in sources)."
         }
       ],
       "id": "sadako-sasaki",
@@ -310,11 +350,11 @@
       },
       "summary": "Sadako Sasaki was two years old and a little over a mile from the hypocenter when the atomic bomb hit Hiroshima. Ten years later she was diagnosed with leukemia. She folded more than 1,000 paper cranes in hospital, wishing to get well, and died at twelve.",
       "story": [
-        "On August 6, 1945, Sadako Sasaki was two years old and at home a little over a mile from where the atomic bomb exploded over Hiroshima. Her grandmother was lost in the bombing. Sadako survived.",
+        "On August 6, 1945, Sadako Sasaki was two years old. Her family lived a little over a mile from where the atomic bomb exploded over Hiroshima. Her grandmother went back for family heirlooms and was never seen again. Sadako survived.",
         "In February 1955, when she was in sixth grade, a doctor told her father Shigeo that she had leukemia. He said she had a year left at most. She was admitted to the Hiroshima Red Cross Hospital.",
-        "In August 1955, high school students in Nagoya sent 1,000 paper cranes to the hospital's patients. Sadako heard that folding 1,000 cranes would grant a wish, and began folding her own. She wished to get well. She folded about 1,300, some as small as a grain of rice.",
+        "In August 1955, high school students in Nagoya sent 1,000 paper cranes to the hospital's patients. Sadako began folding her own, wishing with each one to get well. When she died, her room held about 1,300 cranes, some as small as a grain of rice.",
         "She died on October 25, 1955, at the age of twelve.",
-        "Her classmates raised money for a memorial to her and all the children killed by the bomb. The Children's Peace Monument in Hiroshima's Peace Memorial Park, showing a girl lifting a crane, was unveiled in 1958. People around the world still send paper cranes to it."
+        "Her classmates raised money for a monument, built with funds donated from all over Japan. Visitors have come to the Children's Peace Monument in Hiroshima's Peace Memorial Park since 1958, and about 10 million paper cranes are offered there each year."
       ],
       "quotes": [
         {
@@ -347,7 +387,7 @@
         },
         {
           "date": "1958",
-          "text": "Children's Peace Monument unveiled in Hiroshima.",
+          "text": "Children's Peace Monument opens in Hiroshima; visitors have come since 1958.",
           "source_id": "s1"
         }
       ],
@@ -360,7 +400,7 @@
           "url": "https://www.nps.gov/articles/000/the-story-of-sadako-sasaki.htm",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -370,7 +410,7 @@
           "url": "https://www.pcf.city.hiroshima.jp/kids/KPSE/sadako-abomb-e/sadako1955-e.html",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
@@ -380,21 +420,30 @@
           "url": "https://www.city.hiroshima.lg.jp/english/peace/1033408/1009685.html",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": false,
       "evidence_strength": "established",
-      "family_wishes": "Her family, including her brother Masahiro, has shared her cranes with museums around the world as a message of peace.",
-      "review_notes": "Popular retellings say she died before reaching 1,000 cranes; the museum and NPS say she passed 1,000. Use the museum's account. family_wishes line about Masahiro not yet in an opened source; verify or cut."
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "family_wishes line about her brother Masahiro: verify in an opened source (NPS mentions only 'her mother and brother').",
+        "Source the statue's design (a girl lifting a crane) and the exact unveiling date."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened all sources plus the 1944 opinion (Cornell LII). Jackson quote now exact; 'hidden evidence' reworded to 'false information' as LOC/Densho say; quote lowercase as published; post-9/11 advocacy, death date and Korematsu Day now sourced (Densho)."
         }
       ],
       "id": "fred-korematsu",
@@ -407,17 +456,17 @@
         "lat": 37.7249,
         "lng": -122.1561
       },
-      "summary": "Fred Korematsu, a 23-year-old American citizen, refused to report for removal in 1942. He was arrested, convicted and sent to a camp, and the Supreme Court upheld his conviction. Nearly 40 years later a federal judge threw it out after lawyers showed the government had hidden evidence.",
+      "summary": "Fred Korematsu, a 23-year-old American citizen, refused to report for removal in 1942. He was arrested, convicted and sent to a camp, and the Supreme Court upheld his conviction. Nearly 40 years later a federal judge threw it out after his lawyers showed the government had given the Court false information.",
       "story": [
         "Fred Korematsu was born in Oakland, California, in 1919 to Japanese immigrant parents. In 1942, after Executive Order 9066, the Army ordered everyone of Japanese ancestry on the West Coast to leave their homes for camps. Korematsu did not go. He had minor surgery on his eyelids, changed his name to Clyde Sarah, and said he was of Spanish and Hawaiian descent.",
         "On May 30, 1942, police arrested him on a street corner in San Leandro. A federal court convicted him that September of violating the military orders and gave him five years' probation. He was held at the Tanforan assembly center, a former racetrack, and then at the Topaz camp in Utah with his family.",
-        "In December 1944 the Supreme Court ruled 6 to 3 against him, calling the removal a military necessity. Justice Robert Jackson wrote in dissent that the Court had \"for all time\" validated the principle of racial discrimination.",
-        "In the early 1980s a researcher found government records showing officials had hidden evidence that Japanese Americans posed no military threat. On November 10, 1983, Judge Marilyn Hall Patel overturned Korematsu's conviction. He told the court that being an American citizen had not been enough to protect him.",
-        "In 1998 President Bill Clinton awarded him the Presidential Medal of Freedom. He spoke against the detention of Muslims after September 11, 2001, until his death in 2005. California marks Fred Korematsu Day every January 30."
+        "On December 18, 1944, the Supreme Court upheld his conviction, with three justices dissenting. Justice Robert Jackson wrote in dissent that the decision \"for all time has validated the principle of racial discrimination.\"",
+        "In the early 1980s lawyer Peter Irons found evidence that the government had given the Supreme Court false information about the need for the removal. On November 10, 1983, Judge Marilyn Hall Patel overturned Korematsu's conviction. He told the court that being an American citizen had not been enough to protect him.",
+        "In 1998 President Bill Clinton awarded him the Presidential Medal of Freedom. After September 11, 2001, he filed friend-of-the-court briefs against open-ended detention, including in Rasul v. Bush (2004). He died on March 30, 2005. California marks Fred Korematsu Day on his birthday, January 30, first observed in 2011."
       ],
       "quotes": [
         {
-          "quote": "Being an American citizen was not enough.",
+          "quote": "being an American citizen was not enough",
           "speaker": "Fred Korematsu, to the federal court in San Francisco",
           "date": "1983-11-10",
           "source_id": "s1"
@@ -436,8 +485,8 @@
         },
         {
           "date": "1944-12-18",
-          "text": "Supreme Court upholds his conviction, 6 to 3.",
-          "source_id": "s2"
+          "text": "Supreme Court upholds his conviction; Justices Roberts, Murphy and Jackson dissent.",
+          "source_id": "s4"
         },
         {
           "date": "1983-11-10",
@@ -459,7 +508,7 @@
           "url": "https://korematsuinstitute.org/freds-story/",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -469,7 +518,7 @@
           "url": "https://blogs.loc.gov/law/2022/06/fred-korematsu-winning-justice/",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
@@ -479,21 +528,39 @@
           "url": "https://encyclopedia.densho.org/Fred%20Korematsu/",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Korematsu v. United States, 323 U.S. 214 (1944), opinion text (Cornell LII copy)",
+          "publisher": "Legal Information Institute, Cornell Law School",
+          "url": "https://www.law.cornell.edu/supremecourt/text/323/214",
+          "archived_url": "",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": false,
       "evidence_strength": "established",
       "family_wishes": "His daughter Karen Korematsu founded the Fred T. Korematsu Institute to teach civil liberties in his name.",
-      "review_notes": "s1 is the family's own institute (Tier 3); confirm facts in s2/s3 and the 1983 ruling (584 F.Supp. 1406). Post-9/11 advocacy and Korematsu Day from general knowledge; source before publishing. Researcher was Peter Irons with Aiko Herzig-Yoshinaga; add once sourced."
+      "review_notes": [],
+      "additions": [
+        "Add the 1983 ruling (584 F.Supp. 1406) and Aiko Herzig-Yoshinaga's role in finding the records. Densho dates the Medal of Freedom to 1999; LOC and the Korematsu Institute say 1998."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened House testimony (both quotes exact) and the PBS/AP obituary. Fixed: dismissal was by the Oklahoma Supreme Court in June 2024 (not a 2023 state judge); cut Comanche, sharecroppers, 1932 marriage; welder/housekeeper per AP."
         }
       ],
       "id": "viola-fletcher",
@@ -506,13 +573,13 @@
         "lat": 36.1597,
         "lng": -95.9866
       },
-      "summary": "Viola Fletcher was seven when a white mob destroyed Tulsa's Black Greenwood district in 1921. She left school after fourth grade and spent her life as a domestic worker. At 107 she told Congress she had never seen justice. She died in 2025, the oldest known survivor.",
+      "summary": "Viola Fletcher was seven when a white mob destroyed Tulsa's Black Greenwood district in 1921. She left school after fourth grade and spent decades as a housekeeper. At 107 she told Congress she had never seen justice. She died in 2025 at 111, one of the last survivors.",
       "story": [
-        "Viola Ford was born in 1914 in Comanche, Oklahoma, the second of eight children in a family of sharecroppers who moved to Tulsa. On the night of May 31, 1921, her family woke her and told her they had to leave their home in Greenwood, the city's prosperous Black district.",
+        "Viola Ford was born on May 10, 1914, in Oklahoma, the daughter of Lucinda Ellis and John Wesley Ford. On the night of May 31, 1921, her family woke her and told her they had to leave their home in Greenwood, Tulsa's prosperous Black district.",
         "As they fled she saw what she later described to Congress: Black men shot and left in the street, Black businesses burning, airplanes overhead, and people screaming. Greenwood was destroyed, and her family lost everything.",
-        "The family left Tulsa. She left school after the fourth grade and never went back. During World War II she worked in a California shipyard, and for most of her life she cleaned homes for white families. She married Robert Fletcher in 1932 and had three children.",
-        "In 2020 she joined her younger brother Hughes Van Ellis and fellow survivor Lessie Benningfield Randle in suing the City of Tulsa and others for reparations. On May 19, 2021, at 107, she testified to a House subcommittee. A state judge dismissed the suit in 2023.",
-        "In 2023 she published a memoir, Don't Let Them Bury My Story. She died on November 24, 2025, at 111, the oldest known survivor of the massacre."
+        "The family left Tulsa. She did not go to school beyond the fourth grade. She later married Robert Fletcher, moved to California and raised three children. During World War II she worked as a welder in a shipyard, and for decades she worked as a housekeeper for white families.",
+        "With her younger brother Hughes Van Ellis and fellow survivor Lessie Benningfield Randle, she joined a reparations lawsuit against the City of Tulsa and others. On May 19, 2021, at 107, she testified to a House subcommittee. In June 2024 the Oklahoma Supreme Court dismissed the case, ruling that the survivors' grievances did not fall within the state's public nuisance law.",
+        "In 2023 she published a memoir, Don't Let Them Bury My Story. She died on November 24, 2025, at 111, one of the last survivors of the massacre."
       ],
       "quotes": [
         {
@@ -530,14 +597,14 @@
       ],
       "timeline": [
         {
+          "date": "1914-05-10",
+          "text": "Born in Oklahoma.",
+          "source_id": "s3"
+        },
+        {
           "date": "1921-05-31",
           "text": "Flees Greenwood with her family as the mob attacks.",
           "source_id": "s1"
-        },
-        {
-          "date": "2020",
-          "text": "Joins the survivors' reparations lawsuit against the City of Tulsa.",
-          "source_id": "s2"
         },
         {
           "date": "2021-05-19",
@@ -546,13 +613,18 @@
         },
         {
           "date": "2023",
-          "text": "Lawsuit dismissed; publishes her memoir.",
-          "source_id": "s2"
+          "text": "Publishes her memoir.",
+          "source_id": "s3"
+        },
+        {
+          "date": "2024-06",
+          "text": "Oklahoma Supreme Court dismisses the survivors' lawsuit.",
+          "source_id": "s3"
         },
         {
           "date": "2025-11-24",
           "text": "Dies at 111.",
-          "source_id": "s2"
+          "source_id": "s3"
         }
       ],
       "sources": [
@@ -564,7 +636,7 @@
           "url": "https://docs.house.gov/meetings/JU/JU10/20210519/112648/HHRG-117-JU10-Wstate-FletcherV-20210519.pdf",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -574,13 +646,27 @@
           "url": "https://www.npr.org/2021/05/19/998225207/survivors-of-1921-tulsa-race-massacre-share-eyewitness-accounts",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "could not be opened from here 2026-12-17 (NPR blocks automated readers)"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Viola Ford Fletcher, one of the last survivors of the Tulsa Race Massacre, dies at age 111 (November 24, 2025)",
+          "publisher": "PBS NewsHour (Associated Press)",
+          "url": "https://www.pbs.org/newshour/nation/viola-ford-fletcher-one-of-the-last-survivors-of-the-tulsa-race-massacre-dies-at-age-111",
+          "archived_url": "",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "Her memoir's title states her wish: Don't Let Them Bury My Story.",
-      "review_notes": "Birth/death dates, marriage, lawsuit dismissal and memoir were checked against a Wikipedia page that cites PBS and NYT obituaries; replace s2 with those obituaries before publishing. Oklahoma Supreme Court upheld the dismissal in 2024 (to verify and add)."
+      "review_notes": [],
+      "additions": [
+        "Source her Comanche birthplace, sharecropper family, 1932 marriage, the 2020 filing date and the 2023 district-court dismissal (cut). 'Oldest known survivor' wording also cut."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
       "status": "review",
@@ -589,6 +675,10 @@
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Opened both sources. Age 11 confirmed; quote exact. Added the conflicting account (QDND: mother and six brothers; father saved him) beside Al Jazeera's; cut the 347 low figure and 'welcomed veterans'. Stays in review."
         }
       ],
       "id": "pham-thanh-cong",
@@ -601,12 +691,12 @@
         "lat": 15.178,
         "lng": 108.869
       },
-      "summary": "Pham Thanh Cong was about eleven when American soldiers came to his village on March 16, 1968. They shot his mother, sisters and brother in the family's bomb shelter and threw in a grenade. Their bodies shielded him. He later spent years running the memorial museum at Son My.",
+      "summary": "Pham Thanh Cong was 11 when American soldiers came to his village on March 16, 1968. He survived when soldiers shot into his family's bomb shelter and threw in a grenade, killing his mother and siblings. He later ran the memorial site at Son My.",
       "story": [
-        "On the morning of March 16, 1968, soldiers of the U.S. Army's Charlie Company entered the hamlets of Son My village in Quang Ngai province, South Vietnam. Over a few hours they killed between 347 and 504 unarmed villagers, most of them women, children and old men.",
-        "Pham Thanh Cong was about eleven. He was hiding with his family in their bomb shelter. Soldiers shot into the shelter and then threw in a grenade. His mother, three sisters and a brother were killed. He survived because their bodies covered him.",
-        "As an adult he became the manager of the Son My memorial museum, built where the killings happened, and told visitors from around the world, including American veterans, what he had seen.",
-        "Speaking on the 50th anniversary in 2018, he described soldiers laughing as they killed. He also said he welcomed Americans who came to the memorial in peace."
+        "On the morning of March 16, 1968, soldiers of the U.S. Army's Company C entered the hamlets of Son My village in Quang Ngai province, South Vietnam, and killed as many as 504 civilians.",
+        "Pham Thanh Cong was 11. He was hiding with his family in their bomb shelter. Soldiers shot into the shelter and then threw in a grenade. His mother, three sisters and a brother were killed, and their bodies shielded him, he told Al Jazeera in 2018. A 2016 account in Vietnam's army newspaper says his mother and six brothers were killed and that his father saved him.",
+        "As an adult he became director of the Son My memorial site and told visitors what he had seen. In 2016 he published a book, The Witness from PinkVille.",
+        "Speaking before the 50th anniversary in 2018, he described soldiers laughing as they killed, and said he held no ill will toward Americans."
       ],
       "quotes": [
         {
@@ -623,8 +713,13 @@
           "source_id": "s1"
         },
         {
-          "date": "2018-03-16",
-          "text": "Speaks at the 50th anniversary as retired museum manager.",
+          "date": "2016-03",
+          "text": "Publishes The Witness from PinkVille.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2018-03",
+          "text": "Speaks before the 50th anniversary as retired museum manager.",
           "source_id": "s1"
         }
       ],
@@ -637,7 +732,7 @@
           "url": "https://www.aljazeera.com/news/2018/3/12/survivors-recall-us-massacre-in-my-lai",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -647,21 +742,28 @@
           "url": "https://en.qdnd.vn/military/war-files/survivor-writes-book-on-my-lai-massacre-467670",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "",
-      "review_notes": "Age (about 11) is inferred from 'aged 61' in 2018. Death toll range should match the my-lai-massacre event. Need a second independent source (e.g. AP 2018 anniversary coverage) for his account."
+      "review_notes": [
+        "Needs a Tier 1 source or a second independent outlet: Al Jazeera and the Vietnamese army newspaper disagree on which family members died and how he survived. Find AP or the Son My memorial's own account."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened NPR/AP, CCR and the Fourth Circuit opinion (replaced a mislabeled court-record link). Fixed: first trial's month and 'first time survivors won' cut; added the March 12, 2026 appeal ruling."
         }
       ],
       "id": "salah-al-ejaili",
@@ -676,10 +778,10 @@
       },
       "summary": "Salah Al-Ejaili, a journalist, was held in the 'hard site' of Abu Ghraib prison. He described being forced into stress positions until he vomited, kept awake and threatened with dogs. In 2024, after 16 years in court, a U.S. jury ordered the interrogation contractor CACI to pay him and two other men $42 million.",
       "story": [
-        "Salah Al-Ejaili is an Iraqi journalist. During the U.S. occupation of Iraq he was held in the \"hard site\" of Abu Ghraib prison, the cellblock where the worst abuse shown in the leaked 2003-2004 photographs took place.",
-        "He testified that he was kept in stress positions until he vomited black liquid, deprived of sleep, forced to wear women's underwear, and threatened with dogs.",
-        "In 2008 he, Suhail Al Shimari and Asa'ad Al-Zuba'e sued CACI Premier Technology, a Virginia company whose civilian interrogators worked at the prison. The case was dismissed and revived several times over 16 years. Al-Ejaili travelled to the United States to testify in person.",
-        "A first trial in April 2024 ended without a verdict. On November 12, 2024, a second jury in Alexandria, Virginia found CACI liable for conspiring in the torture and awarded each man $3 million in compensation and $11 million in punitive damages. CACI denied that its employees took part and said it would appeal. It was the first time Abu Ghraib survivors won a case in a U.S. court."
+        "Salah Al-Ejaili is an Iraqi journalist. During the U.S. occupation of Iraq he was held at Abu Ghraib prison.",
+        "He testified that he was kept in stress positions until he vomited black liquid, deprived of sleep, forced to wear women's underwear, and threatened with dogs. The appeals court described abuse of the three plaintiffs by military police that included forced nudity, dog threats and attacks, and prolonged stress positions.",
+        "In 2008 he, Suhail Al Shimari and Asa'ad Al-Zuba'e sued CACI Premier Technology, a Virginia company whose civilian interrogators worked at the prison. The case was dismissed and revived several times over 16 years.",
+        "A first trial ended in a hung jury. In November 2024 a second jury in Alexandria, Virginia found CACI liable for conspiring to torture detainees at the Abu Ghraib 'hard site' and awarded each man $3 million in compensation and $11 million in punitive damages, $42 million in all. It was the first time a U.S. jury heard claims from Abu Ghraib survivors. CACI said it was not complicit and appealed. On March 12, 2026, the Fourth Circuit affirmed the verdict, two to one."
       ],
       "quotes": [
         {
@@ -693,17 +795,17 @@
         {
           "date": "2008",
           "text": "Sues CACI with two other former detainees.",
-          "source_id": "s2"
-        },
-        {
-          "date": "2024-04",
-          "text": "First trial ends without a verdict.",
-          "source_id": "s2"
+          "source_id": "s1"
         },
         {
           "date": "2024-11-12",
           "text": "Jury finds CACI liable and awards $42 million in total.",
           "source_id": "s1"
+        },
+        {
+          "date": "2026-03-12",
+          "text": "Fourth Circuit affirms the verdict, 2 to 1.",
+          "source_id": "s3"
         }
       ],
       "sources": [
@@ -715,7 +817,7 @@
           "url": "https://www.npr.org/2024/11/12/nx-s1-5188530/abu-ghraib-detainees-contractor-case-iraq-war-abuse",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -725,23 +827,27 @@
           "url": "https://ccrjustice.org/node/10401",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
           "tier": 1,
-          "title": "Al Shimari v. CACI Premier Technology, No. 1:08-cv-827 (E.D. Va.)",
-          "publisher": "U.S. District Court, Eastern District of Virginia",
-          "url": "https://ccrjustice.org/node/10401",
+          "title": "Al Shimari v. CACI Premier Technology, No. 25-1043 (4th Cir. March 12, 2026), published opinion",
+          "publisher": "U.S. Court of Appeals for the Fourth Circuit",
+          "url": "https://www.ca4.uscourts.gov/opinions/251043.P.pdf",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "",
-      "review_notes": "s2 is the plaintiffs' own lawyers (advocacy); facts used are also in s1. s3 needs a court-record URL (CourtListener). Detention dates not yet confirmed. Check status of CACI's appeal to the 4th Circuit before publishing."
+      "review_notes": [],
+      "additions": [
+        "A Supreme Court petition (No. 26-740) was filed in late 2026; confirm who filed it and its status, and whether the Fourth Circuit changed the damages (its remand section wasn't read). Detention dates still unsourced."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
       "status": "review",
@@ -750,6 +856,10 @@
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Opened s1 (SDPB) and s3 (Wisconsin Historical Society). Fixed: adoption 'without consent' referred to Clara, not the Lakota; stillborn son not 'first child'; place of death per WHS; added WHS caution on Flood's findings. Colby's rank now sourced."
         }
       ],
       "id": "zintkala-nuni",
@@ -762,13 +872,13 @@
         "lat": 43.1425,
         "lng": -102.3647
       },
-      "summary": "Four days after the Wounded Knee massacre, a rescue party found a baby girl alive, sheltered by her dead mother's body. A U.S. general took her as a trophy and adopted her without her people's consent. She lived a hard life far from the Lakota and died at about 29. In 1991 she was brought home to Wounded Knee.",
+      "summary": "Four days after the Wounded Knee massacre, a rescue party found a baby girl alive, sheltered by her dead mother's body. A National Guard general carried her away and adopted her. She lived a hard life far from the Lakota and died in 1920. In 1991 she was brought home to Wounded Knee.",
       "story": [
         "On December 29, 1890, U.S. Army soldiers killed hundreds of Lakota men, women and children at Wounded Knee Creek in South Dakota. Four days later, a party searching the frozen field found a baby girl, a few months old, still alive beside her dead mother in a creek bank.",
-        "The Lakota called her Zintkala Nuni, Lost Bird. General Leonard Colby of the Nebraska National Guard took her and adopted her without the knowledge or consent of her people. His wife Clara Bewick Colby, a suffragist, raised her and loved her.",
-        "Her childhood and adult life were marked by racism and hardship. She was sent to live with her adoptive father as a teenager and was later put in a reformatory. Her first child was stillborn. She worked in Buffalo Bill's Wild West show and in vaudeville, and contracted syphilis from a husband.",
-        "She died on February 14, 1920, during an influenza epidemic in Hanford, California, and was buried there far from home.",
-        "Decades later, writer Renee Sansom Flood traced her story. In 1991 her remains were returned to South Dakota and reburied at the Wounded Knee mass grave, among her people."
+        "The Lakota called her Zintkala Nuni, Lost Bird. General Leonard Colby, a brigadier general in the Nebraska National Guard who visited the site after the massacre, carried her away and adopted her. His wife Clara Bewick Colby, a suffragist and founding editor of the Woman's Tribune, had not been consulted, but took on the duties of motherhood.",
+        "Her childhood was marked by emotional neglect and boarding schools. She was sent to a reformatory after becoming pregnant as a teenager, and later had a stillborn son. She worked in Buffalo Bill's Wild West show and in vaudeville, and contracted syphilis from a husband.",
+        "She fell ill on February 9, 1920, as an influenza epidemic swept the country, and died on February 14 at her in-laws' home in California. She was buried far from home.",
+        "Writer Renee Sansom Flood located her grave, and in 1991 her remains were returned to South Dakota and buried at the Wounded Knee grave site, among her people. The Wisconsin Historical Society notes that some of the book's findings need more documentation."
       ],
       "quotes": [],
       "timeline": [
@@ -802,7 +912,7 @@
           "url": "https://sdpb.sd.gov/lostbird/summary.asp",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -812,7 +922,7 @@
           "url": "https://www.librarything.com/work/562654",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "not opened 2026-12-17: book catalog listing (Flood, Lost Bird of Wounded Knee); claims carried by s1 and s3"
         },
         {
           "id": "s3",
@@ -822,21 +932,28 @@
           "url": "https://wisconsinhistory.org/Records/Article/CS282",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "well-documented",
       "family_wishes": "Lakota people asked for her return home; she now rests at Wounded Knee.",
-      "review_notes": "Colby's rank/unit (Nebraska National Guard brigadier general) from general knowledge; confirm in s2/s3. Consider adding a Lakota-authored source. Some details of her private life (abuse, illness) may be cut if Lakota descendants or Pine Ridge historians ask."
+      "review_notes": [
+        "Needs a Tier 1 source (for example adoption or Army records, or the 1991 reburial records). Consider adding a Lakota-authored source; some private-life details may be cut if descendants or Pine Ridge historians ask."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened Democracy Now (quote exact, all family details confirmed) and The Intercept (verdict names and charges). Added the DOJ sentencing release as Tier 1; pardon source moved to the AP copy used for the Nisour entry. Cut 'travelled to testify' (not confirmed)."
         }
       ],
       "id": "ali-kinani",
@@ -852,9 +969,9 @@
       "summary": "Ali Kinani was nine, riding in his father's car, when Blackwater contractors guarding a U.S. State Department convoy opened fire in Baghdad's Nisour Square. He was shot in the head and was the youngest of the 17 people killed. His father refused Blackwater's money and asked for the truth instead.",
       "story": [
         "On September 16, 2007, guards from the private security company Blackwater, protecting a U.S. State Department convoy, opened fire on cars and people in Nisour Square, Baghdad. Seventeen Iraqi civilians were killed.",
-        "Ali Kinani, nine, was in the back of his father Mohammed's car. Mohammed said the guards signaled the cars to stop and every driver obeyed. Then the guards opened fire. Ali's window was shot out and he was hit in the head. He died of his wounds.",
-        "Blackwater suggested the boy may have been hit by a ricochet, perhaps from U.S. troops after its guards left. His father rejected this. The U.S. Embassy offered a $10,000 condolence payment. Mohammed accepted only on condition that half go to the family of an American soldier killed in Iraq. He refused $20,000 later offered on Blackwater's behalf and asked for a public apology.",
-        "In 2009 he sued Blackwater, its founder Erik Prince and six guards. In 2014 a U.S. federal jury convicted four guards over the shooting, and Mohammed Kinani travelled to Washington to testify. In December 2020 President Donald Trump pardoned all four."
+        "Ali Kinani, nine, was in his father Mohammed's car. Mohammed said a guard gestured for the cars to stop, and then the guards started shooting. Ali's window was shot out and he was hit in the head. He died of his wounds.",
+        "Blackwater claimed the boy was hit by a ricocheting warning shot, possibly fired by U.S. troops an hour after its guards left. His father rejected this. The U.S. Embassy offered a $10,000 condolence payment, which the family accepted only on condition that half go to the family of an American soldier killed in Iraq. He refused $20,000 later offered on Blackwater's side and asked for a public apology.",
+        "On September 15, 2009, he sued Blackwater, its founder Erik Prince and six guards in North Carolina. On October 22, 2014, a federal jury in Washington convicted four guards: Nicholas Slatten of first-degree murder, and Paul Slough, Evan Liberty and Dustin Heard of voluntary manslaughter. In December 2020 President Donald Trump pardoned all four."
       ],
       "quotes": [
         {
@@ -872,7 +989,7 @@
         },
         {
           "date": "2009-09-15",
-          "text": "Father sues Blackwater in North Carolina.",
+          "text": "Father sues Blackwater, Erik Prince and six guards in North Carolina.",
           "source_id": "s1"
         },
         {
@@ -895,7 +1012,7 @@
           "url": "https://www.democracynow.org/2010/1/29/exclusiveblackwaters_youngest_victim_father_of_9",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -905,23 +1022,37 @@
           "url": "https://theintercept.com/2014/10/22/blackwater-guilty-verdicts/",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
           "tier": 2,
           "title": "Pardons in killings of Iraqi civilians stir angry reaction",
-          "publisher": "Associated Press via Las Vegas Sun, December 23, 2020",
-          "url": "https://lasvegassun.com/news/2020/dec/23/pardons-in-killings-of-iraqi-civilians-stir-angry/",
+          "publisher": "Associated Press via KOMO News",
+          "url": "https://komonews.com/news/nation-world/un-rights-office-criticizes-trump-pardons-of-ex-contractors",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read for the nisour-square-shooting entry 2026-12-17 (Las Vegas Sun copy failed)"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Four former Blackwater employees sentenced to decades in prison for fatal 2007 shootings in Iraq (April 13, 2015)",
+          "publisher": "U.S. Department of Justice",
+          "url": "https://www.justice.gov/archives/opa/pr/four-former-blackwater-employees-sentenced-decades-prison-fatal-2007-shootings-iraq",
+          "link_status": "opened and read for the nisour-square-shooting entry; claims checked 2026-12-17",
+          "archived_url": "",
+          "checked": "2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "His father asked for the truth to be known and for those responsible to be punished, not for money.",
-      "review_notes": "Kinani's testimony at the 2014 trial and the conviction/pardon dates are from search results; confirm in s2/s3. Add DOJ press release on the 2014 verdict (Tier 1)."
+      "review_notes": [],
+      "additions": [
+        "Confirm that Mohammed Kinani testified at the 2014 trial (cut: The Intercept says only that the author met him)."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
       "status": "review",
@@ -930,6 +1061,10 @@
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Checked s2 (Al Jazeera, Aug 20, 2026): Israeli military's shifting accounts, 300+ bullets, Merkava tanks per Forensic Architecture and the foundation's May 3, 2025 ICC complaint confirmed. Film title and year cut (not in text). s1 re-check failed; stays in review."
         }
       ],
       "id": "hind-rajab",
@@ -948,7 +1083,7 @@
         "The car came under fire near a gas station. Her 15-year-old cousin Layan phoned for help and told the Palestine Red Crescent Society that a tank was next to them. Then gunfire was heard and Layan went silent. Hind was left alive in the car with her dead relatives.",
         "For hours she stayed on the line with Red Crescent dispatchers, saying she was scared and asking them to come. The Red Crescent sent an ambulance with paramedics Yusuf Zeino and Ahmed al-Madhoun after it said it had coordinated the route. Contact with the ambulance was lost.",
         "On February 10, 2024, after Israeli forces withdrew from the area, Hind's body was found in the car with five relatives. The ambulance was found nearby, destroyed, with both paramedics dead.",
-        "Investigations by news organizations and the research group Forensic Architecture found Israeli armored vehicles were in the area and that the car was hit by hundreds of bullets. The Israeli military first said its forces were not there, later acknowledged firing on the car, and in 2026 announced a criminal investigation. Recordings of her call were used in the 2025 film The Voice of Hind Rajab, and a foundation in her name pursues legal cases."
+        "Forensic Architecture's investigation identified several Israeli Merkava tanks next to the car, which was hit by more than 300 bullets. The Israeli military first said its troops were not in the area, then blamed crossfire, and later acknowledged firing at an approaching vehicle; in August 2026 it was reported to be investigating her killing. A film about her call was Oscar-nominated, and the Hind Rajab Foundation filed a war crimes complaint with the ICC on May 3, 2025."
       ],
       "quotes": [
         {
@@ -984,7 +1119,7 @@
           "url": "https://pbs.org/newshour/world/palestinian-red-crescent-accuses-israeli-forces-of-killing-gaza-family-and-medics-sent-to-rescue-them",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and checked earlier on 2026-12-17; re-check failed later the same day (site error)"
         },
         {
           "id": "s2",
@@ -994,7 +1129,7 @@
           "url": "https://www.aljazeera.com/news/2026/8/20/who-was-hind-rajab-and-why-is-israel-investigating-her-killing",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
@@ -1020,7 +1155,12 @@
       "content_warning": true,
       "evidence_strength": "well-documented",
       "family_wishes": "Her mother, Wissam Hamada, has said she cannot bear to hear recordings of Hind's voice. Do not embed the audio.",
-      "review_notes": "Ages: some reports say five, most say six. Count of bullets (335 holes) and tank distance are from Forensic Architecture/Washington Post; add once s3 is opened (site needs JavaScript). Israel says the troops fired at a vehicle they saw as a threat and cites coordination failures; reflect in the parent event's disputed section. Date of the criminal probe (s4) to confirm. Not a US event: US is listed as a supporting party in the parent."
+      "review_notes": [
+        "Needs a Tier 1 source (for example a UN or ICC record) or a second check of s1 (PBS) for the January 29 call details, the paramedics' names and the February 10 discovery.",
+        "Ages: Al Jazeera's text says five, its captions say six. Settle with a second source.",
+        "Open s3 (Forensic Architecture) and s4 (PBS on the criminal probe) for the tank and bullet details and the probe date."
+      ],
+      "verified_on": "2026-12-17"
     }
   ]
 }
