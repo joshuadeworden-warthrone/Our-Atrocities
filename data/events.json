@@ -29498,5 +29498,903 @@
       "bucket": "perpetrated",
       "text": "A CIA operation approved by the president."
     }
+  },
+  {
+    "status": "review",
+    "related": [
+      "third-servile-war"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "gallic-wars",
+    "title": "Caesar's Gallic Wars",
+    "location": {
+      "name": "Gaul (today mostly France and Belgium)",
+      "country": "France; Belgium",
+      "lat": 47.54,
+      "lng": 4.5,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "-0058",
+      "end": "-0050",
+      "display": "58 to 50 BCE"
+    },
+    "responsible": [
+      {
+        "party": "Roman Republic",
+        "unit": "Legions commanded by Julius Caesar"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 1000000,
+        "note": "Plutarch and Pliny the Elder give about 1 million killed and 1 million enslaved; modern historians treat these as rough or inflated"
+      },
+      "affected": {
+        "low": null,
+        "high": 1000000,
+        "note": "Enslaved, per Plutarch"
+      },
+      "notes": "Caesar himself claimed 430,000 Usipetes and Tencteri in one campaign (55 BCE), a figure historians doubt."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Julius Caesar conquered Gaul in eight years of campaigns. Tribes that resisted were destroyed or sold into slavery: Caesar wrote of attacking the Usipetes and Tencteri during a truce, ordering the extermination of the Eburones, and selling the whole population of the Atuatuci (53,000, by his count). The war ended with the siege of Alesia (52 BCE) and the defeat of Vercingetorix.",
+      "who_was_affected": "Gallic and Germanic peoples, including the Helvetii, Usipetes, Tencteri, Eburones and Atuatuci.",
+      "what_the_records_show": "The main record is Caesar's own Commentaries on the Gallic War, written to win support in Rome. In Rome, Cato the Younger proposed handing Caesar over to the Germans for attacking during a truce.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Plutarch: about 1 million killed and 1 million enslaved.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Historians note Caesar and later writers had reasons to inflate numbers; the true toll is unknown.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Caesar, The Gallic War (Loeb translation), Book 4",
+        "publisher": "LacusCurtius (University of Chicago)",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/4*.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Plutarch, Life of Caesar (Loeb translation)",
+        "publisher": "LacusCurtius (University of Chicago)",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Add a Tier 2 modern history (e.g. Goldsworthy, Caesar, Yale UP) for how historians judge the numbers.",
+      "New party 'Roman Republic'."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "gallic-wars"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "third-servile-war",
+    "title": "Crucifixion of Spartacus's followers (Third Servile War)",
+    "location": {
+      "name": "Appian Way, Capua to Rome",
+      "country": "Italy",
+      "lat": 41.08,
+      "lng": 14.33,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "-0073",
+      "end": "-0071",
+      "display": "73 to 71 BCE"
+    },
+    "responsible": [
+      {
+        "party": "Roman Republic",
+        "unit": "Army of Marcus Licinius Crassus"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 6000,
+        "high": 6000,
+        "note": "6,000 crucified, per Appian; many more died in the final battle"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Enslaved gladiators led by Spartacus broke out of a school in Capua in 73 BCE and built an army of tens of thousands of escaped slaves that defeated several Roman forces. In 71 BCE Crassus defeated them in southern Italy. Spartacus died in battle, and Crassus crucified about 6,000 captives along the Appian Way from Capua to Rome as a warning.",
+      "who_was_affected": "Enslaved people who joined the revolt.",
+      "what_the_records_show": "The main accounts are Appian's Civil Wars (1.116-120) and Plutarch's Life of Crassus, written about 150 to 200 years later.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Appian, The Civil Wars, Book 1 (Loeb translation)",
+        "publisher": "LacusCurtius (University of Chicago)",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Appian/Civil_Wars/1*.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Add Plutarch, Crassus 8-11 and a Tier 2 history (e.g. Strauss, The Spartacus War)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "kitos-war",
+      "bar-kokhba-revolt"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "siege-of-jerusalem-70",
+    "title": "First Jewish–Roman War and the destruction of Jerusalem",
+    "location": {
+      "name": "Jerusalem",
+      "country": "Israel; Palestine",
+      "lat": 31.778,
+      "lng": 35.235,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0066",
+      "end": "0073",
+      "display": "66 to 73 CE (Jerusalem fell in 70 CE)"
+    },
+    "responsible": [
+      {
+        "party": "Roman Empire",
+        "unit": "Legions under Vespasian, then his son Titus"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 1100000,
+        "note": "Josephus gives 1,100,000 dead in the siege; historians think this far too high for the city's population"
+      },
+      "affected": {
+        "low": 97000,
+        "high": 97000,
+        "note": "Captives enslaved, per Josephus"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "A Jewish revolt against Roman rule began in 66 CE. Roman forces retook Galilee and in 70 CE besieged Jerusalem, crowded with pilgrims for Passover. Famine killed many inside; when the walls fell, Roman troops burned the Second Temple and killed or enslaved the survivors. The last rebels held out at Masada until 73 or 74 CE.",
+      "who_was_affected": "Jews of Judea and pilgrims in Jerusalem.",
+      "what_the_records_show": "The main account is Josephus's The Jewish War; Josephus was a rebel commander who went over to the Romans and wrote under their patronage. The Arch of Titus in Rome shows the Temple's treasures carried in triumph.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Josephus: 1,100,000 dead and 97,000 captured.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Modern historians generally consider the death figure exaggerated.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Flavius Josephus, The Wars of the Jews (William Whiston translation)",
+        "publisher": "Project Gutenberg",
+        "url": "https://www.gutenberg.org/ebooks/2850",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Add a Tier 2 history (e.g. Goodman, Rome and Jerusalem) and the Arch of Titus as a record."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "siege-of-jerusalem-70",
+      "bar-kokhba-revolt"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "kitos-war",
+    "title": "Kitos War (diaspora revolt)",
+    "location": {
+      "name": "Cyrene, Cyprus, Egypt and Mesopotamia",
+      "country": "Libya; Cyprus; Egypt; Iraq",
+      "lat": 32.82,
+      "lng": 21.86,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0115",
+      "end": "0117",
+      "display": "115 to 117 CE"
+    },
+    "responsible": [
+      {
+        "party": "Jewish diaspora rebels",
+        "unit": "Uprisings in Cyrene (led by Lukuas), Cyprus and Egypt"
+      },
+      {
+        "party": "Roman Empire",
+        "unit": "Suppression under Marcius Turbo and Lusius Quietus"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 460000,
+        "note": "Cassius Dio: 220,000 killed by rebels in Cyrene and 240,000 in Cyprus; the Roman reprisals' toll is not recorded"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "While Emperor Trajan was campaigning in Mesopotamia, Jewish communities in Cyrene, Egypt, Cyprus and Mesopotamia rose against Rome and their Greek neighbors. Both sides committed massacres. Roman forces crushed the revolts, and Jews were barred from Cyprus afterward.",
+      "who_was_affected": "Greek and Roman residents killed by rebels; Jewish communities destroyed in the suppression, including most of Alexandria's.",
+      "what_the_records_show": "Sources are thin: Cassius Dio's history (in a later summary), Eusebius, and papyri from Egypt.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Death toll",
+          "positions": [
+            {
+              "view": "Cassius Dio gives 460,000 killed by the rebels in Cyrene and Cyprus.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Historians treat these figures as exaggerated and note Dio's hostility.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Cassius Dio, Roman History, Book 68 (Loeb translation)",
+        "publisher": "LacusCurtius (University of Chicago)",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Needs Tier 2 (e.g. Horbury, Jewish War under Trajan and Hadrian, Cambridge UP)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "siege-of-jerusalem-70",
+      "kitos-war"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "bar-kokhba-revolt",
+    "title": "Suppression of the Bar Kokhba revolt",
+    "location": {
+      "name": "Judea (Betar)",
+      "country": "Israel; Palestine",
+      "lat": 31.73,
+      "lng": 35.13,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0132",
+      "end": "0136",
+      "display": "132 to 136 CE"
+    },
+    "responsible": [
+      {
+        "party": "Roman Empire",
+        "unit": "Legions under Emperor Hadrian and his general Julius Severus"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 580000,
+        "note": "Cassius Dio: 580,000 killed in battle, with many more dying of hunger and disease"
+      },
+      "affected": null,
+      "notes": "Dio also reports 50 fortresses and 985 villages destroyed."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Simon bar Kokhba led a Jewish revolt that held part of Judea for about three years. Hadrian's legions crushed it, ending with the fall of Betar. Judea was devastated, survivors were enslaved, Jews were barred from Jerusalem, rebuilt as the Roman colony Aelia Capitolina, and the province was renamed Syria Palaestina.",
+      "who_was_affected": "Jews of Judea.",
+      "what_the_records_show": "Cassius Dio's account survives in a later summary. Letters of bar Kokhba found in caves near the Dead Sea confirm the revolt's organization.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Death toll",
+          "positions": [
+            {
+              "view": "Cassius Dio: 580,000 killed in fighting.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Historians consider the figure uncertain.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Cassius Dio, Roman History, Book 69 (Loeb translation)",
+        "publisher": "LacusCurtius (University of Chicago)",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/69*.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Add the Bar Kokhba letters (Israel Antiquities Authority) and a Tier 2 history."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "wu-hu-ran-min-jie-massacre"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "three-kingdoms-wars",
+    "title": "Wars of the late Han and Three Kingdoms",
+    "location": {
+      "name": "China",
+      "country": "China",
+      "lat": 34.62,
+      "lng": 112.45,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0184",
+      "end": "0280",
+      "display": "184 to 280 CE"
+    },
+    "responsible": [
+      {
+        "party": "Han dynasty",
+        "unit": "Imperial forces and the warlords who split it apart"
+      },
+      {
+        "party": "Cao Wei, Shu Han and Eastern Wu",
+        "unit": "The three rival states"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre",
+        "famine"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Registered population fell from about 56 million (157 CE) to about 16 million (280 CE). Historians caution that much of the drop reflects people leaving the tax registers, not deaths, so a death toll of 36 to 40 million cannot be read from it."
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "The Yellow Turban rebellion of 184 CE began decades of war. Warlords fought over the collapsing Han dynasty, which formally ended in 220; China then split into the states of Wei, Shu and Wu until the Jin dynasty reunified it in 280. Armies massacred cities, such as Cao Cao's killings in Xu province in 193 to 194, and war brought famine and epidemics.",
+      "who_was_affected": "Chinese civilians, farmers and soldiers across the empire.",
+      "what_the_records_show": "The main record is Chen Shou's Records of the Three Kingdoms (3rd century) and the official census figures.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Popular lists use the census drop to claim 36 to 40 million deaths.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Historians say the census collapse also reflects lost registration and flight, so the real toll is unknown.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Three Kingdoms (Chinese history)",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/Three-Kingdoms",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Joshua asked for this again Dec 17; added with the census caveat instead of a death range.",
+      "Needs Tier 2 (e.g. de Crespigny) and Tier 1 (Records of the Three Kingdoms)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "three-kingdoms-wars"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "wu-hu-ran-min-jie-massacre",
+    "title": "Ran Min's massacre of the Jie (Sixteen Kingdoms era)",
+    "location": {
+      "name": "Ye (Yecheng), northern China",
+      "country": "China",
+      "lat": 36.33,
+      "lng": 114.38,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0350",
+      "end": "0350",
+      "display": "350 CE (wider era of wars 304 to 439)"
+    },
+    "responsible": [
+      {
+        "party": "Ran Wei (Ran Min)",
+        "unit": "Forces of the Han general Ran Min, who seized power in the Later Zhao state"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "genocide"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 200000,
+        "note": "The Book of Jin says more than 200,000 died, including Han Chinese killed for looking like Jie"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "contested",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After the Jin dynasty lost northern China in the early 300s, states founded by non-Han peoples (the 'Five Barbarians') fought each other and the Han population. In 350 CE Ran Min, who had taken power in the Jie-led Later Zhao state, ordered the killing of the Jie and other non-Han peoples in its capital; Han people with high noses or full beards were also killed.",
+      "who_was_affected": "The Jie and other non-Han peoples, and Han Chinese mistaken for them.",
+      "what_the_records_show": "The record is the Book of Jin (Jin Shu), an official history compiled about 300 years later in the Tang dynasty.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How reliable is the account?",
+          "positions": [
+            {
+              "view": "The Book of Jin reports over 200,000 killed.",
+              "source_id": "s1"
+            },
+            {
+              "view": "It was written three centuries later, and numbers cannot be checked.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Sixteen Kingdoms",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Sixteen-Kingdoms",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Needs the Book of Jin passage (Tier 1) and Tier 2 history.",
+      "'Genocide' as secondary type: ancient source describes targeting by ethnicity; label needs a scholarly source."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "sacks-of-rome",
+      "mongol-conquests"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "attila-conquests",
+    "title": "Conquests of Attila the Hun",
+    "location": {
+      "name": "Balkans, Gaul and northern Italy",
+      "country": "Serbia; France; Italy",
+      "lat": 45.77,
+      "lng": 13.37,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0441",
+      "end": "0453",
+      "display": "441 to 453 CE"
+    },
+    "responsible": [
+      {
+        "party": "Hunnic Empire",
+        "unit": "Armies of Attila and his brother Bleda"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "massacre",
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Death tolls are not recorded. Contemporaries describe Naissus (Niš) still full of bones years after its sack."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Attila's Huns raided the Eastern Roman Balkans in the 440s, sacking cities such as Naissus, and forced Constantinople to pay heavy tribute. In 451 they invaded Gaul and were checked at the Catalaunian Plains; in 452 they sacked Aquileia and other cities of northern Italy. Attila died in 453 and his empire broke up.",
+      "who_was_affected": "Townspeople of the Balkans, Gaul and northern Italy, many killed or carried off as captives.",
+      "what_the_records_show": "Accounts come from the envoy Priscus (who visited Attila's court), Jordanes and church writers.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Attila",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Attila-king-of-the-Huns",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Needs Priscus fragments (Tier 1) and Tier 2 history (e.g. Kelly, The End of Empire).",
+      "New party 'Hunnic Empire'."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "attila-conquests"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "sacks-of-rome",
+    "title": "Sacks of Rome (410 and 455 CE)",
+    "location": {
+      "name": "Rome",
+      "country": "Italy",
+      "lat": 41.89,
+      "lng": 12.49,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0410-08-24",
+      "end": "0455-06",
+      "display": "August 410 (Visigoths) and June 455 (Vandals)"
+    },
+    "responsible": [
+      {
+        "party": "Visigoths",
+        "unit": "Under Alaric, 410"
+      },
+      {
+        "party": "Vandals",
+        "unit": "Under Gaiseric (Genseric), 455"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "enslavement-forced-labor"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Thousands of Romans were carried off as captives, especially in 455."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In 410 the Visigoths under Alaric took Rome after three sieges and looted it for three days, the first fall of the city to a foreign enemy in 800 years. In 455 the Vandals under Gaiseric sailed from North Africa and plundered Rome for two weeks, carrying off thousands of captives, including the empress and her daughters.",
+      "who_was_affected": "Residents of Rome.",
+      "what_the_records_show": "Contemporary reactions include Augustine's City of God and Jerome's letters; Procopius and others describe 455.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How violent were the sacks?",
+          "positions": [
+            {
+              "view": "Ancient Christian writers stress that Alaric spared churches and those sheltering in them.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Other accounts describe killing, rape and enslavement.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Alaric I",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Alaric-I",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Needs Tier 1 (Jerome, Letter 127; Procopius) and Tier 2.",
+      "Placed under the Ancient band; ends just before the Medieval band (500)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (ancient-era batch)"
+      }
+    ],
+    "id": "massacre-of-thessalonica",
+    "title": "Massacre of Thessalonica",
+    "location": {
+      "name": "Thessalonica (Thessaloniki), Greece",
+      "country": "Greece",
+      "lat": 40.64,
+      "lng": 22.94,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "0390",
+      "end": "0390",
+      "display": "390 CE"
+    },
+    "responsible": [
+      {
+        "party": "Roman Empire",
+        "unit": "Troops acting on the orders of Emperor Theodosius I"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 7000,
+        "high": 7000,
+        "note": "About 7,000, per Theodoret"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After a riot in Thessalonica killed the Gothic garrison commander Butheric, Emperor Theodosius I ordered a reprisal. Townspeople gathered in the hippodrome for games were trapped and killed by soldiers. Bishop Ambrose of Milan barred the emperor from communion until he did public penance.",
+      "who_was_affected": "Residents of Thessalonica.",
+      "what_the_records_show": "Accounts come from church historians, mainly Theodoret and Sozomen, and Ambrose's own letter to Theodosius.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Theodoret, Ecclesiastical History, Book 5",
+        "publisher": "New Advent",
+        "url": "https://www.newadvent.org/fathers/27025.htm",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
+      "Add Ambrose, Letter 51, and a Tier 2 history (e.g. McLynn, Ambrose of Milan)."
+    ]
   }
 ]
