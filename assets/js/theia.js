@@ -120,7 +120,8 @@
   function load() {
     if (ready) return ready;
     var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-    ready = Promise.all([get('data/events.json'), get('data/good.json'), get('data/current-patches.json'), get('data/places.json')]).then(function (res) {
+    ready = Promise.all([get('data/events.json'), get('data/good.json'), get('data/current-patches.json'), get('data/places.json'), get('data/theia-aliases.json')]).then(function (res) {
+      if (res[4] && res[4].aliases) Object.keys(res[4].aliases).forEach(function (k) { userAliases.push([norm(k), norm(res[4].aliases[k])]); });
       var all = (res[0] || []).slice(), seen = {};
       all.forEach(function (e) { seen[e.id] = 1; });
       var good = res[1] && (Array.isArray(res[1]) ? res[1] : res[1].events || []);
@@ -186,7 +187,7 @@
   function parse(q) {
     var p = { raw: q, terms: [], types: [], entities: [], usstate: '', from: null, to: null, sort: '', theories: false, onlyDisproven: false,
       good: false, now: false, count: false, disputed: false, understood: [] };
-    var s = ' ' + norm(q) + ' ';
+    var s = ' ' + expandAliases(norm(q)) + ' ';
     var take = function (re, fn) { s = s.replace(re, function () { fn.apply(null, arguments); return ' '; }); };
 
     take(/ between (\d{3,4}) (?:and|to) (\d{3,4})(?= )/g, function (m, a, b) { p.from = +a; p.to = +b; });
@@ -228,6 +229,54 @@
   }
 
   /* ---------- Ranking ---------- */
+  // Aliases from data/theia-aliases.json, longest first: "shoah" is searched as "holocaust".
+  var userAliases = [];
+  function expandAliases(s) {
+    var out = ' ' + s + ' ';
+    userAliases.slice().sort(function (a, b) { return b[0].length - a[0].length; }).forEach(function (a) {
+      out = out.split(' ' + a[0] + ' ').join(' ' + a[1] + ' ');
+    });
+    return out.trim();
+  }
+  // Typo tolerance: an unknown word matches index words one edit away (two for long words).
+  function editDistance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i]; var rowMin = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < rowMin) rowMin = cur[j];
+      }
+      if (rowMin > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  var fuzzCache = {};
+  function fuzzTerms(terms, p) {
+    var out = [];
+    terms.forEach(function (t) {
+      if (df[t] || t.length < 4 || /^\d+$/.test(t)) { out.push(t); return; }
+      if (!fuzzCache[t]) {
+        var max = t.length >= 7 ? 2 : 1, hits = [];
+        Object.keys(df).forEach(function (k) { var d = editDistance(t, k, max); if (d <= max) hits.push([d, -df[k], k]); });
+        hits.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+        fuzzCache[t] = hits.slice(0, 3).map(function (h) { return h[2]; });
+      }
+      if (fuzzCache[t].length) { out = out.concat(fuzzCache[t]); if (p) p.fixed = (p.fixed || []).concat([fuzzCache[t][0]]); }
+      else out.push(t);
+    });
+    return out;
+  }
+  // Wrap the reader's search words in <mark> inside an already-escaped snippet.
+  function highlight(html, terms) {
+    var ws = (terms || []).filter(function (t) { return t.length > 2; });
+    if (!ws.length) return html;
+    var re = new RegExp('\\b(' + ws.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')[a-z]*', 'gi');
+    return html.replace(/(^|>)([^<]+)/g, function (m, a, txt) { return a + txt.replace(re, '<mark>$&</mark>'); });
+  }
   function bm25(d, terms) {
     var score = 0, k1 = 1.2, b = 0.75, N = docs.length;
     terms.forEach(function (t) {
@@ -252,7 +301,7 @@
     return parties(e).indexOf(name) !== -1 || countries(e).indexOf(name) !== -1;
   }
   function search(p, live) {
-    var terms = live ? prefixTerms(p.terms) : p.terms;
+    var terms = fuzzTerms(live ? prefixTerms(p.terms) : p.terms, live ? null : p);
     var hasFilters = p.types.length || p.entities.length || p.usstate || p.from != null || p.to != null || p.now || p.good || p.theories || p.disputed;
     var out = [];
     docs.forEach(function (d) {
@@ -363,7 +412,7 @@
     h += '<p class="theia-meta">' + meta(e) + '</p>';
     if (e.content_warning) h += '<p class="theia-cw">Content warning: describes killing and abuse.</p>';
     if (isTheory(e)) h += '<p class="theia-theory">This is a theory checked against the record, not a documented event. ' + (e.evidence_strength === 'disproven' ? 'The record contradicts it.' : 'The record does not support it.') + '</p>';
-    h += '<p class="theia-answer">' + esc(bestSentence(e, p.terms)) + '</p>';
+    h += '<p class="theia-answer">' + highlight(esc(bestSentence(e, p.terms)), p.terms.concat(p.fixed || [])) + '</p>';
     var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote; })[0];
     if (said) h += '<blockquote><p>\u201c' + esc(said.quote) + '\u201d</p><footer>' + esc(said.speaker) + (said.date ? ', ' + esc(said.date) : '') + '</footer></blockquote>';
     var disp = (s.what_is_disputed || []).filter(function (d) { return d.question; });
@@ -468,7 +517,7 @@
     live.innerHTML = '<p class="theia-note">Looking\u2026</p>';
     load().then(function () {
       var a = answer(q);
-      live.innerHTML = answerHtml(a.p, a.r);
+      live.innerHTML = (a.p.fixed && a.p.fixed.length && a.r.length ? '<p class="theia-note">Showing results for \u201c' + esc(a.p.fixed.join(' ')) + '\u201d</p>' : '') + answerHtml(a.p, a.r);
       live.scrollTop = 0;
     }).catch(function () { live.innerHTML = '<p class="theia-note">I could not load the entries. Please reload the page.</p>'; });
   }
@@ -490,6 +539,18 @@
     input.addEventListener('input', function () { clearTimeout(timer); openPanel(); timer = setTimeout(suggest, 120); });
     $('theia-toggle').addEventListener('click', function () { box.classList.add('expanded'); input.focus(); });
     $('theia-close').addEventListener('click', function () { closePanel(); input.blur(); });
+    // Arrow keys move between results; Enter opens the focused one.
+    var items = function () { return Array.prototype.slice.call(panel.querySelectorAll('button[data-open], button[data-ask]')); };
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowDown') { var l = items(); if (l.length) { ev.preventDefault(); openPanel(); l[0].focus(); } }
+    });
+    panel.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+      var l = items(), i = l.indexOf(document.activeElement); if (i === -1) return;
+      ev.preventDefault();
+      if (ev.key === 'ArrowUp' && i === 0) { input.focus(); return; }
+      l[Math.max(0, Math.min(l.length - 1, i + (ev.key === 'ArrowDown' ? 1 : -1)))].focus();
+    });
     panel.addEventListener('click', function (ev) {
       var t = ev.target.closest('[data-open],[data-ask],[data-hash]'); if (!t) return;
       if (t.hasAttribute('data-ask')) { ask(t.getAttribute('data-ask')); return; }
