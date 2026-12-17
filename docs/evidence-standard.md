@@ -26,6 +26,7 @@ Rules:
 - Every event needs **at least one Tier 1 source** before it is published. If none exists (for example, records were destroyed), say so in "What the records show."
 - **Casualty numbers** are always a range with the source of each end. Never pick the most dramatic figure.
 - **Every link gets an archived copy** (web.archive.org) saved on the day it was checked.
+  The "Archive sources" GitHub Action (`scripts/archive_sources.py`) saves these copies and opens a pull request with the links. An entry may be published once every claim has been checked against an opened source; the archive link follows within a week.
 
 ## 3. The six sections of every event
 

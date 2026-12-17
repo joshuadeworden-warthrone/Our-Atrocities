@@ -1,0 +1,37 @@
+name: Archive sources
+# Saves a Wayback Machine copy of every source link that has no archived_url yet,
+# then opens a pull request with the new links. Runs weekly and on demand.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Most links to archive in one run"
+        default: "150"
+  schedule:
+    - cron: "0 6 * * 1"
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/archive_sources.py --limit "${{ github.event.inputs.limit || '150' }}"
+      - run: python3 scripts/build_pages.py
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "Nothing new to archive"; exit 0; fi
+          branch="archive-sources-$(date +%Y%m%d%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -am "Add archived copies of source links"
+          git push origin "$branch"
+          gh pr create --title "Add archived copies of source links" --body "Automated run of scripts/archive_sources.py." --base main --head "$branch"
