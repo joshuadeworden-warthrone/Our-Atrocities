@@ -452,7 +452,7 @@
     var k = iconKey(e);
     if (!iconCache[k]) {
       var kd = killedHigh(e);
-      iconCache[k] = window.OAIcons.make(e, e.type.primary, markerColor(e), { theory: isTheory(e), now: isNow(e), size: 1 + (kd ? Math.min(0.8, Math.log10(kd + 1) * 0.12) : 0) });
+      iconCache[k] = window.OAIcons.make(e, e.type.primary, markerColor(e), { theory: isTheory(e), now: isNow(e), size: (e.parent ? 0.6 : 1) * (1 + (kd ? Math.min(0.8, Math.log10(kd + 1) * 0.12) : 0)) });
     }
     return iconCache[k];
   }
@@ -483,6 +483,8 @@
         if (dx * dx + dy * dy < r * r) n++;
       });
       var f = Math.max(0.38, Math.min(1, 1 / Math.sqrt(1 + n * 0.45)));
+      // Sub-events (with a parent) only appear once you zoom in, unless one is open.
+      if (e.parent && alt > 1.1 && state.event !== e.id && !(tour.active && tourEventId === e.id)) f = 0.001;
       crowdFactor[e.id] = f;
       window.OAIcons.setCrowd(iconCache[iconKey(e)], f);
     });
@@ -554,6 +556,8 @@
     var title = function (k) { return T[k] || SECTION_TITLES[k]; };
     var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
     h += '<h2><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
+    var par = e.parent && events.find(function (x) { return x.id === e.parent; });
+    if (par) h += '<p class="part-of">Part of <button type="button" class="link" data-go="' + esc(par.id) + '">' + esc(par.title) + '</button></p>';
     h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
     h += '<p class="meta">' + (good ? 'Done by: ' : 'Responsible: ') + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
     h += [e.type.primary].concat(e.type.secondary || []).map(function (t) {
@@ -626,6 +630,8 @@
     if (qs.length) {
       h += '<h3>Questions to consider</h3><ul class="questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';
     }
+    var kids = events.filter(function (x) { return x.parent === e.id; }).sort(function (a, b) { return String(a.date.start).localeCompare(String(b.date.start)); });
+    if (kids.length) h += '<h3>Go deeper</h3><p class="notes">' + kids.length + ' documented incidents inside this event. Each has its own marker and full story.</p>' + linkList(kids.map(function (x) { return x.id; }));
     var answers = (e.responds_to || []).filter(function (id) { return events.some(function (x) { return x.id === id; }); });
     if (answers.length) h += '<h3>What this answered</h3>' + linkList(answers);
     var responses = events.filter(function (x) { return (x.responds_to || []).indexOf(e.id) !== -1; }).map(function (x) { return x.id; });
@@ -862,10 +868,11 @@
   }
   function compactCard(e) {
     var rv = revealedYear(e);
+    var nk = events.filter(function (x) { return x.parent === e.id; }).length;
     return '<button type="button" class="topic-card" data-go="' + esc(e.id) + '" style="--c:' + markerColor(e) + '">' +
       '<span class="card-top"><span class="card-glyph">' + esc(glyph(e)) + '</span>' + cardBadge(e) + '</span>' +
       '<b>' + esc(e.title) + '</b><span class="yrs">' + esc(e.date.display) + (rv && state.section === 'covert' ? ' · came to light ' + rv : '') + '</span>' +
-      '<span class="teaser">' + esc(teaser(e)) + '</span></button>';
+      '<span class="teaser">' + esc(teaser(e)) + '</span>' + (nk ? '<span class="deeper">' + nk + ' incidents inside</span>' : '') + '</button>';
   }
   function groupHtml(title, list, featured) {
     return '<section class="topic-group' + (featured ? ' featured' : '') + '"><h3>' + esc(title) + ' <small>' + list.length + '</small></h3><div class="topic-grid">' +
@@ -883,7 +890,7 @@
     feat.forEach(function (e) { used[e.id] = 1; });
     var byDate = state.section === 'now';
     var html = groups.map(function (g) {
-      var list = pool.filter(function (e) { return !used[e.id] && g[1](e); });
+      var list = pool.filter(function (e) { return !used[e.id] && !e.parent && g[1](e); });
       list.forEach(function (e) { used[e.id] = 1; });
       if (!list.length) return '';
       if (byDate) list.sort(function (a, b) { return lastUpdate(b).localeCompare(lastUpdate(a)); });
