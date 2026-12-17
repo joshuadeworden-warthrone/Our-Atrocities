@@ -623,3 +623,18 @@ body.story-open .legend, body.story-open .timeline { display: none; }
 .t-eras button.on { background: rgba(224,164,88,.22); color: #fff; }
 @media (max-width: 700px) { .t-head .t-range b { font-size: 14px; } .t-eras button { font-size: 10.5px; } }
 @media (max-width: 700px) { .t-sel { display: none; } }
+
+/* Polish pass (Dec 17): one calm control style, quieter chrome, no focus ring on panels opened by code. */
+.story:focus, .topics:focus, .about-card:focus { outline: none; }
+.story { border-color: rgba(255,255,255,.08); box-shadow: 0 18px 50px rgba(0,0,0,.55); border-radius: 14px; scrollbar-width: thin; scrollbar-color: #2c3548 transparent; }
+.story .banner { border-radius: 10px; }
+.topics-pill { border-color: var(--line); background: rgba(16,21,33,.85); color: var(--text); font-size: 14px; padding: 7px 14px; border-radius: 999px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.topics-pill::before { content: "\2630"; margin-right: 8px; color: var(--accent); font-size: 12px; }
+.topics-pill:hover { border-color: var(--accent); }
+.topbar button { transition: border-color .15s, background-color .15s, color .15s; }
+.foot a { color: var(--muted); text-decoration-color: rgba(154,163,181,.4); text-underline-offset: 3px; }
+.foot a:hover { color: var(--text); text-decoration-color: var(--accent); }
+@media (max-width: 700px) {
+  .topics-pill { font-size: 13px; padding: 6px 12px; }
+  .story { border-radius: 16px 16px 0 0; }
+}

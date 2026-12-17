@@ -746,7 +746,12 @@
     document.body.appendChild(scrim);
     $('theia-form').addEventListener('submit', function (ev) { ev.preventDefault(); ask(input.value); });
     input.addEventListener('focus', function () { load(); if (panel.hidden) { openPanel(); if (!input.value.trim()) live.innerHTML = introHtml(); } });
-    input.addEventListener('input', function () { clearTimeout(timer); asked = ''; openPanel(); timer = setTimeout(suggest, 120); });
+    input.addEventListener('input', function () {
+      clearTimeout(timer); asked = ''; openPanel();
+      // Deleting the question resets the globe's filters.
+      if (!input.value.trim() && window.OurAtrocities && window.OurAtrocities.clearFilters) window.OurAtrocities.clearFilters();
+      timer = setTimeout(suggest, 120);
+    });
     $('theia-toggle').addEventListener('click', function () { box.classList.add('expanded'); input.focus(); });
     $('theia-close').addEventListener('click', function () { closePanel(); input.blur(); });
     // Arrow keys move between results; Enter opens the focused one.

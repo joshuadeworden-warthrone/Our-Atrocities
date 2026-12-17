@@ -1365,7 +1365,9 @@
   }
   function setSection(sec) {
     if (!$('story').hidden) { $('story').hidden = true; state.event = ''; if (window.OAIcons) window.OAIcons.setActive(null); }
-    state.section = sec; state.covert = sec === 'covert';
+    // A new section starts clean: Theia's question and any filters from the last section are dropped.
+    var color = state.color; state = defaultState(); state.color = color; state.section = sec; state.covert = sec === 'covert';
+    var tq = $('theia-q'); if (tq) tq.value = '';
     if (tour.active) endTour();
     refreshFilterOptions();
     syncControls(); renderLegend(); refreshColors(); update();
@@ -1504,6 +1506,12 @@
       return d ? drawCard(d).toDataURL('image/jpeg', 0.82) : null;
     },
     region: function (e) { return regionOf(e); },
+    // Theia calls this when its search box is emptied: drop the question and every filter, keep the section.
+    clearFilters: function () {
+      if (!state.ask && !activeFilterCount()) return;
+      var keep = state.section; state = defaultState(); state.section = keep; state.covert = keep === 'covert';
+      refreshFilterOptions(); syncControls(); renderLegend(); refreshColors(); $('story').hidden = true; update();
+    },
     ids: function () { return { events: events.map(function (e) { return e.id; }), people: people.map(function (p) { return p.id; }) }; },
     openPlace: function (name) {
       if (!placeFeatures) return false;
