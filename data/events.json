@@ -14987,6 +14987,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from ICC and current-events research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked all 3 sources: totals (253 in 75 strikes, 23 presumed dead, 8 more, 3 survivors), War Powers report, Türk and Saul quotes, Rubio quote confirmed. Fixed: the court ordered the memo for in-camera review, not release; victims' countries matched to the sources; first-strike toll cut until sourced."
       }
     ],
     "id": "us-boat-strikes-2025",
@@ -15024,9 +15028,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Beginning September 2, 2025, U.S. forces have struck small boats in the Caribbean and eastern Pacific that the administration says were carrying drugs. The first strike killed 11 people; a second attack on survivors of that strike became the subject of congressional hearings. Strikes have continued into December 2026. The administration has not publicly presented evidence about the people on each boat.",
-      "who_was_affected": "At least 253 people killed, mostly unnamed. Families and governments in Venezuela, Colombia, Trinidad and Tobago and elsewhere have identified some of the dead as fishermen; this has not been independently verified for most cases.",
-      "what_the_records_show": "The administration's January 5, 2026 War Powers report says the president acted under his authority as Commander in Chief. A federal court ordered release of the Justice Department's legal memo on the strikes on September 30, 2026. UN Special Rapporteur Ben Saul's September 2026 report, covering 68 attacks and 223 deaths, found the strikes are 'serial extrajudicial killings' that 'plausibly constitute crimes against humanity.' UN High Commissioner Volker Türk said on October 31, 2025 that they 'violate international human-rights law.'",
+      "what_happened": "Beginning September 2, 2025, U.S. forces have struck small boats in the Caribbean and eastern Pacific that the administration says were carrying drugs. A follow-up 'double-tap' attack on survivors of the first strike led to allegations that Defense Secretary Hegseth ordered everyone killed, which senior commanders denied in testimony to Congress. Strikes have continued into December 2026. The administration has not publicly presented evidence about the people on each boat.",
+      "who_was_affected": "At least 253 people killed, mostly unnamed. Families in Trinidad and Tobago, Ecuador and elsewhere say some of the dead were fishermen or informal workers, not smugglers, and have filed lawsuits and petitions; this has not been independently verified for most cases.",
+      "what_the_records_show": "The administration's January 5, 2026 War Powers report says the president acted under his authority as Commander in Chief. On September 30, 2026 a federal court ordered the government to give the judge the Justice Department's legal memo on the strikes for private (in camera) review. UN Special Rapporteur Ben Saul's September 2026 report, covering 68 attacks and 223 deaths, found the strikes are 'serial extrajudicial killings' that 'plausibly constitute crimes against humanity.' UN High Commissioner Volker Türk said on October 31, 2025 that they 'violate international human-rights law.'",
       "what_those_responsible_said": [
         {
           "date": "2026-07",
@@ -15068,7 +15072,8 @@
         "publisher": "Just Security",
         "url": "https://justsecurity.org/124002/timeline-vessel-strikes-related-actions",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -15077,7 +15082,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/9/22/why-united-nations-says-us-boat-strikes-may-be-crimes-against-humanity",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -15086,7 +15092,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/12/7/us-military-launches-another-boat-strike-in-caribbean-sea-killing-two",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -15111,8 +15118,10 @@
       ]
     },
     "review_notes": [
-      "Need a Tier 1 source (SOUTHCOM releases or the UN rapporteur's report itself) before publishing; currently Tier 2 only. Evidence strength set to well-documented: the strikes are acknowledged; identities and legality are disputed."
-    ]
+      "Need a Tier 1 source (SOUTHCOM releases or the UN rapporteur's report itself) before publishing.",
+      "Source the first strike's toll (11 killed, Sept 2, 2025); cut until sourced (the tracker's early entries were not readable here)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -15125,6 +15134,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from ICC and current-events research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (Time), s2 (CFR), s3 (Al Jazeera). Fixed: Minab school was not a girls' school (Amnesty lists 66 boys, 54 girls among 110 children); Lamerd strike is alleged and denied by the U.S.; UN finding worded to the report as quoted. Several war-wide facts flagged as unsourced."
       }
     ],
     "id": "iran-war-2026",
@@ -15171,8 +15184,8 @@
     "content_warning": true,
     "sections": {
       "what_happened": "On February 28, 2026, the United States and Israel launched strikes on Iran, killing Supreme Leader Ali Khamenei and hitting nuclear and military sites. Iran fired missiles at Israel and at U.S. bases in the region, and fighting spread to Lebanon. A Pakistan-mediated ceasefire and a June memorandum halted large-scale fighting, but both sides have traded strikes since over alleged violations.",
-      "who_was_affected": "Civilians in Iran, Israel, Lebanon and Gulf states. The deadliest single incident documented so far is the strike on a girls' elementary school in Minab on the first day (see its own entry).",
-      "what_the_records_show": "The UN Independent International Fact-Finding Mission on Iran reported on September 17, 2026 that there are 'reasonable grounds to believe' the U.S. committed war crimes in two strikes on February 28, at Minab and at a sports complex in Lamerd, killing at least 178 civilians. The same report found Iran's government committed crimes against humanity in its earlier protest crackdown.",
+      "who_was_affected": "Civilians in Iran, Israel, Lebanon and Gulf states. The deadliest single incident documented so far is the strike on an elementary school in Minab on the first day (see its own entry).",
+      "what_the_records_show": "The UN Independent International Fact-Finding Mission on Iran reported on September 17, 2026 that there are 'reasonable grounds to believe' the U.S. committed a war crime by launching indiscriminate attacks, citing the Minab school strike (over 150 killed, about 120 of them children) and an alleged strike on a sports complex in Lamerd (22 killed), which the U.S. denied; together at least 178 civilians. The same report found Iran's government likely committed crimes against humanity in its earlier protest crackdown.",
       "what_those_responsible_said": [
         {
           "date": "2026-06-17",
@@ -15205,7 +15218,8 @@
         "publisher": "TIME",
         "url": "https://time.com/article/2026/09/18/us-iran-israel-war-crimes-strike-minab-school-un-report/",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -15214,7 +15228,8 @@
         "publisher": "Council on Foreign Relations",
         "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran/alerts",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -15223,7 +15238,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/9/17/un-fact-finding-mission-says-us-committed-possible-war-crimes-in-iran",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -15248,8 +15264,10 @@
       ]
     },
     "review_notes": [
-      "Ceasefire dates and the overall casualty range need a Tier 1 source (UN report A/HRC/61 series). The rights-group civilian figure is a floor; no upper bound found yet. War-powers vote details to confirm."
-    ]
+      "Cut or source (not in s1-s3): Iranian missile fire at Israel and U.S. bases, fighting in Lebanon, the rights-group civilian count (1,700+) and Lebanon's 4,300+ in the scale notes, the war powers resolutions, and the U.S./Israeli nuclear justification in the dispute.",
+      "Needs Tier 1: the UN mission report (A/HRC/61 series)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -15261,6 +15279,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from ICC and current-events research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked all 3 sources. Fixed a real error: the victims were not 'mostly girls' (Amnesty: 66 boys, 54 girls of 110 listed). UN wording matched to the quoted report; NYT-specific attribution replaced with what Time reports. Needs Tier 1."
       }
     ],
     "id": "minab-school-strike-2026",
@@ -15301,8 +15323,8 @@
     "content_warning": true,
     "sections": {
       "what_happened": "At about 10:45 a.m. on February 28, 2026, roughly an hour into the U.S.-Israeli attack on Iran, missiles struck an elementary school in Minab next to a Revolutionary Guard naval compound. Satellite images show the school had been walled off from the compound since at least 2016. The western half of the school was destroyed.",
-      "who_was_affected": "Schoolchildren, mostly girls, and staff. Amnesty documented at least 110 schoolchildren killed by March 3.",
-      "what_the_records_show": "Gen. Dan Caine confirmed on March 2 that U.S. Navy Tomahawks were fired in southern Iran that day. A preliminary U.S. military finding reported by the New York Times on March 11 traced the strike to outdated target data from the Defense Intelligence Agency. The Pentagon's formal investigation was still open in September 2026. The UN fact-finding mission found 'the US failed in its obligation to do everything feasible to verify that it was a military objective' and that the strike 'went beyond mere negligence.'",
+      "who_was_affected": "Schoolchildren, boys and girls, and staff. Amnesty documented at least 110 schoolchildren killed by March 3 (66 boys and 54 girls in the judiciary's list).",
+      "what_the_records_show": "Gen. Dan Caine confirmed on March 2 that U.S. Navy Tomahawks were fired in southern Iran on February 28. A U.S. official said outdated Defense Intelligence Agency target coordinates likely caused the strike. The Pentagon's investigation was still open in September 2026. The UN fact-finding mission found the U.S. failed to verify that the building was a military objective and that the strike 'went beyond mere negligence.'",
       "what_those_responsible_said": [
         {
           "date": "2026-03-09",
@@ -15341,7 +15363,8 @@
         "publisher": "Amnesty International",
         "url": "https://www.amnesty.org/en/latest/news/2026/03/usa-iran-those-responsible-for-deadly-and-unlawful-us-strike-on-school-that-killed-over-100-children-must-be-held-accountable/",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -15350,7 +15373,8 @@
         "publisher": "TIME",
         "url": "https://time.com/article/2026/09/18/us-iran-israel-war-crimes-strike-minab-school-un-report/",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -15359,7 +15383,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/9/17/un-fact-finding-mission-says-us-committed-possible-war-crimes-in-iran",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -15379,8 +15404,10 @@
       ]
     },
     "review_notes": [
-      "Needs Tier 1: link the UN mission report PDF once confirmed, and the Pentagon investigation when released. Victim photos must not be used (evidence standard 6). Trump's March 9 words are a fragment; check full quote."
-    ]
+      "Needs Tier 1: the UN mission report PDF and the Pentagon investigation when released.",
+      "Victim photos must not be used (evidence standard 6)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -15392,6 +15419,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from ICC and current-events research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (Al Jazeera): 150 aircraft, custody, Trump's 'run' Venezuela and quote confirmed (quote extended). 'Drug-trafficking charges' and 'indicted' softened to the source's wording. Congressional votes still to confirm."
       }
     ],
     "id": "us-venezuela-raid-2026",
@@ -15429,14 +15460,14 @@
     "evidence_strength": "well-documented",
     "content_warning": false,
     "sections": {
-      "what_happened": "Early on January 3, 2026, about 150 U.S. aircraft struck Venezuelan air defenses and helicopters landed at President Nicolás Maduro's compound in Caracas. Maduro and his wife, Cilia Flores, were seized and flown to New York to face drug-trafficking charges. President Trump said the U.S. would oversee Venezuela until a new government formed.",
+      "what_happened": "Early on January 3, 2026, about 150 U.S. aircraft struck Venezuelan air defenses and helicopters landed at President Nicolás Maduro's compound in Caracas. Maduro and his wife, Cilia Flores, were taken into U.S. custody and Maduro was flown to New York, over his alleged role in shipping drugs to the U.S. President Trump said the U.S. would 'run' Venezuela until a new leader was chosen.",
       "who_was_affected": "Venezuelan soldiers and civilians killed in the strikes (at least 40 by one official account); the people of Venezuela, whose government was removed by a foreign military.",
       "what_the_records_show": "The administration's January 5, 2026 War Powers report cites the president's authority as Commander in Chief. In Congress, a House war powers resolution failed 215 to 215 on January 22, and a Senate resolution failed 50 to 50 on January 14 with the Vice President breaking the tie. UN experts had called the earlier naval blockade of Venezuela illegal armed aggression in December 2025.",
       "what_those_responsible_said": [
         {
           "date": "2026-01-03",
           "speaker": "Donald Trump, U.S. President",
-          "quote": "We're not doing this in vain.",
+          "quote": "We're going to make sure that country is run properly. We're not doing this in vain.",
           "source_id": "s1"
         }
       ],
@@ -15445,7 +15476,7 @@
           "question": "Law enforcement or illegal use of force?",
           "positions": [
             {
-              "view": "The administration presents it as arresting an indicted drug trafficker.",
+              "view": "The administration presents it as a 'massive joint military and law enforcement raid' against a leader it accuses of drug shipping.",
               "source_id": "s1"
             },
             {
@@ -15464,7 +15495,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/1/4/how-the-us-attack-on-venezuela-abduction-of-maduro-unfolded",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -15473,7 +15505,8 @@
         "publisher": "Just Security",
         "url": "https://justsecurity.org/124002/timeline-vessel-strikes-related-actions",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened 2026-12-17; tracker page truncated, Venezuela-related entries (war powers votes, UN experts on blockade) not confirmed"
       }
     ],
     "current": {
@@ -15488,8 +15521,10 @@
       ]
     },
     "review_notes": [
-      "Type conquest-occupation comes from PR #3; ask Joshua if he prefers another type. Casualty figure is a single anonymous-sourced floor; find an official or HRW count. Need Tier 1 (War Powers report text)."
-    ]
+      "Confirm the war powers votes (House 215-215 on Jan 22; Senate 50-50 on Jan 14) and the UN experts' December 2025 'illegal armed aggression' statement with Tier 1 sources (congress.gov roll calls, OHCHR); s2 could not be read that far.",
+      "Casualty figure is a single anonymous-sourced floor; find an official or HRW count. Type conquest-occupation: ask Joshua."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
@@ -15502,6 +15537,10 @@
       {
         "date": "2026-12-17",
         "change": "Created from ICC and current-events research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (PBS timeline) and s2 (Fox 9). Fixed: the medical examiner, prosecutor departures and expert claims are not in the sources and were cut; self-defense positions attributed (Vance) and Pretti's gun described as the source does; added that no charges were filed for the two deaths."
       }
     ],
     "id": "operation-metro-surge-2026",
@@ -15543,9 +15582,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On December 1, 2025, the Department of Homeland Security began an immigration enforcement surge in the Twin Cities, home to the largest Somali community in the U.S. On January 7, 2026, an ICE officer shot and killed Renée Good, 37, a U.S. citizen and mother of three, in her car; bystanders filmed it. On January 24, a Border Patrol agent shot and killed Alex Pretti, 37, a U.S. citizen and VA intensive-care nurse, after he stepped between agents and a woman; video shows him holding a phone and being pinned by several officers before shots were fired into his back. Border czar Tom Homan announced the end of the operation on February 12.",
+      "what_happened": "On December 1, 2025, the Department of Homeland Security began an immigration enforcement surge in the Twin Cities, home to the largest Somali community in the U.S. On January 7, 2026, an ICE officer shot and killed Renée Good, 37, a U.S. citizen and mother of three, in her car; bystanders filmed it. On January 24, a Border Patrol agent shot and killed Alex Pretti, 37, a U.S. citizen and VA intensive-care nurse, after he stepped between agents and a woman; bystander video shows him holding only a phone, agents appearing to disarm him of a holstered, licensed gun, and then several shots into his back. Border czar Tom Homan announced the end of the operation on February 12.",
       "who_was_affected": "Renée Good and Alex Pretti and their families; about 4,000 people arrested; Somali and Latino residents; protesters and journalists, some later charged.",
-      "what_the_records_show": "The Hennepin County medical examiner listed Pretti's death as a homicide. Federal and state investigations have stalled; several federal prosecutors left the Minnesota U.S. Attorney's office. Use-of-force experts said the Pretti video undermined the federal account of self-defense.",
+      "what_the_records_show": "No charges have been filed in the deaths of Renée Good or Alex Pretti as of August 2026; Pretti's attorney says the federal government is blocking the state investigation. Two federal agents have been charged over other uses of force during the operation.",
       "what_those_responsible_said": [
         {
           "date": "2026-01-07",
@@ -15565,11 +15604,11 @@
           "question": "Were the shootings self-defense?",
           "positions": [
             {
-              "view": "Federal officials said Good tried to hit an officer with her car and that Pretti was armed.",
+              "view": "Vice President Vance said the officer fired in self-defense because Good was trying to hit him with her car; officials said Pretti was armed (he carried a licensed, holstered gun).",
               "source_id": "s1"
             },
             {
-              "view": "Minneapolis and Minnesota officials and the video record dispute both accounts; Pretti appears to have been disarmed before he was shot.",
+              "view": "Videos make the Good account unclear, and agents appear to have disarmed Pretti before the first shot; his attorney says murder charges are warranted.",
               "source_id": "s1"
             }
           ]
@@ -15584,7 +15623,8 @@
         "publisher": "PBS NewsHour",
         "url": "https://www.pbs.org/newshour/nation/a-timeline-of-trumps-immigration-crackdown-in-minnesota",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -15593,7 +15633,8 @@
         "publisher": "FOX 9",
         "url": "https://fox9.com/news/ice-shootings-where-do-minnesotas-criminal-investigations-stand-aug-20-2026",
         "archived_url": "",
-        "checked": "2026-12-17"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "current": {
@@ -15613,8 +15654,10 @@
       ]
     },
     "review_notes": [
-      "Need Tier 1: medical examiner ruling and any charging decision. Confirm Trump quote date. Victims are named because they are widely public; keep wording respectful."
-    ]
+      "Need Tier 1: medical examiner rulings and any charging decision.",
+      "Cut until sourced: Hennepin County medical examiner's homicide ruling on Pretti, federal prosecutors leaving the U.S. Attorney's office, and use-of-force experts' views on the video (none are in s1 or s2)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
