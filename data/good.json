@@ -3047,21 +3047,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "NAGPRA requires federal agencies and museums that get federal money to return Native American human remains, burial objects and sacred items to tribes, and protects Native graves on federal land. New rules in 2024 required museums to get tribes' consent before displaying or studying them.",
-      "who_was_affected": "Native nations seeking the return of ancestors taken from graves, battlefields and massacre sites over more than a century.",
+      "what_happened": "Since 1990, federal law (NAGPRA) has provided for the protection and return of Native American human remains, funerary objects, sacred objects and objects of cultural patrimony. Items removed from federal or tribal lands belong first to lineal descendants, Indian Tribes and Native Hawaiian organizations.",
+      "who_was_affected": "Native nations and Native Hawaiian organizations seeking the return of ancestors and cultural items.",
       "what_the_records_show": "The National Park Service runs the program and publishes inventories and repatriation notices.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Is it working?",
-          "positions": [
-            {
-              "view": "More than 30 years on, universities and museums still held the remains of tens of thousands of Native people, according to reporting by ProPublica.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -3072,7 +3062,7 @@
         "url": "https://www.nps.gov/subjects/nagpra/index.htm",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -3082,11 +3072,19 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked the NPS overview: it confirms only that federal law since 1990 provides for protection and return. Cut the 2024 rules and ProPublica figures (not in source). Needs the act text."
       }
     ],
     "review_notes": [
-      "Add the ProPublica Repatriation Project as a Tier 2 source with its current numbers."
-    ]
+      "Add the act text (25 U.S.C. 3001 and following) for the November 16, 1990 date and the duty on federal agencies and federally funded museums to repatriate; the NPS overview doesn't state them."
+    ],
+    "additions": [
+      "Source the 2024 consent rules and the ProPublica Repatriation Project's count of remains still held (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
@@ -3139,7 +3137,7 @@
           "question": "Words or action?",
           "positions": [
             {
-              "view": "In Hawaii v. Office of Hawaiian Affairs (2009) the Supreme Court ruled that the resolution creates no legal rights and returns no land.",
+              "view": "In Hawaii v. Office of Hawaiian Affairs (March 31, 2009) the Supreme Court held that the resolution's language is conciliatory, creates no substantive rights, and did not strip Hawaii of its authority to sell the lands.",
               "source_id": "s2"
             }
           ]
@@ -3155,17 +3153,17 @@
         "url": "https://www.congress.gov/bill/103rd-congress/senate-joint-resolution/19",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened 2026-12-17: shows only the introduced-bill summary; the quote, Public Law number and signing date are not on it"
       },
       {
         "id": "s2",
         "tier": 1,
-        "title": "Hawaii v. Office of Hawaiian Affairs, 556 U.S. 163 (2009)",
+        "title": "Hawaii v. Office of Hawaiian Affairs, 556 U.S. 163 (2009), syllabus (Cornell LII copy)",
         "publisher": "Supreme Court of the United States",
-        "url": "https://www.supremecourt.gov/opinions/08pdf/07-1372.pdf",
+        "url": "https://www.law.cornell.edu/supremecourt/text/07-1372",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [
@@ -3177,18 +3175,22 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked s1 (summary only) and s2 via Cornell LII (2009 ruling confirmed and reworded). Stays in review until the enrolled text is linked."
       }
     ],
     "review_notes": [
-      "'overthrow-of-hawaii' exists only on the massacres/conquests branch.",
-      "congress.gov page read showed only the introduced summary; confirm Public Law 103-150 and signing date on the enrolled text."
-    ]
+      "Link the enrolled text of Public Law 103-150 (govinfo) to confirm the apology quote, the U.S. agents' and Marines' role, the 'never directly relinquished' clause and the November 23, 1993 signing; congress.gov shows only the summary."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "northwest-ordinance",
     "title": "Northwest Ordinance",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Marietta, Ohio (first settlement under the ordinance)",
       "country": "United States",
@@ -3219,8 +3221,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Northwest Ordinance set up how the land north of the Ohio River would be governed and become new states (Ohio, Indiana, Illinois, Michigan, Wisconsin and part of Minnesota). It banned slavery there, protected freedom of religion and trial by jury, and promised support for schools.",
-      "who_was_affected": "Settlers and later citizens of five and a half states. Its slavery ban made the Ohio River a line between slave and free territory.",
+      "what_happened": "Adopted July 13, 1787, the Northwest Ordinance set up how the territory northwest of the Ohio River would be governed and divided into not less than three nor more than five new states. It banned slavery there, protected freedom of worship and trial by jury, and declared that schools and the means of education shall forever be encouraged.",
+      "who_was_affected": "Settlers and later citizens of the states formed from the territory.",
       "what_the_records_show": "The original is held by the National Archives.",
       "what_those_responsible_said": [
         {
@@ -3235,7 +3237,7 @@
           "question": "Promises to Native nations",
           "positions": [
             {
-              "view": "Article 3 promised that Native land 'shall never be taken from them without their consent' except in 'just and lawful wars'. In practice the territory was taken through war and pressured treaties.",
+              "view": "Article 3 promised that Native land 'shall never be taken from them without their consent' except in 'just and lawful wars authorized by Congress'.",
               "source_id": "s1"
             }
           ]
@@ -3244,7 +3246,7 @@
           "question": "Limits of the slavery ban",
           "positions": [
             {
-              "view": "It included a clause for returning people who escaped slavery, and some settlers kept enslaved people under indenture schemes for years.",
+              "view": "Article 6 also said people who escaped slavery into the territory could be lawfully reclaimed and returned.",
               "source_id": "s1"
             }
           ]
@@ -3260,7 +3262,7 @@
         "url": "https://www.archives.gov/milestone-documents/northwest-ordinance",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "listed on the National Archives milestone index 2026-12-17; page not opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -3270,15 +3272,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives page; Article 6 and Article 3 quotes confirmed. Cut uncited state list, indenture and 'taken through war' claims."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source the states later formed (Ohio, Indiana, Illinois, Michigan, Wisconsin, part of Minnesota), how the land was taken in practice, indenture schemes, and the Ohio River as a slave/free line (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "slave-trade-ban-1807",
     "title": "Act Prohibiting Importation of Slaves",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
       "country": "United States",
@@ -3309,7 +3319,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On the earliest date the Constitution allowed, Congress banned bringing enslaved people into the United States from abroad. President Jefferson signed it on March 2, 1807, and it took effect on January 1, 1808.",
+      "what_happened": "The Constitution barred Congress from prohibiting the importation of enslaved people before 1808. President Jefferson signed the Act to Prohibit the Importation of Slaves on March 2, 1807, and it took effect on January 1, 1808, with heavy penalties for international traders.",
       "who_was_affected": "Africans who would otherwise have been captured and shipped to the United States.",
       "what_the_records_show": "The act (2 Stat. 426) is held by the National Archives.",
       "what_those_responsible_said": [],
@@ -3318,7 +3328,7 @@
           "question": "Did it end slavery or the trade?",
           "positions": [
             {
-              "view": "It did not end slavery. The trade in people inside the United States grew, as about a million people were moved from the upper South to the Deep South. Smuggling continued, and enforcement was weak for decades.",
+              "view": "It did not end the domestic sale of enslaved people, and it drove the trade underground.",
               "source_id": "s1"
             }
           ]
@@ -3334,7 +3344,7 @@
         "url": "https://www.docsteach.org/documents/document/act-prohibit-importation-slaves",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [
@@ -3347,17 +3357,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives (DocsTeach) record. Cut the uncited one-million figure and weak-enforcement claim."
       }
     ],
-    "review_notes": [
-      "Add a Tier 2 source for the domestic slave trade figure (about one million people moved)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the growth of the domestic slave trade (about one million people moved to the Deep South) and weak enforcement (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "emancipation-proclamation",
     "title": "Emancipation Proclamation",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
       "country": "United States",
@@ -3388,13 +3404,13 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In the middle of the Civil War, President Lincoln declared that enslaved people in the states in rebellion were free. It also allowed Black men to serve in the Union Army and Navy.",
-      "who_was_affected": "Millions of enslaved people in the Confederate states it covered. Freedom came as Union troops advanced. Almost 200,000 Black soldiers and sailors fought for the Union by the war's end, according to the National Archives.",
+      "what_happened": "On January 1, 1863, in the middle of the Civil War, President Lincoln declared that enslaved people in the states and parts of states still in rebellion were free. It also allowed Black men to be received into the armed services.",
+      "who_was_affected": "Enslaved people in the Confederate areas it covered. Every advance of federal troops expanded the domain of freedom. Almost 200,000 Black soldiers and sailors fought for the Union by the war's end, according to the National Archives.",
       "what_the_records_show": "The original is held by the National Archives.",
       "what_those_responsible_said": [
         {
           "date": "1863-01-01",
-          "speaker": "Emancipation Proclamation",
+          "speaker": "Emancipation Proclamation, quoting the September 22, 1862 preliminary proclamation",
           "quote": "all persons held as slaves within any State or designated part of a State, the people whereof shall then be in rebellion against the United States, shall be then, thenceforward, and forever free",
           "source_id": "s1"
         }
@@ -3404,7 +3420,7 @@
           "question": "Who did it actually free?",
           "positions": [
             {
-              "view": "It did not apply to the border slave states loyal to the Union or to areas already under Union control. It was a war measure, and slavery ended nationwide only with the 13th Amendment in 1865.",
+              "view": "It did not apply to the loyal border slave states or to parts of the Confederacy already under Union control, and it did not end slavery in the nation.",
               "source_id": "s1"
             }
           ]
@@ -3420,7 +3436,7 @@
         "url": "https://www.archives.gov/milestone-documents/emancipation-proclamation",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -3430,7 +3446,7 @@
         "url": "https://www.archives.gov/milestone-documents/war-department-general-order-143",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "listed on the National Archives milestone index 2026-12-17; page not opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [
@@ -3442,17 +3458,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives pages. Quote attributed to the preliminary proclamation it repeats; 13th Amendment line cut here (covered in its own entry)."
       }
     ],
-    "review_notes": [
-      "Add a census-based source for the number of enslaved people in the states covered (often given as about 3.5 million)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a census-based count of enslaved people in the covered states (about 3.5 million) and a source tying the nationwide end of slavery to the 13th Amendment here (linked good entry: reconstruction-amendments)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "freedmens-bureau",
     "title": "Freedmen's Bureau",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Howard University, Washington, D.C. (named for Bureau head Oliver O. Howard)",
       "country": "United States",
@@ -3483,16 +3505,16 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Congress created the Bureau of Refugees, Freedmen, and Abandoned Lands in March 1865. It gave out food and clothing, ran hospitals, helped set up schools, oversaw labor contracts between freed people and planters, and legalized marriages made during slavery.",
-      "who_was_affected": "Millions of freed people and poor white refugees across the South. Many Black colleges, including Howard, Fisk and Hampton, were founded with its help.",
-      "what_the_records_show": "The National Archives holds the Bureau's records, which are now a key source for Black family history.",
+      "what_happened": "Congress created the Bureau of Refugees, Freedmen, and Abandoned Lands on March 3, 1865. It issued rations and clothing, ran hospitals and refugee camps, helped establish schools, supervised labor contracts and helped legalize marriages entered into during slavery.",
+      "who_was_affected": "Freed people and refugees across the South.",
+      "what_the_records_show": "The National Archives holds the Bureau's records, an invaluable source for historians and genealogists on the African American experience.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Why was it so short-lived?",
           "positions": [
             {
-              "view": "President Andrew Johnson opposed it and returned confiscated land to former owners, so the promise of land for freed people was broken. Most of its work ended by 1868 and it was closed in 1872.",
+              "view": "The bulk of its work was done between June 1865 and December 1868, and it was abolished in 1872.",
               "source_id": "s1"
             }
           ]
@@ -3508,7 +3530,7 @@
         "url": "https://www.archives.gov/research/african-americans/freedmens-bureau",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [
@@ -3520,17 +3542,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives page. Cut uncited colleges, poor whites and Johnson land-restoration claims."
       }
     ],
-    "review_notes": [
-      "Add a Tier 2 source for the colleges and for Johnson's land restoration."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the colleges founded with its help (Howard, Fisk, Hampton), aid to poor white refugees, and Andrew Johnson's opposition and land restoration (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "pendleton-act",
     "title": "Pendleton Civil Service Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
       "country": "United States",
@@ -3561,21 +3589,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After President James Garfield was shot by a disappointed office seeker, Congress passed the Pendleton Act. It required many federal jobs to be filled by competitive exams instead of political favors, and barred firing workers for political reasons or forcing them to give to campaigns.",
-      "who_was_affected": "The public, which got a government staffed on merit, and federal workers protected from political pressure. At first it covered about 10 percent of the 132,000 federal jobs, a share that grew over time.",
+      "what_happened": "After President James Garfield was killed by a disgruntled job seeker, Congress passed the Pendleton Act, approved January 16, 1883. It required covered federal jobs to be awarded on merit through competitive exams, and made it unlawful to fire or demote covered workers for political reasons or require political contributions.",
+      "who_was_affected": "The public and federal workers. At first it covered 10 percent of the government's 132,000 employees; its scope has since broadened to most of the 2.9 million federal positions.",
       "what_the_records_show": "The signed act is held by the National Archives.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Is it still secure?",
-          "positions": [
-            {
-              "view": "Presidents and Congress have long debated how many federal workers should be protected from being fired at will. Recent efforts to reclassify tens of thousands of civil servants have renewed the fight.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -3586,7 +3604,7 @@
         "url": "https://www.archives.gov/milestone-documents/pendleton-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -3596,17 +3614,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives page; all facts confirmed. Cut the uncited reclassification dispute."
       }
     ],
-    "review_notes": [
-      "Add a Tier 2 source on 'Schedule F' / 2025 reclassification efforts."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the Schedule F / 2025 reclassification debate (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "seventeenth-amendment",
     "title": "17th Amendment: voters elect senators",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
       "country": "United States",
@@ -3637,21 +3661,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Before 1913, state legislatures chose U.S. senators, which led to deadlocks and bribery scandals. The 17th Amendment gave voters the power to elect their senators directly.",
+      "what_happened": "Before 1913, state legislatures chose U.S. senators. Some deadlocked when different parties controlled different houses, and a 1912 Senate probe examined bribery in the election of Illinois Senator William Lorimer. Passed by Congress on May 13, 1912, and ratified on April 8, 1913, the 17th Amendment let voters elect their senators directly.",
       "who_was_affected": "Voters in every state.",
       "what_the_records_show": "The text and ratification dates are published by the National Archives.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Was it a good change?",
-          "positions": [
-            {
-              "view": "Some argue it weakened the states' voice in Washington, and a few politicians have proposed repealing it.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -3662,7 +3676,7 @@
         "url": "https://www.archives.gov/milestone-documents/17th-amendment",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "listed on the National Archives milestone index 2026-12-17; page not opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -3672,7 +3686,7 @@
         "url": "https://www.archives.gov/founding-docs/amendments-11-27",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened earlier in this pass; not needed for claims 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -3682,9 +3696,17 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives page; dates and context confirmed. Cut uncited repeal debate."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source arguments that it weakened the states and repeal proposals (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
