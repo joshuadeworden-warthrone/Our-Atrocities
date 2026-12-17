@@ -53,6 +53,11 @@
       "as_of": "2026-12-17",
       "updates": [
         {
+          "date": "2025-07-13",
+          "text": "UN Human Rights Office: 875 Palestinians killed while seeking food since late May 2025, most near Gaza Humanitarian Foundation sites.",
+          "source_id": "c4"
+        },
+        {
           "date": "2026-06-17",
           "text": "Gaza Health Ministry: more than 1,000 Palestinians killed by Israeli fire since the October 2025 ceasefire.",
           "source_id": "c2"
@@ -109,6 +114,15 @@
         "url": "https://www.aljazeera.com/news/2026/12/13/israeli-forces-kill-palestinian-girl-as-deadly-attacks-continue-in-gaza",
         "archived_url": "",
         "checked": "2026-12-17"
+      },
+      {
+        "id": "c4",
+        "tier": 1,
+        "title": "Gaza: 875 people confirmed dead trying to source food in recent weeks",
+        "publisher": "UN in Palestine",
+        "url": "https://palestine.un.org/en/node/298044",
+        "archived_url": "",
+        "checked": "2026-12-17"
       }
     ]
   },
@@ -117,6 +131,11 @@
       "status": "ongoing",
       "as_of": "2026-12-17",
       "updates": [
+        {
+          "date": "2026-01-28",
+          "text": "Fighting moves to Kordofan: RSF drone strikes kill dozens in Dilling after the army breaks a nearly two-year siege; Kadugli remains besieged with famine confirmed.",
+          "source_id": "c3"
+        },
         {
           "date": "2026-02-19",
           "text": "UN Fact-Finding Mission says the RSF's October 2025 takeover of El Fasher bears 'hallmarks of genocide.'",
@@ -150,6 +169,15 @@
         "title": "Sudan: 'Hallmarks of genocide' found in El Fasher, UN investigators detail",
         "publisher": "UN Geneva",
         "url": "https://www.ungeneva.org/en/news-media/news/2026/02/116043/sudan-hallmarks-genocide-found-el-fasher-un-investigators-detail",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "c3",
+        "tier": 2,
+        "title": "Dozens killed in RSF drone attack in war-torn Sudan's South Kordofan",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/1/29/dozens-killed-in-rsf-drone-attack-in-war-torn-sudans-south-kordofan",
         "archived_url": "",
         "checked": "2026-12-17"
       }
@@ -207,6 +235,35 @@
         "title": "Statement of the Prosecutor of the ICC, Karim A. A. Khan QC, following the application for an expedited order under article 18(2) in the situation in Afghanistan",
         "publisher": "International Criminal Court",
         "url": "https://www.icc-cpi.int/news/statement-prosecutor-international-criminal-court-karim-khan-qc-following-application",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ]
+  },
+  "tigray-war": {
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-08",
+          "text": "Fighting between the federal government and the TPLF resumes, breaking the 2022 ceasefire and spreading to Afar and Amhara.",
+          "source_id": "c1"
+        },
+        {
+          "date": "2026-12-11",
+          "text": "HRW: Ethiopian army shelling of Alamata and Maichew in September killed or wounded at least 62 civilians; calls for a war-crimes investigation.",
+          "source_id": "c1"
+        }
+      ]
+    },
+    "sources_add": [
+      {
+        "id": "c1",
+        "tier": 2,
+        "title": "Human Rights Watch urges probe into alleged war crimes in Ethiopia's Tigray",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/11/human-rights-watch-urges-probe-into-alleged-war-crimes-in-ethiopias-tigray",
         "archived_url": "",
         "checked": "2026-12-17"
       }

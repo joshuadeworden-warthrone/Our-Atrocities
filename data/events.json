@@ -14531,5 +14531,729 @@
       }
     ],
     "review_notes": "Non-state/de facto authority: Taliban are the de facto government, so evidence standard 1.2 is met. Taliban quote needed from a direct source."
+  },
+  {
+    "status": "review",
+    "related": [
+      "ice-detention-deaths-2025"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from current-events research, batch 2"
+      }
+    ],
+    "id": "cecot-deportations-2025",
+    "title": "Deportations to El Salvador's CECOT Prison",
+    "location": {
+      "name": "Center for Terrorism Confinement (CECOT), Tecoluca, El Salvador",
+      "country": "El Salvador",
+      "lat": 13.53,
+      "lng": -88.78,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2025-03",
+      "end": "2025-07",
+      "display": "March to July 2025 (court case continuing)"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Department of Homeland Security; deportations under the Alien Enemies Act"
+      },
+      {
+        "party": "El Salvador",
+        "unit": "Prison authorities at CECOT"
+      }
+    ],
+    "type": {
+      "primary": "torture-detention",
+      "secondary": [
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 252,
+        "high": 252
+      },
+      "notes": "252 Venezuelans sent to CECOT in March and April 2025, 137 of them under the Alien Enemies Act."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In March and April 2025 the U.S. flew 252 Venezuelan men to El Salvador's maximum-security CECOT prison, accusing many of belonging to the Tren de Aragua gang. 137 were removed under the 1798 Alien Enemies Act, despite a judge's emergency order to turn the flights around. In mid-July 2025 El Salvador sent all 252 to Venezuela in exchange for 10 U.S. citizens and residents held there.",
+      "who_was_affected": "252 Venezuelan men, most with no criminal conviction in the U.S. according to court filings and reporting, and their families, who for months did not know where they were.",
+      "what_the_records_show": "Human Rights Watch and Cristosal interviewed 40 former detainees and 150 relatives and lawyers and documented beatings by guards and riot police, sexual violence, enforced disappearance and inhumane conditions. Judge James Boasberg ruled the men were denied due process and, in February 2026, ordered the government to help those who want to return to challenge their removal.",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-02",
+          "speaker": "Tricia McLaughlin, DHS spokesperson",
+          "quote": "removed under the proper legal authorities",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Were the men gang members, and was the removal lawful?",
+          "positions": [
+            {
+              "view": "DHS says the men were removed lawfully as members of a terrorist gang.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The court found they were denied due process; HRW says the U.S. is complicit in torture and enforced disappearance.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "US/El Salvador: Torture of Venezuelan Deportees",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2025/11/12/us/el-salvador-torture-of-venezuelan-deportees",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Federal judge orders return of Venezuelan migrants deported to El Salvador under Alien Enemies Act",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2026/02/12/nx-s1-5712542/federal-judge-orders-return-of-venezuelan-migrants-deported-to-el-salvador-under-alien-enemies-act",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "in-court",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2025-11-12",
+          "text": "HRW report documents torture at CECOT.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-02-12",
+          "text": "Judge Boasberg orders the government to facilitate return of men who want to contest removal.",
+          "source_id": "s2"
+        }
+      ]
+    },
+    "court": [
+      {
+        "body": "U.S. District Court for D.C.",
+        "case": "J.G.G. v. Trump",
+        "stage": "trial",
+        "date": "2026-02-12",
+        "summary": "Court found due process was denied and ordered the government to facilitate return.",
+        "source_id": "s2"
+      }
+    ],
+    "review_notes": "Confirm exact flight dates (March 15-16, 2025) and July 2025 exchange date from a Tier 1 court filing. Case name to confirm."
+  },
+  {
+    "status": "review",
+    "related": [
+      "no-kings-protests",
+      "operation-metro-surge-2026"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from current-events research, batch 2"
+      }
+    ],
+    "id": "national-guard-deployments-2025",
+    "title": "National Guard Deployments to U.S. Cities",
+    "location": {
+      "name": "Los Angeles, Washington D.C., Chicago, Portland",
+      "country": "United States",
+      "state": "Illinois",
+      "lat": 41.88,
+      "lng": -87.63,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2025-06",
+      "end": "2026-01",
+      "display": "June 2025 to January 2026"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Federalized National Guard and active-duty troops under presidential order"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "No deaths attributed to the deployments in the sources reviewed."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Beginning with Los Angeles in June 2025 during protests against immigration raids, the president federalized National Guard units over governors' objections and sent troops to several cities, including Washington, Chicago and Portland. Federal courts blocked or limited several deployments. On December 23, 2025 the Supreme Court refused to allow the Chicago-area deployment, and the president announced the withdrawal of troops from Chicago, Los Angeles and Portland.",
+      "who_was_affected": "Residents and protesters in the affected cities; state governments whose Guard units were taken over.",
+      "what_the_records_show": "The Supreme Court's unsigned order said the government 'has failed to identify a source of authority that would allow the military to execute the laws in Illinois,' reading 'regular forces' in 10 U.S.C. 12406 to mean the regular military.",
+      "what_those_responsible_said": [
+        {
+          "date": "2025-12-31",
+          "speaker": "Donald Trump, U.S. President",
+          "quote": "will come back, perhaps in a much different and stronger form",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Were the deployments needed to protect federal agents and reduce crime?",
+          "positions": [
+            {
+              "view": "The president says crime fell in the three cities 'ONLY' because of the Guard.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Governors, mayors and federal courts found no legal basis and no emergency that required troops.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Supreme Court rules against Trump in National Guard case",
+        "publisher": "NPR",
+        "url": "https://npr.org/2025/12/23/nx-s1-5641959/supreme-court-chicago-national-guard",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Trump pulls National Guard out of Chicago, Los Angeles, and Portland after court ruling",
+        "publisher": "JURIST",
+        "url": "https://www.jurist.org/news/2026/01/trump-pulls-national-guard-out-of-chicago-los-angeles-and-portland-after-court-ruling/",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "recent",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2025-12-23",
+          "text": "Supreme Court blocks the Chicago-area deployment.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2025-12-31",
+          "text": "President announces withdrawal from Chicago, Los Angeles and Portland.",
+          "source_id": "s2"
+        }
+      ]
+    },
+    "review_notes": "s1 is news coverage of the order; replace with the Supreme Court order itself (Tier 1). Add D.C. and Memphis status. Map pin at Chicago as the case that reached the Supreme Court."
+  },
+  {
+    "status": "review",
+    "related": [
+      "iran-war-2026"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from current-events research, batch 2"
+      }
+    ],
+    "id": "lebanon-war-2026",
+    "title": "2026 Israel–Lebanon War",
+    "location": {
+      "name": "Southern Lebanon, Beirut's southern suburbs and the Bekaa",
+      "country": "Lebanon",
+      "lat": 33.27,
+      "lng": 35.4,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2026-03-02",
+      "end": "2026",
+      "display": "March 2, 2026 to present (Israeli occupation of a southern 'buffer zone')"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israel Defense Forces"
+      },
+      {
+        "party": "Hezbollah",
+        "unit": "Armed wing"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 4358,
+        "high": null
+      },
+      "affected": {
+        "low": 360000,
+        "high": null
+      },
+      "notes": "Lebanese Health Ministry: 4,358 killed and 12,359 injured from March 2 to early September 2026 (civilians and fighters not separated); nearly 9,000 since October 2023. UNHCR: 360,000 still displaced in August 2026."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After a Hezbollah rocket hit northern Israel on March 2, 2026, during the U.S.-Israeli war with Iran, Israel struck Beirut, killing 31 people, and launched a ground operation, occupying a 'buffer zone' in southern Lebanon. U.S.-brokered agreements were signed in June, but Israeli strikes have continued.",
+      "who_was_affected": "Lebanese civilians, health workers (the ministry reports 135 killed), and hundreds of thousands displaced; Israeli civilians in the north under rocket fire.",
+      "what_the_records_show": "Lebanese Health Ministry tallies; UNHCR displacement figures. A strike on Jabal Amel Hospital on June 2 killed at least 4 and injured 127.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who are the dead?",
+          "positions": [
+            {
+              "view": "The Israeli military says it targets Hezbollah fighters and infrastructure.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The Health Ministry's totals do not separate civilians and fighters; strikes on hospitals and ambulances are documented.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Nearly 9,000 killed in Israeli attacks on Lebanon since 2023",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/amp/news/2026/9/6/nearly-9000-killed-in-israeli-attacks-on-lebanon-since-2023",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-06-26",
+          "text": "Framework agreement signed, conditioned on Hezbollah's disarmament; Hezbollah calls it void.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-09-06",
+          "text": "Health Ministry: 4,358 killed since March 2.",
+          "source_id": "s1"
+        }
+      ]
+    },
+    "review_notes": "Single Tier 2 source; add Lebanese Health Ministry and UN (UNIFIL/OHCHR) Tier 1. Need a direct Israeli government statement. Update toll to December."
+  },
+  {
+    "status": "review",
+    "related": [
+      "rohingya-genocide"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from current-events research, batch 2"
+      }
+    ],
+    "id": "myanmar-election-airstrikes",
+    "title": "Myanmar Military Airstrikes During the Junta's Election",
+    "location": {
+      "name": "Sagaing, Rakhine, Kachin and other regions, Myanmar",
+      "country": "Myanmar",
+      "lat": 21.9,
+      "lng": 95.96,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2025-08",
+      "end": "2026-01",
+      "display": "August 2025 to January 2026 (attacks continuing)"
+    },
+    "responsible": [
+      {
+        "party": "Myanmar",
+        "unit": "Myanmar military (Tatmadaw), air force"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 702,
+        "high": null
+      },
+      "affected": null,
+      "notes": "UN Human Rights Office: at least 702 civilians killed, including 224 women and 153 children, from August 2025 to the end of voting in January 2026; 505 by air attacks. The UN says the count is not comprehensive."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After the military announced elections in August 2025, it intensified air attacks on areas held by resistance groups using jets, drones, paramotors and gyrocopters, while voting was held in phases through January 2026.",
+      "who_was_affected": "Civilians in resistance-held areas; at least 153 children among the dead.",
+      "what_the_records_show": "The UN Human Rights Office verified at least 702 civilian deaths attributable to the military and called air strikes 'the single largest cause' of civilian harm. UN investigators reported in August 2026 that the military escalated attacks and possible war crimes before the vote.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who else is responsible?",
+          "positions": [
+            {
+              "view": "The UN attributes the 702 deaths to the military but notes other armed groups may also have caused civilian casualties.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Myanmar army killed over 700 civilians in six months: UN",
+        "publisher": "AFP via Dawn",
+        "url": "https://www.dawn.com/news/2010173",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Myanmar Military Escalated Attacks on Civilians, War Crimes Ahead of Elections",
+        "publisher": "The Defense Post",
+        "url": "https://thedefensepost.com/2026/08/12/myanmar-attacks-civilians-war-elections/",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-06-22",
+          "text": "UN Human Rights Office reports 702 civilians killed during the election period.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-08-12",
+          "text": "UN investigators report escalated attacks and possible war crimes.",
+          "source_id": "s2"
+        }
+      ]
+    },
+    "review_notes": "Add OHCHR report and IIMM (UN Myanmar mechanism) report as Tier 1. Avoid naming the 2021 coup leader unless a court finding is cited."
+  },
+  {
+    "status": "review",
+    "related": [
+      "second-congo-war"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from current-events research, batch 2"
+      }
+    ],
+    "id": "uvira-occupation-2025",
+    "title": "M23 and Rwandan Occupation of Uvira",
+    "location": {
+      "name": "Uvira, South Kivu, Democratic Republic of the Congo",
+      "country": "Democratic Republic of the Congo",
+      "lat": -3.39,
+      "lng": 29.14,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2025-12-10",
+      "end": "2026-01-17",
+      "display": "December 10, 2025 to January 17, 2026"
+    },
+    "responsible": [
+      {
+        "party": "M23 / AFC rebels",
+        "unit": "Rwanda-backed armed group"
+      },
+      {
+        "party": "Rwanda",
+        "unit": "Rwanda Defence Force"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 53,
+        "high": null
+      },
+      "affected": null,
+      "notes": "HRW documented 53 summary executions, at least 8 rapes and 12 enforced disappearances. Across eastern Congo, the UN reported hundreds of civilians killed by M23 in 2025."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "M23 rebels and Rwandan soldiers captured Uvira, South Kivu's second city, on December 10, 2025 and held it until January 17, 2026. Fighters shot fleeing civilians and executed people in door-to-door searches.",
+      "who_was_affected": "Residents of Uvira, including women raped by fighters and men taken away and never seen again.",
+      "what_the_records_show": "Human Rights Watch documented 53 summary executions, most on December 10. On March 2, 2026 the U.S. sanctioned the Rwandan army and its commanders for their role in capturing and occupying Uvira. A UN Commission of Inquiry on the Kivus was created in 2025.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Rwanda's role",
+          "positions": [
+            {
+              "view": "Rwanda has denied directing M23; neither M23 nor Rwanda answered HRW's findings.",
+              "source_id": "s1"
+            },
+            {
+              "view": "HRW and U.S. sanctions name Rwandan forces as taking part in the occupation.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "DR Congo: M23 Rebels Commit Atrocities in Eastern City",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2026/05/14/dr-congo-m23-rebels-commit-atrocities-in-eastern-city",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "recent",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-03-02",
+          "text": "U.S. sanctions the Rwandan army over Uvira.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-05-14",
+          "text": "HRW report documents 53 summary executions.",
+          "source_id": "s1"
+        }
+      ]
+    },
+    "review_notes": "Rwanda's denial needs a direct source. Add Treasury sanctions notice (Tier 1). Non-state M23 acts with a state (Rwanda) so standard 1.2 is met."
+  },
+  {
+    "status": "review",
+    "related": [
+      "us-occupation-of-haiti"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from current-events research, batch 2"
+      }
+    ],
+    "id": "haiti-gang-violence",
+    "title": "Haiti Gang Violence and Security Operations",
+    "location": {
+      "name": "Port-au-Prince, Artibonite and Centre departments, Haiti",
+      "country": "Haiti",
+      "lat": 18.54,
+      "lng": -72.34,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2024",
+      "end": "2026",
+      "display": "2024 to present"
+    },
+    "responsible": [
+      {
+        "party": "Haitian armed gangs",
+        "unit": "Viv Ansanm coalition and others"
+      },
+      {
+        "party": "Haiti",
+        "unit": "Haitian National Police and a government drone task force with a foreign private military company"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 1408,
+        "high": null
+      },
+      "affected": {
+        "low": 1470000,
+        "high": null
+      },
+      "notes": "UN (BINUH): at least 1,408 killed April to June 2026 alone, more than half by gangs and about 40% in security operations. About 1.47 million displaced by May 2026. At least 796 victims of gang rape in that quarter."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Gangs control most of Port-au-Prince and have expanded into the countryside, attacking towns, burning homes and raping residents. Police and a government task force using explosive drones operated with a foreign private military company have killed hundreds in operations, including civilians.",
+      "who_was_affected": "Residents of gang-contested neighborhoods; 1.47 million displaced, more than half of them children.",
+      "what_the_records_show": "UN BINUH quarterly reports: 1,408 killed from April to June 2026; 463 killed in rival gang clashes in Plaine du Cul-de-Sac and Cité Soleil; nine civilians, six of them children, killed or wounded in drone operations with no investigation opened. In late August 2026 an attack on Kenscoff killed at least 47.",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-08",
+          "speaker": "Carlos Ruiz Massieu, head of BINUH",
+          "quote": "These figures show that the population continues to bear an unacceptable toll from violence.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Haiti: violence figures April-June 2026 (BINUH quarterly report)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2026/08/1168203",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Flash report: Intensification of gang violence in Plaine du Cul-de-Sac and Cité Soleil (March-July 2026)",
+        "publisher": "BINUH",
+        "url": "https://binuh.unmissions.org/sites/default/files/2026-08/Flash%20Report%20-%20Intensification%20of%20Gang%20Violence%20in%20the%20Plaine%20du%20Cul-de-Sac%20Area%20and%20Cit%C3%A9%20Soleil%20%28March%20-%20July%202026%29_1.pdf",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "ongoing",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-08",
+          "text": "UN reports 1,408 killed April to June; Kenscoff attack kills at least 47.",
+          "source_id": "s1"
+        }
+      ]
+    },
+    "review_notes": "Gangs are non-state; included because state security forces cause about 40% of deaths (standard 1.2). Speaker quote has no exact date. Add 2025 annual total."
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created from current-events research, batch 2"
+      }
+    ],
+    "id": "mali-army-fulani-killings",
+    "title": "Mali Army Killings of Fulani Civilians",
+    "location": {
+      "name": "Daba, Koulikoro region, central Mali",
+      "country": "Mali",
+      "lat": 12.86,
+      "lng": -7.56,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2026-11-05",
+      "end": "2026-11-05",
+      "display": "November 5, 2026 (latest documented incident)"
+    },
+    "responsible": [
+      {
+        "party": "Mali",
+        "unit": "Malian armed forces"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 5,
+        "high": 5
+      },
+      "affected": null,
+      "notes": "Five members of one Fulani family, ages 16 to 85. Part of a longer pattern of army killings of Fulani civilians documented by HRW."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On November 5, 2026, soldiers searching for Islamist fighters arrived at the Fulani hamlet of Daba, detained five men from one family and drove them toward Kati. Their bodies were found later that day about three kilometers away, apparently tortured, executed and mutilated. Soldiers also looted livestock and burned a home.",
+      "who_was_affected": "Four herders aged 55 to 85 and a 16-year-old boy, all ethnic Fulani.",
+      "what_the_records_show": "Human Rights Watch interviewed witnesses and relatives; it wrote to Mali's defense minister on November 26 and received no response.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Mali: Military Killed, Mutilated Civilians on Ethnic Basis",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2026/12/08/mali-military-killed-mutilated-civilians-on-ethnic-basis",
+        "archived_url": "",
+        "checked": "2026-12-17"
+      }
+    ],
+    "current": {
+      "status": "recent",
+      "as_of": "2026-12-17",
+      "updates": [
+        {
+          "date": "2026-12-08",
+          "text": "HRW publishes findings; Mali's government has not responded.",
+          "source_id": "s1"
+        }
+      ]
+    },
+    "review_notes": "Single source and single incident; consider widening to the Moura massacre (2022, UN found 500+ killed) as the anchor event. Coordinates approximate."
   }
 ]
