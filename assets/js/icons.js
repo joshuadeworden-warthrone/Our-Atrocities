@@ -85,6 +85,46 @@
     'protest-resistance': function (c) {
       return new T.Mesh(geo('star', function () { return star(5, 1.2, 0.5, 0.35); }), mat(c, { glow: 0.6 }));
     },
+    'conquest-occupation': function (c) {
+      var g = new T.Group(), m = mat(c, { glow: 0.5 });
+      var pole = new T.Mesh(geo('pole', function () { return new T.CylinderGeometry(0.08, 0.08, 2.2, 8); }), m); pole.position.x = -0.6; g.add(pole);
+      var flag = new T.Mesh(geo('flag', function () { return new T.BoxGeometry(1.2, 0.8, 0.1); }), m); flag.position.set(0, 0.6, 0); g.add(flag);
+      return g;
+    },
+    'rights-law': function (c) {
+      var g = new T.Group(), m = mat(c, { glow: 0.5, metal: 0.5 });
+      g.add(new T.Mesh(geo('col', function () { return new T.CylinderGeometry(0.42, 0.42, 1.5, 16); }), m));
+      var cap = geo('colcap', function () { return new T.BoxGeometry(1.25, 0.28, 1.25); });
+      var a = new T.Mesh(cap, m), b = new T.Mesh(cap, m); a.position.y = 0.88; b.position.y = -0.88; g.add(a); g.add(b); return g;
+    },
+    'welfare-opportunity': function (c) {
+      var g = new T.Group(), m = mat(c, { glow: 0.5 });
+      var base = new T.Mesh(geo('hbase', function () { return new T.BoxGeometry(1.4, 1.0, 1.1); }), m); base.position.y = -0.35;
+      var roof = new T.Mesh(geo('hroof', function () { return new T.ConeGeometry(1.15, 0.85, 4); }), m); roof.position.y = 0.58; roof.rotation.y = Math.PI / 4;
+      g.add(base); g.add(roof); return g;
+    },
+    'humanitarian-aid': function (c) {
+      var g = new T.Group(), m = mat(c, { glow: 0.6 }), b = geo('plus', function () { return new T.BoxGeometry(0.55, 1.9, 0.55); });
+      var a = new T.Mesh(b, m), d = new T.Mesh(b, m); d.rotation.z = Math.PI / 2; g.add(a); g.add(d); return g;
+    },
+    'environment-health': function (c) {
+      var m = new T.Mesh(geo('leaf', function () { var s = new T.SphereGeometry(1, 20, 14); s.scale(0.6, 1.15, 0.22); return s; }), mat(c, { glow: 0.55 }));
+      m.rotation.z = Math.PI / 6; var g = new T.Group(); g.add(m); return g;
+    },
+    'redress-apology': function (c) {
+      return new T.Mesh(geo('heart', function () {
+        var h = new T.Shape(); h.moveTo(0, -1); h.bezierCurveTo(-1.6, 0.1, -0.9, 1.3, 0, 0.55); h.bezierCurveTo(0.9, 1.3, 1.6, 0.1, 0, -1);
+        var g = new T.ExtrudeGeometry(h, { depth: 0.4, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.1, bevelSegments: 2 }); g.center(); return g;
+      }), mat(c, { glow: 0.6 }));
+    },
+    'justice-accountability': function (c) {
+      var g = new T.Group(), m = mat(c, { glow: 0.5, metal: 0.6 });
+      g.add(new T.Mesh(geo('post', function () { return new T.CylinderGeometry(0.1, 0.1, 1.8, 8); }), m));
+      var beam = new T.Mesh(geo('beam', function () { return new T.BoxGeometry(2.1, 0.12, 0.12); }), m); beam.position.y = 0.8; g.add(beam);
+      var pan = geo('pan', function () { return new T.ConeGeometry(0.45, 0.4, 16, 1, true); });
+      [-0.95, 0.95].forEach(function (x) { var p = new T.Mesh(pan, m); p.position.set(x, 0.35, 0); g.add(p); });
+      return g;
+    },
     'theory': function (c) {
       var g = new T.Group();
       g.add(new T.Mesh(geo('ico', function () { return new T.IcosahedronGeometry(1.1); }), mat(c, { wire: true, glow: 0.8 })));
@@ -95,7 +135,8 @@
   var GLYPHS = {
     'genocide': '◆', 'massacre': '▼', 'war-crime': '✕', 'torture-detention': '▣', 'forced-removal': '➤',
     'enslavement-forced-labor': '∞', 'repression': '⬢', 'covert-intervention': '⬟', 'covert-program': '◉',
-    'human-experimentation': '⬮', 'protest-resistance': '★', 'theory': '?'
+    'human-experimentation': '⬮', 'protest-resistance': '★', 'theory': '?', 'conquest-occupation': '⚑\uFE0E',
+    'rights-law': '▥', 'welfare-opportunity': '⌂', 'humanitarian-aid': '✚', 'environment-health': '❦\uFE0E', 'redress-apology': '♥\uFE0E', 'justice-accountability': '⚖\uFE0E'
   };
 
   var live = [];
@@ -107,6 +148,10 @@
     var spin = new T.Group();
     spin.add(build(color));
     outer.add(spin);
+    if (opts.now) {
+      var pulse = new T.Mesh(geo('pulse', function () { return new T.RingGeometry(1.5, 1.75, 40); }), new T.MeshBasicMaterial({ color: '#ff5a5a', transparent: true, opacity: 0.8, side: T.DoubleSide }));
+      pulse.userData.pulse = true; outer.add(pulse);
+    }
     outer.userData = { spin: spin, base: opts.size || 1, phase: Math.random() * Math.PI * 2, hover: 0, active: false, event: e };
     live.push(outer);
     return outer;
@@ -124,6 +169,10 @@
       var boost = 1 + u.hover * 0.6 + (u.active ? 0.5 : 0);
       var s = u.base * globalScale * boost;
       o.scale.set(s, s, s);
+      for (var k = 0; k < o.children.length; k++) {
+        var pc = o.children[k];
+        if (pc.userData.pulse) { var f = (t * 0.7 + u.phase) % 1; pc.scale.setScalar(1 + f * 1.4); pc.material.opacity = 0.85 * (1 - f); }
+      }
       u.spin.rotation.y += dt * (0.8 + u.hover * 2.5);
       u.spin.position.z = Math.sin(t * 1.8 + u.phase) * 0.6;
       u.spin.traverse(function (m) {
