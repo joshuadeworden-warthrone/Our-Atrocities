@@ -7758,14 +7758,14 @@
       "precision": "representative"
     },
     "date": {
-      "start": "1953",
+      "start": "1950",
       "end": "1973",
-      "display": "1953 to 1973"
+      "display": "1950 to 1973 (MKUltra itself 1953 to 1964)"
     },
     "responsible": [
       {
         "party": "United States",
-        "unit": "Central Intelligence Agency, Technical Services Staff"
+        "unit": "Central Intelligence Agency, Technical Services Staff (led by chemist Sidney Gottlieb), under Directors Allen Dulles and Richard Helms"
       }
     ],
     "type": {
@@ -7776,32 +7776,47 @@
       ]
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 1,
+        "high": 1,
+        "note": "Frank Olson is the one death the U.S. government has acknowledged; others are unknown"
+      },
       "affected": null,
-      "notes": "149 subprojects at about 80 institutions, including 44 colleges and universities (1977 Senate hearing). Subject numbers unknown; most files destroyed in 1973."
+      "notes": "149 subprojects at 80 institutions, including 44 colleges and universities, 12 hospitals and 3 prisons; 185 outside researchers (1977 Senate hearing). Subject numbers unknown; most files destroyed in 1973."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "In 1953 the CIA approved MKUltra, an umbrella program to research drugs, hypnosis, sensory deprivation and other methods to control or break down human behavior, for use in interrogation and covert operations. The work ran through 149 subprojects at universities, hospitals, prisons and private firms, often hidden behind front foundations. Some subjects were given LSD without their knowledge, including people picked up in CIA-run 'safehouses' in New York and San Francisco. In 1973 CIA Director Richard Helms ordered most MKUltra files destroyed.",
-      "who_was_affected": "Unwitting members of the public, prisoners, psychiatric patients, drug-addiction patients and CIA and Army employees. Psychiatric patients at the Allan Memorial Institute in Montreal underwent 'depatterning' (massive electroshock, drug-induced sleep and repeated taped messages) in work the CIA partly funded. Army scientist Frank Olson died in 1953 after falling from a New York hotel window days after he was secretly given LSD. The total number of people experimented on is unknown because most records were destroyed.",
-      "what_the_records_show": "About 20,000 MKUltra financial records survived the 1973 destruction because they were filed elsewhere. They were found in 1977 and became the basis of a joint Senate hearing on August 3, 1977, where CIA Director Stansfield Turner described the program. The 1976 Church Committee report and the 1975 Rockefeller Commission had already described the drug testing and Olson's death.",
-      "what_those_responsible_said": [],
+      "what_happened": "MKUltra was the CIA's secret program to find drugs and psychological methods that could control behavior, break down prisoners in interrogation and make people talk. It grew out of earlier projects: BLUEBIRD (1950), which proposed interrogation teams using 'the polygraph, drugs, and hypnotism,' and ARTICHOKE (1951), which tested drugs and hypnosis in interrogation. CIA Director Allen Dulles approved MKUltra on April 13, 1953, during fears that the Soviet Union and China had found ways to 'brainwash' American prisoners in Korea. Chemist Sidney Gottlieb ran it. The CIA hid its role by paying researchers through front foundations, such as the Society for the Investigation of Human Ecology, so many scientists did not know who was funding them. The program tested LSD, other drugs, electroshock, hypnosis, sensory deprivation and isolation, often on people who did not know or could not freely agree. It was folded into a smaller program, MKSEARCH, in 1964, which ended in 1972.",
+      "who_was_affected": "The program reached far beyond willing volunteers. Known groups include: Frank Olson, an Army scientist secretly dosed with LSD in 1953 who died nine days later; psychiatric patients in Montreal subjected to 'depatterning' by Dr. Ewen Cameron; prisoners at the Atlanta federal penitentiary, including future Boston gangster James 'Whitey' Bulger, dosed with LSD more than 50 times; drug-addicted prisoners at the federal Addiction Research Center in Lexington, Kentucky; juveniles at a detention center in Bordentown, New Jersey; 'criminal sexual psychopaths' at a state hospital; and members of the public dosed without their knowledge in CIA safehouses in New York and San Francisco. Abroad, the CIA ran detention sites in Japan, Germany and the Philippines where captured agents and others it called 'expendable' were tested with drugs, electroshock and isolation. The total number of victims is unknown because the records were destroyed.",
+      "what_the_records_show": "Most MKUltra files were destroyed in January 1973 on the order of CIA Director Richard Helms, with Gottlieb carrying it out, shortly before both left the agency. A 1963 CIA Inspector General report had already criticized the program's 'minimum documentation' and recommended ending tests on unwitting Americans; Helms and Gottlieb argued to continue. The 1975 Rockefeller Commission and the Church Committee revealed the drug testing and Olson's death. In 1977 the CIA found seven boxes of about 20,000 pages of surviving financial records, filed elsewhere by mistake, after Freedom of Information Act requests by former State Department officer John Marks. CIA Director Stansfield Turner described them at a Senate hearing on August 3, 1977: 149 MKUltra subprojects at 80 institutions, including 44 colleges and universities, 15 research foundations or drug companies, 12 hospitals or clinics and 3 prisons, with 185 outside researchers. Many surviving records are still redacted, and in June 2026 a House task force held a hearing on MKUltra.",
+      "what_those_responsible_said": [
+        {
+          "date": "1963-07-26",
+          "speaker": "CIA Inspector General John Earman, report on MKUltra",
+          "quote": "minimum documentation",
+          "source_id": "s4"
+        }
+      ],
       "what_is_disputed": [
         {
-          "question": "How many people were harmed, and how?",
+          "question": "Was Frank Olson's death suicide or murder?",
           "positions": [
             {
-              "view": "The surviving records cover finances, not outcomes, so the number of subjects and the harm done cannot be fully counted.",
-              "source_id": "s1"
+              "view": "The CIA and the 1975 investigations described it as suicide after an LSD-induced breakdown; the family accepted a $750,000 settlement.",
+              "source_id": "s3"
+            },
+            {
+              "view": "His sons had his body exhumed in 1994; forensic scientist James Starrs found a head injury he believed came before the fall. The family believes he was killed because of what he knew. Their 2012 lawsuit was dismissed in 2013 as filed too late.",
+              "source_id": "s6"
             }
           ]
         },
         {
-          "question": "Did MKUltra produce working mind-control techniques?",
+          "question": "How many people were experimented on?",
           "positions": [
             {
-              "view": "Senate and CIA accounts say the program did not find a reliable method of controlling behavior; critics note destroyed records make this hard to verify.",
+              "view": "The surviving records are financial, not medical, so there is no count; the total is unknown.",
               "source_id": "s1"
             }
           ]
@@ -7817,20 +7832,10 @@
         "url": "https://www.intelligence.senate.gov/sites/default/files/hearings/95mkultra.pdf",
         "archived_url": "",
         "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "link_status": "opened and read 2026-12-16"
       },
       {
         "id": "s2",
-        "tier": 1,
-        "title": "Final Report, Book I: Foreign and Military Intelligence (Church Committee), 1976, section on testing and use of chemical and biological agents",
-        "publisher": "U.S. Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities",
-        "url": "https://archive.org/details/ChurchCommittee/",
-        "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
-      },
-      {
-        "id": "s3",
         "tier": 1,
         "title": "Report to the President by the Commission on CIA Activities Within the United States (Rockefeller Commission), June 1975",
         "publisher": "Gerald R. Ford Presidential Library",
@@ -7838,11 +7843,102 @@
         "archived_url": "",
         "checked": "2026-12-16",
         "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Nov. 28, 1953: LSD and the death of a CIA scientist",
+        "publisher": "ABA Journal",
+        "url": "https://abajournal.com/magazine/article/nov-28-1953-lsd-and-the-death-of-a-cia-scientist",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "CIA Behavior Control Experiments Focus of New Scholarly Collection (December 2024), with the 1950 BLUEBIRD memo and 1963 Inspector General report",
+        "publisher": "National Security Archive, George Washington University",
+        "url": "https://nsarchive.gwu.edu/briefing-book/dnsa-intelligence/2024-12-23/cia-behavior-control-experiments-focus-new-scholarly",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The CIA's Appalling Human Experiments With Mind Control (Operation Midnight Climax)",
+        "publisher": "History.com",
+        "url": "https://www.history.com/articles/mkultra-operation-midnight-climax-cia-lsd-experiments",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "CIA Murder Claims Are Credible but Too Late (2013, Olson family lawsuit)",
+        "publisher": "Courthouse News Service",
+        "url": "https://www.courthousenews.com/cia-murder-claims-are-credible-but-too-late/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "After learning of Whitey Bulger LSD tests, juror has regrets (2020)",
+        "publisher": "PBS NewsHour (Associated Press)",
+        "url": "https://www.pbs.org/newshour/nation/after-learning-of-whitey-bulger-lsd-tests-juror-has-regrets",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "A Class Action for Victims of the MKULTRA Program (2025)",
+        "publisher": "Éducaloi",
+        "url": "https://educaloi.qc.ca/en/legal-news/a-class-action-for-victims-of-the-mkultra-program/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "The CIA's secret quest for mind control: torture, LSD and a 'poisoner in chief' (Stephen Kinzer interview, 2019)",
+        "publisher": "WNYC / NPR Fresh Air",
+        "url": "https://wnyc.org/story/the-cias-secret-quest-for-mind-control-torture-lsd-and-a-poisoner-in-chief",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "MKULTRA Declassification Task Force Should Focus on Real Secrets (June 2026)",
+        "publisher": "National Security Archive, George Washington University",
+        "url": "https://nsarchive.gwu.edu/briefing-book/intelligence/2026-06-29/mkultra-declassification-task-force-should-focus-real-secrets",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "Ford Library: Olson family compensation case files (1975-76)",
+        "publisher": "Gerald R. Ford Presidential Library",
+        "url": "https://www.fordlibrarymuseum.gov/library/document/0067/1563112.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
       }
     ],
     "related": [
       "cointelpro",
-      "us-human-radiation-experiments"
+      "us-human-radiation-experiments",
+      "tuskegee-syphilis-study"
     ],
     "last_checked": "2026-12-16",
     "changelog": [
@@ -7855,7 +7951,7 @@
       "claim": "The CIA ran a secret program to control human minds with drugs and psychological techniques.",
       "what_is_supported": [
         {
-          "text": "The CIA funded and ran experiments on people, some without consent, to find ways to control behavior.",
+          "text": "The CIA funded and ran experiments on people, many without consent, to find ways to control behavior.",
           "sources_for": [
             "s1"
           ]
@@ -7875,51 +7971,201 @@
       ],
       "what_is_not_supported": [
         "That MKUltra created working 'programmed assassins' or reliable mind control.",
-        "That specific later crimes were committed by MKUltra-controlled people. No record supports this."
+        "That MKUltra still operates today. No record shows that; the program and its successor ended by 1972."
       ]
     },
     "declassified": [
       {
         "date": "1975",
         "what": "Rockefeller Commission reports CIA drug testing on unwitting people and the death of Frank Olson",
-        "source_id": "s3"
+        "source_id": "s2"
       },
       {
         "date": "1977-08-03",
-        "what": "Joint Senate hearing on surviving MKUltra financial records",
+        "what": "Senate hearing on about 20,000 pages of surviving MKUltra financial records found after John Marks's FOIA requests",
         "source_id": "s1"
+      },
+      {
+        "date": "2024-12",
+        "what": "National Security Archive publishes key MKUltra records from the Marks collection",
+        "source_id": "s4"
+      },
+      {
+        "date": "2026-06-30",
+        "what": "House task force holds a hearing on MKUltra",
+        "source_id": "s10"
       }
     ],
     "timeline": [
       {
+        "date": "1950-04-20",
+        "event": "CIA Director Hillenkoetter authorizes BLUEBIRD, using drugs, hypnosis and polygraphs in interrogation.",
+        "source_id": "s4"
+      },
+      {
+        "date": "1951",
+        "event": "BLUEBIRD becomes ARTICHOKE under Deputy Director Allen Dulles.",
+        "source_id": "s4"
+      },
+      {
         "date": "1953-04-13",
-        "event": "CIA Director Allen Dulles approves MKUltra.",
+        "event": "Dulles, now CIA Director, approves MKUltra; Sidney Gottlieb runs it.",
         "source_id": "s1"
+      },
+      {
+        "date": "1953",
+        "event": "CIA safehouse opens in New York's Greenwich Village to dose unwitting people with LSD.",
+        "source_id": "s5"
       },
       {
         "date": "1953-11-28",
-        "event": "Frank Olson dies in New York nine days after being secretly given LSD.",
+        "event": "Frank Olson dies in New York nine days after being secretly given LSD at a CIA retreat.",
         "source_id": "s3"
       },
       {
-        "date": "1973",
-        "event": "Director Richard Helms orders MKUltra files destroyed.",
+        "date": "1955",
+        "event": "Operation Midnight Climax: a San Francisco safehouse where sex workers lure men to be dosed and watched through a two-way mirror.",
+        "source_id": "s5"
+      },
+      {
+        "date": "1957",
+        "event": "Dr. Ewen Cameron's 'depatterning' work at Montreal's Allan Memorial Institute receives CIA funding through a front.",
+        "source_id": "s4"
+      },
+      {
+        "date": "1957",
+        "event": "Prisoners at the Atlanta federal penitentiary, including Whitey Bulger, are dosed with LSD in CIA-funded tests.",
+        "source_id": "s7"
+      },
+      {
+        "date": "1963-07-26",
+        "event": "CIA Inspector General criticizes the program and urges an end to testing on unwitting Americans.",
+        "source_id": "s4"
+      },
+      {
+        "date": "1964",
+        "event": "MKUltra is renamed MKSEARCH and scaled back; it ends in 1972.",
         "source_id": "s1"
+      },
+      {
+        "date": "1973-01",
+        "event": "Helms orders MKUltra records destroyed.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1975-07-21",
+        "event": "President Ford apologizes to the Olson family at the White House.",
+        "source_id": "s3"
       },
       {
         "date": "1977-08-03",
         "event": "Senate hearing on the surviving records.",
         "source_id": "s1"
+      },
+      {
+        "date": "2025-07",
+        "event": "Quebec Superior Court authorizes a class action for Montreal victims against Canada, McGill University and the Royal Victoria Hospital.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2026-06-30",
+        "event": "House task force hearing on MKUltra.",
+        "source_id": "s10"
       }
     ],
     "questions_to_consider": [
       "Most MKUltra files were destroyed. How should historians handle a story when the main records are gone?",
       "Why do you think the surviving records were financial ones, and what can money records tell us?",
-      "Some subjects never knew they were part of an experiment. What does informed consent mean, and why does it matter?"
+      "Many scientists didn't know the CIA was paying them. Are they responsible for what their research was used for?",
+      "Prisoners, patients and sex workers were chosen as subjects. Why do you think the CIA chose people with little power?"
     ],
     "review_notes": [
-      "Add a Tier 2 history (for example John Marks, The Search for the 'Manchurian Candidate', 1979) and a quote from Turner's 1977 testimony once opened.",
+      "Confirm: Orlikow v. United States settlement (1988, reported $750,000 for nine plaintiffs) and Canada's 1992 payments ($100,000 each to 77 patients); add court/government sources.",
+      "Lexington Addiction Research Center details (Harris Isbell; prisoners given LSD for up to 77 days) need a Tier 1/2 source before adding numbers.",
+      "Add John Marks, The Search for the 'Manchurian Candidate' (1979) and Stephen Kinzer, Poisoner in Chief (2019) as Tier 2.",
+      "Statler Hotel floor varies by account (10th or 13th); omitted on purpose.",
+      "Check whether the U.S. government is a defendant in the 2025 Quebec class action.",
       "Archive every source link on web.archive.org before publishing."
+    ],
+    "claims": [
+      {
+        "claim": "The CIA secretly drugged Americans with LSD.",
+        "believers_say": "MKUltra dosed ordinary people without telling them.",
+        "evidence": "Confirmed. CIA Director Turner told the Senate in 1977 that the surviving records show unwitting testing, including in safehouses in New York and San Francisco. In Operation Midnight Climax, from 1955, federal narcotics agent George Hunter White ran a San Francisco apartment where sex workers, paid small sums and promised help with the police, brought men to be secretly dosed while White watched through a two-way mirror.",
+        "verdict": "Confirmed",
+        "sources_for": [
+          "s1",
+          "s5"
+        ]
+      },
+      {
+        "claim": "Frank Olson was murdered to keep him quiet.",
+        "believers_say": "Olson was a germ-warfare scientist who was troubled by what he had seen, and he did not jump; he was pushed.",
+        "evidence": "Olson was secretly dosed with LSD at a CIA retreat at Deep Creek Lake, Maryland, around November 19, 1953, and fell to his death from his New York hotel room on November 28 while a CIA officer was with him. The government told his family nothing for 22 years. In 1975 President Ford apologized and Congress later paid the family $750,000. A 1994 exhumation found a head injury that forensic scientist James Starrs believed happened before the fall. A Manhattan prosecutor reopened the case but brought no charges, and the family's 2012 lawsuit was dismissed as filed too late. Murder has not been proven or ruled out.",
+        "verdict": "Unresolved",
+        "sources_for": [
+          "s3",
+          "s6",
+          "s11"
+        ]
+      },
+      {
+        "claim": "CIA money funded brainwashing of psychiatric patients in Canada.",
+        "believers_say": "Montreal patients were wiped of their memories in CIA experiments.",
+        "evidence": "Confirmed in part. Dr. Ewen Cameron, a leading psychiatrist, used 'depatterning' at McGill University's Allan Memorial Institute from the 1950s: massive electroshock, drug-induced sleep for weeks and 'psychic driving,' playing taped messages to patients for days. The CIA funded part of his work in the late 1950s through a front organization. Many patients, who came for ordinary problems such as anxiety or depression, were left with lasting memory loss. Some later won settlements, and in 2025 a Quebec court authorized a class action against Canada, McGill and the Royal Victoria Hospital.",
+        "verdict": "Confirmed",
+        "sources_for": [
+          "s4",
+          "s8"
+        ]
+      },
+      {
+        "claim": "Whitey Bulger was an MKUltra test subject.",
+        "believers_say": "The Boston gangster said the CIA experimented on him in prison.",
+        "evidence": "Supported. Bulger wrote that while in the Atlanta federal penitentiary in the late 1950s he volunteered for what he was told was schizophrenia research in return for reduced time, and was given LSD more than 50 times in tests supervised by Emory University's Dr. Carl Pfeiffer, a CIA-funded researcher. He described nightmares and hallucinations for decades afterward.",
+        "verdict": "Confirmed",
+        "sources_for": [
+          "s7",
+          "s4"
+        ]
+      },
+      {
+        "claim": "The CIA experimented on prisoners abroad who could not refuse.",
+        "believers_say": "MKUltra was even worse outside the U.S.",
+        "evidence": "Supported by historians' research. Journalist Stephen Kinzer, drawing on CIA records and interviews, describes secret CIA detention sites in Japan, Germany and the Philippines in the early 1950s where captured agents and others the CIA considered 'expendable' were tested with drugs, electroshock, extreme temperatures and isolation. Most details remain classified or were destroyed.",
+        "verdict": "Confirmed",
+        "sources_for": [
+          "s9"
+        ]
+      },
+      {
+        "claim": "The CIA destroyed the evidence.",
+        "believers_say": "The agency covered up MKUltra by burning its files.",
+        "evidence": "Confirmed. In January 1973 CIA Director Richard Helms ordered the MKUltra files destroyed, and Gottlieb carried it out. About 20,000 pages of financial records survived only because they were filed in the wrong place, and were found in 1977.",
+        "verdict": "Confirmed",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "MKUltra created 'Manchurian candidates': programmed assassins.",
+        "believers_say": "The CIA could hypnotize or drug people into killing on command.",
+        "evidence": "No surviving record shows the CIA succeeded in programming anyone to act against their will. The CIA's own reviews and the 1977 hearing describe the research as largely failing to find reliable mind control. Because most records were destroyed, this cannot be fully ruled out, but there is no evidence for it.",
+        "verdict": "Not supported",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "MKUltra is still going on.",
+        "believers_say": "The program was never really shut down, just renamed.",
+        "evidence": "MKUltra became MKSEARCH in 1964, and MKSEARCH ended in 1972. Later laws and executive orders banned human experimentation without informed consent by intelligence agencies. No released record shows the program continuing, though many records stay redacted.",
+        "verdict": "Not supported",
+        "sources_for": [
+          "s1",
+          "s10"
+        ]
+      }
     ]
   },
   {
