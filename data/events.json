@@ -28196,5 +28196,1273 @@
       "bucket": "backed",
       "text": "The United States is Israel's largest supplier of weapons and military aid."
     }
+  },
+  {
+    "status": "review",
+    "related": [
+      "brazil-dictatorship-repression",
+      "operation-condor",
+      "chile-coup-1973"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "brazil-coup-1964",
+    "title": "Brazil military coup of 1964",
+    "location": {
+      "name": "Rio de Janeiro, Brazil",
+      "country": "Brazil",
+      "lat": -22.91,
+      "lng": -43.17,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1964-03-31",
+      "end": "1964-04-01",
+      "display": "March 31 to April 1, 1964"
+    },
+    "responsible": [
+      {
+        "party": "Brazil",
+        "unit": "Armed forces"
+      },
+      {
+        "party": "United States",
+        "unit": "Supporting: contingency naval task force (Operation Brother Sam) and quick recognition of the new government"
+      }
+    ],
+    "type": {
+      "primary": "covert-intervention",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On March 31 and April 1, 1964, Brazil's armed forces overthrew the elected president João Goulart [s1]. On March 28 the US ambassador, Lincoln Gordon, had asked Washington to prepare a naval task force and fuel supplies to support the plotters if fighting broke out [s1]. The US recognized the new government within days, and the military ruled until 1985 [s2].",
+      "who_was_affected": "Brazilians under 21 years of military rule; see the entry on the dictatorship's repression.",
+      "what_the_records_show": "Gordon's cables are printed in Foreign Relations of the United States [s1], and the National Security Archive published the Brother Sam records [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Telegram from the Embassy in Brazil to the Department of State, March 28, 1964 (FRUS 1964-68, Vol. XXXI, Doc. 187)",
+        "publisher": "US Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1964-68v31/d187",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Brazil Marks 40th Anniversary of Military Coup (Electronic Briefing Book 118)",
+        "publisher": "National Security Archive, George Washington University",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB118/index.htm",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing."
+    ],
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "backed",
+      "text": "The US ambassador urged support for the coup, the US readied a naval task force in case it was needed, and Washington quickly recognized the new government."
+    }
+  },
+  {
+    "status": "review",
+    "related": [
+      "brazil-coup-1964",
+      "brazil-truth-commission",
+      "operation-condor"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "brazil-dictatorship-repression",
+    "title": "Repression under Brazil's military dictatorship",
+    "location": {
+      "name": "DOI-CODI detention center, São Paulo, Brazil",
+      "country": "Brazil",
+      "lat": -23.57,
+      "lng": -46.65,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1964-04",
+      "end": "1985-03-15",
+      "display": "1964 to 1985"
+    },
+    "responsible": [
+      {
+        "party": "Brazil",
+        "unit": "Military governments, army intelligence (DOI-CODI) and political police (DOPS)"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Brazil's military governments arrested, tortured, killed and disappeared political opponents, especially after the 1968 decree AI-5 suspended civil liberties [s1]. A 1979 amnesty law shielded the perpetrators [s1].",
+      "who_was_affected": "Political opponents, students, union members and others. The National Truth Commission recognized 434 people killed or disappeared [s1]; it also found that Indigenous peoples suffered many more deaths.",
+      "what_the_records_show": "Brazil's National Truth Commission (Comissão Nacional da Verdade) delivered its final report in December 2014 [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Relatório final da Comissão Nacional da Verdade (2014)",
+        "publisher": "Comissão Nacional da Verdade, Government of Brazil",
+        "url": "http://cnv.memoriasreveladas.gov.br/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Verify the 434 figure directly against the CNV report (Joshua asked).",
+      "Add a source for the U.S. role paragraph."
+    ],
+    "scale": {
+      "killed": {
+        "low": 434,
+        "high": 434,
+        "note": "434 killed or disappeared recognized by the National Truth Commission (2014)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "backed",
+      "text": "The United States supported the military government, especially in its early years; see the 1964 coup entry."
+    }
+  },
+  {
+    "status": "review",
+    "related": [
+      "yanomami-haximu-massacre",
+      "brazil-truth-commission"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "figueiredo-report-indigenous-abuses",
+    "title": "Abuses against Indigenous peoples exposed by the Figueiredo Report",
+    "location": {
+      "name": "Brazil (marker at Brasília)",
+      "country": "Brazil",
+      "lat": -15.79,
+      "lng": -47.88,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1940s",
+      "end": "1967",
+      "display": "1940s to 1967 (report delivered 1967)"
+    },
+    "responsible": [
+      {
+        "party": "Brazil",
+        "unit": "Indian Protection Service (SPI) officials and landowners"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "enslavement-forced-labor"
+      ]
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In 1967 prosecutor Jader de Figueiredo Correia delivered a report of about 7,000 pages documenting killings, torture, enslavement, land theft and deliberate infection of Indigenous peoples, much of it by officials of Brazil's Indian Protection Service (SPI) [s1]. The SPI was dissolved, but the report disappeared and was rediscovered in 2013 [s1].",
+      "who_was_affected": "Indigenous peoples across Brazil.",
+      "what_the_records_show": "The report was rediscovered in Brazil's Indian Museum archive in 2013 and examined by the National Truth Commission [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Brazil's lost report on Indigenous genocide resurfaces (2013)",
+        "publisher": "The Guardian (needs a Tier 1 copy)",
+        "url": "https://www.theguardian.com/world/2013/may/29/brazil-figueiredo-report-indigenous",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "s1 URL is a best guess; find the Tier 1 report copy (Museu do Índio) and a working news link."
+    ],
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    }
+  },
+  {
+    "status": "review",
+    "related": [
+      "figueiredo-report-indigenous-abuses"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "yanomami-haximu-massacre",
+    "title": "Haximu massacre of the Yanomami",
+    "location": {
+      "name": "Haximu, near the Venezuela border, Roraima, Brazil",
+      "country": "Brazil",
+      "lat": 2.5,
+      "lng": -64.0,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1993-07",
+      "end": "1993-08",
+      "display": "July to August 1993"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Gold miners (garimpeiros) operating illegally on Yanomami land"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "genocide"
+      ]
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In mid-1993 illegal gold miners killed 16 Yanomami at Haximu, near the Brazil-Venezuela border [s1]. A Brazilian court convicted miners of genocide, and in 2006 Brazil's Supreme Federal Court upheld the genocide conviction (RE 351487) [s1].",
+      "who_was_affected": "Yanomami of the Haximu community.",
+      "what_the_records_show": "Brazil's Supreme Federal Court decision RE 351487 (2006) [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Recurso Extraordinário 351487 (Haximu genocide case, 2006)",
+        "publisher": "Supremo Tribunal Federal, Brazil",
+        "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=2055386",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Evidence standard 1.2: perpetrators were not a state. Keep only if Joshua accepts a court genocide conviction of non-state actors; also note state failure to protect the territory with a source.",
+      "Check s1 URL and the death toll."
+    ],
+    "scale": {
+      "killed": {
+        "low": 16,
+        "high": 16,
+        "note": "16 Yanomami killed, most of them women, children and elderly"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    }
+  },
+  {
+    "status": "review",
+    "related": [
+      "atlantic-slave-trade-ouidah",
+      "slavery-united-states"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "slavery-in-brazil",
+    "title": "Slavery in Brazil",
+    "location": {
+      "name": "Salvador, Bahia, Brazil",
+      "country": "Brazil",
+      "lat": -12.97,
+      "lng": -38.51,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1530s",
+      "end": "1888-05-13",
+      "display": "1530s to 1888"
+    },
+    "responsible": [
+      {
+        "party": "Portugal",
+        "unit": "Colonial government and slave traders"
+      },
+      {
+        "party": "Brazil",
+        "unit": "Empire of Brazil (1822 to 1888)"
+      }
+    ],
+    "type": {
+      "primary": "enslavement-forced-labor",
+      "secondary": []
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Brazil received more enslaved Africans than any other country in the Americas, and was the last in the Americas to abolish slavery, with the Golden Law of May 13, 1888 [s1]. Enslaved people resisted, most famously in the runaway settlement of Palmares, destroyed in 1694.",
+      "who_was_affected": "Africans and their descendants. The Trans-Atlantic Slave Trade Database records about 4.9 million enslaved Africans landed in Brazil [s1].",
+      "what_the_records_show": "The SlaveVoyages database compiles ship records of the trade [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Trans-Atlantic Slave Trade: Estimates",
+        "publisher": "SlaveVoyages (Emory University and partners)",
+        "url": "https://www.slavevoyages.org/assessment/estimates",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Check the 4.9 million figure and add a source for Palmares."
+    ],
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    }
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "canudos-war",
+    "title": "War of Canudos",
+    "location": {
+      "name": "Canudos, Bahia, Brazil",
+      "country": "Brazil",
+      "lat": -9.9,
+      "lng": -39.03,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1896-11",
+      "end": "1897-10-05",
+      "display": "1896 to 1897"
+    },
+    "responsible": [
+      {
+        "party": "Brazil",
+        "unit": "Federal army and Bahia state forces"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In 1896 and 1897 the young Brazilian republic sent four military expeditions against Canudos, a religious community of poor backlanders led by Antônio Conselheiro [s1]. The army destroyed the settlement in October 1897; many prisoners were executed [s1].",
+      "who_was_affected": "The people of Canudos, estimated in the tens of thousands.",
+      "what_the_records_show": "Journalist Euclides da Cunha's 'Os Sertões' (1902), based on his reporting with the army, is the classic account [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "War of Canudos",
+        "publisher": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/event/War-of-Canudos",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Only a Tier 3 source so far; add Tier 1 or 2 and a death-toll range."
+    ],
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    }
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "carandiru-massacre",
+    "title": "Carandiru prison massacre",
+    "location": {
+      "name": "Carandiru Penitentiary, São Paulo, Brazil",
+      "country": "Brazil",
+      "lat": -23.51,
+      "lng": -46.62,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1992-10-02",
+      "end": "1992-10-02",
+      "display": "October 2, 1992"
+    },
+    "responsible": [
+      {
+        "party": "Brazil",
+        "unit": "São Paulo military police (Polícia Militar)"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On October 2, 1992, São Paulo military police stormed Pavilion 9 of the Carandiru prison to end a riot and killed 111 prisoners, most of them shot [s1]. The Inter-American Commission on Human Rights found Brazil responsible in 2000 [s1].",
+      "who_was_affected": "Prisoners in Pavilion 9.",
+      "what_the_records_show": "Inter-American Commission on Human Rights Report No. 34/00, Case 11.291 (2000) [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Report No. 34/00, Case 11.291, Carandiru (Brazil), April 13, 2000",
+        "publisher": "Inter-American Commission on Human Rights",
+        "url": "https://www.cidh.oas.org/annualrep/99eng/Merits/Brazil11.291.htm",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Add the later trials of police officers (convictions in 2013-14, annulled and reinstated) with sources."
+    ],
+    "scale": {
+      "killed": {
+        "low": 111,
+        "high": 111,
+        "note": "111 prisoners killed"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    }
+  },
+  {
+    "status": "review",
+    "related": [
+      "australia-national-apology-2008",
+      "federal-indian-boarding-schools",
+      "frontier-wars-australia"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "stolen-generations",
+    "title": "Stolen Generations",
+    "location": {
+      "name": "Australia (marker at Canberra)",
+      "country": "Australia",
+      "lat": -35.28,
+      "lng": 149.13,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1910",
+      "end": "1970",
+      "display": "about 1910 to 1970"
+    },
+    "responsible": [
+      {
+        "party": "Australia",
+        "unit": "Federal, state and territory governments, missions and welfare boards"
+      }
+    ],
+    "type": {
+      "primary": "forced-removal",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "From about 1910 to 1970, Australian governments and missions removed Aboriginal and Torres Strait Islander children from their families to assimilate them [s1]. The national inquiry's 'Bringing Them Home' report (1997) found the removals breached human rights and met the definition of genocide [s1].",
+      "who_was_affected": "Aboriginal and Torres Strait Islander children and families. The inquiry found that between one in three and one in ten Indigenous children were forcibly removed in that period [s1].",
+      "what_the_records_show": "The Human Rights and Equal Opportunity Commission's 'Bringing Them Home' report (1997) [s1]. Prime Minister Kevin Rudd apologized in Parliament on February 13, 2008 [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was it genocide?",
+          "positions": [
+            {
+              "view": "The 1997 inquiry concluded the removals met the Genocide Convention's definition; some Australian historians and politicians reject the term.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Bringing Them Home, Chapter 2: Tracing the History",
+        "publisher": "Australian Human Rights Commission",
+        "url": "https://humanrights.gov.au/our-work/bringing-them-home-chapter-2",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Full text: We say sorry (February 13, 2008)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2008/2/13/full-text-we-say-sorry",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Add a source for the critics of the genocide finding."
+    ],
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    }
+  },
+  {
+    "status": "review",
+    "related": [
+      "myall-creek-massacre",
+      "coniston-massacre",
+      "black-war-tasmania",
+      "stolen-generations"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "frontier-wars-australia",
+    "title": "Australian Frontier Wars and colonial massacres",
+    "location": {
+      "name": "Colonial frontiers across Australia (marker in New South Wales)",
+      "country": "Australia",
+      "lat": -30.5,
+      "lng": 150.5,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1788",
+      "end": "1930s",
+      "display": "1788 to the 1930s"
+    },
+    "responsible": [
+      {
+        "party": "Great Britain",
+        "unit": "Colonial governments, police, soldiers and settlers"
+      },
+      {
+        "party": "Australia",
+        "unit": "State and territory police after 1901"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "conquest-occupation"
+      ]
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "As British colonies spread across Australia, settlers, police and soldiers killed Aboriginal and Torres Strait Islander people in hundreds of documented massacres [s1]. The University of Newcastle's map records more than 400 massacres, defined as six or more people killed in one event [s1].",
+      "who_was_affected": "Aboriginal and Torres Strait Islander peoples.",
+      "what_the_records_show": "The Colonial Frontier Massacres in Australia map compiles each documented massacre with its sources [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Colonial Frontier Massacres in Australia, 1788-1930",
+        "publisher": "University of Newcastle, Centre for 21st Century Humanities",
+        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Check the 400+ count against the current map totals."
+    ],
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    }
+  },
+  {
+    "status": "review",
+    "related": [
+      "frontier-wars-australia"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "myall-creek-massacre",
+    "title": "Myall Creek massacre",
+    "location": {
+      "name": "Myall Creek, New South Wales",
+      "country": "Australia",
+      "lat": -29.78,
+      "lng": 150.73,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1838-06-10",
+      "end": "1838-06-10",
+      "display": "June 10, 1838"
+    },
+    "responsible": [
+      {
+        "party": "Great Britain",
+        "unit": "Convict and ex-convict stockmen led by a free settler; colony of New South Wales"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On June 10, 1838, a group of stockmen killed about 28 Wirrayaraay people, mostly women, children and elderly men, at Myall Creek station [s1]. After a first trial ended in acquittal, seven of the men were convicted at a second trial and hanged in December 1838, a rare case of settlers being punished for killing Aboriginal people [s1].",
+      "who_was_affected": "Wirrayaraay people of the Gamilaraay nation.",
+      "what_the_records_show": "Colonial court records of the two trials survive [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Myall Creek (Colonial Frontier Massacres map entry)",
+        "publisher": "University of Newcastle",
+        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Link the specific map entry and add the NSW court record."
+    ],
+    "scale": {
+      "killed": {
+        "low": 28,
+        "high": 28,
+        "note": "About 28 Wirrayaraay people killed"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "parent": "frontier-wars-australia"
+  },
+  {
+    "status": "review",
+    "related": [
+      "frontier-wars-australia"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "coniston-massacre",
+    "title": "Coniston massacre",
+    "location": {
+      "name": "Coniston station, Northern Territory",
+      "country": "Australia",
+      "lat": -22.05,
+      "lng": 132.48,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1928-08",
+      "end": "1928-10",
+      "display": "August to October 1928"
+    },
+    "responsible": [
+      {
+        "party": "Australia",
+        "unit": "Mounted Constable William Murray and civilian party, Northern Territory police"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After a dingo trapper was killed in August 1928, police-led parties in Central Australia shot Warlpiri, Anmatyerre and Kaytetye people over several weeks [s1]. A government Board of Enquiry in 1929 found the killings justified [s1].",
+      "who_was_affected": "Warlpiri, Anmatyerre and Kaytetye people.",
+      "what_the_records_show": "The 1929 Board of Enquiry report and Constable Murray's own evidence [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "The official tally was 31; Aboriginal oral history and historians put it far higher.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Coniston (Colonial Frontier Massacres map entry)",
+        "publisher": "University of Newcastle",
+        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Add the Board of Enquiry report as a Tier 1 source."
+    ],
+    "scale": {
+      "killed": {
+        "low": 31,
+        "high": 110,
+        "note": "31 officially admitted; Aboriginal accounts and historians estimate up to 110 or more"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "parent": "frontier-wars-australia"
+  },
+  {
+    "status": "review",
+    "related": [
+      "frontier-wars-australia"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "black-war-tasmania",
+    "title": "Black War in Tasmania",
+    "location": {
+      "name": "Van Diemen's Land (Tasmania)",
+      "country": "Australia",
+      "lat": -42.0,
+      "lng": 146.6,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1824",
+      "end": "1832",
+      "display": "1824 to 1832"
+    },
+    "responsible": [
+      {
+        "party": "Great Britain",
+        "unit": "Colonial government of Van Diemen's Land, soldiers and settlers"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "massacre",
+        "forced-removal"
+      ]
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "In the 1820s violence between settlers and Aboriginal Tasmanians escalated; in 1828 Lieutenant-Governor George Arthur declared martial law, and in 1830 organized the 'Black Line' sweep [s1]. Survivors were removed to Flinders Island [s1].",
+      "who_was_affected": "Aboriginal Tasmanians, whose population fell from several thousand to a few hundred.",
+      "what_the_records_show": "Colonial government records and later historical studies [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Colonial Frontier Massacres map (Tasmania entries)",
+        "publisher": "University of Newcastle",
+        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Add Tier 1 (martial law proclamation) and population-decline sources."
+    ],
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    }
+  },
+  {
+    "status": "review",
+    "related": [
+      "chinese-exclusion-act"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "white-australia-policy",
+    "title": "White Australia policy",
+    "location": {
+      "name": "Australia (marker at Melbourne, seat of the first federal Parliament)",
+      "country": "Australia",
+      "lat": -37.81,
+      "lng": 144.96,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1901",
+      "end": "1973",
+      "display": "1901 to 1973"
+    },
+    "responsible": [
+      {
+        "party": "Australia",
+        "unit": "Federal Parliament (Immigration Restriction Act 1901) and immigration officials"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Immigration Restriction Act 1901, one of the first laws of the new Australian federation, let officials exclude non-European migrants through a dictation test in any European language [s1]. The policy was dismantled in stages and ended in 1973.",
+      "who_was_affected": "Asian, Pacific Islander and other non-European migrants and would-be migrants.",
+      "what_the_records_show": "The act as passed is published on the Federal Register of Legislation [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Immigration Restriction Act 1901 (as made)",
+        "publisher": "Federal Register of Legislation, Australian Government",
+        "url": "https://www.legislation.gov.au/C1901A00017/asmade/text",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Add a source for the 1973 end of the policy."
+    ],
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    }
+  },
+  {
+    "status": "review",
+    "related": [
+      "marshall-islands-nuclear-testing",
+      "nevada-test-site-downwinders"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "maralinga-nuclear-tests",
+    "title": "British nuclear tests at Maralinga",
+    "location": {
+      "name": "Maralinga, South Australia",
+      "country": "Australia",
+      "lat": -30.16,
+      "lng": 131.58,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1952",
+      "end": "1963",
+      "display": "1952 to 1963"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom",
+        "unit": "British nuclear weapons program"
+      },
+      {
+        "party": "Australia",
+        "unit": "Australian government, which agreed to host the tests"
+      }
+    ],
+    "type": {
+      "primary": "human-experimentation",
+      "secondary": [
+        "forced-removal"
+      ]
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "From 1952 to 1963 Britain tested nuclear weapons in Australia, including seven major blasts at Maralinga in South Australia [s1]. Aboriginal people, including the Maralinga Tjarutja, were moved from their lands, and some were exposed to fallout [s1].",
+      "who_was_affected": "Aboriginal people of the region and Australian and British service personnel.",
+      "what_the_records_show": "The Royal Commission into British Nuclear Tests in Australia (McClelland Royal Commission) reported in 1985 [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Royal Commission into British Nuclear Tests in Australia: report (1985)",
+        "publisher": "Parliament of Australia / National Archives of Australia",
+        "url": "https://www.naa.gov.au/explore-collection/defence-and-war-service-records/british-nuclear-tests-australia",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Check s1 URL; find the Royal Commission report itself."
+    ],
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    }
+  },
+  {
+    "status": "review",
+    "related": [
+      "vietnam-war",
+      "gulf-of-tonkin-incident",
+      "new-york-times-v-united-states"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "pentagon-papers",
+    "title": "Pentagon Papers",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.87,
+      "lng": -77.06,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1967",
+      "end": "1971-06-13",
+      "display": "Study 1967 to 1969; published June 1971"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Department of Defense and successive administrations (Truman to Johnson)"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In 1967 Defense Secretary Robert McNamara commissioned a secret history of US decision-making in Vietnam from 1945 to 1967 [s1]. It showed that successive administrations had misled the public about the war [s1]. Military analyst Daniel Ellsberg leaked it, and The New York Times began publishing it on June 13, 1971 [s1]. The government sued to stop publication and lost in the Supreme Court [s2].",
+      "who_was_affected": "The American public and Congress, who had been misled; and Vietnamese, Cambodians and Laotians affected by the decisions it records.",
+      "what_the_records_show": "The National Archives released the full 7,000-page report in 2011 [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Pentagon Papers (full release, 2011)",
+        "publisher": "US National Archives",
+        "url": "https://www.archives.gov/research/pentagon-papers",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "New York Times Co. v. United States, 403 U.S. 713 (1971)",
+        "publisher": "Library of Congress, US Reports",
+        "url": "https://www.loc.gov/item/usrep403713/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing."
+    ],
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "The deception was by the US government; the study was its own."
+    }
+  },
+  {
+    "status": "review",
+    "related": [
+      "cia-assassination-plots",
+      "operation-northwoods"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      }
+    ],
+    "id": "bay-of-pigs-and-operation-mongoose",
+    "title": "Bay of Pigs invasion and Operation Mongoose",
+    "location": {
+      "name": "Bay of Pigs (Playa Girón), Cuba",
+      "country": "Cuba",
+      "lat": 22.07,
+      "lng": -81.03,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1961-04-17",
+      "end": "1962-10",
+      "display": "April 1961 to late 1962"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "CIA; Kennedy administration (Special Group Augmented for Mongoose)"
+      }
+    ],
+    "type": {
+      "primary": "covert-intervention",
+      "secondary": [
+        "covert-program"
+      ]
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On April 17, 1961 about 1,400 CIA-trained Cuban exiles landed at the Bay of Pigs to overthrow Fidel Castro; they were defeated within three days [s1]. In November 1961 President Kennedy authorized Operation Mongoose, a covert campaign of sabotage and planning against the Cuban government that ran until the October 1962 missile crisis [s2].",
+      "who_was_affected": "Cuban exiles of Brigade 2506 (more than 100 killed and about 1,200 captured) and Cubans targeted by sabotage.",
+      "what_the_records_show": "The CIA's own Inspector General report on the Bay of Pigs (1961, declassified 1998) [s1] and Mongoose planning documents in FRUS [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Bay of Pigs (Foreign Relations of the United States, 1961-1963, Volume X, Cuba)",
+        "publisher": "US Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1961-63v10",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Foreign Relations of the United States, 1961-1963, Volume X, Cuba, January 1961 to September 1962 (Operation Mongoose documents)",
+        "publisher": "US Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1961-63v10",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "review_notes": [
+      "New entry: open every source and check each claim before publishing.",
+      "Replace s1 with the CIA Inspector General report and check casualty numbers."
+    ],
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A CIA operation approved by the president."
+    }
   }
 ]
