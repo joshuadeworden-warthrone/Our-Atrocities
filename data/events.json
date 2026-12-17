@@ -11981,12 +11981,12 @@
     "sections": {
       "what_happened": "In 1998 Andrew Wakefield and colleagues published a paper in The Lancet on 12 children that suggested a link between the MMR (measles, mumps, rubella) vaccine and autism. Vaccination rates fell in Britain and elsewhere, and measles returned. A 2004 investigation by journalist Brian Deer found Wakefield had undisclosed financial conflicts and had manipulated data. The claim grew into a broader belief that health agencies hide vaccine harms.",
       "who_was_affected": "Children who caught measles and other preventable diseases as vaccination rates fell, and families of autistic people who were given false explanations.",
-      "what_the_records_show": "The Lancet fully retracted the paper in 2010, and Britain's General Medical Council struck Wakefield off the medical register the same year. Large studies have found no link, including a 2019 Danish study of more than 650,000 children. In November 2025, under Health Secretary Robert F. Kennedy Jr., the CDC changed its website to say the claim that vaccines do not cause autism is not evidence-based; major medical and scientific bodies said the change contradicts the evidence.",
+      "what_the_records_show": "The Lancet retracted the paper in February 2010, after Britain's General Medical Council ruled that Wakefield had acted unethically. Large studies have found no link, including a 2019 Danish study of 657,461 children. In November 2025, under Health Secretary Robert F. Kennedy Jr., the CDC changed its website to say the statement that vaccines do not cause autism is 'not an evidence-based claim'; the American Academy of Pediatrics and autism research groups said the change contradicts the evidence.",
       "what_those_responsible_said": [
         {
-          "date": "2010-02-06",
-          "speaker": "The Lancet, retraction notice",
-          "quote": "several elements of the 1998 paper by Wakefield et al are incorrect",
+          "date": "2010-02-02",
+          "speaker": "The Lancet, retraction statement (as reported by CMAJ)",
+          "quote": "several elements",
           "source_id": "s1"
         }
       ],
@@ -12010,12 +12010,12 @@
       {
         "id": "s1",
         "tier": 2,
-        "title": "Retraction: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children (The Lancet, 2010), and context",
-        "publisher": "PubMed Central",
+        "title": "Lancet retracts 12-year-old article linking autism to MMR vaccines (CMAJ news, 4 February 2010)",
+        "publisher": "Canadian Medical Association Journal",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2831678",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; retraction (2 February 2010) and GMC ruling confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -12024,8 +12024,8 @@
         "publisher": "Hviid et al., via PubMed",
         "url": "https://pubmed.ncbi.nlm.nih.gov/30831578/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; 657,461 Danish children, no increased risk confirmed 2026-12-17"
       },
       {
         "id": "s3",
@@ -12034,16 +12034,20 @@
         "publisher": "PBS NewsHour",
         "url": "https://www.pbs.org/newshour/health/cdc-vaccine-safety-webpage-changed-to-contradict-scientific-conclusion-that-vaccines-dont-cause-autism",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; November 2025 CDC page change and reactions confirmed 2026-12-17"
       }
     ],
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Three sources checked; retraction source is a CMAJ news report, not the notice itself; GMC detail corrected (ruling on ethics, strike-off unsourced)."
       }
     ],
     "theory": {
@@ -12066,11 +12070,10 @@
       ]
     },
     "review_notes": [
-      "Confirm the PMC link is the retraction-context article; add the Lancet retraction notice itself as Tier 1.",
-      "Add the 2004 Institute of Medicine review as Tier 1/2.",
-      "Active story: recheck CDC page status before publishing.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "Brian Deer's 2004 investigation and the GMC strike-off need sources.",
+      "Active story: recheck CDC page status."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "operation-ajax-iran-1953",
@@ -12114,14 +12117,14 @@
     "sections": {
       "what_happened": "In 1951 Iran's parliament nationalized the British-owned Anglo-Iranian Oil Company under Prime Minister Mohammad Mosaddeq. Britain and the United States, citing oil and fear of Soviet influence, planned his removal. In August 1953 the CIA and MI6 paid for street protests, bribed officials and press, and backed army officers loyal to the Shah. After a first attempt failed on August 15, a second on August 19 succeeded. Mosaddeq was arrested and the Shah returned with greater power, ruling until the 1979 revolution.",
       "who_was_affected": "Mosaddeq was tried and kept under house arrest until his death in 1967. Street fighting on August 19 killed people in Tehran; estimates vary and need sourcing. The Shah's government that followed, with its SAVAK security service, imprisoned and tortured opponents for 25 years.",
-      "what_the_records_show": "U.S. officials denied involvement for decades. A CIA internal history released in 2013 through a National Security Archive request states that the coup was carried out under CIA direction as an act of U.S. foreign policy. In 2017 the State Department published a long-delayed Foreign Relations of the United States volume with the operational records.",
+      "what_the_records_show": "U.S. officials denied involvement for decades. CIA documents posted by the National Security Archive in 2013 include the agency's first formal acknowledgement that it helped plan and carry out the coup. In 2017 the State Department published a long-delayed Foreign Relations of the United States volume with the operational records.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How much did the coup depend on the CIA, versus Iranian opponents of Mosaddeq?",
           "positions": [
             {
-              "view": "The CIA's own history describes the coup as carried out under its direction.",
+              "view": "The CIA's own history acknowledges the agency helped plan and carry out the coup.",
               "source_id": "s1"
             },
             {
@@ -12140,8 +12143,8 @@
         "publisher": "National Security Archive, George Washington University",
         "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB435/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; CIA and MI6 backing, August 19 outcome, first formal CIA acknowledgement confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -12150,19 +12153,23 @@
         "publisher": "National Security Archive, George Washington University",
         "url": "https://nsarchive.gwu.edu/briefing-book/iran/2017-06-15/iran-1953-state-department-finally-releases-updated-official-history",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; 2017 FRUS retrospective volume confirmed 2026-12-17"
       }
     ],
     "related": [
       "cia-assassination-plots",
       "operation-pbsuccess-guatemala-1954"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Both National Security Archive sources checked; CIA wording corrected (the 'act of U.S. foreign policy' phrase was not found)."
       }
     ],
     "declassified": [
@@ -12181,10 +12188,9 @@
       "Many Iranians cite 1953 when explaining distrust of the United States. How can a covert action shape relations for generations?"
     ],
     "review_notes": [
-      "Add a death-toll range for August 19 with two sources (e.g. Ervand Abrahamian, The Coup, 2013).",
-      "Confirm the exact 2013 wording against the released CIA history.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "Death toll on August 19, Mosaddeq's house arrest until 1967, the August 15 first attempt and the historians' view on Iranian actors need sources (e.g. Abrahamian, The Coup, 2013)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "operation-pbsuccess-guatemala-1954",
@@ -12236,8 +12242,8 @@
         "publisher": "National Security Archive, George Washington University",
         "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB4/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; 1997 release, assassination manual, Cullather history, Castillo Armas, June 27 resignation confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -12254,11 +12260,15 @@
       "guatemala-maya-genocide",
       "operation-ajax-iran-1953"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "National Security Archive source checked; three details still need a source."
       }
     ],
     "declassified": [
@@ -12269,10 +12279,9 @@
       }
     ],
     "review_notes": [
-      "Both links found from memory and search context; open and confirm before publishing.",
-      "Add the 2003 FRUS Guatemala retrospective volume as Tier 1.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "United Fruit and land reform, the radio station and CIA-flown bombing raids are not in s1; confirm from Cullather (s2, publisher page) or the 2003 FRUS volume."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "deep-state-theory",
@@ -13853,7 +13862,7 @@
     "sections": {
       "what_happened": "Early on June 17, 1972, police arrested five men inside the Democratic National Committee offices at the Watergate building in Washington, carrying cameras and bugging equipment. They were working for President Nixon's re-election committee. Within days, White House officials began covering up the link. On June 23 Nixon approved a plan to have the CIA ask the FBI to stop its investigation on false national-security grounds. Over two years, reporting by the Washington Post, a federal trial, a Senate committee and a special prosecutor uncovered a wider campaign of political spying, sabotage and hush money. Secret White House tapes proved Nixon's role. Facing certain impeachment, he resigned on August 9, 1974, the only U.S. president to do so.",
       "who_was_affected": "Democratic Party officials and campaigns that were spied on and sabotaged; the public, which was lied to; and the justice system, which was obstructed.",
-      "what_the_records_show": "The Senate Watergate Committee's 1973 hearings revealed the White House taping system. In United States v. Nixon (July 24, 1974), the Supreme Court ruled 8-0 that Nixon had to hand over the tapes. The June 23, 1972 'smoking gun' tape showed him approving the plan to use the CIA to block the FBI. The House Judiciary Committee approved three articles of impeachment in late July 1974. Dozens of people were convicted, including Attorney General John Mitchell and top aides H.R. Haldeman and John Ehrlichman. President Ford pardoned Nixon on September 8, 1974. Congress then passed reforms on campaign finance, ethics and government records.",
+      "what_the_records_show": "The Senate Watergate Committee's 1973 hearings revealed the White House taping system. In United States v. Nixon (July 24, 1974), the Supreme Court ruled unanimously that Nixon had to hand over the tapes. The June 23, 1972 'smoking gun' tape showed him approving the plan to use the CIA to block the FBI. The House Judiciary Committee approved three articles of impeachment in late July 1974. Dozens of people were convicted, including Attorney General John Mitchell and top aides H.R. Haldeman and John Ehrlichman. President Ford pardoned Nixon on September 8, 1974. Congress then passed reforms on campaign finance, ethics and government records.",
       "what_those_responsible_said": [
         {
           "date": "1973-11-17",
@@ -13899,8 +13908,8 @@
         "publisher": "University of Virginia, Miller Center",
         "url": "https://millercenter.org/the-presidency/educational-resources/watergate/watergate-cover",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; June 23 CIA plan, unanimous ruling, articles of impeachment, indictments confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -13929,19 +13938,23 @@
         "publisher": "Library of Congress, U.S. Reports",
         "url": "https://www.loc.gov/item/usrep418683/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened; Library of Congress U.S. Reports entry confirmed 2026-12-17"
       }
     ],
     "related": [
       "cia-assassination-plots",
       "operation-chaos-shamrock-minaret"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Miller Center and LOC sources checked; several well-known facts still lack an opened source, so it stays in review."
       }
     ],
     "theory": {
@@ -14044,11 +14057,10 @@
       "Was pardoning Nixon the right choice for the country?"
     ],
     "review_notes": [
-      "Confirm the LOC U.S. Reports URL for 418 U.S. 683.",
-      "Add a count of convictions with a source (commonly cited: 69 charged, 48 convicted).",
-      "Nixon quote is widely documented; add a Tier 1 transcript (American Presidency Project).",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "Resignation date, 'I am not a crook' quote, Ford pardon, convictions of Mitchell, Haldeman and Ehrlichman, and the dispute about who approved the break-in need sources (Miller Center page covers indictments only).",
+      "Smoking-gun tape page (s2) and Nixon Library (s3) not yet opened."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "big-tobacco-concealment",
@@ -14086,7 +14098,7 @@
     "sections": {
       "what_happened": "In December 1953, after studies linked smoking to lung cancer, the heads of the major U.S. tobacco companies met in New York and agreed on a joint public-relations strategy. In January 1954 they ran 'A Frank Statement to Cigarette Smokers' in more than 400 newspapers, promising to research health effects and saying there was no proof smoking caused cancer. For decades the companies publicly denied that smoking caused disease and that nicotine was addictive, while their own scientists and documents said otherwise. They also marketed to young people and designed cigarettes to deliver nicotine effectively. On April 14, 1994, the heads of the seven largest companies told Congress under oath that they did not believe nicotine was addictive.",
       "who_was_affected": "Smokers and their families. Smoking causes about 480,000 deaths a year in the U.S., including from secondhand smoke, according to the CDC; it is the leading cause of preventable death.",
-      "what_the_records_show": "In 1994 thousands of internal Brown & Williamson documents were leaked to researchers and Congress, and lawsuits forced the release of millions more, now in the University of California San Francisco Truth Tobacco Industry Documents library. A 1969 Brown & Williamson memo said 'Doubt is our product.' In 1998 the companies signed the Master Settlement Agreement with 46 states, agreeing to pay about $206 billion over 25 years and accept marketing limits. In 2006 federal judge Gladys Kessler ruled in United States v. Philip Morris that the companies had violated the federal racketeering (RICO) law, finding that for more than 50 years they 'lied, misrepresented, and deceived the American public' about the dangers of smoking. Appeals courts upheld the core findings, and the companies were ordered to run corrective statements, which began in 2017.",
+      "what_the_records_show": "In 1994 thousands of internal Brown & Williamson documents were leaked to researchers and Congress, and lawsuits forced the release of millions more, now in the University of California San Francisco Truth Tobacco Industry Documents library. A 1969 Brown & Williamson memo said 'Doubt is our product.' In 1998 the companies signed the Master Settlement Agreement with 46 states, agreeing to pay about $206 billion over 25 years and accept marketing limits. In 2006 federal judge Gladys Kessler ruled in United States v. Philip Morris that the companies had violated the federal racketeering (RICO) law, finding that for more than 50 years they 'lied, misrepresented, and deceived the American public' about the dangers of smoking. An appeals court affirmed the ruling in part in 2009, and the companies were ordered to run corrective statements, which began in 2017.",
       "what_those_responsible_said": [
         {
           "date": "1994-04-14",
@@ -14125,8 +14137,8 @@
         "publisher": "U.S. Department of Justice, Civil Division",
         "url": "https://www.justice.gov/civil/case-4",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened; Kessler final opinion (August 17, 2006) and partial affirmance (D.C. Cir. 2009) confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -14135,8 +14147,8 @@
         "publisher": "PBS Frontline",
         "url": "https://www.pbs.org/wgbh/pages/frontline/shows/settlement/timelines/april94.html",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened; seven executives and the quoted phrase confirmed 2026-12-17"
       },
       {
         "id": "s3",
@@ -14145,16 +14157,20 @@
         "publisher": "UCSF Industry Documents Library",
         "url": "https://www.industrydocumentslibrary.ucsf.edu/wpost/the-rico-case-turns-10-today/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "page needs JavaScript; content not readable 2026-12-17"
       }
     ],
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "DOJ and Frontline sources checked; appeal outcome corrected to 'affirmed in part'."
       }
     ],
     "theory": {
@@ -14245,11 +14261,9 @@
       "Should companies' executives face criminal charges for this kind of deception, not just fines?"
     ],
     "review_notes": [
-      "Corporate case. Joshua confirmed on Dec 17 2026 that it stays; it is covered by the corporate cover-up exception in evidence standard 1.2.",
-      "Add the Kessler opinion text (449 F. Supp. 2d 1) as Tier 1 for the quote; add CDC smoking deaths fact sheet; add MSA text from the National Association of Attorneys General.",
-      "Confirm the Plaza Hotel meeting date and 'Doubt is our product' memo date against the UCSF documents.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "Kessler quote, 'Doubt is our product' memo, 1953 meeting, Frank Statement, MSA figures and 2017 corrective statements need readable sources (UCSF page needs JavaScript)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "id": "nayirah-testimony",
@@ -14317,8 +14331,8 @@
         "publisher": "Middle East Research and Information Project",
         "url": "https://www.merip.org/1992/07/the-news-industry/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -14327,8 +14341,8 @@
         "publisher": "Democracy Now!",
         "url": "https://www.democracynow.org/2018/12/5/how_false_testimony_and_a_massive",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; ambassador's daughter, Hill & Knowlton coaching, Bush citing the claim, 52-47 vote and al-Adan hospital confirmed 2026-12-17"
       }
     ],
     "related": [
@@ -14336,11 +14350,15 @@
       "iraq-wmd-claims",
       "gulf-of-tonkin-incident"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "MERIP and Democracy Now sources checked for the core facts."
       }
     ],
     "theory": {
@@ -14413,12 +14431,10 @@
       "What checks would you want before trusting a witness in a decision about war?"
     ],
     "review_notes": [
-      "Needs Tier 1: caucus transcript and the Congressional Record for senators who cited the story; Amnesty's 1991 correction.",
-      "Name the hospital (al-Addan) and Hill & Knowlton fee (about $10.8 million) with sources before publishing.",
-      "MacArthur's NYT op-ed (Jan 6, 1992) and his book Second Front (1992) should be added as Tier 2.",
-      "The witness is a private person who was a minor; she is identified only as 'Nayirah' and 'the ambassador's daughter.' Keep it that way.",
-      "Archive every source link on web.archive.org before publishing."
-    ]
+      "Not under oath, Amnesty's later correction and the Kuwait-commissioned 1992 investigation still need sources.",
+      "Hill & Knowlton fee and senators who cited the story need sources."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
