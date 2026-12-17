@@ -1,0 +1,248 @@
+/* Our Atrocities: reader settings (language, text size, motion, contrast, globe quality).
+   Loaded in <head> so the choices apply before the page draws.
+   Settings are saved on this device (localStorage) until the reader presses Reset.
+   Only the interface is translated: event and story text stays in English for now. */
+(function () {
+  'use strict';
+  var KEY = 'oa-prefs';
+  var DEFAULTS = { lang: 'en', text: 'normal', motion: 'auto', contrast: 'off', quality: 'auto' };
+  var prefs = {};
+  try { prefs = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { prefs = {}; }
+  Object.keys(DEFAULTS).forEach(function (k) { if (prefs[k] == null) prefs[k] = DEFAULTS[k]; });
+  // First visit with a Spanish browser and no saved choice: start in Spanish.
+  try { if (!localStorage.getItem(KEY) && /^es\b/i.test(navigator.language || '')) prefs.lang = 'es'; } catch (e) {}
+
+  var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+  function reducedMotion() { return prefs.motion === 'reduced' || (prefs.motion === 'auto' && mq('(prefers-reduced-motion: reduce)')); }
+  function lite() {
+    if (prefs.quality === 'lite') return true;
+    if (prefs.quality === 'high') return false;
+    var c = navigator.connection || {}, mem = navigator.deviceMemory;
+    return !!c.saveData || /(^|-)2g$/.test(c.effectiveType || '') || (mem && mem <= 2) || (mq('(max-width: 700px)') && mem && mem <= 4);
+  }
+  function apply() {
+    var h = document.documentElement;
+    h.lang = prefs.lang;
+    h.classList.toggle('oa-text-large', prefs.text === 'large');
+    h.classList.toggle('oa-text-xl', prefs.text === 'xl');
+    h.classList.toggle('oa-reduce-motion', reducedMotion());
+    h.classList.toggle('oa-contrast', prefs.contrast === 'on');
+    h.classList.toggle('oa-lite', lite());
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {} }
+  apply();
+
+  /* ---------- Spanish interface ---------- */
+  var ES = {
+    'Our': 'Nuestras', 'Atrocities': 'Atrocidades',
+    'Documented history, with the evidence attached.': 'Historia documentada, con las pruebas adjuntas.',
+    'Ask Theia': 'Pregunta a Theia', 'sees the record': 've el registro',
+    'Ask Theia about the documented record': 'Pregunta a Theia sobre el registro documentado',
+    'Ask Theia, the search assistant': 'Pregunta a Theia, la asistente de búsqueda',
+    'Ask Theia: massacres by the U.S. in the 1800s': 'Pregunta a Theia: masacres de EE. UU. en el siglo XIX',
+    'Close Theia': 'Cerrar Theia',
+    'Facts & Atrocities': 'Hechos y atrocidades', 'Covert & Theories': 'Encubierto y teorías', 'The Good': 'Lo bueno', 'Now': 'Ahora',
+    'Lessons': 'Lecciones', 'About': 'Acerca de', 'Filters': 'Filtros', 'Settings': 'Ajustes', 'View': 'Vista', 'Sections': 'Secciones',
+    'Documented secret programs, and theories checked against the record': 'Programas secretos documentados y teorías contrastadas con el registro',
+    'Things the U.S. government did that helped people': 'Lo que el gobierno de EE. UU. hizo para ayudar a la gente',
+    'Current events and cases in court': 'Actualidad y casos en los tribunales',
+    'Close filters': 'Cerrar filtros', 'Search': 'Buscar', 'Name, place, unit…': 'Nombre, lugar, unidad…', 'Matching events': 'Eventos que coinciden',
+    'Type of event': 'Tipo de evento', 'Years': 'Años', 'From': 'Desde', 'To': 'Hasta', 'Responsible party': 'Responsable', 'Done by': 'Hecho por',
+    'Any': 'Cualquiera', 'Where it happened': 'Dónde ocurrió', 'Anywhere': 'Cualquier lugar', 'U.S. state': 'Estado de EE. UU.',
+    'At least this many killed': 'Al menos esta cantidad de muertos', 'Color markers by': 'Colorear marcadores por',
+    'Evidence strength': 'Solidez de las pruebas', 'Type': 'Tipo', 'Responsible party (color)': 'Responsable',
+    'Reset': 'Restablecer', 'Copy link to this view': 'Copiar enlace a esta vista', 'Link copied': 'Enlace copiado',
+    'Genocide': 'Genocidio', 'Massacre': 'Masacre', 'War crime': 'Crimen de guerra', 'Torture and detention abuse': 'Tortura y abuso en detención',
+    'Forced removal and internment': 'Desplazamiento forzado e internamiento', 'Enslavement and forced labor': 'Esclavitud y trabajo forzado',
+    'Repression': 'Represión', 'Covert intervention': 'Intervención encubierta', 'Protest and resistance': 'Protesta y resistencia',
+    'Covert program': 'Programa encubierto', 'Human experimentation': 'Experimentación con humanos', 'Conquest and occupation': 'Conquista y ocupación',
+    'Justice and accountability': 'Justicia y rendición de cuentas', 'Rights and laws': 'Derechos y leyes', 'Welfare and opportunity': 'Bienestar y oportunidades',
+    'Humanitarian aid': 'Ayuda humanitaria', 'Environment and health': 'Medio ambiente y salud', 'Redress and apology': 'Reparación y disculpa',
+    'Established': 'Establecido', 'Well documented': 'Bien documentado', 'Contested': 'Disputado',
+    'Unproven theory': 'Teoría no probada', 'Disproven theory': 'Teoría refutada', 'Confirmed': 'Confirmado', 'Unresolved': 'Sin resolver',
+    'Partly true': 'Parcialmente cierto', 'False': 'Falso', 'Explained': 'Explicado', 'Misquoted': 'Cita falseada',
+    'Timeline': 'Línea de tiempo', 'Earliest year': 'Año inicial', 'Latest year': 'Año final',
+    'Topics': 'Temas', 'Hide topics': 'Ocultar temas', 'Browse topics': 'Ver temas', 'Other': 'Otros',
+    'Documented Atrocities': 'Atrocidades documentadas', 'Covert Programs & Theories': 'Programas encubiertos y teorías',
+    'Choose a Topic to Dive Into': 'Elige un tema para profundizar',
+    'Documented secret programs, and popular theories checked against the record.': 'Programas secretos documentados y teorías populares contrastadas con el registro.',
+    'Featured Files': 'Archivos destacados', 'Documented Secret Programs': 'Programas secretos documentados', 'Human Experimentation': 'Experimentación con humanos',
+    'Covert Interventions Abroad': 'Intervenciones encubiertas en el extranjero', 'Other Documented Cases': 'Otros casos documentados',
+    'Unproven Theories': 'Teorías no probadas', 'Disproven Theories': 'Teorías refutadas',
+    'What the Government Got Right': 'Lo que el gobierno hizo bien', 'Laws, aid and redress that helped people, with their limits shown too.': 'Leyes, ayuda y reparaciones que ayudaron a la gente, también con sus límites.',
+    'Current Events and Cases in Court': 'Actualidad y casos en los tribunales', 'Ongoing events, with dated updates and where the courts stand.': 'Hechos en curso, con actualizaciones fechadas y el estado de los casos judiciales.',
+    'Before the Courts': 'Ante los tribunales', 'Ongoing': 'En curso', 'Recent': 'Reciente', 'In court': 'En los tribunales',
+    'Pick a Collection to Learn': 'Elige una colección para aprender',
+    'Each collection is a guided path across the globe. Your progress stays on this device.': 'Cada colección es un recorrido guiado por el globo. Tu progreso se guarda en este dispositivo.',
+    'Close lessons': 'Cerrar lecciones', 'Start': 'Empezar', 'Continue': 'Continuar', 'Restart': 'Reiniciar', 'Printable worksheet': 'Hoja de trabajo imprimible',
+    'Guided tour': 'Recorrido guiado', 'Tour stops': 'Paradas del recorrido', '← Back': '← Atrás', 'Next →': 'Siguiente →', 'Finish': 'Terminar',
+    'Read the full story': 'Leer la historia completa', 'Exit lesson': 'Salir de la lección', 'Close': 'Cerrar',
+    'A map of what the records show': 'Un mapa de lo que muestran los registros',
+    'Each marker is a documented atrocity, war crime, act of repression, or protest. Open one to read what happened, who was affected, what the records show, what those responsible said, and what is still disputed.':
+      'Cada marcador es una atrocidad, crimen de guerra, acto de represión o protesta documentado. Abre uno para leer qué pasó, a quién afectó, qué muestran los registros, qué dijeron los responsables y qué sigue en disputa.',
+    'Every claim links to its source. Primary records such as court files, government archives and official inquiries come first. Wikipedia is never cited.':
+      'Cada afirmación enlaza a su fuente. Primero van los registros primarios, como expedientes judiciales, archivos gubernamentales e investigaciones oficiales. Nunca se cita Wikipedia.',
+    'This is a pre-release. Every event is still being checked, and you can report errors from any event.':
+      'Esta es una versión preliminar. Todos los eventos se siguen revisando y puedes informar de errores desde cualquier evento.',
+    'Browse the lessons': 'Ver las lecciones', 'Explore on my own': 'Explorar por mi cuenta', 'Read the evidence standard': 'Leer el criterio de pruebas',
+    'Evidence standard': 'Criterio de pruebas', 'Report an error': 'Informar de un error',
+    'Pre-release: every event is still under review.': 'Versión preliminar: todos los eventos siguen en revisión.',
+    'This week in history': 'Esta semana en la historia', 'On this day': 'Tal día como hoy',
+    'This account describes killing and abuse in factual detail.': 'Este relato describe asesinatos y abusos con detalle factual.',
+    'This story describes violence and loss.': 'Esta historia describe violencia y pérdida.', 'Continue reading': 'Seguir leyendo',
+    'Draft under review. Facts and quotes are still being checked against the sources below.': 'Borrador en revisión. Los hechos y las citas se siguen comprobando con las fuentes de abajo.',
+    'What happened': 'Qué pasó', 'Who was affected': 'A quién afectó', 'Who benefited': 'Quién se benefició', 'What the records show': 'Qué muestran los registros',
+    'What those responsible said': 'Qué dijeron los responsables', 'What officials said': 'Qué dijeron las autoridades', 'What is disputed': 'Qué está en disputa',
+    'Limits and debates': 'Límites y debates', 'The claim': 'La afirmación', 'What the record supports': 'Lo que el registro respalda',
+    'What the record does not support': 'Lo que el registro no respalda', 'Claim by claim': 'Afirmación por afirmación', 'What believers say': 'Lo que dicen quienes lo creen',
+    'What the evidence shows': 'Lo que muestran las pruebas', 'How it came to light': 'Cómo salió a la luz', 'Key dates': 'Fechas clave',
+    'Questions to consider': 'Preguntas para reflexionar', 'Personal stories': 'Historias personales', 'Read their story →': 'Leer su historia →',
+    'Learn more': 'Saber más', 'Check your understanding': 'Comprueba lo que has entendido', 'Think about it': 'Piénsalo', 'Your thoughts': 'Tus ideas',
+    'Write a sentence or two. Your notes stay on this device.': 'Escribe una o dos frases. Tus notas se guardan en este dispositivo.',
+    'Check for yourself': 'Compruébalo tú mismo', 'Primary record': 'Registro primario', 'Investigation or scholarship': 'Investigación o estudio académico',
+    'Journalism': 'Periodismo', 'Permanent page': 'Página permanente', '← Earlier': '← Anterior', 'Later →': 'Posterior →',
+    'Share link': 'Compartir enlace', 'Share card': 'Compartir tarjeta', 'Share this story': 'Compartir esta historia', 'Download image': 'Descargar imagen',
+    'Copy link': 'Copiar enlace', 'Share': 'Compartir', 'Part of': 'Parte de', 'Go deeper': 'Profundizar', 'How they are remembered': 'Cómo se les recuerda',
+    'Afterward': 'Después', 'More stories': 'Más historias', 'Sources': 'Fuentes', 'What this answered': 'A qué respondió esto',
+    'What was done about it': 'Qué se hizo al respecto', 'Updates': 'Actualizaciones', 'In the courts': 'En los tribunales', 'Courts': 'Tribunales',
+    'Correct': 'Correcto', 'Not quite.': 'No exactamente.', 'Correct.': 'Correcto.', 'Nothing matches these filters.': 'Nada coincide con estos filtros.',
+    'Globe showing event locations. Every event also has a text page, listed at events/index.html.': 'Globo con la ubicación de los eventos. Cada evento también tiene una página de texto, en events/index.html.',
+    'Left-click: rotate, Mouse-wheel/middle-click: zoom, Right-click: pan': 'Clic izquierdo: girar, rueda: acercar, clic derecho: desplazar',
+    'Skip to the list of events': 'Ir a la lista de eventos',
+    'Built from primary records, investigations and scholarship. Each card is a marker on the globe.': 'Basado en registros primarios, investigaciones y estudios académicos. Cada tarjeta es un marcador en el globo.',
+    'Personal story': 'Historia personal', 'Responsible': 'Responsable', 'Responsible:': 'Responsable:', 'Copy this link': 'Copia este enlace', '(with sources)': '(con fuentes)'
+  };
+  var ES_PATTERNS = [
+    [/^Showing (\d[\d,]*) of (\d[\d,]*) events$/, 'Mostrando $1 de $2 eventos'],
+    [/^(\d[\d,]*) of (\d[\d,]*) events$/, '$1 de $2 eventos'],
+    [/^(\d+) incidents? inside$/, '$1 incidentes dentro'],
+    [/^Filter: (.+)$/, function (m, s) { return 'Filtro: ' + (ES[s] || s); }],
+    [/^(.*) · came to light (\d{4})$/, '$1 · salió a la luz en $2'],
+    [/^(Ongoing|In court|Recent) · (.+)$/, function (m, s, d) { return ES[s] + ' · ' + d; }],
+    [/^Evidence: (.+)$/, function (m, s) { return 'Pruebas: ' + (ES[s] || s); }],
+    [/^Killed: (.+)$/, 'Muertos: $1'], [/^Helped: (.+)$/, 'Ayudados: $1'],
+    [/^(\d+) lessons · about (\d+) min$/, '$1 lecciones · unos $2 min'],
+    [/^(\d+)% complete$/, '$1 % completado'],
+    [/^Last checked (.+)\.$/, 'Última revisión: $1.'],
+    [/^Began: (.+)$/, 'Comenzó: $1'], [/^Ended: (.+)$/, 'Terminó: $1'],
+    [/^The claim: (.+)$/, 'La afirmación: $1'],
+    [/^Personal story · (.+)$/, 'Historia personal · $1'],
+    [/^(.+) · click to open$/, '$1 · clic para abrir'],
+    [/^Stop (\d+) of (\d+)$/, 'Parada $1 de $2'],
+    [/^Responsible: (.+)$/, 'Responsable: $1']
+  ];
+  function tr(s) {
+    if (!s) return s;
+    var t = s.trim(); if (!t || t.length > 400) return s;
+    var out = ES[t];
+    if (out == null) {
+      for (var i = 0; i < ES_PATTERNS.length; i++) { if (ES_PATTERNS[i][0].test(t)) { out = t.replace(ES_PATTERNS[i][0], ES_PATTERNS[i][1]); break; } }
+    }
+    // "Covert program · 1950 to 1973": translate the parts we know.
+    if (out == null && t.indexOf(' · ') !== -1) {
+      var parts = t.split(' · '), hit = false;
+      parts = parts.map(function (x) { if (ES[x] != null) { hit = true; return ES[x]; } return x; });
+      if (hit) out = parts.join(' · ');
+    }
+    return out == null ? s : s.replace(t, out);
+  }
+  var SKIP = 'script,style,textarea,.static-story,.no-i18n';
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  function translateTree(root) {
+    if (!root || root.nodeType === 3) { if (root && root.parentElement && !root.parentElement.closest(SKIP)) { var v = tr(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; } return; }
+    if (root.nodeType !== 1 || root.closest(SKIP)) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { if (n.parentElement.closest(SKIP)) continue; var t = tr(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }
+    var els = [root].concat([].slice.call(root.querySelectorAll('[placeholder],[aria-label],[title],[alt]')));
+    els.forEach(function (el) { ATTRS.forEach(function (a) { var v = el.getAttribute(a); if (v) { var t2 = tr(v); if (t2 !== v) el.setAttribute(a, t2); } }); });
+  }
+  function startI18n() {
+    if (prefs.lang !== 'es') return;
+    translateTree(document.body);
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        if (m.type === 'characterData') translateTree(m.target);
+        else if (m.type === 'attributes') translateTree(m.target);
+        else m.addedNodes.forEach(translateTree);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+
+  /* ---------- Settings dialog ---------- */
+  var L = {
+    en: { title: 'Settings', lang: 'Language', text: 'Text size', motion: 'Motion', contrast: 'High contrast', quality: 'Globe quality',
+      normal: 'Normal', large: 'Large', xl: 'Extra large', auto: 'Automatic', full: 'Full', reduced: 'Reduced', on: 'On', off: 'Off', high: 'High', lite: 'Lite (faster)',
+      note: 'Saved on this device. The Spanish version translates the menus and labels; event write-ups are still in English.', reset: 'Reset to defaults', done: 'Done',
+      reload: 'This change reloads the page.' },
+    es: { title: 'Ajustes', lang: 'Idioma', text: 'Tamaño del texto', motion: 'Movimiento', contrast: 'Alto contraste', quality: 'Calidad del globo',
+      normal: 'Normal', large: 'Grande', xl: 'Muy grande', auto: 'Automático', full: 'Completo', reduced: 'Reducido', on: 'Sí', off: 'No', high: 'Alta', lite: 'Ligera (más rápida)',
+      note: 'Se guarda en este dispositivo. La versión en español traduce los menús y etiquetas; los textos de los eventos siguen en inglés.', reset: 'Restablecer', done: 'Listo',
+      reload: 'Este cambio recarga la página.' }
+  };
+  var GROUPS = [
+    ['lang', [['en', 'English'], ['es', 'Español']], true],
+    ['text', ['normal', 'large', 'xl']],
+    ['motion', ['auto', 'full', 'reduced']],
+    ['contrast', ['off', 'on']],
+    ['quality', ['auto', 'high', 'lite'], true]
+  ];
+  function buildDialog() {
+    var l = L[prefs.lang] || L.en;
+    var d = document.createElement('div');
+    d.id = 'settings'; d.className = 'about settings no-i18n'; d.hidden = true;
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'settings-title');
+    var html = '<div class="about-card"><button type="button" class="icon close" id="settings-close" aria-label="' + l.done + '">&times;</button><h2 id="settings-title">' + l.title + '</h2>';
+    GROUPS.forEach(function (g) {
+      html += '<fieldset class="set-group"><legend>' + l[g[0]] + '</legend><div class="seg">';
+      g[1].forEach(function (o) {
+        var val = Array.isArray(o) ? o[0] : o, lab = Array.isArray(o) ? o[1] : l[o];
+        html += '<label><input type="radio" name="set-' + g[0] + '" value="' + val + '"' + (prefs[g[0]] === val ? ' checked' : '') + '><span>' + lab + '</span></label>';
+      });
+      html += '</div>' + (g[2] ? '<p class="set-hint">' + l.reload + '</p>' : '') + '</fieldset>';
+    });
+    html += '<p class="notes">' + l.note + '</p><div class="about-actions"><button type="button" class="primary" id="settings-done">' + l.done + '</button><button type="button" id="settings-reset">' + l.reset + '</button></div></div>';
+    d.innerHTML = html;
+    document.body.appendChild(d);
+    var opener = null;
+    var close = function () { d.hidden = true; if (opener) opener.focus(); };
+    d.addEventListener('change', function (ev) {
+      var k = ev.target.name.replace('set-', ''), v = ev.target.value, reload = k === 'lang' || k === 'quality';
+      prefs[k] = v; save(); apply();
+      document.dispatchEvent(new CustomEvent('oa-prefs', { detail: { key: k, value: v } }));
+      if (reload) location.reload();
+    });
+    d.addEventListener('click', function (ev) { if (ev.target === d) close(); });
+    d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { ev.stopPropagation(); close(); } });
+    document.getElementById('settings-close').addEventListener('click', close);
+    document.getElementById('settings-done').addEventListener('click', close);
+    document.getElementById('settings-reset').addEventListener('click', function () {
+      var needReload = prefs.lang !== DEFAULTS.lang || prefs.quality !== DEFAULTS.quality;
+      try { localStorage.setItem(KEY, JSON.stringify(DEFAULTS)); } catch (e) {}
+      if (needReload) { location.reload(); return; }
+      prefs = JSON.parse(JSON.stringify(DEFAULTS)); apply();
+      document.dispatchEvent(new CustomEvent('oa-prefs', { detail: { key: 'reset' } }));
+      d.querySelectorAll('input').forEach(function (i) { i.checked = prefs[i.name.replace('set-', '')] === i.value; });
+    });
+    return { open: function (from) { opener = from || null; d.hidden = false; var c = d.querySelector('input:checked'); if (c) c.focus(); } };
+  }
+  function setupButton() {
+    var dlg = buildDialog();
+    var about = document.getElementById('open-about');
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'open-settings'; b.className = 'action-btn settings-btn';
+    b.setAttribute('aria-label', (L[prefs.lang] || L.en).title); b.title = (L[prefs.lang] || L.en).title;
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
+    b.addEventListener('click', function () { dlg.open(b); });
+    if (about && about.parentNode) about.parentNode.insertBefore(b, about.nextSibling); else document.body.appendChild(b);
+  }
+
+  window.OAPrefs = {
+    get: function (k) { return prefs[k]; },
+    lang: function () { return prefs.lang; },
+    t: function (s) { return prefs.lang === 'es' ? tr(s) : s; },
+    lite: lite, reducedMotion: function () { return document.documentElement.classList.contains('oa-reduce-motion'); }
+  };
+  var ready = function () { setupButton(); startI18n(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+  if (window.matchMedia) { try { window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', apply); } catch (e) {} }
+})();
