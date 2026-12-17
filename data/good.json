@@ -3195,5 +3195,1989 @@
       "'overthrow-of-hawaii' exists only on the massacres/conquests branch.",
       "congress.gov page read showed only the introduced summary; confirm Public Law 103-150 and signing date on the enrolled text."
     ]
+  },
+  {
+    "kind": "positive",
+    "id": "northwest-ordinance",
+    "title": "Northwest Ordinance",
+    "status": "review",
+    "location": {
+      "name": "Marietta, Ohio (first settlement under the ordinance)",
+      "country": "United States",
+      "lat": 39.4154,
+      "lng": -81.4548,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1787-07-13",
+      "end": "1787-07-13",
+      "display": "July 13, 1787"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress of the Confederation"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Northwest Ordinance set up how the land north of the Ohio River would be governed and become new states (Ohio, Indiana, Illinois, Michigan, Wisconsin and part of Minnesota). It banned slavery there, protected freedom of religion and trial by jury, and promised support for schools.",
+      "who_was_affected": "Settlers and later citizens of five and a half states. Its slavery ban made the Ohio River a line between slave and free territory.",
+      "what_the_records_show": "The original is held by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1787-07-13",
+          "speaker": "Northwest Ordinance, Article 6",
+          "quote": "There shall be neither slavery nor involuntary servitude in the said territory, otherwise than in the punishment of crimes whereof the party shall have been duly convicted",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Promises to Native nations",
+          "positions": [
+            {
+              "view": "Article 3 promised that Native land 'shall never be taken from them without their consent' except in 'just and lawful wars'. In practice the territory was taken through war and pressured treaties.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Limits of the slavery ban",
+          "positions": [
+            {
+              "view": "It included a clause for returning people who escaped slavery, and some settlers kept enslaved people under indenture schemes for years.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Northwest Ordinance (1787)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/northwest-ordinance",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "listed on the National Archives milestone index 2026-12-17; page not opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "slave-trade-ban-1807",
+    "title": "Act Prohibiting Importation of Slaves",
+    "status": "review",
+    "location": {
+      "name": "U.S. Capitol, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1807-03-02",
+      "end": "1808-01-01",
+      "display": "Signed March 2, 1807; in force January 1, 1808"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Thomas Jefferson"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On the earliest date the Constitution allowed, Congress banned bringing enslaved people into the United States from abroad. President Jefferson signed it on March 2, 1807, and it took effect on January 1, 1808.",
+      "who_was_affected": "Africans who would otherwise have been captured and shipped to the United States.",
+      "what_the_records_show": "The act (2 Stat. 426) is held by the National Archives.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Did it end slavery or the trade?",
+          "positions": [
+            {
+              "view": "It did not end slavery. The trade in people inside the United States grew, as about a million people were moved from the upper South to the Deep South. Smuggling continued, and enforcement was weak for decades.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "An Act to Prohibit the Importation of Slaves, March 2, 1807 (National Archives Identifier 7873517)",
+        "publisher": "DocsTeach, U.S. National Archives",
+        "url": "https://www.docsteach.org/documents/document/act-prohibit-importation-slaves",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [
+      "slavery-united-states",
+      "atlantic-slave-trade-ouidah"
+    ],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add a Tier 2 source for the domestic slave trade figure (about one million people moved)."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "emancipation-proclamation",
+    "title": "Emancipation Proclamation",
+    "status": "review",
+    "location": {
+      "name": "The White House, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8977,
+      "lng": -77.0365,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1863-01-01",
+      "end": "1863-01-01",
+      "display": "January 1, 1863"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "President Abraham Lincoln; Union Army"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In the middle of the Civil War, President Lincoln declared that enslaved people in the states in rebellion were free. It also allowed Black men to serve in the Union Army and Navy.",
+      "who_was_affected": "Millions of enslaved people in the Confederate states it covered. Freedom came as Union troops advanced. Almost 200,000 Black soldiers and sailors fought for the Union by the war's end, according to the National Archives.",
+      "what_the_records_show": "The original is held by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1863-01-01",
+          "speaker": "Emancipation Proclamation",
+          "quote": "all persons held as slaves within any State or designated part of a State, the people whereof shall then be in rebellion against the United States, shall be then, thenceforward, and forever free",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Who did it actually free?",
+          "positions": [
+            {
+              "view": "It did not apply to the border slave states loyal to the Union or to areas already under Union control. It was a war measure, and slavery ended nationwide only with the 13th Amendment in 1865.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Emancipation Proclamation (1863)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/emancipation-proclamation",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "War Department General Order 143: Creation of the U.S. Colored Troops (1863)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/war-department-general-order-143",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "listed on the National Archives milestone index 2026-12-17; page not opened"
+      }
+    ],
+    "responds_to": [
+      "slavery-united-states"
+    ],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add a census-based source for the number of enslaved people in the states covered (often given as about 3.5 million)."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "freedmens-bureau",
+    "title": "Freedmen's Bureau",
+    "status": "review",
+    "location": {
+      "name": "Howard University, Washington, D.C. (named for Bureau head Oliver O. Howard)",
+      "country": "United States",
+      "lat": 38.9227,
+      "lng": -77.0194,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1865-03-03",
+      "end": "1872-06-30",
+      "display": "1865 to 1872"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; War Department"
+      }
+    ],
+    "type": {
+      "primary": "welfare-opportunity",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Congress created the Bureau of Refugees, Freedmen, and Abandoned Lands in March 1865. It gave out food and clothing, ran hospitals, helped set up schools, oversaw labor contracts between freed people and planters, and legalized marriages made during slavery.",
+      "who_was_affected": "Millions of freed people and poor white refugees across the South. Many Black colleges, including Howard, Fisk and Hampton, were founded with its help.",
+      "what_the_records_show": "The National Archives holds the Bureau's records, which are now a key source for Black family history.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Why was it so short-lived?",
+          "positions": [
+            {
+              "view": "President Andrew Johnson opposed it and returned confiscated land to former owners, so the promise of land for freed people was broken. Most of its work ended by 1868 and it was closed in 1872.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Freedmen's Bureau",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/research/african-americans/freedmens-bureau",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [
+      "slavery-united-states"
+    ],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add a Tier 2 source for the colleges and for Johnson's land restoration."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "pendleton-act",
+    "title": "Pendleton Civil Service Act",
+    "status": "review",
+    "location": {
+      "name": "U.S. Capitol, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1883-01-16",
+      "end": "1883-01-16",
+      "display": "January 16, 1883"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Chester A. Arthur"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After President James Garfield was shot by a disappointed office seeker, Congress passed the Pendleton Act. It required many federal jobs to be filled by competitive exams instead of political favors, and barred firing workers for political reasons or forcing them to give to campaigns.",
+      "who_was_affected": "The public, which got a government staffed on merit, and federal workers protected from political pressure. At first it covered about 10 percent of the 132,000 federal jobs, a share that grew over time.",
+      "what_the_records_show": "The signed act is held by the National Archives.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Is it still secure?",
+          "positions": [
+            {
+              "view": "Presidents and Congress have long debated how many federal workers should be protected from being fired at will. Recent efforts to reclassify tens of thousands of civil servants have renewed the fight.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Pendleton Act (1883)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/pendleton-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add a Tier 2 source on 'Schedule F' / 2025 reclassification efforts."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "seventeenth-amendment",
+    "title": "17th Amendment: voters elect senators",
+    "status": "review",
+    "location": {
+      "name": "U.S. Capitol, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1912-05-13",
+      "end": "1913-04-08",
+      "display": "Passed 1912, ratified April 8, 1913"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; ratifying states"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Before 1913, state legislatures chose U.S. senators, which led to deadlocks and bribery scandals. The 17th Amendment gave voters the power to elect their senators directly.",
+      "who_was_affected": "Voters in every state.",
+      "what_the_records_show": "The text and ratification dates are published by the National Archives.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was it a good change?",
+          "positions": [
+            {
+              "view": "Some argue it weakened the states' voice in Washington, and a few politicians have proposed repealing it.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "17th Amendment to the U.S. Constitution: Direct Election of U.S. Senators (1913)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/17th-amendment",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "listed on the National Archives milestone index 2026-12-17; page not opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Constitution: Amendments 11-27",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/founding-docs/amendments-11-27",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "indian-citizenship-act",
+    "title": "Indian Citizenship Act",
+    "status": "review",
+    "location": {
+      "name": "U.S. Capitol, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1924-06-02",
+      "end": "1924-06-02",
+      "display": "June 2, 1924"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Calvin Coolidge"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Indian Citizenship Act made all Native Americans born in the United States citizens. Before it, about two-thirds already were, through treaties, allotment or military service.",
+      "who_was_affected": "The remaining Native Americans who were not yet citizens, about a third of the Native population.",
+      "what_the_records_show": "The act (Public Law 68-175) is held by the National Archives.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Did citizenship bring the vote?",
+          "positions": [
+            {
+              "view": "Many states kept Native people from voting for decades, through rules on taxes, guardianship and literacy. The National Archives notes it took decades before Native Americans could vote in all 50 states.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Was it wanted?",
+          "positions": [
+            {
+              "view": "Some Native nations, such as the Haudenosaunee, saw it as imposed without their consent and as a threat to their own sovereignty.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Indian Citizenship Act, June 2, 1924 (Public Law 68-175)",
+        "publisher": "DocsTeach, U.S. National Archives",
+        "url": "https://www.docsteach.org/documents/document/indian-citizenship-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "The two-thirds figure and Haudenosaunee position need Tier 2 sources."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "fdic-deposit-insurance",
+    "title": "FDIC deposit insurance",
+    "status": "review",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.899,
+      "lng": -77.041,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1933-06-16",
+      "end": "1933-06-16",
+      "display": "June 16, 1933"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Franklin D. Roosevelt"
+      }
+    ],
+    "type": {
+      "primary": "welfare-opportunity",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After thousands of banks failed in the early Depression and wiped out families' savings, the Banking Act of 1933 created the Federal Deposit Insurance Corporation to insure bank deposits. The first payment went to a depositor in Wisconsin in July 1934.",
+      "who_was_affected": "Anyone with money in an insured bank. Bank runs, once common, became rare.",
+      "what_the_records_show": "The FDIC publishes its own history.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Does insurance encourage risk?",
+          "positions": [
+            {
+              "view": "Economists argue that deposit insurance can lead banks to take bigger risks. The 2023 failures of Silicon Valley Bank and others, where most deposits were above the insured limit, revived that debate.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "FDIC History",
+        "publisher": "Federal Deposit Insurance Corporation",
+        "url": "https://www.fdic.gov/about/history",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add a Tier 1/2 source for the 2023 bank failures."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "national-labor-relations-act",
+    "title": "National Labor Relations Act (Wagner Act)",
+    "status": "review",
+    "location": {
+      "name": "U.S. Capitol, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1935-07-05",
+      "end": "1935-07-05",
+      "display": "July 5, 1935"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Franklin D. Roosevelt"
+      }
+    ],
+    "type": {
+      "primary": "welfare-opportunity",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Wagner Act guaranteed private-sector workers the right to form unions, bargain together and strike. It created the National Labor Relations Board to run union elections and punish unfair practices by employers.",
+      "who_was_affected": "Millions of workers who joined unions in the following years and won better pay and conditions.",
+      "what_the_records_show": "The signed act is held by the National Archives.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who was left out?",
+          "positions": [
+            {
+              "view": "It did not cover farm workers, household workers, government workers, railroads or airlines. Farm and household work were done mostly by Black and immigrant workers.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Later limits",
+          "positions": [
+            {
+              "view": "The Taft-Hartley Act of 1947 restricted some union tactics and let states pass 'right to work' laws.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "National Labor Relations Act (1935)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/national-labor-relations-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "executive-order-8802",
+    "title": "Executive Order 8802: fair jobs in defense work",
+    "status": "review",
+    "location": {
+      "name": "The White House, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8977,
+      "lng": -77.0365,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1941-06-25",
+      "end": "1941-06-25",
+      "display": "June 25, 1941"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "President Franklin D. Roosevelt"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Facing A. Philip Randolph's threat to lead a mass march on Washington, President Roosevelt banned discrimination by race, creed, color or national origin in defense industries and government jobs. He set up a Fair Employment Practice Committee to hear complaints.",
+      "who_was_affected": "Black workers shut out of well-paid wartime factory jobs. It was the first presidential action against job discrimination since Reconstruction.",
+      "what_the_records_show": "The order is held by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1941-06-25",
+          "speaker": "Executive Order 8802",
+          "quote": "there shall be no discrimination in the employment of workers in defense industries or government",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Did it work?",
+          "positions": [
+            {
+              "view": "The National Archives notes that most historians see the committee as weak, especially in the South, and Congress blocked it from becoming permanent after the war.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Executive Order 8802: Prohibition of Discrimination in the Defense Industry (1941)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/executive-order-8802",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "liberation-of-nazi-camps",
+    "title": "U.S. forces liberate Nazi camps",
+    "status": "review",
+    "location": {
+      "name": "Buchenwald concentration camp, near Weimar",
+      "country": "Germany",
+      "lat": 51.0218,
+      "lng": 11.2486,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1945-04-04",
+      "end": "1945-05-05",
+      "display": "April to May 1945"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Army"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "As they advanced into Germany and Austria, U.S. troops liberated Buchenwald, Dora-Mittelbau, Flossenbürg, Dachau and Mauthausen. General Eisenhower ordered soldiers, reporters and local Germans to see the camps so the crimes would be documented.",
+      "who_was_affected": "Tens of thousands of surviving prisoners. At Buchenwald alone, on April 11, 1945, American forces found more than 20,000 prisoners.",
+      "what_the_records_show": "The U.S. Holocaust Memorial Museum documents the liberations. Army photographs and films became evidence at Nuremberg.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Could more have been done earlier?",
+          "positions": [
+            {
+              "view": "Historians debate why the Allies did not bomb rail lines to Auschwitz in 1944, and the U.S. had turned away many Jewish refugees before the war, as with the ship St. Louis in 1939.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Liberation of Nazi Camps",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/liberation-of-nazi-camps",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [
+      "holocaust"
+    ],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "The Auschwitz bombing and St. Louis points need their own USHMM links."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "united-nations-charter",
+    "title": "Founding of the United Nations",
+    "status": "review",
+    "location": {
+      "name": "War Memorial Opera House, San Francisco",
+      "country": "United States",
+      "lat": 37.7781,
+      "lng": -122.421,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1945-06-26",
+      "end": "1945-10-24",
+      "display": "Signed June 26, 1945"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. government (host and leading sponsor); 50 founding nations"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The United States hosted the founding conference in San Francisco, where 50 nations drafted and signed the UN Charter on June 26, 1945. The U.S. had pushed for the new body to replace the failed League of Nations, which it had never joined.",
+      "who_was_affected": "People worldwide, through UN peacekeeping, refugee aid, child health and food programs.",
+      "what_the_records_show": "The original charter is held in U.S. government archives.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Has the U.S. lived up to it?",
+          "positions": [
+            {
+              "view": "The U.S., like the other permanent members, has used its Security Council veto to block action, and has at times cut its UN funding. The 2003 Iraq invasion went ahead without Security Council approval.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "United Nations Charter (1945)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/united-nations-charter",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add Tier 2 sources for the veto, funding and Iraq points."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "executive-order-9981",
+    "title": "Executive Order 9981: desegregating the military",
+    "status": "review",
+    "location": {
+      "name": "The White House, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8977,
+      "lng": -77.0365,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1948-07-26",
+      "end": "1953-07-27",
+      "display": "Signed July 26, 1948"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "President Harry S. Truman"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "President Truman ordered equal treatment and opportunity in the armed forces regardless of race, color, religion or national origin, which ended segregated units. By the end of the Korean War almost all of the military was integrated.",
+      "who_was_affected": "Black service members, who had served in separate units under mostly white officers in both world wars.",
+      "what_the_records_show": "The order is held by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1948-07-26",
+          "speaker": "Executive Order 9981",
+          "quote": "equality of treatment and opportunity for all persons in the armed services without regard to race",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How quickly?",
+          "positions": [
+            {
+              "view": "The Army resisted for years, and integration came mainly from the need for soldiers in Korea. Discrimination in promotions and military justice continued long after.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Executive Order 9981: Desegregation of the Armed Forces (1948)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/executive-order-9981",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "brown-v-board-and-little-rock",
+    "title": "Brown v. Board of Education and Little Rock",
+    "status": "review",
+    "location": {
+      "name": "Little Rock Central High School, Arkansas",
+      "country": "United States",
+      "lat": 34.7365,
+      "lng": -92.2985,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1954-05-17",
+      "end": "1957-09-24",
+      "display": "1954 ruling; 1957 federal enforcement"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Supreme Court; President Dwight D. Eisenhower; 101st Airborne Division"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In Brown v. Board of Education the Supreme Court ruled unanimously that segregated public schools were unconstitutional. When Arkansas's governor used the National Guard in 1957 to stop nine Black students from entering Little Rock Central High, President Eisenhower took control of the Guard and sent 1,000 soldiers of the 101st Airborne to enforce the court's order.",
+      "who_was_affected": "Black children in segregated schools across 17 states, starting with the Little Rock Nine.",
+      "what_the_records_show": "The Court's decision and Executive Order 10730 are held by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1954-05-17",
+          "speaker": "Chief Justice Earl Warren, for a unanimous Court",
+          "quote": "in the field of public education the doctrine of \"separate but equal\" has no place. Separate educational facilities are inherently unequal.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How fast did schools change?",
+          "positions": [
+            {
+              "view": "The Court's 1955 order to desegregate 'with all deliberate speed' let many districts delay for more than a decade. Many schools today are again highly segregated by race and income.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Brown v. Board of Education (1954)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/brown-v-board-of-education",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "listed on the National Archives milestone index 2026-12-17; page not opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Executive Order 10730: Desegregation of Central High School (1957)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/executive-order-10730",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add a Tier 2 source on present-day school segregation."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "limited-test-ban-treaty",
+    "title": "Limited Nuclear Test Ban Treaty",
+    "status": "review",
+    "location": {
+      "name": "Moscow (where it was signed)",
+      "country": "Russia",
+      "lat": 55.752,
+      "lng": 37.6175,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1963-08-05",
+      "end": "1963-10-10",
+      "display": "Signed August 5, 1963"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "President John F. Kennedy; U.S. Senate"
+      }
+    ],
+    "type": {
+      "primary": "environment-health",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Amid fears about radioactive fallout, the United States, the Soviet Union and Britain agreed to stop testing nuclear weapons in the atmosphere, in space and under water. The Senate ratified it on September 24, 1963.",
+      "who_was_affected": "People everywhere exposed to fallout from above-ground tests.",
+      "what_the_records_show": "The treaty is held by the National Archives, which notes the public fear of 'cumulative contamination of the environment and of resultant genetic damage'.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "What it did not stop",
+          "positions": [
+            {
+              "view": "Underground testing continued for decades, and France and China kept testing in the atmosphere. The U.S. stopped all nuclear testing in 1992 but has not ratified the 1996 Comprehensive Test Ban Treaty.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Test Ban Treaty (1963)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/test-ban-treaty",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [
+      "us-human-radiation-experiments"
+    ],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add a Tier 1 source for the 1992 moratorium and CTBT status."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "twenty-fourth-amendment",
+    "title": "24th Amendment: end of the poll tax",
+    "status": "review",
+    "location": {
+      "name": "U.S. Capitol, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1962-08-27",
+      "end": "1964-01-23",
+      "display": "Passed 1962, ratified January 23, 1964"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; ratifying states"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The 24th Amendment banned poll taxes in federal elections. Southern states had used these fees to keep Black and poor white citizens from voting.",
+      "who_was_affected": "Poor voters, above all Black voters in the five states that still had poll taxes in 1964.",
+      "what_the_records_show": "The text and ratification dates are published by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1964-01-23",
+          "speaker": "24th Amendment, U.S. Constitution",
+          "quote": "The right of citizens of the United States to vote in any primary or other election for President or Vice President",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "State elections",
+          "positions": [
+            {
+              "view": "The amendment covered only federal elections. Poll taxes in state elections were struck down by the Supreme Court in Harper v. Virginia Board of Elections (1966).",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Constitution: Amendments 11-27",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/founding-docs/amendments-11-27",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add Harper v. Virginia (1966) as a Tier 1 source; confirm 'five states'."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "head-start",
+    "title": "Head Start",
+    "status": "review",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1965-05-18",
+      "end": "2026",
+      "display": "Since summer 1965"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "President Lyndon B. Johnson; Office of Economic Opportunity; now Department of Health and Human Services"
+      }
+    ],
+    "type": {
+      "primary": "welfare-opportunity",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 40000000,
+        "high": 40000000,
+        "note": "children served since 1965 (Office of Head Start)"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Head Start began in the summer of 1965 as an eight-week program and grew into a year-round preschool program for children from low-income families, with health checks, meals and help for parents.",
+      "who_was_affected": "More than 40 million children since 1965, according to the program.",
+      "what_the_records_show": "The Office of Head Start publishes the program's history.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Do the gains last?",
+          "positions": [
+            {
+              "view": "A federal study found that early learning gains largely faded by third grade, but other studies found long-term benefits in schooling, health and earnings.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Head Start History",
+        "publisher": "Office of Head Start, U.S. Department of Health and Human Services",
+        "url": "https://headstart.gov/about-us/article/head-start-history",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add the Head Start Impact Study and a long-term study (e.g. Deming 2009) as Tier 2 sources."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "loving-v-virginia",
+    "title": "Loving v. Virginia",
+    "status": "review",
+    "location": {
+      "name": "Caroline County Courthouse, Bowling Green, Virginia",
+      "country": "United States",
+      "lat": 38.0496,
+      "lng": -77.3466,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1967-06-12",
+      "end": "1967-06-12",
+      "display": "June 12, 1967"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Supreme Court"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Mildred and Richard Loving, a Black and Native woman and a white man, were convicted in Virginia in 1959 for marrying each other. The Supreme Court ruled unanimously that laws banning interracial marriage violated the 14th Amendment.",
+      "who_was_affected": "Interracial couples in Virginia and the 15 other states that still banned their marriages in 1967.",
+      "what_the_records_show": "The decision is published in the U.S. Reports.",
+      "what_those_responsible_said": [
+        {
+          "date": "1967-06-12",
+          "speaker": "Chief Justice Earl Warren, for the Court",
+          "quote": "Under our Constitution, the freedom to marry, or not marry, a person of another race resides with the individual and cannot be infringed by the State.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Why so late?",
+          "positions": [
+            {
+              "view": "The Court had avoided the question for years. The Lovings were forced to leave Virginia for nearly a decade before the ruling.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Loving v. Virginia, 388 U.S. 1 (1967)",
+        "publisher": "Library of Congress, U.S. Reports",
+        "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep388/usrep388001/usrep388001.pdf",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "twenty-sixth-amendment",
+    "title": "26th Amendment: voting at 18",
+    "status": "review",
+    "location": {
+      "name": "U.S. Capitol, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1971-03-23",
+      "end": "1971-07-01",
+      "display": "Passed March 23, 1971, ratified July 1, 1971"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; ratifying states"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "During the Vietnam War, when 18-year-olds could be drafted but not vote in most states, Congress lowered the voting age to 18. The states ratified it in about 100 days, faster than any other amendment.",
+      "who_was_affected": "About 11 million young Americans aged 18 to 20.",
+      "what_the_records_show": "The text and dates are published by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1971-07-01",
+          "speaker": "26th Amendment, U.S. Constitution",
+          "quote": "The right of citizens of the United States, who are eighteen years of age or older, to vote",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Do young people use it?",
+          "positions": [
+            {
+              "view": "Turnout among the youngest voters has long been lower than among older voters, though it rose in recent elections.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Constitution: Amendments 11-27",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/founding-docs/amendments-11-27",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "The '11 million' and 'fastest ratification' points need a Tier 1/2 source."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "title-ix",
+    "title": "Title IX",
+    "status": "review",
+    "location": {
+      "name": "The White House, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8977,
+      "lng": -77.0365,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1972-06-23",
+      "end": "1972-06-23",
+      "display": "June 23, 1972"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Richard Nixon"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Title IX of the Education Amendments of 1972 bans sex discrimination in any school or education program that gets federal money. It opened admissions, scholarships and sports to women and girls.",
+      "who_was_affected": "Women and girls in schools and colleges. Girls' participation in high school sports rose many times over in the decades after.",
+      "what_the_records_show": "The law is 20 U.S.C. 1681 and is enforced by the Education and Justice Departments.",
+      "what_those_responsible_said": [
+        {
+          "date": "1972-06-23",
+          "speaker": "Title IX, 20 U.S.C. 1681(a)",
+          "quote": "No person in the United States shall, on the basis of sex, be excluded from participation in, be denied the benefits of, or be subjected to discrimination under any education program or activity receiving Federal financial assistance",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Current debates",
+          "positions": [
+            {
+              "view": "How Title IX applies to sexual harassment cases and to transgender students has changed with each administration and is still being fought in court.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Title IX of the Education Amendments of 1972",
+        "publisher": "U.S. Department of Justice, Civil Rights Division",
+        "url": "https://www.justice.gov/crt/title-ix-education-amendments-1972",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add a Tier 1 sports participation figure (e.g. NFHS / Dept. of Education)."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "lead-gasoline-phaseout",
+    "title": "Getting lead out of gasoline",
+    "status": "review",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1973-11-28",
+      "end": "1996-01-01",
+      "display": "1973 to 1996"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Environmental Protection Agency"
+      }
+    ],
+    "type": {
+      "primary": "environment-health",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In 1973 EPA ordered a step-by-step phase-out of lead in gasoline, which was poisoning the air. Leaded gas was banned for cars and trucks from January 1, 1996.",
+      "who_was_affected": "Everyone, and children most of all, since lead damages the developing brain. Lead levels in Americans' blood fell sharply as leaded gas disappeared.",
+      "what_the_records_show": "EPA's history office keeps the original 1973 and 1996 announcements.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Why so slow, and is it finished?",
+          "positions": [
+            {
+              "view": "The lead and oil industries fought the rules for years. Lead is still allowed in fuel for small piston-engine planes, which EPA found in 2023 endangers public health.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "EPA History: Lead",
+        "publisher": "U.S. Environmental Protection Agency",
+        "url": "https://epa.gov/history/epa-history-lead",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "EPA Takes Final Step in Phaseout of Leaded Gasoline (January 29, 1996)",
+        "publisher": "U.S. Environmental Protection Agency",
+        "url": "https://www.epa.gov/archive/epa/aboutepa/epa-takes-final-step-phaseout-leaded-gasoline.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add CDC NHANES blood lead data and EPA's 2023 avgas endangerment finding as sources."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "nunn-lugar-threat-reduction",
+    "title": "Nunn-Lugar: dismantling Soviet nuclear weapons",
+    "status": "review",
+    "location": {
+      "name": "Kyiv, Ukraine (marker for former Soviet states)",
+      "country": "Ukraine",
+      "lat": 50.4501,
+      "lng": 30.5234,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1991-12-12",
+      "end": "2026",
+      "display": "Since 1991"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress (Senators Sam Nunn and Richard Lugar); Department of Defense"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "When the Soviet Union broke up in 1991, thousands of nuclear weapons were left in new, unstable countries. The Nunn-Lugar Cooperative Threat Reduction program paid to secure and dismantle them.",
+      "who_was_affected": "People everywhere, through less risk of nuclear theft or war. With program funding, Kazakhstan (1995), Ukraine (1996) and Belarus (1996) gave up all nuclear weapons.",
+      "what_the_records_show": "The Defense Threat Reduction Agency says the program has deactivated more than 7,500 nuclear warheads.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Did it make Ukraine safer?",
+          "positions": [
+            {
+              "view": "Ukraine gave up its weapons in return for security assurances in the 1994 Budapest Memorandum, which Russia broke in 2014 and 2022. Some now argue disarmament left Ukraine exposed.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Program's end in Russia",
+          "positions": [
+            {
+              "view": "Russia ended most cooperation in 2012.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Nunn-Lugar Cooperative Threat Reduction Program",
+        "publisher": "Defense Threat Reduction Agency",
+        "url": "https://www.dtra.mil/Missions/Partnering/Cooperative-Threat-Reduction-Program/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Budapest Memorandum and 2012 Russia points need their own sources."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "gps-opened-to-civilians",
+    "title": "GPS made free and accurate for everyone",
+    "status": "review",
+    "location": {
+      "name": "Schriever Space Force Base, Colorado (GPS master control station)",
+      "country": "United States",
+      "lat": 38.8033,
+      "lng": -104.526,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1983-09-16",
+      "end": "2000-05-02",
+      "display": "1983 pledge; full accuracy May 2, 2000"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "President Ronald Reagan; President Bill Clinton; U.S. Air Force (now Space Force)"
+      }
+    ],
+    "type": {
+      "primary": "welfare-opportunity",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "GPS was built by the U.S. military. After Soviet fighters shot down Korean Air Lines Flight 007 in 1983 when it strayed off course, President Reagan pledged that GPS would be open to civilian use. In 2000 President Clinton ended 'Selective Availability', the deliberate blurring of civilian signals, so anyone could get accurate location free of charge.",
+      "who_was_affected": "Billions of people who use GPS for navigation, farming, shipping, rescue and phone maps, as well as the timing that banks and phone networks rely on.",
+      "what_the_records_show": "GPS.gov documents the end of Selective Availability on May 1 to 2, 2000.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Risks",
+          "positions": [
+            {
+              "view": "The world relies heavily on one system run by the U.S. military, and GPS signals are easy to jam or fake, which has grown common in war zones.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Selective Availability",
+        "publisher": "GPS.gov",
+        "url": "https://gps.gov/selective-availability",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Statement on the Decision To Stop Degrading Global Positioning System Signals, May 1, 2000",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/statement-the-decision-stop-degrading-global-positioning-system-signals",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "The 1983 Reagan pledge after KAL 007 needs a Tier 1 or 2 source."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "chemical-weapons-destroyed",
+    "title": "U.S. destroys its chemical weapons stockpile",
+    "status": "review",
+    "location": {
+      "name": "Blue Grass Army Depot, Richmond, Kentucky",
+      "country": "United States",
+      "lat": 37.6894,
+      "lng": -84.216,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1997-04-29",
+      "end": "2023-07-07",
+      "display": "1997 to July 7, 2023"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Department of Defense; U.S. Army"
+      }
+    ],
+    "type": {
+      "primary": "environment-health",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Under the Chemical Weapons Convention, which it ratified in 1997, the United States destroyed its entire declared stockpile of chemical weapons, nearly 30,000 metric tons, among the largest in the world. The last weapon was destroyed at Blue Grass, Kentucky, on July 7, 2023.",
+      "who_was_affected": "Communities near the storage sites and people worldwide. The international watchdog OPCW confirmed that with the U.S. finished, every declared stockpile in the world was destroyed.",
+      "what_the_records_show": "The Organisation for the Prohibition of Chemical Weapons verified the destruction.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Late and costly",
+          "positions": [
+            {
+              "view": "The original treaty gave 10 years. The U.S. needed two five-year extensions, then finished in July 2023, more than two months before the final deadline of September 30, 2023.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "OPCW confirms: All declared chemical weapons stockpiles verified as irreversibly destroyed",
+        "publisher": "Organisation for the Prohibition of Chemical Weapons",
+        "url": "https://opcw.org/node/19325",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "U.S. Completes Landmark CWC Destruction",
+        "publisher": "Arms Control Association",
+        "url": "https://armscontrol.org/act/2023-09/news/us-completes-landmark-cwc-destruction",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
   }
 ]
