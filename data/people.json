@@ -856,6 +856,10 @@
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Opened s1 (SDPB) and s3 (Wisconsin Historical Society). Fixed: adoption 'without consent' referred to Clara, not the Lakota; stillborn son not 'first child'; place of death per WHS; added WHS caution on Flood's findings. Colby's rank now sourced."
         }
       ],
       "id": "zintkala-nuni",
@@ -868,13 +872,13 @@
         "lat": 43.1425,
         "lng": -102.3647
       },
-      "summary": "Four days after the Wounded Knee massacre, a rescue party found a baby girl alive, sheltered by her dead mother's body. A U.S. general took her as a trophy and adopted her without her people's consent. She lived a hard life far from the Lakota and died at about 29. In 1991 she was brought home to Wounded Knee.",
+      "summary": "Four days after the Wounded Knee massacre, a rescue party found a baby girl alive, sheltered by her dead mother's body. A National Guard general carried her away and adopted her. She lived a hard life far from the Lakota and died in 1920. In 1991 she was brought home to Wounded Knee.",
       "story": [
         "On December 29, 1890, U.S. Army soldiers killed hundreds of Lakota men, women and children at Wounded Knee Creek in South Dakota. Four days later, a party searching the frozen field found a baby girl, a few months old, still alive beside her dead mother in a creek bank.",
-        "The Lakota called her Zintkala Nuni, Lost Bird. General Leonard Colby of the Nebraska National Guard took her and adopted her without the knowledge or consent of her people. His wife Clara Bewick Colby, a suffragist, raised her and loved her.",
-        "Her childhood and adult life were marked by racism and hardship. She was sent to live with her adoptive father as a teenager and was later put in a reformatory. Her first child was stillborn. She worked in Buffalo Bill's Wild West show and in vaudeville, and contracted syphilis from a husband.",
-        "She died on February 14, 1920, during an influenza epidemic in Hanford, California, and was buried there far from home.",
-        "Decades later, writer Renee Sansom Flood traced her story. In 1991 her remains were returned to South Dakota and reburied at the Wounded Knee mass grave, among her people."
+        "The Lakota called her Zintkala Nuni, Lost Bird. General Leonard Colby, a brigadier general in the Nebraska National Guard who visited the site after the massacre, carried her away and adopted her. His wife Clara Bewick Colby, a suffragist and founding editor of the Woman's Tribune, had not been consulted, but took on the duties of motherhood.",
+        "Her childhood was marked by emotional neglect and boarding schools. She was sent to a reformatory after becoming pregnant as a teenager, and later had a stillborn son. She worked in Buffalo Bill's Wild West show and in vaudeville, and contracted syphilis from a husband.",
+        "She fell ill on February 9, 1920, as an influenza epidemic swept the country, and died on February 14 at her in-laws' home in California. She was buried far from home.",
+        "Writer Renee Sansom Flood located her grave, and in 1991 her remains were returned to South Dakota and buried at the Wounded Knee grave site, among her people. The Wisconsin Historical Society notes that some of the book's findings need more documentation."
       ],
       "quotes": [],
       "timeline": [
@@ -908,7 +912,7 @@
           "url": "https://sdpb.sd.gov/lostbird/summary.asp",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -918,7 +922,7 @@
           "url": "https://www.librarything.com/work/562654",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "not opened 2026-12-17: book catalog listing (Flood, Lost Bird of Wounded Knee); claims carried by s1 and s3"
         },
         {
           "id": "s3",
@@ -928,21 +932,28 @@
           "url": "https://wisconsinhistory.org/Records/Article/CS282",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "well-documented",
       "family_wishes": "Lakota people asked for her return home; she now rests at Wounded Knee.",
-      "review_notes": "Colby's rank/unit (Nebraska National Guard brigadier general) from general knowledge; confirm in s2/s3. Consider adding a Lakota-authored source. Some details of her private life (abuse, illness) may be cut if Lakota descendants or Pine Ridge historians ask."
+      "review_notes": [
+        "Needs a Tier 1 source (for example adoption or Army records, or the 1991 reburial records). Consider adding a Lakota-authored source; some private-life details may be cut if descendants or Pine Ridge historians ask."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened Democracy Now (quote exact, all family details confirmed) and The Intercept (verdict names and charges). Added the DOJ sentencing release as Tier 1; pardon source moved to the AP copy used for the Nisour entry. Cut 'travelled to testify' (not confirmed)."
         }
       ],
       "id": "ali-kinani",
@@ -958,9 +969,9 @@
       "summary": "Ali Kinani was nine, riding in his father's car, when Blackwater contractors guarding a U.S. State Department convoy opened fire in Baghdad's Nisour Square. He was shot in the head and was the youngest of the 17 people killed. His father refused Blackwater's money and asked for the truth instead.",
       "story": [
         "On September 16, 2007, guards from the private security company Blackwater, protecting a U.S. State Department convoy, opened fire on cars and people in Nisour Square, Baghdad. Seventeen Iraqi civilians were killed.",
-        "Ali Kinani, nine, was in the back of his father Mohammed's car. Mohammed said the guards signaled the cars to stop and every driver obeyed. Then the guards opened fire. Ali's window was shot out and he was hit in the head. He died of his wounds.",
-        "Blackwater suggested the boy may have been hit by a ricochet, perhaps from U.S. troops after its guards left. His father rejected this. The U.S. Embassy offered a $10,000 condolence payment. Mohammed accepted only on condition that half go to the family of an American soldier killed in Iraq. He refused $20,000 later offered on Blackwater's behalf and asked for a public apology.",
-        "In 2009 he sued Blackwater, its founder Erik Prince and six guards. In 2014 a U.S. federal jury convicted four guards over the shooting, and Mohammed Kinani travelled to Washington to testify. In December 2020 President Donald Trump pardoned all four."
+        "Ali Kinani, nine, was in his father Mohammed's car. Mohammed said a guard gestured for the cars to stop, and then the guards started shooting. Ali's window was shot out and he was hit in the head. He died of his wounds.",
+        "Blackwater claimed the boy was hit by a ricocheting warning shot, possibly fired by U.S. troops an hour after its guards left. His father rejected this. The U.S. Embassy offered a $10,000 condolence payment, which the family accepted only on condition that half go to the family of an American soldier killed in Iraq. He refused $20,000 later offered on Blackwater's side and asked for a public apology.",
+        "On September 15, 2009, he sued Blackwater, its founder Erik Prince and six guards in North Carolina. On October 22, 2014, a federal jury in Washington convicted four guards: Nicholas Slatten of first-degree murder, and Paul Slough, Evan Liberty and Dustin Heard of voluntary manslaughter. In December 2020 President Donald Trump pardoned all four."
       ],
       "quotes": [
         {
@@ -978,7 +989,7 @@
         },
         {
           "date": "2009-09-15",
-          "text": "Father sues Blackwater in North Carolina.",
+          "text": "Father sues Blackwater, Erik Prince and six guards in North Carolina.",
           "source_id": "s1"
         },
         {
@@ -1001,7 +1012,7 @@
           "url": "https://www.democracynow.org/2010/1/29/exclusiveblackwaters_youngest_victim_father_of_9",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -1011,23 +1022,37 @@
           "url": "https://theintercept.com/2014/10/22/blackwater-guilty-verdicts/",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
           "tier": 2,
           "title": "Pardons in killings of Iraqi civilians stir angry reaction",
-          "publisher": "Associated Press via Las Vegas Sun, December 23, 2020",
-          "url": "https://lasvegassun.com/news/2020/dec/23/pardons-in-killings-of-iraqi-civilians-stir-angry/",
+          "publisher": "Associated Press via KOMO News",
+          "url": "https://komonews.com/news/nation-world/un-rights-office-criticizes-trump-pardons-of-ex-contractors",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read for the nisour-square-shooting entry 2026-12-17 (Las Vegas Sun copy failed)"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Four former Blackwater employees sentenced to decades in prison for fatal 2007 shootings in Iraq (April 13, 2015)",
+          "publisher": "U.S. Department of Justice",
+          "url": "https://www.justice.gov/archives/opa/pr/four-former-blackwater-employees-sentenced-decades-prison-fatal-2007-shootings-iraq",
+          "link_status": "opened and read for the nisour-square-shooting entry; claims checked 2026-12-17",
+          "archived_url": "",
+          "checked": "2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "His father asked for the truth to be known and for those responsible to be punished, not for money.",
-      "review_notes": "Kinani's testimony at the 2014 trial and the conviction/pardon dates are from search results; confirm in s2/s3. Add DOJ press release on the 2014 verdict (Tier 1)."
+      "review_notes": [],
+      "additions": [
+        "Confirm that Mohammed Kinani testified at the 2014 trial (cut: The Intercept says only that the author met him)."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
       "status": "review",
@@ -1036,6 +1061,10 @@
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Checked s2 (Al Jazeera, Aug 20, 2026): Israeli military's shifting accounts, 300+ bullets, Merkava tanks per Forensic Architecture and the foundation's May 3, 2025 ICC complaint confirmed. Film title and year cut (not in text). s1 re-check failed; stays in review."
         }
       ],
       "id": "hind-rajab",
@@ -1054,7 +1083,7 @@
         "The car came under fire near a gas station. Her 15-year-old cousin Layan phoned for help and told the Palestine Red Crescent Society that a tank was next to them. Then gunfire was heard and Layan went silent. Hind was left alive in the car with her dead relatives.",
         "For hours she stayed on the line with Red Crescent dispatchers, saying she was scared and asking them to come. The Red Crescent sent an ambulance with paramedics Yusuf Zeino and Ahmed al-Madhoun after it said it had coordinated the route. Contact with the ambulance was lost.",
         "On February 10, 2024, after Israeli forces withdrew from the area, Hind's body was found in the car with five relatives. The ambulance was found nearby, destroyed, with both paramedics dead.",
-        "Investigations by news organizations and the research group Forensic Architecture found Israeli armored vehicles were in the area and that the car was hit by hundreds of bullets. The Israeli military first said its forces were not there, later acknowledged firing on the car, and in 2026 announced a criminal investigation. Recordings of her call were used in the 2025 film The Voice of Hind Rajab, and a foundation in her name pursues legal cases."
+        "Forensic Architecture's investigation identified several Israeli Merkava tanks next to the car, which was hit by more than 300 bullets. The Israeli military first said its troops were not in the area, then blamed crossfire, and later acknowledged firing at an approaching vehicle; in August 2026 it was reported to be investigating her killing. A film about her call was Oscar-nominated, and the Hind Rajab Foundation filed a war crimes complaint with the ICC on May 3, 2025."
       ],
       "quotes": [
         {
@@ -1090,7 +1119,7 @@
           "url": "https://pbs.org/newshour/world/palestinian-red-crescent-accuses-israeli-forces-of-killing-gaza-family-and-medics-sent-to-rescue-them",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and checked earlier on 2026-12-17; re-check failed later the same day (site error)"
         },
         {
           "id": "s2",
@@ -1100,7 +1129,7 @@
           "url": "https://www.aljazeera.com/news/2026/8/20/who-was-hind-rajab-and-why-is-israel-investigating-her-killing",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
@@ -1126,7 +1155,12 @@
       "content_warning": true,
       "evidence_strength": "well-documented",
       "family_wishes": "Her mother, Wissam Hamada, has said she cannot bear to hear recordings of Hind's voice. Do not embed the audio.",
-      "review_notes": "Ages: some reports say five, most say six. Count of bullets (335 holes) and tank distance are from Forensic Architecture/Washington Post; add once s3 is opened (site needs JavaScript). Israel says the troops fired at a vehicle they saw as a threat and cites coordination failures; reflect in the parent event's disputed section. Date of the criminal probe (s4) to confirm. Not a US event: US is listed as a supporting party in the parent."
+      "review_notes": [
+        "Needs a Tier 1 source (for example a UN or ICC record) or a second check of s1 (PBS) for the January 29 call details, the paramedics' names and the February 10 discovery.",
+        "Ages: Al Jazeera's text says five, its captions say six. Settle with a second source.",
+        "Open s3 (Forensic Architecture) and s4 (PBS on the criminal probe) for the tank and bullet details and the probe date."
+      ],
+      "verified_on": "2026-12-17"
     }
   ]
 }
