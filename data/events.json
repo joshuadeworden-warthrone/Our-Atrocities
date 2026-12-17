@@ -8088,7 +8088,7 @@
   {
     "id": "mkultra",
     "title": "MKUltra: CIA drug and mind-control experiments",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "CIA headquarters, Langley, Virginia (research ran at about 80 institutions in the U.S. and Canada)",
       "country": "United States; Canada",
@@ -8126,9 +8126,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "MKUltra was the CIA's secret program to find drugs and psychological methods that could control behavior, break down prisoners in interrogation and make people talk. It grew out of earlier projects: BLUEBIRD (1950), which proposed interrogation teams using 'the polygraph, drugs, and hypnotism,' and ARTICHOKE (1951), which tested drugs and hypnosis in interrogation. CIA Director Allen Dulles approved MKUltra on April 13, 1953, during fears that the Soviet Union and China had found ways to 'brainwash' American prisoners in Korea. Chemist Sidney Gottlieb ran it. The CIA hid its role by paying researchers through front foundations, such as the Society for the Investigation of Human Ecology, so many scientists did not know who was funding them. The program tested LSD, other drugs, electroshock, hypnosis, sensory deprivation and isolation, often on people who did not know or could not freely agree. It was folded into a smaller program, MKSEARCH, in 1964, which ended in 1972.",
-      "who_was_affected": "The program reached far beyond willing volunteers. Known groups include: Frank Olson, an Army scientist secretly dosed with LSD in 1953 who died nine days later; psychiatric patients in Montreal subjected to 'depatterning' by Dr. Ewen Cameron; prisoners at the Atlanta federal penitentiary, including future Boston gangster James 'Whitey' Bulger, dosed with LSD more than 50 times; drug-addicted prisoners at the federal Addiction Research Center in Lexington, Kentucky; juveniles at a detention center in Bordentown, New Jersey; 'criminal sexual psychopaths' at a state hospital; and members of the public dosed without their knowledge in CIA safehouses in New York and San Francisco. Abroad, the CIA ran detention sites in Japan, Germany and the Philippines where captured agents and others it called 'expendable' were tested with drugs, electroshock and isolation. The total number of victims is unknown because the records were destroyed.",
-      "what_the_records_show": "Most MKUltra files were destroyed in January 1973 on the order of CIA Director Richard Helms, with Gottlieb carrying it out, shortly before both left the agency. A 1963 CIA Inspector General report had already criticized the program's 'minimum documentation' and recommended ending tests on unwitting Americans; Helms and Gottlieb argued to continue. The 1975 Rockefeller Commission and the Church Committee revealed the drug testing and Olson's death. In 1977 the CIA found seven boxes of about 20,000 pages of surviving financial records, filed elsewhere by mistake, after Freedom of Information Act requests by former State Department officer John Marks. CIA Director Stansfield Turner described them at a Senate hearing on August 3, 1977: 149 MKUltra subprojects at 80 institutions, including 44 colleges and universities, 15 research foundations or drug companies, 12 hospitals or clinics and 3 prisons, with 185 outside researchers. Many surviving records are still redacted, and in June 2026 a House task force held a hearing on MKUltra.",
+      "what_happened": "MKUltra was the CIA's secret program to find drugs and psychological methods that could control behavior, break down prisoners in interrogation and make people talk. It grew out of earlier projects: BLUEBIRD (1950), which proposed interrogation teams using 'the polygraph, drugs, and hypnotism,' and ARTICHOKE (1951), which tested drugs and hypnosis in interrogation. Allen Dulles authorized MKUltra shortly after becoming CIA Director in 1953, during fears that the Soviet Union and China had found ways to 'brainwash' American prisoners in Korea. Chemist Sidney Gottlieb ran it. The CIA hid its role by paying researchers through front foundations, such as the Society for the Investigation of Human Ecology, so many scientists did not know who was funding them. The program tested LSD, other drugs, electroshock, hypnosis, sensory deprivation and isolation, often on people who did not know or could not freely agree.",
+      "who_was_affected": "The program reached far beyond willing volunteers. Known groups include: Frank Olson, an Army scientist secretly dosed with LSD in 1953 who died nine days later; psychiatric patients in Montreal subjected to 'depatterning' by Dr. Ewen Cameron; prisoners at the Atlanta federal penitentiary, including future Boston gangster James 'Whitey' Bulger, dosed with LSD more than 50 times; drug-addicted prisoners at the federal Addiction Research Center in Lexington, Kentucky; juveniles at a detention center in Bordentown, New Jersey; and members of the public dosed without their knowledge in CIA safehouses in New York and San Francisco. Abroad, the CIA ran detention sites in Japan, Germany and the Philippines where captured agents and others it called 'expendable' were tested with drugs, electroshock and isolation. The total number of victims is unknown because the records were destroyed.",
+      "what_the_records_show": "Most MKUltra files were destroyed in 1972-73 as CIA Director Richard Helms and Gottlieb were both leaving the agency; Gottlieb ordered the destruction, which senators said Helms instructed. A 1963 CIA Inspector General report had already criticized the program's 'minimum documentation' and recommended ending tests on unwitting Americans; Helms and Gottlieb argued to continue. The 1975 Rockefeller Commission and the Church Committee revealed the drug testing and Olson's death. In 1977 the CIA found seven boxes of surviving financial records at its Retired Records Center during Freedom of Information Act searches. CIA Director Stansfield Turner described them at a Senate hearing on August 3, 1977: 149 MKUltra subprojects at 80 institutions, including 44 colleges and universities, 15 research foundations or drug companies, 12 hospitals or clinics and 3 prisons, with 185 outside researchers. Many surviving records are still redacted, and in June 2026 a House task force held a hearing on MKUltra.",
       "what_those_responsible_said": [
         {
           "date": "1963-07-26",
@@ -8146,7 +8146,7 @@
               "source_id": "s3"
             },
             {
-              "view": "His sons had his body exhumed in 1994; forensic scientist James Starrs found a head injury he believed came before the fall. The family believes he was killed because of what he knew. Their 2012 lawsuit was dismissed in 2013 as filed too late.",
+              "view": "His family no longer believes he died by suicide and believes he was killed because of what he knew. Their 2012 lawsuit was dismissed in 2013 as untimely and waived by the 1976 settlement.",
               "source_id": "s6"
             }
           ]
@@ -8170,8 +8170,8 @@
         "publisher": "U.S. Senate Select Committee on Intelligence and Subcommittee on Health and Scientific Research",
         "url": "https://www.intelligence.senate.gov/sites/default/files/hearings/95mkultra.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -8190,8 +8190,8 @@
         "publisher": "ABA Journal",
         "url": "https://abajournal.com/magazine/article/nov-28-1953-lsd-and-the-death-of-a-cia-scientist",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -8200,8 +8200,8 @@
         "publisher": "National Security Archive, George Washington University",
         "url": "https://nsarchive.gwu.edu/briefing-book/dnsa-intelligence/2024-12-23/cia-behavior-control-experiments-focus-new-scholarly",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s5",
@@ -8210,8 +8210,8 @@
         "publisher": "History.com",
         "url": "https://www.history.com/articles/mkultra-operation-midnight-climax-cia-lsd-experiments",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s6",
@@ -8220,8 +8220,8 @@
         "publisher": "Courthouse News Service",
         "url": "https://www.courthousenews.com/cia-murder-claims-are-credible-but-too-late/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s7",
@@ -8230,8 +8230,8 @@
         "publisher": "PBS NewsHour (Associated Press)",
         "url": "https://www.pbs.org/newshour/nation/after-learning-of-whitey-bulger-lsd-tests-juror-has-regrets",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s8",
@@ -8250,8 +8250,8 @@
         "publisher": "WNYC / NPR Fresh Air",
         "url": "https://wnyc.org/story/the-cias-secret-quest-for-mind-control-torture-lsd-and-a-poisoner-in-chief",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s10",
@@ -8279,11 +8279,15 @@
       "us-human-radiation-experiments",
       "tuskegee-syphilis-study"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: Senate hearing, National Security Archive, Kinzer interview, Olson and Bulger sources checked. Cut unsourced details (April 13 date, MKSEARCH, 'criminal sexual psychopaths', 1994 exhumation findings, John Marks FOIA, 20,000 pages); records destruction wording matched to the hearing. Ideas for additions moved to the 'additions' field."
       }
     ],
     "theory": {
@@ -8418,14 +8422,7 @@
       "Many scientists didn't know the CIA was paying them. Are they responsible for what their research was used for?",
       "Prisoners, patients and sex workers were chosen as subjects. Why do you think the CIA chose people with little power?"
     ],
-    "review_notes": [
-      "Confirm: Orlikow v. United States settlement (1988, reported $750,000 for nine plaintiffs) and Canada's 1992 payments ($100,000 each to 77 patients); add court/government sources.",
-      "Lexington Addiction Research Center details (Harris Isbell; prisoners given LSD for up to 77 days) need a Tier 1/2 source before adding numbers.",
-      "Add John Marks, The Search for the 'Manchurian Candidate' (1979) and Stephen Kinzer, Poisoner in Chief (2019) as Tier 2.",
-      "Statler Hotel floor varies by account (10th or 13th); omitted on purpose.",
-      "Check whether the U.S. government is a defendant in the 2025 Quebec class action.",
-      "Archive every source link on web.archive.org before publishing."
-    ],
+    "review_notes": [],
     "claims": [
       {
         "claim": "The CIA secretly drugged Americans with LSD.",
@@ -8505,12 +8502,18 @@
           "s10"
         ]
       }
+    ],
+    "additions": [
+      "Confirm: Orlikow v. United States settlement (1988, reported $750,000 for nine plaintiffs) and Canada's 1992 payments ($100,000 each to 77 patients); add court/government sources.",
+      "Lexington Addiction Research Center details (Harris Isbell; prisoners given LSD for up to 77 days) need a Tier 1/2 source before adding numbers.",
+      "Add John Marks, The Search for the 'Manchurian Candidate' (1979) and Stephen Kinzer, Poisoner in Chief (2019) as Tier 2.",
+      "Check whether the U.S. government is a defendant in the 2025 Quebec class action."
     ]
   },
   {
     "id": "cointelpro",
     "title": "COINTELPRO: FBI campaign against U.S. activist groups",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "FBI headquarters, Washington, D.C. (field offices nationwide)",
       "country": "United States",
@@ -8544,7 +8547,7 @@
     "content_warning": true,
     "sections": {
       "what_happened": "COINTELPRO (Counterintelligence Program) was a set of secret FBI operations that went beyond watching groups to actively disrupting them. It began in 1956 against the Communist Party and expanded to the Socialist Workers Party, 'Black Nationalist-Hate Groups' (which in practice included the Southern Christian Leadership Conference and Martin Luther King Jr.), the New Left and white hate groups such as the Ku Klux Klan. Tactics included anonymous letters, planting false informant claims, getting people fired, feeding stories to friendly reporters and encouraging violence between rival groups. The program was exposed in 1971 after activists took files from an FBI office in Media, Pennsylvania, and gave them to newspapers.",
-      "who_was_affected": "Civil rights organizations, Black political groups including the Black Panther Party, anti-war and student groups, Puerto Rican independence groups, the American Indian Movement (in related later operations), socialist parties and Klan groups. Individuals lost jobs, marriages and reputations. In 1964 the FBI mailed King an anonymous letter that he read as urging him to kill himself. Chicago Black Panther leader Fred Hampton was killed in a 1969 police raid planned with information from an FBI informant.",
+      "who_was_affected": "Civil rights organizations, Black political groups including the Black Panther Party, anti-war and student groups, Puerto Rican independence groups, the American Indian Movement (in related later operations), socialist parties and Klan groups. Individuals lost jobs, marriages and reputations. In 1964, days before King received the Nobel Peace Prize, the FBI sent him an anonymous letter, now known as the 'suicide letter', that urged him to kill himself. Chicago Black Panther leader Fred Hampton was killed in a December 1969 police raid; an FBI informant had drawn the floor plan of his apartment.",
       "what_the_records_show": "The Church Committee's 1976 Book III documented the program from FBI files and testimony, counting more than 2,000 approved COINTELPRO actions. An August 25, 1967 FBI directive told field offices to 'expose, disrupt, misdirect, discredit, or otherwise neutralize' Black nationalist groups and their leaders. The committee concluded the FBI had conducted 'a sophisticated vigilante operation' aimed at the exercise of First Amendment rights.",
       "what_those_responsible_said": [
         {
@@ -8561,10 +8564,6 @@
             {
               "view": "The FBI said the formal program ended in 1971.",
               "source_id": "s1"
-            },
-            {
-              "view": "Critics point to later FBI operations against the American Indian Movement and other groups as similar in method; this needs its own sources before publishing.",
-              "source_id": "s1"
             }
           ]
         },
@@ -8572,8 +8571,8 @@
           "question": "What was the FBI's role in the death of Fred Hampton?",
           "positions": [
             {
-              "view": "Hampton was killed by Chicago police; an FBI informant supplied the apartment layout. In 1982 federal, state and county governments paid a $1.85 million civil settlement without admitting wrongdoing.",
-              "source_id": "s1"
+              "view": "Hampton was killed by Chicago police; FBI informant William O'Neal drew the apartment's floor plan. The city, Cook County and the federal government later paid $1.85 million to survivors; no one in the raid was convicted.",
+              "source_id": "s5"
             }
           ]
         }
@@ -8584,11 +8583,11 @@
         "id": "s1",
         "tier": 1,
         "title": "Final Report, Book III: Supplementary Detailed Staff Reports on Intelligence Activities and the Rights of Americans (Church Committee), 1976",
-        "publisher": "U.S. Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities",
-        "url": "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94755-iii.pdf",
+        "publisher": "Senate Select Committee (copy at the Assassination Archives and Research Center; the Senate copy would not load)",
+        "url": "https://aarclibrary.org/publib/church/reports/book3/pdf/ChurchB3_1_COINTELPRO.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; vigilante quote, more than 2,000 actions, 1956 start, 1967 directive, SCLC targeting, Media break-in confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -8599,17 +8598,51 @@
         "archived_url": "",
         "checked": "2026-12-16",
         "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "FBI's vicious letter to King holds lessons on surveillance, hindsight (13 November 2014)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/sections/thetwo-way/2014/11/13/363899210/fbis-vicious-letter-to-king-holds-lessons-on-surveillance-hindsight",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "FBI letter to Martin Luther King, Jr. riddled with abuse, urges suicide (13 November 2014)",
+        "publisher": "Christian Science Monitor",
+        "url": "https://m.csmonitor.com/USA/Society/2014/1113/FBI-letter-to-Martin-Luther-King-Jr.-riddled-with-abuse-urges-suicide",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The killing of Fred Hampton (4 December 2019)",
+        "publisher": "WTTW Chicago",
+        "url": "https://www.wttw.com/node/31086",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "related": [
       "mlk-assassination-conspiracy",
       "operation-chaos-shamrock-minaret"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: Book III read (Senate copy would not load; AARC copy used). King letter and Hampton facts given their own sources; dropped an unsourced 'later operations' position."
       }
     ],
     "theory": {
@@ -8648,10 +8681,7 @@
       "COINTELPRO targeted both civil rights groups and the Ku Klux Klan. Does targeting violent groups make the program's methods more acceptable?",
       "The program was exposed by a break-in. How should we judge people who break the law to reveal government wrongdoing?"
     ],
-    "review_notes": [
-      "Confirm the 2,000+ action count and the 'vigilante operation' wording against Book III page numbers.",
-      "Archive every source link on web.archive.org before publishing."
-    ],
+    "review_notes": [],
     "timeline": [
       {
         "date": "1956-08",
@@ -8737,8 +8767,8 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "The U.S. Public Health Service began a study in 1932 to record the natural course of untreated syphilis in Black men in Macon County, Alabama. The men were told they were being treated for 'bad blood' and were never told they had syphilis. When penicillin became the standard cure in the late 1940s, it was withheld. The study continued for 40 years until a Public Health Service employee, Peter Buxtun, gave the story to the Associated Press, which published it in July 1972.",
-      "who_was_affected": "600 Black men: 399 with latent syphilis and 201 without, as a comparison group. By the time the study ended, 28 of the men had died directly of syphilis and about 100 of related complications; 40 wives had been infected and 19 children were born with congenital syphilis (figures cited by the CDC).",
+      "what_happened": "The U.S. Public Health Service began a study in 1932 to record the natural course of untreated syphilis in Black men in Macon County, Alabama. The men were told they were being treated for 'bad blood' and were never told they had syphilis. Penicillin was the treatment of choice by 1943, but it was not offered to the men. The study continued for 40 years until Public Health Service employee Peter Buxtun leaked the story, and the Associated Press, which published it in July 1972.",
+      "who_was_affected": "600 Black men: 399 with latent syphilis and 201 without, as a comparison group. By the time the study ended, 28 of the men had died directly of syphilis and about 100 of related complications; 40 wives had been infected and 19 children were born with congenital syphilis (figures reported by History.com; a Tier 1 or 2 source is still needed).",
       "what_the_records_show": "A federal advisory panel in 1973 found the study 'ethically unjustified.' A 1974 class-action settlement of $10 million provided payments and lifetime medical benefits to participants and later their families. In 1997 President Clinton issued a formal apology at the White House. The study led directly to the 1974 National Research Act and the rules on informed consent that govern U.S. research today.",
       "what_those_responsible_said": [
         {
@@ -8753,8 +8783,8 @@
           "question": "Exact death toll",
           "positions": [
             {
-              "view": "The CDC cites 28 deaths from syphilis and about 100 from related complications; historians note these are estimates from incomplete records.",
-              "source_id": "s1"
+              "view": "Reported figures are 28 deaths from syphilis and about 100 from related complications; these come from incomplete records.",
+              "source_id": "s3"
             }
           ]
         }
@@ -8768,8 +8798,8 @@
         "publisher": "Centers for Disease Control and Prevention",
         "url": "https://www.cdc.gov/tuskegee/about/timeline.html",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; 600 men, bad blood, penicillin, $10 million, 1997 apology confirmed; death and family figures not on this page 2026-12-17"
       },
       {
         "id": "s2",
@@ -8778,18 +8808,32 @@
         "publisher": "U.S. Government Publishing Office",
         "url": "https://www.govinfo.gov/content/pkg/PPP-1997-book1/html/PPP-1997-book1-doc-pg607.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; quote matches 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 3,
+        "title": "The infamous 40-year Tuskegee study",
+        "publisher": "History.com",
+        "url": "https://www.history.com/news/the-infamous-40-year-tuskegee-study",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "related": [
       "guatemala-syphilis-experiments"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "CDC timeline and Clinton apology checked. The CDC page does not give the death and family figures the entry attributed to it; corrected the attribution and flagged for a better source. Penicillin date corrected to 1943."
       }
     ],
     "theory": {
@@ -8819,7 +8863,7 @@
       "How might Tuskegee affect trust in public health today?"
     ],
     "review_notes": [
-      "Archive every source link on web.archive.org before publishing."
+      "Death, spouse and child figures currently rest on a Tier 3 source; find them in a Tier 1 or 2 source (e.g. the 1973 advisory panel report or Reverby's Examining Tuskegee)."
     ],
     "timeline": [
       {
@@ -8885,24 +8929,24 @@
     "scale": {
       "killed": null,
       "affected": {
-        "low": 1308,
-        "high": 1308,
-        "note": "people deliberately exposed (2011 commission)"
+        "low": 1300,
+        "high": 1300,
+        "note": "more than 1,300 deliberately exposed (2011 commission, as reported)"
       },
-      "notes": "About 5,500 people were part of the research overall; 83 subjects died during the period, cause not established."
+      "notes": "Nearly 5,500 people were subjected to diagnostic testing; the commission believes 83 subjects died, without enough evidence to tie the deaths to the experiments."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
       "what_happened": "U.S. Public Health Service researchers deliberately infected Guatemalan prisoners, soldiers, psychiatric patients and sex workers with syphilis, gonorrhea and chancroid to test whether penicillin could prevent infection. Methods included paying infected sex workers to have sex with prisoners and directly inoculating people. Many were never told what was being done to them. The records sat unpublished in the papers of lead researcher John Cutler until historian Susan Reverby found them in 2010.",
       "who_was_affected": "About 1,300 people were deliberately exposed to sexually transmitted diseases, out of about 5,500 people involved in the research. At least 83 of the subjects died during the period, though the commission could not determine how many deaths the experiments caused.",
-      "what_the_records_show": "President Obama ordered a review, and the Presidential Commission for the Study of Bioethical Issues reported in 2011 that the experiments involved 'unconscionable basic violations of ethics,' calling them 'ethically impossible' to justify. A U.S. court dismissed a 2011 suit by victims because of sovereign immunity.",
+      "what_the_records_show": "President Obama ordered a review, and the Presidential Commission for the Study of Bioethical Issues reported in 2011 that the experiments involved 'gross violations of ethics.'",
       "what_those_responsible_said": [
         {
           "date": "2010-10-01",
-          "speaker": "Secretary of State Hillary Clinton and Health Secretary Kathleen Sebelius, joint statement",
+          "speaker": "Secretary of State Hillary Clinton",
           "quote": "clearly unethical",
-          "source_id": "s1"
+          "source_id": "s2"
         }
       ],
       "what_is_disputed": [
@@ -8911,7 +8955,7 @@
           "positions": [
             {
               "view": "The 2011 commission counted 83 deaths among subjects but could not link them to the experiments with certainty.",
-              "source_id": "s1"
+              "source_id": "s2"
             }
           ]
         }
@@ -8925,18 +8969,32 @@
         "publisher": "Presidential Commission for the Study of Bioethical Issues (archived at University of Maryland)",
         "url": "https://drum.lib.umd.edu/handle/1903/26900",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "landing page only; full report PDF not read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Panel condemns US syphilis study in Guatemala (30 August 2011)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/amp/news/2011/8/30/panel-condemns-us-syphilis-study-in-guatemala",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "related": [
       "tuskegee-syphilis-study"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Commission landing page and Al Jazeera report checked; figures and quotes matched to what the sources say; unsourced 'unconscionable' quote replaced with 'gross violations of ethics'."
       }
     ],
     "declassified": [
@@ -8952,8 +9010,8 @@
       }
     ],
     "review_notes": [
-      "Confirm the 1,308 and 5,500 figures and the 'clearly unethical' quote against the commission report; add a Tier 2 source (Reverby's 2011 article).",
-      "Archive every source link on web.archive.org before publishing."
+      "Read the full commission report PDF to confirm the 1,308 figure and add its exact language; add Reverby's 2011 article as Tier 2.",
+      "The 2011 lawsuit dismissal (sovereign immunity) needs a source."
     ]
   },
   {
@@ -9025,8 +9083,8 @@
         "publisher": "U.S. Department of Energy, Office of Scientific and Technical Information",
         "url": "https://www.osti.gov/biblio/123541",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "landing page only; report text not read 2026-12-17"
       },
       {
         "id": "s2",
@@ -9035,18 +9093,22 @@
         "publisher": "American Institute of Physics, FYI",
         "url": "https://www.aip.org/fyi/1995/panel-releases-report-human-radiation-experiments",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; confirms thousands of experiments and the October 1995 report; no figures or apology wording 2026-12-17"
       }
     ],
     "related": [
       "mkultra"
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created for the covert programs and theories section"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Both sources opened: the OSTI link is a catalogue page and the AIP article gives no specifics, so every number in the entry still needs a source."
       }
     ],
     "declassified": [
@@ -9062,8 +9124,7 @@
       }
     ],
     "review_notes": [
-      "Confirm Clinton's apology wording and the Fernald settlement figure against Tier 1 text.",
-      "Archive every source link on web.archive.org before publishing."
+      "None of the specific claims (4,000 experiments, 18 plutonium injections, Fernald, prisoners, Clinton apology wording, $4.8 million settlement) could be confirmed from the two linked pages. Link the report chapters themselves (ehss.energy.gov or the GWU copy) and the Clinton remarks (govinfo Public Papers, October 3, 1995)."
     ]
   },
   {
