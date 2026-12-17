@@ -56,7 +56,7 @@
     'Forced removal and internment': 'Desplazamiento forzado e internamiento', 'Enslavement and forced labor': 'Esclavitud y trabajo forzado',
     'Repression': 'Represión', 'Covert intervention': 'Intervención encubierta', 'Protest and resistance': 'Protesta y resistencia',
     'Covert program': 'Programa encubierto', 'Human experimentation': 'Experimentación con humanos', 'Conquest and occupation': 'Conquista y ocupación',
-    'Justice and accountability': 'Justicia y rendición de cuentas', 'Rights and laws': 'Derechos y leyes', 'Welfare and opportunity': 'Bienestar y oportunidades',
+    'Justice and accountability': 'Justicia y rendición de cuentas', 'Science and security': 'Ciencia y seguridad', 'Rights and laws': 'Derechos y leyes', 'Welfare and opportunity': 'Bienestar y oportunidades',
     'Humanitarian aid': 'Ayuda humanitaria', 'Environment and health': 'Medio ambiente y salud', 'Redress and apology': 'Reparación y disculpa',
     'Established': 'Establecido', 'Well documented': 'Bien documentado', 'Contested': 'Disputado',
     'Unproven theory': 'Teoría no probada', 'Disproven theory': 'Teoría refutada', 'Confirmed': 'Confirmado', 'Unresolved': 'Sin resolver',

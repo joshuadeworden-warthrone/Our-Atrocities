@@ -17,7 +17,7 @@ TYPE_LABELS = {
     "conquest-occupation": "Conquest and occupation", "rights-law": "Rights and laws",
     "welfare-opportunity": "Welfare and opportunity", "humanitarian-aid": "Humanitarian aid",
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
-    "justice-accountability": "Justice and accountability",
+    "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",

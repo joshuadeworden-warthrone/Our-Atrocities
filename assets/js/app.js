@@ -21,9 +21,10 @@
     ['humanitarian-aid', 'Humanitarian aid', '#43d3b0'],
     ['environment-health', 'Environment and health', '#8fe0a0'],
     ['redress-apology', 'Redress and apology', '#f0c85a'],
-    ['justice-accountability', 'Justice and accountability', '#7fb7ff']
+    ['justice-accountability', 'Justice and accountability', '#7fb7ff'],
+    ['science-security', 'Science and security', '#9ad7ff']
   ];
-  var GOOD_TYPES = ['rights-law', 'welfare-opportunity', 'humanitarian-aid', 'environment-health', 'redress-apology', 'justice-accountability'];
+  var GOOD_TYPES = ['rights-law', 'welfare-opportunity', 'humanitarian-aid', 'environment-health', 'redress-apology', 'justice-accountability', 'science-security'];
   var SECTIONS = {
     covert: { eyebrow: 'Covert Programs & Theories', title: 'Choose a Topic to Dive Into', sub: 'Documented secret programs, and popular theories checked against the record.' },
     good: { eyebrow: 'The Good', title: 'What the Government Got Right', sub: 'Laws, aid and redress that helped people, with their limits shown too.' },
