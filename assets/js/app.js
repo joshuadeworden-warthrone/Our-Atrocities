@@ -10,6 +10,7 @@
     ['forced-removal', 'Forced removal and internment', '#4f9dde'],
     ['enslavement-forced-labor', 'Enslavement and forced labor', '#9b6b43'],
     ['repression', 'Repression', '#7bc47f'],
+    ['famine', 'Famine', '#c9a227'],
     ['covert-intervention', 'Covert intervention', '#8a8fa3'],
     ['protest-resistance', 'Protest and resistance', '#f2e94e'],
     ['covert-program', 'Covert program', '#5fd3c6'],
@@ -67,9 +68,12 @@
   var learning = {}, media = {}, people = [];
   var placeFeatures = null, places = { aliases: {}, states: {}, countries: {} };
   var yearMin = 1500, yearMax = new Date().getFullYear();
+  // The timeline opens on the modern era. Older events (such as the Mongol conquests) appear when the
+  // reader drags the timeline back, searches for them, or opens one directly.
+  var DEFAULT_FROM = 1492;
 
   function defaultState() {
-    return { q: '', types: [], from: null, to: null, party: '', country: '', usstate: '', killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
+    return { q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
   }
 
   function esc(s) {
@@ -110,7 +114,7 @@
     var p = new URLSearchParams(raw);
     s.q = p.get('q') || '';
     s.types = (p.get('type') || '').split(',').filter(Boolean);
-    s.from = p.get('from') ? parseInt(p.get('from'), 10) : null;
+    s.from = p.get('from') === 'all' ? null : p.get('from') ? parseInt(p.get('from'), 10) : DEFAULT_FROM;
     s.to = p.get('to') ? parseInt(p.get('to'), 10) : null;
     s.party = p.get('party') || '';
     s.country = p.get('country') || '';
@@ -128,7 +132,8 @@
     var p = new URLSearchParams();
     if (state.q) p.set('q', state.q);
     if (state.types.length) p.set('type', state.types.join(','));
-    if (state.from != null) p.set('from', state.from);
+    if (state.from == null) p.set('from', 'all');
+    else if (state.from !== DEFAULT_FROM) p.set('from', state.from);
     if (state.to != null) p.set('to', state.to);
     if (state.party) p.set('party', state.party);
     if (state.country) p.set('country', state.country);
@@ -188,7 +193,7 @@
     var n = 0;
     if (state.q) n++;
     if (state.types.length) n++;
-    if (state.from != null || state.to != null) n++;
+    if (state.from !== DEFAULT_FROM || state.to != null) n++;
     if (state.party) n++;
     if (state.country) n++;
     if (state.usstate) n++;
@@ -724,6 +729,10 @@
       var sec = isGood(e) ? 'good' : isCovert(e) && (isTheory(e) || (e.theory && !parties(e).length)) ? 'covert' : isNow(e) && state.section === 'now' ? 'now' : '';
       if (state.section !== sec) { state.section = sec; state.covert = sec === 'covert'; syncControls(); renderLegend(); refreshColors(); update(); showTopics(false); }
     }
+    if (state.from != null && endYear(e) != null && endYear(e) < state.from) {
+      // Opening an older event moves the timeline back far enough to show it.
+      state.from = null; $('f-from').value = ''; syncTimeline(); update();
+    }
     state.event = id; writeHash();
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.toggle('active', k === id); });
     if (window.OAIcons) window.OAIcons.setActive(id);
@@ -985,7 +994,15 @@
   function renderSuggest() {
     var box = $('f-suggest');
     if (!state.q) { box.innerHTML = ''; return; }
-    box.innerHTML = shown.slice(0, 6).map(function (e) {
+    var list = shown.slice(0, 6);
+    if (list.length < 6 && state.from != null) {
+      // Also suggest matches from before the timeline's start, so searching finds older events.
+      var from = state.from; state.from = null;
+      var older = events.filter(function (e) { return shown.indexOf(e) === -1 && matches(e); });
+      state.from = from;
+      list = list.concat(older.slice(0, 6 - list.length));
+    }
+    box.innerHTML = list.map(function (e) {
       return '<button type="button" data-id="' + esc(e.id) + '">' + esc(e.title) + ' <small>' + esc(e.date.display) + '</small></button>';
     }).join('');
   }

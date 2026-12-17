@@ -70,6 +70,14 @@
       var m = new T.Mesh(geo('hex', function () { return new T.CylinderGeometry(1.1, 1.1, 0.45, 6); }), mat(c, { flat: true }));
       m.rotation.x = Math.PI / 2; var g = new T.Group(); g.add(m); return g;
     },
+    'famine': function (c) {
+      // An empty bowl.
+      var g = new T.Group();
+      var bowl = new T.Mesh(geo('bowl', function () { return new T.SphereGeometry(1.0, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2); }), mat(c, { rough: 0.35 }));
+      bowl.material.side = T.DoubleSide;
+      var rim = new T.Mesh(geo('bowlRim', function () { return new T.TorusGeometry(1.0, 0.08, 8, 40); }), mat(c, { glow: 0.7 }));
+      rim.rotation.x = Math.PI / 2; g.add(bowl); g.add(rim); g.rotation.x = 0.5; return g;
+    },
     'covert-intervention': function (c) {
       return new T.Mesh(geo('dodeca', function () { return new T.DodecahedronGeometry(1.05); }), mat(c, { flat: true, glow: 0.15, metal: 0.6 }));
     },
@@ -136,7 +144,7 @@
   };
   var GLYPHS = {
     'genocide': '◆', 'massacre': '▼', 'war-crime': '✕', 'torture-detention': '▣', 'forced-removal': '➤',
-    'enslavement-forced-labor': '∞', 'repression': '⬢', 'covert-intervention': '⬟', 'covert-program': '◉',
+    'enslavement-forced-labor': '∞', 'repression': '⬢', 'famine': '◡', 'covert-intervention': '⬟', 'covert-program': '◉',
     'human-experimentation': '⬮', 'protest-resistance': '★', 'theory': '?', 'conquest-occupation': '⚑\uFE0E',
     'rights-law': '▥', 'welfare-opportunity': '⌂', 'humanitarian-aid': '✚', 'environment-health': '❦\uFE0E', 'redress-apology': '♥\uFE0E', 'justice-accountability': '⚖\uFE0E'
   };
