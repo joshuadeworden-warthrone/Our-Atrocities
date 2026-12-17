@@ -610,8 +610,7 @@
       h += groupedHtml(rest, 12);
       if (rest.length > 12) h += '<p class="theia-note">' + (rest.length - 12) + ' more. Show them all on the globe to browse.</p>';
     }
-    var hash = mapHash(p);
-    if (hash) h += '<div class="theia-actions"><button type="button" data-hash="' + esc(hash) + '">Show ' + (p.terms.length ? 'this filter' : 'these') + ' on the globe</button></div>';
+    h += '<div class="theia-actions"><button type="button" data-close>See ' + (n === 1 ? 'it' : 'all ' + n) + ' on the globe</button></div>';
     return h + footHtml();
   }
   // "My Lai vs Haditha": the two entries side by side.
@@ -631,26 +630,26 @@
         '<div class="theia-actions"><button type="button" class="primary" ' + openAttr(e) + '>Read the full story</button></div></article>';
     };
     return '<p class="theia-lead">Side by side: <b>' + esc(a.r[0].e.title) + '</b> and <b>' + esc(b.r[0].e.title) + '</b>.</p>' +
-      '<div class="theia-compare">' + col(a) + col(b) + '</div>' + footHtml();
+      '<div class="theia-compare">' + col(a) + col(b) + '</div><div class="theia-actions"><button type="button" data-close>See both on the globe</button></div>' + footHtml();
   }
-  function mapHash(p) {
-    var q = new URLSearchParams();
-    if (p.types.length) q.set('type', p.types.join(','));
-    if (p.from != null) q.set('from', p.from); else if (p.to != null) q.set('from', 'all');
-    if (p.to != null) q.set('to', p.to);
-    if (p.usstate) q.set('state', p.usstate);
-    if (p.usrole) q.set('us', p.usrole);
-    if (p.regions.length === 1) q.set('region', p.regions[0]);
-    var ent = p.entities[0];
-    if (ent) {
-      var isParty = events.some(function (e) { return parties(e).indexOf(ent) !== -1; });
-      q.set(isParty ? 'party' : 'country', ent);
-    }
-    if (p.theories) q.set('section', 'covert');
-    else if (p.good) q.set('section', 'good');
-    else if (p.now) q.set('section', 'now');
-    if (p.onlyDisproven) q.set('evidence', 'disproven');
-    return q.toString();
+  // Event ids to show on the globe for an answer: results, the events behind personal stories, both sides of a comparison.
+  function mapIdsFor(a) {
+    var out = [], seen = {};
+    var add = function (e) { if (!e) return; if (isPerson(e)) { (e.events || []).forEach(function (id) { add(byId[id]); }); return; } if (!seen[e.id]) { seen[e.id] = 1; out.push(e.id); } };
+    if (a.compare) a.compare.forEach(function (x) { add(x.r[0].e); });
+    else a.r.forEach(function (r) { add(r.e); });
+    return out;
+  }
+  // The globe follows every answer: #ask=<question> plus the filters Theia read, shown in the Filters panel.
+  function globeHash(q, a) {
+    var h = new URLSearchParams(), p = a.compare ? { types: [], regions: [] } : a.p;
+    h.set('ask', q);
+    if (p.types && p.types.length) h.set('type', p.types.join(','));
+    h.set('from', p.from != null ? p.from : 'all');
+    if (p.to != null) h.set('to', p.to);
+    if (p.usrole) h.set('us', p.usrole);
+    if (p.regions && p.regions.length === 1) h.set('region', p.regions[0]);
+    return h.toString();
   }
   function examplesHtml(label) {
     return '<p class="theia-note">' + esc(label) + '</p><div class="theia-examples">' +
@@ -697,6 +696,11 @@
     live.innerHTML = '<p class="theia-note">Looking\u2026</p>';
     load().then(function () {
       var a = answer(q);
+      if (a.r.length) {
+        // Filter the globe to this answer without leaving a history step per keystroke-free question.
+        var gh = globeHash(q, a);
+        if (location.hash.replace(/^#/, '') !== gh) location.hash = gh;
+      }
       if (a.compare) { live.innerHTML = compareHtml(a.compare[0], a.compare[1]); live.scrollTop = 0; return; }
       var note = a.p.fixedPairs && a.p.fixedPairs.length && a.r.length ?
         '<p class="theia-fixed">Showing results for <b>' + esc(correctedQuery(a.p)) + '</b>. No match for \u201c' + esc(q) + '\u201d as typed.</p>' : '';
@@ -716,12 +720,17 @@
     });
   }
   function openEntry(t) {
+    // Keep the current Theia search on the globe while a story is open.
+    var params = new URLSearchParams(location.hash.replace(/^#/, ''));
+    if (!params.get('ask')) params = new URLSearchParams();
+    params.delete('event'); params.delete('person'); params.delete('section');
     if (t.hasAttribute('data-person')) {
-      location.hash = new URLSearchParams({ person: t.getAttribute('data-person') }).toString();
+      params.set('person', t.getAttribute('data-person'));
+      location.hash = params.toString();
       closePanel(); return;
     }
     var id = t.getAttribute('data-open'), e = byId[id];
-    var params = new URLSearchParams(), sec = e ? sectionOf(e) : '';
+    var sec = e ? sectionOf(e) : '';
     if (sec) params.set('section', sec);
     params.set('event', id);
     location.hash = params.toString();
@@ -752,7 +761,8 @@
       next.focus(); next.scrollIntoView({ block: 'nearest' });
     });
     panel.addEventListener('click', function (ev) {
-      var t = ev.target.closest('[data-open],[data-person],[data-ask],[data-hash],[data-clear-recent]'); if (!t) return;
+      var t = ev.target.closest('[data-open],[data-person],[data-ask],[data-hash],[data-close],[data-clear-recent]'); if (!t) return;
+      if (t.hasAttribute('data-close')) { closePanel(); input.blur(); return; }
       if (t.hasAttribute('data-clear-recent')) { try { localStorage.removeItem(RECENT_KEY); } catch (e) { /* ignore */ } live.innerHTML = introHtml(); input.focus(); return; }
       if (t.hasAttribute('data-ask')) { ask(t.getAttribute('data-ask')); return; }
       if (t.hasAttribute('data-hash')) { location.hash = t.getAttribute('data-hash'); closePanel(); return; }
@@ -763,10 +773,13 @@
       var tag = (ev.target && ev.target.tagName) || '';
       if (ev.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(tag) && !ev.target.isContentEditable) { ev.preventDefault(); box.classList.add('expanded'); input.focus(); }
     }, true);
-    document.addEventListener('click', function (ev) { if (!panel.hidden && !box.contains(ev.target)) closePanel(); });
+    // A click on a suggested question re-renders the panel, so the clicked button is gone from the page by the time
+    // this runs; only a click on something still on the page and outside Theia closes it.
+    document.addEventListener('click', function (ev) { if (!panel.hidden && ev.target.isConnected && !box.contains(ev.target)) closePanel(); });
   }
 
   window.Theia = { parse: function (q) { return load().then(function () { return parse(q); }); }, ask: function (q) { ask(q); },
-    search: function (q) { return load().then(function () { return answer(q).r.map(function (r) { return r.e.id; }); }); } };
+    search: function (q) { return load().then(function () { return answer(q).r.map(function (r) { return r.e.id; }); }); },
+    mapIds: function (q) { return load().then(function () { return mapIdsFor(answer(q)); }); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
 })();
