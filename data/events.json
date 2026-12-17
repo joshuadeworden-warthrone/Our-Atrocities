@@ -1475,13 +1475,17 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened s2, s3 and two new UN News sources (s4 warrant, s5 2005 Commission of Inquiry). Fixed: displacement now UN's 2.7 million (2008); 'burned' to 'destroyed' villages as the sources say; Commission finding now sourced. ICC page (s1) unreachable here."
       }
     ],
     "id": "darfur-genocide",
@@ -1515,7 +1519,7 @@
       "killed": {
         "low": 200000,
         "high": 300000,
-        "note": "UN humanitarian chief: as many as 300,000 dead by 2008, including from disease and malnutrition"
+        "note": "UN humanitarian chief John Holmes (April 2008): as many as 300,000 dead since early 2003, including from disease and malnutrition"
       },
       "affected": null,
       "notes": "Deaths include violence, disease and starvation in displacement camps."
@@ -1523,21 +1527,21 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After rebel groups drawn mainly from the Fur, Masalit and Zaghawa peoples attacked government posts in 2003, Sudan's government and allied Janjaweed militias burned villages, killed civilians and drove more than two million people from their homes.",
-      "who_was_affected": "Fur, Masalit and Zaghawa civilians. Up to 300,000 people died by 2008 by UN estimate, and millions were displaced.",
-      "what_the_records_show": "On September 9, 2004, US Secretary of State Colin Powell told the Senate that genocide had been committed in Darfur. On July 12, 2010, the International Criminal Court issued a second arrest warrant for President Omar al-Bashir, adding three counts of genocide against the Fur, Masalit and Zaghawa.",
+      "what_happened": "After rebels attacked Sudanese government military posts in February 2003, Sudan's government forces and allied Janjaweed militias killed civilians and destroyed villages across Darfur. By 2008 the UN said more than 2.7 million people had been driven from their homes.",
+      "who_was_affected": "Fur, Masalit and Zaghawa civilians. The UN estimated in 2008 that as many as 300,000 people had died since early 2003, including from disease and malnutrition.",
+      "what_the_records_show": "On September 9, 2004, US Secretary of State Colin Powell told the Senate Foreign Relations Committee that genocide had been committed in Darfur and that the Government of Sudan and the Janjaweed bore responsibility. In February 2005 a UN Commission of Inquiry concluded that the government had not pursued a policy of genocide but that crimes against humanity and war crimes had been committed. On July 12, 2010, the International Criminal Court found reasonable grounds to believe President Omar al-Bashir responsible for three counts of genocide.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Was it genocide?",
           "positions": [
             {
-              "view": "The ICC found reasonable grounds to believe al-Bashir responsible for three counts of genocide.",
-              "source_id": "s1"
+              "view": "The ICC found reasonable grounds to believe al-Bashir responsible for three counts of genocide; the US government called it genocide in 2004.",
+              "source_id": "s4"
             },
             {
-              "view": "The UN International Commission of Inquiry on Darfur (2005) concluded that the government had not pursued a policy of genocide but that crimes against humanity had been committed (see review notes).",
-              "source_id": "s1"
+              "view": "The UN International Commission of Inquiry on Darfur (2005) concluded that the government had not pursued a policy of genocide, while finding crimes against humanity and war crimes 'no less serious and heinous than genocide'.",
+              "source_id": "s5"
             }
           ]
         },
@@ -1560,8 +1564,8 @@
         "publisher": "International Criminal Court",
         "url": "https://www.icc-cpi.int/news/pre-trial-chamber-i-issues-second-warrant-arrest-against-omar-al-bashir-counts-genocide",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "could not be opened from here 2026-12-17 (icc-cpi.int fails); same facts confirmed in s4"
       },
       {
         "id": "s2",
@@ -1570,8 +1574,8 @@
         "publisher": "US Government Publishing Office",
         "url": "https://www.govinfo.gov/content/pkg/CHRG-108shrg97822/html/CHRG-108shrg97822.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -1580,24 +1584,48 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2008/04/256942",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Darfur: ICC charges Sudanese President with genocide (12 July 2010)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2010/07/344502",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "UN commission finds Sudanese Government responsible for crimes in Darfur (1 February 2005)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2005/02/127392",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Need a statement by the Sudanese government or al-Bashir (denial) for 'What those responsible said'.",
-      "2005 UN Commission of Inquiry on Darfur conclusion is from memory; add the report as a source.",
-      "Powell quote available from s2: 'genocide has been committed in Darfur'. Not a perpetrator statement, so it is in the records section."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a Sudanese government or al-Bashir statement (denial) for 'What those responsible said'. The 2004 State Department report in s2 says Khartoum claimed the international community exaggerated the crisis; quote it once the full text is checked."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 3 sources. Clinton quote matches exactly. Fixed: 'hundreds of villages' replaced with CEH's 626 massacres and Ixil razing; annulment 'ten days later on procedural grounds' changed to 'less than two weeks later' (Amnesty: legal basis unclear); cut uncited Lucas García and 2018 death."
       }
     ],
     "id": "guatemala-maya-genocide",
@@ -1643,9 +1671,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "During Guatemala's civil war, the army carried out scorched-earth counterinsurgency campaigns in the highlands. In 1981 to 1983, under Generals Romeo Lucas García and Efraín Ríos Montt, soldiers and civil patrols destroyed hundreds of Maya villages and killed their inhabitants, treating Maya communities as the guerrillas' base of support.",
-      "who_was_affected": "Maya communities, including the Ixil, K'iche', Q'anjob'al, Chuj and Achi peoples. The truth commission found that 83 percent of fully identified victims of the war were Maya.",
-      "what_the_records_show": "The UN-backed Commission for Historical Clarification (CEH) reported in 1999 that agents of the State committed acts of genocide against Maya groups in four regions between 1981 and 1983. It found that the United States gave support to military regimes and trained officers in counterinsurgency. On May 10, 2013, a Guatemalan court convicted Ríos Montt of genocide over 1,771 Ixil killings and sentenced him to 80 years; the Constitutional Court annulled the verdict ten days later on procedural grounds.",
+      "what_happened": "During Guatemala's civil war, the army carried out counterinsurgency campaigns in the highlands. The truth commission registered 626 massacres by state forces, and in the Ixil region 70 to 90 percent of villages were razed. Army-created civil patrols took part in the violence. The worst came in 1981 to 1983, including under General Efraín Ríos Montt.",
+      "who_was_affected": "Maya communities, including the Ixil, K'iche', Q'anjob'al, Chuj and Achi peoples. The truth commission found that 83 percent of fully identified victims of the war were Maya, and that state forces and related paramilitary groups were responsible for 93 percent of the violations it documented.",
+      "what_the_records_show": "The UN-backed Commission for Historical Clarification (CEH) reported in 1999 that agents of the State committed acts of genocide against Maya groups in four regions between 1981 and 1983. It found that US military assistance went to training the officer corps in counterinsurgency techniques. On May 10, 2013, a Guatemalan court convicted Ríos Montt of genocide over the killings of 1,771 Ixil people and sentenced him to 80 years; the Constitutional Court overturned the verdict less than two weeks later.",
       "what_those_responsible_said": [
         {
           "date": "1999-03-10",
@@ -1659,7 +1687,7 @@
           "question": "Does the genocide finding stand in Guatemalan law?",
           "positions": [
             {
-              "view": "A Guatemalan court found Ríos Montt guilty of genocide in 2013; the Constitutional Court overturned the ruling on procedure, and he died in 2018 before a retrial ended.",
+              "view": "A Guatemalan court found Ríos Montt guilty of genocide in 2013; the Constitutional Court overturned the ruling days later, and Amnesty International said its legal basis was unclear.",
               "source_id": "s2"
             },
             {
@@ -1678,8 +1706,8 @@
         "publisher": "Commission for Historical Clarification (via US Court of Appeals, First Circuit)",
         "url": "https://www.ca1.uscourts.gov/sites/ca1/files/citations/Guatemala%20Memory%20of%20Silence%20Report%20of%20the%20Commission%20for%20Historical%20Clarification%20Conclusions%20and%20Recommendations.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1688,8 +1716,8 @@
         "publisher": "Amnesty International",
         "url": "https://www.amnesty.org/en/latest/news/2013/05/guatemala-overtuns-historic-genocide-conviction-2/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -1698,25 +1726,31 @@
         "publisher": "Public Papers of the Presidents (US Government Publishing Office)",
         "url": "https://www.govinfo.gov/content/pkg/PPP-1999-book1/html/PPP-1999-book1-doc-pg340.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Clinton quote: verified wording up to 'was wrong'; check exact phrasing 'of the kind described in the report' against the page before publishing.",
-      "The United States is listed as a supporting party based on CEH para. 13 and Clinton's statement. Joshua should confirm this framing.",
-      "Add a statement by Ríos Montt or the Guatemalan army (he denied ordering genocide at his 2013 trial).",
-      "Killed is null because 200,000 covers the whole war; a 1981 to 1983 figure is needed."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a source for Ríos Montt's death in 2018 before the retrial ended (cut), and for Lucas García's role (cut).",
+      "Add Ríos Montt's 2013 trial statement denying he ordered genocide.",
+      "Joshua: the US is listed as a supporting party based on CEH para. 13 and Clinton's 1999 statement; confirm this framing.",
+      "A 1981-1983 death figure would let 'killed' be filled (200,000 covers the whole war)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all sources plus RFE/RL on the verdict. Fixed: 'thousands of villages' to HRW's 'some 2,000'; women and children also killed, not only held; Assyrians/Turkmen wording per HRW; 182,000 replaced by prosecutors' 180,000; al-Majid's 'I did not make a mistake' was said during the trial, not at sentencing; 1987/1988 date caveat added."
       }
     ],
     "id": "anfal-campaign",
@@ -1749,8 +1783,8 @@
     "scale": {
       "killed": {
         "low": 50000,
-        "high": 182000,
-        "note": "HRW: at least 50,000 and possibly twice that; Kurdish authorities: 182,000"
+        "high": 180000,
+        "note": "HRW: at least 50,000 and possibly twice that; trial prosecutors: up to 180,000"
       },
       "affected": null,
       "notes": ""
@@ -1758,19 +1792,19 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "In eight military stages between February and September 1988, Iraqi forces under Ali Hassan al-Majid attacked Kurdish rural areas declared 'prohibited zones.' The army used chemical weapons, destroyed thousands of villages, and took men and boys to mass execution sites while women, children and the elderly were held in camps.",
-      "who_was_affected": "Rural Kurdish civilians in northern Iraq, as well as Assyrian and Turkmen villagers in the zones. HRW's most conservative estimate is 50,000 dead.",
-      "what_the_records_show": "Human Rights Watch's 1993 report 'Genocide in Iraq', based on captured Iraqi state documents, concluded the campaign was genocide. Recordings of al-Majid's meetings captured after 1991 document his own words. The Iraqi High Tribunal convicted al-Majid of genocide on June 24, 2007 and sentenced him to death.",
+      "what_happened": "In eight stages between February 23 and September 6, 1988, Iraqi forces under Ali Hassan al-Majid attacked Kurdish rural areas declared 'prohibited areas.' The army used chemical weapons and destroyed some 2,000 villages between 1987 and 1989. Men and teenage boys were routinely killed en masse, and many thousands of women and children also died.",
+      "who_was_affected": "Rural Kurdish civilians in northern Iraq. Assyrian and Chaldean Christians in the zones were treated even more severely, Human Rights Watch found, and Turkmen were not spared. HRW's most conservative estimate is 50,000 dead.",
+      "what_the_records_show": "Human Rights Watch's 1993 report 'Genocide in Iraq', based on several tons of captured Iraqi government documents, concluded the regime committed genocide. Audio recordings of al-Majid's meetings, recovered in 1991, document his own words. On June 24, 2007, an Iraqi court sentenced al-Majid to death for crimes including genocide.",
       "what_those_responsible_said": [
         {
           "date": "1988-05-26",
-          "speaker": "Ali Hassan al-Majid, head of the Ba'ath Party Northern Bureau, recorded meeting",
+          "speaker": "Ali Hassan al-Majid, recorded meeting (HRW dates it May 26, 1988, but says context suggests 1987)",
           "quote": "I will kill them all with chemical weapons!",
           "source_id": "s2"
         },
         {
-          "date": "2007-06-24",
-          "speaker": "Ali Hassan al-Majid, at sentencing (as reported)",
+          "date": "2007",
+          "speaker": "Ali Hassan al-Majid, during his trial (as reported)",
           "quote": "I did not make a mistake.",
           "source_id": "s3"
         }
@@ -1784,8 +1818,8 @@
               "source_id": "s1"
             },
             {
-              "view": "Kurdish authorities give 182,000; Al Jazeera's report of the verdict cites 180,000.",
-              "source_id": "s3"
+              "view": "Prosecutors at al-Majid's trial said the campaign killed up to 180,000 people.",
+              "source_id": "s4"
             }
           ]
         }
@@ -1799,8 +1833,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/legacy/reports/1993/iraqanfal/ANFALINT.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1809,8 +1843,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/legacy/campaigns/iraq/chemicalali.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -1819,24 +1853,38 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2007/6/24/chemical-ali-sentenced-to-death",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Iraqi Court Sentences 'Chemical Ali' To Death (June 24, 2007)",
+        "publisher": "Radio Free Europe/Radio Liberty",
+        "url": "https://www.rferl.org/amp/1077300.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "The Iraqi High Tribunal judgment itself is not yet sourced (Tier 1). Find an official text.",
-      "HRW dates the first meeting May 26, 1988 but notes context suggests 1987. Date in the quote should say so.",
-      "182,000 figure needs a Kurdistan Regional Government source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the Iraqi High Tribunal judgment text and a Kurdistan Regional Government source for the 182,000 figure (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; von Trotha quote exact. Cut uncited narrative details (Waterberg, Omaheke, waterholes, Shark Island), the unsourced leaders' rejection, the development-funding framing and the placeholder 70,000 low figure."
       }
     ],
     "id": "herero-nama-genocide",
@@ -1868,9 +1916,9 @@
     },
     "scale": {
       "killed": {
-        "low": 70000,
+        "low": 100000,
         "high": 100000,
-        "note": "German government (2025): about 100,000 Herero and Nama died; lower bound needs a second source"
+        "note": "About 100,000 Herero and Nama, 1904-1908 (German government estimate)"
       },
       "affected": null,
       "notes": ""
@@ -1878,9 +1926,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the Herero rose against German colonial rule in January 1904, German forces defeated them at the Waterberg in August and drove survivors into the Omaheke desert, sealing off waterholes. On October 2, 1904, General Lothar von Trotha issued an order to shoot every Herero found within the colony. The Nama rose later in 1904. Survivors of both peoples were held in concentration camps, including on Shark Island, where many died of disease, hunger and forced labor.",
-      "who_was_affected": "The Herero (Ovaherero) and Nama peoples. The German government puts the dead at about 100,000.",
-      "what_the_records_show": "Von Trotha's written order of October 2, 1904 survives. In May 2021 Germany and Namibia agreed a joint declaration in which Germany recognized the events as genocide and pledged development funding. The German government repeated that recognition on Namibia's first national day of remembrance, May 28, 2025.",
+      "what_happened": "Between 1904 and 1908, German colonial forces in German South West Africa (now Namibia) waged war on the Herero and Nama peoples. On October 2, 1904, General Lothar von Trotha ordered that any Herero found within the German frontier be shot. Many died of thirst, and survivors were held in concentration and forced labor camps until the camps were closed.",
+      "who_was_affected": "The Herero (Ovaherero) and Nama peoples. The German government estimates that about 100,000 of them died between 1904 and 1908.",
+      "what_the_records_show": "Von Trotha's written order of October 2, 1904 survives. In May 2021 Germany and Namibia initialled a joint declaration on addressing Germany's colonial crimes. The German government recognizes the events as genocide and repeated this on Namibia's first national day of remembrance, May 28, 2025; it says talks with Namibia continue.",
       "what_those_responsible_said": [
         {
           "date": "1904-10-02",
@@ -1894,11 +1942,7 @@
           "question": "Is Germany's recognition enough?",
           "positions": [
             {
-              "view": "Germany recognizes the events as genocide and has offered development funding framed as reconciliation, not reparations.",
-              "source_id": "s2"
-            },
-            {
-              "view": "Many Herero and Nama leaders rejected the 2021 joint declaration because they were not full parties to the talks and want reparations (see review notes).",
+              "view": "Germany recognizes the genocide and frames its response as responsibility, reconciliation and asking forgiveness; talks on the 2021 joint declaration are still ongoing.",
               "source_id": "s2"
             }
           ]
@@ -1913,8 +1957,8 @@
         "publisher": "German History in Documents and Images (German Historical Institute)",
         "url": "https://germanhistorydocs.org/en/wilhelmine-germany-and-the-first-world-war-1890-1918/lothar-von-trothas-extermination-order-october-2-1904",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -1923,24 +1967,29 @@
         "publisher": "Federal Government of Germany",
         "url": "https://www.bundesregierung.de/breg-en/news/commemoration-herero-and-nama-2350762",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Death range: 100,000 from the German government page; low end 70,000 is a placeholder from scholarly estimates (Herero 60,000 to 80,000 plus about 10,000 Nama). Verify with two Tier 2 sources.",
-      "Herero and Nama rejection of the 2021 declaration needs its own source (for example Amnesty International, October 2025).",
-      "Add 2021 joint declaration text and the 1.1 billion euro pledge with a source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the war chronology (January 1904 Herero rising, Waterberg, Omaheke desert, Nama rising) and the harm details cut here: sealing of waterholes, Shark Island camp deaths.",
+      "Add Herero and Nama leaders' rejection of the 2021 declaration (cut, unsourced) and the 1.1 billion euro pledge, with sources; add a scholarly death range."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened all 4 sources. Capture date, ~30,000 transferred, reburial in secondary graves confirmed by IRMCT; ICJ wording made exact (acts of genocide by the VRS from about July 13); Mladić verdict dated."
       }
     ],
     "id": "srebrenica-genocide",
@@ -1986,9 +2035,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Bosnian Serb forces captured the UN-declared 'safe area' of Srebrenica on July 11, 1995. Over the following days they separated Bosnian Muslim (Bosniak) men and boys from women and children, bused about 30,000 women, children and elderly out of the area, and systematically executed thousands of men at sites around the region, later reburying bodies to hide the crime.",
+      "what_happened": "Bosnian Serb forces captured the UN-declared 'safe area' of Srebrenica on July 11, 1995. In the following days they separated Bosnian Muslim (Bosniak) men and boys from women and children, forcibly transferred around 30,000 women, children and elderly, and systematically killed thousands of men. To hide the crimes, many bodies were later moved and reburied in secondary and tertiary mass graves.",
       "who_was_affected": "Bosniak men and boys from the Srebrenica enclave, between seven and eight thousand killed, and about 30,000 people forcibly transferred.",
-      "what_the_records_show": "The International Criminal Tribunal for the former Yugoslavia (ICTY) Appeals Chamber ruled on April 19, 2004 in the Krstić case that the killings were genocide. The International Court of Justice found on February 26, 2007 that genocide was committed at Srebrenica, that Serbia did not commit it, but that Serbia violated its duty to prevent it. The ICTY convicted Ratko Mladić of genocide in 2017 and sentenced him to life imprisonment.",
+      "what_the_records_show": "The International Criminal Tribunal for the former Yugoslavia (ICTY) Appeals Chamber ruled on April 19, 2004 in the Krstić case that the killings were genocide. The International Court of Justice found on February 26, 2007 that acts of genocide were committed by Bosnian Serb forces (VRS) in or around Srebrenica from about July 13, 1995, that Serbia did not commit it, but that Serbia violated its duty to prevent it. The ICTY convicted Ratko Mladić of genocide at Srebrenica on November 22, 2017 and sentenced him to life imprisonment.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -2019,8 +2068,8 @@
         "publisher": "International Criminal Tribunal for the former Yugoslavia",
         "url": "https://icty.org/x/cases/krstic/acjug/en/040419_Krsti_summary_en.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2029,8 +2078,8 @@
         "publisher": "International Court of Justice",
         "url": "https://api.icj-cij.org/sites/default/files/case-related/91/091-20070226-PRE-01-00-EN.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -2039,8 +2088,8 @@
         "publisher": "International Criminal Tribunal for the former Yugoslavia",
         "url": "https://icty.org/x/cases/mladic/tjug/en/171122-summary-en.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -2049,23 +2098,30 @@
         "publisher": "International Residual Mechanism for Criminal Tribunals",
         "url": "https://www.irmct.org/srebrenica/en/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Need a dated quote from those responsible (for example Mladić's filmed July 11, 1995 statement in Srebrenica, or Republika Srpska's later denials). The Mladić judgment summary describes revenge statements but does not quote them.",
-      "Potočari Memorial Center's list (over 8,300 names) could support a higher upper bound; verify."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a dated statement from those responsible (Mladić's filmed July 11, 1995 statement, or Republika Srpska's later denials).",
+      "Potočari Memorial Center's list (over 8,300 names) could support a higher upper bound; source it.",
+      "Add the 2021 IRMCT appeal judgment date for Mladić's life sentence."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "changelog": [
       {
         "date": "2026-12-16",
         "change": "Created from the largest-genocides research list"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened s1 and s3; MSF page moved to msf.org copy. Fixed: attacks were by ARSA (police posts not in sources); cut mass rape and burned villages (unsourced here, see additions); placeholder 10,000 upper bound removed; refugees now 647,000 by Dec 2017 (MSF) and 1.2 million today (Khaosod/AP); quote marked as two joined passages."
       }
     ],
     "id": "rohingya-genocide",
@@ -2098,26 +2154,26 @@
     "scale": {
       "killed": {
         "low": 6700,
-        "high": 10000,
-        "note": "MSF: at least 6,700 killed by violence in the first month alone (August 25 to September 24, 2017); upper bound needs a source"
+        "high": null,
+        "note": "MSF: at least 6,700 killed by violence, August 25 to September 24, 2017 (most conservative estimate)"
       },
       "affected": {
-        "low": 700000,
-        "high": 700000,
-        "note": "fled to Bangladesh (needs source)"
+        "low": 647000,
+        "high": 647000,
+        "note": "Fled to Bangladesh by December 12, 2017 (MSF, citing the Inter Sector Coordination Group)"
       },
       "notes": "MSF: at least 730 of those killed were children under five."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After Rohingya insurgents attacked police posts on August 25, 2017, Myanmar's military launched 'clearance operations' in northern Rakhine State. Soldiers and local militias killed civilians, committed mass rape and burned hundreds of Rohingya villages, driving most of the Rohingya population into Bangladesh.",
-      "who_was_affected": "The Rohingya, a mostly Muslim minority denied citizenship under Myanmar law. MSF surveys estimate at least 6,700 were killed by violence in the first month, including at least 730 children under five.",
+      "what_happened": "After attacks by the Arakan Rohingya Salvation Army on August 25, 2017, Myanmar's military, police and local militias launched 'clearance operations' in northern Rakhine State. Civilians were killed, including people burned to death in their homes, and more than 647,000 Rohingya fled to Bangladesh by mid-December 2017.",
+      "who_was_affected": "The Rohingya, a mostly Muslim minority. MSF surveys estimate at least 6,700 were killed by violence in the first month, including at least 730 children under five. About 1.2 million Rohingya refugees now live mainly in camps in Cox's Bazar, Bangladesh.",
       "what_the_records_show": "On November 19, 2026, the International Court of Justice ruled 9 to 6 in The Gambia v. Myanmar that Myanmar committed genocide against the Rohingya group in northern Rakhine State during the 2017 operations. It ordered Myanmar to prosecute those responsible, give assurances of non-repetition, make restitution including safe return, and pay compensation.",
       "what_those_responsible_said": [
         {
           "date": "2026-11-20",
-          "speaker": "Khine Khine Soe, spokeswoman for President Min Aung Hlaing",
+          "speaker": "Khine Khine Soe, spokeswoman for President Min Aung Hlaing, to reporters in Naypyitaw (two quoted passages joined)",
           "quote": "Not all 15 judges agreed with the decision. So it was not a decision made unanimously. I would say that it was unfair.",
           "source_id": "s3"
         }
@@ -2127,7 +2183,7 @@
           "question": "How many were killed?",
           "positions": [
             {
-              "view": "MSF's survey-based estimate of at least 6,700 killed by violence covers only the first month and is described as conservative.",
+              "view": "MSF calls its estimate of at least 6,700 killed by violence in the first month its most conservative; it says total deaths from all causes in that month could be as high as 13,759.",
               "source_id": "s2"
             }
           ]
@@ -2142,18 +2198,18 @@
         "publisher": "International Court of Justice (via Refworld)",
         "url": "https://www.refworld.org/sites/default/files/2026-11/178-20261119-pre-01-00-en.pdf",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
         "tier": 2,
         "title": "MSF: At least 6,700 Rohingya killed during attacks in Myanmar (14 December 2017)",
         "publisher": "Médecins Sans Frontières",
-        "url": "https://www.doctorswithoutborders.org/what-we-do/news-stories/research/msf-least-6700-rohingya-killed-during-attacks-myanmar",
+        "url": "https://www.msf.org/myanmarbangladesh-msf-surveys-estimate-least-6700-rohingya-were-killed-during-attacks-myanmar",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -2162,16 +2218,17 @@
         "publisher": "Khaosod English (AP)",
         "url": "https://www.khaosodenglish.com/news/international/2026/11/20/myanmar-dismisses-the-un-courts-ruling-on-its-responsibility-for-rohingya-genocide-as-unfair/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Number who fled (about 700,000+) needs a UNHCR source.",
-      "Upper death bound of 10,000 is a placeholder; the 2018 UN Fact-Finding Mission (A/HRC/39/64) gives a conservative 10,000; add it.",
-      "Add Myanmar's earlier position (Aung San Suu Kyi at the ICJ, December 2019) to statements.",
-      "Start date: violence began October 2016; ICJ finding concerns 2017 operations. Confirm display wording."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the 2018 UN Fact-Finding Mission report (A/HRC/39/64) for mass rape, burned villages (cut here, unsourced) and its 10,000 estimate.",
+      "Add Myanmar's earlier position (Aung San Suu Kyi at the ICJ, December 2019).",
+      "Violence began in October 2016; the ICJ finding concerns the 2017 operations. Source the 2016 start."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "status": "review",
