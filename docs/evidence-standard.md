@@ -26,6 +26,7 @@ Rules:
 - Every event needs **at least one Tier 1 source** before it is published. If none exists (for example, records were destroyed), say so in "What the records show."
 - **Casualty numbers** are always a range with the source of each end. Never pick the most dramatic figure.
 - **Every link gets an archived copy** (web.archive.org) saved on the day it was checked.
+- **Cite sentence by sentence.** In the written sections, put the source marker after each factual sentence, for example `[s2]`; the site turns it into a numbered link.
 
 ## 3. The six sections of every event
 
@@ -73,12 +74,23 @@ An event can have one primary type and up to two secondary types.
 - No images of identifiable victims unless published by the victims, their families, or an archive with context.
 - Events with graphic detail carry a short content note above the text.
 
-## 7. Corrections
+## 7. U.S. relationship
+
+The site starts from what the United States has done, so every event (except theories) says how the U.S. relates to it, in one of four buckets, with a short "The U.S. role" paragraph (field `us_role`):
+
+1. **Perpetrated by the U.S.** (or colonial powers on what is now U.S. soil)
+2. **U.S.-backed or complicit**: coups, funding, arms, training, diplomatic cover
+3. **U.S. witness, relief, response or recognition**
+4. **Little or no U.S. role**: said plainly rather than forcing a U.S. angle
+
+The paragraph follows the same rules as the rest of the entry: every claim needs a source.
+
+## 8. Corrections
 
 - Every event shows "Last checked" and a change log.
 - Anyone can report an error. Reports are reviewed against this standard, and accepted corrections are logged publicly with the date and reason.
 
-## 8. Personal stories (data/people.json)
+## 9. Personal stories (data/people.json)
 
 - Tell a person's story only when their name and story are already public: published by them, their family, a court or inquiry, an archive, or major outlets with named reporters.
 - Every story links to its parent event, and every fact in it meets the same source tiers as events. Statements of fact the sources do not support are cut, not softened.

@@ -529,6 +529,16 @@ a:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline: 2px 
 
 .otd-share { display: block; width: calc(100% - 24px); margin: 4px 12px 12px; }
 
+/* U.S. relationship (us_role) */
+.us-role { margin: 10px 0 4px; padding: 8px 12px; border-left: 3px solid #e0a458; background: rgba(224,164,88,.07); border-radius: 0 8px 8px 0; }
+.us-role p { margin: 6px 0 0; }
+.tag.us-perpetrated { border-color: #e05858; }
+.tag.us-backed { border-color: #e0a458; }
+.tag.us-response { border-color: #58a6e0; }
+.tag.us-none { border-color: #7a7f8c; }
+blockquote.summary { font-style: normal; }
+details.changelog { margin: 12px 0; font-size: 14px; }
+details.changelog summary { cursor: pointer; color: var(--muted, #9aa3b5); }
 /* Text-only reading page (events/<id>.html?view=text) */
 .text-view #globe, .text-view .timeline, .text-view .legend, .text-view .filters, .text-view .story .close { display: none !important; }
 .text-view, .text-view body { overflow: auto !important; height: auto !important; }

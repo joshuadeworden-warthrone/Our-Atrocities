@@ -831,19 +831,10 @@
     "content_warning": false,
     "sections": {
       "what_happened": "The Homestead Act offered 160 acres of public land to anyone, including women, immigrants seeking citizenship and later freed people, who lived on it and farmed it for five years. It stayed in force until 1976, and until 1986 in Alaska.",
-      "who_was_affected": "The National Park Service says nearly four million homesteaders settled land in 30 states. Many families built their first wealth this way.",
+      "who_was_affected": "The National Park Service says nearly four million homesteaders settled land in 30 states, and many families built their first wealth this way [s2]. The cost fell on Native nations: the land given away had been taken from them, often by force or broken treaties, and homesteading drove further removal [s2].",
       "what_the_records_show": "The signed act is held by the National Archives. The National Park Service reports that about 270 million acres, roughly 10 percent of U.S. land, passed to private owners through it.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
-        {
-          "question": "Whose land was it?",
-          "positions": [
-            {
-              "view": "The land given away had been taken from Native nations, often by force or broken treaties. Homesteading drove further removal.",
-              "source_id": "s2"
-            }
-          ]
-        },
         {
           "question": "Who really benefited?",
           "positions": [
@@ -884,6 +875,10 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Stated the harm to Native nations alongside the benefits, instead of only under Limits and debates."
       }
     ],
     "review_notes": [
@@ -927,20 +922,10 @@
     "content_warning": false,
     "sections": {
       "what_happened": "The Morrill Act gave each loyal state federal land to sell to fund colleges teaching farming, engineering and other practical subjects. A second Morrill Act in 1890 funded colleges for Black students in states that segregated, creating many of today's historically Black land-grant universities.",
-      "who_was_affected": "Generations of students at more than 100 land-grant colleges, including Cornell, Penn State, Ohio State, Texas A&M and Tuskegee.",
+      "who_was_affected": "Generations of students at more than 100 land-grant colleges, including Cornell, Penn State, Ohio State, Texas A&M and Tuskegee. The colleges were funded with land taken from Native nations: a 2020 High Country News investigation traced about 10.7 million acres of grant land to nearly 250 tribes, much of it taken through violence or treaties that paid little or nothing [s2].",
       "what_the_records_show": "The signed act is held by the National Archives.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Whose land funded the colleges?",
-          "positions": [
-            {
-              "view": "A 2020 High Country News investigation traced about 10.7 million acres of grant land to nearly 250 tribes, much of it taken through violence or treaties that paid little or nothing.",
-              "source_id": "s2"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -971,6 +956,10 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Stated that the grant land was taken from Native nations alongside the benefits, instead of only under Limits and debates."
       }
     ],
     "review_notes": []
