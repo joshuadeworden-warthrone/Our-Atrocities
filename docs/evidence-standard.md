@@ -47,6 +47,7 @@ Rules:
 | Enslavement and forced labor | |
 | Repression | State violence or legal restriction against a group: segregation laws, surveillance programs, violent suppression |
 | Covert intervention | Coups, assassinations, or support for abusive forces, documented by declassified records |
+| Conquest and occupation | Taking or ruling another people's territory by force or threat of force: invasion, annexation, military occupation. Record specific killings inside it as their own events and link them |
 | Protest and resistance | Organized response to any of the above (linked to the event it responds to) |
 | Covert program | A secret government program documented by declassified records, hearings or court findings (for example MKUltra, COINTELPRO) |
 | Human experimentation | Experiments on people without informed consent (for example the Tuskegee study) |

@@ -1,0 +1,3199 @@
+[
+  {
+    "kind": "positive",
+    "id": "bill-of-rights",
+    "title": "Bill of Rights",
+    "status": "review",
+    "location": {
+      "name": "Federal Hall, New York City (where Congress proposed it)",
+      "country": "United States",
+      "lat": 40.7074,
+      "lng": -74.0104,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1789-09-25",
+      "end": "1791-12-15",
+      "display": "Proposed 1789, ratified December 15, 1791"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "First Congress; ratifying states"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In 1789 the First Congress, led by James Madison, proposed amendments to the new Constitution. Ten were ratified by the states on December 15, 1791. They protect freedom of speech, religion, press and assembly, the right to a jury trial, protection from unreasonable searches, and other limits on federal power.",
+      "who_was_affected": "Over time, every person under U.S. law. At first the amendments limited only the federal government. After the 14th Amendment (1868), courts applied most of them to the states as well, mostly during the 20th century.",
+      "what_the_records_show": "The original engrossed Bill of Rights is held by the National Archives. Its text has not changed since 1791.",
+      "what_those_responsible_said": [
+        {
+          "date": "1791-12-15",
+          "speaker": "First Amendment, U.S. Constitution",
+          "quote": "Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof; or abridging the freedom of speech, or of the press; or the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Who did it protect in 1791?",
+          "positions": [
+            {
+              "view": "When ratified, the protections did not reach enslaved people, and most Native nations were outside them. States could still restrict speech and religion until the 14th Amendment was applied to them.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "How far do the rights reach today?",
+          "positions": [
+            {
+              "view": "Courts still debate their limits, for example on speech, guns and searches. The Supreme Court decides these cases one at a time.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Bill of Rights: A Transcription",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/founding-docs/bill-of-rights-transcript",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Bill of Rights: How Did It Happen?",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/founding-docs/bill-of-rights/how-did-it-happen",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "reconstruction-amendments",
+    "title": "13th, 14th and 15th Amendments",
+    "status": "review",
+    "location": {
+      "name": "U.S. Capitol, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1865-12-06",
+      "end": "1870-02-03",
+      "display": "1865 to 1870"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; ratifying states"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 4000000,
+        "high": 4000000,
+        "note": "people enslaved in 1860 (1860 census)"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After the Civil War, three amendments rebuilt the Constitution. The 13th (1865) abolished slavery. The 14th (1868) made everyone born in the U.S. a citizen and promised equal protection of the laws. The 15th (1870) barred denying the vote because of race.",
+      "who_was_affected": "About 4 million people freed from slavery, and their descendants. The 14th Amendment's citizenship and equal protection clauses later became the basis for many civil rights rulings.",
+      "what_the_records_show": "The National Archives holds the joint resolutions passed by Congress for each amendment.",
+      "what_those_responsible_said": [
+        {
+          "date": "1865-12-06",
+          "speaker": "13th Amendment, U.S. Constitution",
+          "quote": "Neither slavery nor involuntary servitude, except as a punishment for crime whereof the party shall have been duly convicted, shall exist within the United States, or any place subject to their jurisdiction.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How quickly did the promises take effect?",
+          "positions": [
+            {
+              "view": "Southern states soon used poll taxes, literacy tests and violence to block Black voters, and the Supreme Court allowed segregation in Plessy v. Ferguson (1896). Full voting protection came only with the Voting Rights Act of 1965.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "The 13th Amendment's exception for crime",
+          "positions": [
+            {
+              "view": "The amendment allows forced labor as punishment for a crime. After 1865 Southern states used this through convict leasing, and some people today argue it should be removed.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "13th Amendment to the U.S. Constitution: Abolition of Slavery (1865)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/13th-amendment",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "14th Amendment to the U.S. Constitution: Civil Rights (1868)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/14th-amendment",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "15th Amendment to the U.S. Constitution: Voting Rights (1870)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/15th-amendment",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [
+      "slavery-united-states"
+    ],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "nineteenth-amendment",
+    "title": "19th Amendment: women's right to vote",
+    "status": "review",
+    "location": {
+      "name": "Tennessee State Capitol, Nashville (the 36th and deciding state)",
+      "country": "United States",
+      "lat": 36.1658,
+      "lng": -86.7844,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1919-06-04",
+      "end": "1920-08-18",
+      "display": "Passed by Congress 1919, ratified August 18, 1920"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; ratifying states"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After more than 70 years of organizing by suffragists, Congress passed the 19th Amendment in June 1919. Tennessee became the 36th state to ratify it on August 18, 1920, and it took effect that month.",
+      "who_was_affected": "Women across the country, about half the adult population, who could not vote in most states before 1920.",
+      "what_the_records_show": "The joint resolution of Congress proposing the amendment is held by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1920-08-18",
+          "speaker": "19th Amendment, U.S. Constitution",
+          "quote": "The right of citizens of the United States to vote shall not be denied or abridged by the United States or by any State on account of sex.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Did every woman gain the vote?",
+          "positions": [
+            {
+              "view": "Many Black women in the South were still kept from voting by poll taxes, tests and intimidation, and many Native American women were not yet citizens. Most of these barriers fell only with the 1924 Indian Citizenship Act and the 1965 Voting Rights Act.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "19th Amendment to the U.S. Constitution: Women's Right to Vote (1920)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/19th-amendment",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "civil-rights-act-1964",
+    "title": "Civil Rights Act of 1964",
+    "status": "review",
+    "location": {
+      "name": "The White House, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8977,
+      "lng": -77.0365,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1964-07-02",
+      "end": "1964-07-02",
+      "display": "July 2, 1964"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Lyndon B. Johnson"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After years of protest and a 60-day Senate filibuster, Congress passed the Civil Rights Act and President Johnson signed it on July 2, 1964. It banned segregation in public places like restaurants and hotels and banned job discrimination based on race, color, religion, sex or national origin.",
+      "who_was_affected": "Black Americans living under segregation, and everyone protected from job discrimination. The ban on sex discrimination in jobs made it a landmark for women too.",
+      "what_the_records_show": "The signed act (Public Law 88-352) is held by the National Archives. It created the Equal Employment Opportunity Commission and let the federal government cut funds to segregated programs.",
+      "what_those_responsible_said": [
+        {
+          "date": "1964-07-02",
+          "speaker": "President Lyndon B. Johnson, signing address",
+          "quote": "We believe that all men are created equal. Yet many are denied equal treatment.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Did it end discrimination?",
+          "positions": [
+            {
+              "view": "It ended legal segregation, but enforcement took years of lawsuits, and gaps in jobs, housing and schools remain.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Civil Rights Act (1964)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/civil-rights-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Radio and Television Remarks Upon Signing the Civil Rights Bill, July 2, 1964",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/radio-and-television-remarks-upon-signing-the-civil-rights-bill",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "voting-rights-act-1965",
+    "title": "Voting Rights Act of 1965",
+    "status": "review",
+    "location": {
+      "name": "Edmund Pettus Bridge, Selma, Alabama",
+      "country": "United States",
+      "lat": 32.4074,
+      "lng": -87.0211,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1965-08-06",
+      "end": "1965-08-06",
+      "display": "August 6, 1965"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Lyndon B. Johnson"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Months after state troopers beat marchers on Selma's Edmund Pettus Bridge in March 1965, Congress passed the Voting Rights Act. It banned literacy tests, sent federal examiners to register voters, and made states with a history of discrimination get federal approval before changing voting rules.",
+      "who_was_affected": "Black voters in the South first of all. In Mississippi, Black voter registration rose from about 7 percent in 1964 to about 60 percent by 1968, according to the Justice Department.",
+      "what_the_records_show": "The signed act (Public Law 89-110) is held by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1965-08-06",
+          "speaker": "President Lyndon B. Johnson, signing remarks",
+          "quote": "The vote is the most powerful instrument ever devised by man for breaking down injustice and destroying the terrible walls which imprison men because they are different from other men.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How much of the act still works?",
+          "positions": [
+            {
+              "view": "In Shelby County v. Holder (2013) the Supreme Court struck down the formula deciding which states needed federal approval, ending that requirement.",
+              "source_id": "s3"
+            },
+            {
+              "view": "In Louisiana v. Callais (April 2026) the Court sharply limited how Section 2 can require districts drawn to protect minority voters. The dissent said it leaves Section 2 nearly a dead letter.",
+              "source_id": "s4"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Voting Rights Act (1965)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/voting-rights-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Remarks in the Capitol Rotunda at the Signing of the Voting Rights Act, August 6, 1965",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/remarks-the-capitol-rotunda-the-signing-the-voting-rights-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Shelby County v. Holder, 570 U.S. 529 (2013)",
+        "publisher": "Supreme Court of the United States",
+        "url": "https://www.supremecourt.gov/opinions/12pdf/12-96_6k47.pdf",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Understanding the recent Voting Rights Act case",
+        "publisher": "SCOTUSblog",
+        "url": "https://www.scotusblog.com/2026/05/understanding-the-recent-voting-rights-act-case/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "The Mississippi registration figures come from DOJ history pages; confirm a Tier 1 link."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "fair-housing-act-1968",
+    "title": "Fair Housing Act of 1968",
+    "status": "review",
+    "location": {
+      "name": "The White House, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8977,
+      "lng": -77.0365,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1968-04-11",
+      "end": "1968-04-11",
+      "display": "April 11, 1968"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Lyndon B. Johnson"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "One week after Martin Luther King Jr. was killed, President Johnson signed the Civil Rights Act of 1968. Its Title VIII, the Fair Housing Act, banned discrimination in selling, renting and financing homes based on race, religion or national origin. Sex was added in 1974, and disability and family status in 1988.",
+      "who_was_affected": "Families who had been kept out of neighborhoods by redlining, restrictive deeds and refusals to sell or rent, above all Black families.",
+      "what_the_records_show": "The law is enforced by the Department of Housing and Urban Development and the Justice Department.",
+      "what_those_responsible_said": [
+        {
+          "date": "1968-04-11",
+          "speaker": "President Lyndon B. Johnson, signing remarks",
+          "quote": "It proclaims that fair housing for all—all human beings who live in this country—is now a part of the American way of life.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Did it end housing segregation?",
+          "positions": [
+            {
+              "view": "Enforcement powers were weak until amendments in 1988, and many neighborhoods remain highly segregated. Federal agencies had themselves helped build segregation through redlining before 1968.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Fair Housing Act",
+        "publisher": "U.S. Department of Justice, Civil Rights Division",
+        "url": "https://www.justice.gov/crt/fair-housing-act-1",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "History of Fair Housing",
+        "publisher": "U.S. Department of Housing and Urban Development",
+        "url": "https://www.hud.gov/program_offices/fair_housing_equal_opp/aboutfheo/history",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Remarks Upon Signing the Civil Rights Act, April 11, 1968",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/remarks-upon-signing-the-civil-rights-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "HUD history page could not be opened automatically; check it by hand."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "freedom-of-information-act",
+    "title": "Freedom of Information Act",
+    "status": "review",
+    "location": {
+      "name": "LBJ Ranch, Stonewall, Texas (where it was signed)",
+      "country": "United States",
+      "lat": 30.2405,
+      "lng": -98.6242,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1966-07-04",
+      "end": "1966-07-04",
+      "display": "July 4, 1966"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Lyndon B. Johnson"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Pushed for a decade by Representative John Moss, the Freedom of Information Act gave anyone the right to request records from federal agencies. Agencies must release them unless one of nine exemptions applies, such as national security or personal privacy.",
+      "who_was_affected": "The public, reporters and historians. Many records cited on this site, such as declassified files on covert programs, were released through FOIA requests.",
+      "what_the_records_show": "The law is 5 U.S.C. 552. Congress strengthened it after Watergate in 1974 and again in 1996 and 2016.",
+      "what_those_responsible_said": [
+        {
+          "date": "1966-07-04",
+          "speaker": "President Lyndon B. Johnson, signing statement",
+          "quote": "This legislation springs from one of our most essential principles: a democracy works best when the people have all the information that the security of the Nation permits.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Does it work as promised?",
+          "positions": [
+            {
+              "view": "Long backlogs and wide use of exemptions mean many requests take years. Johnson himself signed it reluctantly, according to later accounts.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "What is FOIA?",
+        "publisher": "FOIA.gov, U.S. Department of Justice",
+        "url": "https://www.foia.gov/about.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Statement by the President Upon Signing the \"Freedom of Information Act\", July 4, 1966",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/statement-the-president-upon-signing-the-freedom-information-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "'Signed reluctantly' claim needs a Tier 2 source (e.g. National Security Archive) before publishing."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "americans-with-disabilities-act",
+    "title": "Americans with Disabilities Act",
+    "status": "review",
+    "location": {
+      "name": "The White House, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8977,
+      "lng": -77.0365,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1990-07-26",
+      "end": "1990-07-26",
+      "display": "July 26, 1990"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President George H. W. Bush"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After protests including the 1990 'Capitol Crawl', when disabled activists climbed the Capitol steps without their wheelchairs, Congress passed the ADA. It bans discrimination against people with disabilities in jobs, government services, public places, transport and telecommunications.",
+      "who_was_affected": "Tens of millions of Americans with disabilities. Ramps, curb cuts, accessible buses and captioning became standard.",
+      "what_the_records_show": "The law (42 U.S.C. 12101 and following) is enforced by the Justice Department and the EEOC. Congress broadened it in the ADA Amendments Act of 2008 after court rulings narrowed who was covered.",
+      "what_those_responsible_said": [
+        {
+          "date": "1990-07-26",
+          "speaker": "President George H. W. Bush, signing remarks",
+          "quote": "Let the shameful wall of exclusion finally come tumbling down.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Is it enforced well?",
+          "positions": [
+            {
+              "view": "Many buildings and websites still are not accessible, and enforcement mostly depends on individual lawsuits.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Introduction to the Americans with Disabilities Act",
+        "publisher": "ADA.gov, U.S. Department of Justice",
+        "url": "https://www.ada.gov/topics/intro-to-ada/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Remarks on Signing the Americans with Disabilities Act of 1990",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/remarks-signing-the-americans-with-disabilities-act-1990",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "homestead-act",
+    "title": "Homestead Act",
+    "status": "review",
+    "location": {
+      "name": "Homestead National Historical Park, Beatrice, Nebraska",
+      "country": "United States",
+      "lat": 40.2875,
+      "lng": -96.8236,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1862-05-20",
+      "end": "1986",
+      "display": "Signed May 20, 1862; claims ran until 1976 (1986 in Alaska)"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Abraham Lincoln"
+      }
+    ],
+    "type": {
+      "primary": "welfare-opportunity",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 4000000,
+        "high": 4000000,
+        "note": "homesteaders, per the National Park Service ('nearly four million'); about 1.6 million claims were completed"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Homestead Act offered 160 acres of public land to anyone, including women, immigrants seeking citizenship and later freed people, who lived on it and farmed it for five years. It stayed in force until 1976, and until 1986 in Alaska.",
+      "who_was_affected": "The National Park Service says nearly four million homesteaders settled land in 30 states. Many families built their first wealth this way.",
+      "what_the_records_show": "The signed act is held by the National Archives. The National Park Service reports that about 270 million acres, roughly 10 percent of U.S. land, passed to private owners through it.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Whose land was it?",
+          "positions": [
+            {
+              "view": "The land given away had been taken from Native nations, often by force or broken treaties. Homesteading drove further removal.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Who really benefited?",
+          "positions": [
+            {
+              "view": "Much homestead land ended up with speculators and railroads, and few Black families got land in practice.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Homestead Act (1862)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/homestead-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "About the Homestead Act",
+        "publisher": "National Park Service, Homestead National Historical Park",
+        "url": "https://www.nps.gov/home/learn/historyculture/abouthomesteadactlaw.htm",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Find a Tier 2 source for the speculator and Black homesteader points.",
+      "Find a Tier 1 source for the 1.6 million completed claims."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "morrill-land-grant-act",
+    "title": "Morrill Land-Grant College Act",
+    "status": "review",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1862-07-02",
+      "end": "1890-08-30",
+      "display": "1862, expanded 1890"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Abraham Lincoln"
+      }
+    ],
+    "type": {
+      "primary": "welfare-opportunity",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Morrill Act gave each loyal state federal land to sell to fund colleges teaching farming, engineering and other practical subjects. A second Morrill Act in 1890 funded colleges for Black students in states that segregated, creating many of today's historically Black land-grant universities.",
+      "who_was_affected": "Generations of students at more than 100 land-grant colleges, including Cornell, Penn State, Ohio State, Texas A&M and Tuskegee.",
+      "what_the_records_show": "The signed act is held by the National Archives.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Whose land funded the colleges?",
+          "positions": [
+            {
+              "view": "A 2020 High Country News investigation traced about 10.7 million acres of grant land to nearly 250 tribes, much of it taken through violence or treaties that paid little or nothing.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Morrill Act (1862)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/morrill-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Land-grab universities",
+        "publisher": "High Country News",
+        "url": "https://www.hcn.org/issues/52-4/indigenous-affairs-education-land-grab-universities/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "pure-food-and-drug-act",
+    "title": "Pure Food and Drug Act",
+    "status": "review",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1906-06-30",
+      "end": "1906-06-30",
+      "display": "June 30, 1906"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Theodore Roosevelt"
+      }
+    ],
+    "type": {
+      "primary": "environment-health",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After chemist Harvey Wiley's 'Poison Squad' studies and Upton Sinclair's novel The Jungle exposed unsafe food, Congress banned adulterated and mislabeled food and drugs in interstate trade. The same day it passed the Meat Inspection Act. The law led to today's Food and Drug Administration.",
+      "who_was_affected": "Every American who eats food or takes medicine.",
+      "what_the_records_show": "The FDA's official history describes the act and its enforcement.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was it strong enough?",
+          "positions": [
+            {
+              "view": "The 1906 law did not require drugs to be proven safe. After more than 100 people died from a toxic 'Elixir Sulfanilamide' in 1937, Congress passed the stronger 1938 Food, Drug and Cosmetic Act.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Part I: The 1906 Food and Drugs Act and Its Enforcement",
+        "publisher": "U.S. Food and Drug Administration",
+        "url": "https://www.fda.gov/about-fda/changes-science-law-and-regulatory-authorities/part-i-1906-food-and-drugs-act-and-its-enforcement",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "social-security-act",
+    "title": "Social Security Act",
+    "status": "review",
+    "location": {
+      "name": "Social Security Administration headquarters, Woodlawn, Maryland",
+      "country": "United States",
+      "lat": 39.3117,
+      "lng": -76.7262,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1935-08-14",
+      "end": "1935-08-14",
+      "display": "August 14, 1935"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Franklin D. Roosevelt"
+      }
+    ],
+    "type": {
+      "primary": "welfare-opportunity",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In the Great Depression, Congress created old-age pensions, unemployment insurance and aid for poor children and blind people. Monthly retirement checks began in 1940. Disability insurance was added in 1956.",
+      "who_was_affected": "Retired and disabled workers, widows and children. Today Social Security pays benefits to about one in five Americans.",
+      "what_the_records_show": "The Social Security Administration's history office publishes the full 1935 act and Roosevelt's signing statement.",
+      "what_those_responsible_said": [
+        {
+          "date": "1935-08-14",
+          "speaker": "President Franklin D. Roosevelt, signing statement",
+          "quote": "We can never insure one hundred percent of the population against one hundred percent of the hazards and vicissitudes of life, but we have tried to frame a law which will give some measure of protection to the average citizen and to his family against the loss of a job and against poverty-ridden old age.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Who was left out at first?",
+          "positions": [
+            {
+              "view": "The 1935 act left out farm and household workers, about half the workforce, and a larger share of Black workers. Historians disagree on whether that was meant to exclude Black workers or was done for administrative reasons. The SSA's own research favors the administrative reading.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "Is it secure?",
+          "positions": [
+            {
+              "view": "The program's trustees report that its trust fund will run short in the 2030s unless Congress acts.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Social Security Act of 1935",
+        "publisher": "Social Security Administration",
+        "url": "https://www.ssa.gov/history/35act.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Presidential Statement Signing the Social Security Act, August 14, 1935",
+        "publisher": "Social Security Administration",
+        "url": "https://www.ssa.gov/history/fdrstmts.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Decision to Exclude Agricultural and Domestic Workers from the 1935 Social Security Act (Larry DeWitt)",
+        "publisher": "Social Security Bulletin, Vol. 70 No. 4",
+        "url": "https://www.ssa.gov/policy/docs/ssb/v70n4/v70n4p49.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add the trustees report link for the trust fund date."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "fair-labor-standards-act",
+    "title": "Fair Labor Standards Act",
+    "status": "review",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1938-06-25",
+      "end": "1938-06-25",
+      "display": "June 25, 1938"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Franklin D. Roosevelt"
+      }
+    ],
+    "type": {
+      "primary": "welfare-opportunity",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The FLSA set the first national minimum wage (25 cents an hour), a 44-hour maximum work week that fell to 40 by 1940, overtime pay, and limits on child labor.",
+      "who_was_affected": "Workers in covered jobs. At first the law covered industries employing only about one-fifth of the labor force, according to the Labor Department, but Congress widened it many times.",
+      "what_the_records_show": "The Department of Labor's history of the act describes its passage and effects.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who was left out?",
+          "positions": [
+            {
+              "view": "Farm workers and household workers were left out at first, and farm workers still have weaker protections. The federal minimum wage has stayed at $7.25 since 2009.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Fair Labor Standards Act of 1938: Maximum Struggle for a Minimum Wage",
+        "publisher": "U.S. Department of Labor",
+        "url": "https://www.dol.gov/general/aboutdol/history/flsa1938",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Fireside Chat, June 24, 1938",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/fireside-chat-14",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Check the fireside chat URL and the 300,000 workers figure against the DOL page.",
+      "Roosevelt's June 24, 1938 fireside chat ('calamity-howling executive') is a good quote to add once the full sentence is checked."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "gi-bill",
+    "title": "GI Bill",
+    "status": "review",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1944-06-22",
+      "end": "1956-07-25",
+      "display": "Signed June 22, 1944"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Franklin D. Roosevelt"
+      }
+    ],
+    "type": {
+      "primary": "welfare-opportunity",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Servicemen's Readjustment Act paid for World War II veterans' college or job training, gave them a year of unemployment pay, and backed low-cost home loans.",
+      "who_was_affected": "Millions of World War II veterans, who used it for college, job training and home loans.",
+      "what_the_records_show": "The signed act is held by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1944-06-22",
+          "speaker": "President Franklin D. Roosevelt, signing statement",
+          "quote": "It gives emphatic notice to the men and women in our armed forces that the American people do not intend to let them down.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Did Black veterans get the same benefits?",
+          "positions": [
+            {
+              "view": "Benefits were run by local and state officials and segregated colleges, so in practice many Black veterans, especially in the South, were denied loans and places in schools. Historian Ira Katznelson called it 'affirmative action' for white Americans.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Servicemen's Readjustment Act (1944)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/servicemens-readjustment-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "History and Timeline: Education and Training",
+        "publisher": "U.S. Department of Veterans Affairs",
+        "url": "https://www.benefits.va.gov/gibill/history.asp",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "When Affirmative Action Was White (Ira Katznelson)",
+        "publisher": "W. W. Norton, 2005",
+        "url": "https://wwnorton.com/books/When-Affirmative-Action-Was-White/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add the VA figure for veterans who used education benefits (commonly 7.8 million) once a live VA page is found."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "medicare-and-medicaid",
+    "title": "Medicare and Medicaid",
+    "status": "review",
+    "location": {
+      "name": "Harry S. Truman Library, Independence, Missouri (where it was signed)",
+      "country": "United States",
+      "lat": 39.1033,
+      "lng": -94.4224,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1965-07-30",
+      "end": "1965-07-30",
+      "display": "July 30, 1965"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Lyndon B. Johnson"
+      }
+    ],
+    "type": {
+      "primary": "welfare-opportunity",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "President Johnson signed the Social Security Amendments of 1965 at Harry Truman's library, honoring Truman's push for health insurance. Medicare gave health insurance to Americans 65 and over. Medicaid helped states cover poor families.",
+      "who_was_affected": "Older Americans, about half of whom had no health insurance before 1965, and low-income families and disabled people.",
+      "what_the_records_show": "The signed act is held by the National Archives. Hospitals had to desegregate to receive Medicare money, which helped end segregated hospitals.",
+      "what_those_responsible_said": [
+        {
+          "date": "1965-07-30",
+          "speaker": "President Lyndon B. Johnson, signing remarks",
+          "quote": "No longer will older Americans be denied the healing miracle of modern medicine.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Cost and coverage",
+          "positions": [
+            {
+              "view": "Rising costs are a constant debate, and Medicaid coverage still differs a great deal from state to state.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Medicare and Medicaid Act (1965)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/medicare-and-medicaid-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Remarks With President Truman at the Signing in Independence of the Medicare Bill",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/remarks-with-president-truman-the-signing-independence-the-medicare-bill",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "'About half had no insurance' and hospital desegregation need a cited source."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "nuremberg-trials",
+    "title": "Nuremberg trials",
+    "status": "review",
+    "location": {
+      "name": "Palace of Justice, Nuremberg",
+      "country": "Germany",
+      "lat": 49.4554,
+      "lng": 11.048,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1945-11-20",
+      "end": "1949-04-13",
+      "display": "1945 to 1949"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. government with the United Kingdom, France and the Soviet Union; U.S. military tribunals"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After World War II, the United States pushed for trials instead of summary executions of Nazi leaders. The International Military Tribunal tried 22 top leaders in 1945 and 1946, with U.S. Justice Robert Jackson as chief prosecutor. U.S. military tribunals then held 12 more trials of doctors, judges, industrialists and SS officers.",
+      "who_was_affected": "Victims of the Holocaust and Nazi war crimes, whose suffering was documented in court. The trials established that leaders can be held personally responsible for crimes against humanity, which later shaped the UN tribunals and the International Criminal Court.",
+      "what_the_records_show": "The tribunal's charter, judgment and trial records are public. Of the 22 tried in the main trial, 12 were sentenced to death and 3 were acquitted.",
+      "what_those_responsible_said": [
+        {
+          "date": "1945-11-21",
+          "speaker": "Robert H. Jackson, U.S. chief prosecutor, opening statement",
+          "quote": "That four great nations, flushed with victory and stung with injury stay the hand of vengeance and voluntarily submit their captive enemies to the judgment of the law is one of the most significant tributes that Power has ever paid to Reason.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was it victors' justice?",
+          "positions": [
+            {
+              "view": "Critics said the Allies judged only the losing side. The Soviet Union sat as judge despite its own crimes, and Allied acts such as the bombing of cities were never tried.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The Nuremberg Trials",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/the-nuremberg-trials",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Charter of the International Military Tribunal",
+        "publisher": "Avalon Project, Yale Law School",
+        "url": "https://avalon.law.yale.edu/imt/imtconst.asp",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Opening Statement before the International Military Tribunal",
+        "publisher": "Robert H. Jackson Center",
+        "url": "https://www.roberthjackson.org/speech-and-writing/opening-statement-before-the-international-military-tribunal/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [
+      "holocaust"
+    ],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "'holocaust' id exists only on the genocides branch (PR #1)."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "universal-declaration-of-human-rights",
+    "title": "Universal Declaration of Human Rights",
+    "status": "review",
+    "location": {
+      "name": "Palais de Chaillot, Paris (where it was adopted)",
+      "country": "France",
+      "lat": 48.8625,
+      "lng": 2.2883,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1948-12-10",
+      "end": "1948-12-10",
+      "display": "December 10, 1948"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. delegation to the UN, led by Eleanor Roosevelt"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Eleanor Roosevelt, appointed to the UN by President Truman, chaired the commission that drafted the Universal Declaration of Human Rights. The UN General Assembly adopted it on December 10, 1948, with 48 votes for, none against and 8 abstentions.",
+      "who_was_affected": "People everywhere. It is the base of most later human rights treaties and is quoted in many national constitutions.",
+      "what_the_records_show": "The UN publishes the text and the drafting history.",
+      "what_those_responsible_said": [
+        {
+          "date": "1948-12-09",
+          "speaker": "Eleanor Roosevelt, address to the UN General Assembly",
+          "quote": "This Universal Declaration of Human Rights may well become the international Magna Carta for all men everywhere.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Did the U.S. live up to it?",
+          "positions": [
+            {
+              "view": "At the time the U.S. still had legal segregation, and U.S. leaders insisted the declaration not be binding. The U.S. has not ratified several later human rights treaties.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Universal Declaration of Human Rights",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "History of the Declaration",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/en/about-us/udhr/history-of-the-declaration",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Universal Declaration of Human Rights",
+        "publisher": "Eleanor Roosevelt Papers Project, George Washington University",
+        "url": "https://erpapers.columbian.gwu.edu/universal-declaration-human-rights",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "marshall-plan",
+    "title": "Marshall Plan",
+    "status": "review",
+    "location": {
+      "name": "Hôtel de Talleyrand, Paris (Marshall Plan European headquarters)",
+      "country": "France",
+      "lat": 48.8667,
+      "lng": 2.3217,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1948-04-03",
+      "end": "1952-06-30",
+      "display": "1948 to 1952"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Harry Truman; Secretary of State George C. Marshall"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Proposed by Secretary of State George Marshall in a June 1947 speech, the European Recovery Program gave Western Europe about $13.3 billion, according to the National Archives, to rebuild after World War II.",
+      "who_was_affected": "People across Western Europe facing hunger, cold and ruined cities after the war. The State Department's historian credits the plan with a resurgence of European industry.",
+      "what_the_records_show": "The signed Economic Cooperation Act of 1948 is held by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1947-06-05",
+          "speaker": "George C. Marshall, Harvard commencement speech",
+          "quote": "Our policy is directed not against any country or doctrine but against hunger, poverty, desperation and chaos.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Aid or strategy?",
+          "positions": [
+            {
+              "view": "The plan also aimed to stop communism spreading and to build markets for U.S. goods. The Soviet Union stayed out and kept its Eastern European satellites out. Economists debate how much of Europe's recovery came from the aid itself.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Marshall Plan (1948)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/marshall-plan",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Marshall Plan, 1948",
+        "publisher": "Office of the Historian, U.S. Department of State",
+        "url": "https://history.state.gov/milestones/1945-1952/marshall-plan",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Marshall Plan Speech",
+        "publisher": "George C. Marshall Foundation",
+        "url": "https://www.marshallfoundation.org/the-marshall-plan/speech/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Number of countries (usually 16 at the start, later 18 with West Germany and Trieste) needs a Tier 1 source before adding."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "berlin-airlift",
+    "title": "Berlin Airlift",
+    "status": "review",
+    "location": {
+      "name": "Tempelhof Airport, Berlin",
+      "country": "Germany",
+      "lat": 52.473,
+      "lng": 13.4039,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1948-06-26",
+      "end": "1949-09-30",
+      "display": "June 1948 to September 1949"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Air Force with the British Royal Air Force; President Harry Truman"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 2000000,
+        "high": 2500000,
+        "note": "people in West Berlin"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "When the Soviet Union blocked all roads and rails into West Berlin in June 1948, the U.S. and Britain flew in food, coal and medicine for 15 months. The Soviets lifted the blockade in May 1949.",
+      "who_was_affected": "The people of West Berlin, about 2 million of the city's roughly 2.5 million residents. At the peak, a plane landed at Tempelhof every 45 seconds, according to the State Department.",
+      "what_the_records_show": "The Office of the Historian and the Truman Library hold the government records.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "The cost",
+          "positions": [
+            {
+              "view": "About 100 people died in crashes and accidents during the airlift, most of them American and British airmen.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Berlin Airlift, 1948–1949",
+        "publisher": "Office of the Historian, U.S. Department of State",
+        "url": "https://history.state.gov/milestones/1945-1952/berlin-airlift",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Berlin Airlift",
+        "publisher": "Harry S. Truman Library and Museum",
+        "url": "https://www.trumanlibrary.gov/education/presidential-inquiries/berlin-airlift",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Confirm the death toll (often given as 101) from a Tier 1 source.",
+      "Add a Tier 1 source for total cargo (often given as about 2.3 million tons)."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "food-for-peace",
+    "title": "Food for Peace",
+    "status": "review",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1954-07-10",
+      "end": "2026",
+      "display": "Since July 10, 1954"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; USAID (until 2025); USDA (from 2026)"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Agricultural Trade Development and Assistance Act of 1954 (Public Law 480), renamed Food for Peace under President Kennedy, sends U.S. food to countries facing famine and hunger. For decades it was the largest food aid program in the world.",
+      "who_was_affected": "People facing famine, war and hunger in dozens of countries over 70 years. In recent years the program spent about $2 billion a year, according to the Congressional Research Service.",
+      "what_the_records_show": "The program's authority is Title II of the Food for Peace Act (7 U.S.C. 1691 and following).",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Aid or farm subsidy?",
+          "positions": [
+            {
+              "view": "Critics say the rule that food be bought from U.S. farms and shipped on U.S. ships makes aid slower and costlier than buying food near the crisis.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "What happens now?",
+          "positions": [
+            {
+              "view": "USAID was closed on July 1, 2025, and in February 2026 the Agriculture Department took over the program. Congress gave it $1.2 billion for 2026, but the administration's 2027 budget asks for nothing.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "U.S. International Food Assistance: A Primer (IF13162), June 2026",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-06-25_IF13162_c1545572a5a4879fdbbeb6f7f54acaf12b68d396.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "After USAID, Food for Peace enters a new and uncertain chapter",
+        "publisher": "Devex",
+        "url": "https://www.devex.com/news/after-usaid-food-for-peace-enters-a-new-and-uncertain-chapter-111720",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Ongoing program: recheck its status each year."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "peace-corps",
+    "title": "Peace Corps",
+    "status": "review",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1961-03-01",
+      "end": "2026",
+      "display": "Since March 1, 1961"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "President John F. Kennedy; Congress (Peace Corps Act, 1961)"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 245000,
+        "high": 245000,
+        "note": "volunteers since 1961 (CRS)"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "President Kennedy created the Peace Corps by executive order on March 1, 1961, and Congress made it permanent that September. Volunteers live in communities abroad for two years, working in teaching, health, farming and other fields.",
+      "who_was_affected": "More than 245,000 Americans have served in 144 countries, according to the Congressional Research Service, along with the communities they served.",
+      "what_the_records_show": "The Peace Corps Act (Public Law 87-293) states its purpose.",
+      "what_those_responsible_said": [
+        {
+          "date": "1961-09-22",
+          "speaker": "Peace Corps Act, Section 2",
+          "quote": "to promote world peace and friendship through a Peace Corps",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Shrinking program",
+          "positions": [
+            {
+              "view": "Volunteer numbers fell to about 3,300 in 2025, less than half the 2011 peak, and Congress cut its budget to $410.5 million for 2026.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Peace Corps (IF12873), July 2026",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.everycrsreport.com/files/2026-07-15_IF12873_0600e5197aeee52052036b107502515b71000aef.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "History",
+        "publisher": "Peace Corps",
+        "url": "https://www.peacecorps.gov/about/history/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Ongoing program: recheck status yearly. Check the Section 2 quote against the act text."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "smallpox-eradication",
+    "title": "Smallpox eradication",
+    "status": "review",
+    "location": {
+      "name": "Merca, Somalia (last natural case, 1977)",
+      "country": "Somalia",
+      "lat": 1.7159,
+      "lng": 44.7717,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1966-01-01",
+      "end": "1980-05-08",
+      "display": "1966 to 1980"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. Centers for Disease Control (CDC) and USAID, with the World Health Organization and many countries"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In 1965 the U.S. committed to help eradicate smallpox, and the CDC sent staff and vaccine to West and Central Africa from 1966. American doctor D. A. Henderson led the WHO's global campaign. The last natural case was in Somalia in 1977, and the World Health Assembly declared smallpox eradicated in 1980.",
+      "who_was_affected": "Everyone born since. About 3 in 10 people who caught smallpox died, according to the CDC, and survivors were often scarred or blinded.",
+      "what_the_records_show": "The CDC and WHO publish the program's history.",
+      "what_those_responsible_said": [
+        {
+          "date": "1980-05-08",
+          "speaker": "World Health Assembly resolution",
+          "quote": "the world and all its peoples have won freedom from smallpox",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Whose achievement?",
+          "positions": [
+            {
+              "view": "It was a global effort. The Soviet Union first proposed eradication in 1958 and gave most of the vaccine, and health workers in endemic countries did most of the work.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "History of Smallpox",
+        "publisher": "U.S. Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/smallpox/about/history.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Smallpox",
+        "publisher": "World Health Organization",
+        "url": "https://www.who.int/health-topics/smallpox",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Shared achievement. Find Tier 1 or 2 sources for the 1965 U.S. commitment, the 1966 CDC West and Central Africa program, and D. A. Henderson's role (CDC pages do not state them)."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "pepfar",
+    "title": "PEPFAR: the President's Emergency Plan for AIDS Relief",
+    "status": "review",
+    "location": {
+      "name": "Kampala, Uganda (marker for sub-Saharan Africa)",
+      "country": "Uganda",
+      "lat": 0.3476,
+      "lng": 32.5825,
+      "precision": "region"
+    },
+    "date": {
+      "start": "2003-05-27",
+      "end": "2026",
+      "display": "Since 2003"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "President George W. Bush; Congress; Department of State"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 26000000,
+        "high": 26000000,
+        "note": "lives saved (State Department estimate)"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Announced by President Bush in 2003, PEPFAR is the largest program by any country to fight a single disease. It pays for HIV testing, drugs and prevention, mostly in Africa.",
+      "who_was_affected": "The State Department credits PEPFAR with saving 26 million lives and allowing 7.8 million babies to be born free of HIV.",
+      "what_the_records_show": "Congress has funded it every year since 2003, $4.8 billion in 2026.",
+      "what_those_responsible_said": [
+        {
+          "date": "2003-01-28",
+          "speaker": "President George W. Bush, State of the Union",
+          "quote": "Seldom has history offered a greater opportunity to do so much for so many.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Early rules",
+          "positions": [
+            {
+              "view": "Early on, a third of prevention money had to go to abstinence-until-marriage programs, which public health researchers criticized.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Its future",
+          "positions": [
+            {
+              "view": "In 2025 the administration froze and then cut foreign aid, and PEPFAR's authorization expired in March 2025. Congress kept funding near earlier levels, but fewer people are starting treatment.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The U.S. President's Emergency Plan for AIDS Relief (PEPFAR)",
+        "publisher": "KFF",
+        "url": "https://www.kff.org/global-health-policy/fact-sheet/the-u-s-presidents-emergency-plan-for-aids-relief-pepfar/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Trump Administration's Foreign Aid Review: Status of PEPFAR (updated Aug. 2026)",
+        "publisher": "KFF",
+        "url": "https://www.kff.org/global-health-policy/fact-sheet/the-trump-administrations-foreign-aid-review-status-of-pepfar/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Address Before a Joint Session of the Congress on the State of the Union, January 28, 2003",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/address-before-joint-session-the-congress-the-state-the-union-23",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add a State Department (Tier 1) link for the 26 million figure. Ongoing program: recheck yearly.",
+      "Check the SOTU 2003 URL."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "yellowstone-national-park",
+    "title": "Yellowstone, the first national park",
+    "status": "review",
+    "location": {
+      "name": "Yellowstone National Park, Wyoming",
+      "country": "United States",
+      "lat": 44.428,
+      "lng": -110.5885,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1872-03-01",
+      "end": "1872-03-01",
+      "display": "March 1, 1872"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Ulysses S. Grant"
+      }
+    ],
+    "type": {
+      "primary": "environment-health",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Congress set aside more than 2 million acres of Yellowstone as the world's first national park, protected from sale and settlement. The idea spread to more than 400 U.S. park sites and to countries around the world.",
+      "who_was_affected": "Visitors from everywhere, and the wildlife and land it protects. The National Park System now covers more than 85 million acres.",
+      "what_the_records_show": "The signed act is held by the National Archives.",
+      "what_those_responsible_said": [
+        {
+          "date": "1872-03-01",
+          "speaker": "Yellowstone National Park Protection Act",
+          "quote": "as a public park or pleasuring-ground for the benefit and enjoyment of the people",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Whose land was it?",
+          "positions": [
+            {
+              "view": "At least 27 tribes have ties to Yellowstone. Native people who lived, hunted and gathered there were pushed out, and the park's early story left them out.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Act Establishing Yellowstone National Park (1872)",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/milestone-documents/act-establishing-yellowstone-national-park",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Associated Tribes",
+        "publisher": "National Park Service, Yellowstone",
+        "url": "https://www.nps.gov/yell/learn/historyculture/associatedtribes.htm",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": []
+  },
+  {
+    "kind": "positive",
+    "id": "clean-air-act",
+    "title": "Clean Air Act",
+    "status": "review",
+    "location": {
+      "name": "Los Angeles, California (marker for smog-era cities)",
+      "country": "United States",
+      "lat": 34.0522,
+      "lng": -118.2437,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1970-12-31",
+      "end": "1990-11-15",
+      "display": "1970, strengthened 1977 and 1990"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Richard Nixon; Environmental Protection Agency"
+      }
+    ],
+    "type": {
+      "primary": "environment-health",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Clean Air Act of 1970 let the new Environmental Protection Agency set national limits on air pollution and on car exhaust. Amendments in 1990 targeted acid rain, toxic air pollution and ozone-destroying chemicals.",
+      "who_was_affected": "Everyone who breathes.",
+      "what_the_records_show": "EPA's own study projected that the 1990 amendments would prevent over 230,000 early deaths in 2020, far more than their cost.",
+      "what_those_responsible_said": [
+        {
+          "date": "1970-01-22",
+          "speaker": "President Richard Nixon, State of the Union",
+          "quote": "Clean air, clean water, open spaces—these should once again be the birthright of every American.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Costs and limits",
+          "positions": [
+            {
+              "view": "Industry groups argue the rules cost jobs and money. Poorer and minority neighborhoods still breathe dirtier air, and the Supreme Court has limited some EPA powers, for example on power plant carbon (West Virginia v. EPA, 2022).",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Evolution of the Clean Air Act",
+        "publisher": "U.S. Environmental Protection Agency",
+        "url": "https://www.epa.gov/clean-air-act-overview/evolution-clean-air-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Benefits and Costs of the Clean Air Act 1990-2020, the Second Prospective Study",
+        "publisher": "U.S. Environmental Protection Agency",
+        "url": "https://www.epa.gov/clean-air-act-overview/benefits-and-costs-clean-air-act-1990-2020-second-prospective-study",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Annual Message to the Congress on the State of the Union, January 22, 1970",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/annual-message-the-congress-the-state-the-union-2",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Dropped the 78 percent emissions claim until EPA's 'Our Nation's Air' page is checked."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "clean-water-act",
+    "title": "Clean Water Act",
+    "status": "review",
+    "location": {
+      "name": "Cuyahoga River, Cleveland, Ohio (burned in 1969)",
+      "country": "United States",
+      "lat": 41.4993,
+      "lng": -81.6944,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1972-10-18",
+      "end": "1972-10-18",
+      "display": "October 18, 1972"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress (over President Nixon's veto); Environmental Protection Agency"
+      }
+    ],
+    "type": {
+      "primary": "environment-health",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After rivers like Ohio's Cuyahoga caught fire, Congress passed the Clean Water Act over President Nixon's veto, which he cast because of its cost. It required permits for dumping pollution into waterways and funded sewage treatment plants across the country.",
+      "who_was_affected": "People who drink, fish and swim in U.S. waters. Studies have found that the share of rivers safe for fishing rose sharply after 1972.",
+      "what_the_records_show": "EPA publishes the law and its history.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How far does it reach?",
+          "positions": [
+            {
+              "view": "In Sackett v. EPA (2023) the Supreme Court ruled that many wetlands are not covered, which narrowed the law's reach.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Unfinished work",
+          "positions": [
+            {
+              "view": "Runoff from farms, which the law barely regulates, still pollutes many waters.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Summary of the Clean Water Act",
+        "publisher": "U.S. Environmental Protection Agency",
+        "url": "https://www.epa.gov/laws-regulations/summary-clean-water-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Sackett v. Environmental Protection Agency, 598 U.S. 651 (2023)",
+        "publisher": "Supreme Court of the United States",
+        "url": "https://www.supremecourt.gov/opinions/22pdf/21-454_4g15.pdf",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "'Share of rivers safe for fishing' needs a Tier 2 study (Keiser and Shapiro 2019)."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "endangered-species-act",
+    "title": "Endangered Species Act",
+    "status": "review",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1973-12-28",
+      "end": "1973-12-28",
+      "display": "December 28, 1973"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Richard Nixon; U.S. Fish and Wildlife Service"
+      }
+    ],
+    "type": {
+      "primary": "environment-health",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Passed nearly unanimously, the Endangered Species Act protects threatened plants and animals and the places they live. Federal agencies may not take actions that would push a listed species toward extinction.",
+      "who_was_affected": "Wildlife such as the bald eagle, gray wolf, grizzly bear and American alligator, which recovered under its protection, and the people who value them.",
+      "what_the_records_show": "The Fish and Wildlife Service publishes the act and the list of protected species.",
+      "what_those_responsible_said": [
+        {
+          "date": "1973-12-28",
+          "speaker": "President Richard Nixon, signing statement",
+          "quote": "Nothing is more priceless and more worthy of preservation than the rich array of animal life with which our country has been blessed.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Does it work, and at what cost?",
+          "positions": [
+            {
+              "view": "Supporters note that 99 percent of listed species have avoided extinction. Critics point out that few have recovered enough to come off the list, and landowners and some industries say the rules are too costly.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Endangered Species Act",
+        "publisher": "U.S. Fish and Wildlife Service",
+        "url": "https://www.fws.gov/law/endangered-species-act",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Statement on Signing the Endangered Species Act of 1973",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/statement-signing-the-endangered-species-act-1973",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "The 99 percent claim needs a Tier 1 or 2 source."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "montreal-protocol",
+    "title": "Montreal Protocol: saving the ozone layer",
+    "status": "review",
+    "location": {
+      "name": "Montreal, Canada (where it was signed)",
+      "country": "Canada",
+      "lat": 45.5019,
+      "lng": -73.5674,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1987-09-16",
+      "end": "1987-09-16",
+      "display": "Signed September 16, 1987; U.S. ratified 1988"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. government (President Ronald Reagan; Senate ratification 1988); NASA and NOAA scientists"
+      }
+    ],
+    "type": {
+      "primary": "environment-health",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After scientists found that CFC chemicals were thinning the ozone layer and NASA confirmed the Antarctic ozone hole, the U.S. helped lead talks on a treaty to phase out CFCs. The Senate ratified it 83 to 0 in 1988. It is the only UN treaty ratified by every country.",
+      "who_was_affected": "Everyone on Earth. The ozone layer blocks ultraviolet light that causes skin cancer and cataracts.",
+      "what_the_records_show": "The 2022 UN scientific assessment, co-led by NOAA, found the ozone layer is on track to return to 1980 levels around 2066 over Antarctica, 2045 over the Arctic and 2040 over the rest of the world.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was it all U.S. leadership?",
+          "positions": [
+            {
+              "view": "Scientists from many countries, and the UN Environment Programme, drove the treaty. U.S. companies like DuPont first resisted and then backed a phase-out once substitutes existed.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Montreal Protocol on Substances that Deplete the Ozone Layer",
+        "publisher": "UN Environment Programme, Ozone Secretariat",
+        "url": "https://ozone.unep.org/treaties/montreal-protocol",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Scientific Assessment of Ozone Depletion: 2022",
+        "publisher": "NOAA Chemical Sciences Laboratory / WMO / UNEP",
+        "url": "https://csl.noaa.gov/assessments/ozone/2022/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Ozone layer recovery is on track, helping avoid global warming by 0.5°C (January 9, 2023)",
+        "publisher": "World Meteorological Organization",
+        "url": "https://wmo.int/news/media-centre/ozone-layer-recovery-track-helping-avoid-global-warming-05degc",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Senate vote 83-0 needs a Tier 1 link (congress.gov treaty record).",
+      "Universal ratification (197 parties) needs a link to the Ozone Secretariat's ratification status page."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "civil-liberties-act-1988",
+    "title": "Civil Liberties Act of 1988: apology to Japanese Americans",
+    "status": "review",
+    "location": {
+      "name": "Manzanar National Historic Site, California",
+      "country": "United States",
+      "lat": 36.7286,
+      "lng": -118.1546,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1988-08-10",
+      "end": "1999-02-05",
+      "display": "Signed August 10, 1988; payments 1990 to 1999"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Ronald Reagan; Department of Justice Office of Redress Administration"
+      }
+    ],
+    "type": {
+      "primary": "redress-apology",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 82219,
+        "high": 82219,
+        "note": "people who received $20,000 (DOJ)"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After a federal commission concluded in 1983 that the wartime incarceration of Japanese Americans was caused by 'race prejudice, war hysteria and a failure of political leadership', Congress passed the Civil Liberties Act. It apologized on behalf of the nation and paid $20,000 to each surviving person who had been incarcerated.",
+      "who_was_affected": "The Justice Department paid 82,219 people, more than $1.6 billion in all, by the time the program closed in 1999. Many of those incarcerated had already died.",
+      "what_the_records_show": "The commission's report, Personal Justice Denied, and the redress office's records are public.",
+      "what_those_responsible_said": [
+        {
+          "date": "1988-08-10",
+          "speaker": "President Ronald Reagan, signing remarks",
+          "quote": "What is most important in this bill has less to do with property than with honor. For here we admit a wrong; here we reaffirm our commitment as a nation to equal justice under the law.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was it enough, and who was left out?",
+          "positions": [
+            {
+              "view": "Payments were far less than the property and income lost. Japanese Latin Americans taken to U.S. camps from Peru and other countries got only $5,000, after a lawsuit.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Personal Justice Denied: Report of the Commission on Wartime Relocation and Internment of Civilians",
+        "publisher": "U.S. National Archives",
+        "url": "https://www.archives.gov/research/japanese-americans/justice-denied",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Redress program press release, February 1999",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/archive/opa/pr/1999/February/059cr.htm",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Remarks on Signing the Bill Providing Restitution for the Wartime Internment of Japanese-American Civilians",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/remarks-signing-the-bill-providing-restitution-for-the-wartime-internment-japanese-american",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [
+      "japanese-american-incarceration"
+    ],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "The commission's 'race prejudice, war hysteria and a failure of political leadership' wording is from Personal Justice Denied; link the report text itself, not the landing page."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "tuskegee-settlement-and-apology",
+    "title": "Tuskegee: settlement and presidential apology",
+    "status": "review",
+    "location": {
+      "name": "Tuskegee, Alabama",
+      "country": "United States",
+      "lat": 32.4237,
+      "lng": -85.691,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1974-12-01",
+      "end": "1997-05-16",
+      "display": "1974 settlement; 1997 apology"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "U.S. government; President Bill Clinton"
+      }
+    ],
+    "type": {
+      "primary": "redress-apology",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "After the Tuskegee syphilis study was exposed in 1972, the men's lawsuit led to a $10 million settlement in 1974 and lifelong free health care for survivors and later their families. In 1974 Congress also passed the National Research Act, which created today's rules requiring informed consent. On May 16, 1997, President Clinton apologized at the White House to the surviving men.",
+      "who_was_affected": "The study's 600 men, their wives and children, and everyone who takes part in medical research today, protected by consent rules that grew out of the scandal.",
+      "what_the_records_show": "The CDC's history page and the White House transcript of the apology are public.",
+      "what_those_responsible_said": [
+        {
+          "date": "1997-05-16",
+          "speaker": "President Bill Clinton, apology",
+          "quote": "The United States government did something that was wrong—deeply, profoundly, morally wrong.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Too little, too late?",
+          "positions": [
+            {
+              "view": "The apology came 25 years after the study ended and when only eight men were still alive. Researchers have linked the scandal to lasting distrust of medicine among Black Americans.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The U.S. Public Health Service Untreated Syphilis Study at Tuskegee",
+        "publisher": "U.S. Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/tuskegee/about/index.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Remarks by the President in Apology for Study Done in Tuskegee, May 16, 1997",
+        "publisher": "The White House (Clinton archive)",
+        "url": "https://clintonwhitehouse4.archives.gov/textonly/New/Remarks/Fri/19970516-898.html",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [
+      "tuskegee-syphilis-study"
+    ],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "'tuskegee-syphilis-study' exists only on the covert branch."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "radiation-exposure-compensation-act",
+    "title": "Radiation Exposure Compensation Act",
+    "status": "review",
+    "location": {
+      "name": "St. George, Utah (downwind of the Nevada Test Site)",
+      "country": "United States",
+      "lat": 37.0965,
+      "lng": -113.5684,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1990-10-15",
+      "end": "2027-12-31",
+      "display": "1990; expanded 2000; reauthorized and expanded July 2025"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President George H. W. Bush; Department of Justice"
+      }
+    ],
+    "type": {
+      "primary": "redress-apology",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "RECA pays people who got certain cancers and other illnesses after exposure to U.S. nuclear weapons work: 'downwinders' near the Nevada Test Site, people at the tests, and uranium miners, many of them Navajo. The law expired in 2024. In July 2025 Congress revived and widened it, adding more places and people exposed to Manhattan Project waste. Claims can be filed until December 31, 2027.",
+      "who_was_affected": "Families in Nevada, Utah, Arizona and now more states, and uranium workers. Payments are up to $100,000.",
+      "what_the_records_show": "The Justice Department runs the program and publishes eligibility rules and awards.",
+      "what_those_responsible_said": [
+        {
+          "date": "1990-10-15",
+          "speaker": "Radiation Exposure Compensation Act, Section 2",
+          "quote": "The Congress apologizes on behalf of the Nation to the individuals described in subsection (a) and their families for the hardships they have endured.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Who is still left out?",
+          "positions": [
+            {
+              "view": "For decades people downwind of the 1945 Trinity test in New Mexico were left out. Advocates say proving illness and residence is still hard for many families.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Radiation Exposure Compensation Program",
+        "publisher": "U.S. Department of Justice, Civil Division",
+        "url": "https://www.justice.gov/civil/common/reca",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Applications now open for the reauthorized and expanded RECA",
+        "publisher": "Office of Rep. Eli Crane",
+        "url": "https://crane.house.gov/2025/08/22/applications-now-open-for-the-reauthorized-and-expanded-radiation-exposure-compensation-act-reca",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Check whether the 2025 expansion covers Trinity downwinders; fix the disputes text accordingly.",
+      "Replace the congressional press release with a Tier 2 source.",
+      "Check the Section 2 quote against the statute (42 U.S.C. 2210 note)."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "nagpra",
+    "title": "Native American Graves Protection and Repatriation Act",
+    "status": "review",
+    "location": {
+      "name": "Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1990-11-16",
+      "end": "1990-11-16",
+      "display": "November 16, 1990"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President George H. W. Bush; National Park Service"
+      }
+    ],
+    "type": {
+      "primary": "redress-apology",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "NAGPRA requires federal agencies and museums that get federal money to return Native American human remains, burial objects and sacred items to tribes, and protects Native graves on federal land. New rules in 2024 required museums to get tribes' consent before displaying or studying them.",
+      "who_was_affected": "Native nations seeking the return of ancestors taken from graves, battlefields and massacre sites over more than a century.",
+      "what_the_records_show": "The National Park Service runs the program and publishes inventories and repatriation notices.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Is it working?",
+          "positions": [
+            {
+              "view": "More than 30 years on, universities and museums still held the remains of tens of thousands of Native people, according to reporting by ProPublica.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Native American Graves Protection and Repatriation Act",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/subjects/nagpra/index.htm",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "Add the ProPublica Repatriation Project as a Tier 2 source with its current numbers."
+    ]
+  },
+  {
+    "kind": "positive",
+    "id": "hawaii-apology-resolution",
+    "title": "Apology Resolution to Native Hawaiians",
+    "status": "review",
+    "location": {
+      "name": "ʻIolani Palace, Honolulu",
+      "country": "United States",
+      "lat": 21.3069,
+      "lng": -157.8583,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1993-11-23",
+      "end": "1993-11-23",
+      "display": "November 23, 1993"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Congress; President Bill Clinton"
+      }
+    ],
+    "type": {
+      "primary": "redress-apology",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On the 100th anniversary of the 1893 overthrow of the Kingdom of Hawaiʻi, Congress passed a resolution apologizing for the role of U.S. officials and Marines in it. President Clinton signed it as Public Law 103-150.",
+      "who_was_affected": "Native Hawaiians. The resolution states that they never directly gave up their claims to sovereignty over their lands.",
+      "what_the_records_show": "The text of Public Law 103-150 is on congress.gov.",
+      "what_those_responsible_said": [
+        {
+          "date": "1993-11-23",
+          "speaker": "Public Law 103-150",
+          "quote": "apologizes to Native Hawaiians on behalf of the people of the United States for the overthrow of the Kingdom of Hawaii on January 17, 1893",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Words or action?",
+          "positions": [
+            {
+              "view": "In Hawaii v. Office of Hawaiian Affairs (2009) the Supreme Court ruled that the resolution creates no legal rights and returns no land.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "S.J.Res.19 - A joint resolution to acknowledge the 100th anniversary of the January 17, 1893 overthrow of the Kingdom of Hawaii",
+        "publisher": "Congress.gov",
+        "url": "https://www.congress.gov/bill/103rd-congress/senate-joint-resolution/19",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Hawaii v. Office of Hawaiian Affairs, 556 U.S. 163 (2009)",
+        "publisher": "Supreme Court of the United States",
+        "url": "https://www.supremecourt.gov/opinions/08pdf/07-1372.pdf",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: not yet opened"
+      }
+    ],
+    "responds_to": [
+      "overthrow-of-hawaii"
+    ],
+    "related": [],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created"
+      }
+    ],
+    "review_notes": [
+      "'overthrow-of-hawaii' exists only on the massacres/conquests branch.",
+      "congress.gov page read showed only the introduced summary; confirm Public Law 103-150 and signing date on the enrolled text."
+    ]
+  }
+]
