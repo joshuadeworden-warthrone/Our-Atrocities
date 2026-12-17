@@ -791,7 +791,7 @@
     "kind": "positive",
     "id": "homestead-act",
     "title": "Homestead Act",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Homestead National Historical Park, Beatrice, Nebraska",
       "country": "United States",
@@ -819,15 +819,15 @@
       "affected": {
         "low": 4000000,
         "high": 4000000,
-        "note": "homesteaders, per the National Park Service ('nearly four million'); about 1.6 million claims were completed"
+        "note": "homesteaders, per the National Park Service ('nearly four million')"
       },
       "notes": ""
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Homestead Act offered 160 acres of public land to anyone, including women, immigrants seeking citizenship and later freed people, who lived on it and farmed it for five years. It stayed in force until 1976, and until 1986 in Alaska.",
-      "who_was_affected": "The National Park Service says nearly four million homesteaders settled land in 30 states. Many families built their first wealth this way.",
+      "what_happened": "Passed on May 20, 1862, the Homestead Act offered 160 acres of public land to adult citizens, people who had declared their intention to become citizens, and heads of families who lived on and improved it for five years. Homesteaders included immigrants, landless farmers, single women and formerly enslaved people. It remained in effect until 1976, and until 1986 in Alaska.",
+      "who_was_affected": "The National Park Service says nearly four million homesteaders settled land across 30 states over 123 years.",
       "what_the_records_show": "The signed act is held by the National Archives. The National Park Service reports that about 270 million acres, roughly 10 percent of U.S. land, passed to private owners through it.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -835,7 +835,7 @@
           "question": "Whose land was it?",
           "positions": [
             {
-              "view": "The land given away had been taken from Native nations, often by force or broken treaties. Homesteading drove further removal.",
+              "view": "The Park Service links the act to the 1830 Indian Removal Act and notes that to American Indians, the land was home.",
               "source_id": "s2"
             }
           ]
@@ -844,8 +844,8 @@
           "question": "Who really benefited?",
           "positions": [
             {
-              "view": "Much homestead land ended up with speculators and railroads, and few Black families got land in practice.",
-              "source_id": "s2"
+              "view": "Of about 500 million acres dispersed from 1862 to 1904, only 80 million went to homesteaders; most went to speculators, cattle owners, miners, loggers and railroads, the National Archives says.",
+              "source_id": "s1"
             }
           ]
         }
@@ -860,7 +860,7 @@
         "url": "https://www.archives.gov/milestone-documents/homestead-act",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -870,7 +870,7 @@
         "url": "https://www.nps.gov/home/learn/historyculture/abouthomesteadactlaw.htm",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -880,12 +880,17 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources. Fixed: eligibility per the act; speculators point now sourced to the Archives (80 of 500 million acres to homesteaders); Native-land view reworded to what NPS says; cut 1.6 million claims and 'family wealth'."
       }
     ],
-    "review_notes": [
-      "Find a Tier 2 source for the speculator and Black homesteader points.",
-      "Find a Tier 1 source for the 1.6 million completed claims."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the 1.6 million completed claims, homesteading as a source of family wealth, and how few Black families got land in practice (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
@@ -2813,7 +2818,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/remarks-signing-the-bill-providing-restitution-for-the-wartime-internment-japanese-american",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "could not be opened from here 2026-12-17"
+        "link_status": "could not be opened from here 2026-12-17 (three tries)"
       }
     ],
     "responds_to": [
@@ -4379,7 +4384,7 @@
     "kind": "positive",
     "id": "limited-test-ban-treaty",
     "title": "Limited Nuclear Test Ban Treaty",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Moscow (where it was signed)",
       "country": "Russia",
@@ -4410,7 +4415,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Amid fears about radioactive fallout, the United States, the Soviet Union and Britain agreed to stop testing nuclear weapons in the atmosphere, in space and under water. The Senate ratified it on September 24, 1963.",
+      "what_happened": "Amid public fear of radioactive fallout, the United States, the Soviet Union and Britain signed a treaty on August 5, 1963 banning nuclear tests in the atmosphere, in outer space and under water. The Senate ratified it on September 24, 1963.",
       "who_was_affected": "People everywhere exposed to fallout from above-ground tests.",
       "what_the_records_show": "The treaty is held by the National Archives, which notes the public fear of 'cumulative contamination of the environment and of resultant genetic damage'.",
       "what_those_responsible_said": [],
@@ -4419,7 +4424,7 @@
           "question": "What it did not stop",
           "positions": [
             {
-              "view": "Underground testing continued for decades, and France and China kept testing in the atmosphere. The U.S. stopped all nuclear testing in 1992 but has not ratified the 1996 Comprehensive Test Ban Treaty.",
+              "view": "The treaty did not ban underground tests, unless they sent radioactive debris beyond a country's borders.",
               "source_id": "s1"
             }
           ]
@@ -4435,7 +4440,7 @@
         "url": "https://www.archives.gov/milestone-documents/test-ban-treaty",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [
@@ -4447,17 +4452,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives page; dates, scope and quote confirmed. Cut uncited France/China, 1992 moratorium and CTBT points."
       }
     ],
-    "review_notes": [
-      "Add a Tier 1 source for the 1992 moratorium and CTBT status."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source continued French and Chinese atmospheric testing, the 1992 U.S. testing moratorium and U.S. non-ratification of the 1996 CTBT (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "twenty-fourth-amendment",
     "title": "24th Amendment: end of the poll tax",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
       "country": "United States",
@@ -4488,8 +4499,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The 24th Amendment banned poll taxes in federal elections. Southern states had used these fees to keep Black and poor white citizens from voting.",
-      "who_was_affected": "Poor voters, above all Black voters in the five states that still had poll taxes in 1964.",
+      "what_happened": "Passed by Congress on August 27, 1962 and ratified January 23, 1964, the 24th Amendment barred denying the vote in federal elections for failure to pay any poll tax or other tax.",
+      "who_was_affected": "Voters who had been kept from voting by poll taxes.",
       "what_the_records_show": "The text and ratification dates are published by the National Archives.",
       "what_those_responsible_said": [
         {
@@ -4499,17 +4510,7 @@
           "source_id": "s1"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "State elections",
-          "positions": [
-            {
-              "view": "The amendment covered only federal elections. Poll taxes in state elections were struck down by the Supreme Court in Harper v. Virginia Board of Elections (1966).",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -4520,7 +4521,7 @@
         "url": "https://www.archives.gov/founding-docs/amendments-11-27",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -4530,17 +4531,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives amendments page; dates and text confirmed. Cut uncited five-states and Harper claims."
       }
     ],
-    "review_notes": [
-      "Add Harper v. Virginia (1966) as a Tier 1 source; confirm 'five states'."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the use of poll taxes against Black and poor white voters, the five states with poll taxes in 1964, and Harper v. Virginia Board of Elections (1966) on state poll taxes (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "head-start",
     "title": "Head Start",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -4575,21 +4582,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Head Start began in the summer of 1965 as an eight-week program and grew into a year-round preschool program for children from low-income families, with health checks, meals and help for parents.",
+      "what_happened": "Head Start began in the summers of 1965 and 1966 as an eight-week program of the Office of Economic Opportunity, and grew into a comprehensive program meeting the social, health, nutritional and psychological needs of preschool children from low-income families, with full-day and full-year services added from 1998.",
       "who_was_affected": "More than 40 million children since 1965, according to the program.",
       "what_the_records_show": "The Office of Head Start publishes the program's history.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Do the gains last?",
-          "positions": [
-            {
-              "view": "A federal study found that early learning gains largely faded by third grade, but other studies found long-term benefits in schooling, health and earnings.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -4600,7 +4597,7 @@
         "url": "https://headstart.gov/about-us/article/head-start-history",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -4610,17 +4607,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the Head Start history; 1965 start and 40 million children confirmed. Cut the uncited 'do the gains last' dispute."
       }
     ],
-    "review_notes": [
-      "Add the Head Start Impact Study and a long-term study (e.g. Deming 2009) as Tier 2 sources."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the Head Start Impact Study (gains fading by third grade) and a long-term study such as Deming 2009 (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "loving-v-virginia",
     "title": "Loving v. Virginia",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Caroline County Courthouse, Bowling Green, Virginia",
       "country": "United States",
@@ -4651,28 +4654,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Mildred and Richard Loving, a Black and Native woman and a white man, were convicted in Virginia in 1959 for marrying each other. The Supreme Court ruled unanimously that laws banning interracial marriage violated the 14th Amendment.",
+      "what_happened": "Mildred Jeter, a Black woman, and Richard Loving, a white man, pleaded guilty in Virginia on January 6, 1959 to violating its ban on interracial marriage; the judge suspended their sentence on condition that they leave the state and not return together for 25 years. On June 12, 1967, the Supreme Court ruled that such laws violate the 14th Amendment.",
       "who_was_affected": "Interracial couples in Virginia and the 15 other states that still banned their marriages in 1967.",
       "what_the_records_show": "The decision is published in the U.S. Reports.",
       "what_those_responsible_said": [
         {
           "date": "1967-06-12",
-          "speaker": "Chief Justice Earl Warren, for the Court",
+          "speaker": "Chief Justice Earl Warren, opinion of the Court",
           "quote": "Under our Constitution, the freedom to marry, or not marry, a person of another race resides with the individual and cannot be infringed by the State.",
           "source_id": "s1"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Why so late?",
-          "positions": [
-            {
-              "view": "The Court had avoided the question for years. The Lovings were forced to leave Virginia for nearly a decade before the ruling.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -4683,7 +4676,7 @@
         "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep388/usrep388001/usrep388001.pdf",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -4693,15 +4686,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the U.S. Reports PDF; quote, 1959 plea, 25-year exile condition and 16 states confirmed. Cut uncited Native identity, 'unanimous' wording and 'why so late' dispute."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "additions": [
+      "Source Mildred Loving's Native ancestry, the vote count (unanimous; Stewart concurred in the judgment) and the Court's earlier avoidance of the question (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "twenty-sixth-amendment",
     "title": "26th Amendment: voting at 18",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
       "country": "United States",
@@ -4732,8 +4733,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "During the Vietnam War, when 18-year-olds could be drafted but not vote in most states, Congress lowered the voting age to 18. The states ratified it in about 100 days, faster than any other amendment.",
-      "who_was_affected": "About 11 million young Americans aged 18 to 20.",
+      "what_happened": "Passed by Congress on March 23, 1971 and ratified July 1, 1971, the 26th Amendment set the voting age at 18 for all elections.",
+      "who_was_affected": "Young Americans aged 18 to 20.",
       "what_the_records_show": "The text and dates are published by the National Archives.",
       "what_those_responsible_said": [
         {
@@ -4743,17 +4744,7 @@
           "source_id": "s1"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Do young people use it?",
-          "positions": [
-            {
-              "view": "Turnout among the youngest voters has long been lower than among older voters, though it rose in recent elections.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -4764,7 +4755,7 @@
         "url": "https://www.archives.gov/founding-docs/amendments-11-27",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -4774,17 +4765,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the National Archives amendments page; dates and text confirmed. Cut uncited draft context, 11 million, ratification speed and turnout."
       }
     ],
-    "review_notes": [
-      "The '11 million' and 'fastest ratification' points need a Tier 1/2 source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the Vietnam-era draft argument, the 11 million new voters, the fastest-ever ratification and youth turnout (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "title-ix",
     "title": "Title IX",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
       "country": "United States",
@@ -4815,9 +4812,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Title IX of the Education Amendments of 1972 bans sex discrimination in any school or education program that gets federal money. It opened admissions, scholarships and sports to women and girls.",
-      "who_was_affected": "Women and girls in schools and colleges. Girls' participation in high school sports rose many times over in the decades after.",
-      "what_the_records_show": "The law is 20 U.S.C. 1681 and is enforced by the Education and Justice Departments.",
+      "what_happened": "Title IX of the Education Amendments of 1972 (Public Law 92-318, enacted June 23, 1972) bans sex discrimination in any education program or activity that receives federal financial assistance.",
+      "who_was_affected": "Women and girls in schools and colleges.",
+      "what_the_records_show": "The law is 20 U.S.C. 1681-1688; each federal agency that gives aid must issue rules to carry it out.",
       "what_those_responsible_said": [
         {
           "date": "1972-06-23",
@@ -4826,17 +4823,7 @@
           "source_id": "s1"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Current debates",
-          "positions": [
-            {
-              "view": "How Title IX applies to sexual harassment cases and to transgender students has changed with each administration and is still being fought in court.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -4847,7 +4834,7 @@
         "url": "https://www.justice.gov/crt/title-ix-education-amendments-1972",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -4857,17 +4844,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the DOJ page; text, citation and date confirmed. Cut uncited sports, enforcement and current-debate claims."
       }
     ],
-    "review_notes": [
-      "Add a Tier 1 sports participation figure (e.g. NFHS / Dept. of Education)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the opening of admissions, scholarships and sports, the rise in girls' sports participation, and current harassment and transgender-student debates (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "lead-gasoline-phaseout",
     "title": "Getting lead out of gasoline",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -4898,21 +4891,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 1973 EPA ordered a step-by-step phase-out of lead in gasoline, which was poisoning the air. Leaded gas was banned for cars and trucks from January 1, 1996.",
-      "who_was_affected": "Everyone, and children most of all, since lead damages the developing brain. Lead levels in Americans' blood fell sharply as leaded gas disappeared.",
+      "what_happened": "On November 28, 1973, EPA required a phase-out of lead in all grades of gasoline, issuing its first reduction standards that year. Effective January 1, 1996, the Clean Air Act banned the sale of leaded fuel for use in on-road vehicles.",
+      "who_was_affected": "Everyone, and children most of all: fetuses and children are especially susceptible to low doses of lead, often suffering central nervous system damage. EPA said in 1996 that blood lead levels in children were down 70 percent.",
       "what_the_records_show": "EPA's history office keeps the original 1973 and 1996 announcements.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Why so slow, and is it finished?",
-          "positions": [
-            {
-              "view": "The lead and oil industries fought the rules for years. Lead is still allowed in fuel for small piston-engine planes, which EPA found in 2023 endangers public health.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -4923,7 +4906,7 @@
         "url": "https://epa.gov/history/epa-history-lead",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -4933,7 +4916,7 @@
         "url": "https://www.epa.gov/archive/epa/aboutepa/epa-takes-final-step-phaseout-leaded-gasoline.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -4943,17 +4926,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both EPA pages. Added EPA's 70 percent blood-lead drop and the 1973 date; cut uncited industry-opposition and aviation-fuel claims."
       }
     ],
-    "review_notes": [
-      "Add CDC NHANES blood lead data and EPA's 2023 avgas endangerment finding as sources."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source industry opposition and EPA's 2023 endangerment finding on leaded aviation fuel (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "nunn-lugar-threat-reduction",
     "title": "Nunn-Lugar: dismantling Soviet nuclear weapons",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Kyiv, Ukraine (marker for former Soviet states)",
       "country": "Ukraine",
@@ -4984,30 +4973,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "When the Soviet Union broke up in 1991, thousands of nuclear weapons were left in new, unstable countries. The Nunn-Lugar Cooperative Threat Reduction program paid to secure and dismantle them.",
-      "who_was_affected": "People everywhere, through less risk of nuclear theft or war. With program funding, Kazakhstan (1995), Ukraine (1996) and Belarus (1996) gave up all nuclear weapons.",
+      "what_happened": "After the Soviet Union broke up, the Nunn-Lugar Cooperative Threat Reduction program paid to secure and dismantle nuclear weapons in former Soviet states.",
+      "who_was_affected": "People everywhere, through less risk of nuclear theft or war. Kazakhstan became a non-nuclear weapons state in April 1995, Ukraine in June 1996 and Belarus in November 1996.",
       "what_the_records_show": "The Defense Threat Reduction Agency says the program has deactivated more than 7,500 nuclear warheads.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Did it make Ukraine safer?",
-          "positions": [
-            {
-              "view": "Ukraine gave up its weapons in return for security assurances in the 1994 Budapest Memorandum, which Russia broke in 2014 and 2022. Some now argue disarmament left Ukraine exposed.",
-              "source_id": "s1"
-            }
-          ]
-        },
-        {
-          "question": "Program's end in Russia",
-          "positions": [
-            {
-              "view": "Russia ended most cooperation in 2012.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -5018,7 +4988,7 @@
         "url": "https://www.dtra.mil/Missions/Partnering/Cooperative-Threat-Reduction-Program/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -5028,17 +4998,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened the DTRA page; 7,500 warheads and denuclearization dates confirmed. Cut uncited Budapest Memorandum and 2012 points."
       }
     ],
-    "review_notes": [
-      "Budapest Memorandum and 2012 Russia points need their own sources."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source the 1991 start, the 1994 Budapest Memorandum and Russia's violations, and Russia ending most cooperation in 2012 (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "gps-opened-to-civilians",
     "title": "GPS made free and accurate for everyone",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Schriever Space Force Base, Colorado (GPS master control station)",
       "country": "United States",
@@ -5069,21 +5045,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "GPS was built by the U.S. military. After Soviet fighters shot down Korean Air Lines Flight 007 in 1983 when it strayed off course, President Reagan pledged that GPS would be open to civilian use. In 2000 President Clinton ended 'Selective Availability', the deliberate blurring of civilian signals, so anyone could get accurate location free of charge.",
-      "who_was_affected": "Billions of people who use GPS for navigation, farming, shipping, rescue and phone maps, as well as the timing that banks and phone networks rely on.",
-      "what_the_records_show": "GPS.gov documents the end of Selective Availability on May 1 to 2, 2000.",
+      "what_happened": "At the direction of President Bill Clinton, the U.S. turned off 'Selective Availability', the deliberate degrading of civilian GPS signals, just after midnight at the end of May 1, 2000. Clinton said civilian users would realize a dramatic improvement in GPS accuracy.",
+      "who_was_affected": "People who use GPS, for example in air, road, marine and rail navigation and emergency response.",
+      "what_the_records_show": "GPS.gov, now run with the U.S. Space Force, documents the end of Selective Availability.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Risks",
-          "positions": [
-            {
-              "view": "The world relies heavily on one system run by the U.S. military, and GPS signals are easy to jam or fake, which has grown common in war zones.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -5094,7 +5060,7 @@
         "url": "https://gps.gov/selective-availability",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -5104,7 +5070,7 @@
         "url": "https://www.presidency.ucsb.edu/documents/statement-the-decision-stop-degrading-global-positioning-system-signals",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -5114,17 +5080,23 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened GPS.gov and Clinton's statement. Cut uncited KAL 007/Reagan pledge, 'billions of users' and jamming claims."
       }
     ],
-    "review_notes": [
-      "The 1983 Reagan pledge after KAL 007 needs a Tier 1 or 2 source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Source Reagan's 1983 pledge after the KAL 007 shootdown, the military origin and free civilian use, and jamming/spoofing risks (cut)."
+    ],
+    "verified_on": "2026-12-17"
   },
   {
     "kind": "positive",
     "id": "chemical-weapons-destroyed",
     "title": "U.S. destroys its chemical weapons stockpile",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Blue Grass Army Depot, Richmond, Kentucky",
       "country": "United States",
@@ -5155,8 +5127,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Under the Chemical Weapons Convention, which it ratified in 1997, the United States destroyed its entire declared stockpile of chemical weapons, nearly 30,000 metric tons, among the largest in the world. The last weapon was destroyed at Blue Grass, Kentucky, on July 7, 2023.",
-      "who_was_affected": "Communities near the storage sites and people worldwide. The international watchdog OPCW confirmed that with the U.S. finished, every declared stockpile in the world was destroyed.",
+      "what_happened": "Under the Chemical Weapons Convention, which it ratified in 1997, the United States destroyed its declared stockpile of nearly 30,000 metric tons of chemical weapons. The last munition was destroyed at the Blue Grass Chemical Agent-Destruction Pilot Plant in Kentucky on July 7, 2023.",
+      "who_was_affected": "People worldwide. The OPCW confirmed that with the U.S. finished, the stockpiles declared by all member states were verified as destroyed.",
       "what_the_records_show": "The Organisation for the Prohibition of Chemical Weapons verified the destruction.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -5180,7 +5152,7 @@
         "url": "https://opcw.org/node/19325",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -5190,7 +5162,7 @@
         "url": "https://armscontrol.org/act/2023-09/news/us-completes-landmark-cwc-destruction",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "responds_to": [],
@@ -5200,8 +5172,13 @@
       {
         "date": "2026-12-17",
         "change": "Created"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: opened both sources; all claims confirmed (U.S. tonnage and ratification year from Arms Control Association). Trimmed 'communities near storage sites' and 'among the largest'."
       }
     ],
-    "review_notes": []
+    "review_notes": [],
+    "verified_on": "2026-12-17"
   }
 ]
