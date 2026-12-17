@@ -10678,7 +10678,7 @@
   },
   {
     "id": "nine-eleven-inside-job",
-    "title": "9/11 \"inside job\" and controlled demolition claims",
+    "title": "9/11: \"inside job\" and controlled demolition claims",
     "status": "review",
     "location": {
       "name": "World Trade Center, New York City",
@@ -10695,7 +10695,7 @@
     "responsible": [
       {
         "party": "United States",
-        "unit": "Accused by the theory: U.S. government; not supported"
+        "unit": "Accused by the theory: U.S. government (some versions also accuse Israel); not supported"
       }
     ],
     "type": {
@@ -10714,17 +10714,21 @@
     "evidence_strength": "disproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "On September 11, 2001, 19 al-Qaeda hijackers flew planes into the World Trade Center towers and the Pentagon; a fourth plane crashed in Pennsylvania. Nearly 3,000 people died. The '9/11 Truth' movement claims the U.S. government planned or allowed the attacks, and that the towers and the nearby 47-story Building 7 were brought down by planted explosives.",
-      "who_was_affected": "The nearly 3,000 people killed and their families, who are sometimes the targets of these claims.",
-      "what_the_records_show": "The 9/11 Commission (2004) traced the plot to al-Qaeda and documented failures by U.S. agencies to share warnings, but found no evidence the government planned or knowingly allowed the attacks. The National Institute of Standards and Technology found the towers fell after jet impacts removed fireproofing and fires weakened the steel (2005), and that Building 7 fell from fire-driven failure of a key column (2008). NIST found no evidence of explosives.",
+      "what_happened": "On September 11, 2001, 19 al-Qaeda hijackers took over four passenger jets. Two hit the World Trade Center's Twin Towers, one hit the Pentagon, and one crashed in a Pennsylvania field after passengers fought back. 2,977 people were killed. Within hours a third tower, the 47-story World Trade Center 7, which no plane hit, burned and collapsed at 5:20 p.m. The '9/11 Truth' movement argues the U.S. government planned the attacks or knowingly let them happen, and that the towers and WTC 7 were brought down by explosives. Some versions blame Israel. This entry sets out each major claim in its strongest form and the evidence on it. The parts of 9/11 that are genuinely documented or still unresolved, including the intelligence failures and questions about Saudi officials, are in a separate entry, so they are not mixed up with the claims that investigations refuted.",
+      "who_was_affected": "The 2,977 people killed and their families, the thousands of first responders and residents sickened by toxic dust, and Muslim and Arab Americans who faced hate crimes afterward. Families of victims have also been harassed by people who say the attacks were faked.",
+      "what_the_records_show": "The 9/11 Commission (2004) traced the plot to al-Qaeda, from planning by Khalid Sheikh Mohammed to the hijackers' flight training and money transfers, and found no evidence that the U.S. government planned or knowingly allowed the attacks. The National Institute of Standards and Technology (NIST) spent years modelling the collapses: the Twin Towers fell after the jet impacts stripped fireproofing and fires weakened the steel (2005), and WTC 7 fell after fires burning uncontrolled for seven hours caused a key column to fail (2008). NIST found no evidence of explosives or thermite. The Securities and Exchange Commission reviewed more than 9.5 million trades and found no one traded on advance knowledge.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
-          "question": "Did U.S. agencies have warnings they failed to act on?",
+          "question": "Was WTC 7's collapse explained correctly?",
           "positions": [
             {
-              "view": "Yes. The 9/11 Commission documented missed warnings and poor information-sharing. This is a finding of failure, not of a plot.",
-              "source_id": "s1"
+              "view": "NIST concluded fire caused a progressive collapse starting at Column 79, the first known fire-induced collapse of a tall building, and admitted a 2.25-second stage of free fall.",
+              "source_id": "s2"
+            },
+            {
+              "view": "A 2020 University of Alaska Fairbanks study funded by Architects & Engineers for 9/11 Truth, a group that argues for demolition, concluded fire could not have caused the collapse. NIST has not changed its findings.",
+              "source_id": "s5"
             }
           ]
         }
@@ -10744,6 +10748,16 @@
       {
         "id": "s2",
         "tier": 1,
+        "title": "Questions and Answers about the NIST WTC 7 Investigation",
+        "publisher": "National Institute of Standards and Technology",
+        "url": "https://www.nist.gov/world-trade-center-investigation/study-faqs/wtc-7-investigation",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
         "title": "Final Reports from the NIST Investigation of the World Trade Center Disaster",
         "publisher": "National Institute of Standards and Technology",
         "url": "https://www.nist.gov/el/final-reports-nist-world-trade-center-disaster-investigation",
@@ -10752,17 +10766,58 @@
         "link_status": "found via search 2026-12-16; not yet opened in full"
       },
       {
-        "id": "s3",
+        "id": "s4",
         "tier": 1,
-        "title": "Final Report on the Collapse of World Trade Center Building 7 (NCSTAR 1A, 2008)",
-        "publisher": "National Institute of Standards and Technology",
-        "url": "https://nvlpubs.nist.gov/nistpubs/legacy/ncstar/ncstar1a.pdf",
+        "title": "Statement Concerning SEC Terrorist Attack Trading Investigation (July 22, 2004)",
+        "publisher": "U.S. Securities and Exchange Commission",
+        "url": "https://www.sec.gov/news/press/2004-98.htm",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "A Structural Reevaluation of the Collapse of World Trade Center 7 (2020)",
+        "publisher": "University of Alaska Fairbanks, Institute of Northern Engineering",
+        "url": "https://ine.uaf.edu/wtc7",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Were Israelis Detained on Sept. 11 Spies? (ABC News 20/20, 2002)",
+        "publisher": "ABC News",
+        "url": "https://abcnews.com/amp/2020/story?id=123885",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "FBI Probe Defuses Israeli Spying Rumors (March 2002)",
+        "publisher": "The Forward",
+        "url": "https://forward.com/news/325701/fbi-probe-defuses-israeli-spying-rumors/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s8",
+        "tier": 3,
+        "title": "Put paid (fact check on 9/11 put options)",
+        "publisher": "Snopes",
+        "url": "https://www.snopes.com/fact-check/put-paid",
         "archived_url": "",
         "checked": "2026-12-16",
         "link_status": "found via search 2026-12-16; not yet opened in full"
       }
     ],
     "related": [
+      "nine-eleven-unresolved-questions",
       "operation-northwoods"
     ],
     "last_checked": "2026-12-16",
@@ -10773,34 +10828,181 @@
       }
     ],
     "theory": {
-      "claim": "The U.S. government planned the 9/11 attacks and destroyed the towers with explosives.",
+      "claim": "The U.S. government planned 9/11 and destroyed the towers with explosives.",
       "what_is_supported": [
         {
-          "text": "U.S. agencies had warnings and failed to share or act on them.",
-          "sources_for": [
-            "s1"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "That the government planned or allowed the attacks.",
+          "text": "U.S. agencies had warnings and failed to act on them; see the separate entry on the unresolved questions.",
           "sources_for": [
             "s1"
           ]
         },
         {
-          "text": "That explosives brought down the towers or Building 7.",
+          "text": "WTC 7 fell at free-fall speed for about 2.25 seconds, which NIST confirmed and explains by buckling.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Five Israelis were arrested on 9/11 after celebrating while filming the burning towers.",
+          "sources_for": [
+            "s6"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "That the government planned or knowingly allowed the attacks.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "That explosives or thermite brought down the towers or WTC 7.",
           "sources_for": [
             "s2",
             "s3"
           ]
+        },
+        {
+          "text": "That anyone traded stocks on advance knowledge.",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "That the five Israelis knew about the attacks in advance; the FBI found no one in the U.S. with foreknowledge.",
+          "sources_for": [
+            "s6"
+          ]
         }
       ]
     },
+    "timeline": [
+      {
+        "date": "2001-09-11",
+        "event": "8:46 a.m. North Tower hit; 9:03 South Tower hit; 9:37 Pentagon hit; 10:03 Flight 93 crashes; 9:59 and 10:28 the towers collapse; 5:20 p.m. WTC 7 collapses.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2001-09-11",
+        "event": "Police arrest five Israeli moving-company workers in New Jersey after a witness reports them filming and celebrating.",
+        "source_id": "s6"
+      },
+      {
+        "date": "2001-11",
+        "event": "The five Israelis are deported for visa violations after 71 days in custody.",
+        "source_id": "s6"
+      },
+      {
+        "date": "2004-07-22",
+        "event": "9/11 Commission report; SEC finds no trading on advance knowledge.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2005-10",
+        "event": "NIST final report on the Twin Towers.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2008-11",
+        "event": "NIST final report on WTC 7.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2020-03",
+        "event": "University of Alaska Fairbanks WTC 7 study, funded by a pro-demolition group, disputes NIST.",
+        "source_id": "s5"
+      }
+    ],
+    "questions_to_consider": [
+      "Which parts of the 9/11 story are proven failures, and which are claims of a plot? Why does that difference matter?",
+      "WTC 7 really did fall at free-fall speed for 2.25 seconds. What would you need to know to decide what that means?",
+      "Why might some theories about 9/11 shift the blame from the hijackers to Jews or Israel? Who benefits from that?"
+    ],
     "review_notes": [
-      "Confirm 2,977 against the 9/11 Commission or 9/11 Memorial count.",
+      "Evidence label kept 'disproven' for the core demolition and planning claims (Dec 17 2026); the unresolved parts were split into nine-eleven-unresolved-questions.",
+      "Add the Harrit et al. (2009) nano-thermite paper and the journal editor's resignation with sources before publishing that claim's detail.",
+      "Dancing Israelis: review the FBI case files released through FOIA (FBI Vault / archive copies) before publishing; the entry currently relies on ABC News (2002) and The Forward (2002).",
+      "Replace s8 (Tier 3) with the 9/11 Commission's put-options footnote (Chapter 5, note 130).",
+      "Larry Silverstein 'pull it' and BBC early-report claims need sources (Silverstein's 2005 statement; BBC editors' 2007 blog).",
       "Archive every source link on web.archive.org before publishing."
+    ],
+    "claims": [
+      {
+        "claim": "Building 7 was not hit by a plane, yet it fell straight down at free-fall speed. Only a controlled demolition does that.",
+        "believers_say": "Steel skyscrapers had never collapsed from fire, and WTC 7 dropped symmetrically into its own footprint, including a period of pure free fall.",
+        "evidence": "WTC 7 burned uncontrolled for about seven hours after debris from the North Tower damaged it and cut off the sprinklers' water supply. NIST found that heat expansion pushed a floor beam off its seat at Column 79, setting off a chain of floor failures, and the building's interior collapsed before the outer shell. NIST confirmed that the north face fell at free-fall speed for about 2.25 seconds, explaining that the outer columns had already buckled and gave almost no resistance. It calls this the first known tall building brought down mainly by fire. A 2020 study funded by a pro-demolition group disagrees.",
+        "verdict": "Not supported",
+        "sources_for": [
+          "s2",
+          "s5"
+        ]
+      },
+      {
+        "claim": "Thermite was found in the dust and molten metal in the rubble proves it.",
+        "believers_say": "Researchers found red-grey chips of 'nano-thermite' in WTC dust, and witnesses saw molten metal in the debris for weeks.",
+        "evidence": "NIST says it would have taken at least 100 pounds of thermite per column, placed and wired without anyone noticing, and that the chemical elements found also occur in normal building materials such as paint. Glowing molten material in the debris pile is expected from fires burning for weeks in a pile of aluminum, glass and other materials insulated by rubble; it does not by itself point to thermite.",
+        "verdict": "Not supported",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "People heard explosions.",
+        "believers_say": "Firefighters and witnesses described bangs and explosions before and during the collapses.",
+        "evidence": "In large fires, transformers, fuel tanks, pressurized pipes and collapsing floors make loud bangs. NIST found no blast sounds on video of WTC 7's collapse; a charge big enough to cut one key column would have been at least 130 to 140 decibels half a mile away, and every camera would have recorded it.",
+        "verdict": "Explained",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "Insiders bet on the airlines' stock falling (the 'put options').",
+        "believers_say": "Unusual trading in put options on United and American Airlines before 9/11 shows someone knew.",
+        "evidence": "The Securities and Exchange Commission, with the FBI, reviewed more than 9.5 million trades. The 9/11 Commission found the unusual United Airlines trades were placed by a single U.S. investor with no al-Qaeda link, as part of a strategy that also bought American Airlines stock, and other unusual trades also had innocent explanations.",
+        "verdict": "Not supported",
+        "sources_for": [
+          "s4",
+          "s8"
+        ]
+      },
+      {
+        "claim": "The government knew it was coming and let it happen.",
+        "believers_say": "President Bush got a briefing titled 'Bin Ladin Determined to Strike in US' a month earlier.",
+        "evidence": "The August 6, 2001 President's Daily Brief was real and warned of attacks, but gave no date, target or method. The CIA had tracked two future hijackers and failed to tell the FBI they were in the U.S. The 9/11 Commission called these failures of imagination and information-sharing, not a decision to allow the attacks. These real failures are covered in the separate entry on unresolved questions.",
+        "verdict": "Partly true, overstated",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The 'dancing Israelis' had advance knowledge.",
+        "believers_say": "Five Israelis were seen filming the burning towers from New Jersey and celebrating. They worked for a moving company whose owner fled to Israel, and some say they were Mossad agents.",
+        "evidence": "This event is real. On the morning of 9/11 a witness saw men on a white van's roof in New Jersey filming the towers and appearing to celebrate, and reported the license plate. Police stopped the van that afternoon and arrested five Israeli men, aged 22 to 27, who worked for Urban Moving Systems in Weehawken. The FBI searched the company; its owner left the country before he could be re-interviewed. The men were held for 71 days and some took multiple lie-detector tests. They were deported for visa violations. The FBI said its investigation had not identified anyone in the U.S. with advance knowledge of 9/11, and in March 2002 found 'no credence' to wider Israeli spying rumors. The Forward reported that U.S. officials concluded two of the men were Israeli intelligence operatives, which Israel denied. Celebrating, and even possible spying, is not evidence of foreknowledge of the attacks.",
+        "verdict": "Partly true, overstated",
+        "sources_for": [
+          "s6",
+          "s7"
+        ]
+      },
+      {
+        "claim": "No plane hit the Pentagon; it was a missile.",
+        "believers_say": "The hole was too small for a Boeing 757, and there was little visible wreckage.",
+        "evidence": "Dozens of witnesses saw the plane, it knocked down light poles on approach, and investigators recovered aircraft parts, the flight recorders and the remains of passengers and crew, identified by DNA. The wings and tail broke apart on impact with the reinforced wall rather than punching a plane-shaped hole.",
+        "verdict": "False",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The U.S. military was told to stand down.",
+        "believers_say": "With all America's air defenses, four planes should not have been able to fly for so long.",
+        "evidence": "In 2001 NORAD had only 14 fighters on alert across the continental U.S., positioned to face threats from outside the country. The 9/11 Commission found the hijackers turned off transponders and that the FAA and military communicated slowly and confusingly. It found failures, not a stand-down order.",
+        "verdict": "Not supported",
+        "sources_for": [
+          "s1"
+        ]
+      }
     ]
   },
   {
@@ -14996,5 +15198,240 @@
       }
     ],
     "review_notes": "Non-state/de facto authority: Taliban are the de facto government, so evidence standard 1.2 is met. Taliban quote needed from a direct source."
+  },
+  {
+    "id": "nine-eleven-unresolved-questions",
+    "title": "9/11: what is documented and what is still unresolved",
+    "status": "review",
+    "location": {
+      "name": "San Diego, California (where two hijackers were helped to settle in 2000)",
+      "country": "United States; Saudi Arabia",
+      "lat": 32.7157,
+      "lng": -117.1611,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2000",
+      "end": "",
+      "display": "2000 to today"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "CIA and FBI (documented intelligence failures)"
+      },
+      {
+        "party": "Saudi Arabia",
+        "unit": "Alleged: Saudi officials who helped two hijackers in 2000; government role not established and denied by Saudi Arabia"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Not every question about 9/11 is a conspiracy theory. Some failures are fully documented, and one major question is still being argued in court: whether Saudi government officials helped two of the hijackers. In January 2000 Nawaf al-Hazmi and Khalid al-Mihdhar, two future hijackers, arrived in Los Angeles. Omar al-Bayoumi, a Saudi national paid through a Saudi aviation contractor, met them, helped them find an apartment in San Diego, co-signed their lease and helped them open a bank account. Fahad al-Thumairy, an accredited Saudi diplomat and imam at the King Fahd Mosque in Los Angeles, also had contact with them. Whether these men acted on the Saudi government's behalf is the unresolved question.",
+      "who_was_affected": "The 2,977 people killed and their families, about 10,000 of whom are suing Saudi Arabia in federal court.",
+      "what_the_records_show": "Documented: the CIA knew by early 2000 that al-Hazmi and al-Mihdhar had attended an al-Qaeda meeting and that al-Mihdhar had a U.S. visa, but did not tell the FBI or put them on a watch list until August 2001. An FBI agent's July 2001 'Phoenix memo' warning about extremists at flight schools went unheeded, and the August 6, 2001 President's Daily Brief warned 'Bin Ladin Determined to Strike in US.' Unresolved: the 2002 congressional inquiry's classified '28 pages,' released in July 2016, described Saudi officials' contacts with the hijackers but said many leads were unconfirmed. The 9/11 Commission found 'no evidence that the Saudi government as an institution or senior Saudi officials individually funded' al-Qaeda. A 2016 FBI memo declassified in September 2021, from the FBI's 'Operation Encore,' described 'significant logistic support' for the two hijackers and said a redacted person was tasked by Thumairy to help them. On August 28, 2025, federal judge George Daniels refused to dismiss the families' lawsuit, finding a reasonable inference that Bayoumi and Thumairy acted within the scope of their Saudi government jobs in helping the hijackers. That ruling only lets the case proceed; nothing has been proven at trial.",
+      "what_those_responsible_said": [
+        {
+          "date": "2021-09",
+          "speaker": "Saudi Embassy in Washington",
+          "quote": "any allegation that Saudi Arabia is complicit in the September 11 attacks is categorically false",
+          "source_id": "s4"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Did Saudi government officials knowingly help the hijackers?",
+          "positions": [
+            {
+              "view": "The 9/11 Commission and a 2005 FBI-CIA review found no evidence the Saudi government as an institution supported the plot, and Saudi Arabia denies it.",
+              "source_id": "s2"
+            },
+            {
+              "view": "FBI Operation Encore investigators and a federal judge in 2025 found evidence pointing to help from Saudi employees acting in their official roles.",
+              "source_id": "s5"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The 9/11 Commission Report (2004)",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/features/911-commission-report",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "After 13-year wait, '28 pages' from 9/11 inquiry released (July 2016)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/13-year-wait-28-pages-911-inquiry-will-released",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "9/11 material released in response to Executive Order 14040",
+        "publisher": "The Black Vault (mirror of FBI releases)",
+        "url": "https://www.theblackvault.com/documentarchive/9-11-material-released-in-response-to-executive-order-14040/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "FBI releases declassified record on Saudi nationals and 9/11 hijackers (September 2021)",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/fbi-september-11-hijackers-record-declassified",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "District Court Denies Saudi Arabia's Motion to Dismiss 9/11 Claims (August 2025)",
+        "publisher": "Transnational Litigation Blog",
+        "url": "https://tlblog.org/district-court-denies-saudi-arabias-motion-to-dismiss-9-11-claims/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      }
+    ],
+    "related": [
+      "nine-eleven-inside-job"
+    ],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created for the covert programs and theories section"
+      }
+    ],
+    "theory": {
+      "claim": "Saudi government officials helped the 9/11 hijackers, and the U.S. government covered it up.",
+      "what_is_supported": [
+        {
+          "text": "A Saudi-paid man and a Saudi diplomat gave the hijackers practical help in 2000.",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "Records about this were kept classified for 13 to 20 years.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "A federal judge found enough evidence in 2025 for the families' case to go forward.",
+          "sources_for": [
+            "s5"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "That senior Saudi leaders ordered or funded the plot. No investigation has found that.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        "That the U.S. government kept the records secret to protect a plot; officials cited intelligence sources and relations with Saudi Arabia."
+      ]
+    },
+    "declassified": [
+      {
+        "date": "2016-07-15",
+        "what": "Congress releases the '28 pages'",
+        "source_id": "s2"
+      },
+      {
+        "date": "2021-09-11",
+        "what": "FBI releases the Operation Encore memo under Executive Order 14040",
+        "source_id": "s4"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2000-01",
+        "event": "CIA tracks an al-Qaeda meeting in Malaysia attended by al-Hazmi and al-Mihdhar, then loses them; both fly to Los Angeles.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2000-02",
+        "event": "Omar al-Bayoumi meets the two in Los Angeles and helps them settle in San Diego.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2001-07-10",
+        "event": "FBI agent's Phoenix memo warns about extremists in U.S. flight schools.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2001-08-06",
+        "event": "President's Daily Brief: 'Bin Ladin Determined to Strike in US.'",
+        "source_id": "s1"
+      },
+      {
+        "date": "2001-08-23",
+        "event": "CIA finally asks for al-Hazmi and al-Mihdhar to be watch-listed.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2004-07-22",
+        "event": "9/11 Commission finds no evidence the Saudi government as an institution funded al-Qaeda.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2016-07-15",
+        "event": "The '28 pages' are released.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2016-09-28",
+        "event": "Congress overrides a veto to pass JASTA, letting families sue Saudi Arabia.",
+        "source_id": "s5"
+      },
+      {
+        "date": "2021-09-11",
+        "event": "FBI releases the Operation Encore memo.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2025-08-28",
+        "event": "Judge Daniels lets the families' case against Saudi Arabia proceed.",
+        "source_id": "s5"
+      }
+    ],
+    "questions_to_consider": [
+      "What is the difference between an intelligence failure and a cover-up? Which do the records show here?",
+      "Why might a government keep records about an ally secret for 20 years?",
+      "The Saudi lawsuit will be decided by a court. What kind of evidence would settle the question?"
+    ],
+    "review_notes": [
+      "Active: the families' lawsuit against Saudi Arabia (In re Terrorist Attacks on September 11, 2001, S.D.N.Y.) may go to appeal or trial; recheck before publishing.",
+      "Replace the Black Vault mirror with the FBI's own EO 14040 release page; add the 2005 FBI-CIA memo and the 28 pages PDF as Tier 1.",
+      "Confirm the 'about 10,000 plaintiffs' figure.",
+      "Archive every source link on web.archive.org before publishing."
+    ]
   }
 ]
