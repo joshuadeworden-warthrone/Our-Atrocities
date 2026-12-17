@@ -1067,7 +1067,8 @@
     ],
     "questions_to_consider": [
       "Most MKUltra files were destroyed. How should historians handle a story when the main records are gone?",
-      "Why do you think the surviving records were financial ones, and what can money records tell us?"
+      "Why do you think the surviving records were financial ones, and what can money records tell us?",
+      "Some subjects never knew they were part of an experiment. What does informed consent mean, and why does it matter?"
     ],
     "review_notes": [
       "Add a Tier 2 history (for example John Marks, The Search for the 'Manchurian Candidate', 1979) and a quote from Turner's 1977 testimony once opened.",
@@ -1218,6 +1219,48 @@
     "review_notes": [
       "Confirm the 2,000+ action count and the 'vigilante operation' wording against Book III page numbers.",
       "Archive every source link on web.archive.org before publishing."
+    ],
+    "timeline": [
+      {
+        "date": "1956-08",
+        "event": "FBI starts COINTELPRO against the Communist Party USA.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1964-11",
+        "event": "FBI mails Martin Luther King Jr. an anonymous letter and recording he reads as urging suicide.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1967-08-25",
+        "event": "FBI orders field offices to 'neutralize' Black nationalist groups and leaders.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1968",
+        "event": "Program expands; FBI aims to prevent the rise of a Black 'messiah.'",
+        "source_id": "s1"
+      },
+      {
+        "date": "1969-12-04",
+        "event": "Fred Hampton is killed in a Chicago police raid that used an FBI informant's floor plan.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1971-03-08",
+        "event": "Activists take files from the FBI office in Media, Pennsylvania, and mail them to newspapers.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1971-04-28",
+        "event": "FBI Director Hoover formally ends COINTELPRO.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1976-04",
+        "event": "Church Committee Book III documents the program in detail.",
+        "source_id": "s1"
+      }
     ]
   },
   {
@@ -1339,11 +1382,44 @@
       }
     ],
     "questions_to_consider": [
-      "The study was not secret inside the medical world; results were published in journals. Why did it take 40 years to stop?",
+      "The study was not secret inside the medical world; results appeared in journals for decades. Why did it take 40 years to stop?",
+      "Peter Buxtun objected for six years before going to the press. What makes it hard to blow the whistle from inside an institution?",
       "How might Tuskegee affect trust in public health today?"
     ],
     "review_notes": [
       "Archive every source link on web.archive.org before publishing."
+    ],
+    "timeline": [
+      {
+        "date": "1932",
+        "event": "Public Health Service begins the study in Macon County, Alabama, with 600 Black men.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1943",
+        "event": "Penicillin begins to be used against syphilis; by 1947 it is the standard cure. The men are not given it.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1966",
+        "event": "PHS employee Peter Buxtun raises ethical objections inside the agency; they are dismissed.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1972-07-25",
+        "event": "The Associated Press reports the study; it ends within months.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1974",
+        "event": "$10 million settlement; Congress passes the National Research Act requiring informed consent.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1997-05-16",
+        "event": "President Clinton apologizes at the White House.",
+        "source_id": "s2"
+      }
     ]
   },
   {
@@ -1659,10 +1735,38 @@
       }
     ],
     "questions_to_consider": [
-      "The plan was rejected. Why does it still matter that it was proposed?"
+      "The plan was rejected. Why does it still matter that the country's top military officers proposed it?",
+      "Northwoods is often used as 'proof' of later false flags. What would you need to see to show a different event was staged?"
     ],
     "review_notes": [
       "Archive every source link on web.archive.org before publishing."
+    ],
+    "timeline": [
+      {
+        "date": "1961-04",
+        "event": "The CIA-backed Bay of Pigs invasion of Cuba fails.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1962-03-13",
+        "event": "Joint Chiefs send the Northwoods memo to Defense Secretary McNamara.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1962-03-16",
+        "event": "President Kennedy tells the Joint Chiefs he will not authorize U.S. military intervention in Cuba.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1962-10",
+        "event": "The Cuban Missile Crisis brings the U.S. and Soviet Union to the edge of nuclear war.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1997-11",
+        "event": "The Assassination Records Review Board releases the memo.",
+        "source_id": "s1"
+      }
     ]
   },
   {
@@ -1757,6 +1861,47 @@
       "Add a Tier 2 history (Annie Jacobsen, Operation Paperclip, 2014; or Linda Hunt, Secret Agenda, 1991) for the file-cleaning claim and the 1,600 figure.",
       "Add USHMM page for Mittelbau-Dora death toll.",
       "Archive every source link on web.archive.org before publishing."
+    ],
+    "timeline": [
+      {
+        "date": "1945-05",
+        "event": "Germany surrenders; U.S. teams race Soviet forces to capture German scientists and V-2 rockets.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1945-09",
+        "event": "President Truman approves bringing German scientists to the U.S.; ardent Nazis are supposed to be excluded.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1946",
+        "event": "Joint Intelligence Objectives Agency runs the program; files are rewritten to remove Nazi records for some recruits.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1950",
+        "event": "Von Braun's rocket team moves to Redstone Arsenal, Huntsville, Alabama.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1969-07",
+        "event": "The Saturn V rocket, built by a team led by von Braun, carries Apollo 11 to the Moon.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1984",
+        "event": "Arthur Rudolph leaves the U.S. and gives up citizenship rather than face Justice Department proceedings over forced labor.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1998",
+        "event": "Nazi War Crimes Disclosure Act leads to release of Paperclip records.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Paperclip helped put Americans on the Moon. Does that change how you judge the decision to hire people tied to Nazi crimes?",
+      "Officials changed records to get some scientists visas. Who should be held responsible when a government edits its own files?"
     ]
   },
   {
@@ -2056,6 +2201,47 @@
     "review_notes": [
       "Vietnam death range should match the vietnam-war entry once that PR merges.",
       "Archive every source link on web.archive.org before publishing."
+    ],
+    "timeline": [
+      {
+        "date": "1964-07-31",
+        "event": "South Vietnamese commandos, under a U.S.-run program, raid North Vietnamese islands.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1964-08-02",
+        "event": "North Vietnamese boats attack USS Maddox; the attack is real and one U.S. plane fires on the boats.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1964-08-04",
+        "event": "Maddox and Turner Joy report a second attack in bad weather at night. It did not happen.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1964-08-04",
+        "event": "The Maddox's commander cables doubts; President Johnson orders airstrikes and addresses the nation.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1964-08-07",
+        "event": "Congress passes the Gulf of Tonkin Resolution, 416-0 and 88-2.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1965-03",
+        "event": "U.S. combat troops land in Vietnam.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2005-11-30",
+        "event": "NSA declassifies its own history concluding no attack occurred on August 4.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Congress voted for war powers within three days. What questions would you have wanted answered first?",
+      "The evidence was selected, not invented. Is leaving out inconvenient facts a form of lying?"
     ]
   },
   {
@@ -2268,7 +2454,7 @@
   },
   {
     "id": "nsa-mass-surveillance-2013",
-    "title": "NSA mass surveillance revealed by Edward Snowden",
+    "title": "NSA bulk phone-records collection (Section 215), revealed by Snowden",
     "status": "review",
     "location": {
       "name": "NSA headquarters, Fort Meade, Maryland",
@@ -2302,8 +2488,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In June 2013 NSA contractor Edward Snowden gave journalists documents showing that the NSA collected the phone records (numbers, times, durations) of nearly all Americans in bulk under Section 215 of the Patriot Act, and collected internet communications of foreigners from U.S. tech companies under Section 702 (the PRISM program), which also swept in Americans' communications. Three months earlier, Director of National Intelligence James Clapper had told the Senate that the NSA did not 'wittingly' collect data on millions of Americans.",
-      "who_was_affected": "Most U.S. phone customers' call records, and people worldwide whose communications passed through U.S. companies.",
+      "what_happened": "In June 2013 NSA contractor Edward Snowden gave journalists documents showing that, under secret court orders citing Section 215 of the Patriot Act, the NSA had for years collected the phone records (numbers dialed, times and call lengths, but not content) of nearly all Americans. The first story, published June 5, 2013, printed an order requiring Verizon to hand over all its customers' call records daily. Three months earlier, Director of National Intelligence James Clapper had told the Senate the NSA did not 'wittingly' collect data on millions of Americans. A companion program, PRISM, is covered in its own entry.",
+      "who_was_affected": "The call records of most Americans, collected whether or not they were suspected of anything.",
       "what_the_records_show": "The government confirmed both programs. In January 2014 the Privacy and Civil Liberties Oversight Board found the phone-records program lacked a valid legal basis and had not stopped any attack. In 2015 the USA FREEDOM Act ended bulk phone-records collection, and in 2020 a federal appeals court (United States v. Moalin) ruled the program had violated the law.",
       "what_those_responsible_said": [
         {
@@ -2352,7 +2538,9 @@
       }
     ],
     "related": [
-      "operation-chaos-shamrock-minaret"
+      "prism-section-702",
+      "operation-chaos-shamrock-minaret",
+      "cointelpro"
     ],
     "last_checked": "2026-12-16",
     "changelog": [
@@ -2377,6 +2565,47 @@
       "Clapper quote is well known; confirm against hearing transcript and add as its own Tier 1 source.",
       "Add the Moalin opinion (973 F.3d 977) as Tier 1.",
       "Archive every source link on web.archive.org before publishing."
+    ],
+    "timeline": [
+      {
+        "date": "2001-10",
+        "event": "Patriot Act passes; Section 215 lets the FBI seek business records for terrorism investigations.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2006-05",
+        "event": "The secret Foreign Intelligence Surveillance Court first approves bulk phone-records collection under Section 215.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2013-03-12",
+        "event": "DNI Clapper tells the Senate the NSA does not 'wittingly' collect data on millions of Americans.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2013-06-05",
+        "event": "The Guardian publishes the Verizon order, the first Snowden story.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2014-01-23",
+        "event": "Privacy board finds the program had no valid legal basis and had not stopped any attack.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2015-06-02",
+        "event": "USA FREEDOM Act ends bulk collection; records stay with phone companies.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2020-09-02",
+        "event": "Appeals court rules in United States v. Moalin that the program was unlawful.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "The program collected who you called, not what you said. Is that a real privacy harm?",
+      "Clapper later said he gave the 'least untruthful' answer he could in public. When, if ever, is it acceptable for an official to mislead Congress?"
     ]
   },
   {
@@ -5129,6 +5358,805 @@
       "Add a Tier 2 source for the Confederate secret service argument (Tidwell, Hall and Gaddy, Come Retribution, 1988) and a critic (Edward Steers Jr., Blood on the Moon, 2001).",
       "Mudd and Surratt dispute positions currently cite the NPS page only; add historians on each side.",
       "Confirm 'first woman executed by the federal government' with a second source.",
+      "Archive every source link on web.archive.org before publishing."
+    ]
+  },
+  {
+    "id": "prism-section-702",
+    "title": "PRISM: NSA collection from U.S. tech companies (Section 702)",
+    "status": "review",
+    "location": {
+      "name": "NSA headquarters, Fort Meade, Maryland",
+      "country": "United States",
+      "lat": 39.1086,
+      "lng": -76.775,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2007",
+      "end": "",
+      "display": "2007 to today (revealed June 2013)"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "National Security Agency and FBI, under Section 702 of the FISA Amendments Act"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "PRISM is the NSA's name for collecting emails, chats, photos and other content directly from U.S. internet companies, under Section 702 of the Foreign Intelligence Surveillance Act, added in 2008. Section 702 lets the government target non-Americans believed to be abroad without individual warrants; a secret court approves the overall rules once a year, not each target. Documents Edward Snowden gave reporters, published June 6 and 7, 2013, named nine companies, including Microsoft, Yahoo, Google, Facebook, YouTube, Skype, AOL and Apple. Because foreigners talk to Americans, Americans' messages are swept in, and the FBI can search that data for Americans' names without a warrant, known as 'backdoor searches.'",
+      "who_was_affected": "Foreign users of U.S. internet services, who have no say in the process, and Americans whose communications with them are collected. The government has said the number of targets exceeds 200,000 a year in recent years; how many Americans are swept in has never been counted publicly.",
+      "what_the_records_show": "The government confirmed the program. In July 2014 the Privacy and Civil Liberties Oversight Board found PRISM lawful and valuable but said searches for Americans' data pushed it 'close to the line' of the Constitution. Later declassified court opinions found the FBI had improperly searched 702 data for Americans many times, including people tied to protests and the January 6 Capitol attack. Congress reauthorized Section 702 in 2018 and 2024 without requiring warrants for those searches. The law lapsed on June 12, 2026, after Congress failed to renew it, but collection continues under court approvals expected to run until about March 2027. As of mid-December 2026 the House was still debating a renewal bill without a warrant requirement.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Should the FBI need a warrant to search 702 data for Americans?",
+          "positions": [
+            {
+              "view": "Intelligence officials say a warrant rule would slow urgent investigations of foreign threats.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Civil liberties groups and members of both parties say searching Americans' messages without a warrant violates the Fourth Amendment.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Report on the Surveillance Program Operated Pursuant to Section 702 of the FISA (July 2014)",
+        "publisher": "Privacy and Civil Liberties Oversight Board (FAS mirror)",
+        "url": "https://irp.fas.org/offdocs/pclob-702.pdf",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "FISA Section 702: Congress passes short-term surveillance program extension just before deadline (April 30, 2026)",
+        "publisher": "CNBC",
+        "url": "https://www.cnbc.com/2026/04/30/fisa-section-702-congress-extension.html",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "FISA 702 expiration: why court-approved certifications keep surveillance running into March 2027 (December 2026)",
+        "publisher": "Kohen Avocats",
+        "url": "https://kohenavocats.com/en/fisa-702-expiration-surveillance-until-march-2027-house-vote-renewal/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The Washington Post, Pulitzer Prize for Public Service 2014 (NSA reporting)",
+        "publisher": "The Pulitzer Prizes",
+        "url": "https://www.pulitzer.org/winners/washington-post-1",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      }
+    ],
+    "related": [
+      "nsa-mass-surveillance-2013",
+      "operation-chaos-shamrock-minaret"
+    ],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created for the covert programs and theories section"
+      }
+    ],
+    "theory": {
+      "claim": "The NSA has direct access to tech companies' servers and reads everyone's messages.",
+      "what_is_supported": [
+        {
+          "text": "The NSA collects large amounts of content from U.S. tech companies, and Americans' messages are swept in and searched without warrants.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "That the NSA has unrestricted 'direct access' to company servers. Companies and the PCLOB describe court-ordered requests for specific accounts, though at very large scale.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ]
+    },
+    "declassified": [
+      {
+        "date": "2013-06-06",
+        "what": "Washington Post and The Guardian publish the PRISM slides",
+        "source_id": "s4"
+      },
+      {
+        "date": "2014-07-02",
+        "what": "PCLOB report on Section 702",
+        "source_id": "s1"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2001-10",
+        "event": "President Bush secretly authorizes warrantless NSA surveillance (later called the President's Surveillance Program).",
+        "source_id": "s1"
+      },
+      {
+        "date": "2005-12",
+        "event": "The New York Times reveals the warrantless wiretapping.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2007-09",
+        "event": "Microsoft becomes the first PRISM provider.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2008-07",
+        "event": "FISA Amendments Act creates Section 702, putting the program on a legal footing.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2013-06-06",
+        "event": "PRISM revealed by The Washington Post and The Guardian.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2014-07-02",
+        "event": "Privacy board calls PRISM lawful but warns about searches for Americans.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2024-04",
+        "event": "Congress renews Section 702 for two years, without a warrant rule.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2026-06-12",
+        "event": "Section 702 lapses; collection continues under existing court approvals.",
+        "source_id": "s3"
+      }
+    ],
+    "questions_to_consider": [
+      "Most PRISM targets are foreigners. Should people outside the U.S. have any privacy rights against U.S. spying?",
+      "Section 702 expired in 2026 but collection kept going. What does that tell you about how hard it is to end a surveillance program?"
+    ],
+    "review_notes": [
+      "Active story: recheck Section 702 status before publishing (House renewal bill pending Dec 2026).",
+      "'Close to the line' and '200,000 targets' need page cites (PCLOB 2014; ODNI Annual Statistical Transparency Report).",
+      "Add the original Washington Post PRISM article and FISC opinions on FBI query violations as Tier 1/2.",
+      "Microsoft 2007 date from the PRISM slides; cite the slide release.",
+      "Archive every source link on web.archive.org before publishing."
+    ]
+  },
+  {
+    "id": "watergate-cover-up",
+    "title": "The Watergate cover-up",
+    "status": "review",
+    "location": {
+      "name": "Watergate complex, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.8996,
+      "lng": -77.0554,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1972-06-17",
+      "end": "1974-08-09",
+      "display": "June 17, 1972 to August 9, 1974"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "President Richard Nixon, White House staff and the Committee for the Re-election of the President"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Early on June 17, 1972, police arrested five men inside the Democratic National Committee offices at the Watergate building in Washington, carrying cameras and bugging equipment. They were working for President Nixon's re-election committee. Within days, White House officials began covering up the link. On June 23 Nixon approved a plan to have the CIA ask the FBI to stop its investigation on false national-security grounds. Over two years, reporting by the Washington Post, a federal trial, a Senate committee and a special prosecutor uncovered a wider campaign of political spying, sabotage and hush money. Secret White House tapes proved Nixon's role. Facing certain impeachment, he resigned on August 9, 1974, the only U.S. president to do so.",
+      "who_was_affected": "Democratic Party officials and campaigns that were spied on and sabotaged; the public, which was lied to; and the justice system, which was obstructed.",
+      "what_the_records_show": "The Senate Watergate Committee's 1973 hearings revealed the White House taping system. In United States v. Nixon (July 24, 1974), the Supreme Court ruled 8-0 that Nixon had to hand over the tapes. The June 23, 1972 'smoking gun' tape showed him approving the plan to use the CIA to block the FBI. The House Judiciary Committee approved three articles of impeachment in late July 1974. Dozens of people were convicted, including Attorney General John Mitchell and top aides H.R. Haldeman and John Ehrlichman. President Ford pardoned Nixon on September 8, 1974. Congress then passed reforms on campaign finance, ethics and government records.",
+      "what_those_responsible_said": [
+        {
+          "date": "1973-11-17",
+          "speaker": "President Richard Nixon, press conference at Disney World",
+          "quote": "I am not a crook.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Who ordered the break-in?",
+          "positions": [
+            {
+              "view": "No record shows Nixon ordered the break-in itself; the evidence shows he led the cover-up.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Some aides later said senior campaign officials, including John Mitchell, approved the plan; Mitchell denied it.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Was the Ford pardon right?",
+          "positions": [
+            {
+              "view": "Ford said it was needed to end 'our long national nightmare' and let the country move on.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Critics said it put a president above the law.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Watergate: The Cover-Up",
+        "publisher": "University of Virginia, Miller Center",
+        "url": "https://millercenter.org/the-presidency/educational-resources/watergate/watergate-cover",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Smoking Gun tape, June 23, 1972",
+        "publisher": "University of Virginia, Miller Center",
+        "url": "https://millercenter.org/the-presidency/secret-white-house-tapes/smoking-gun",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Watergate Trial Tapes",
+        "publisher": "Richard Nixon Presidential Library and Museum (National Archives)",
+        "url": "https://nixonlibrary.gov/watergate-trial-tapes",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "United States v. Nixon, 418 U.S. 683 (1974)",
+        "publisher": "Library of Congress, U.S. Reports",
+        "url": "https://www.loc.gov/item/usrep418683/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      }
+    ],
+    "related": [
+      "cia-assassination-plots",
+      "operation-chaos-shamrock-minaret"
+    ],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created for the covert programs and theories section"
+      }
+    ],
+    "theory": {
+      "claim": "The President of the United States secretly obstructed justice to hide his campaign's crimes.",
+      "what_is_supported": [
+        {
+          "text": "Nixon approved using the CIA to obstruct the FBI, and his tapes prove it.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "His aides paid hush money and destroyed evidence; many were convicted.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        "That Nixon personally ordered the break-in. No record shows it."
+      ]
+    },
+    "declassified": [
+      {
+        "date": "1972-06-17",
+        "what": "Burglars arrested; the Washington Post begins reporting links to the White House",
+        "source_id": "s1"
+      },
+      {
+        "date": "1973-07-16",
+        "what": "White House aide Alexander Butterfield reveals the taping system to the Senate committee",
+        "source_id": "s1"
+      },
+      {
+        "date": "1974-08-05",
+        "what": "Nixon releases the 'smoking gun' tape after the Supreme Court ruling",
+        "source_id": "s2"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1972-06-17",
+        "event": "Five burglars arrested inside the Democratic National Committee offices.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1972-06-23",
+        "event": "Nixon approves using the CIA to block the FBI investigation (the 'smoking gun').",
+        "source_id": "s2"
+      },
+      {
+        "date": "1972-11-07",
+        "event": "Nixon is re-elected in a landslide.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1973-01",
+        "event": "Seven men are convicted or plead guilty in the break-in trial.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1973-05-17",
+        "event": "Senate Watergate Committee hearings begin on live television.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1973-07-16",
+        "event": "Butterfield reveals the secret White House taping system.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1973-10-20",
+        "event": "'Saturday Night Massacre': Nixon has special prosecutor Archibald Cox fired; the attorney general and deputy resign rather than do it.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1974-03-01",
+        "event": "Grand jury indicts seven top Nixon aides.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1974-07-24",
+        "event": "Supreme Court orders the tapes released, 8-0.",
+        "source_id": "s4"
+      },
+      {
+        "date": "1974-08-09",
+        "event": "Nixon resigns.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1974-09-08",
+        "event": "President Ford pardons Nixon.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "What would have happened if Nixon had not secretly taped himself?",
+      "Two young reporters, a security guard who noticed tape on a door, and a Senate committee all played a part. Which check on power mattered most?",
+      "Was pardoning Nixon the right choice for the country?"
+    ],
+    "review_notes": [
+      "Confirm the LOC U.S. Reports URL for 418 U.S. 683.",
+      "Add a count of convictions with a source (commonly cited: 69 charged, 48 convicted).",
+      "Nixon quote is widely documented; add a Tier 1 transcript (American Presidency Project).",
+      "Archive every source link on web.archive.org before publishing."
+    ]
+  },
+  {
+    "id": "big-tobacco-concealment",
+    "title": "Big Tobacco's concealment of cancer and addiction risks",
+    "status": "review",
+    "location": {
+      "name": "Winston-Salem, North Carolina (R.J. Reynolds) and New York (Philip Morris); marker at Winston-Salem",
+      "country": "United States",
+      "lat": 36.0999,
+      "lng": -80.2442,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1953",
+      "end": "2006",
+      "display": "1953 to 2006 (court ruling)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Major U.S. cigarette makers, including Philip Morris, R.J. Reynolds, Brown & Williamson, Lorillard, American Tobacco and Liggett, and their Tobacco Institute and Council for Tobacco Research (as found in United States v. Philip Morris)"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "About 480,000 U.S. deaths a year attributed to smoking (CDC); deaths caused specifically by the concealment cannot be separated out."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In December 1953, after studies linked smoking to lung cancer, the heads of the major U.S. tobacco companies met in New York and agreed on a joint public-relations strategy. In January 1954 they ran 'A Frank Statement to Cigarette Smokers' in more than 400 newspapers, promising to research health effects and saying there was no proof smoking caused cancer. For decades the companies publicly denied that smoking caused disease and that nicotine was addictive, while their own scientists and documents said otherwise. They also marketed to young people and designed cigarettes to deliver nicotine effectively. On April 14, 1994, the heads of the seven largest companies told Congress under oath that they did not believe nicotine was addictive.",
+      "who_was_affected": "Smokers and their families. Smoking causes about 480,000 deaths a year in the U.S., including from secondhand smoke, according to the CDC; it is the leading cause of preventable death.",
+      "what_the_records_show": "In 1994 thousands of internal Brown & Williamson documents were leaked to researchers and Congress, and lawsuits forced the release of millions more, now in the University of California San Francisco Truth Tobacco Industry Documents library. A 1969 Brown & Williamson memo said 'Doubt is our product.' In 1998 the companies signed the Master Settlement Agreement with 46 states, agreeing to pay about $206 billion over 25 years and accept marketing limits. In 2006 federal judge Gladys Kessler ruled in United States v. Philip Morris that the companies had violated the federal racketeering (RICO) law, finding that for more than 50 years they 'lied, misrepresented, and deceived the American public' about the dangers of smoking. Appeals courts upheld the core findings, and the companies were ordered to run corrective statements, which began in 2017.",
+      "what_those_responsible_said": [
+        {
+          "date": "1994-04-14",
+          "speaker": "Heads of the seven largest U.S. tobacco companies, sworn testimony to a House subcommittee",
+          "quote": "do not believe nicotine is addictive",
+          "source_id": "s2"
+        },
+        {
+          "date": "1969",
+          "speaker": "Internal Brown & Williamson memo",
+          "quote": "Doubt is our product",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Should this count as a government-backed wrong under the site's standard?",
+          "positions": [
+            {
+              "view": "The deception was by private companies; the federal government warned the public from 1964 and later sued the companies.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Critics note the government also subsidized tobacco farming and was slow to regulate for decades.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "United States v. Philip Morris USA Inc. (tobacco litigation), U.S. District Court for D.C., Final Opinion August 17, 2006",
+        "publisher": "U.S. Department of Justice, Civil Division",
+        "url": "https://www.justice.gov/civil/case-4",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Frontline: Inside the Tobacco Deal, April 1994 hearing",
+        "publisher": "PBS Frontline",
+        "url": "https://www.pbs.org/wgbh/pages/frontline/shows/settlement/timelines/april94.html",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Truth Tobacco Industry Documents: the RICO case turns 10 (2016)",
+        "publisher": "UCSF Industry Documents Library",
+        "url": "https://www.industrydocumentslibrary.ucsf.edu/wpost/the-rico-case-turns-10-today/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      }
+    ],
+    "related": [],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created for the covert programs and theories section"
+      }
+    ],
+    "theory": {
+      "claim": "Tobacco companies knew cigarettes caused cancer and addiction and hid it.",
+      "what_is_supported": [
+        {
+          "text": "A federal court found the companies lied about smoking's dangers and nicotine addiction for more than 50 years.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Their own internal documents show they understood the risks.",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "what_is_not_supported": []
+    },
+    "declassified": [
+      {
+        "date": "1994",
+        "what": "Brown & Williamson internal documents leaked to researchers and Congress",
+        "source_id": "s3"
+      },
+      {
+        "date": "1998",
+        "what": "Settlement requires companies to publish millions of internal documents",
+        "source_id": "s3"
+      },
+      {
+        "date": "2006-08-17",
+        "what": "Federal court RICO ruling against the companies",
+        "source_id": "s1"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1950",
+        "event": "Major studies in the U.S. and Britain link smoking to lung cancer.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1953-12-15",
+        "event": "Tobacco company heads meet at the Plaza Hotel in New York to plan a joint response.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1954-01-04",
+        "event": "'A Frank Statement to Cigarette Smokers' runs in more than 400 newspapers.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1964-01-11",
+        "event": "Surgeon General's report concludes smoking causes lung cancer.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1969",
+        "event": "Brown & Williamson memo: 'Doubt is our product.'",
+        "source_id": "s3"
+      },
+      {
+        "date": "1994-04-14",
+        "event": "Seven tobacco CEOs testify they do not believe nicotine is addictive.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1998-11-23",
+        "event": "Master Settlement Agreement with 46 states, about $206 billion.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2006-08-17",
+        "event": "Judge Kessler rules the companies violated the racketeering law.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2017-11-26",
+        "event": "Court-ordered corrective statements begin on TV and in newspapers.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "The companies didn't claim smoking was safe; they claimed it wasn't proven harmful. How can creating doubt work as well as a lie?",
+      "Can you think of other industries accused of using the same 'doubt' strategy?",
+      "Should companies' executives face criminal charges for this kind of deception, not just fines?"
+    ],
+    "review_notes": [
+      "This is a corporate case, outside evidence standard 1.2 (state responsibility). Joshua asked for it; flag for his OK on including corporate wrongdoing.",
+      "Add the Kessler opinion text (449 F. Supp. 2d 1) as Tier 1 for the quote; add CDC smoking deaths fact sheet; add MSA text from the National Association of Attorneys General.",
+      "Confirm the Plaza Hotel meeting date and 'Doubt is our product' memo date against the UCSF documents.",
+      "Archive every source link on web.archive.org before publishing."
+    ]
+  },
+  {
+    "id": "nayirah-testimony",
+    "title": "The Nayirah testimony: Gulf War incubator story",
+    "status": "review",
+    "location": {
+      "name": "U.S. Capitol, Washington, D.C. (testimony); Kuwait City (claimed events)",
+      "country": "United States; Kuwait",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1990-10-10",
+      "end": "1992-01",
+      "display": "October 10, 1990 (exposed January 1992)"
+    },
+    "responsible": [
+      {
+        "party": "Kuwait",
+        "unit": "Citizens for a Free Kuwait, funded by the Kuwaiti government; public-relations firm Hill & Knowlton"
+      },
+      {
+        "party": "United States",
+        "unit": "Members of Congress and the Bush administration, who repeated the story"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Two months after Iraq invaded Kuwait, a 15-year-old girl identified only as 'Nayirah' told the Congressional Human Rights Caucus on October 10, 1990, that she had volunteered at al-Addan hospital in Kuwait and watched Iraqi soldiers take babies out of incubators and leave them on the floor to die. Her testimony was broadcast widely, and President George H.W. Bush and members of Congress repeated the story as Congress debated going to war. In January 1992 journalist John MacArthur revealed that Nayirah was the daughter of Kuwait's ambassador to the United States, and that her appearance had been arranged by Hill & Knowlton, a public-relations firm paid millions by Citizens for a Free Kuwait, a group funded by Kuwait's government.",
+      "who_was_affected": "The public and Congress, who heard false testimony while deciding on war. The Gulf War that followed killed thousands of Iraqi soldiers and civilians (see the Gulf War entry). Iraq's occupation of Kuwait did include real, documented abuses of Kuwaitis.",
+      "what_the_records_show": "The caucus was an informal group, not a congressional committee, so Nayirah did not testify under oath. Her identity was withheld at the time, supposedly to protect her family. After the war, reporters and human rights investigators who visited Kuwaiti hospitals found no evidence for the incubator story. Amnesty International, which had included the claim in a December 1990 report, later said it had found no reliable evidence. A 1992 investigation commissioned by Kuwait said Nayirah had briefly visited the hospital but did not confirm the mass killing of infants. The Senate authorized the use of force on January 12, 1991, by 52 to 47.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Did the story change the outcome of the vote for war?",
+          "positions": [
+            {
+              "view": "Critics note several senators cited the incubator story in a vote decided by five votes.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Others argue Iraq's invasion and documented abuses would have produced the same result.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The News Industry (MERIP, July 1992)",
+        "publisher": "Middle East Research and Information Project",
+        "url": "https://www.merip.org/1992/07/the-news-industry/",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "opened and read 2026-12-16"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "How false testimony and a massive U.S. propaganda machine bolstered George H.W. Bush's war on Iraq (interview with John MacArthur, 2018)",
+        "publisher": "Democracy Now!",
+        "url": "https://www.democracynow.org/2018/12/5/how_false_testimony_and_a_massive",
+        "archived_url": "",
+        "checked": "2026-12-16",
+        "link_status": "found via search 2026-12-16; not yet opened in full"
+      }
+    ],
+    "related": [
+      "gulf-war",
+      "iraq-wmd-claims",
+      "gulf-of-tonkin-incident"
+    ],
+    "last_checked": "2026-12-16",
+    "changelog": [
+      {
+        "date": "2026-12-16",
+        "change": "Created for the covert programs and theories section"
+      }
+    ],
+    "theory": {
+      "claim": "A key Gulf War atrocity story was staged propaganda.",
+      "what_is_supported": [
+        {
+          "text": "The witness was the Kuwaiti ambassador's daughter, coached in a campaign run by a PR firm paid by Kuwait's government.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Investigators found no evidence for the incubator killings.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        "That Iraq's occupation of Kuwait involved no abuses; human rights groups documented real killings, torture and looting."
+      ]
+    },
+    "declassified": [
+      {
+        "date": "1992-01-06",
+        "what": "New York Times op-ed by John MacArthur identifies Nayirah",
+        "source_id": "s2"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1990-08-02",
+        "event": "Iraq invades Kuwait.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1990-08",
+        "event": "Kuwait's government funds Citizens for a Free Kuwait, which hires Hill & Knowlton.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1990-10-10",
+        "event": "'Nayirah' testifies to the Congressional Human Rights Caucus.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1990-12",
+        "event": "Amnesty International report repeats the incubator claim.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1991-01-12",
+        "event": "Senate authorizes force against Iraq, 52 to 47.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1991-01-17",
+        "event": "U.S.-led air war against Iraq begins.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1992-01-06",
+        "event": "MacArthur reveals Nayirah was the Kuwaiti ambassador's daughter.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might a story about babies be more powerful than statistics?",
+      "Nayirah's identity was hidden 'for her safety.' How can protections for witnesses be misused?",
+      "What checks would you want before trusting a witness in a decision about war?"
+    ],
+    "review_notes": [
+      "Needs Tier 1: caucus transcript and the Congressional Record for senators who cited the story; Amnesty's 1991 correction.",
+      "Name the hospital (al-Addan) and Hill & Knowlton fee (about $10.8 million) with sources before publishing.",
+      "MacArthur's NYT op-ed (Jan 6, 1992) and his book Second Front (1992) should be added as Tier 2.",
+      "The witness is a private person who was a minor; she is identified only as 'Nayirah' and 'the ambassador's daughter.' Keep it that way.",
       "Archive every source link on web.archive.org before publishing."
     ]
   }
