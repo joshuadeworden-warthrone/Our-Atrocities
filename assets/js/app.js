@@ -735,6 +735,10 @@
     ['what_happened', 'who_was_affected', 'what_the_records_show'].forEach(function (k) {
       if (s[k]) h += '<h3>' + title(k) + '</h3><p>' + cited(e, s[k]) + '</p>';
     });
+    // Optional extra sections: [{title, text}] with inline [sN] citations (e.g. the Holocaust's "Why it can feel unknown").
+    (e.context || []).filter(function (c) { return c.title && c.text; }).forEach(function (c) {
+      h += '<h3>' + esc(c.title) + '</h3><p>' + cited(e, c.text) + '</p>';
+    });
     var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote || q.summary; });
     if (said.length) {
       h += '<h3>' + title('what_those_responsible_said') + '</h3>';

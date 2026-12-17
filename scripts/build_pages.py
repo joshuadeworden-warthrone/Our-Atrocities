@@ -74,6 +74,8 @@ def event_page(ev):
         b.append("<p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>")
     for key, title in [("what_happened", "What happened"), ("who_was_affected", "Who was affected"), ("what_the_records_show", "What the records show")]:
         if s.get(key): b.append(f"<h2>{title}</h2><p>{cited(ev, s[key])}</p>")
+    for c in ev.get("context") or []:
+        if c.get("title") and c.get("text"): b.append(f"<h2>{e_(c['title'])}</h2><p>{cited(ev, c['text'])}</p>")
     said = [q for q in s.get("what_those_responsible_said", []) if q.get("quote") or q.get("summary")]
     if said:
         b.append("<h2>What those responsible said</h2>")
