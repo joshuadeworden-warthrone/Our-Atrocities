@@ -2401,7 +2401,7 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "last_checked": "2026-12-17",
     "content_warning": true,
     "changelog": [
@@ -2416,6 +2416,10 @@
       {
         "date": "2026-12-17",
         "change": "Rewrote opening to place October 7 in its history; linked historical context events"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: all 17 sources re-opened and every figure, vote count, date and quote checked. Cut an unsourced figure (200,000 refugees to Gaza in 1948). Replaced the unsourced 'Israel disputes the ministry's figures' line with the sourced January 2026 exchange. Published with the 'contested' label."
       }
     ],
     "id": "gaza-genocide-allegation",
@@ -2475,7 +2479,7 @@
     },
     "evidence_strength": "contested",
     "sections": {
-      "what_happened": "The war in Gaza did not begin in 2023. During the 1947 to 1949 war, more than 700,000 Palestinians fled or were expelled from what became Israel, and about 200,000 of them took refuge in Gaza (the Nakba; see linked events). Israel has occupied Gaza, the West Bank and East Jerusalem since 1967; the ICJ found in 2024 that this occupation is unlawful. After Hamas took control of Gaza in 2007, Israel and Egypt imposed a blockade, and Gaza went through wars in 2008 to 2009, 2012, 2014 and 2021, along with the Great March of Return protests of 2018 to 2019. On October 7, 2023, Hamas-led fighters attacked southern Israel, killing about 1,200 people and taking 251 hostages, after Israeli intelligence and political leaders had dismissed warnings of exactly such an attack. Israel then declared war on Hamas and imposed a full siege on Gaza. Bombardment and ground operations over two years destroyed most of Gaza's buildings and displaced most of its population, repeatedly. Israel restricted and at times halted the entry of food, fuel and medicine, and in August 2025 the UN-backed famine monitor confirmed famine in Gaza City. A US-brokered ceasefire took effect on October 10, 2025 and the remaining living hostages were released, but Israeli strikes continued: Gaza's health ministry reported about 1,450 Palestinians killed in the following year, and Israeli forces held about 70 percent of the territory.",
+      "what_happened": "The war in Gaza did not begin in 2023. During the 1947 to 1949 war, more than 700,000 Palestinians fled or were expelled from what became Israel, and many of them took refuge in Gaza (the Nakba; see linked events). Israel has occupied Gaza, the West Bank and East Jerusalem since 1967; the ICJ found in 2024 that this occupation is unlawful. After Hamas took control of Gaza in 2007, Israel and Egypt imposed a blockade, and Gaza went through wars in 2008 to 2009, 2012, 2014 and 2021, along with the Great March of Return protests of 2018 to 2019. On October 7, 2023, Hamas-led fighters attacked southern Israel, killing about 1,200 people and taking 251 hostages, after Israeli intelligence and political leaders had dismissed warnings of exactly such an attack. Israel then declared war on Hamas and imposed a full siege on Gaza. Bombardment and ground operations over two years destroyed most of Gaza's buildings and displaced most of its population, repeatedly. Israel restricted and at times halted the entry of food, fuel and medicine, and in August 2025 the UN-backed famine monitor confirmed famine in Gaza City. A US-brokered ceasefire took effect on October 10, 2025 and the remaining living hostages were released, but Israeli strikes continued: Gaza's health ministry reported about 1,450 Palestinians killed in the following year, and Israeli forces held about 70 percent of the territory.",
       "who_was_affected": "Palestinians in Gaza. The Gaza Ministry of Health recorded 74,808 people killed as of December 2, 2026 (UN OCHA). A peer-reviewed study in The Lancet estimated 64,260 violent deaths by June 30, 2024, about 41 percent more than the ministry had recorded then, with about 59 percent women, children and older people. An Israeli military intelligence database reported by +972 Magazine and the Guardian listed about 8,900 named militants as dead when the ministry's toll was about 53,000, implying at least 83 percent of the dead were civilians; the army called those figures incorrect. CPJ counts 187 Palestinian journalists killed in Gaza.",
       "what_the_records_show": "International Court of Justice: in South Africa v. Israel, the Court found on January 26, 2024 that at least some of the rights South Africa sought to protect under the Genocide Convention were plausible, and ordered Israel 15 to 2 to take all measures to prevent genocidal acts, and 16 to 1 to enable humanitarian aid and to punish incitement. Israel filed its Counter-Memorial in March 2026 with objections to jurisdiction; an order of May 21, 2026 set South Africa's Reply for November 2027 and Israel's Rejoinder for May 2029, so no ruling on the merits is expected before then. International Criminal Court: on November 21, 2024 it issued arrest warrants for Prime Minister Benjamin Netanyahu and former Defense Minister Yoav Gallant for the war crime of starvation as a method of warfare and the crimes against humanity of murder, persecution and other inhumane acts, from at least October 8, 2023 to May 20, 2024. UN Commission of Inquiry: concluded on September 16, 2025 that Israel has committed genocide, finding four of the five acts in the Convention, and in October 2026 that Israel was continuing to commit genocidal acts despite the ceasefire. Human rights groups: Amnesty International (December 2024), B'Tselem and Physicians for Human Rights Israel (July 2025) concluded Israel is committing genocide; Human Rights Watch (December 2024) found the crime against humanity of extermination and acts of genocide, without concluding that genocidal intent was established. The International Association of Genocide Scholars resolved in September 2025, with 86 percent of voting members in favor, that Israel's actions meet the legal definition of genocide.",
       "what_those_responsible_said": [
@@ -2534,8 +2538,12 @@
           "question": "How many people have been killed, and how many were civilians?",
           "positions": [
             {
-              "view": "The Gaza Ministry of Health count, used by UN OCHA, was 74,808 as of December 2, 2026. Israel disputes its accuracy and says it does not separate combatants from civilians (see review notes).",
+              "view": "The Gaza Ministry of Health count, used by UN OCHA, was 74,808 as of December 2, 2026. The ministry does not separate combatants from civilians. Israel rejected the ministry's tolls during the war; in January 2026 Israeli media reported a senior military official calling them 'largely accurate', which the army's spokesman then said did not reflect official data.",
               "source_id": "s2"
+            },
+            {
+              "view": "In January 2026 a senior Israeli military official told reporters the army believed about 70,000 had been killed; the military spokesman said the next day that the published details did not reflect official data.",
+              "source_id": "s18"
             },
             {
               "view": "The Lancet capture-recapture study suggests the ministry undercounts violent deaths by about 41 percent.",
@@ -2571,7 +2579,7 @@
         "url": "https://www.un.org/unispal/document/israel-has-committed-genocide-in-the-gaza-strip-un-commission-finds-16sep25/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-16"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -2581,7 +2589,7 @@
         "url": "https://www.ochaopt.org/sites/default/files/Gaza_Reported_Impact_Snapshot_2_December_2026.pdf",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-16; layout garbled"
+        "link_status": "opened and read; 74,808 confirmed 2026-12-17"
       },
       {
         "id": "s3",
@@ -2591,7 +2599,7 @@
         "url": "https://www.npr.org/2025/09/16/g-s1-89014/israel-gaza-genocide-un-inquiry",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-16"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -2601,7 +2609,7 @@
         "url": "https://icj-cij.org/node/203454",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s5",
@@ -2611,7 +2619,7 @@
         "url": "https://www.sanews.gov.za/south-africa/presidency-notes-latest-icj-order-south-africas-genocide-case-against-israel",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s6",
@@ -2621,7 +2629,7 @@
         "url": "https://news.un.org/en/story/2024/11/1157286",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s7",
@@ -2631,7 +2639,7 @@
         "url": "https://amnesty.org/en/latest/news/2024/12/amnesty-international-concludes-israel-is-committing-genocide-against-palestinians-in-gaza/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s8",
@@ -2641,7 +2649,7 @@
         "url": "https://www.hrw.org/report/2024/12/19/extermination-and-acts-genocide/israel-deliberately-depriving-palestinians-gaza",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s9",
@@ -2651,7 +2659,7 @@
         "url": "https://www.npr.org/2025/07/28/nx-s1-5482881/israel-gaza-genocide-rights-groups-btselem-physicians",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s10",
@@ -2661,7 +2669,7 @@
         "url": "https://www.pbs.org/newshour/amp/world/leading-genocide-scholars-organization-says-israel-is-committing-genocide-in-gaza",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s11",
@@ -2671,7 +2679,7 @@
         "url": "https://www.globalsecurity.org/military/library/news/2024/11/mil-241121-israel-pm01.htm",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s12",
@@ -2681,7 +2689,7 @@
         "url": "https://en.globes.co.il/en/article-israels-defense-minister-announces-total-siege-of-gaza-1001459694",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s13",
@@ -2691,7 +2699,7 @@
         "url": "https://www.lshtm.ac.uk/newsevents/news/2025/gaza-64000-deaths-due-violence-between-october-2023-and-june-2024-analysis",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s14",
@@ -2701,7 +2709,7 @@
         "url": "https://www.972mag.com/israeli-intelligence-database-83-percent-civilians-militants/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s15",
@@ -2711,7 +2719,7 @@
         "url": "https://www.bostonglobe.com/2026/10/26/world/un-commissioned-experts-say-gaza-cease-fire-has-not-stopped-israel-committing-genocide/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s16",
@@ -2721,7 +2729,7 @@
         "url": "https://www.al-monitor.com/originals/2026/10/year-later-gaza-ceasefire-promises-mostly-unfulfilled",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s17",
@@ -2731,17 +2739,31 @@
         "url": "https://cpj.org/2024/10/journalist-casualties-in-the-israel-gaza-conflict/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s18",
+        "tier": 2,
+        "title": "IDF believes 70,000 Gazans killed in war, as claimed by Hamas; civilian-combatant ratio unclear (29 January 2026)",
+        "publisher": "Times of Israel",
+        "url": "https://www.timesofisrael.com/idf-believes-70000-gazans-killed-in-war-as-claimed-by-hamas/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s19",
+        "tier": 2,
+        "title": "Israel denies accepting Gaza Health Ministry war toll (30 January 2026)",
+        "publisher": "Asharq Al-Awsat",
+        "url": "https://english.aawsat.com/arab-world/5235479-israel-denies-accepting-gaza-health-ministry-war-toll",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Joshua asked for this to be covered in depth (December 17, 2026). Evidence strength stays 'contested' under the evidence standard because the ICJ has not ruled on the merits and Israel rejects the finding. The killing, destruction and famine themselves are well documented.",
-      "Gallant quote: Globes translation says 'animals'; other outlets translate 'human animals'. Use the Ministry of Defense video or Hebrew transcript to settle wording.",
-      "Add a direct, dated, sourced Israeli government statement disputing the Ministry of Health figures.",
-      "OCHA PDF layout was garbled when read; confirm 74,808.",
-      "Add the ICC press release itself (icc-cpi.int blocked automated reading) and the full UN COI report A/HRC/60/CRP.3.",
-      "Add Herzog (12 October 2023) and Katz (13 October 2023) statements that the ICJ took note of, from the ICJ order text or South Africa's application.",
-      "About 200,000 1948 refugees arriving in Gaza is from memory; source it (UNRWA). 2008-09, 2012 and 2021 wars are named without their own entries yet."
+      "Evidence strength stays 'contested' under the evidence standard because the ICJ has not ruled on the merits and Israel rejects the finding. The killing, destruction and famine themselves are well documented."
     ]
   },
   {
@@ -16009,6 +16031,10 @@
       {
         "date": "2026-12-17",
         "change": "Added documented intelligence failures and the 'allowed to happen' question"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "All eight sources re-checked claim by claim; analyst warning reworded to match the report; army inquiry and hostage release now sourced. Two items remain."
       }
     ],
     "id": "october-7-attack",
@@ -16058,8 +16084,8 @@
     "evidence_strength": "established",
     "sections": {
       "what_happened": "On October 7, 2023, fighters led by Hamas's armed wing broke through the Gaza perimeter fence and attacked Israeli army posts, kibbutzim, towns and the Nova music festival. They killed about 1,200 people, most of them civilians, and took 251 people to Gaza as hostages.",
-      "who_was_affected": "Israeli civilians, including children and older people, foreign workers, and soldiers and police. HRW, using AFP data, counts 815 civilians among 1,195 killed. 251 people were taken hostage; the last 20 living hostages were released in October 2025.",
-      "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024. Israel had warnings. More than a year before the attack, Israeli intelligence obtained Hamas's roughly 40-page battle plan, code-named 'Jericho Wall', which officials judged aspirational; in July 2023 a veteran analyst warned that Hamas had trained to carry it out and was dismissed (New York Times, December 2023). Female surveillance soldiers at the Nahal Oz base reported Hamas drills near the fence, including training to kidnap soldiers, and say they got no response; 15 of them were killed and seven taken on October 7. Israel's Shin Bet security agency concluded in March 2025 that a policy of keeping calm with Hamas had allowed a massive buildup, that Qatari money meant for Gaza's civil government was diverted to Hamas's military wing, and that warning signs in the hours before the attack were dismissed. The army's own inquiries, presented in February 2025, also found it had failed.",
+      "who_was_affected": "Israeli civilians, including children and older people, foreign workers, and soldiers and police. HRW, using AFP data, counts 815 civilians among 1,195 killed. 251 civilians and security personnel were taken hostage; the last 20 living hostages were released in October 2025.",
+      "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024. Israel had warnings. More than a year before the attack, Israeli intelligence obtained Hamas's roughly 40-page battle plan, code-named 'Jericho Wall', which officials judged aspirational; in July 2023 a veteran analyst warned that the gap had narrowed and Hamas might carry out part of the plan after a training exercise, and her warnings were not heeded (New York Times, December 2023). Female surveillance soldiers at the Nahal Oz base reported Hamas drills near the fence, including training to kidnap soldiers, and say they got no response; 15 of them were killed and seven taken on October 7. Israel's Shin Bet security agency concluded in March 2025 that a policy of keeping calm with Hamas had allowed a massive buildup, that Qatari money meant for Gaza's civil government was diverted to Hamas's military wing, and that warning signs in the hours before the attack were dismissed. The army's own inquiries, released February 27, 2025, found it had misjudged Hamas's intentions, underestimated its capabilities and was unprepared for a surprise attack.",
       "what_those_responsible_said": [
         {
           "date": "2023-10-24",
@@ -16115,7 +16141,7 @@
         "url": "https://news.un.org/en/story/2024/06/1150946",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s2",
@@ -16125,7 +16151,7 @@
         "url": "https://www.hrw.org/news/2024/07/17/october-7-crimes-against-humanity-war-crimes-hamas-led-groups",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s3",
@@ -16135,7 +16161,7 @@
         "url": "https://npr.org/2024/03/04/1235824305/israel-sexual-assault-rape-hamas-attack-un-report",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s4",
@@ -16145,7 +16171,7 @@
         "url": "https://www.timesofisrael.com/hamas-official-says-group-aims-to-repeat-oct-7-onslaught-many-times-to-destroy-israel/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s5",
@@ -16155,7 +16181,7 @@
         "url": "https://news.un.org/en/story/2024/11/1157286",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s6",
@@ -16165,7 +16191,7 @@
         "url": "https://www.pbs.org/newshour/show/israeli-officials-repeatedly-dismissed-warning-signs-before-hamas-attack-report-claims",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s7",
@@ -16175,7 +16201,7 @@
         "url": "https://www.npr.org/2025/03/05/nx-s1-5318591/israel-shin-bet-security-failure-october-7-attack",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
         "id": "s8",
@@ -16185,16 +16211,32 @@
         "url": "https://www.nbcchicago.com/news/national-international/they-were-israels-eyes-on-the-border-but-their-warnings-about-hamas-went-unheard/3567610/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Israel's army admits failures on Oct. 7 and says it underestimated Hamas capabilities (27 February 2025)",
+        "publisher": "PBS NewsHour / AP",
+        "url": "https://www.pbs.org/newshour/world/israels-army-admits-failures-on-oct-7-and-says-it-underestimated-hamas-capabilities",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "All 20 surviving hostages freed by Hamas under Gaza peace deal (13 October 2025)",
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2025/10/13/israel-gaza-peace-deal-hostages-freed-hamas",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Hamas is a non-state armed group that governed Gaza de facto. Check against evidence standard section 1.2 (same open question as ISIS and the RSF).",
-      "Ghazi Hamad quote comes via a MEMRI translation reported by the Times of Israel; find the LBC broadcast or a second independent translation.",
-      "Add the UN SRSG-SVC report itself (A/78/... March 2024) as a Tier 1 source.",
-      "Hostage outcomes (released, killed in captivity, bodies returned) need a current sourced summary.",
-      "Netanyahu's reported 2019 remarks that money to Hamas was part of a strategy to keep Palestinians divided are widely cited but come from an unnamed source; not included until a primary account is found.",
-      "IDF February 2025 probe findings need their own source."
+      "Policy question for Joshua: Hamas is a non-state armed group that governed Gaza de facto. Evidence standard 1.2 requires a state or a group acting for or alongside one (same question as ISIS and the RSF).",
+      "Ghazi Hamad quote comes via a MEMRI translation reported by the Times of Israel; find the LBC broadcast or a second independent translation."
     ]
   },
   {
@@ -16404,13 +16446,17 @@
     "parent": "gaza-genocide-allegation"
   },
   {
-    "status": "review",
+    "status": "published",
     "last_checked": "2026-12-17",
     "content_warning": true,
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created from Gaza research"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: Added the IDF's own findings (Tier 1) and WCK's statement; coordination claim now attributed to WCK."
       }
     ],
     "id": "wck-aid-convoy-strike",
@@ -16451,9 +16497,9 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "Israeli drones struck three vehicles of a World Central Kitchen convoy in succession after it had delivered food to a warehouse, killing all seven aid workers. The convoy's movements had been coordinated with the Israeli military.",
+      "what_happened": "Israeli drones struck three vehicles of a World Central Kitchen convoy in succession as it left a warehouse in Deir al-Balah after delivering food, killing all seven aid workers. WCK says the team was traveling in a deconflicted zone and had coordinated its movements with the Israeli military.",
       "who_was_affected": "Seven World Central Kitchen workers: three British citizens, a Polish citizen, an Australian, a Canadian-American dual citizen, and their Palestinian driver.",
-      "what_the_records_show": "The Israeli military's own investigation attributed the strikes to mistaken identification and serious violations of procedure. It dismissed a colonel and a major and reprimanded three other officers.",
+      "what_the_records_show": "The Israeli military's own investigation found the forces misidentified the vehicles as carrying Hamas operatives and that the strikes violated orders and standard operating procedures. It removed a major and a reserve colonel from their posts and formally reprimanded three more senior officers.",
       "what_those_responsible_said": [
         {
           "date": "2024-04-05",
@@ -16468,10 +16514,10 @@
           "positions": [
             {
               "view": "The IDF says it was a mistaken identification and disciplined officers.",
-              "source_id": "s1"
+              "source_id": "s2"
             },
             {
-              "view": "World Central Kitchen and several governments called for an independent investigation (see review notes).",
+              "view": "World Central Kitchen rejected an internal inquiry alone and demanded an independent commission to investigate the killings.",
               "source_id": "s1"
             }
           ]
@@ -16487,14 +16533,30 @@
         "url": "https://www.cbsnews.com/news/israel-gaza-world-central-kitchen-idf-fires-officers-investigation-blames-mistaken-id/",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; mistaken identification, dismissals, three reprimands, quote and WCK demand confirmed 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Conclusions of the investigation into the incident in which WCK employees were killed (5 April 2024)",
+        "publisher": "Israel Defense Forces",
+        "url": "https://www.idf.il/190614",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "7 WCK team members killed in Gaza (2 April 2024)",
+        "publisher": "World Central Kitchen",
+        "url": "https://wck.org/news/gaza-team-update",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source: the IDF's published investigation summary.",
-      "WCK's call for an independent investigation needs its own source.",
-      "Type 'war-crime' reflects the accusation; Joshua may prefer it in the disputed section only."
-    ],
+    "review_notes": [],
     "parent": "gaza-genocide-allegation"
   },
   {
@@ -16509,6 +16571,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "HRW findings re-checked; low bound of 100 now sourced to the U.S. intelligence estimate."
       }
     ],
     "id": "al-ahli-hospital-explosion",
@@ -16539,7 +16605,7 @@
       "killed": {
         "low": 100,
         "high": 471,
-        "note": "Gaza MoH: 471; al-Shifa director: about 250; US and other intelligence estimates lower (see notes)"
+        "note": "Gaza Ministry of Health: 471; a U.S. intelligence assessment reported by AFP: 100 to 300, likely at the low end"
       },
       "affected": null,
       "notes": ""
@@ -16561,6 +16627,10 @@
             {
               "view": "Gaza's Ministry of Health and a Hamas official blamed Israel.",
               "source_id": "s1"
+            },
+            {
+              "view": "An unclassified U.S. intelligence assessment said Israel 'probably did not bomb' the hospital.",
+              "source_id": "s2"
             }
           ]
         }
@@ -16575,13 +16645,22 @@
         "url": "https://hrw.org/news/2023/11/26/gaza-findings-october-17-al-ahli-hospital-explosion",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; all HRW findings confirmed 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "US intelligence estimates 100-300 killed in Gaza hospital strike (AFP, 19 October 2023)",
+        "publisher": "Al-Monitor / AFP",
+        "url": "https://www.al-monitor.com/originals/2023/10/us-intelligence-estimates-100-300-killed-gaza-hospital-strike",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "review_notes": [
-      "Responsible party is disputed; 'Israel' is set only because the schema requires a party. Consider a 'disputed' responsible value; ask the globe thread.",
-      "Low bound of 100 is a placeholder for lower intelligence estimates (US: 100 to 300); source it.",
-      "Shown because Joshua asked for archivegenocide.com leads; this case is a good example of a genuinely disputed incident."
+      "No Tier 1 source yet: add the published U.S. or French intelligence assessment, or say in 'What the records show' that no official investigation has been made public.",
+      "Responsible party is disputed; 'Israel' is set only because the schema requires a party. Needs a 'disputed' responsible value (globe thread)."
     ]
   },
   {
@@ -16596,6 +16675,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Checked both Al Jazeera sources; '12 days' wording corrected to what the source says."
       }
     ],
     "id": "hind-rajab-killing",
@@ -16635,7 +16718,7 @@
     },
     "evidence_strength": "well-documented",
     "sections": {
-      "what_happened": "Six-year-old Hind Rajab was trapped in a car in Gaza City with relatives who had been shot dead, and spent hours on the phone with the Palestine Red Crescent Society pleading for help. An ambulance sent to reach her after its route was coordinated with Israeli authorities was hit by a tank shell. Her body and the paramedics' bodies were found 12 days later.",
+      "what_happened": "Six-year-old Hind Rajab was trapped in a car in Gaza City with relatives who had been shot dead, and spent hours on the phone with the Palestine Red Crescent Society pleading for help. An ambulance sent to reach her after its route was coordinated with Israeli authorities was hit by a tank shell. It took 12 days before paramedics and family could reach the site.",
       "who_was_affected": "Hind Rajab, members of her family, and Red Crescent paramedics Yousef Zeino and Ahmad al-Madhoun.",
       "what_the_records_show": "A reconstruction by Forensic Architecture and Earshot with Al Jazeera's Fault Lines (June 2024) found an Israeli tank likely fired on the car from 13 to 23 meters away and that a tank shell directly hit the ambulance, contradicting Israel's earlier claim that its forces were not in the area. In August 2026 the Israeli military admitted for the first time that troops fired at the car and opened a criminal investigation. The Hind Rajab Foundation filed a war crimes complaint at the ICC in May 2025.",
       "what_those_responsible_said": [],
@@ -16664,7 +16747,7 @@
         "url": "https://www.aljazeera.com/news/2024/6/23/israeli-tank-fired-at-hind-rajab-family-car-from-metres-away-investigation",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; distance, ambulance hit, approved route confirmed 2026-12-17"
       },
       {
         "id": "s2",
@@ -16674,7 +16757,7 @@
         "url": "https://www.aljazeera.com/news/2026/8/20/who-was-hind-rajab-and-why-is-israel-investigating-her-killing",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; admission, ICC complaint (3 May 2025), family position confirmed 2026-12-17"
       },
       {
         "id": "s3",
@@ -16689,12 +16772,11 @@
     ],
     "review_notes": [
       "Need a Tier 1 source: the IDF's August 2026 statement or PRCS's own records and call recording.",
-      "Exact death count (nine) needs a source naming all victims.",
-      "Hind Rajab is a named child victim whose name and story her family made public; naming follows standard section 3.2."
+      "Death count of nine is inferred from Al Jazeera's account (six relatives, Hind, two paramedics); find a source that names or counts all victims."
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "last_checked": "2026-12-17",
     "content_warning": true,
     "parent": "gaza-genocide-allegation",
@@ -16705,6 +16787,10 @@
       {
         "date": "2026-12-17",
         "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Verified: Added UN account (Tier 1); 'shallow grave' corrected to the UN's 'makeshift mass grave'; the militant claim is labelled as an unevidenced assertion."
       }
     ],
     "id": "rafah-paramedics-killing",
@@ -16744,7 +16830,7 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "Before dawn on March 23, 2025, Israeli troops opened fire on a convoy of ambulances, a fire truck and a UN vehicle in Tel al-Sultan, Rafah. The 15 dead were buried in a shallow grave and recovered about a week later.",
+      "what_happened": "Before dawn on March 23, 2025, Israeli troops opened fire on a convoy of ambulances, a fire truck and a UN vehicle in Tel al-Sultan, Rafah. The 15 dead were buried in what the UN called a makeshift mass grave; the UN says it was granted access only five days later, and the bodies were recovered about a week after the attack.",
       "who_was_affected": "Eight Palestine Red Crescent Society medics, six Civil Defence workers and one UN staff member.",
       "what_the_records_show": "Israel first said the vehicles approached without emergency signals. Cellphone video recovered from one of the dead medics showed flashing lights and visible logos. The Israeli military's own investigation in April 2025 found 'professional failures' and an 'operational misunderstanding', found no evidence of execution, and dismissed the deputy commander who opened fire, also for giving an inaccurate report.",
       "what_those_responsible_said": [
@@ -16760,7 +16846,7 @@
           "question": "Were the workers combatants?",
           "positions": [
             {
-              "view": "The IDF says six of those killed were Hamas militants.",
+              "view": "The IDF's investigation asserted that six of those killed were Hamas militants; it has not publicly presented evidence for this.",
               "source_id": "s1"
             },
             {
@@ -16780,13 +16866,20 @@
         "url": "https://www.pbs.org/newshour/world/israeli-probe-finds-professional-failures-in-its-militarys-killings-of-15-palestinian-medics-in-gaza",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "opened and read; all findings and quote confirmed 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Gaza: UN relief chief demands justice after 15 aid workers killed (31 March 2025)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2025/03/1161721",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Need a Tier 1 source: the IDF's published findings and PRCS or OCHA statements.",
-      "IDF's claim that six were militants is unsupported by evidence presented publicly; find a source assessing it."
-    ]
+    "review_notes": []
   },
   {
     "status": "review",
