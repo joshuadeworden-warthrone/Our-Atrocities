@@ -2312,7 +2312,14 @@
       "october-7-attack",
       "gaza-famine-starvation",
       "gaza-aid-seeker-killings",
-      "wck-aid-convoy-strike"
+      "wck-aid-convoy-strike",
+      "al-ahli-hospital-explosion",
+      "hind-rajab-killing",
+      "rafah-paramedics-killing",
+      "gaza-hospital-mass-graves",
+      "nuseirat-hostage-raid",
+      "rafah-tent-camp-strike",
+      "al-jazeera-journalists-strike"
     ],
     "location": {
       "name": "Gaza Strip",
@@ -14986,7 +14993,8 @@
       "Israel's position (denial of starvation policy, Hamas diversion of aid, rejection of the IPC finding) needs a direct, dated, sourced statement; currently attributed to s2 as a placeholder.",
       "March to May 2025 aid halt is from memory; add a source.",
       "Add the IPC report itself and starvation death counts from the Gaza Ministry of Health."
-    ]
+    ],
+    "parent": "gaza-genocide-allegation"
   },
   {
     "status": "review",
@@ -15074,7 +15082,8 @@
     "review_notes": [
       "Needs a Tier 1 source: OHCHR's own press releases (July and August 2025) and final count through the October 2025 ceasefire (reported as over 1,700 by August).",
       "Add a dated, direct IDF statement."
-    ]
+    ],
+    "parent": "gaza-genocide-allegation"
   },
   {
     "status": "review",
@@ -15167,6 +15176,666 @@
       "Needs a Tier 1 source: the IDF's published investigation summary.",
       "WCK's call for an independent investigation needs its own source.",
       "Type 'war-crime' reflects the accusation; Joshua may prefer it in the disputed section only."
+    ],
+    "parent": "gaza-genocide-allegation"
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "parent": "gaza-genocide-allegation",
+    "related": [
+      "gaza-genocide-allegation"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      }
+    ],
+    "id": "al-ahli-hospital-explosion",
+    "title": "Al-Ahli hospital explosion",
+    "location": {
+      "name": "Al-Ahli Arab (Baptist) Hospital, Gaza City",
+      "country": "Palestine",
+      "lat": 31.505,
+      "lng": 34.461,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2023-10-17",
+      "end": "2023-10-17",
+      "display": "October 17, 2023"
+    },
+    "responsible": [
+      {
+        "party": "Disputed",
+        "unit": "Israel says a misfired Palestinian Islamic Jihad rocket; Gaza authorities blame an Israeli strike"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 100,
+        "high": 471,
+        "note": "Gaza MoH: 471; al-Shifa director: about 250; US and other intelligence estimates lower (see notes)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "contested",
+    "sections": {
+      "what_happened": "An explosion struck the courtyard of al-Ahli Arab Hospital, where many displaced people were sheltering, on the evening of October 17, 2023.",
+      "who_was_affected": "Displaced civilians and patients sheltering at the hospital. Gaza's Ministry of Health reported 471 killed and 342 injured; HRW could not verify that count and noted it is much higher than other estimates.",
+      "what_the_records_show": "Human Rights Watch found on November 26, 2023 that the evidence points to a rocket-propelled munition of a type commonly used by Palestinian armed groups, and that a large air-dropped bomb was highly unlikely. It could not conclusively identify the munition and called for an independent investigation, noting that Gaza authorities held munition remnants they had not shared.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who caused the explosion?",
+          "positions": [
+            {
+              "view": "Israel says a Palestinian Islamic Jihad rocket misfired; HRW found this plausible but not proven.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Gaza's Ministry of Health and a Hamas official blamed Israel.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Gaza: Findings on October 17 al-Ahli Hospital Explosion (26 November 2023)",
+        "publisher": "Human Rights Watch",
+        "url": "https://hrw.org/news/2023/11/26/gaza-findings-october-17-al-ahli-hospital-explosion",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Responsible party is disputed; 'Israel' is set only because the schema requires a party. Consider a 'disputed' responsible value; ask the globe thread.",
+      "Low bound of 100 is a placeholder for lower intelligence estimates (US: 100 to 300); source it.",
+      "Shown because Joshua asked for archivegenocide.com leads; this case is a good example of a genuinely disputed incident."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "parent": "gaza-genocide-allegation",
+    "related": [
+      "gaza-genocide-allegation"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      }
+    ],
+    "id": "hind-rajab-killing",
+    "title": "Killing of Hind Rajab and two paramedics",
+    "location": {
+      "name": "Tel al-Hawa, Gaza City",
+      "country": "Palestine",
+      "lat": 31.505,
+      "lng": 34.43,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2024-01-29",
+      "end": "2024-01-29",
+      "display": "January 29, 2024"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israeli armored forces in Gaza City"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 9,
+        "high": 9,
+        "note": "Hind Rajab (6), six relatives, and paramedics Yousef Zeino and Ahmad al-Madhoun (needs a source listing all names)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "sections": {
+      "what_happened": "Six-year-old Hind Rajab was trapped in a car in Gaza City with relatives who had been shot dead, and spent hours on the phone with the Palestine Red Crescent Society pleading for help. An ambulance sent to reach her after its route was coordinated with Israeli authorities was hit by a tank shell. Her body and the paramedics' bodies were found 12 days later.",
+      "who_was_affected": "Hind Rajab, members of her family, and Red Crescent paramedics Yousef Zeino and Ahmad al-Madhoun.",
+      "what_the_records_show": "A reconstruction by Forensic Architecture and Earshot with Al Jazeera's Fault Lines (June 2024) found an Israeli tank likely fired on the car from 13 to 23 meters away and that a tank shell directly hit the ambulance, contradicting Israel's earlier claim that its forces were not in the area. In August 2026 the Israeli military admitted for the first time that troops fired at the car and opened a criminal investigation. The Hind Rajab Foundation filed a war crimes complaint at the ICC in May 2025.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who is responsible, and was it deliberate?",
+          "positions": [
+            {
+              "view": "The Israeli military now says troops fired at an approaching vehicle and cites failures in coordinating the ambulance's movement.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Her family and rights groups reject the internal investigation and want an independent international one.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Israeli tank fired at Hind Rajab family car from metres away: investigation (23 June 2024)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2024/6/23/israeli-tank-fired-at-hind-rajab-family-car-from-metres-away-investigation",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Who was Hind Rajab and why is Israel investigating her killing? (20 August 2026)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/8/20/who-was-hind-rajab-and-why-is-israel-investigating-her-killing",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Killing of Hind Rajab",
+        "publisher": "Forensic Architecture",
+        "url": "https://forensic-architecture.org/investigation/the-killing-of-hind-rajab",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "unverified: page needs JavaScript"
+      }
+    ],
+    "review_notes": [
+      "Need a Tier 1 source: the IDF's August 2026 statement or PRCS's own records and call recording.",
+      "Exact death count (nine) needs a source naming all victims.",
+      "Hind Rajab is a named child victim whose name and story her family made public; naming follows standard section 3.2."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "parent": "gaza-genocide-allegation",
+    "related": [
+      "gaza-genocide-allegation"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      }
+    ],
+    "id": "rafah-paramedics-killing",
+    "title": "Killing of 15 paramedics and rescue workers in Rafah",
+    "location": {
+      "name": "Tel al-Sultan, Rafah",
+      "country": "Palestine",
+      "lat": 31.3,
+      "lng": 34.24,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2025-03-23",
+      "end": "2025-03-23",
+      "display": "March 23, 2025"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israeli Golani Brigade reconnaissance unit (per IDF probe)"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 15,
+        "high": 15,
+        "note": "8 Red Crescent, 6 Civil Defence, 1 UN staff member"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "Before dawn on March 23, 2025, Israeli troops opened fire on a convoy of ambulances, a fire truck and a UN vehicle in Tel al-Sultan, Rafah. The 15 dead were buried in a shallow grave and recovered about a week later.",
+      "who_was_affected": "Eight Palestine Red Crescent Society medics, six Civil Defence workers and one UN staff member.",
+      "what_the_records_show": "Israel first said the vehicles approached without emergency signals. Cellphone video recovered from one of the dead medics showed flashing lights and visible logos. The Israeli military's own investigation in April 2025 found 'professional failures' and an 'operational misunderstanding', found no evidence of execution, and dismissed the deputy commander who opened fire, also for giving an inaccurate report.",
+      "what_those_responsible_said": [
+        {
+          "date": "2025-04-20",
+          "speaker": "Israel Defense Forces, on its investigation (as reported by PBS NewsHour/AP)",
+          "quote": "regrets the harm caused to uninvolved civilians",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Were the workers combatants?",
+          "positions": [
+            {
+              "view": "The IDF says six of those killed were Hamas militants.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The Palestine Red Crescent says the men were targeted at close range while on a rescue mission.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Israeli probe finds 'professional failures' in its military's killings of 15 Palestinian medics in Gaza (20 April 2025)",
+        "publisher": "PBS NewsHour (AP)",
+        "url": "https://www.pbs.org/newshour/world/israeli-probe-finds-professional-failures-in-its-militarys-killings-of-15-palestinian-medics-in-gaza",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Need a Tier 1 source: the IDF's published findings and PRCS or OCHA statements.",
+      "IDF's claim that six were militants is unsupported by evidence presented publicly; find a source assessing it."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "parent": "gaza-genocide-allegation",
+    "related": [
+      "gaza-genocide-allegation"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      }
+    ],
+    "id": "gaza-hospital-mass-graves",
+    "title": "Mass graves at Nasser and al-Shifa hospitals",
+    "location": {
+      "name": "Nasser Medical Complex, Khan Younis",
+      "country": "Palestine",
+      "lat": 31.344,
+      "lng": 34.296,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2024-03",
+      "end": "2024-04",
+      "display": "Graves uncovered April 2024, after Israeli raids in March and April 2024"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israel Defense Forces raids on Nasser and al-Shifa hospitals"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 313,
+        "high": 313,
+        "note": "283 bodies at Nasser and 30 at al-Shifa (OHCHR, April 23, 2024); not all killed by the same cause"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "sections": {
+      "what_happened": "After Israeli forces withdrew from Nasser hospital in Khan Younis and al-Shifa hospital in Gaza City in spring 2024, Palestinian civil defence teams uncovered mass graves in the hospital grounds.",
+      "who_was_affected": "283 bodies recovered at Nasser (42 identified) and 30 at al-Shifa (12 identified) by April 23, 2024. Some were reportedly found stripped with hands tied, according to OHCHR.",
+      "what_the_records_show": "UN High Commissioner for Human Rights Volker Türk said he was horrified, stated that the intentional killing of civilians, detainees and others hors de combat is a war crime, and called for independent investigations.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How did these people die and who buried them?",
+          "positions": [
+            {
+              "view": "OHCHR reported some victims were found with hands tied and called for independent investigation.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Israel says some graves at Nasser were dug earlier by Palestinians and that troops examined bodies there while searching for hostages (see review notes).",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "UN rights chief 'horrified' by mass graves at Gaza hospitals (23 April 2024)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2024/04/1148876",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Israel's position on the Nasser graves is from memory; add a dated IDF statement.",
+      "Check whether any independent investigation has since reported."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "parent": "gaza-genocide-allegation",
+    "related": [
+      "gaza-genocide-allegation"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      }
+    ],
+    "id": "nuseirat-hostage-raid",
+    "title": "Nuseirat hostage rescue raid",
+    "location": {
+      "name": "Nuseirat refugee camp",
+      "country": "Palestine",
+      "lat": 31.45,
+      "lng": 34.39,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2024-06-08",
+      "end": "2024-06-08",
+      "display": "June 8, 2024"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israel Defense Forces and police special units"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 274,
+        "high": 274,
+        "note": "Gaza health officials: at least 274, including dozens of women and children; IDF gave a lower figure (needs source)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "sections": {
+      "what_happened": "Israeli special forces raided two buildings in the crowded Nuseirat refugee camp in daylight and rescued four Israeli hostages, under heavy air and ground fire.",
+      "who_was_affected": "Four hostages were freed. Gaza health officials said at least 274 Palestinians were killed, including dozens of women and children.",
+      "what_the_records_show": "The UN human rights office said Israel's conduct raised serious concerns about proportionality, distinction and precaution, that Palestinian armed groups holding hostages in densely populated areas put civilians at added risk, and that the actions of both parties may amount to war crimes.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was the civilian toll lawful?",
+          "positions": [
+            {
+              "view": "OHCHR said the actions of both Israeli forces and Palestinian armed groups may amount to war crimes.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Israel says it was a rescue operation against Hamas fighters holding hostages among civilians (see review notes).",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "UN says Israeli forces, Palestinian armed groups may have committed war crimes in deadly raid (11 June 2024)",
+        "publisher": "PBS NewsHour (AP)",
+        "url": "https://www.pbs.org/newshour/amp/world/un-says-israeli-forces-palestinian-armed-groups-may-have-committed-war-crimes-in-deadly-raid",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Add OHCHR's own statement as a Tier 1 source and the IDF's casualty estimate with a source."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "parent": "gaza-genocide-allegation",
+    "related": [
+      "gaza-genocide-allegation"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      }
+    ],
+    "id": "rafah-tent-camp-strike",
+    "title": "Rafah tent camp strike and fire",
+    "location": {
+      "name": "Tal al-Sultan displacement camp, Rafah",
+      "country": "Palestine",
+      "lat": 31.31,
+      "lng": 34.235,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2024-05-26",
+      "end": "2024-05-26",
+      "display": "May 26, 2024"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israeli Air Force"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "war-crime"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 45,
+        "high": 45,
+        "note": "Gaza Health Ministry and Palestinian Red Crescent"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "sections": {
+      "what_happened": "On the night of May 26, 2024, an Israeli airstrike targeting Hamas commanders hit an area of tents housing displaced people in Tal al-Sultan, Rafah, setting off a fire. The strike came two days after the ICJ ordered Israel to halt its offensive in Rafah.",
+      "who_was_affected": "At least 45 people were killed, including at least 12 women, eight children and three older people, according to the Gaza Health Ministry.",
+      "what_the_records_show": "The Israeli military said the strike killed two senior Hamas militants and opened an investigation. The ICJ had ordered Israel on May 24, 2024 to halt its military offensive in Rafah.",
+      "what_those_responsible_said": [
+        {
+          "date": "2024-05-27",
+          "speaker": "Benjamin Netanyahu, Prime Minister of Israel",
+          "quote": "Despite our utmost efforts not to harm innocent civilians, last night, there was a tragic mistake.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Why did the fire spread?",
+          "positions": [
+            {
+              "view": "The IDF said it targeted a Hamas installation and was investigating; it later suggested secondary explosions (see review notes).",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Netanyahu acknowledges 'tragic mistake' after Rafah strike kills at least 45 Palestinians (27 May 2024)",
+        "publisher": "PBS NewsHour (AP)",
+        "url": "https://www.pbs.org/newshour/world/netanyahu-acknowledges-tragic-mistake-after-rafah-strike-kills-at-least-45-palestinians",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Secondary-explosion explanation is from memory; source it or remove it.",
+      "Add the ICJ order of 24 May 2024 as a Tier 1 source."
+    ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-17",
+    "content_warning": true,
+    "parent": "gaza-genocide-allegation",
+    "related": [
+      "gaza-genocide-allegation"
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created as a Gaza sub-event (lead from archivegenocide.com topic index; sourced to records below)"
+      }
+    ],
+    "id": "al-jazeera-journalists-strike",
+    "title": "Strike on journalists' tent near al-Shifa",
+    "location": {
+      "name": "Outside al-Shifa hospital, Gaza City",
+      "country": "Palestine",
+      "lat": 31.524,
+      "lng": 34.445,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2025-08-10",
+      "end": "2025-08-10",
+      "display": "August 10, 2025"
+    },
+    "responsible": [
+      {
+        "party": "Israel",
+        "unit": "Israel Defense Forces (Israel acknowledged targeting Anas al-Sharif)"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 6,
+        "high": 6,
+        "note": "journalists (CPJ)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "An Israeli strike hit a tent used by journalists outside al-Shifa hospital, killing Al Jazeera correspondent Anas al-Sharif and five other journalists. The Israeli military said it targeted al-Sharif.",
+      "who_was_affected": "Anas al-Sharif and Mohammed Qreiqeh (correspondents), Ibrahim Zaher and Mohammed Noufal (camera operators), and freelancers Moamen Aliwa and Mohammad al-Khaldi. CPJ counts 187 Palestinian journalists killed in Gaza during the war.",
+      "what_the_records_show": "In July 2025 CPJ had called for al-Sharif's protection after an IDF spokesperson accused him of Hamas membership. CPJ said Israel had accused journalists of terrorism without credible proof.",
+      "what_those_responsible_said": [
+        {
+          "date": "2025-08-10",
+          "speaker": "Israel Defense Forces (as reported by CPJ)",
+          "quote": "advancing rocket attacks against Israeli civilians and [Israeli] troops",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was al-Sharif a combatant?",
+          "positions": [
+            {
+              "view": "Israel says he headed a Hamas cell.",
+              "source_id": "s1"
+            },
+            {
+              "view": "CPJ says Israel offered no credible proof and called the killings murder.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Israel kills Al Jazeera journalists in targeted Gaza City airstrike (August 2025)",
+        "publisher": "Committee to Protect Journalists",
+        "url": "https://cpj.org/2025/08/israel-kills-al-jazeera-journalists-in-targeted-gaza-city-airstrike/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Journalist casualties in the Israel-Gaza war (as of 2 December 2026)",
+        "publisher": "Committee to Protect Journalists",
+        "url": "https://cpj.org/2024/10/journalist-casualties-in-the-israel-gaza-conflict/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read 2026-12-17"
+      }
+    ],
+    "review_notes": [
+      "Add the IDF statement itself as a Tier 1 source."
     ]
   }
 ]
