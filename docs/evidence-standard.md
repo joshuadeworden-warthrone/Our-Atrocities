@@ -8,6 +8,7 @@ An event is included when **all three** are true:
 
 1. **It happened, and the core facts are documented** by at least one Tier 1 or Tier 2 source (see section 2).
 2. **A state, or a group acting for or alongside a state, was responsible**, or it is a protest or restriction tied to such an action.
+   **Exception: documented corporate cover-ups.** A company or industry can be the responsible party when a court, government inquiry or the company's own released documents show that it knowingly hid serious harm to the public (for example the tobacco industry hiding the link between smoking and cancer). These appear in Covert & theories with the party named as the company or industry, never as a state.
 3. **It falls into one of the event types** in section 4.
 
 Scale alone does not qualify an event. Size is recorded and filterable, not a gate.
