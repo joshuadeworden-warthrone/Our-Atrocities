@@ -743,6 +743,33 @@
     ['Unproven theories', function (e) { return e.evidence_strength === 'unproven'; }],
     ['Disproven theories', function (e) { return e.evidence_strength === 'disproven'; }]
   ];
+  // Featured cases, in the order Joshua listed them. Matched on id or title so new entries slot in by name.
+  var FEATURED = [[/mkultra/i], [/tuskegee/i], [/prism/i, /nsa-mass/i], [/cointelpro/i], [/watergate/i], [/tobacco/i], [/northwoods/i], [/tonkin/i], [/paperclip/i], [/nayirah/i]];
+  function featuredList(pool) {
+    var out = [];
+    FEATURED.forEach(function (slot) {
+      for (var i = 0; i < slot.length; i++) {
+        var hit = pool.find(function (e) { return out.indexOf(e) === -1 && slot[i].test(e.id + ' ' + e.title); });
+        if (hit) { out.push(hit); return; }
+      }
+    });
+    return out;
+  }
+  function revealedYear(e) {
+    var d = (e.declassified || []).map(function (x) { return yearOf(x.date); }).filter(function (y) { return y != null; }).sort();
+    return d[0] || null;
+  }
+  function fileCard(e) {
+    var c = markerColor(e), m = (media[e.id] || [])[0], rv = revealedYear(e);
+    return '<article class="lesson-card file-card" style="--c:' + c + '">' +
+      '<div class="lesson-art"><span class="lesson-glyph">' + esc(glyph(e)) + '</span>' +
+      (m ? '<img src="' + esc(m.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+      '<span class="file-badge badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span></div>' +
+      '<div class="lesson-info"><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' +
+      '<h3>' + esc(e.title) + '</h3><p>' + esc(teaser(e)) + '</p>' +
+      (rv ? '<p class="chapters">Came to light: ' + rv + '</p>' : '') +
+      '<button type="button" class="primary" data-go="' + esc(e.id) + '">' + (isTheory(e) ? 'Check the claim' : 'Open the file') + '</button></div></article>';
+  }
   function teaser(e) {
     var t = (e.theory && e.theory.claim) ? 'The claim: ' + e.theory.claim : ((e.sections && e.sections.what_happened) || '');
     return t.length > 150 ? t.slice(0, 147).replace(/\s+\S*$/, '') + '…' : t;
@@ -772,6 +799,20 @@
     var pool = events.filter(matches);
     var used = {};
     var groups = topicGroups();
+    if (state.section === 'covert') {
+      var feat = featuredList(pool);
+      feat.forEach(function (e) { used[e.id] = 1; });
+      var fh = feat.length ? '<section class="topic-group"><h3>Featured files <small>' + feat.length + '</small></h3><div class="lesson-grid">' + feat.map(fileCard).join('') + '</div></section>' : '';
+      var rest = groups.map(function (g) {
+        var list = pool.filter(function (e) { return !used[e.id] && g[1](e); });
+        list.forEach(function (e) { used[e.id] = 1; });
+        if (!list.length) return '';
+        list.sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
+        return '<section class="topic-group"><h3>' + esc(g[0]) + ' <small>' + list.length + '</small></h3><div class="lesson-grid">' + list.map(fileCard).join('') + '</div></section>';
+      }).join('');
+      $('topics-body').innerHTML = (fh + rest) || '<p class="notes">No topics match the current filters.</p>';
+      return;
+    }
     var byDate = state.section === 'now';
     var html = groups.map(function (g) {
       var list = pool.filter(function (e) { return !used[e.id] && g[1](e); });
@@ -810,7 +851,7 @@
   function setupTopics() {
     $('topics-body').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-go]'); if (!b) return;
-      if (window.innerWidth <= 700) showTopics(false);
+      if (window.innerWidth <= 700 || state.section === 'covert') showTopics(false);
       openStory(b.getAttribute('data-go'));
     });
     $('topics-close').addEventListener('click', function () { showTopics(false); });

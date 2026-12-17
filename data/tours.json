@@ -352,6 +352,10 @@
       },
       {
         "chapter": "Cold War",
+        "event": "big-tobacco-concealment"
+      },
+      {
+        "chapter": "Cold War",
         "event": "mkultra"
       },
       {
@@ -383,8 +387,16 @@
         "event": "operation-chaos-shamrock-minaret"
       },
       {
+        "chapter": "Cold War",
+        "event": "watergate-cover-up"
+      },
+      {
         "chapter": "Late Cold War",
         "event": "iran-contra-affair"
+      },
+      {
+        "chapter": "After the Cold War",
+        "event": "nayirah-testimony"
       },
       {
         "chapter": "After 9/11",
@@ -393,6 +405,10 @@
       {
         "chapter": "After 9/11",
         "event": "nsa-mass-surveillance-2013"
+      },
+      {
+        "chapter": "After 9/11",
+        "event": "prism-section-702"
       }
     ],
     "section": "covert"
