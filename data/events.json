@@ -12669,6 +12669,26 @@
         "archived_url": "",
         "checked": "",
         "link_status": "not yet opened"
+      },
+      {
+        "id": "s15",
+        "tier": 1,
+        "title": "The September 11 Detainees (Office of the Inspector General, June 2003), Chapter 2",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://oig.justice.gov/sites/default/files/archive/special/0306/chapter2.htm",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
+      },
+      {
+        "id": "s16",
+        "tier": 2,
+        "title": "Fact check: Epstein allegedly owned painting of George W. Bush with paper planes and towers",
+        "publisher": "Yahoo News",
+        "url": "https://www.yahoo.com/news/fact-check-epstein-allegedly-owned-180600772.html",
+        "archived_url": "",
+        "checked": "",
+        "link_status": "not yet opened"
       }
     ],
     "related": [
@@ -12692,6 +12712,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-17",
+        "change": "Expanded the 'dancing Israelis' card; added the 'War Games' painting card"
       }
     ],
     "theory": {
@@ -12787,7 +12811,8 @@
       "Why might some theories about 9/11 shift the blame from the hijackers to Jews or Israel? Who benefits from that?"
     ],
     "review_notes": [
-      "Dec 17: five claim cards added from Joshua's notes (jet fuel, South Tower molten flow, squibs, 2009 nano-thermite paper, PNAC). Need sources: NIST FAQ on molten aluminum and squibs, the PNAC report itself, and a source on the Bentham journal editor's resignation. Joshua asked to move the entry out of 'disproven'; kept, because every investigation refutes the core claim (see thread). The documented failures stay in nine-eleven-unresolved-questions."
+      "Dec 17: five claim cards added from Joshua's notes (jet fuel, South Tower molten flow, squibs, 2009 nano-thermite paper, PNAC). Need sources: NIST FAQ on molten aluminum and squibs, the PNAC report itself, and a source on the Bentham journal editor's resignation. Joshua asked to move the entry out of 'disproven'; kept, because every investigation refutes the core claim (see thread). The documented failures stay in nine-eleven-unresolved-questions.",
+      "Dec 17: dancing-Israelis card expanded (company, owner, van contents, arrest statement, TV quote, 71 days, polygraphs, visa deportation) and 'War Games' painting card added from Joshua's notes. The 5 men are not named here: they were never charged. Need direct sources for the van contents, the arrest quote and the Israeli TV quote, and a better source than Yahoo for the painting."
     ],
     "claims": [
       {
@@ -12841,12 +12866,13 @@
       },
       {
         "claim": "The 'dancing Israelis' had advance knowledge.",
-        "believers_say": "Five Israelis were seen filming the burning towers from New Jersey and appearing to celebrate, and some say they were Mossad agents.",
-        "evidence": "This event is real. On 9/11 a New Jersey woman saw men on a van roof photographing the burning towers and appearing happy, and reported them. Police stopped the van that afternoon and arrested five Israeli men, aged 22 to 27, who worked for Urban Moving. The FBI moved the case to counterintelligence. An immigration judge ordered them deported; after 71 days in detention they were sent back to Israel. The FBI said its investigation had 'not identified anybody' in the U.S. with advance knowledge of 9/11, and in March 2002 found 'no credence' to separate rumors of an Israeli 'art student' spy ring. The Forward reported that the FBI concluded two of the men were Israeli intelligence operatives, which they and Israel denied. Celebrating, and even possible spying, is not evidence of foreknowledge of the attacks.",
+        "believers_say": "Five young Israeli men were seen on a van roof in New Jersey photographing the burning towers and appearing to celebrate. They worked for Urban Moving Systems, which some U.S. officials suspected was a front for Israeli intelligence; its owner left for Israel soon after. Police reported cash, foreign passports and a box cutter in the van, and one man reportedly told officers 'we are not your problem.' On Israeli TV months later, one said they had been there to 'document the event.'",
+        "evidence": "The arrests and the suspicions are real. ABC's 20/20 reported in 2002 that officials suspected the moving company of being an Israeli intelligence front, and that its owner left the U.S. before the FBI could re-interview him. The men were held for 71 days and given polygraph tests during the FBI's 9/11 investigation (PENTTBOM), then deported for immigration violations, mainly working on tourist visas. The FBI said it had found no one in the U.S. with advance knowledge of the attacks, and no link between the men and al-Qaeda. The Forward reported that the FBI concluded two of them were Israeli intelligence operatives, which they and Israel denied. Celebrating, filming, and even spying on local radical networks are not evidence of foreknowledge of or a role in the attacks. The details about the van's contents and the arrest statement come from police reports quoted in the press and still need a direct source here.",
         "verdict": "Partly true, overstated",
         "sources_for": [
           "s6",
-          "s7"
+          "s7",
+          "s15"
         ]
       },
       {
@@ -12913,6 +12939,15 @@
         "evidence": "The quote is real. The report, Rebuilding America's Defenses, argued for higher defense spending and said change would be slow without such an event. It is a public policy paper; no investigation has found it linked to planning the attacks. Motive is not evidence that someone carried out an act.",
         "verdict": "Partly true, overstated",
         "sources_for": []
+      },
+      {
+        "claim": "A painting of Bush playing with paper planes and two toppled towers hung in Jeffrey Epstein's house as a 9/11 clue.",
+        "believers_say": "Viral posts show a painting of George W. Bush in the Oval Office holding paper airplanes beside two fallen Jenga towers, and say it hung in Epstein's Manhattan mansion.",
+        "evidence": "The painting is real: 'War Games' by Australian artist Petrina Ryan-Kleid, made in 2012 for her master's thesis show at the New York Academy of Art as political satire. Epstein bought a different painting from the same show, 'Parsing Bill', which shows Bill Clinton in a blue dress and was photographed in his home in 2019. Fact-checkers found no evidence Epstein owned 'War Games'; the two paintings were merged in online posts. Even if he had, owning satire would not be evidence about 9/11.",
+        "verdict": "False",
+        "sources_for": [
+          "s16"
+        ]
       }
     ],
     "additions": [

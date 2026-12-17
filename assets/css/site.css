@@ -544,12 +544,6 @@ details.changelog summary { cursor: pointer; color: var(--muted, #9aa3b5); }
 .text-view, .text-view body { overflow: auto !important; height: auto !important; }
 .text-view .story { position: static; width: min(760px, calc(100vw - 28px)); margin: 96px auto 60px; max-height: none; bottom: auto; overflow: visible; }
 
-.t-controls { display: flex; align-items: center; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
-.t-controls > button { font-size: 13px; padding: 3px 8px; }
-.t-eras { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
-.t-eras button { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #0d1220; }
-.t-eras button.on { background: var(--accent); color: #111; }
-@media (max-width: 700px) { .t-eras { margin-left: 0; } }
 .text-view .story, .text-view .story * { scroll-margin-top: 110px; }
 
 /* 3D logo (rendered by icons.js; the CSS diamond stays as the fallback) */
@@ -570,7 +564,6 @@ details.changelog summary { cursor: pointer; color: var(--muted, #9aa3b5); }
     padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0,0,0,.5); }
   .views.more-open .more-menu { display: flex; }
   .more-menu button { width: 100%; justify-content: flex-start; }
-  .t-eras { display: none; }
 }
 /* While a story is open, keep the reading area clear. */
 body.story-open .legend, body.story-open .timeline { display: none; }
@@ -607,3 +600,26 @@ body.story-open .legend, body.story-open .timeline { display: none; }
 }
 .story:has(> .warning) { bottom: auto; }
 @media (max-width: 700px) { .timeline { bottom: 46px; } .otd-btn { bottom: 140px; } .otd { bottom: 178px; } }
+
+/* ---------- Timeline (Dec 17 redesign): drag handles, era bands underneath ---------- */
+.timeline { padding: 8px 14px 10px; }
+.t-head { display: flex; align-items: baseline; gap: 10px; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.t-head .t-range b { color: #fff; font-family: Georgia, serif; font-weight: 400; font-size: 16px; }
+.t-head .t-count { margin-left: auto; }
+.t-all { font-size: 12px; padding: 2px 9px; border-radius: 999px; }
+.t-all[hidden] { display: none; }
+.t-track { position: relative; }
+.t-sel { position: absolute; top: 0; height: 34px; background: rgba(224,164,88,.08); border-left: 1px solid rgba(224,164,88,.6); border-right: 1px solid rgba(224,164,88,.6); pointer-events: none; }
+.histogram div { background: #2b3550; }
+.t-labels { display: none; }
+.t-eras { position: relative; height: 24px; margin-top: 2px; }
+.t-eras button { position: absolute; top: 0; height: 24px; padding: 0 2px; border-radius: 0; border: 0; border-left: 1px solid var(--line); background: rgba(255,255,255,.025);
+  font-size: 11px; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; letter-spacing: .02em; }
+.t-eras button:first-child { border-left: 0; border-radius: 6px 0 0 6px; }
+.t-eras button:last-child { border-radius: 0 6px 6px 0; }
+.t-eras button span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.t-eras button:hover { background: rgba(255,255,255,.08); color: #fff; }
+.t-eras button.part { background: rgba(224,164,88,.10); color: #e8d3b0; }
+.t-eras button.on { background: rgba(224,164,88,.22); color: #fff; }
+@media (max-width: 700px) { .t-head .t-range b { font-size: 14px; } .t-eras button { font-size: 10.5px; } }
+@media (max-width: 700px) { .t-sel { display: none; } }
