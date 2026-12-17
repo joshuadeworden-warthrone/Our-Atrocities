@@ -551,12 +551,16 @@
       "verified_on": "2026-12-17"
     },
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened House testimony (both quotes exact) and the PBS/AP obituary. Fixed: dismissal was by the Oklahoma Supreme Court in June 2024 (not a 2023 state judge); cut Comanche, sharecroppers, 1932 marriage; welder/housekeeper per AP."
         }
       ],
       "id": "viola-fletcher",
@@ -569,13 +573,13 @@
         "lat": 36.1597,
         "lng": -95.9866
       },
-      "summary": "Viola Fletcher was seven when a white mob destroyed Tulsa's Black Greenwood district in 1921. She left school after fourth grade and spent her life as a domestic worker. At 107 she told Congress she had never seen justice. She died in 2025, the oldest known survivor.",
+      "summary": "Viola Fletcher was seven when a white mob destroyed Tulsa's Black Greenwood district in 1921. She left school after fourth grade and spent decades as a housekeeper. At 107 she told Congress she had never seen justice. She died in 2025 at 111, one of the last survivors.",
       "story": [
-        "Viola Ford was born in 1914 in Comanche, Oklahoma, the second of eight children in a family of sharecroppers who moved to Tulsa. On the night of May 31, 1921, her family woke her and told her they had to leave their home in Greenwood, the city's prosperous Black district.",
+        "Viola Ford was born on May 10, 1914, in Oklahoma, the daughter of Lucinda Ellis and John Wesley Ford. On the night of May 31, 1921, her family woke her and told her they had to leave their home in Greenwood, Tulsa's prosperous Black district.",
         "As they fled she saw what she later described to Congress: Black men shot and left in the street, Black businesses burning, airplanes overhead, and people screaming. Greenwood was destroyed, and her family lost everything.",
-        "The family left Tulsa. She left school after the fourth grade and never went back. During World War II she worked in a California shipyard, and for most of her life she cleaned homes for white families. She married Robert Fletcher in 1932 and had three children.",
-        "In 2020 she joined her younger brother Hughes Van Ellis and fellow survivor Lessie Benningfield Randle in suing the City of Tulsa and others for reparations. On May 19, 2021, at 107, she testified to a House subcommittee. A state judge dismissed the suit in 2023.",
-        "In 2023 she published a memoir, Don't Let Them Bury My Story. She died on November 24, 2025, at 111, the oldest known survivor of the massacre."
+        "The family left Tulsa. She did not go to school beyond the fourth grade. She later married Robert Fletcher, moved to California and raised three children. During World War II she worked as a welder in a shipyard, and for decades she worked as a housekeeper for white families.",
+        "With her younger brother Hughes Van Ellis and fellow survivor Lessie Benningfield Randle, she joined a reparations lawsuit against the City of Tulsa and others. On May 19, 2021, at 107, she testified to a House subcommittee. In June 2024 the Oklahoma Supreme Court dismissed the case, ruling that the survivors' grievances did not fall within the state's public nuisance law.",
+        "In 2023 she published a memoir, Don't Let Them Bury My Story. She died on November 24, 2025, at 111, one of the last survivors of the massacre."
       ],
       "quotes": [
         {
@@ -593,14 +597,14 @@
       ],
       "timeline": [
         {
+          "date": "1914-05-10",
+          "text": "Born in Oklahoma.",
+          "source_id": "s3"
+        },
+        {
           "date": "1921-05-31",
           "text": "Flees Greenwood with her family as the mob attacks.",
           "source_id": "s1"
-        },
-        {
-          "date": "2020",
-          "text": "Joins the survivors' reparations lawsuit against the City of Tulsa.",
-          "source_id": "s2"
         },
         {
           "date": "2021-05-19",
@@ -609,13 +613,18 @@
         },
         {
           "date": "2023",
-          "text": "Lawsuit dismissed; publishes her memoir.",
-          "source_id": "s2"
+          "text": "Publishes her memoir.",
+          "source_id": "s3"
+        },
+        {
+          "date": "2024-06",
+          "text": "Oklahoma Supreme Court dismisses the survivors' lawsuit.",
+          "source_id": "s3"
         },
         {
           "date": "2025-11-24",
           "text": "Dies at 111.",
-          "source_id": "s2"
+          "source_id": "s3"
         }
       ],
       "sources": [
@@ -627,7 +636,7 @@
           "url": "https://docs.house.gov/meetings/JU/JU10/20210519/112648/HHRG-117-JU10-Wstate-FletcherV-20210519.pdf",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -637,13 +646,27 @@
           "url": "https://www.npr.org/2021/05/19/998225207/survivors-of-1921-tulsa-race-massacre-share-eyewitness-accounts",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "could not be opened from here 2026-12-17 (NPR blocks automated readers)"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Viola Ford Fletcher, one of the last survivors of the Tulsa Race Massacre, dies at age 111 (November 24, 2025)",
+          "publisher": "PBS NewsHour (Associated Press)",
+          "url": "https://www.pbs.org/newshour/nation/viola-ford-fletcher-one-of-the-last-survivors-of-the-tulsa-race-massacre-dies-at-age-111",
+          "archived_url": "",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "Her memoir's title states her wish: Don't Let Them Bury My Story.",
-      "review_notes": "Birth/death dates, marriage, lawsuit dismissal and memoir were checked against a Wikipedia page that cites PBS and NYT obituaries; replace s2 with those obituaries before publishing. Oklahoma Supreme Court upheld the dismissal in 2024 (to verify and add)."
+      "review_notes": [],
+      "additions": [
+        "Source her Comanche birthplace, sharecropper family, 1932 marriage, the 2020 filing date and the 2023 district-court dismissal (cut). 'Oldest known survivor' wording also cut."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
       "status": "review",
@@ -652,6 +675,10 @@
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Opened both sources. Age 11 confirmed; quote exact. Added the conflicting account (QDND: mother and six brothers; father saved him) beside Al Jazeera's; cut the 347 low figure and 'welcomed veterans'. Stays in review."
         }
       ],
       "id": "pham-thanh-cong",
@@ -664,12 +691,12 @@
         "lat": 15.178,
         "lng": 108.869
       },
-      "summary": "Pham Thanh Cong was about eleven when American soldiers came to his village on March 16, 1968. They shot his mother, sisters and brother in the family's bomb shelter and threw in a grenade. Their bodies shielded him. He later spent years running the memorial museum at Son My.",
+      "summary": "Pham Thanh Cong was 11 when American soldiers came to his village on March 16, 1968. He survived when soldiers shot into his family's bomb shelter and threw in a grenade, killing his mother and siblings. He later ran the memorial site at Son My.",
       "story": [
-        "On the morning of March 16, 1968, soldiers of the U.S. Army's Charlie Company entered the hamlets of Son My village in Quang Ngai province, South Vietnam. Over a few hours they killed between 347 and 504 unarmed villagers, most of them women, children and old men.",
-        "Pham Thanh Cong was about eleven. He was hiding with his family in their bomb shelter. Soldiers shot into the shelter and then threw in a grenade. His mother, three sisters and a brother were killed. He survived because their bodies covered him.",
-        "As an adult he became the manager of the Son My memorial museum, built where the killings happened, and told visitors from around the world, including American veterans, what he had seen.",
-        "Speaking on the 50th anniversary in 2018, he described soldiers laughing as they killed. He also said he welcomed Americans who came to the memorial in peace."
+        "On the morning of March 16, 1968, soldiers of the U.S. Army's Company C entered the hamlets of Son My village in Quang Ngai province, South Vietnam, and killed as many as 504 civilians.",
+        "Pham Thanh Cong was 11. He was hiding with his family in their bomb shelter. Soldiers shot into the shelter and then threw in a grenade. His mother, three sisters and a brother were killed, and their bodies shielded him, he told Al Jazeera in 2018. A 2016 account in Vietnam's army newspaper says his mother and six brothers were killed and that his father saved him.",
+        "As an adult he became director of the Son My memorial site and told visitors what he had seen. In 2016 he published a book, The Witness from PinkVille.",
+        "Speaking before the 50th anniversary in 2018, he described soldiers laughing as they killed, and said he held no ill will toward Americans."
       ],
       "quotes": [
         {
@@ -686,8 +713,13 @@
           "source_id": "s1"
         },
         {
-          "date": "2018-03-16",
-          "text": "Speaks at the 50th anniversary as retired museum manager.",
+          "date": "2016-03",
+          "text": "Publishes The Witness from PinkVille.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2018-03",
+          "text": "Speaks before the 50th anniversary as retired museum manager.",
           "source_id": "s1"
         }
       ],
@@ -700,7 +732,7 @@
           "url": "https://www.aljazeera.com/news/2018/3/12/survivors-recall-us-massacre-in-my-lai",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -710,21 +742,28 @@
           "url": "https://en.qdnd.vn/military/war-files/survivor-writes-book-on-my-lai-massacre-467670",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "",
-      "review_notes": "Age (about 11) is inferred from 'aged 61' in 2018. Death toll range should match the my-lai-massacre event. Need a second independent source (e.g. AP 2018 anniversary coverage) for his account."
+      "review_notes": [
+        "Needs a Tier 1 source or a second independent outlet: Al Jazeera and the Vietnamese army newspaper disagree on which family members died and how he survived. Find AP or the Son My memorial's own account."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
-      "status": "review",
+      "status": "published",
       "last_checked": "2026-12-17",
       "changelog": [
         {
           "date": "2026-12-17",
           "change": "First draft written to evidence standard v0.1"
+        },
+        {
+          "date": "2026-12-17",
+          "change": "Verified: opened NPR/AP, CCR and the Fourth Circuit opinion (replaced a mislabeled court-record link). Fixed: first trial's month and 'first time survivors won' cut; added the March 12, 2026 appeal ruling."
         }
       ],
       "id": "salah-al-ejaili",
@@ -739,10 +778,10 @@
       },
       "summary": "Salah Al-Ejaili, a journalist, was held in the 'hard site' of Abu Ghraib prison. He described being forced into stress positions until he vomited, kept awake and threatened with dogs. In 2024, after 16 years in court, a U.S. jury ordered the interrogation contractor CACI to pay him and two other men $42 million.",
       "story": [
-        "Salah Al-Ejaili is an Iraqi journalist. During the U.S. occupation of Iraq he was held in the \"hard site\" of Abu Ghraib prison, the cellblock where the worst abuse shown in the leaked 2003-2004 photographs took place.",
-        "He testified that he was kept in stress positions until he vomited black liquid, deprived of sleep, forced to wear women's underwear, and threatened with dogs.",
-        "In 2008 he, Suhail Al Shimari and Asa'ad Al-Zuba'e sued CACI Premier Technology, a Virginia company whose civilian interrogators worked at the prison. The case was dismissed and revived several times over 16 years. Al-Ejaili travelled to the United States to testify in person.",
-        "A first trial in April 2024 ended without a verdict. On November 12, 2024, a second jury in Alexandria, Virginia found CACI liable for conspiring in the torture and awarded each man $3 million in compensation and $11 million in punitive damages. CACI denied that its employees took part and said it would appeal. It was the first time Abu Ghraib survivors won a case in a U.S. court."
+        "Salah Al-Ejaili is an Iraqi journalist. During the U.S. occupation of Iraq he was held at Abu Ghraib prison.",
+        "He testified that he was kept in stress positions until he vomited black liquid, deprived of sleep, forced to wear women's underwear, and threatened with dogs. The appeals court described abuse of the three plaintiffs by military police that included forced nudity, dog threats and attacks, and prolonged stress positions.",
+        "In 2008 he, Suhail Al Shimari and Asa'ad Al-Zuba'e sued CACI Premier Technology, a Virginia company whose civilian interrogators worked at the prison. The case was dismissed and revived several times over 16 years.",
+        "A first trial ended in a hung jury. In November 2024 a second jury in Alexandria, Virginia found CACI liable for conspiring to torture detainees at the Abu Ghraib 'hard site' and awarded each man $3 million in compensation and $11 million in punitive damages, $42 million in all. It was the first time a U.S. jury heard claims from Abu Ghraib survivors. CACI said it was not complicit and appealed. On March 12, 2026, the Fourth Circuit affirmed the verdict, two to one."
       ],
       "quotes": [
         {
@@ -756,17 +795,17 @@
         {
           "date": "2008",
           "text": "Sues CACI with two other former detainees.",
-          "source_id": "s2"
-        },
-        {
-          "date": "2024-04",
-          "text": "First trial ends without a verdict.",
-          "source_id": "s2"
+          "source_id": "s1"
         },
         {
           "date": "2024-11-12",
           "text": "Jury finds CACI liable and awards $42 million in total.",
           "source_id": "s1"
+        },
+        {
+          "date": "2026-03-12",
+          "text": "Fourth Circuit affirms the verdict, 2 to 1.",
+          "source_id": "s3"
         }
       ],
       "sources": [
@@ -778,7 +817,7 @@
           "url": "https://www.npr.org/2024/11/12/nx-s1-5188530/abu-ghraib-detainees-contractor-case-iraq-war-abuse",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s2",
@@ -788,23 +827,27 @@
           "url": "https://ccrjustice.org/node/10401",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "opened and checked 2026-12-17"
+          "link_status": "opened and read; claims checked 2026-12-17"
         },
         {
           "id": "s3",
           "tier": 1,
-          "title": "Al Shimari v. CACI Premier Technology, No. 1:08-cv-827 (E.D. Va.)",
-          "publisher": "U.S. District Court, Eastern District of Virginia",
-          "url": "https://ccrjustice.org/node/10401",
+          "title": "Al Shimari v. CACI Premier Technology, No. 25-1043 (4th Cir. March 12, 2026), published opinion",
+          "publisher": "U.S. Court of Appeals for the Fourth Circuit",
+          "url": "https://www.ca4.uscourts.gov/opinions/251043.P.pdf",
           "archived_url": "",
           "checked": "2026-12-17",
-          "link_status": "found via search 2026-12-17; not yet opened in full"
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "",
-      "review_notes": "s2 is the plaintiffs' own lawyers (advocacy); facts used are also in s1. s3 needs a court-record URL (CourtListener). Detention dates not yet confirmed. Check status of CACI's appeal to the 4th Circuit before publishing."
+      "review_notes": [],
+      "additions": [
+        "A Supreme Court petition (No. 26-740) was filed in late 2026; confirm who filed it and its status, and whether the Fourth Circuit changed the damages (its remand section wasn't read). Detention dates still unsourced."
+      ],
+      "verified_on": "2026-12-17"
     },
     {
       "status": "review",
