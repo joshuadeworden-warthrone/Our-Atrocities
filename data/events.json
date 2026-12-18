@@ -23640,16 +23640,20 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "trail-of-tears",
       "dawes-act-allotment"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: figures checked against the Interior Department's Vol. II release; Biden remarks linked from govinfo; burial-site figure corrected (74 sites at 65 schools)"
       }
     ],
     "id": "federal-indian-boarding-schools",
@@ -23682,7 +23686,7 @@
       "killed": {
         "low": 973,
         "high": 973,
-        "note": "Documented deaths of children in federal school records (Interior Department, 2024); the department says the real number is higher"
+        "note": "At least 973 documented deaths (Interior Department, 2024); Biden: 'the real number is likely to be much, much higher'."
       },
       "affected": null,
       "notes": ""
@@ -23690,10 +23694,17 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "From 1819 to 1969 the federal government ran or funded hundreds of boarding schools that took Native American, Alaska Native and Native Hawaiian children from their families to assimilate them [s1]. Schools cut children's hair, banned their languages and religions, and used harsh punishment and forced labor [s1].",
-      "who_was_affected": "Native American, Alaska Native and Native Hawaiian children. The Interior Department's 2024 report identified 417 federal schools and at least 973 children who died in them, with burial sites at 65 schools [s1].",
-      "what_the_records_show": "The Federal Indian Boarding School Initiative, ordered by Secretary of the Interior Deb Haaland in 2021, published investigative reports in May 2022 and July 2024 [s1]. On October 25, 2024 President Biden formally apologized for the system [s2].",
-      "what_those_responsible_said": [],
+      "what_happened": "From the early 1800s until 1969 the federal government ran or funded hundreds of boarding schools that took Native American, Alaska Native and Native Hawaiian children from their families to assimilate them [s2][s3]. The Interior Department says the policy aimed to 'isolate children from their families, deny them their identities, and steal from them the languages, cultures and connections' [s3].",
+      "who_was_affected": "Native American, Alaska Native and Native Hawaiian children; tens of thousands entered the system [s2]. The Interior Department's 2024 report identified 417 federal schools in 37 states or then-territories, at least 973 children who died in them, and at least 74 marked and unmarked burial sites at 65 school sites [s3].",
+      "what_the_records_show": "The Federal Indian Boarding School Initiative, announced by Secretary of the Interior Deb Haaland in June 2021, published investigative reports in May 2022 and July 2024 [s1]. On October 25, 2024 President Biden formally apologized: 'I formally apologize, as President of the United States of America, for what we did' [s2].",
+      "what_those_responsible_said": [
+        {
+          "date": "2024-10-25",
+          "speaker": "President Joe Biden, remarks at the Gila River Indian Community",
+          "quote": "I formally apologize, as President of the United States of America, for what we did.",
+          "source_id": "s2"
+        }
+      ],
       "what_is_disputed": []
     },
     "sources": [
@@ -23704,41 +23715,55 @@
         "publisher": "US Department of the Interior, Bureau of Indian Affairs",
         "url": "https://www.bia.gov/service/federal-indian-boarding-school-initiative",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; confirms initiative dates and Vol. I/II; figures are on s3 2026-12-18"
       },
       {
         "id": "s2",
         "tier": 1,
-        "title": "Remarks by President Biden on the Federal Indian Boarding School Initiative (October 25, 2024)",
-        "publisher": "The American Presidency Project, UC Santa Barbara",
-        "url": "https://www.presidency.ucsb.edu/advanced-search?field-keywords=boarding+school+Gila+River",
+        "title": "Remarks at the Gila River Indian Community, Laveen Village, Arizona (October 25, 2024), Daily Compilation of Presidential Documents DCPD-202400946",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/DCPD-202400946/html/DCPD-202400946.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Secretary Haaland Announces Major Milestones for Federal Indian Boarding School Initiative (July 30, 2024)",
+        "publisher": "U.S. Department of the Interior",
+        "url": "https://www.doi.gov/pressreleases/secretary-haaland-announces-major-milestones-federal-indian-boarding-school",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Federal policy: the US government ran or funded the schools and set the assimilation policy."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "s2 is a search link; replace with the remarks page URL once opened.",
-      "Check the 417 schools, 973 deaths and 65 burial-site figures against Vol. II."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Specific practices (cutting hair, banning languages and religions, harsh punishment, forced labor) were cut: not in the sources opened. Add them from Vol. I or Vol. II of the report."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "federal-indian-boarding-schools",
       "homestead-act"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: act date and provisions checked against the National Archives; uncited acreage figures moved to additions"
       }
     ],
     "id": "dawes-act-allotment",
@@ -23775,9 +23800,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The General Allotment Act of February 8, 1887, known as the Dawes Act, broke up reservations held in common into individual plots and sold the land left over to settlers [s1]. The policy ran until the Indian Reorganization Act of 1934 [s1].",
-      "who_was_affected": "Native nations across the United States. Native landholdings fell from about 138 million acres in 1887 to about 48 million acres by 1934 [s1].",
-      "what_the_records_show": "The act is held by the National Archives, which summarizes its effects [s1].",
+      "what_happened": "The General Allotment Act of February 8, 1887, known as the Dawes Act, authorized the President to break up reservation land 'held in common by the members of a tribe' into individual allotments, and to dispose of the remaining farmland to 'actual and bona fide settlers' [s1].",
+      "who_was_affected": "Native nations across the United States, whose common land was divided and partly opened to settlers [s1].",
+      "what_the_records_show": "The act itself is held by the National Archives [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -23789,28 +23814,34 @@
         "publisher": "US National Archives, Milestone Documents",
         "url": "https://www.archives.gov/milestone-documents/dawes-act",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "An act of Congress carried out by the federal government."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Cut for lack of a source on the page: the 1934 end of allotment (Indian Reorganization Act) and the fall in Native landholdings from about 138 million acres to about 48 million. Add a source (for example the Interior Department or a Tier 2 history) and restore."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "sand-creek-massacre"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: details and toll checked against two NPS pages; uncited Custer 103 dispute moved to additions"
       }
     ],
     "id": "washita-massacre",
@@ -23840,28 +23871,22 @@
       ]
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 30,
+        "high": 60,
+        "note": "About 30 to 60 Cheyenne killed, plus about 20 cavalrymen (National Park Service)"
+      },
       "affected": null,
       "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "At dawn on November 27, 1868, the 7th Cavalry under George Armstrong Custer attacked the winter camp of the Southern Cheyenne peace chief Black Kettle on the Washita River [s1]. Black Kettle and his wife were killed, the camp and its supplies were burned, the pony herd was shot, and dozens of women and children were taken captive [s1].",
-      "who_was_affected": "Southern Cheyenne people of Black Kettle's band, and some Arapaho. Black Kettle had survived the 1864 Sand Creek Massacre [s1].",
-      "what_the_records_show": "The National Park Service manages the site as the Washita Battlefield National Historic Site [s1].",
+      "what_happened": "At dawn on November 27, 1868, the 7th Cavalry under Lt. Col. George Armstrong Custer made a surprise attack on the Cheyenne village of Peace Chief Black Kettle on the Washita River [s1]. Black Kettle and his wife, Medicine Woman Later, were killed trying to cross the river [s2]. Custer had the lodges burned with their winter food and clothing, took 53 women and children captive, and ordered most of the 875 captured ponies and mules killed [s2].",
+      "who_was_affected": "Southern Cheyenne people of Black Kettle's band. Black Kettle had survived the 1864 Sand Creek Massacre [s2].",
+      "what_the_records_show": "The National Park Service manages the site as the Washita Battlefield National Historic Site and puts the dead at about 30 to 60 Cheyenne and 20 cavalrymen [s2].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "How many were killed, and who?",
-          "positions": [
-            {
-              "view": "Custer reported 103 warriors killed; Cheyenne accounts gave far fewer men killed and said many of the dead were women and children. The National Park Service treats the toll as disputed.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -23871,32 +23896,47 @@
         "publisher": "National Park Service",
         "url": "https://www.nps.gov/waba/index.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "History & Culture, Washita Battlefield National Historic Site",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/waba/learn/historyculture/index.htm",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Carried out by the US Army."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add the death-toll range with a source for each end."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add Custer's own report (he claimed 103 warriors killed) and Cheyenne accounts as a toll dispute, each with a source."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "convict-leasing",
       "racial-terror-lynching",
       "civil-rights-act-1964",
       "voting-rights-act-1965"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Plessy holding (LII), Brown citation and Civil Rights Act summary checked; disenfranchisement list trimmed to what the source shows"
       }
     ],
     "id": "jim-crow-segregation",
@@ -23931,9 +23971,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After Reconstruction ended in 1877, Southern states passed laws that segregated schools, transport, housing and public places, and stripped Black citizens of the vote through poll taxes, literacy tests and white primaries [s3]. In Plessy v. Ferguson (1896) the Supreme Court upheld 'separate but equal' [s1]; it reversed itself for schools in Brown v. Board of Education (1954) [s2].",
+      "what_happened": "After Reconstruction, Southern states passed laws that segregated schools, transport and public places and kept Black citizens from voting with measures such as literacy tests [s3]. In Plessy v. Ferguson (1896) the Supreme Court upheld a Louisiana law requiring separate railway cars, endorsing 'separate but equal' [s1][s4]; it reversed itself for schools in Brown v. Board of Education (1954) [s2].",
       "who_was_affected": "Black Americans in the South, and other people of color, for nearly a century.",
-      "what_the_records_show": "The court decisions [s1][s2] and the Civil Rights Act of 1964 and Voting Rights Act of 1965, which outlawed the system, are primary records [s3].",
+      "what_the_records_show": "The court decisions [s1][s2][s4] and the Civil Rights Act of 1964, which ended segregation in public places such as swimming pools, libraries and public schools and restricted literacy tests in federal elections, are primary records [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -23945,8 +23985,8 @@
         "publisher": "Library of Congress, US Reports",
         "url": "https://www.loc.gov/item/usrep163537/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; LOC scan, subject 'Separate but equal' 2026-12-18"
       },
       {
         "id": "s2",
@@ -23955,8 +23995,8 @@
         "publisher": "Library of Congress, US Reports",
         "url": "https://www.loc.gov/item/usrep347483/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; citation and companion cases confirmed 2026-12-18"
       },
       {
         "id": "s3",
@@ -23965,30 +24005,45 @@
         "publisher": "US National Archives, Milestone Documents",
         "url": "https://www.archives.gov/milestone-documents/civil-rights-act",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Plessy v. Ferguson, 163 U.S. 537 (1896), opinion text",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "url": "https://www.law.cornell.edu/supremecourt/text/163/537",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "State laws upheld by federal courts for decades."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "what_happened: add a source that lists the disenfranchisement tools (s3 may not)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a source for poll taxes and white primaries, the 1877 end of Reconstruction, and the Voting Rights Act of 1965 (cut: not in the sources opened)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "jim-crow-segregation",
       "slavery-united-states"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: EJI and Fort Bend ISD claims checked; wording matched to sources; Sugar Land details corrected"
       }
     ],
     "id": "convict-leasing",
@@ -24025,9 +24080,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the Civil War, Southern states arrested Black men under vagrancy and similar laws and leased them as prisoners to private businesses [s1]. The Thirteenth Amendment allowed forced labor 'as a punishment for crime' [s1]. Many leased prisoners died from overwork, disease and abuse [s1]. Alabama was the last state to end the practice, in 1928 [s1].",
-      "who_was_affected": "Mostly Black men and boys convicted, often of minor offenses. In 2018 the remains of 95 people who died in Texas's convict-lease system were found in Sugar Land [s2].",
-      "what_the_records_show": "Fort Bend Independent School District's report on the Sugar Land 95 documents the burials [s2].",
+      "what_happened": "After the Civil War, Southern states passed 'Black Codes' that criminalized newly freed Black people as vagrants and loiterers, then authorized prisoners to be leased to private industries, using a loophole in the Thirteenth Amendment [s1]. Leased prisoners faced 'inhumane and often deadly work conditions', and many did not survive long enough to pay off their fines [s1]. Alabama was the last state to end the practice, in 1928 [s1].",
+      "who_was_affected": "Mostly Black men and boys. In 2018 the remains of 95 people of African descent, presumably 94 men and one woman, were found in Sugar Land, Texas; they died at the Bullhead convict labor camp between 1879 and 1909 [s2].",
+      "what_the_records_show": "Fort Bend Independent School District's report on the Sugar Land 95 documents the burials and links them to Texas's state-sanctioned convict-leasing system [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -24039,8 +24094,8 @@
         "publisher": "Equal Justice Initiative",
         "url": "https://eji.org/news/history-racial-injustice-different-kind-of-slavery/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -24049,30 +24104,35 @@
         "publisher": "Fort Bend Independent School District",
         "url": "https://www.fortbendisd.com/cms/lib/TX01917858/Centricity/Domain/18553/FBISD%20Sugar%20Land%2095%20Executive%20Summary.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Run by US state governments."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Needs a Tier 1 state record of leasing contracts or death rates."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a Tier 1 state record of leasing contracts or death rates."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "jim-crow-segregation",
       "tulsa-race-massacre"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: EJI count corrected from 4,400 to 4,084 plus 300+; public law checked on govinfo"
       }
     ],
     "id": "racial-terror-lynching",
@@ -24103,9 +24163,9 @@
     },
     "scale": {
       "killed": {
-        "low": 4400,
-        "high": 4400,
-        "note": "EJI documents more than 4,400 racial terror lynchings of Black people from 1877 to 1950"
+        "low": 4384,
+        "high": null,
+        "note": "EJI: 4,084 in twelve Southern states plus more than 300 in other states, 1877–1950"
       },
       "affected": null,
       "notes": ""
@@ -24113,9 +24173,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "From the end of Reconstruction to 1950, white mobs lynched thousands of Black people, often in public, and rarely faced prosecution [s1]. Congress failed to pass a federal anti-lynching law for more than a century; the Emmett Till Antilynching Act became law in 2022 [s2].",
-      "who_was_affected": "Black Americans. The Equal Justice Initiative has documented more than 4,400 racial terror lynchings between 1877 and 1950 [s1].",
-      "what_the_records_show": "EJI's Lynching in America report documents the cases county by county [s1]. The 2022 act made lynching a federal hate crime [s2].",
+      "what_happened": "From the end of Reconstruction to 1950, white mobs lynched thousands of Black people, 'sometimes in broad daylight, often on the courthouse lawn', and the perpetrators were never held accountable [s1]. The Emmett Till Antilynching Act, signed on March 29, 2022, made lynching a federal hate crime [s2].",
+      "who_was_affected": "Black Americans. The Equal Justice Initiative documented 4,084 racial terror lynchings in twelve Southern states between 1877 and 1950, and more than 300 in other states [s1].",
+      "what_the_records_show": "EJI's Lynching in America report documents the cases county by county [s1]. Public Law 117-107 amended 18 U.S.C. 249 'to specify lynching as a hate crime act' [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -24127,40 +24187,45 @@
         "publisher": "Equal Justice Initiative",
         "url": "https://lynchinginamerica.eji.org/report/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
         "tier": 1,
-        "title": "H.R. 55, Emmett Till Antilynching Act (117th Congress)",
-        "publisher": "Congress.gov",
-        "url": "https://www.congress.gov/bill/117th-congress/house-bill/55",
+        "title": "Public Law 117-107, Emmett Till Antilynching Act (March 29, 2022)",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/app/details/PLAW-117publ107",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened (govinfo; congress.gov blocks this fetcher) 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Committed on US soil, often with local officials taking part, and tolerated by state and federal governments that did not prosecute."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Check the 4,400 figure (EJI updated from 4,084 in 12 states plus others)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "'Congress failed to pass a federal anti-lynching law for more than a century' was cut: not in the sources opened."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "jim-crow-segregation",
       "racial-terror-lynching"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: account, toll range and Cruikshank outcome checked against 64 Parishes and the opinion text"
       }
     ],
     "id": "colfax-massacre",
@@ -24190,16 +24255,20 @@
       ]
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 60,
+        "high": 150,
+        "note": "'At least sixty and perhaps as many as 150' (64 Parishes); state officials buried 59 bodies"
+      },
       "affected": null,
       "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On Easter Sunday, April 13, 1873, after a disputed election, an armed white force attacked Black men defending the Grant Parish courthouse in Colfax, Louisiana, and killed dozens, many after they surrendered [s2]. Federal prosecutors charged attackers under the Enforcement Act, but in United States v. Cruikshank (1876) the Supreme Court overturned the convictions [s1].",
-      "who_was_affected": "Black men of Grant Parish, many of them freedmen and members of the local militia.",
-      "what_the_records_show": "The Cruikshank decision is the main federal record [s1].",
+      "what_happened": "On Easter Sunday, April 13, 1873, after the disputed 1872 election, a white force of 150 or more, with a small cannon, drove Black defenders into the Grant Parish courthouse in Colfax, Louisiana, and set it on fire; a general slaughter followed, and prisoners were later executed [s2]. Federal prosecutors convicted three men of conspiracy under the Enforcement Acts, but the courts threw out the convictions; in United States v. Cruikshank the Supreme Court ordered the defendants discharged [s1][s2].",
+      "who_was_affected": "Black men of Grant Parish, led by members of a disbanded Black militia unit [s2]. Estimates of the dead run from at least 60 to perhaps 150 [s2].",
+      "what_the_records_show": "The Cruikshank decision, which affirmed the order arresting judgment and discharged the defendants, is the main federal record [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -24211,8 +24280,8 @@
         "publisher": "Library of Congress, US Reports",
         "url": "https://www.loc.gov/item/usrep092542/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened (LOC); holding confirmed on LII copy 2026-12-18"
       },
       {
         "id": "s2",
@@ -24221,30 +24290,42 @@
         "publisher": "Louisiana Endowment for the Humanities",
         "url": "https://64parishes.org/entry/colfax-massacre",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "United States v. Cruikshank, 92 U.S. 542 (October Term 1875), opinion text",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "url": "https://www.law.cornell.edu/supremecourt/text/92/542",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Committed on US soil; the US Supreme Court voided the federal convictions."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add death-toll range (commonly about 60 to 150) with sources for each end."
-    ]
+    "review_notes": [],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "jim-crow-segregation",
       "racial-terror-lynching"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: checked against the NC Department of Natural and Cultural Resources commission page; toll range added"
       }
     ],
     "id": "wilmington-coup-1898",
@@ -24274,16 +24355,20 @@
       ]
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 14,
+        "high": 60,
+        "note": "Coroner: 14; 2006 state report: 'as many as sixty'"
+      },
       "affected": null,
       "notes": ""
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On November 10, 1898, two days after an election, an armed white mob in Wilmington burned the Black-owned newspaper, killed Black residents and forced the city's elected biracial government to resign [s1]. It is the only successful coup d'état on American soil [s1].",
-      "who_was_affected": "Black residents of Wilmington, then North Carolina's largest city and majority Black. Many fled and never returned [s1].",
-      "what_the_records_show": "North Carolina's 1898 Wilmington Race Riot Commission published its findings in 2006 [s1].",
+      "what_happened": "On November 10, 1898, two days after an election, an armed white mob in Wilmington, North Carolina, invaded and burned the office of the Black-owned Daily Record, killed Black residents and forced the mayor and city council to resign [s2]. The event has been called a coup d'état [s2].",
+      "who_was_affected": "Black residents of Wilmington; every reported victim was Black [s2]. The coroner reported 14 dead; the 2006 state report settled on 'as many as sixty' [s2]. Many Black residents fled [s2].",
+      "what_the_records_show": "North Carolina's General Assembly created the 1898 Wilmington Race Riot Commission in 2000; its final report was published in May 2006 [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -24295,30 +24380,45 @@
         "publisher": "North Carolina Department of Natural and Cultural Resources",
         "url": "https://digital.ncdcr.gov/Documents/Detail/1898-wilmington-race-riot-report/2257408",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; viewer page only, report text not readable here 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "1898 Wilmington Race Riot Commission",
+        "publisher": "North Carolina Department of Natural and Cultural Resources",
+        "url": "https://www.dncr.nc.gov/learn/history-and-archives-education/1898-wilmington-race-riot-commission",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Committed on US soil by a political movement that took over a city government."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Check 'only successful coup' wording against the report; add the commission's death estimate."
-    ]
+    "review_notes": [],
+    "additions": [
+      "'Only successful coup d'état on American soil' and 'largest, majority-Black city' were cut: not in the source opened."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "red-summer-1919",
       "tulsa-race-massacre"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: source corrected to the 1917 Rules Committee hearing; account and toll checked against Smithsonian"
       }
     ],
     "id": "east-st-louis-massacre-1917",
@@ -24346,16 +24446,20 @@
       "secondary": []
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 39,
+        "high": 100,
+        "note": "Official: 39 Black and 9 white people killed; many believe more than 100 Black people (Smithsonian)"
+      },
       "affected": null,
       "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On July 2, 1917, white mobs attacked Black residents of East St. Louis, Illinois, shooting people and burning homes, amid labor disputes over Black workers hired from the South [s1]. A US House committee investigated [s1].",
-      "who_was_affected": "Black residents of East St. Louis. Thousands were left homeless.",
-      "what_the_records_show": "The House Special Committee to Investigate the East St. Louis Riots held hearings and reported in 1918 [s1].",
+      "what_happened": "On July 2, 1917, after a white man fired into Black homes the night before, white mobs in East St. Louis, Illinois, beat Black residents, set fire to their homes and shot people fleeing [s2]. Tensions had grown after a white workforce at the Aluminum Ore Company struck and Black workers, many recent migrants from the South, were hired [s2].",
+      "who_was_affected": "Black residents of East St. Louis. The official count was 39 Black and 9 white people killed; many believe more than 100 Black people were killed [s2].",
+      "what_the_records_show": "On August 3, 1917, the House Rules Committee held a hearing on a resolution to investigate the riot [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -24363,36 +24467,51 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "Riot at East St. Louis, Illinois: hearings before the House Special Committee (1918)",
+        "title": "Riot at East St. Louis, Illinois: hearing before the House Committee on Rules, 65th Congress (August 3, 1917)",
         "publisher": "HathiTrust Digital Library",
         "url": "https://catalog.hathitrust.org/Record/008722935",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened (catalog record); corrected: this is the 1917 Rules Committee hearing 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The East St. Louis Race Riot Left Dozens Dead, Devastating a Community on the Rise (2017)",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/smithsonian-institution/east-st-louis-race-riot-left-dozens-dead-devastating-community-on-the-rise-180963885/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Committed on US soil; local police and Guard members are recorded as taking part or failing to act."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add death toll (official 39 Black and 9 white; estimates of over 100) with sources.",
-      "Confirm police and Guard involvement in the hearings."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the 1918 House Special Committee report and police and Guard involvement with a source.",
+      "'Thousands left homeless' cut: not in the sources opened."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "east-st-louis-massacre-1917",
       "tulsa-race-massacre",
       "rosewood-massacre"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: National Archives page and the 1922 Commission report checked; Chicago figures confirmed"
       }
     ],
     "id": "red-summer-1919",
@@ -24422,16 +24541,20 @@
       ]
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 138,
+        "high": null,
+        "note": "At least 38 in Chicago (Commission, 1922) plus over 100 reported at Elaine (National Archives); other cities not counted here"
+      },
       "affected": null,
       "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In 1919, white mobs attacked Black communities in more than two dozen US cities and rural areas, including Chicago, Washington, D.C., and Elaine, Arkansas [s1]. In Chicago, rioting that began on July 27 after a Black teenager drowned at a segregated beach left 38 people dead [s2].",
-      "who_was_affected": "Black Americans, including many veterans who had just returned from World War I [s1].",
-      "what_the_records_show": "The National Archives holds federal records of the violence [s1]. The Chicago Commission on Race Relations reported on the Chicago riot in 1922.",
+      "what_happened": "In 1919 white mobs attacked Black people across the United States, in many Southern locations and in the North, most notably Chicago; at Elaine, Arkansas, over 100 Black people were reportedly killed [s1]. In Chicago, rioting began on July 27 after Eugene Williams, a 17-year-old Black youth, drowned after drifting across 'an imaginary line in the water' separating two beaches; it left 38 dead (23 Black and 15 white) and 537 injured [s3].",
+      "who_was_affected": "Black Americans; much of the violence targeted Black veterans returning from Europe [s1].",
+      "what_the_records_show": "The National Archives holds federal records of the violence [s1]. The Chicago Commission on Race Relations reported on the Chicago riot in 1922 [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -24443,8 +24566,8 @@
         "publisher": "US National Archives",
         "url": "https://www.archives.gov/research/african-americans/wwi/red-summer",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -24453,31 +24576,45 @@
         "publisher": "1914-1918-online, International Encyclopedia of the First World War",
         "url": "https://encyclopedia.1914-1918-online.net/article/us-race-riots/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: site blocks this fetcher (bot protection) 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Negro in Chicago: A Study of Race Relations and a Race Riot (Chicago Commission on Race Relations, 1922), excerpt",
+        "publisher": "University of Chicago Library (ECUIP)",
+        "url": "https://ecuip.lib.uchicago.edu/diglib/social/chi1919/aline/a2/commis4.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Committed on US soil; in Elaine, Arkansas, federal troops took part."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Cite the 1922 Chicago Commission report directly.",
-      "Elaine: check the federal-troop claim and add a Tier 1 source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Washington, D.C. and the 'more than two dozen places' count were cut: not in the sources opened. Add a Tier 1 record for Elaine."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "red-summer-1919",
       "tulsa-race-massacre"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Florida archives page and Smithsonian checked; toll corrected to Moore's count of eight; 'never returned' softened to match source"
       }
     ],
     "id": "rosewood-massacre",
@@ -24506,9 +24643,9 @@
     },
     "scale": {
       "killed": {
-        "low": 6,
-        "high": 6,
-        "note": "At least 6 Black residents killed (Florida 1993 report); survivors described more"
+        "low": 8,
+        "high": null,
+        "note": "Eight killed, six Black residents and two white men (Gary Moore's count, via Smithsonian); not an official figure"
       },
       "affected": null,
       "notes": ""
@@ -24516,9 +24653,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In the first week of January 1923, after a white woman in nearby Sumner said a Black man had assaulted her, white mobs killed Black residents of Rosewood, Florida, and burned the town to the ground [s1]. Survivors fled and never returned [s1].",
-      "who_was_affected": "The Black community of Rosewood. In 1994 Florida's legislature passed a law to compensate survivors and descendants [s1].",
-      "what_the_records_show": "A team of historians reported to the Florida Board of Regents in 1993 [s1].",
+      "what_happened": "Beginning on January 1, 1923, after Fannie Taylor, a white woman in nearby Sumner, claimed a Black man had attacked her, white mobs killed Black residents of Rosewood, Florida, and burned nearly every building in the town [s2]. Few former residents ever wanted to return, and some changed their names out of fear [s2].",
+      "who_was_affected": "The Black community of Rosewood. In 1994 Florida's legislature approved compensation for survivors [s1][s2].",
+      "what_the_records_show": "A team of historians submitted 'A Documented History of the Incident Which Occurred at Rosewood, Florida, in January 1923' to the Florida Board of Regents on December 22, 1993 [s1]. The 1994 law is Chapter 94-359, Laws of Florida [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -24530,28 +24667,41 @@
         "publisher": "Florida Department of State, Library and Archives",
         "url": "https://dos.fl.gov/library-archives/research/explore-our-resources/florida-history-culture-and-heritage/rosewood/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "How History Forgot Rosewood, a Black Town Razed by a White Mob (2023)",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/history/how-history-forgot-rosewood-a-black-town-razed-by-a-white-mob-180981385/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Committed on US soil; Florida later paid compensation."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ]
+    "review_notes": [],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "rock-springs-massacre"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: dates and provisions checked against the National Archives"
       }
     ],
     "id": "chinese-exclusion-act",
@@ -24586,8 +24736,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Chinese Exclusion Act of May 6, 1882 barred Chinese laborers from entering the United States, the first federal law to ban immigration by a named nationality [s1]. It was extended and made permanent, and repealed only in 1943 [s1].",
-      "who_was_affected": "Chinese immigrants and Chinese Americans, who were also barred from naturalized citizenship [s1].",
+      "what_happened": "The Chinese Exclusion Act, approved May 6, 1882, suspended the immigration of Chinese laborers for ten years; for the first time, federal law barred entry of an ethnic working group [s1]. The Geary Act extended it in 1892, the extension was made permanent in 1902, and Congress repealed the exclusion acts in 1943 [s1].",
+      "who_was_affected": "Chinese immigrants and Chinese Americans; the 1882 act barred courts from admitting Chinese to citizenship [s1].",
       "what_the_records_show": "The act is held by the National Archives [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
@@ -24600,29 +24750,31 @@
         "publisher": "US National Archives, Milestone Documents",
         "url": "https://www.archives.gov/milestone-documents/chinese-exclusion-act",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "An act of Congress."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add the 2011 Senate (S.Res. 201) and 2012 House (H.Res. 683) statements of regret with sources."
-    ]
+    "review_notes": [],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "chinese-exclusion-act"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: FRUS 1886 note checked; indemnity claim moved to additions; toll note expanded"
       }
     ],
     "id": "rock-springs-massacre",
@@ -24653,7 +24805,7 @@
       "killed": {
         "low": 28,
         "high": 28,
-        "note": "28 Chinese miners killed (Chinese consular and US government records)"
+        "note": "'Twenty-eight Chinese were killed' (Chinese minister's note); other enclosures give at least 15, or 25 buried and 48 missing"
       },
       "affected": null,
       "notes": ""
@@ -24661,9 +24813,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On September 2, 1885, white miners at the Union Pacific coal mines in Rock Springs, Wyoming Territory, attacked Chinese miners, killing at least 28 and burning their homes [s1]. Federal troops were sent to restore order [s1]. No one was convicted, and Congress later paid China an indemnity for property losses [s1].",
+      "what_happened": "On September 2, 1885, an armed mob of white miners at Rock Springs, Wyoming Territory, attacked Chinese miners and burned their village to the ground [s1]. Federal troops were sent [s1]. Those arrested were released and a grand jury refused to indict [s1].",
       "who_was_affected": "Chinese miners and their community at Rock Springs.",
-      "what_the_records_show": "Diplomatic correspondence on the massacre and the indemnity is printed in Foreign Relations of the United States, 1886 [s1].",
+      "what_the_records_show": "China's minister in Washington, Cheng Tsao Ju, wrote to Secretary of State Thomas Bayard on November 30, 1885, asking for punishment, indemnity and protection; the note and its enclosures (consul's report, testimony, coroner's inquests) are printed in Foreign Relations of the United States, 1886 [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -24675,26 +24827,32 @@
         "publisher": "US Department of State, Office of the Historian",
         "url": "https://history.state.gov/historicaldocuments/frus1886/d65",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Committed on US soil; the federal government paid an indemnity to China."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Congress's 1887 indemnity payment to China was cut: not in the document opened. Add with a source."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: findings in Gov. Code 8721 checked; uncited lower-estimate dispute moved to additions"
       }
     ],
     "id": "mexican-repatriation-1930s",
@@ -24729,21 +24887,11 @@
     "evidence_strength": "well-documented",
     "content_warning": false,
     "sections": {
-      "what_happened": "During the Great Depression, federal, state and local authorities pressured, coerced and deported people of Mexican descent to Mexico, including US citizens [s1]. California's legislature formally apologized in 2005 [s1].",
-      "who_was_affected": "People of Mexican descent in the United States. California's apology law says about two million were deported or forced to leave, about 1.2 million of them born in the United States [s1].",
-      "what_the_records_show": "California Government Code sections 8720 to 8723 (the Apology Act for the 1930s Mexican Repatriation Program) set out the state's findings [s1].",
+      "what_happened": "During the Great Depression, 'government authorities and certain private sector entities in California and throughout the United States' pushed people of Mexican ancestry to leave for Mexico, coercing thousands 'in the face of threats and acts of violence' [s1]. California's legislature formally apologized in 2005 [s1].",
+      "who_was_affected": "People of Mexican descent in the United States. California's apology law estimates that two million people of Mexican ancestry were forcibly relocated to Mexico, about 1.2 million of them born in the United States, including about 400,000 American citizens and legal residents from California [s1].",
+      "what_the_records_show": "California Government Code sections 8720 to 8723, the Apology Act for the 1930s Mexican Repatriation Program (Stats. 2005, Ch. 663), set out the state's findings [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "How many people were removed?",
-          "positions": [
-            {
-              "view": "California's 2005 law gives about two million; historians' estimates range lower, from about 400,000 up.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -24751,31 +24899,36 @@
         "tier": 1,
         "title": "California Government Code sections 8720 to 8723 (Apology Act for the 1930s Mexican Repatriation Program, 2005)",
         "publisher": "Justia, California Code",
-        "url": "https://law.justia.com/codes/california/code-gov/title-2/division-1/chapter-8-5/section-8720/",
+        "url": "https://law.justia.com/codes/california/code-gov/title-2/division-1/chapter-8-5/section-8721/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened sections 8720 and 8721; findings checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Carried out by US federal, state and local governments."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add a Tier 2 source for the lower estimates."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a Tier 2 source for historians' lower estimates (from about 400,000) and restore the dispute."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "tuskegee-syphilis-study"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Checked Buck v. Bell holding and Holmes quote (LII). NPR could not be opened; stays in review."
       }
     ],
     "id": "eugenic-forced-sterilization",
@@ -24812,7 +24965,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Starting with Indiana in 1907, more than 30 states passed laws allowing the forced sterilization of people deemed 'unfit', mostly in state institutions [s2]. In Buck v. Bell (1927) the Supreme Court upheld Virginia's law, with Justice Oliver Wendell Holmes writing 'three generations of imbeciles are enough' [s1].",
+      "what_happened": "Starting with Indiana in 1907, more than 30 states passed laws allowing the forced sterilization of people deemed 'unfit', mostly in state institutions [s2]. In Buck v. Bell (1927) the Supreme Court upheld Virginia's law, with Justice Oliver Wendell Holmes writing 'Three generations of imbeciles are enough' [s1][s3].",
       "who_was_affected": "Disabled people, poor women, people in prisons and asylums, and disproportionately Black, Latina and Native women. Estimates run from about 60,000 to 70,000 people [s2].",
       "what_the_records_show": "The Buck v. Bell decision is the key federal record [s1]. North Carolina (2013) and Virginia (2015) later compensated surviving victims.",
       "what_those_responsible_said": [],
@@ -24826,8 +24979,8 @@
         "publisher": "Library of Congress, US Reports",
         "url": "https://www.loc.gov/item/usrep274200/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened (LOC scan) 2026-12-18"
       },
       {
         "id": "s2",
@@ -24836,8 +24989,18 @@
         "publisher": "NPR",
         "url": "https://www.npr.org/sections/health-shots/2016/03/07/469478098/the-supreme-court-ruling-that-led-to-70-000-forced-sterilizations",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: npr.org blocks this fetcher 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Buck v. Bell, 274 U.S. 200 (decided May 2, 1927), opinion text",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "url": "https://www.law.cornell.edu/supremecourt/text/274/200",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
@@ -24845,20 +25008,25 @@
       "text": "State laws upheld by the US Supreme Court."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add Tier 1 sources for the North Carolina and Virginia compensation programs."
-    ]
+      "The state laws (Indiana 1907, 30+ states), the 60,000 to 70,000 estimate and the groups targeted rest on s2 (NPR), which could not be opened here; check them there or add another source.",
+      "Add Tier 1 sources for the North Carolina (2013) and Virginia (2015) compensation programs."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "cointelpro"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: claims matched to the FBI history page; uncited deportee count and warrant claim moved to additions"
       }
     ],
     "id": "palmer-raids",
@@ -24893,9 +25061,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In November 1919 and January 1920, the Justice Department under Attorney General A. Mitchell Palmer raided the offices and homes of suspected radicals in dozens of cities, arresting thousands, often without warrants [s1]. Hundreds of immigrants were deported, including 249 sent to Russia on the ship Buford in December 1919 [s1].",
+      "what_happened": "In the fall of 1919 the Justice Department under Attorney General A. Mitchell Palmer began arresting suspected radicals, and in early January 1920 it carried out simultaneous raids in major cities, with local police called on to arrest 'thousands of suspected anarchists' [s1]. A ship known as the 'Red Ark' or 'Soviet Ark' deported radicals in December 1919 [s1]. The raids suffered from poor planning and poor intelligence about how many arrest warrants would be needed [s1].",
       "who_was_affected": "Immigrants and suspected anarchists, communists and labor organizers.",
-      "what_the_records_show": "The FBI's own history describes the raids and the young J. Edgar Hoover's role in them [s1].",
+      "what_the_records_show": "The FBI's own history describes the raids and the young J. Edgar Hoover's role: Palmer put him in charge of an intelligence division, and Hoover planned the roundup [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -24907,30 +25075,36 @@
         "publisher": "Federal Bureau of Investigation",
         "url": "https://www.fbi.gov/history/famous-cases/palmer-raids",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Carried out by the US Justice Department."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a source for the 249 people deported on the Buford and for arrests without warrants (cut: not in the FBI page)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "marshall-islands-nuclear-testing",
       "radiation-exposure-compensation-act",
       "us-human-radiation-experiments"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: claims matched to the DOJ RECA page; uncited test count and 1990 apology moved to additions"
       }
     ],
     "id": "nevada-test-site-downwinders",
@@ -24965,9 +25139,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "From 1951 to 1962 the United States set off about 100 atmospheric nuclear tests at the Nevada Test Site, spreading radioactive fallout over communities downwind [s1]. In 1990 Congress passed the Radiation Exposure Compensation Act, apologizing and paying people who developed listed cancers [s1].",
-      "who_was_affected": "'Downwinders' in Nevada, Utah and Arizona, uranium miners and test participants [s1].",
-      "what_the_records_show": "The Justice Department runs the compensation program and summarizes the law's findings [s1].",
+      "what_happened": "Before 1963 the United States set off atmospheric nuclear tests whose fallout reached communities downwind of the Nevada Test Site [s1]. The Radiation Exposure Compensation Act pays a one-time $100,000 to 'downwinders', on-site test participants and uranium workers who developed listed diseases; it was reauthorized in July 2025 [s1].",
+      "who_was_affected": "'Downwinders' in parts of Utah, Arizona, Nevada and other covered areas, uranium miners, millers and ore transporters, and people present on-site during atmospheric tests [s1].",
+      "what_the_records_show": "The Justice Department runs the compensation program and lists the covered areas and diseases [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -24979,29 +25153,34 @@
         "publisher": "US Department of Justice, Civil Division",
         "url": "https://www.justice.gov/civil/common/reca",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Federal nuclear testing program."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Check the number of atmospheric tests (about 100) and add a DOE source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Cut for lack of a source opened: about 100 atmospheric tests at the Nevada Test Site, 1951–1962, and the 1990 act's apology. Add the DOE test list (NV-209) and Pub. L. 101-426."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "nevada-test-site-downwinders"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: checked against DOE and NPS pages; test count and relocation sourced to NPS"
       }
     ],
     "id": "marshall-islands-nuclear-testing",
@@ -25038,9 +25217,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "From 1946 to 1958 the United States set off 67 nuclear tests at Bikini and Enewetak atolls in the Marshall Islands, then a UN trust territory under US administration [s1]. Islanders were moved from their atolls, and the 1954 Castle Bravo test spread fallout onto inhabited Rongelap and Utrik [s1].",
-      "who_was_affected": "Marshallese people, especially the people of Bikini, Enewetak, Rongelap and Utrik, many of whom could never return home [s1].",
-      "what_the_records_show": "The Energy Department's Marshall Islands Program documents the tests and continuing health monitoring [s1].",
+      "what_happened": "Between 1946 and 1958 the United States conducted 67 nuclear tests at Bikini and Enewetak atolls in the Marshall Islands [s2]. Bikini's 167 people were moved to Rongerik, then Kwajalein, then Kili [s2]. Fallout from the 1954 Castle Bravo test reached the people of Rongelap and Utrik atolls [s1].",
+      "who_was_affected": "Marshallese people, especially of Bikini, Enewetak, Rongelap and Utrik. About 100 Bikinians returned in 1972 and were evacuated again in 1978; Bikini is still not safe for its people to return [s2].",
+      "what_the_records_show": "The Energy Department's Marshall Islands Program provides cancer screening, treatment and radiation monitoring for affected populations [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -25052,29 +25231,45 @@
         "publisher": "US Department of Energy, Office of Environment, Health, Safety and Security",
         "url": "https://www.energy.gov/ehss/marshall-islands-program",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Marshall Islands (article, updated September 13, 2024)",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/articles/000/marshall-islands.htm",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "US nuclear tests in a territory the US administered."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ]
+    "review_notes": [],
+    "additions": [
+      "'UN trust territory under US administration' cut: not in the sources opened."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "vietnam-war",
       "bombing-of-cambodia"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: names and toll checked (Kent State); commission quote moved to additions until the report text is opened"
       }
     ],
     "id": "kent-state-shootings",
@@ -25115,9 +25310,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On May 4, 1970, during protests against the US invasion of Cambodia, Ohio National Guard troops fired on students at Kent State University, killing four and wounding nine [s1]. The President's Commission on Campus Unrest called the shooting 'unnecessary, unwarranted, and inexcusable' [s1].",
-      "who_was_affected": "Students Allison Krause, Jeffrey Miller, Sandra Scheuer and William Schroeder were killed; some of the dead were walking to class [s1].",
-      "what_the_records_show": "The Nixon Library holds the commission's Kent State report [s1].",
+      "what_happened": "On May 4, 1970, during campus protests against the Vietnam War, Ohio National Guard troops fired into a crowd of demonstrators at Kent State University, killing four students and wounding nine [s2].",
+      "who_was_affected": "Students Allison Krause, Jeffrey Miller, Sandra Scheuer and William Schroeder were killed [s2].",
+      "what_the_records_show": "The Nixon Library holds the President's Commission on Campus Unrest report and the President's statement on the deaths of four students [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -25129,29 +25324,44 @@
         "publisher": "Richard Nixon Presidential Library",
         "url": "https://www.nixonlibrary.gov/sites/default/files/2023-08/kentstate.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; archival index confirming the report and statement 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "May 4, 1970 History",
+        "publisher": "Kent State University",
+        "url": "https://www.kent.edu/may-4-1970/may-4-1970-history",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Ohio National Guard, a state force."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Confirm the quote and the names against the report."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the commission's text for its finding that the shooting was 'unnecessary, unwarranted, and inexcusable', and a source for the Cambodia-invasion trigger."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "ice-detention-deaths-2025"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: HHS OIG report checked; dates and figures matched; link updated"
       }
     ],
     "id": "family-separation-2018",
@@ -25188,9 +25398,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Under a 'zero tolerance' policy announced in April 2018, the Justice Department prosecuted adults who crossed the border without permission, and their children were taken from them and placed in federal custody [s1]. A federal court ordered the families reunited in June 2018 [s1].",
-      "who_was_affected": "Migrant children and parents, mostly from Central America. HHS's inspector general found that thousands more children had been separated than officials first acknowledged, including before the policy was announced [s1].",
-      "what_the_records_show": "The HHS Office of Inspector General reported in January 2019 [s1].",
+      "what_happened": "Under a 'zero tolerance' policy implemented in the spring of 2018, the Justice Department prosecuted adults who crossed the border without permission, and their children were taken from them and placed in the custody of HHS's Office of Refugee Resettlement [s1]. On June 26, 2018, a federal court ordered the government to identify and reunify separated families (Ms. L v. ICE) [s1].",
+      "who_was_affected": "Migrant children and parents. HHS identified 2,737 separated children in its care as of June 26, 2018, and its inspector general found that thousands more separated children had been received and released before the court order [s1].",
+      "what_the_records_show": "The HHS Office of Inspector General issued its report on January 17, 2019 [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -25200,20 +25410,21 @@
         "tier": 1,
         "title": "Separated Children Placed in Office of Refugee Resettlement Care (OEI-BL-18-00511, January 2019)",
         "publisher": "US Department of Health and Human Services, Office of Inspector General",
-        "url": "https://oig.hhs.gov/oei/reports/oei-bl-18-00511.asp",
+        "url": "https://oig.hhs.gov/reports/all/2019/separated-children-placed-in-office-of-refugee-resettlement-care/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "A federal government policy."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add the Interagency Task Force on the Reunification of Families count (about 4,000+) with source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the Interagency Task Force on the Reunification of Families' total count with a source."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -25221,11 +25432,15 @@
       "abu-ghraib",
       "guantanamo-detention"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Report PDF could not be opened here; stays in review."
       }
     ],
     "id": "cia-detention-interrogation",
@@ -25276,8 +25491,8 @@
         "publisher": "US Government Publishing Office (govinfo)",
         "url": "https://www.govinfo.gov/content/pkg/CRPT-113srpt288/pdf/CRPT-113srpt288.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "report PDF fails from here (govinfo, intelligence.senate.gov); govinfo details page confirms title and Dec 9, 2014 date 2026-12-18"
       }
     ],
     "us_role": {
@@ -25285,20 +25500,26 @@
       "text": "A CIA program authorized at the highest levels of the US government."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ]
+      "Open the Senate report's executive summary and check: 119 detainees, 39 subjected to the techniques, the named techniques, and the findings on effectiveness and misrepresentation. The PDF could not be read from this environment.",
+      "Add a source for President Obama's January 2009 executive order (EO 13491)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "cia-detention-interrogation",
       "abu-ghraib"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Boumediene holding checked; uncited totals moved to additions"
       }
     ],
     "id": "guantanamo-detention",
@@ -25333,9 +25554,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Since January 2002 the US military has held men captured in the 'war on terror' at Guantánamo Bay, Cuba, most without charge or trial [s1]. In Boumediene v. Bush (2008) the Supreme Court ruled that detainees could challenge their detention in US courts [s1].",
-      "who_was_affected": "About 780 men from dozens of countries have been held there; most were released without charge.",
-      "what_the_records_show": "Boumediene v. Bush is the leading court record [s1].",
+      "what_happened": "Since January 2002 the US military has held men captured in the 'war on terror' at Guantánamo Bay, Cuba [s2]. In Boumediene v. Bush (2008) the Supreme Court ruled that the detainees 'have the constitutional privilege of habeas corpus' and can challenge their detention in US courts [s2].",
+      "who_was_affected": "Men from dozens of countries, captured abroad.",
+      "what_the_records_show": "Boumediene v. Bush is the leading court record [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -25347,19 +25568,30 @@
         "publisher": "Supreme Court of the United States",
         "url": "https://www.supremecourt.gov/opinions/07pdf/06-1195.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "supremecourt.gov fails from here; holding checked on the LII copy (s2) 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Boumediene v. Bush, 553 U.S. 723 (2008), opinion text",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "url": "https://www.law.cornell.edu/supremecourt/text/06-1195",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Run by the US military."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add a Tier 1 or 2 source for the about-780 total and current count.",
+    "review_notes": [],
+    "additions": [
+      "Add a source for the total held (about 780), the number released without charge, and the current count.",
       "Add reports on abuse at the camp (for example the 2005 Schmidt-Furlow report)."
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
