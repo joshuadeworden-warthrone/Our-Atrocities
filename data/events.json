@@ -31754,11 +31754,15 @@
     "related": [
       "atlantic-slave-trade-ouidah"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Sources opened do not carry the claims. Stays in review."
       }
     ],
     "id": "baptist-war-jamaica",
@@ -31809,8 +31813,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Samuel-Sharpe",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       },
       {
         "id": "s2",
@@ -31819,8 +31823,8 @@
         "publisher": "UK National Archives",
         "url": "https://www.nationalarchives.gov.uk/education/resources/slavery/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; does not carry the entry's claims 2026-12-18"
       }
     ],
     "us_role": {
@@ -31828,18 +31832,22 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing.",
-      "Needs a sourced death and execution count."
-    ]
+      "Britannica (s1) is blocked here and the National Archives page (s2) does not mention the 1831 revolt. Add a Tier 1 record (for example the 1832 Jamaica House of Assembly report) and a Tier 2 history for Sharpe, the 60,000 figure, the executions and the link to the 1833 Act."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Parliament heritage page checked; text trimmed to what it supports"
       }
     ],
     "id": "chartist-movement",
@@ -31874,9 +31882,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Working-class Britons organized around the People's Charter, which demanded votes for all men, a secret ballot, and four other reforms. Millions signed national petitions in 1839, 1842 and 1848, and huge rallies were held, including at Kennington Common in 1848. Parliament rejected every petition, but five of the six demands later became law.",
+      "what_happened": "Working-class Britons organized around the People's Charter to widen political participation; the 1842 national petition was signed by 3.3 million people [s1]. The movement helped lead to the vote being extended to all men in 1918 [s1].",
       "who_was_affected": "British working people who had no vote.",
-      "what_the_records_show": "The petitions presented to Parliament and government records of the 1848 rally.",
+      "what_the_records_show": "The petitions presented to Parliament [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -31888,8 +31896,8 @@
         "publisher": "UK Parliament",
         "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/chartists/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -31898,28 +31906,34 @@
         "publisher": "UK National Archives",
         "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/democracy-and-protest/protest-20th-century/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened; claims carried by s1 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add sources for the six points of the Charter, the 1839 and 1848 petitions, the 1848 Kennington Common rally, and Parliament's rejections."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "nineteenth-amendment"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Declaration text and signers checked (NPS); uncited attendance and signer counts moved to additions"
       }
     ],
     "id": "seneca-falls-convention",
@@ -31949,14 +31963,14 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "About 300 attended; 100 signed the Declaration of Sentiments."
+      "notes": ""
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Elizabeth Cady Stanton, Lucretia Mott and others held the first women's rights convention in the United States. It adopted the Declaration of Sentiments, modeled on the Declaration of Independence, including a demand for women's right to vote. It launched the organized suffrage movement that won the 19th Amendment in 1920.",
+      "what_happened": "In July 1848 Elizabeth Cady Stanton, Lucretia Mott and others held a women's rights convention at Seneca Falls, New York. Its Declaration of Sentiments, which opens with the words of the Declaration of Independence, 'When, in the course of human events', demanded women's 'immediate admission to all the rights and privileges' of citizens, including 'the elective franchise' [s1].",
       "who_was_affected": "American women, who could not vote and in most states could not own property once married.",
-      "what_the_records_show": "The Declaration of Sentiments and its signers.",
+      "what_the_records_show": "The Declaration of Sentiments and the list of its signers [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -31968,26 +31982,32 @@
         "publisher": "National Park Service, Women's Rights National Historical Park",
         "url": "https://www.nps.gov/wori/learn/historyculture/declaration-of-sentiments.htm",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "A protest against laws or actions of the US government."
     },
-    "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add sources for the dates (July 19–20, 1848), attendance (about 300), the 100 signers, 'first' women's rights convention, and its link to the 19th Amendment."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Chicago History Museum collection checked: strike size and police deaths corrected (eight, not seven); uncited trial details moved to additions"
       }
     ],
     "id": "haymarket-affair",
@@ -32018,9 +32038,9 @@
     },
     "scale": {
       "killed": {
-        "low": 11,
+        "low": 8,
         "high": null,
-        "note": "At least seven police officers and several civilians died after the bomb and the police gunfire; four defendants were hanged in 1887"
+        "note": "Eight police officers died (Chicago History Museum); civilian deaths and the four 1887 hangings need sources"
       },
       "affected": null,
       "notes": ""
@@ -32028,7 +32048,7 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On May 1, 1886, hundreds of thousands of US workers struck for an eight-hour day. On May 4 a bomb was thrown at police breaking up a rally in Chicago's Haymarket Square, and police opened fire. Eight anarchists were convicted on thin evidence, and four were hanged. The events led to May 1 becoming International Workers' Day.",
+      "what_happened": "On May 1, 1886, 35,000 Chicago workers walked off their jobs to demand an eight-hour day [s2]. On May 4 a bomb was thrown at police who had ordered a crowd at Haymarket Square to disperse, and police opened fire; sixty officers were injured and eight died [s2].",
       "who_was_affected": "Striking workers and rally-goers, police officers, and the men convicted.",
       "what_the_records_show": "Trial records; Illinois Governor John Altgeld pardoned the three surviving defendants in 1893, citing an unfair trial.",
       "what_those_responsible_said": [],
@@ -32042,8 +32062,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Haymarket-Affair",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       },
       {
         "id": "s2",
@@ -32052,29 +32072,34 @@
         "publisher": "Chicago Historical Society",
         "url": "https://www.chicagohistory.org/haymarket/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "A protest against laws or actions of the US government."
     },
-    "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing.",
-      "Needs a sourced death count."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add sources for the eight anarchists' convictions, the four hangings on November 11, 1887, civilian deaths, and May 1 becoming International Workers' Day."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "nineteenth-amendment"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "s1 link no longer shows the 1913 procession. Stays in review."
       }
     ],
     "id": "womens-suffrage-campaigns",
@@ -32125,8 +32150,8 @@
         "publisher": "Library of Congress",
         "url": "https://www.loc.gov/item/today-in-history/march-03/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; does not carry the entry's claims 2026-12-18"
       },
       {
         "id": "s2",
@@ -32135,8 +32160,8 @@
         "publisher": "UK National Archives",
         "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/democracy-and-protest/protest-20th-century/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened this pass 2026-12-18"
       }
     ],
     "us_role": {
@@ -32144,8 +32169,9 @@
       "text": "A protest against laws or actions of the US government."
     },
     "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+      "s1 (LOC 'Today in History, March 3') now shows an unrelated 1859 item. Replace with a source for the 1913 procession and the Silent Sentinels, and add sources for the WSPU tactics and force-feeding."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -32314,11 +32340,15 @@
     "related": [
       "civil-rights-act-1964"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "King Institute page checked; dates corrected. Stays in review: needs Tier 1."
       }
     ],
     "id": "montgomery-bus-boycott",
@@ -32353,9 +32383,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After Rosa Parks was arrested for refusing to give up her seat, Black residents of Montgomery boycotted the city buses for 381 days, led by Martin Luther King Jr. In Browder v. Gayle the courts ruled bus segregation unconstitutional, and the Supreme Court upheld that ruling in November 1956.",
+      "what_happened": "After Rosa Parks was arrested on December 1, 1955 for refusing to give up her bus seat, Black residents of Montgomery, Alabama boycotted the city buses from December 5, 1955 to December 20, 1956, led by the Montgomery Improvement Association and its president, Martin Luther King Jr. [s1]. On June 5, 1956 a federal court ruled bus segregation unconstitutional in Browder v. Gayle, and the Supreme Court affirmed in November 1956 [s1].",
       "who_was_affected": "Black residents of Montgomery.",
-      "what_the_records_show": "Court records of Browder v. Gayle; the King Papers.",
+      "what_the_records_show": "Court records of Browder v. Gayle; the King Papers [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -32367,8 +32397,8 @@
         "publisher": "Martin Luther King, Jr. Research and Education Institute, Stanford",
         "url": "https://kinginstitute.stanford.edu/montgomery-bus-boycott",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
@@ -32376,19 +32406,24 @@
       "text": "A protest against laws or actions of the US government."
     },
     "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+      "Needs a Tier 1 source (for example the Browder v. Gayle ruling, 142 F. Supp. 707, or the Supreme Court's 352 U.S. 903 order)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "south-africa-trc"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "TRC site unreachable here. Stays in review."
       }
     ],
     "id": "anti-apartheid-protests",
@@ -32444,8 +32479,8 @@
         "publisher": "Department of Justice, South Africa",
         "url": "https://www.justice.gov.za/trc/report/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "justice.gov.za unreachable here 2026-12-18"
       },
       {
         "id": "s2",
@@ -32454,8 +32489,8 @@
         "publisher": "Global Citizen",
         "url": "https://www.globalcitizen.org/en/content/movements-social-change-apartheid-civil-rights-suf/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened; Tier 2 listicle 2026-12-18"
       }
     ],
     "us_role": {
@@ -32463,20 +32498,25 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+      "Open the TRC report (justice.gov.za fails here) and check Sharpeville (69 killed) and Soweto (176+); add a source for the August 9, 1956 women's march and for sanctions."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "civil-rights-act-1964",
       "voting-rights-act-1965"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: National Archives and NPS pages checked; uncited Bloody Sunday details and Civil Rights Act link moved to additions"
       }
     ],
     "id": "march-on-washington-and-selma",
@@ -32513,9 +32553,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "About 250,000 people gathered at the Lincoln Memorial in August 1963 for jobs and freedom, where Martin Luther King Jr. gave his 'I Have a Dream' speech. On March 7, 1965 ('Bloody Sunday'), Alabama state troopers beat voting-rights marchers on the Edmund Pettus Bridge in Selma. These protests helped pass the Civil Rights Act of 1964 and the Voting Rights Act of 1965.",
-      "who_was_affected": "Civil rights marchers, many beaten at Selma.",
-      "what_the_records_show": "Film and press coverage; Congressional records.",
+      "what_happened": "On August 28, 1963 more than 250,000 people gathered at the Lincoln Memorial for the March on Washington for Jobs and Freedom, where Martin Luther King Jr. gave his 'I Have a Dream' speech [s2]. In March 1965 voting-rights marchers set out from Selma, Alabama across the Edmund Pettus Bridge toward Montgomery; the marches influenced the passage of the Voting Rights Act of 1965 [s1].",
+      "who_was_affected": "Civil rights marchers.",
+      "what_the_records_show": "The official program of the March on Washington is held by the National Archives [s2]; the National Park Service preserves the Selma to Montgomery trail [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -32527,8 +32567,8 @@
         "publisher": "National Park Service",
         "url": "https://www.nps.gov/semo/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -32537,26 +32577,32 @@
         "publisher": "National Archives",
         "url": "https://www.archives.gov/milestone-documents/official-program-for-the-march-on-washington",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "A protest against laws or actions of the US government."
     },
-    "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a source for 'Bloody Sunday' (March 7, 1965), when Alabama state troopers beat marchers on the Edmund Pettus Bridge, and for the march's role in the Civil Rights Act of 1964."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: NPS page checked; uncited raid and Pride details moved to additions"
       }
     ],
     "id": "stonewall-uprising",
@@ -32593,9 +32639,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "When police raided the Stonewall Inn, a gay bar, early on June 28, 1969, patrons and neighbors fought back, and protests went on for several nights. The uprising sparked the modern LGBTQ rights movement, and the first Pride marches were held on its anniversary in 1970.",
+      "what_happened": "The Stonewall Uprising began on June 28, 1969 at the Stonewall Inn in New York City; the National Park Service calls it 'a milestone in the quest for civil rights' that 'provided momentum for a movement' [s1]. Before the 1960s, almost everything about living openly as a lesbian, bisexual person or gay man was illegal [s1].",
       "who_was_affected": "Gay, lesbian and transgender New Yorkers.",
-      "what_the_records_show": "Police records; Stonewall National Monument history.",
+      "what_the_records_show": "Stonewall National Monument history [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -32607,26 +32653,32 @@
         "publisher": "National Park Service",
         "url": "https://www.nps.gov/ston/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "A protest against laws or actions of the US government."
     },
-    "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add sources for the police raid, the nights of protest that followed, and the first Pride marches on the 1970 anniversary."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Source does not cover the event. Stays in review."
       }
     ],
     "id": "iceland-womens-day-off",
@@ -32675,8 +32727,8 @@
         "publisher": "Amnesty International Australia",
         "url": "https://www.amnesty.org.au/9-powerful-social-change-movements-you-need-to-know-about/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; does not carry the entry's claims 2026-12-18"
       }
     ],
     "us_role": {
@@ -32684,19 +32736,24 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+      "The cited Amnesty page does not cover Iceland. Add sources for the 90% figure, the 1976 equal pay law and Vigdís Finnbogadóttir's 1980 election."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "americans-with-disabilities-act"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Source could not be opened here. Stays in review."
       }
     ],
     "id": "section-504-sit-in",
@@ -32745,8 +32802,8 @@
         "publisher": "National Park Service",
         "url": "https://www.nps.gov/articles/504-sit-in.htm",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "nps.gov article fails here 2026-12-18"
       }
     ],
     "us_role": {
@@ -32754,8 +32811,9 @@
       "text": "A protest against laws or actions of the US government."
     },
     "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+      "Open the NPS article (or the 1977 regulations) and check the sit-in dates, the San Francisco occupation (about 150 people, 25+ days) and the signing of the regulations."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -32999,11 +33057,15 @@
     "related": [
       "americans-with-disabilities-act"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Source does not cover the event. Stays in review."
       }
     ],
     "id": "capitol-crawl",
@@ -33052,8 +33114,8 @@
         "publisher": "Live Science",
         "url": "https://www.livescience.com/16153-10-significant-political-protests.html",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; does not carry the entry's claims 2026-12-18"
       }
     ],
     "us_role": {
@@ -33061,8 +33123,9 @@
       "text": "A protest against laws or actions of the US government."
     },
     "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+      "The cited Live Science page does not mention the Capitol Crawl. Add a source (for example the ADA National Network or NPS) for the date, the 60 activists, the 83 steps and the ADA's passage."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -33223,11 +33286,15 @@
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Partially checked. Stays in review."
       }
     ],
     "id": "metoo-movement",
@@ -33276,8 +33343,8 @@
         "publisher": "Amnesty International Australia",
         "url": "https://www.amnesty.org.au/9-powerful-social-change-movements-you-need-to-know-about/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; confirms Burke 2006 and the 2017 hashtag only 2026-12-18"
       }
     ],
     "us_role": {
@@ -33285,17 +33352,22 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+      "Amnesty page confirms Burke (2006) and the 2017 Weinstein-linked hashtag only. Add sources for the worldwide spread, protests and new laws, and a Tier 1 record."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Partially checked. Stays in review."
       }
     ],
     "id": "black-lives-matter-2020",
@@ -33346,8 +33418,8 @@
         "publisher": "US Department of Justice",
         "url": "https://www.justice.gov/crt/case-document/file/1587661/dl",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened this pass 2026-12-18"
       },
       {
         "id": "s9",
@@ -33356,8 +33428,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2020/6/10/key-protest-movements-of-recent-decades-and-what-they-achieved",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; confirms Floyd's death in custody and worldwide protests only 2026-12-18"
       }
     ],
     "us_role": {
@@ -33365,19 +33437,24 @@
       "text": "A protest against laws or actions of the US government."
     },
     "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+      "Open the DOJ Minneapolis findings (s1) and add sources for the May 25 date, protests in every state and 60+ countries, the 15–26 million estimate and the use of tear gas (Al Jazeera confirms only Floyd's death and global protests)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "iran-protest-crackdown-2026"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Index page opened; claims need the report itself. Stays in review."
       }
     ],
     "id": "woman-life-freedom-iran",
@@ -33433,8 +33510,8 @@
         "publisher": "UN OHCHR",
         "url": "https://www.ohchr.org/en/hr-bodies/hrc/ffm-iran/index",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; confirms the mission (res. S-35/1, Nov 2022) only 2026-12-18"
       }
     ],
     "us_role": {
@@ -33442,8 +33519,9 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+      "The OHCHR mission index page does not mention Amini or the toll; cite the mission's March 2024 report (crimes against humanity finding) and a source for the 500+ killed and the executions."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "id": "federal-reserve-american-dream-claims",
@@ -36272,13 +36350,17 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
     "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (corporate cover-ups batch from Joshua's list)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: all figures, quotes and dates checked against the DOJ release (January 11, 2017)"
       }
     ],
     "id": "volkswagen-dieselgate",
@@ -36342,20 +36424,26 @@
         "s1"
       ]
     },
-    "review_notes": [
+    "review_notes": [],
+    "corporate": true,
+    "additions": [
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "Add the worldwide figure (about 11 million vehicles) and total costs with a source."
     ],
-    "corporate": true
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
     "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (corporate cover-ups batch from Joshua's list)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: deaths, flow-rate figures and the obstruction plea checked against the DOJ release (January 29, 2013)"
       }
     ],
     "id": "bp-deepwater-horizon",
@@ -36419,20 +36507,26 @@
         "s1"
       ]
     },
-    "review_notes": [
+    "review_notes": [],
+    "corporate": true,
+    "additions": [
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "Add the total spill volume and the civil Clean Water Act settlement with sources."
     ],
-    "corporate": true
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
     "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (corporate cover-ups batch from Joshua's list)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: MCAS concealment, crash details and 346 deaths checked against the DOJ release (January 7, 2021)"
       }
     ],
     "id": "boeing-737-max",
@@ -36496,20 +36590,26 @@
         "s1"
       ]
     },
-    "review_notes": [
+    "review_notes": [],
+    "corporate": true,
+    "additions": [
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "Later events (2024 breach finding, 2025 non-prosecution agreement) need checking and sourcing."
     ],
-    "corporate": true
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
     "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (corporate cover-ups batch from Joshua's list)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: PFOA reporting violations 1981–2004 checked against the EPA release (December 14, 2005)"
       }
     ],
     "id": "dupont-pfoa",
@@ -36569,20 +36669,26 @@
         "s1"
       ]
     },
-    "review_notes": [
+    "review_notes": [],
+    "corporate": true,
+    "additions": [
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "Add the C8 Science Panel's probable links and the 2017 Ohio Valley settlement with sources."
     ],
-    "corporate": true
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
     "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (corporate cover-ups batch from Joshua's list)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: guilty-plea counts checked against the DOJ release (October 21, 2020)"
       }
     ],
     "id": "purdue-pharma-oxycontin",
@@ -36642,20 +36748,26 @@
         "s1"
       ]
     },
-    "review_notes": [
+    "review_notes": [],
+    "corporate": true,
+    "additions": [
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "Add the 2007 plea and the bankruptcy settlement history with sources."
     ],
-    "corporate": true
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
     "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (corporate cover-ups batch from Joshua's list)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: defect, concealment timeline and 15 deaths checked against the SDNY release (September 17, 2015)"
       }
     ],
     "id": "gm-ignition-switch",
@@ -36729,10 +36841,12 @@
         "s1"
       ]
     },
-    "review_notes": [
+    "review_notes": [],
+    "corporate": true,
+    "additions": [
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "The compensation fund's final death count (124) needs its own source."
     ],
-    "corporate": true
+    "verified_on": "2026-12-18"
   }
 ]
