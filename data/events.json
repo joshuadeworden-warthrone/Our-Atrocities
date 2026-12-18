@@ -44193,5 +44193,1469 @@
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
       }
     ]
+  },
+  {
+    "id": "qanon",
+    "title": "QAnon: the 'Q' prophecy of a secret war on a cabal",
+    "status": "published",
+    "location": {
+      "name": "United States (began on the 4chan message board)",
+      "country": "United States",
+      "lat": 38.9,
+      "lng": -77.03,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2017-10",
+      "end": "",
+      "display": "October 2017 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: Democratic politicians, celebrities and officials, said to be a Satan-worshipping cabal of child abusers; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "QAnon began in October 2017 when an anonymous poster called 'Q' on 4chan predicted the 'imminent arrest of Hillary Clinton' [s2]. Followers came to believe that a cabal of Satan-worshipping pedophiles controls governments and that Donald Trump was secretly fighting it, ending in 'the Storm,' mass arrests and detention at Guantanamo [s2]. The predicted arrests never came, and the FBI judged that conspiracy theories like QAnon 'very likely motivate some domestic extremists' to commit crimes [s1][s2].",
+      "who_was_affected": "People targeted by the theory, families divided by it, and the victims of violent incidents linked to it; CSIS counted at least 22 QAnon-linked violent incidents since 2018 [s2].",
+      "what_the_records_show": "FBI intelligence and CSIS research document the movement's growth and the crimes linked to it [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "QAnon is a movement built on anonymous 'Q' posts predicting mass arrests of a supposed satanic cabal; none of the predictions came true, and the FBI links the theory to extremist crimes.",
+      "background": "Q claimed to post classified information about a covert effort by President Trump against his enemies [s1].",
+      "origins": "Q's first posts appeared on 4chan in October 2017, moved to 8chan in late 2017 and to 8kun in 2019 [s2]. Meta estimated about 4.5 million QAnon-linked Facebook and Instagram accounts in 2020, and QAnon communities appeared in more than 25 countries [s2].",
+      "documented_facts": [
+        {
+          "text": "An FBI field office bulletin of 2019 described QAnon and listed criminal incidents linked to it, including an armed standoff near the Hoover Dam in June 2018 and armed searches of a supposed 'camp' near Tucson in May 2018.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Major platforms began restricting QAnon content in summer 2020, and no new Q posts appeared after December 2020.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "QAnon supporters played a prominent role in the attack on the U.S. Capitol on January 6, 2021, where a QAnon supporter was shot and killed.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Q's 'drops,' presented as leaked classified information.",
+          "reliability": "Anonymous posts with no verified source; their central predictions, such as Clinton's imminent arrest and 'the Storm,' did not happen [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The arrests and Guantanamo detentions Q predicted never took place; researcher Travis View told CSIS that for believers 'failed predictions are irrelevant' [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "CSIS describes QAnon as an adaptable, participatory belief system that absorbs older conspiracy theories, which helps it survive failed predictions [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Who wrote the Q posts has not been established in any official record used here."
+      ],
+      "assessment": "Disproven as prophecy: its central predictions failed. The crimes and violence linked to the movement are documented by the FBI and researchers [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "A satanic cabal of pedophile elites secretly runs the government.",
+        "believers_say": "Q, an insider, revealed it.",
+        "evidence": "No evidence supports it; Q's anonymous posts are the only basis [s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "'The Storm' would bring mass arrests of the cabal.",
+        "believers_say": "Q gave the timeline.",
+        "evidence": "Predicted for years from 2017; the arrests never happened [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "QAnon belief has motivated crimes.",
+        "believers_say": "Critics exaggerate.",
+        "evidence": "The FBI judged this with high confidence and listed incidents; CSIS counted at least 22 violent incidents [s1][s2].",
+        "label": "well-documented",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2017-10",
+        "event": "'Q' begins posting on 4chan.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2018-05",
+        "event": "Armed searches of a supposed camp near Tucson.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2018-06",
+        "event": "Armed standoff near the Hoover Dam.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2019-01-31",
+        "event": "FBI Phoenix bulletin names QAnon as a possible extremist driver.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2020",
+        "event": "Platforms restrict QAnon content; last Q post in December.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2021-01-06",
+        "event": "QAnon supporters prominent in the Capitol attack.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might a failed prediction strengthen rather than end a belief?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "FBI Phoenix Field Office, \"Anti-Government, Identity Based, and Fringe Political Conspiracy Theories Very Likely Motivate Some Domestic Extremists to Commit Criminal, Sometimes Violent Activity\" (intelligence bulletin, current as of Jan 31, 2019; published by Just Security)",
+        "publisher": "Federal Bureau of Investigation",
+        "url": "https://www.justsecurity.org/wp-content/uploads/2021/06/FBI-Intelligence-Bulletin-on-Conspiracy-Theories-and-Domestic-Violent-Extremism.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Suber, D. and Ware, J., \"Examining Extremism: QAnon\" (June 10, 2021)",
+        "publisher": "Center for Strategic and International Studies",
+        "url": "https://www.csis.org/blogs/examining-extremism/examining-extremism-qanon",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "pizzagate",
+      "deep-state-theory",
+      "new-world-order"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "pizzagate",
+    "title": "Pizzagate: the false child-trafficking claim against a pizzeria",
+    "status": "published",
+    "location": {
+      "name": "Comet Ping Pong, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.9568,
+      "lng": -77.0697,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2016",
+      "end": "",
+      "display": "2016 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: Democratic Party figures and a Washington pizzeria, said to run a child sex ring; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Pizzagate was a false claim, spread online during the 2016 U.S. election, that Democratic figures were running a child sex-trafficking ring from Comet Ping Pong, a Washington pizzeria [s1][s2]. On December 4, 2016, a North Carolina man named Welch drove to the restaurant with an AR-15 rifle and a revolver to 'investigate' and fired shots inside; no one was hurt and no ring was found [s1][s2]. He was sentenced to four years in prison [s2].",
+      "who_was_affected": "Restaurant staff and customers, who were put in danger; the judge said the gunman's actions 'literally left psychological wreckage' [s2].",
+      "what_the_records_show": "Court records and an FBI bulletin document the shooting and the claim behind it [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Pizzagate falsely claimed a D.C. pizzeria hid a child-trafficking ring; an armed believer who searched it found nothing and went to prison.",
+      "background": "The rumor spread online in late 2016, claiming Democrats were harboring child sex slaves at the restaurant [s2].",
+      "origins": "The FBI described Pizzagate as a theory that a Washington pizzeria was a front for a child-trafficking ring tied to political figures [s1].",
+      "documented_facts": [
+        {
+          "text": "On December 4, 2016, the gunman fired at a locked closet door at Comet Ping Pong; no one was injured.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "He pleaded guilty in March 2017 and was sentenced to four years in prison on June 22, 2017.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "In December 2018 a California man arrested with bomb-making materials cited Pizzagate, according to the FBI.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Online posts reading hidden meanings into emails and the restaurant.",
+          "reliability": "Speculation with no physical evidence; the gunman's own search found no ring [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The armed search found nothing; the gunman apologized, saying he 'cannot undo or change what already happened' [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The FBI lists Pizzagate among conspiracy theories that spread online and motivate some people to violence [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Who first created the rumor and how it spread so fast is not established in the records used here."
+      ],
+      "assessment": "Disproven. No ring existed at the restaurant, the believer who searched it armed found nothing, and the theory led to criminal violence [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "A child sex ring operated from Comet Ping Pong.",
+        "believers_say": "Hidden codes in emails proved it.",
+        "evidence": "An armed believer searched the restaurant and found no ring [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "A believer opened fire at the restaurant.",
+        "believers_say": "",
+        "evidence": "Documented: he fired shots on December 4, 2016 and was sentenced to four years [s1][s2].",
+        "label": "established",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2016-12-04",
+        "event": "Armed believer fires shots inside Comet Ping Pong.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2017-03",
+        "event": "He pleads guilty.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2017-06-22",
+        "event": "He is sentenced to four years in prison.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2018-12",
+        "event": "A California arrest cites Pizzagate.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "How can a claim online put real people in danger offline?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "FBI Phoenix Field Office, \"Anti-Government, Identity Based, and Fringe Political Conspiracy Theories Very Likely Motivate Some Domestic Extremists to Commit Criminal, Sometimes Violent Activity\" (intelligence bulletin, current as of Jan 31, 2019; published by Just Security)",
+        "publisher": "Federal Bureau of Investigation",
+        "url": "https://www.justsecurity.org/wp-content/uploads/2021/06/FBI-Intelligence-Bulletin-on-Conspiracy-Theories-and-Domestic-Violent-Extremism.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Gresko, J. (Associated Press), \"'Pizzagate' gunman in D.C. sentenced to four years in prison\" (June 22, 2017)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/pizzagate-gunman-d-c-sentenced-four-years-prison",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "qanon"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "5g-covid-claims",
+    "title": "5G and COVID-19: the claim that mobile networks spread the virus",
+    "status": "published",
+    "location": {
+      "name": "United Kingdom (one of the countries where the myth peaked)",
+      "country": "United Kingdom",
+      "lat": 51.5074,
+      "lng": -0.1278,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2020",
+      "end": "",
+      "display": "2020 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: telecom companies and governments, said to spread or cause COVID-19 with 5G networks; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In early 2020 a claim spread that 5G mobile networks caused or spread COVID-19 [s2]. The UK government stated: 'There is no evidence of a link between 5G and coronavirus' and 'Viruses cannot travel on radio waves or mobile networks' [s1]. A study found the 5G myth spread fastest of the COVID-19 myths examined [s2].",
+      "who_was_affected": "Public trust in health guidance during the pandemic.",
+      "what_the_records_show": "Government guidance and research on the spread of the myth [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The 5G theory claimed mobile networks caused or spread COVID-19; viruses cannot travel on radio waves, and health authorities found no link.",
+      "background": "5G is a new generation of mobile network; a researcher described it as 'an evolution of communication technology rather than a revolution' [s2].",
+      "origins": "Searches for the myth spiked in April 2020 in all eight countries studied, then fell after the World Health Organization debunked it [s2].",
+      "documented_facts": [
+        {
+          "text": "The UK government says 5G uses non-ionising radio waves and that there is no evidence of a link to coronavirus.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Boston University researchers found the 5G myth spread faster than the other COVID-19 myths they studied.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Timing: 5G rollouts and the pandemic happened in the same period.",
+          "reliability": "Coincidence in time is not evidence of cause; the virus spread in places without 5G [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Viruses cannot travel on radio waves or mobile networks [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "COVID-19 is caused by a virus that spreads between people; fear of new technology and pandemic anxiety helped the myth spread [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Why the 5G myth spread faster than other COVID-19 myths is still studied; the BU researchers point to search and social-media patterns [s2]."
+      ],
+      "assessment": "Disproven. Viruses cannot travel on radio waves, and health authorities found no link between 5G and COVID-19 [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "5G networks spread or cause COVID-19.",
+        "believers_say": "Outbreaks followed 5G rollouts.",
+        "evidence": "'Viruses cannot travel on radio waves or mobile networks' [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "5G radiation weakens the immune system.",
+        "believers_say": "5G radiation is harmful.",
+        "evidence": "The UK government says there is no evidence of a link; 5G uses non-ionising radio waves [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2020-04",
+        "event": "Searches for the 5G myth spike in eight countries.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2020-05-06",
+        "event": "UK government publishes its 5G and coronavirus guidance.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2021-01-13",
+        "event": "BU study on how the myth spread is reported.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Why do new technologies so often become the target of health fears?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "UK Government, \"5G and coronavirus (COVID-19)\" (May 6, 2020)",
+        "publisher": "GOV.UK",
+        "url": "https://www.gov.uk/guidance/5g-and-coronavirus-covid-19",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Mantica, G., \"5G Doesn't Cause COVID-19, but the Myth Went Viral\" (Jan 13, 2021)",
+        "publisher": "Boston University School of Public Health",
+        "url": "https://www.bu.edu/sph/news/articles/2021/5g-doesnt-cause-covid-19-but-myth-went-viral",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "covid-vaccine-claims",
+      "haarp-weather-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "covid-vaccine-claims",
+    "title": "COVID-19 vaccine claims: microchips, magnets and DNA",
+    "status": "published",
+    "location": {
+      "name": "United States (claims spread worldwide)",
+      "country": "United States",
+      "lat": 33.749,
+      "lng": -84.388,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2020",
+      "end": "",
+      "display": "2020 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: vaccine makers, governments and health agencies, said to use COVID-19 vaccines to track, alter or harm people; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "During the COVID-19 pandemic, claims spread that the vaccines contained tracking microchips, made people magnetic, changed their DNA or caused infertility [s1]. The CDC states that the vaccines are 'not administered to track your movement,' contain no microelectronics or metals, and 'do not change or interact with your DNA in any way' [s1].",
+      "who_was_affected": "People who avoided vaccination because of the claims.",
+      "what_the_records_show": "CDC guidance on vaccine ingredients and how the vaccines work [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Viral claims said COVID-19 vaccines carried microchips, magnetized people or rewrote DNA; their ingredients and mechanism rule these out.",
+      "background": "The COVID-19 vaccines used in the U.S. are mRNA and protein subunit vaccines [s1].",
+      "origins": "The claims spread online alongside the vaccine rollout; the CDC answered each one on its myths-and-facts page [s1].",
+      "documented_facts": [
+        {
+          "text": "The vaccines contain no microelectronics, metals or ingredients that can produce an electromagnetic field.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The vaccines contain no live virus, so vaccinated people cannot 'shed' vaccine virus.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Videos of magnets sticking to arms.",
+          "reliability": "The vaccines contain no ingredients that can produce an electromagnetic field [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "mRNA vaccines 'do not change or interact with your DNA in any way' [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Fear of a new type of vaccine, spread quickly online, is a better explanation than a hidden plot; the CDC published answers to each claim [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "This record relies on the CDC's archived page of August 2024 and should be rechecked against current federal guidance."
+      ],
+      "assessment": "Disproven for microchips, magnetism, DNA change and shedding, which the vaccines' ingredients and design rule out. The fertility claim is unproven: the CDC says no evidence shows any vaccine causes fertility problems [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The vaccines contain tracking microchips.",
+        "believers_say": "Governments want to track people.",
+        "evidence": "No microelectronics are in the vaccines, and they are not used to track movement [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The vaccines make people magnetic.",
+        "believers_say": "Magnets stick to the injection site.",
+        "evidence": "No ingredient can produce an electromagnetic field [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "mRNA vaccines change your DNA.",
+        "believers_say": "mRNA is genetic material.",
+        "evidence": "They 'do not change or interact with your DNA in any way' [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Vaccinated people shed the vaccine.",
+        "believers_say": "",
+        "evidence": "The vaccines contain no live virus [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The vaccines cause infertility.",
+        "believers_say": "",
+        "evidence": "'No evidence shows that any vaccines ... cause fertility problems' [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2024-08-30",
+        "event": "CDC myths-and-facts page last updated.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "What makes a claim about something you cannot see, like an injection's ingredients, easy to believe?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "U.S. Centers for Disease Control and Prevention, \"Myths and Facts about COVID-19 Vaccines\" (archived page, updated Aug 30, 2024)",
+        "publisher": "CDC",
+        "url": "https://archive.cdc.gov/www_cdc_gov/covid/vaccines/myths-facts.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "vaccines-autism-claim",
+      "5g-covid-claims",
+      "population-control-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "population-control-claims",
+    "title": "Depopulation claims: a secret plan to cut the world's population",
+    "status": "published",
+    "location": {
+      "name": "Georgia Guidestones, Elbert County, Georgia",
+      "country": "United States",
+      "lat": 34.232,
+      "lng": -82.894,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1980",
+      "end": "",
+      "display": "1980s to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: global elites, philanthropists and the UN, said to plan mass depopulation; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Depopulation theories claim that elites plan to reduce the world's population drastically, through vaccines or other means. Believers often point to the Georgia Guidestones, a roadside monument whose inscription read 'Keep the population below 500,000,000 in perpetual balance with nature,' and which was bombed on July 6, 2022 [s2], and to a 2010 Bill Gates talk that fact-checkers say was misquoted [s3]. UN figures show the world's population still growing, to a projected peak of about 10.3 billion in the mid-2080s [s1].",
+      "who_was_affected": "No proven victims of a depopulation plot; the monument was destroyed and some people refused vaccines out of fear.",
+      "what_the_records_show": "UN population data, reporting on the Guidestones and fact-checks of the Gates quote [s1][s2][s3].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Depopulation theories claim elites secretly plan to shrink humanity; world population is still growing, and the 'evidence' cited is a monument's inscription and a misquoted talk.",
+      "background": "Birth rates are falling worldwide: women have about one child fewer on average than around 1990, and more than half of countries are below replacement level [s1].",
+      "origins": "The Guidestones stood for more than four decades as a roadside attraction; some linked them to Satan, and people spray-painted 'NWO' on them [s2].",
+      "documented_facts": [
+        {
+          "text": "The world population was nearly 8.2 billion in mid-2024 and is projected to peak at about 10.3 billion in the mid-2080s.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Someone placed an explosive at the Georgia Guidestones around 4 a.m. on July 6, 2022; the rest of the monument was later brought down for safety; the GBI had made no arrest when NPR reported.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "In a 2010 TED talk on cutting CO2, Gates said better vaccines and health care could lower projected population growth by perhaps 10 or 15 percent.",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Guidestones' 500 million inscription.",
+          "reliability": "A monument's message is not a plan, and no record links it to any policy [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "Gates' 2010 'vaccines' remark.",
+          "reliability": "Misread: he meant that when more children survive, families choose to have fewer; PolitiFact rated the claim False [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The world's population keeps growing and is projected to peak in the 2080s, the opposite of a mass cull [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Falling birth rates follow lower child mortality and access to reproductive health care, as Gates described [s1][s3].",
+          "sources_for": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Who bombed the Georgia Guidestones was still unknown when NPR reported [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "assessment": "Unproven. No record shows a plan to reduce the world's population, which is still growing, and the main exhibits are misread [s1][s2][s3]. Real 20th-century coercive sterilization programs are recorded separately as historical events.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Elites are secretly carrying out mass depopulation.",
+        "believers_say": "Leaders talk about population openly.",
+        "evidence": "No record shows such a plan; the population is still growing [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Bill Gates said vaccines would reduce the population.",
+        "believers_say": "He said it in a TED talk.",
+        "evidence": "Rated False: he meant better health lowers birth rates [s3].",
+        "label": "disproven",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "The Georgia Guidestones urged a population under 500 million.",
+        "believers_say": "",
+        "evidence": "True: that was the inscription [s2].",
+        "label": "established",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "God destroyed the Guidestones with lightning.",
+        "believers_say": "",
+        "evidence": "Surveillance video shows a person placing a device [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2010",
+        "event": "Gates' TED talk on CO2 and population growth.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2022-07-06",
+        "event": "Georgia Guidestones bombed, then demolished.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2024-07-11",
+        "event": "UN projects a population peak of about 10.3 billion in the mid-2080s.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "How does a misquoted sentence become 'proof' of a plot?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "UN News, \"World population to peak at 10.3 billion in mid-2080s\" (World Population Prospects 2024, July 11, 2024)",
+        "publisher": "United Nations",
+        "url": "https://news.un.org/en/story/2024/07/1151971",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"A Georgia monument was destroyed. Locals blame conspiracy theories\" (July 28, 2022)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2022/07/28/1113855150/a-georgia-monument-was-destroyed-locals-blame-conspiracy-theories",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Settles, G., \"Bill Gates didn't say he wanted to use vaccines to reduce the population\" (Oct 11, 2021)",
+        "publisher": "PolitiFact",
+        "url": "https://politifact.com/factchecks/2021/oct/11/blog-posting/bill-gates-didnt-say-he-wanted-use-vaccines-reduce/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "covid-vaccine-claims",
+      "new-world-order",
+      "agenda-2030-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "climate-hoax-claims",
+    "title": "Climate change hoax claims and 'Climategate'",
+    "status": "published",
+    "location": {
+      "name": "Climatic Research Unit, University of East Anglia, Norwich",
+      "country": "United Kingdom",
+      "lat": 52.6219,
+      "lng": 1.2392,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2009",
+      "end": "",
+      "display": "2009 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: climate scientists, agencies and the UN, said to fake evidence of human-caused warming; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The hoax claim says human-caused climate change is invented or exaggerated by scientists. Its best-known exhibit is 'Climategate': in November 2009 more than 1,000 emails were stolen from the University of East Anglia's Climatic Research Unit and posted online, and skeptics said they showed data had been manipulated [s2]. Investigations, including the U.S. Commerce Department's inspector general, found no evidence of manipulation [s2]. NASA says the scientific evidence shows human activities have warmed the planet [s1].",
+      "who_was_affected": "No direct victims; the dispute affects public trust in science and climate policy.",
+      "what_the_records_show": "NASA's summary of scientific statements and reports on the email investigations [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The climate hoax claim says scientists faked human-caused warming; investigations into the 2009 stolen emails found no manipulation, and major scientific bodies agree warming is human-caused.",
+      "background": "NASA states that human activities, mainly burning fossil fuels, have warmed Earth's surface and oceans, and quotes statements from many scientific bodies [s1].",
+      "origins": "The emails were posted just before the 2009 Copenhagen climate summit [s2].",
+      "documented_facts": [
+        {
+          "text": "The IPCC says it is unequivocal that human activity raised atmospheric CO2, methane and nitrous oxide since the industrial era.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The AAAS says about 97 percent of climate scientists have concluded human-caused climate change is happening.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The Commerce inspector general found no evidence NOAA inappropriately manipulated data; UK parliamentary, Muir Russell, Royal Society panel and Penn State reviews also cleared the scientists.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Quotes from the stolen emails.",
+          "reliability": "Taken out of context according to the reviews, which found no data manipulation; the IG did flag funding and records-request handling issues [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Statements from 18 scientific associations, national academies and the U.S. Global Change Research Program agree human activity is warming the climate [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Critics called the investigations incomplete or biased; that criticism concerns the reviews, not the measurements [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Who stole and leaked the CRU emails is not established in the sources used here."
+      ],
+      "assessment": "Disproven. The evidence for human-caused warming is affirmed by major scientific bodies, and the investigations into the leaked emails found no manipulation [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Human-caused climate change is a hoax.",
+        "believers_say": "Scientists exaggerate for funding.",
+        "evidence": "Major scientific bodies and the IPCC agree human activity is warming the climate [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Climategate emails proved data was faked.",
+        "believers_say": "The emails show manipulation.",
+        "evidence": "Several investigations found no evidence of manipulation [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "The emails were stolen and leaked.",
+        "believers_say": "",
+        "evidence": "Yes: more than 1,000, in November 2009 [s2].",
+        "label": "established",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2009-11",
+        "event": "CRU emails stolen and posted online.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2010-05",
+        "event": "Senator Inhofe requests the Commerce IG review.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2022-06-15",
+        "event": "NASA publishes its consensus page (updated 2026).",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might stolen private emails feel more convincing than published data?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "NASA, \"Scientific Consensus\" (published June 15, 2022; updated Oct 23, 2026)",
+        "publisher": "NASA Science",
+        "url": "https://science.nasa.gov/climate-change/scientific-consensus/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"U.S. scientists cleared in 'climategate'\"",
+        "publisher": "CBC News",
+        "url": "https://www.cbc.ca/news/science/u-s-scientists-cleared-in-climategate-1.1031242",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "agenda-2030-claims",
+      "great-reset-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "social-credit-claims",
+    "title": "Social credit: the claim of a single score ruling every citizen",
+    "status": "published",
+    "location": {
+      "name": "Beijing, China",
+      "country": "China",
+      "lat": 39.9042,
+      "lng": 116.4074,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2014",
+      "end": "",
+      "display": "2014 to today"
+    },
+    "responsible": [
+      {
+        "party": "China",
+        "unit": "Accused by the theory: the Chinese state (and, in Western versions, other governments), said to rank every citizen with one score that controls their life; partly documented, partly myth"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "China's State Council launched a 'social credit system' in 2014 to build trust in government, business, society and the courts [s1]. A popular picture holds that it gives every citizen one algorithmic score that decides their life; a MERICS analyst says the real system is 'lowly digitalized, highly fragmented, and primarily focuses on businesses' and that such a score 'simply does not exist' [s2]. Local pilots did penalize behaviour, and China's wider surveillance is real [s2].",
+      "who_was_affected": "Businesses and people placed under its rules, and residents of cities that ran pilot scores [s2].",
+      "what_the_records_show": "The 2014 State Council plan and policy analysis of how it has been carried out [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "China's social credit system is real but mostly a fragmented set of business and court records; the single nationwide citizen score is a myth, though local pilots and surveillance are real.",
+      "background": "The idea emerged in the early 2000s, inspired by financial credit scoring such as FICO and Schufa [s2].",
+      "origins": "The 2014 plan aimed to make 'keeping trust glorious and breaking trust disgraceful' so that 'those breaking trust meet with difficulty at every step' [s1].",
+      "documented_facts": [
+        {
+          "text": "The 2014 outline covers government affairs, commercial and social trust, and judicial credibility, with credit ratings and rankings.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Local pilots penalized behaviour: Suining reportedly deducted points for petitions and online comments; Rongcheng penalized littering and jaywalking before making its scheme voluntary and rewards-only in 2021.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Central clarifications in 2019 said scores could not be used to penalize citizens.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Reports of city scoring pilots.",
+          "reliability": "Real but local, and several were scaled back; they are not one national score [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "No single algorithmic score for every citizen exists; company ratings set the intensity of supervision [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The analyst argues that China's broader surveillance apparatus, which is real, is the bigger concern [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How the system will develop after 2020, and whether similar tools appear elsewhere, needs continued monitoring."
+      ],
+      "assessment": "The system exists and is well documented; the single all-powerful citizen score is not supported by evidence (unproven to false as of 2022) [s1][s2]. Documented Western mass surveillance is recorded in the Covert section.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Every Chinese citizen has a single score that controls their life.",
+        "believers_say": "An algorithm ranks everyone.",
+        "evidence": "'Such a score simply does not exist' [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "China has a state social credit system.",
+        "believers_say": "",
+        "evidence": "Yes: the 2014 State Council plan [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Local pilots punished everyday behaviour.",
+        "believers_say": "",
+        "evidence": "Suining, Suzhou and Rongcheng pilots planned or used penalties [s2].",
+        "label": "well-documented",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2014-06-14",
+        "event": "State Council issues the social credit planning outline.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2019",
+        "event": "Central clarifications bar scores from penalizing citizens.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2021",
+        "event": "Rongcheng makes its scheme voluntary and rewards-only.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2022-02-11",
+        "event": "MERICS analysis: no single citizen score.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might a misleading picture of a real system spread more than the facts?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "State Council of the PRC, \"Planning Outline for the Construction of a Social Credit System (2014-2020)\" (GF No. (2014)21, June 14, 2014; trans. R. Creemers)",
+        "publisher": "DigiChina, Stanford University",
+        "url": "https://digichina.stanford.edu/work/planning-outline-for-the-construction-of-a-social-credit-system-2014-2020",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Brussee, V., \"China's social credit score: untangling myth from reality\" (Feb 11, 2022)",
+        "publisher": "MERICS",
+        "url": "https://merics.org/en/short-analysis/chinas-social-credit-score-untangling-myth-reality",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "nsa-mass-surveillance-2013",
+      "prism-section-702",
+      "ai-global-control-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "ai-global-control-claims",
+    "title": "AI global control: the claim that AI already rules, or will rule, the world",
+    "status": "published",
+    "location": {
+      "name": "Worldwide",
+      "country": "International",
+      "lat": 20.0,
+      "lng": 0.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2023",
+      "end": "",
+      "display": "2023 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: AI companies and governments, said to use AI to take control, or AI systems said to be taking control themselves; not supported for today, debated for the future"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Claims range from the belief that AI already secretly controls governments and people to warnings that future AI could escape human control. In 2023 more than 350 researchers and executives signed a statement that 'Mitigating the risk of extinction from AI should be a global priority alongside pandemics and nuclear war' [s2]. The International AI Safety Report 2026, chaired by Yoshua Bengio, says 'Current systems lack the capabilities to pose such risks' of loss of control, while models are improving in areas such as autonomous operation [s1].",
+      "who_was_affected": "No proven victims of AI control; documented AI harms such as misuse are separate issues [s1].",
+      "what_the_records_show": "Expert reports and statements on AI risk [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Claims that AI secretly rules the world have no support; whether future AI could escape human control is a real, unresolved expert debate.",
+      "background": "The International AI Safety Report was written by over 100 experts with an advisory panel from over 30 countries and organisations [s1].",
+      "origins": "Public alarm grew after the 2023 Center for AI Safety statement, signed by leaders including the heads of Anthropic and OpenAI [s2].",
+      "documented_facts": [
+        {
+          "text": "The 2026 report says current systems lack the capabilities to pose loss-of-control risks but are improving in relevant areas.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The 2026 report calls the likelihood, nature and timing of the risk 'unusually ambiguous,' and there is 'no consensus' on how likely such scenarios are.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Warnings from AI leaders and researchers.",
+          "reliability": "Real and serious, but they concern future risks, not proof that AI controls anything today [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The expert report finds current systems lack the capabilities for loss of control [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Present-day concerns are misuse, malfunction and systemic risks from systems people control [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Experts disagree about whether rapid increases in AI capability will continue [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Unproven that AI controls the world today; the expert report finds current systems lack that capability [s1]. Future loss of control is contested and actively studied [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "AI already secretly controls governments and people.",
+        "believers_say": "AI is everywhere.",
+        "evidence": "Current systems lack the capabilities to pose loss-of-control risks [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Future AI could escape human control.",
+        "believers_say": "Experts warn about it.",
+        "evidence": "Taken seriously by many experts; likelihood and timing are 'unusually ambiguous' [s1][s2].",
+        "label": "contested",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023",
+        "event": "Center for AI Safety extinction-risk statement.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2026-02",
+        "event": "International AI Safety Report 2026 published.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2026-09-14",
+        "event": "AP reports renewed warnings and debate.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "How can you tell a warning about a possible future from a claim about the present?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Bengio, Y. (Chair) et al., \"International AI Safety Report 2026\" (February 2026)",
+        "publisher": "International AI Safety Report (Expert Advisory Panel from over 30 countries and international organisations)",
+        "url": "https://arxiv.org/pdf/2602.21012",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Veiga, A. (Associated Press), \"New warnings about the risks of AI to humanity revive a long-running debate\" (Sept 14, 2026)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/science/what-to-know-about-recent-dire-ai-predictions-and-calls-for-safeguards",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "social-credit-claims",
+      "simulation-hypothesis"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
   }
 ]
