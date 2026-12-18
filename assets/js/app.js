@@ -36,6 +36,8 @@
   var NOW_STATUS = { ongoing: 'Ongoing', 'in-court': 'In court', recent: 'Recent' };
   var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention'];
   var THEORY_LEVELS = ['unproven', 'disproven'];
+  // The five evidence labels, used per allegation on claim cards (Joshua, Dec 18).
+  var CLAIM_LABELS = { established: 'Established', 'well-documented': 'Well documented', contested: 'Contested', unproven: 'Unproven', disproven: 'Disproven' };
   var EVIDENCE = [
     ['established', 'Established'],
     ['well-documented', 'Well documented'],
@@ -847,6 +849,8 @@
     h += figureHtml(e, false);
     if (e.evidence_strength === 'disproven') h += '<div class="banner theory disproven"><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim. It is listed so readers can see what the evidence shows.</div>';
     else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
+    var rec = e.record || null;
+    if (rec && rec.description) h += '<p class="oa-record-lede">' + cited(e, rec.description) + '</p>';
     if (e.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
 
     h += usRoleHtml(e);
@@ -875,7 +879,21 @@
         }).join('') + '</ul>';
       });
     }
-    if (e.theory && e.theory.claim) {
+    // Claims archive records (docs/evidence-standard.md section 9): fixed research headings, in order.
+    var recList = function (arr, k) {
+      return '<ul>' + arr.map(function (x) {
+        if (typeof x === 'string') return '<li>' + cited(e, x) + '</li>';
+        var ids = x.sources_for || (x.source_id ? [x.source_id] : []);
+        var body = cited(e, x[k] || x.text || '');
+        if (x.reliability) body += '<span class="oa-reliability"><b>Reliability:</b> ' + cited(e, x.reliability) + '</span>';
+        var inline = /\[s\d+\]/.test((x[k] || x.text || '') + (x.reliability || ''));
+        return '<li>' + body + (inline ? '' : ids.map(function (id) { return sourceRef(e, id); }).join('')) + '</li>';
+      }).join('') + '</ul>';
+    };
+    if (rec) {
+      if (rec.background) h += '<h3>Historical background</h3><p>' + cited(e, rec.background) + '</p>';
+      if (rec.origins) h += '<h3>Origins of the theory</h3><p>' + cited(e, rec.origins) + '</p>';
+    } else if (e.theory && e.theory.claim) {
       var item = function (x) {
         if (typeof x === 'string') return '<li>' + esc(x) + '</li>';
         var ids = x.sources_for || (x.source_id ? [x.source_id] : []);
@@ -888,14 +906,22 @@
     var cl = (e.claims || []).filter(function (c) { return c.claim; });
     if (cl.length) {
       var vClass = function (v) { v = String(v || '').toLowerCase(); return /confirmed|true$/.test(v) && !/partly/.test(v) ? 'confirmed' : /partly/.test(v) ? 'partly' : /unresolved|unknown|disputed/.test(v) ? 'unresolved' : /explained|misquoted/.test(v) ? 'explained' : 'false'; };
-      h += '<h3>Claim by claim</h3><div class="claims">' + cl.map(function (c) {
+      h += '<h3>' + (rec ? 'Central allegations, assessed one by one' : 'Claim by claim') + '</h3><div class="claims">' + cl.map(function (c) {
         var ids = c.sources_for || (c.source_id ? [c.source_id] : []);
-        return '<div class="claim-card"><div class="claim-head"><b>' + esc(c.claim) + '</b>' +
-          (c.verdict ? '<span class="verdict-chip ' + vClass(c.verdict) + '">' + esc(c.verdict) + '</span>' : '') + '</div>' +
+        var chip = c.label ? '<span class="verdict-chip label-' + esc(c.label) + '">' + esc(CLAIM_LABELS[c.label] || c.label) + '</span>'
+          : c.verdict ? '<span class="verdict-chip ' + vClass(c.verdict) + '">' + esc(c.verdict) + '</span>' : '';
+        return '<div class="claim-card"><div class="claim-head"><b>' + esc(c.claim) + '</b>' + chip + '</div>' +
           (c.believers_say ? '<p><span class="claim-label">What believers say</span>' + esc(c.believers_say) + '</p>' : '') +
-          (c.evidence ? '<p><span class="claim-label">What the evidence shows</span>' + esc(c.evidence) + ids.map(function (id) { return sourceRef(e, id); }).join('') + '</p>' : '') +
+          (c.evidence ? '<p><span class="claim-label">What the evidence shows</span>' + (/\[s\d+\]/.test(c.evidence) ? cited(e, c.evidence) : esc(c.evidence) + ids.map(function (id) { return sourceRef(e, id); }).join('')) + '</p>' : '') +
           '</div>';
       }).join('') + '</div>';
+    }
+    if (rec) {
+      if ((rec.documented_facts || []).length) h += '<h3>Documented facts</h3>' + recList(rec.documented_facts, 'text');
+      if ((rec.proponent_evidence || []).length) h += '<h3>Evidence cited by proponents, and how reliable it is</h3>' + recList(rec.proponent_evidence, 'evidence');
+      if ((rec.contradictory_evidence || []).length) h += '<h3>Contradictory evidence</h3>' + recList(rec.contradictory_evidence, 'text');
+      if ((rec.alternative_explanations || []).length) h += '<h3>Alternative explanations</h3>' + recList(rec.alternative_explanations, 'text');
+      if ((rec.unanswered_questions || []).length) h += '<h3>Unanswered questions</h3>' + recList(rec.unanswered_questions, 'text');
     }
     var dc = (e.declassified || []).filter(function (d) { return d.what; });
     if (dc.length) {
@@ -905,10 +931,11 @@
     }
     var tl = (e.timeline || []).filter(function (t) { return t.event; });
     if (tl.length) {
-      h += '<h3>Key dates</h3><ol class="key-dates">' + tl.map(function (t) {
+      h += '<h3>' + (rec ? 'Chronological development' : 'Key dates') + '</h3><ol class="key-dates">' + tl.map(function (t) {
         return '<li><b>' + esc(t.date) + '</b> ' + cited(e, t.event) + sourceRef(e, t.source_id) + '</li>';
       }).join('') + '</ol>';
     }
+    if (rec && rec.assessment) h += '<div class="oa-assessment"><h3>Current evidence assessment</h3><p>' + cited(e, rec.assessment) + '</p></div>';
     var qs = (e.questions_to_consider || []).filter(Boolean);
     if (qs.length) {
       h += '<h3>Questions to consider</h3><ul class="questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';
@@ -931,7 +958,7 @@
     }).join('') + '</ol>';
     var log = (e.changelog || []).filter(function (c) { return c.change; });
     if (log.length) h += '<details class="changelog"><summary>Change log (' + log.length + ')</summary><ol>' + log.map(function (c) { return '<li><b>' + esc(c.date) + '</b> ' + esc(c.change) + '</li>'; }).join('') + '</ol></details>';
-    h += '<p class="notes">Last checked ' + esc(e.last_checked) + '. ' +
+    h += '<p class="notes">' + (rec && rec.last_reviewed ? 'Last editorial review ' + esc(rec.last_reviewed) + '. ' : '') + 'Last checked ' + esc(e.last_checked) + '. ' +
       (TEXT_VIEW ? '<a href="events/' + esc(e.id) + '.html">View on the globe</a>' : '<a href="events/' + esc(e.id) + '.html?view=text" target="_blank" rel="noopener">Text-only page</a>') + ' · ' +
       '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
     return h;

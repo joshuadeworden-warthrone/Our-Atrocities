@@ -14262,7 +14262,7 @@
     "evidence_strength": "disproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Rothschilds are a real and once enormously powerful banking family, and their history is well documented. Mayer Amschel Rothschild (1744-1812) grew up in the Judengasse, the walled Jewish ghetto of Frankfurt, and became a court financial agent for the rulers of Hesse. His five sons set up linked banks in Frankfurt, London (Nathan, 1810), Paris (James, 1812), Vienna (Salomon) and Naples (Carl, 1821). In the 1800s the Rothschild houses were major lenders to European governments, issuing many government bonds and advising ministers and kings. Their real power produced a myth: that the family, and through it 'the Jews,' secretly control governments, central banks, the media and wars. This entry sets out the documented history and each major claim of the myth, with the evidence on it.",
+      "what_happened": "The Rothschilds are a real and once enormously powerful banking family, and their history is well documented [s2]. Their real, public power produced a myth: that the family, and through it 'the Jews,' secretly control governments, central banks, the media and wars [s3]. This record separates the documented history from each allegation of the myth and labels each one.",
       "who_was_affected": "Jewish people worldwide. The myth became a core part of modern antisemitism; the Nazis used it in propaganda, and it still circulates as shorthand for claims that Jews secretly run the world. The family itself was targeted: in 1938 the Nazis seized the Vienna bank and held Louis von Rothschild prisoner for a year.",
       "what_the_records_show": "Documented, real influence: the Rothschilds supplied gold to pay Wellington's army in 1814-15; Nathan pioneered the modern international government bond with a Prussian loan in 1818; the London house supplied gold to the Bank of England during an 1825 bank run; the family raised an Irish famine relief fund in 1846 and a loan in 1847, and lent the British government about £4 million in 1875 to buy the Suez Canal shares. They won rights for Jews in public life: Lionel, first elected in 1847, became the first practising Jewish member of Parliament in 1858, once the oath law changed. Edmond de Rothschild began buying land for Jewish settlement in Ottoman Palestine in 1882, and the 1917 Balfour Declaration, Britain's promise of a Jewish 'national home,' was written as a letter to Walter, 2nd Lord Rothschild. Today Rothschild & Co is a family-controlled advisory bank; in 2023 the family's holding company, which already held about 39% of the shares, offered €48 a share to take it private.",
       "what_those_responsible_said": [],
@@ -14310,8 +14310,8 @@
         "publisher": "U.S. Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/protocols-of-the-elders-of-zion",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s4",
@@ -14350,14 +14350,14 @@
         "publisher": "TIME",
         "url": "https://time.com/6311698/antisemitism-conspiracy-theories-rothschild",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "related": [
       "israel-us-policy-influence"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14366,45 +14366,12 @@
       {
         "date": "2026-12-17",
         "change": "Verified: opened all 7 sources. Softened 'biggest lenders' and 'historians agree most important' to what the archive says; cut the unsourced €3 billion revenue and €3.7 billion deal value; corrected Edmond (land from 1882), Irish famine fund/loan dates, Fed ownership wording, and the 1913 origin of the market-trick detail."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Expanded into a full Claims archive record (research standard of Dec 18): background, origins, documented facts, proponent evidence with reliability, contradictory evidence, alternative explanations, unanswered questions, assessment, and a five-level label on each allegation. Added USHMM details on Ford and the 1935 Swiss ruling, and TIME's 1846 pamphlet and Soros details; all re-opened 2026-12-18."
       }
     ],
-    "theory": {
-      "claim": "The Rothschild family secretly controls world banking, governments and wars.",
-      "what_is_supported": [
-        {
-          "text": "The Rothschilds were major private bankers in 19th-century Europe and lent to many governments, openly.",
-          "sources_for": [
-            "s2"
-          ]
-        },
-        {
-          "text": "The family played a real, public role in early Zionism and the Balfour Declaration.",
-          "sources_for": [
-            "s2"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "The Waterloo market-trick story. Research shows it was invented in 1846 and embellished later.",
-          "sources_for": [
-            "s1"
-          ]
-        },
-        {
-          "text": "The famous 'control a nation's money' quote. A similar unattributed line appears in 1908, and it is first pinned on Mayer Amschel in 1934.",
-          "sources_for": [
-            "s4"
-          ]
-        },
-        {
-          "text": "That the family, or Jews generally, secretly control governments, central banks or wars. This is an antisemitic myth with no evidence.",
-          "sources_for": [
-            "s3"
-          ]
-        }
-      ]
-    },
     "timeline": [
       {
         "date": "1744",
@@ -14491,7 +14458,8 @@
         "verdict": "False",
         "sources_for": [
           "s1"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "Mayer Amschel said: 'Let me issue and control a nation's money, and I care not who makes its laws.'",
@@ -14500,7 +14468,8 @@
         "verdict": "Fabricated",
         "sources_for": [
           "s4"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The Rothschilds own the U.S. Federal Reserve.",
@@ -14509,7 +14478,8 @@
         "verdict": "False",
         "sources_for": [
           "s5"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The Rothschilds own most of the world's central banks.",
@@ -14518,16 +14488,18 @@
         "verdict": "False",
         "sources_for": [
           "s5"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The Rothschilds fund both sides of every war and start wars for profit.",
         "believers_say": "Wars create debt, and the family profits from lending to all sides.",
-        "evidence": "In the 1800s the Rothschilds lent to many governments, as major banks did. War also cost them: in 1938 the Nazis seized their Vienna bank and held Louis von Rothschild for about a year. No document shows the family starting a war.",
+        "evidence": "In the 1800s the Rothschilds lent to many governments, openly and commercially, as major banks did [s2]. War also cost them: in 1938 the Nazis seized their Vienna bank and held Louis von Rothschild for about a year [s2]. No document shows the family starting a war, so the 'start wars' allegation has no evidence behind it.",
         "verdict": "Not supported",
         "sources_for": [
           "s2"
-        ]
+        ],
+        "label": "unproven"
       },
       {
         "claim": "The Rothschilds are worth hundreds of trillions of dollars.",
@@ -14536,7 +14508,8 @@
         "verdict": "False",
         "sources_for": [
           "s6"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The Rothschilds created Israel.",
@@ -14545,7 +14518,8 @@
         "verdict": "Partly true, overstated",
         "sources_for": [
           "s2"
-        ]
+        ],
+        "label": "contested"
       },
       {
         "claim": "The Rothschilds are part of a secret Jewish plan to rule the world.",
@@ -14554,13 +14528,120 @@
         "verdict": "Fabricated",
         "sources_for": [
           "s3"
-        ]
+        ],
+        "label": "disproven"
       }
     ],
     "additions": [
       "Add an independent history (e.g. Niall Ferguson, The House of Rothschild, 1998) alongside the family archive."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "record": {
+      "description": "The Rothschilds are a real banking family whose open, documented power in 19th-century Europe became the seed of a lasting antisemitic myth that they, and Jews generally, secretly rule the world.",
+      "background": "Mayer Amschel Rothschild (1744-1812) grew up in the Judengasse, Frankfurt's walled Jewish ghetto, and became a financial agent for the rulers of Hesse [s2]. His five sons founded linked banks in Frankfurt, London (1810), Paris, Vienna and Naples, and in the 1800s the houses issued many government bonds and advised ministers [s2]. Their power was public and commercial: they moved gold to pay Wellington's army in 1814-15, pioneered the international government bond with an 1818 Prussian loan, and lent Britain about £4 million in 1875 to buy Suez Canal shares [s2].",
+      "origins": "The decisive early text is an 1846 Paris pamphlet signed 'Satan' that attacked James de Rothschild and invented the story that Nathan profited by knowing the outcome of Waterloo in advance [s1][s7]. It sold tens of thousands of copies and started an industry of Rothschild conspiracy writing [s7]. In 1903 a Russian newspaper serialized the forged 'Protocols of the Elders of Zion,' a fake record of Jewish leaders plotting world rule, which tied the family myth to a wider antisemitic one [s3]. Henry Ford's 'The International Jew,' drawn heavily from the Protocols, sold more than 500,000 copies, and the Nazis used both in propaganda, including the 1940 film 'Die Rothschilds' [s3][s1].",
+      "documented_facts": [
+        {
+          "text": "The Rothschild houses were major private lenders to 19th-century European governments, and James became 'the trusted adviser of ministers and kings.'",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Lionel de Rothschild became the first practising Jewish member of the British Parliament in 1858, after the oath law changed.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Edmond de Rothschild began buying land for Jewish settlement in Ottoman Palestine in 1882, and the 1917 Balfour Declaration was addressed to Walter, 2nd Lord Rothschild.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "In March 1938 the Nazis seized the Vienna bank and imprisoned Louis von Rothschild.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "In 2023 the family's holding company, which already held about 39% of Rothschild & Co, offered €48 a share to take the advisory bank private.",
+          "sources_for": [
+            "s6"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Waterloo story: Nathan supposedly spread false news of defeat, bought bonds cheaply and seized Britain's finances.",
+          "reliability": "Very low. It first appears in an anonymous 1846 polemic; the market-trick details were added in 1913, and the family's archive research finds a modest profit [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "The quote 'Let me issue and control a nation's money, and I care not who makes its laws.'",
+          "reliability": "None. No source from Mayer Amschel's lifetime contains it; it was first pinned on him in 1934, 122 years after his death [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "evidence": "The 'Protocols of the Elders of Zion' as proof of a Jewish plan.",
+          "reliability": "None. The Times of London showed in 1921 that it was plagiarized from Maurice Joly's 1864 satire, which does not mention Jews, and a Swiss court in 1935 called it 'ridiculous nonsense' [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "evidence": "Real loans to governments and the Balfour Declaration letter.",
+          "reliability": "The facts are true and public [s2]. They show a wealthy, influential bank, not secret control of governments, central banks or wars.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The U.S. Federal Reserve, the central bank most often named in the myth, is owned by no one; member banks' stock is not like private shares, and Reserve Banks send net earnings to the Treasury [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "The family's business today is measured in billions of euros, not the trillions the myth claims [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "The family was itself a target of the regime that most used the myth: the Nazis seized its Vienna bank in 1938 [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A highly visible Jewish family with real wealth gave antisemitic writers a ready target; over the 20th century propaganda cast the Rothschilds as 'the string pullers of the string pullers' [s7].",
+          "sources_for": [
+            "s7"
+          ]
+        },
+        {
+          "text": "The same template has been moved onto new figures: TIME's 2023 history notes that George Soros 'has become the Rothschild of the 21st century' in such theories [s7].",
+          "sources_for": [
+            "s7"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Historians still debate how large a share of 19th-century government lending the Rothschild houses handled at their peak; the family archive gives no single total [s2]. This is a question of degree about public business, not evidence of secret control."
+      ],
+      "assessment": "Disproven. The family's banking history, wealth and political access are well documented and were open at the time [s2]. The central allegation, that the Rothschilds, or Jews generally, secretly control governments, central banks or wars, rests on a fabricated quote, an invented Waterloo legend and a proven forgery, and reliable records contradict its specific claims [s1][s3][s4][s5]. It is an antisemitic myth, and this record names it as one.",
+      "last_reviewed": "2026-12-18"
+    }
   },
   {
     "id": "jeffrey-epstein-case",
@@ -38966,5 +39047,684 @@
       "The report landing page (s2) was not opened; name the four religious congregations that ran the laundries with a source, then publish."
     ],
     "verified_on": "2026-12-18"
+  },
+  {
+    "id": "bermuda-triangle",
+    "title": "The Bermuda Triangle: a legend, not a danger zone",
+    "status": "published",
+    "location": {
+      "name": "Western North Atlantic between Miami, Bermuda and Puerto Rico (marker at a representative point)",
+      "country": "International waters",
+      "lat": 25.0,
+      "lng": -71.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1918",
+      "end": "",
+      "display": "1918 to today (name coined 1964)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "No one is accused of a crime; the legend blames an unexplained natural or supernatural force for losses at sea"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "No one keeps statistics on losses inside the loosely defined area [s6]."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The 'Bermuda Triangle' is a loosely defined stretch of the western North Atlantic where, according to a legend popularized in the 1960s and 1970s, ships and planes vanish at an unusual rate for unexplained reasons [s5]. Real losses happened there, including the Navy collier USS Cyclops in 1918 and the five Navy bombers of Flight 19 in 1945 [s4][s3]. The U.S. agencies that patrol and chart the area say there is no evidence that disappearances happen there more often than in any other large, busy stretch of ocean [s1].",
+      "who_was_affected": "Everyone aboard USS Cyclops was lost; the Navy's museum record says she vanished 'with all hands' [s4]. The 14 men of Flight 19 and 13 men of the search plane Training 49 were lost on 5 December 1945 [s3]. Their families were left without wreckage or full answers, and the legend has turned their deaths into entertainment.",
+      "what_the_records_show": "Navy and Coast Guard records treat each loss as an ordinary accident or an unknown cause, not as part of a pattern [s2][s3][s4].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Bermuda Triangle is a 1960s name for a busy, storm-prone patch of the Atlantic where a legend claims ships and planes vanish unusually often, a claim the U.S. Navy, Coast Guard and NOAA reject.",
+      "background": "The area between Florida, Bermuda and Puerto Rico is a large, heavily traveled stretch of ocean, and most Atlantic tropical storms and hurricanes pass through it [s1]. Shallow water around the Caribbean islands is hazardous to navigation, and the Gulf Stream can bring rapid, sometimes violent, changes in weather [s1]. There are no official boundaries, and the U.S. Board on Geographic Names does not recognize 'Bermuda Triangle' as a place name [s1].",
+      "origins": "A 1950 Associated Press article grouped disappearances off the southeastern U.S. coast [s5]. Vincent Gaddis coined the term in an August 1964 Argosy cover story, 'The Deadly Bermuda Triangle,' built around Flight 19 [s5][s6]. Charles Berlitz's best-selling 1974 book 'The Bermuda Triangle' turned the idea into a mass-market mystery, relying on a list of lost ships that Smithsonian calls 'largely unreliable' [s5]. Books by Gaddis (1965), Berlitz (1974), Richard Winer (1974) and others sit in the Navy Department Library alongside critical studies such as Lawrence David Kusche's 'The Bermuda Triangle Mystery—Solved' and 'The Disappearance of Flight 19' [s2].",
+      "documented_facts": [
+        {
+          "text": "USS Cyclops vanished with all hands in early March 1918 while returning from Brazil; she was searched for as a possible German submarine victim, her wreck has never been found and the cause of loss remains unknown.",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "On 5 December 1945 five Navy TBM Avengers (Flight 19) on a training flight from Fort Lauderdale were lost with 14 men; the leader radioed that both his compasses were out.",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "A PBM Mariner sent to search for them (Training 49) was lost the same evening with 13 men; the tanker SS Gaines Mills reported a burst of flames 'apparently an explosion' at 1950.",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "The Coast Guard 'does not recognize the existence of the so-called Bermuda Triangle as a geographic area of specific hazard.'",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Long lists of ships and aircraft said to have vanished without trace in the area.",
+          "reliability": "Low. Smithsonian describes the list Berlitz built on as 'largely unreliable,' and no one keeps statistics for the undefined area [s5][s6].",
+          "sources_for": [
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "evidence": "Flight 19's radio traffic about failed compasses, presented as proof of a strange force.",
+          "reliability": "Real transcript content, but it fits disorientation in bad weather; the Navy historian concludes the planes likely ran out of fuel and ditched, and that it 'most certainly wasn't due to aliens or the Bermuda Triangle' [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "evidence": "Reports that compasses behave oddly in the area.",
+          "reliability": "Partly grounded: NOAA notes 'some evidence' that a magnetic compass there sometimes points to true north rather than magnetic north [s1]. Navigators correct for that kind of variation; it does not show a cause of losses.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "NOAA: there is 'no evidence' that disappearances occur more often in the Bermuda Triangle than in any other large, well-traveled area of the ocean.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The Navy and Coast Guard contend there are no supernatural explanations for disasters at sea there.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The best-known 'unexplained' case, the Mariner search plane, has a likely explanation in the record: a ship saw an explosion where it was lost [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Hurricanes, Gulf Stream weather and sudden high waves; NOAA's Dave Feit notes the right conditions can produce 'quite unexpectedly high waves' [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "Human error, poor design or construction, and bad luck, combined with heavy traffic, which raises the raw number of accidents [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "Deep water: most of the floor is about 19,000 feet down and the Puerto Rico Trench reaches 27,500 feet, so wreckage is often never found [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "Sudden methane releases from the seabed have been suggested by some, but the sources reviewed here do not endorse that idea [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Why USS Cyclops sank remains unknown, and her wreck has not been found [s4].",
+        "The exact fate of Flight 19's aircraft is not known; the Navy's final finding was that 'the cause of the accident remains unknown' [s3]."
+      ],
+      "assessment": "Disproven. The individual losses are real, and a few remain unexplained in detail [s3][s4]. The central allegation, that this area destroys ships and planes at an unusual rate through some unexplained force, is rejected by the agencies that patrol it, and the case lists behind the legend are unreliable [s1][s2][s5].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Ships and planes disappear in the Bermuda Triangle more often than elsewhere.",
+        "believers_say": "The number of losses in this one area is far too high to be chance.",
+        "evidence": "NOAA says there is no evidence of a higher rate than in any other large, busy ocean area, and the Coast Guard does not treat it as an area of specific hazard [s1][s2]. No official body even defines its boundaries [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "An unknown or supernatural force (aliens, a lost civilization, a time warp) causes the losses.",
+        "believers_say": "Ordinary causes cannot explain so many vanishings without wreckage.",
+        "evidence": "The Navy and Coast Guard say there are no supernatural explanations, and documented natural hazards, heavy traffic and deep water explain why wreckage is often lost [s1][s6].",
+        "label": "disproven",
+        "sources_for": [
+          "s1",
+          "s6"
+        ]
+      },
+      {
+        "claim": "Flight 19 was taken by the Triangle.",
+        "believers_say": "Five planes and a rescue plane vanished in one afternoon after the compasses failed.",
+        "evidence": "The loss is real. The record points to a disoriented flight leader, worsening weather and fuel exhaustion, and a ship saw the search plane explode; the Navy's formal finding is 'cause unknown,' but no evidence points to anything beyond ordinary causes [s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "USS Cyclops was a victim of the Triangle.",
+        "believers_say": "A huge Navy ship vanished without a distress call.",
+        "evidence": "She vanished with all hands in March 1918, during a war, and was searched for as a possible submarine victim; the cause remains unknown and the wreck unfound [s4]. Nothing in the record ties the loss to an unusual force.",
+        "label": "unproven",
+        "sources_for": [
+          "s4"
+        ]
+      },
+      {
+        "claim": "Compasses behave strangely in the Triangle.",
+        "believers_say": "Magnetic anomalies throw navigation off.",
+        "evidence": "NOAA reports 'some evidence' that compasses there sometimes point to true rather than magnetic north [s1]. That is a known kind of variation, not a demonstrated cause of losses.",
+        "label": "contested",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1918-03",
+        "event": "USS Cyclops disappears with all hands returning from Brazil.",
+        "source_id": "s4"
+      },
+      {
+        "date": "1945-12-05",
+        "event": "Flight 19 and the search plane Training 49 are lost; 27 men die.",
+        "source_id": "s3"
+      },
+      {
+        "date": "1950",
+        "event": "An Associated Press article groups disappearances off the southeastern U.S.",
+        "source_id": "s5"
+      },
+      {
+        "date": "1964-08",
+        "event": "Vincent Gaddis's Argosy story coins 'The Deadly Bermuda Triangle.'",
+        "source_id": "s6"
+      },
+      {
+        "date": "1974",
+        "event": "Charles Berlitz's best-seller 'The Bermuda Triangle' spreads the legend worldwide.",
+        "source_id": "s5"
+      },
+      {
+        "date": "2025-12-05",
+        "event": "On the 80th anniversary, Smithsonian reviews how Flight 19 fueled the legend.",
+        "source_id": "s5"
+      }
+    ],
+    "questions_to_consider": [
+      "If an area has more ships passing through it, should we expect more accidents there? How would you test whether its rate is unusual?",
+      "Why might a book's list of 'mysteries' leave out the ordinary explanations that are on record?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "What is the Bermuda Triangle?",
+        "publisher": "NOAA National Ocean Service",
+        "url": "https://oceanservice.noaa.gov/facts/bermudatri.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Bermuda Triangle: A Selective Bibliography (includes the U.S. Coast Guard's Bermuda Triangle statement)",
+        "publisher": "Navy Department Library, Naval History and Heritage Command",
+        "url": "https://history.navy.mil/research/library/bibliographies/bermuda-triangle-selective-bibliography.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "H-057-4: The Disappearance of \"Flight 19\" and \"Training 49\", 5 December 1945",
+        "publisher": "Naval History and Heritage Command (Director's H-Gram)",
+        "url": "https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-057/h-057-4.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "USS Cyclops Mystery, 1918",
+        "publisher": "National Museum of the U.S. Navy, Naval History and Heritage Command",
+        "url": "https://www.history.navy.mil/content/history/museums/nmusn/explore/photography/wwi/wwi-convoys/uss-cyclops-mystery-1918.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Uenuma, F., \"How the Disappearance of Flight 19, a Navy Squadron Lost in 1945, Fueled the Legend of the Bermuda Triangle\" (Dec. 5, 2025)",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/history/how-the-disappearance-of-flight-19-a-navy-squadron-lost-in-1945-fueled-the-legend-of-the-bermuda-triangle-180987759/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Mayell, H., \"The mystery behind the Bermuda Triangle\" (2003, updated 2025)",
+        "publisher": "National Geographic",
+        "url": "https://www.nationalgeographic.com/history/article/bermuda-triangle-mystery-disappearance",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "roswell-incident",
+      "area-51"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All six sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "antarctica-claims",
+    "title": "Antarctica: the treaty, Operation Highjump and the hidden-continent theories",
+    "status": "published",
+    "location": {
+      "name": "Antarctica (marker at the Bay of Whales, site of Operation Highjump's Little America IV base)",
+      "country": "Antarctica (Antarctic Treaty area)",
+      "lat": -78.5,
+      "lng": -164.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1938",
+      "end": "",
+      "display": "1938 to today (treaty signed 1959)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theories: Antarctic Treaty governments and the U.S. Navy, of hiding bases, lands or battles; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Three U.S. Navy airmen died in Operation Highjump's one fatal crash [s7]."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Antarctica is governed by the 1959 Antarctic Treaty, which reserves it for peaceful science, bans military bases and nuclear explosions, and lets any party's observers inspect any area at any time [s1]. Some areas do need permits, under a 1991 environmental protocol [s3]. Online theories claim the treaty hides a secret: a Nazi base, a battle the U.S. Navy lost in 1946-47 during Operation Highjump, or lands the public is forbidden to see. This record sets out what the treaty, the Navy's records and polar historians show, and labels each allegation.",
+      "who_was_affected": "No one was harmed by the theories directly. Three Navy airmen, Ensign Max Lopez, Wendell Hendersin and Fred Williams, died when the plane George 1 crashed during Highjump on 30 December 1946; their bodies remain in the ice [s7].",
+      "what_the_records_show": "The treaty text, inspection records, tourism numbers and the Highjump record all point the same way: Antarctica is unusually open to inspection, and the 1946-47 expedition's purposes and losses are on file [s1][s4][s5][s10].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Antarctica is the most openly inspected place on Earth under a 1959 treaty, yet theories claim it hides a Nazi base, a lost naval battle or forbidden lands; the records contradict each of these.",
+      "background": "The Antarctic Treaty was signed in Washington on 1 December 1959 by 12 governments, including the United States and the Soviet Union, and covers everything south of 60° South [s1][s2]. It bans military bases, manoeuvres and weapons tests, bans nuclear explosions and radioactive waste, freezes territorial claims, and guarantees freedom of scientific research and sharing of results [s1]. Under Article VII each party's observers have 'complete freedom of access at any time to any or all areas,' including stations, ships and aircraft, and may fly over any area [s1]. The 1991 Madrid Protocol, in force since 1998, makes Antarctica a 'natural reserve, devoted to peace and science,' bans mining, and requires environmental impact assessment for all activities [s3]. The treaty has 29 voting Consultative Parties [s2].",
+      "origins": "The theories grow from real events. In 1938-39 a German expedition on the ship Schwabenland surveyed part of Dronning Maud Land, looking at whaling options and making a land claim [s9]. In 1946-47 the U.S. Navy sent Operation Highjump, the largest naval expedition ever to Antarctica: 13 ships, 23 aircraft and 4,700 men [s6]. Later writers, among them Ernst Zündel, cited a 1947 Chilean newspaper article in which Admiral Richard Byrd allegedly warned of aircraft attacks over the poles, and recast it as proof of Nazi flying saucers [s9]. 'Secret diaries' attributed to Byrd were later sold by Timothy Green Beckley and Geoff Douglas, with no first-hand source behind them [s9].",
+      "documented_facts": [
+        {
+          "text": "Operation Highjump, officially the U.S. Navy Antarctic Developments Program 1946-1947, was organized by Rear Admiral Richard E. Byrd and commanded by Rear Admiral Richard H. Cruzen; its main goal was to set up the base Little America IV and to train personnel and test equipment.",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Historian Dian Olson Belanger says the Navy was also ordered, in secret at the time, to 'do all it could to establish a basis for a [land] claim in Antarctica.'",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "The expedition's only fatal accident was the crash of the PBM Mariner George 1 on 30 December 1946, which killed three men; six survivors waited 13 days for rescue.",
+          "sources_for": [
+            "s7"
+          ]
+        },
+        {
+          "text": "Specially protected and managed areas exist under Annex V of the Madrid Protocol, and permits are needed to take or harmfully interfere with Antarctic wildlife.",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "Australian teams alone have carried out treaty inspections on 12 occasions since 1963, including at the U.S. Amundsen-Scott South Pole Station.",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "A 1947 interview in which Byrd supposedly warned of craft that could fly from pole to pole at great speed.",
+          "reliability": "Low. A fact-check traced the claim to a Chilean article that was mistranslated; Byrd's concern was possible Soviet aircraft attacks over the poles, not Nazi or alien craft [s9].",
+          "sources_for": [
+            "s9"
+          ]
+        },
+        {
+          "evidence": "Byrd's 'secret diary' describing a hidden land or inner world.",
+          "reliability": "None established. The diaries have no first-hand provenance, and the Byrd Polar and Climate Research Center says it has 'no records to support these claims' [s9].",
+          "sources_for": [
+            "s9"
+          ]
+        },
+        {
+          "evidence": "The size of Highjump, said to be far too big for science.",
+          "reliability": "The size is real [s6]. Its purposes are on record: building a base, training for cold-weather operations and, secretly, supporting a possible U.S. land claim [s5][s6].",
+          "sources_for": [
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "evidence": "The 1938-39 German expedition as the start of a Nazi base.",
+          "reliability": "The expedition is real but brief. Polar historians find no secret wartime German base in Dronning Maud Land, and U-boats could not have reached it [s8].",
+          "sources_for": [
+            "s8"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Article VII gives every party's observers access to any area at any time, plus aerial inspection, which makes a hidden base hard to keep secret from rival states, including the Soviet Union and later Russia [s1][s4].",
+          "sources_for": [
+            "s1",
+            "s4"
+          ]
+        },
+        {
+          "text": "Tourism: IAATO recorded 118,491 visitors in the 2024-25 season [s10].",
+          "sources_for": [
+            "s10"
+          ]
+        },
+        {
+          "text": "Highjump's recorded losses were one aircraft and three men, not a defeated fleet [s7].",
+          "sources_for": [
+            "s7"
+          ]
+        },
+        {
+          "text": "Polar Record's 2007 study concludes the Nazi base story is a myth built from misunderstood real events, and that Highjump was designed to train the U.S. Navy for possible Arctic war with the Soviet Union [s8].",
+          "sources_for": [
+            "s8"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Real secrecy of a different kind: Highjump's land-claim orders were classified at the time, which can make a later reader suspect something larger [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "Remoteness and permit rules: protected areas and environmental assessments limit where people go, which can look like concealment to those unfamiliar with the protocol [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "The George 1 crew's remains have never been recovered; the Navy decided against recovery in 2005, citing an estimated $32 million cost [s7]."
+      ],
+      "assessment": "Disproven for the main allegations: that a Nazi base existed, that Highjump fought and lost a battle, and that the treaty forbids people to see the continent [s1][s7][s8][s10]. Established: restricted areas and permit rules exist, for environmental reasons [s3]. Well documented: Highjump had a secret land-claim aim alongside its public purposes [s6].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The Antarctic Treaty forbids ordinary people from going to Antarctica.",
+        "believers_say": "Governments signed the treaty to keep the public out and hide what is there.",
+        "evidence": "The treaty contains no such ban; it guarantees inspection of any area by any party's observers [s1]. More than 118,000 tourists visited in 2024-25 [s10].",
+        "label": "disproven",
+        "sources_for": [
+          "s1",
+          "s10"
+        ]
+      },
+      {
+        "claim": "Parts of Antarctica are restricted and need permits.",
+        "believers_say": "Restricted zones prove something is being hidden.",
+        "evidence": "True. The Madrid Protocol creates specially protected and managed areas, requires permits to interfere with wildlife and requires environmental assessment for every activity [s3]. These rules are published and protect the environment.",
+        "label": "established",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "Nazi Germany built a secret base in Antarctica.",
+        "believers_say": "The 1938-39 expedition founded a base where Nazis fled at the war's end.",
+        "evidence": "A 1938-39 expedition surveyed the coast and made a land claim [s9]. Polar historians found no secret wartime base, and the U-boats said to have reached it could not have [s8].",
+        "label": "disproven",
+        "sources_for": [
+          "s8",
+          "s9"
+        ]
+      },
+      {
+        "claim": "Operation Highjump was sent to destroy a Nazi or alien base, and was driven off.",
+        "believers_say": "The fleet left early after losing a battle.",
+        "evidence": "The Navy's stated purposes were a base, training and equipment tests, and a land-claim aim kept secret [s5][s6]. Its only fatal loss was the George 1 crash, which killed three men [s7].",
+        "label": "disproven",
+        "sources_for": [
+          "s5",
+          "s6",
+          "s7"
+        ]
+      },
+      {
+        "claim": "Highjump had a purpose that was kept secret.",
+        "believers_say": "The official story is not the whole story.",
+        "evidence": "Yes, in a limited way: historian Dian Olson Belanger says its orders to support a U.S. land claim were classified at the time [s6].",
+        "label": "well-documented",
+        "sources_for": [
+          "s6"
+        ]
+      },
+      {
+        "claim": "Admiral Byrd revealed hidden lands or an inner world in a secret diary.",
+        "believers_say": "Byrd's diary describes flying beyond the pole into an unknown land.",
+        "evidence": "The diary has no traceable origin, and the Byrd Polar archive has no record supporting it [s9].",
+        "label": "unproven",
+        "sources_for": [
+          "s9"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1938-1939",
+        "event": "A German expedition on the Schwabenland surveys part of Dronning Maud Land.",
+        "source_id": "s9"
+      },
+      {
+        "date": "1946-12-02",
+        "event": "Highjump flagship USS Mount Olympus sails from Norfolk.",
+        "source_id": "s5"
+      },
+      {
+        "date": "1946-12-30",
+        "event": "PBM Mariner George 1 crashes; three men die.",
+        "source_id": "s7"
+      },
+      {
+        "date": "1959-12-01",
+        "event": "Twelve nations sign the Antarctic Treaty in Washington.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1991-10-04",
+        "event": "The Madrid Protocol is adopted; it bans mining and enters into force in 1998.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2007",
+        "event": "Polar Record publishes 'Hitler's Antarctic base: the myth and the reality.'",
+        "source_id": "s8"
+      },
+      {
+        "date": "2024-2025",
+        "event": "IAATO counts 118,491 visitors to Antarctica in one season.",
+        "source_id": "s10"
+      }
+    ],
+    "questions_to_consider": [
+      "Highjump really did have a secret aim. Why does a small, real secret make a much bigger invented one feel believable?",
+      "What would a hidden base have to survive, given that rival governments may inspect any station at any time?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Antarctic Treaty (1959), full text",
+        "publisher": "NOAA Global Monitoring Laboratory, South Pole Observatory",
+        "url": "https://gml.noaa.gov/obop/spo/treaty.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Antarctic Treaty",
+        "publisher": "U.S. Antarctic Program, National Science Foundation",
+        "url": "https://www.usap.gov/theAntarcticTreaty/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Madrid Protocol",
+        "publisher": "Australian Antarctic Division, Australian Government",
+        "url": "https://www.antarctica.gov.au/about-antarctica/law-and-treaty/the-madrid-protocol/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Treaty inspections",
+        "publisher": "Australian Antarctic Division, Australian Government",
+        "url": "https://www.antarctica.gov.au/law-and-treaty/the-madrid-protocol/treaty-inspections/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Operation Hi-jump: Exploring Antarctica with the U.S. Navy (Sept. 27, 2017)",
+        "publisher": "The Unwritten Record, U.S. National Archives",
+        "url": "https://unwritten-record.blogs.archives.gov/2017/09/27/operation-hi-jump-exploring-antarctica-with-the-u-s-navy",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Hoversten, P., \"Operation Highjump\" (interview with historian Dian Olson Belanger, 2007)",
+        "publisher": "Air & Space Magazine, Smithsonian",
+        "url": "https://www.smithsonianmag.com/air-space-magazine/operation-highjump-18223476/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Hoffman, C., \"Buried at the Bottom of the World\" (2007)",
+        "publisher": "Air & Space Magazine, Smithsonian",
+        "url": "https://www.smithsonianmag.com/history-of-flight/buried-at-the-bottom-of-the-world-18753650/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Summerhayes, C. and Beeching, P., \"Hitler's Antarctic base: the myth and the reality,\" Polar Record 43(1), 2007, pp. 1-21 (abstract)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/product/56465FFEA98E416F559C7F02AB20CE19",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "abstract opened and read (full text paywalled); claims limited to the abstract, 2026-12-18"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Haag, C., \"Double Check: Operation Highjump\" (Apr. 26, 2023)",
+        "publisher": "Logically Facts",
+        "url": "https://www.logicallyfacts.com/en/analysis/double-check-operation-highjump",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "\"Another Antarctica season of over 100,000 visitors, according to IAATO\" (May 3, 2026)",
+        "publisher": "MercoPress",
+        "url": "https://en.mercopress.com/2026/05/03/another-antarctica-season-of-over-100.000-visitors-according-to-iaato",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "roswell-incident",
+      "area-51"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All ten sources opened (Polar Record: abstract only) and claims checked."
+      }
+    ]
   }
 ]

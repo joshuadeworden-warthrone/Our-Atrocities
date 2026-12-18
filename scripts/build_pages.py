@@ -106,7 +106,22 @@ def event_page(ev):
         b.insert(2, "<p class='banner'><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim.</p>")
     elif strength == "unproven":
         b.insert(2, "<p class='banner'><b>Theory, not established fact.</b> The record does not settle the core claim either way.</p>")
-    th = ev.get("theory") or {}
+    rec = ev.get("record") or {}
+    LABELS = {"established": "Established", "well-documented": "Well documented", "contested": "Contested", "unproven": "Unproven", "disproven": "Disproven"}
+    def rlist(arr, k):
+        out = []
+        for x in arr:
+            if isinstance(x, str): out.append(f"<li>{cited(ev, x)}</li>"); continue
+            ids = x.get("sources_for") or ([x["source_id"]] if x.get("source_id") else [])
+            rel_ = f"<br><span class='note'><b>Reliability:</b> {cited(ev, x['reliability'])}</span>" if x.get("reliability") else ""
+            body_ = (x.get(k) or x.get('text') or '') + (x.get('reliability') or '')
+            out.append(f"<li>{cited(ev, x.get(k) or x.get('text') or '')}{rel_}{'' if re.search(r'\[s\d+\]', body_) else ''.join(ref(ev, i) for i in ids)}</li>")
+        return "<ul>" + "".join(out) + "</ul>"
+    if rec.get("description"):
+        b.insert(3 if strength in ("disproven", "unproven") else 2, f"<p><b>{cited(ev, rec['description'])}</b></p>")
+    if rec.get("background"): b.append(f"<h2>Historical background</h2><p>{cited(ev, rec['background'])}</p>")
+    if rec.get("origins"): b.append(f"<h2>Origins of the theory</h2><p>{cited(ev, rec['origins'])}</p>")
+    th = {} if rec else (ev.get("theory") or {})
     def item(x):
         if isinstance(x, str): return f"<li>{e_(x)}</li>"
         ids = x.get("sources_for") or ([x["source_id"]] if x.get("source_id") else [])
@@ -115,12 +130,25 @@ def event_page(ev):
         b.append(f"<h2>The claim</h2><p>{e_(th['claim'])}</p>")
         if th.get("what_is_supported"): b.append("<h2>What the record supports</h2><ul>" + "".join(item(x) for x in th["what_is_supported"]) + "</ul>")
         if th.get("what_is_not_supported"): b.append("<h2>What the record does not support</h2><ul>" + "".join(item(x) for x in th["what_is_not_supported"]) + "</ul>")
+    cl = [c for c in ev.get("claims", []) if c.get("claim")]
+    if cl:
+        b.append(f"<h2>{'Central allegations, assessed one by one' if rec else 'Claim by claim'}</h2>")
+        for c in cl:
+            ids = c.get("sources_for") or ([c["source_id"]] if c.get("source_id") else [])
+            lab = LABELS.get(c.get("label"), c.get("verdict") or "")
+            b.append(f"<h3>{e_(c['claim'])}{' · ' + e_(lab) if lab else ''}</h3>"
+                     + (f"<p><b>What believers say:</b> {e_(c['believers_say'])}</p>" if c.get("believers_say") else "")
+                     + (f"<p><b>What the evidence shows:</b> {cited(ev, c['evidence'])}{'' if re.search(r'\[s\d+\]', c['evidence']) else ''.join(ref(ev, i) for i in ids)}</p>" if c.get("evidence") else ""))
+    for key, title in [("documented_facts", "Documented facts"), ("proponent_evidence", "Evidence cited by proponents, and how reliable it is"),
+                       ("contradictory_evidence", "Contradictory evidence"), ("alternative_explanations", "Alternative explanations"), ("unanswered_questions", "Unanswered questions")]:
+        if rec.get(key): b.append(f"<h2>{title}</h2>" + rlist(rec[key], "evidence" if key == "proponent_evidence" else "text"))
     dc = [d for d in ev.get("declassified", []) if d.get("what")]
     if dc:
         b.append("<h2>How it came to light</h2><ol>" + "".join(f"<li><b>{e_(d.get('date'))}</b> {e_(d['what'])}{ref(ev, d.get('source_id'))}</li>" for d in dc) + "</ol>")
     tl = [t for t in ev.get("timeline", []) if t.get("event")]
     if tl:
-        b.append("<h2>Key dates</h2><ol>" + "".join(f"<li><b>{e_(t.get('date'))}</b> {cited(ev, t['event'])}{ref(ev, t.get('source_id'))}</li>" for t in tl) + "</ol>")
+        b.append((f"<h2>{'Chronological development' if rec else 'Key dates'}</h2><ol>") + "".join(f"<li><b>{e_(t.get('date'))}</b> {cited(ev, t['event'])}{ref(ev, t.get('source_id'))}</li>" for t in tl) + "</ol>")
+    if rec.get("assessment"): b.append(f"<h2>Current evidence assessment</h2><p>{cited(ev, rec['assessment'])}</p>")
     qs = [q for q in ev.get("questions_to_consider", []) if q]
     if qs:
         b.append("<h2>Questions to consider</h2><ul>" + "".join(f"<li>{e_(q)}</li>" for q in qs) + "</ul>")
@@ -136,8 +164,8 @@ def event_page(ev):
     log = [c for c in ev.get("changelog", []) if c.get("change")]
     if log:
         b.append("<h2>Change log</h2><ol>" + "".join(f"<li><b>{e_(c.get('date'))}</b> {e_(c['change'])}</li>" for c in log) + "</ol>")
-    b.append(f"<p class='note'>Last checked {e_(ev.get('last_checked'))}.</p>")
-    return "\n".join(b), describe(ev.get("summary") or s.get("what_happened") or ev["title"])
+    b.append(f"<p class='note'>{'Last editorial review ' + e_(rec['last_reviewed']) + '. ' if rec.get('last_reviewed') else ''}Last checked {e_(ev.get('last_checked'))}.</p>")
+    return "\n".join(b), describe(ev.get("summary") or rec.get("description") or s.get("what_happened") or ev["title"])
 
 ALL_IDS = {}
 
