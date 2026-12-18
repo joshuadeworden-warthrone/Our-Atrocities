@@ -149,5 +149,2136 @@
         "change": "Initial sourced research draft; not yet cleared for publication."
       }
     ]
+  },
+  {
+    "id": "bermuda-triangle",
+    "title": "Bermuda Triangle: disappearances and the evidence",
+    "status": "review",
+    "claim_theme": "mysteries",
+    "summary": "Examines maritime disappearances, natural hazards and claims of an anomalous region.",
+    "location": {
+      "name": "Western North Atlantic (representative research location)",
+      "country": "North Atlantic Ocean",
+      "lat": 27,
+      "lng": -65,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1964",
+      "end": "",
+      "display": "1964 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The popular name denotes a loosely defined maritime region, not an officially designated hazard zone. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "Real losses occur at sea. NOAA identifies tropical storms, currents and navigation hazards as possible explanations; individual losses may remain unresolved. NOAA finds no evidence of unusually frequent disappearances compared with similar traveled ocean areas; the Coast Guard has not identified extraordinary causes. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "Extraordinary forces cause unusually frequent disappearances in the Bermuda Triangle.",
+      "what_is_supported": [
+        {
+          "text": "Real losses occur at sea. NOAA identifies tropical storms, currents and navigation hazards as possible explanations; individual losses may remain unresolved.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "NOAA finds no evidence of unusually frequent disappearances compared with similar traveled ocean areas; the Coast Guard has not identified extraordinary causes.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "An unusually high disappearance rate",
+        "verdict": "Disproven",
+        "evidence": "NOAA finds no evidence of a greater rate than in other similarly traveled areas.",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Extraordinary forces explain losses",
+        "verdict": "Unsupported",
+        "evidence": "The Coast Guard has identified no extraordinary factors.",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "All individual disappearances are solved",
+        "verdict": "Unresolved",
+        "evidence": "Some incidents may lack enough evidence to reach an individual explanation.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "What is the Bermuda Triangle?",
+        "publisher": "NOAA",
+        "url": "https://oceanservice.noaa.gov/facts/bermudatri.html",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "Does the Bermuda Triangle really exist?",
+        "publisher": "U.S. Coast Guard",
+        "url": "https://www.history.uscg.mil/Frequently-Asked-Questions/",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [
+      "antarctica-claims"
+    ],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "antarctica-claims",
+    "title": "Antarctica: treaties, exploration and extraordinary claims",
+    "status": "review",
+    "claim_theme": "mysteries",
+    "summary": "Examines Antarctic access, scientific mapping, treaty governance and extraordinary allegations.",
+    "location": {
+      "name": "Antarctic continent (representative research location)",
+      "country": "Antarctica",
+      "lat": -80,
+      "lng": 0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1959",
+      "end": "",
+      "display": "1959 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The 1959 Antarctic Treaty establishes peaceful research, cooperation and inspections. Tourism is subject to safety and environmental rules. Operation Highjump was a documented naval expedition. [s1] [s2] [s3] [s4] [s5]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "The treaty provides for scientific activity and inspections by authorized observers. Visitor guidelines demonstrate tourism exists; mapping records describe the continent and its surrounding seas, and naval history documents Operation Highjump. Remoteness and restrictions do not establish an ice wall, unknown continents or secret extraterrestrial bases; the expedition record does not substantiate extraordinary allegations. [s1] [s2] [s3] [s4] [s5]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "Antarctica is closed to visitors to conceal unknown lands, an ice wall or extraordinary installations.",
+      "what_is_supported": [
+        {
+          "text": "The treaty provides for scientific activity and inspections by authorized observers. Visitor guidelines demonstrate tourism exists; mapping records describe the continent and its surrounding seas, and naval history documents Operation Highjump.",
+          "sources_for": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "Remoteness and restrictions do not establish an ice wall, unknown continents or secret extraterrestrial bases; the expedition record does not substantiate extraordinary allegations.",
+          "sources_for": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "Antarctica is completely closed to visitors",
+        "verdict": "Disproven",
+        "evidence": "Visitor guidelines document regulated tourism.",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "The treaty permits scientific cooperation and designated inspections",
+        "verdict": "Confirmed",
+        "evidence": "The treaty and inspections guidance establish those provisions.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "An ice wall conceals other lands",
+        "verdict": "Disproven",
+        "evidence": "Scientific mapping documents the Antarctic coastline, terrain and surrounding ocean.",
+        "sources_for": [
+          "s4"
+        ]
+      },
+      {
+        "claim": "Operation Highjump proves hidden extraterrestrial bases",
+        "verdict": "Unproven",
+        "evidence": "Naval history describes the expedition's mapping work, not an extraordinary encounter.",
+        "sources_for": [
+          "s5"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "The Antarctic Treaty",
+        "publisher": "Antarctic Treaty Secretariat",
+        "url": "https://www.ats.aq/e/antarctictreaty.html",
+        "tier": 1,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "Peaceful use and inspections",
+        "publisher": "Antarctic Treaty Secretariat",
+        "url": "https://www.ats.aq/e/peaceful.html",
+        "tier": 1,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s3",
+        "title": "During your visit",
+        "publisher": "IAATO",
+        "url": "https://iaato.org/visiting-antarctica/during-your-visit",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s4",
+        "title": "Antarctica overview map",
+        "publisher": "British Antarctic Survey",
+        "url": "https://data.bas.ac.uk/items/fc491140-1dd6-4e3f-a581-71a1592bd36c/",
+        "tier": 1,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s5",
+        "title": "Getting to Antarctica",
+        "publisher": "Naval History and Heritage Command",
+        "url": "https://www.history.navy.mil/our-collections/art/exhibits/exploration-and-technology/antarctica-operation-deep-freeze-i-1955-56/getting-to-antarctica.html",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [
+      "bermuda-triangle",
+      "flat-earth-claim",
+      "hollow-earth-claim"
+    ],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "illuminati-world-control",
+    "title": "The Illuminati: historical society and world-control claim",
+    "status": "review",
+    "claim_theme": "power",
+    "summary": "Distinguishes the Bavarian Illuminati from later claims of secret global control.",
+    "location": {
+      "name": "Ingolstadt, Bavaria (representative research location)",
+      "country": "Germany",
+      "lat": 48.765,
+      "lng": 11.424,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1776",
+      "end": "",
+      "display": "1776 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "A real Bavarian secret society was founded in 1776 and suppressed in the 1780s. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "The historical organization existed; modern world-control narratives have a separate history. The cited evidence does not establish a surviving centralized organization directing modern governments. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "A surviving Illuminati organization secretly directs world politics and culture.",
+      "what_is_supported": [
+        {
+          "text": "The historical organization existed; modern world-control narratives have a separate history.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "The cited evidence does not establish a surviving centralized organization directing modern governments.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "A surviving Illuminati organization secretly directs world politics and culture.",
+        "verdict": "Unproven",
+        "evidence": "The cited evidence does not establish a surviving centralized organization directing modern governments.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "The Secretive Origins of the Illuminati",
+        "publisher": "History",
+        "url": "https://www.history.com/articles/illuminati-origins-bavarian-secret-society",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "The New World Order",
+        "publisher": "Institute for Strategic Dialogue",
+        "url": "https://www.isdglobal.org/isd-explainer/the-new-world-order/",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [
+      "rothschild-conspiracy-myth",
+      "new-world-order-claim"
+    ],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "freemasonry-world-control",
+    "title": "Freemasonry: lodges and global-control claim",
+    "status": "review",
+    "claim_theme": "power",
+    "summary": "Separates Freemasonry's documented history from allegations of coordinated political domination.",
+    "location": {
+      "name": "London (representative research location)",
+      "country": "United Kingdom",
+      "lat": 51.507,
+      "lng": -0.128,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1717",
+      "end": "",
+      "display": "1717 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Freemasonry developed fraternal lodge systems with private rituals and varied traditions. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "Historical lodges, rituals and persecution of members are documented. Private ceremonies and influential members do not establish one organization that controls governments. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "Freemasons secretly direct governments as one worldwide command structure.",
+      "what_is_supported": [
+        {
+          "text": "Historical lodges, rituals and persecution of members are documented.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "Private ceremonies and influential members do not establish one organization that controls governments.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "Freemasons secretly direct governments as one worldwide command structure.",
+        "verdict": "Unproven",
+        "evidence": "Private ceremonies and influential members do not establish one organization that controls governments.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "Freemasonry",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/freemasonry",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "Freemasonry",
+        "publisher": "Harvard Center for the Study of World Religions",
+        "url": "https://cswr.hds.harvard.edu/news/2026/08/03/freemasonry",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "new-world-order-claim",
+    "title": "New World Order: political language and conspiracy claim",
+    "status": "review",
+    "claim_theme": "power",
+    "summary": "Distinguishes international cooperation from unsupported claims of a hidden one-world dictatorship.",
+    "location": {
+      "name": "New York (representative research location)",
+      "country": "United States",
+      "lat": 40.749,
+      "lng": -73.967,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1990",
+      "end": "",
+      "display": "1990 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The phrase has appeared in public political discourse and in conspiratorial narratives, some using antisemitic tropes. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "International institutions and policy coordination exist and can be scrutinized; researchers document the conspiracy narrative's origins. Policy coordination and elite influence do not establish a unified secret government. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "A secret cabal coordinates global events to create a totalitarian world government.",
+      "what_is_supported": [
+        {
+          "text": "International institutions and policy coordination exist and can be scrutinized; researchers document the conspiracy narrative's origins.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "Policy coordination and elite influence do not establish a unified secret government.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "A secret cabal coordinates global events to create a totalitarian world government.",
+        "verdict": "Unproven",
+        "evidence": "Policy coordination and elite influence do not establish a unified secret government.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "The New World Order",
+        "publisher": "Institute for Strategic Dialogue",
+        "url": "https://www.isdglobal.org/isd-explainer/the-new-world-order/",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "The New World Order: historical origins",
+        "publisher": "Middlebury Institute of International Studies",
+        "url": "https://www.middlebury.edu/institute/academics/centers-initiatives/ctec/ctec-publications/new-world-order-historical-origins-dangerous",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [
+      "rothschild-conspiracy-myth",
+      "bilderberg-world-control",
+      "great-reset-claim"
+    ],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "bilderberg-world-control",
+    "title": "Bilderberg meetings: influence and world-control claim",
+    "status": "review",
+    "claim_theme": "power",
+    "summary": "Examines elite private meetings and the unsupported allegation of world government.",
+    "location": {
+      "name": "Oosterbeek (representative research location)",
+      "country": "Netherlands",
+      "lat": 51.985,
+      "lng": 5.846,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1954",
+      "end": "",
+      "display": "1954 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The organization invites influential people for private discussions and publishes participants and topics. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "Limited attribution and private participation raise legitimate transparency questions. Published meeting details and private discussion do not establish a government empowered to dictate national policy. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "Bilderberg participants secretly decide global policy as a single ruling authority.",
+      "what_is_supported": [
+        {
+          "text": "Limited attribution and private participation raise legitimate transparency questions.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "Published meeting details and private discussion do not establish a government empowered to dictate national policy.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "Bilderberg participants secretly decide global policy as a single ruling authority.",
+        "verdict": "Unproven",
+        "evidence": "Published meeting details and private discussion do not establish a government empowered to dictate national policy.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "Frequently Asked Questions",
+        "publisher": "Bilderberg Meetings",
+        "url": "https://www.bilderbergmeetings.org/frequently-asked-questions",
+        "tier": 1,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "Debunking the Bilderberg Myth",
+        "publisher": "Anti-Defamation League",
+        "url": "https://www.adl.org/resources/news/debunking-bilderberg-myth",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "bohemian-grove-claim",
+    "title": "Bohemian Grove: private networks and conspiracy claims",
+    "status": "review",
+    "claim_theme": "power",
+    "summary": "Examines an exclusive private club and the distinction between social influence and alleged centralized control.",
+    "location": {
+      "name": "Northern California (representative research location)",
+      "country": "United States",
+      "lat": 38.47,
+      "lng": -123,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1872",
+      "end": "",
+      "display": "1872 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Bohemian Club and its retreat have a documented history of exclusive social networks. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "The retreat and influential membership exist; scholarly researchers examine elite social cohesion. Exclusive gatherings do not substantiate allegations of a central governing authority or ritual crimes. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "Bohemian Grove directs world events as a clandestine command center.",
+      "what_is_supported": [
+        {
+          "text": "The retreat and influential membership exist; scholarly researchers examine elite social cohesion.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "Exclusive gatherings do not substantiate allegations of a central governing authority or ritual crimes.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "Bohemian Grove directs world events as a clandestine command center.",
+        "verdict": "Unproven",
+        "evidence": "Exclusive gatherings do not substantiate allegations of a central governing authority or ritual crimes.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "The Bohemian Grove & Social Cohesion",
+        "publisher": "University of California, Santa Cruz",
+        "url": "https://whorulesamerica.ucsc.edu/power/bohemian_grove.html",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "The Bohemian Grove and the Making of the Bourgeois-bohemian",
+        "publisher": "Stanford Scholarship Online",
+        "url": "https://academic.oup.com/stanford-scholarship-online/book/15686/chapter-abstract/170461830",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "great-reset-claim",
+    "title": "The Great Reset: public initiative and conspiracy claims",
+    "status": "review",
+    "claim_theme": "power",
+    "summary": "Distinguishes the World Economic Forum's public initiative from claims of a secret seizure of property.",
+    "location": {
+      "name": "Geneva (representative research location)",
+      "country": "Switzerland",
+      "lat": 46.204,
+      "lng": 6.143,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2020",
+      "end": "",
+      "display": "2020 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The World Economic Forum publicly announced a pandemic-related economic policy initiative in 2020. [s1] [s2] [s3]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "Its proposals are real and can be criticized and evaluated. The initiative does not establish a binding global plan to confiscate private property. [s1] [s2] [s3]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "The Great Reset proves an enforceable plan to confiscate property and control society.",
+      "what_is_supported": [
+        {
+          "text": "Its proposals are real and can be criticized and evaluated.",
+          "sources_for": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "The initiative does not establish a binding global plan to confiscate private property.",
+          "sources_for": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "The Great Reset proves an enforceable plan to confiscate property and control society.",
+        "verdict": "Unproven",
+        "evidence": "The initiative does not establish a binding global plan to confiscate private property.",
+        "sources_for": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "The Great Reset: a unique twin summit",
+        "publisher": "World Economic Forum",
+        "url": "https://www.weforum.org/media/the-great-reset-a-unique-twin-summit-to-begin-2021",
+        "tier": 1,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "The Great Reset: What is it?",
+        "publisher": "Full Fact",
+        "url": "https://fullfact.org/online/great-reset-conspiracy-theory/",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s3",
+        "title": "WEF is not planning to seize control of everything",
+        "publisher": "PolitiFact",
+        "url": "https://politifact.com/factchecks/2023/sep/28/instagram-posts/world-economic-forum-elites-are-pushing-the-great/",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "uap-reverse-engineering-claim",
+    "title": "UAPs: unidentified observations and alleged reverse engineering",
+    "status": "review",
+    "claim_theme": "government",
+    "summary": "Examines unidentified anomalous phenomena and claims of recovered non-human technology.",
+    "location": {
+      "name": "Washington, D.C. (representative research location)",
+      "country": "United States",
+      "lat": 38.895,
+      "lng": -77.036,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2023",
+      "end": "",
+      "display": "2023 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Government and scientific investigations examine reported unidentified phenomena. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "UAP observations exist, some cannot yet be resolved, and NASA calls for better data. The reviewed public record does not establish an extraterrestrial reverse-engineering program; unidentified is not evidence of extraterrestrial origin. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "Governments have recovered and reverse-engineered extraterrestrial craft.",
+      "what_is_supported": [
+        {
+          "text": "UAP observations exist, some cannot yet be resolved, and NASA calls for better data.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "The reviewed public record does not establish an extraterrestrial reverse-engineering program; unidentified is not evidence of extraterrestrial origin.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "Governments have recovered and reverse-engineered extraterrestrial craft.",
+        "verdict": "Unproven",
+        "evidence": "The reviewed public record does not establish an extraterrestrial reverse-engineering program; unidentified is not evidence of extraterrestrial origin.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "Historical Record Report, Volume I",
+        "publisher": "AARO",
+        "url": "https://www.aaro.mil/Portals/136/PDFs/AARO_Historical_Record_Report_Vol_1_2024.pdf",
+        "tier": 1,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "UAP FAQs",
+        "publisher": "NASA",
+        "url": "https://science.nasa.gov/uap/faqs/",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "flat-earth-claim",
+    "title": "Flat Earth: evidence for Earth's measured shape",
+    "status": "review",
+    "claim_theme": "science",
+    "summary": "Reviews observations and measurements that contradict the flat-Earth claim.",
+    "location": {
+      "name": "Global scientific context (representative research location)",
+      "country": "Worldwide",
+      "lat": 0,
+      "lng": 0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1800",
+      "end": "",
+      "display": "1800 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Earth's shape was inferred from astronomy long before modern spaceflight. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "Measurements of shadows, star position, navigation and geodesy independently corroborate Earth's roughly spherical shape. The flat-plane model conflicts with independent observations and precise measurements. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "Earth is a flat plane rather than a roughly spherical planet.",
+      "what_is_supported": [
+        {
+          "text": "Measurements of shadows, star position, navigation and geodesy independently corroborate Earth's roughly spherical shape.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "The flat-plane model conflicts with independent observations and precise measurements.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "Earth is a flat plane rather than a roughly spherical planet.",
+        "verdict": "Disproven",
+        "evidence": "The flat-plane model conflicts with independent observations and precise measurements.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "What Is Earth?",
+        "publisher": "NASA",
+        "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth/",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "The Earth",
+        "publisher": "NASA Goddard",
+        "url": "https://imagine.gsfc.nasa.gov/features/cosmic/earth_info.html",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "hollow-earth-claim",
+    "title": "Hollow Earth: geology and subsurface claims",
+    "status": "review",
+    "claim_theme": "science",
+    "summary": "Evaluates the hollow-Earth allegation against seismic and geophysical evidence.",
+    "location": {
+      "name": "Global geological context (representative research location)",
+      "country": "Worldwide",
+      "lat": 0,
+      "lng": 25,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1800",
+      "end": "",
+      "display": "1800 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Scientists infer the interior from seismic-wave behavior, material properties and gravity. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "A layered crust, mantle and core are supported by independent geological evidence. A vast hollow interior is incompatible with the measured seismic behavior and mass distribution. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "Earth contains a vast open inner world accessible through hidden openings.",
+      "what_is_supported": [
+        {
+          "text": "A layered crust, mantle and core are supported by independent geological evidence.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "A vast hollow interior is incompatible with the measured seismic behavior and mass distribution.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "Earth contains a vast open inner world accessible through hidden openings.",
+        "verdict": "Disproven",
+        "evidence": "A vast hollow interior is incompatible with the measured seismic behavior and mass distribution.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "Inside the Earth",
+        "publisher": "U.S. Geological Survey",
+        "url": "https://pubs.usgs.gov/gip/dynamic/inside.html",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "The Interior of the Earth",
+        "publisher": "U.S. Geological Survey",
+        "url": "https://pubs.usgs.gov/gip/interior/",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "haarp-weather-control",
+    "title": "HAARP: ionospheric research and weather-control claims",
+    "status": "review",
+    "claim_theme": "science",
+    "summary": "Examines HAARP research and allegations of engineered storms and earthquakes.",
+    "location": {
+      "name": "Gakona, Alaska (representative research location)",
+      "country": "United States",
+      "lat": 62.39,
+      "lng": -145.15,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1993",
+      "end": "",
+      "display": "1993 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The High-frequency Active Auroral Research Program studies the ionosphere. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "HAARP is a real atmospheric research facility using radio-frequency instruments. The documented facility does not possess the asserted storm-control or earthquake-generating capabilities. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "HAARP can produce or steer destructive weather and trigger earthquakes on command.",
+      "what_is_supported": [
+        {
+          "text": "HAARP is a real atmospheric research facility using radio-frequency instruments.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "The documented facility does not possess the asserted storm-control or earthquake-generating capabilities.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "HAARP can produce or steer destructive weather and trigger earthquakes on command.",
+        "verdict": "Disproven",
+        "evidence": "The documented facility does not possess the asserted storm-control or earthquake-generating capabilities.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "HAARP FAQ",
+        "publisher": "University of Alaska Fairbanks",
+        "url": "https://haarp.gi.alaska.edu/faq",
+        "tier": 1,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "Debunking weather modification claims",
+        "publisher": "NOAA",
+        "url": "https://noaa.gov/news/fact-check-debunking-weather-modification-claims",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "philadelphia-experiment",
+    "title": "Philadelphia Experiment: naval records and invisibility legend",
+    "status": "review",
+    "claim_theme": "government",
+    "summary": "Examines naval records and the legend of a ship made invisible or teleported.",
+    "location": {
+      "name": "Philadelphia, Pennsylvania (representative research location)",
+      "country": "United States",
+      "lat": 39.952,
+      "lng": -75.165,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1955",
+      "end": "",
+      "display": "1955 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The U.S. Navy traces the modern legend to accounts circulated in the 1950s. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "The legend exists and conventional naval research was real. The cited historical records and naval research response do not support the invisibility or teleportation story. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "A wartime naval experiment made a ship invisible or teleported it.",
+      "what_is_supported": [
+        {
+          "text": "The legend exists and conventional naval research was real.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "The cited historical records and naval research response do not support the invisibility or teleportation story.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "A wartime naval experiment made a ship invisible or teleported it.",
+        "verdict": "Disproven",
+        "evidence": "The cited historical records and naval research response do not support the invisibility or teleportation story.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "Philadelphia Experiment",
+        "publisher": "Naval History and Heritage Command",
+        "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/p/philadelphia-experiment.html",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "Philadelphia Experiment: ONR information sheet",
+        "publisher": "Office of Naval Research",
+        "url": "https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/p/philadelphia-experiment/philadelphia-experiment-onr-info-sheet.html",
+        "tier": 1,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "denver-airport-conspiracies",
+    "title": "Denver International Airport: art, tunnels and conspiracy claims",
+    "status": "review",
+    "claim_theme": "mysteries",
+    "summary": "Examines documented infrastructure and public art separately from secret-government allegations.",
+    "location": {
+      "name": "Denver International Airport (representative research location)",
+      "country": "United States",
+      "lat": 39.856,
+      "lng": -104.673,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1995",
+      "end": "",
+      "display": "1995 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The airport opened in 1995; distinctive art and infrastructure inspired legends. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "The airport's artworks and infrastructure are documented; its authorities have publicly addressed the legends. Murals and tunnels do not demonstrate the existence of a secret governing headquarters. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "Denver airport contains a concealed world-government headquarters.",
+      "what_is_supported": [
+        {
+          "text": "The airport's artworks and infrastructure are documented; its authorities have publicly addressed the legends.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "Murals and tunnels do not demonstrate the existence of a secret governing headquarters.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "Denver airport contains a concealed world-government headquarters.",
+        "verdict": "Unproven",
+        "evidence": "Murals and tunnels do not demonstrate the existence of a secret governing headquarters.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "Airport addresses conspiracy theories",
+        "publisher": "Denver International Airport",
+        "url": "https://www.flydenver.com/press-release/embracing-the-unbelievabledenver-international-airport-addresses-conspiracy-theories-by-celebrating-them-in-october/",
+        "tier": 1,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "Tanguma murals and their context",
+        "publisher": "Denver International Airport",
+        "url": "https://www.flydenver.com/blog/tanguma-murals-spark-conspiracy-theories-illustrate-hopeful-vision-of-world-progress/",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "ancient-aliens-pyramids-claim",
+    "title": "Ancient aliens: Egypt's pyramids and archaeology",
+    "status": "review",
+    "claim_theme": "science",
+    "summary": "Examines archaeological evidence of ancient Egyptian construction and unsupported alien-building claims.",
+    "location": {
+      "name": "Giza Plateau (representative research location)",
+      "country": "Egypt",
+      "lat": 29.979,
+      "lng": 31.134,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "-2500",
+      "end": "",
+      "display": "2500 BCE onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Archaeologists study the remains of settlements and infrastructure supporting Old Kingdom pyramid construction. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "Excavations identify the settlement of human workers and administrators associated with pyramid building. The archaeological record does not support claims that extraterrestrial technology was necessary to build the pyramids. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "The Egyptian pyramids required extraterrestrial builders or technology.",
+      "what_is_supported": [
+        {
+          "text": "Excavations identify the settlement of human workers and administrators associated with pyramid building.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "The archaeological record does not support claims that extraterrestrial technology was necessary to build the pyramids.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "The Egyptian pyramids required extraterrestrial builders or technology.",
+        "verdict": "Disproven",
+        "evidence": "The archaeological record does not support claims that extraterrestrial technology was necessary to build the pyramids.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "The Lost City of the Pyramid Builders",
+        "publisher": "Ancient Egypt Research Associates",
+        "url": "https://aeraweb.org/projects/lost-city/",
+        "tier": 1,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "Exploring the Art of Ancient Egypt",
+        "publisher": "Smithsonian National Museum of Asian Art",
+        "url": "https://asia.si.edu/wp-content/uploads/2023/04/edu-resources-Exploring-the-Art-of-Ancient-Egypt.pdf",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "qanon-conspiracy-claim",
+    "title": "QAnon: online conspiracy movement and evidence",
+    "status": "review",
+    "claim_theme": "power",
+    "summary": "Studies the online movement, unsupported accusations and documented consequences.",
+    "location": {
+      "name": "Online origins in the United States (representative research location)",
+      "country": "United States",
+      "lat": 39.8,
+      "lng": -98.5,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2017",
+      "end": "",
+      "display": "2017 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Researchers document a conspiracy movement built around anonymous online assertions. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "The online movement and its narratives are documented; researchers describe how such narratives can fuel harassment. Anonymous assertions and repeated predictions are not verified proof of a secret criminal network. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "Anonymous posts reveal a coordinated secret criminal network controlling public life.",
+      "what_is_supported": [
+        {
+          "text": "The online movement and its narratives are documented; researchers describe how such narratives can fuel harassment.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "Anonymous assertions and repeated predictions are not verified proof of a secret criminal network.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "Anonymous posts reveal a coordinated secret criminal network controlling public life.",
+        "verdict": "Disproven",
+        "evidence": "Anonymous assertions and repeated predictions are not verified proof of a secret criminal network.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "QAnon glossary",
+        "publisher": "Institute for Strategic Dialogue",
+        "url": "https://www.isdglobal.org/isd-glossary/?letter=Q",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "QAnon and gender-based violence",
+        "publisher": "Institute for Strategic Dialogue",
+        "url": "https://www.isdglobal.org/wp-content/uploads/2022/10/QAnon-and-Gender.pdf",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "5g-covid-claim",
+    "title": "5G and COVID-19: transmission evidence",
+    "status": "review",
+    "claim_theme": "health",
+    "summary": "Distinguishes telecommunications technology from documented viral transmission.",
+    "location": {
+      "name": "Global public health context (representative research location)",
+      "country": "Worldwide",
+      "lat": 46.23,
+      "lng": 6.13,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2020",
+      "end": "",
+      "display": "2020 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "COVID-19 is caused by infection with SARS-CoV-2. WHO separately assesses telecommunications exposure and viral transmission. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "COVID-19 spreads through infectious respiratory particles; 5G is radiofrequency communications technology. Radiofrequency networks do not transmit SARS-CoV-2 infections. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "5G networks cause or spread COVID-19.",
+      "what_is_supported": [
+        {
+          "text": "COVID-19 spreads through infectious respiratory particles; 5G is radiofrequency communications technology.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "Radiofrequency networks do not transmit SARS-CoV-2 infections.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "5G networks cause or spread COVID-19.",
+        "verdict": "Disproven",
+        "evidence": "Radiofrequency networks do not transmit SARS-CoV-2 infections.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "5G mobile networks and health",
+        "publisher": "World Health Organization",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/radiation-5g-mobile-networks-and-health",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "COVID-19: How is it transmitted?",
+        "publisher": "World Health Organization",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/coronavirus-disease-covid-19-how-is-it-transmitted",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "covid-vaccine-microchip-claim",
+    "title": "COVID-19 vaccine microchip claim",
+    "status": "review",
+    "claim_theme": "health",
+    "summary": "Evaluates the tracking-microchip allegation against publicly documented vaccine information.",
+    "location": {
+      "name": "Global vaccination context (representative research location)",
+      "country": "Worldwide",
+      "lat": 33.75,
+      "lng": -84.39,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2020",
+      "end": "",
+      "display": "2020 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "CDC archived guidance addresses claims about vaccine ingredients and microchips. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "Vaccine information and ingredients are publicly documented; formulations differ by product. Documented vaccine information contradicts the allegation that COVID-19 vaccines are tracking devices. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "COVID-19 vaccines contain secret tracking microchips.",
+      "what_is_supported": [
+        {
+          "text": "Vaccine information and ingredients are publicly documented; formulations differ by product.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "Documented vaccine information contradicts the allegation that COVID-19 vaccines are tracking devices.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "COVID-19 vaccines contain secret tracking microchips.",
+        "verdict": "Disproven",
+        "evidence": "Documented vaccine information contradicts the allegation that COVID-19 vaccines are tracking devices.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "Myths and facts about COVID-19 vaccines",
+        "publisher": "CDC archived guidance",
+        "url": "https://archive.cdc.gov/www_cdc_gov/coronavirus/2019-ncov/vaccines/facts.html",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "COVID-19 vaccination FAQ",
+        "publisher": "CDC archived guidance",
+        "url": "https://archive.cdc.gov/www_cdc_gov/coronavirus/2019-ncov/vaccines/faq.html",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
+  },
+  {
+    "id": "climate-change-hoax-claim",
+    "title": "Climate change: measurements, attribution and hoax claim",
+    "status": "review",
+    "claim_theme": "science",
+    "summary": "Examines observed warming and attribution evidence separately from climate policy debates.",
+    "location": {
+      "name": "Global climate research context (representative research location)",
+      "country": "Worldwide",
+      "lat": 45,
+      "lng": 0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1988",
+      "end": "",
+      "display": "1988 onward · historical context"
+    },
+    "responsible": [],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Not applicable to the claim itself."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Climate attribution draws on independent physical observations, experiments and models. [s1] [s2]",
+      "who_was_affected": "This claim assessment does not attribute an atrocity or criminal conduct to any person or group.",
+      "what_the_records_show": "Global temperatures have risen, and evidence identifies human greenhouse gas emissions as the principal driver of recent warming. Independent observations and physical evidence contradict assertions that human-caused warming is fabricated. [s1] [s2]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "theory": {
+      "claim": "Human-caused warming is a coordinated scientific hoax.",
+      "what_is_supported": [
+        {
+          "text": "Global temperatures have risen, and evidence identifies human greenhouse gas emissions as the principal driver of recent warming.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "what_is_not_supported": [
+        {
+          "text": "Independent observations and physical evidence contradict assertions that human-caused warming is fabricated.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "claims": [
+      {
+        "claim": "Human-caused warming is a coordinated scientific hoax.",
+        "verdict": "Disproven",
+        "evidence": "Independent observations and physical evidence contradict assertions that human-caused warming is fabricated.",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "title": "AR6 Synthesis Report: summary for policymakers",
+        "publisher": "IPCC",
+        "url": "https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "title": "Climate Change",
+        "publisher": "NASA",
+        "url": "https://science.nasa.gov/climate-change/",
+        "tier": 2,
+        "archived_url": "",
+        "checked": "2026-12-18"
+      }
+    ],
+    "related": [],
+    "context": [
+      {
+        "title": "Research context",
+        "text": "This marker is a representative location for the topic, not the site of a documented atrocity. The date describes historical context, not a proven incident."
+      }
+    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Initial source-led draft; independent editorial review, closer claim-specific citations and archival copies are still required."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Added sourced assessment to the Claims catalogue; under review."
+      }
+    ]
   }
 ]
