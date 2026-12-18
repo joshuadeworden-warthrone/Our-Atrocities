@@ -1,3 +1,4 @@
+@import url("design-system.css?v=20261218-mission-1");
 /* Our Atrocities | evidence-led identity. Loaded after the existing atlas styles. */
 :root{--bg:#080b11;--panel:#111722;--line:#293241;--text:#f0eee8;--muted:#a8b0bd;--accent:#c9a46a;--red:#b94a4a;--green:#739a83;--radius:7px;--oa-sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--oa-serif:"Source Serif 4",Georgia,"Times New Roman",serif;--oa-mono:"IBM Plex Mono",ui-monospace,monospace;font-family:var(--oa-sans)}
 *{box-sizing:border-box}
@@ -334,3 +335,25 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution .topic-card,.oa-institution .topic-card>*{min-width:0;max-width:100%}
 .oa-institution .topic-card .teaser,.oa-institution .file-card .lesson-info .record-teaser,.oa-row-copy .oa-row-description{display:block;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.4;color:#c3cbd5}
 .oa-institution .oa-theia-name::before{content:"";display:block;flex:none;width:19px;height:11px;border:0;border-radius:75% 0;transform:rotate(45deg) scale(.85);background:radial-gradient(circle at 50% 50%,#120d02 0 22%,#f7d77a 24% 40%,#c98b2b 42% 58%,rgba(0,0,0,0) 60%),#f3ead2;box-shadow:0 0 7px rgba(247,215,122,.55)}
+
+:root{--bg:var(--oa-background);--panel:var(--oa-surface);--surface:var(--oa-surface);--raised:var(--oa-raised);--line:var(--oa-border);--border:var(--oa-border);--accent:var(--oa-gold);--text:var(--oa-ink);--muted:var(--oa-muted);--radius:var(--oa-radius);--sans:var(--oa-sans);--serif:var(--oa-serif)}
+
+/* Research reading position and the existing claim-to-source references. */
+.oa-reading-progress{position:sticky;top:-23px;z-index:3;height:22px;margin:-13px 0 13px;background:var(--oa-surface);display:flex;align-items:center;justify-content:flex-end;isolation:isolate;border-bottom:1px solid var(--oa-border)}
+.oa-reading-progress>span{position:absolute;left:0;bottom:0;height:2px;min-width:0;background:var(--oa-gold);transition:width .1s linear;z-index:-1}
+.oa-reading-progress>small{font:11px var(--oa-sans);color:var(--oa-muted);padding:0 3px}
+.oa-institution.text-view .oa-reading-progress{top:75px;background:var(--oa-background)}
+.oa-story-contents a{display:flex;flex-direction:column;gap:3px;padding:5px;border-radius:4px}
+.oa-story-contents a[aria-current=location]{background:#d1ae7514;color:var(--oa-ink)}
+.oa-section-source-count{font:10px/1.4 var(--oa-sans);color:var(--oa-muted)}
+.oa-citation-coverage{margin:12px 0 0;border-top:1px solid var(--oa-border);padding-top:10px;font:12px/1.5 var(--oa-sans)}
+.oa-citation-coverage summary{color:var(--oa-gold);cursor:pointer}
+.oa-institution .story .oa-citation-coverage p{font:12px/1.6 var(--oa-sans)!important;color:var(--oa-muted);margin:8px 0 0}
+.oa-institution .story a.ref{padding:1px 3px;border-radius:3px;text-decoration:none;color:var(--oa-gold);background:#d1ae7515}
+.oa-institution .story a.ref:hover,.oa-institution .story a.ref:focus-visible{background:#d1ae753b;color:var(--oa-ink)}
+@media(max-width:650px){.oa-institution.text-view .oa-reading-progress{top:63px}.oa-reading-progress{top:-16px}}
+/* Displaced symbols are linked to their true map anchors. No record coordinates change. */
+.oa-cluster-anchor .oa-cluster-button,.oa-institution .node-anchor .node{left:var(--oa-dx,0px);top:var(--oa-dy,0px)}
+.oa-institution .node-anchor .node-label{left:var(--oa-dx,0px);bottom:calc(23px - var(--oa-dy,0px))}
+.oa-marker-displaced::after{content:"";position:absolute;left:0;top:0;width:var(--oa-leader-length,0px);height:1px;transform-origin:0 50%;transform:rotate(var(--oa-leader-angle,0rad));background:#d1ae75a8;pointer-events:none;z-index:-1}
+.oa-flat-marker-leader{stroke:#d1ae75a8;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}

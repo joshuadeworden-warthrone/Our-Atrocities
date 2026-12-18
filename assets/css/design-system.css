@@ -1,0 +1,18 @@
+/* Shared institutional foundations. Components may define semantic state colors. */
+:root{
+ --oa-background:#080b11;
+ --oa-surface:#111722;
+ --oa-raised:#151e2a;
+ --oa-border:#394654;
+ --oa-gold:#d1ae75;
+ --oa-ink:#f3f0e9;
+ --oa-muted:#b2bac5;
+ --oa-focus:#f3d5a3;
+ --oa-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+ --oa-sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --oa-radius:7px;
+ --oa-space-1:4px;--oa-space-2:8px;--oa-space-3:12px;--oa-space-4:16px;
+ --oa-space-6:24px;--oa-space-8:32px;--oa-space-12:48px;
+}
+:focus-visible{outline:2px solid var(--oa-focus);outline-offset:3px}
+::selection{background:#d1ae753b;color:var(--oa-ink)}

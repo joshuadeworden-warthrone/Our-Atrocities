@@ -597,7 +597,7 @@
     var el = nodeCache[e.id];
     if (!el) {
       el = document.createElement('div');
-      el.className = 'node-anchor';
+      el.className = 'node-anchor';el.dataset.markerId=e.id;
       el.innerHTML = '<button type="button" class="node" aria-label="' + esc(e.title) + '"><span class="oa-node-symbol" aria-hidden="true">' + esc(glyph(e)) + '</span></button>' +
         '<span class="node-shadow"></span><span class="node-label"><b>' + esc(e.title) + '</b><br>' + esc(e.date.display) + '</span>';
       if(window.OAAtlas)window.OAAtlas.bindMarker(el.querySelector('.node'));
@@ -626,7 +626,7 @@
   // Cluster counts represent records, never casualty severity. At close zoom co-located
   // records remain accessible through a chooser instead of being hidden behind each other.
   function clusterElement(e) {
-    var el = document.createElement('div'); el.className = 'oa-cluster-anchor';
+    var el = document.createElement('div'); el.className = 'oa-cluster-anchor';el.dataset.markerId=e.id;
     var button = document.createElement('button'); button.type = 'button'; button.className = 'oa-cluster-button';
     button.innerHTML = '<span class="oa-cluster-number">'+e.members.length+'</span>';
     button.style.setProperty('--cluster-size',Math.min(40,34+Math.round(Math.log2(e.members.length)*1.5))+'px'); button.setAttribute('aria-label', e.members.length + ' records in this area');
@@ -671,7 +671,7 @@
     var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event,window.OAAtlas.layerOptions().density) : {singles:markerList,clusters:[]};
     var nextClusters=new Map();data.clusters=data.clusters.map(function(g){var old=stableClusters.get(g.id)||g;nextClusters.set(g.id,old);return old;});stableClusters=nextClusters;visibleAtlasMarkers=data.clusters.concat(data.singles);
     var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',')+';'+atlasLabelRecords.map(function(e){return e.id;}).join(',')+';'+use3DIcons;
-    if(!force && key===lastClusterSignature)return;lastClusterSignature=key;
+    if(!force && key===lastClusterSignature){if(window.OAAtlas)window.OAAtlas.separateGlobeMarkers();return;}lastClusterSignature=key;
     if(window.OAIcons && use3DIcons) {
       var keys={}; data.singles.forEach(function(e){keys[iconKey(e)]=1;});
       window.OAIcons.prune(function(o){return o.userData.event && keys[iconKey(o.userData.event)] && iconCache[iconKey(o.userData.event)]===o;});
@@ -679,6 +679,7 @@
       globe.htmlElementsData(atlasLabelRecords.concat(data.clusters));
     } else {globe.objectsData([]);globe.htmlElementsData(atlasLabelRecords.concat(data.clusters,data.singles));}
     globe.ringsData([]);
+    if(window.OAAtlas)requestAnimationFrame(function(){window.OAAtlas.separateGlobeMarkers();});
   }
   var crowdTimer = null;
   function scheduleCrowding() {if(crowdTimer)return;crowdTimer=setTimeout(function(){crowdTimer=null;renderClustered(false);},125);}
@@ -724,7 +725,9 @@
   /* ---------- Story panel ---------- */
   function sourceRef(e, sid) {
     var i = (e.sources || []).findIndex(function (s) { return s.id === sid; });
-    return i === -1 ? '' : ' <a href="#src-' + esc(e.id) + '-' + esc(sid) + '" class="ref" data-source-ref="src-' + esc(e.id) + '-' + esc(sid) + '">[' + (i + 1) + ']</a>';
+    if(i===-1)return '';
+    var source=e.sources[i],label='Source '+(i+1)+': '+(source.title||'Untitled source')+(source.publisher?' · '+source.publisher:'');
+    return ' <a href="#src-' + esc(e.id) + '-' + esc(sid) + '" class="ref" data-source-ref="src-' + esc(e.id) + '-' + esc(sid) + '" aria-label="'+esc(label)+'" title="'+esc(label)+'">[' + (i + 1) + ']</a>';
   }
   // Turn inline markers like [s3] in a sentence into numbered links to the source list.
   function cited(e, text) {

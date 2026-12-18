@@ -7,6 +7,11 @@ const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const open=async(path)=>{await page.goto(base+path,{waitUntil:'domcontentloaded'});};
 const visible=async(s)=>page.locator(s).first().waitFor({state:'visible',timeout:45000});
 try{
+ await open('about.html');await visible('.mission-hero h1');
+ assert.ok(await page.locator('.mission-statement').textContent().then(t=>t.includes("regardless of who's responsible")));
+ assert.equal(await page.locator('.mission-article>section').count(),8);
+ assert.ok(await page.locator('.mission-sidebar a[href="#support"]').count());
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'About desktop no horizontal overflow');
  await open('index.html');
  await visible('#oa-atlas-status-text');
  await page.waitForFunction(()=>document.querySelectorAll('.oa-cluster-anchor:not(.behind) .oa-cluster-button').length>0,{},{timeout:45000});
@@ -210,12 +215,18 @@ try{
  const warning=page.locator('#ack');if(await warning.isVisible())await warning.click();
  await visible('.oa-person-portrait');
  assert.ok((await page.locator('.oa-person-portrait img').getAttribute('src')).includes('Fred_Korematsu.jpg'));
+ await open('events/civil-rights-act-1964.html?view=text');await visible('#story h2');
+ const ack=page.locator('#ack');if(await ack.isVisible())await ack.click();
+ await visible('.oa-reading-progress');await visible('.oa-citation-coverage summary');
+ assert.ok(await page.locator('.oa-reading-progress').getAttribute('aria-valuenow')!==null);
+ await page.locator('.oa-citation-coverage summary').click();assert.ok(await page.locator('.oa-citation-coverage p').isVisible());
+ await open('transparency.html');await visible('#transparency-content');await page.getByText('Catalogue completeness',{exact:true}).waitFor();
  await open('now.html');await visible('.record-card');
  assert.equal(await page.locator('#filter-category').inputValue(),'now');
  await open('progress.html');await visible('.record-card');
  assert.equal(await page.locator('#filter-category').inputValue(),'good');
  await page.setViewportSize({width:390,height:844});
- for (const route of ['library.html','collections.html','collections.html?collection=rights','people/index.html','now.html','progress.html','workspace.html','glossary.html']){
+ for (const route of ['about.html','library.html','collections.html','collections.html?collection=rights','people/index.html','now.html','progress.html','workspace.html','glossary.html']){
   await open(route);await page.waitForFunction(()=>document.querySelector('main')&&document.querySelector('main').innerText.length>30);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' has horizontal overflow');
  }
