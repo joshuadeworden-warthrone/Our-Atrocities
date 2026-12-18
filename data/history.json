@@ -1,5 +1,5 @@
 {
-  "_note": "General history shown when a reader clicks a country on the globe, and on history/<country>.html. Each turning point cites a source in that country's 'sources'. Names must match the country names used in events.json.",
+  "_note": "General history shown when a reader clicks a country on the globe, and on history/<country>.html. Each turning point cites a source in that country's 'sources'. Names must match the country names used in events.json. 'us_states' holds the same shape for each U.S. state (shown when a reader clicks a state, and on history/us-<state>.html); names must match the state names in data/places.json.",
   "countries": {
     "France": {
       "summary": "Turning points in French history that shaped the modern world.",
@@ -40,13 +40,141 @@
       ]
     },
     "United States": {
-      "summary": "Turning points in the founding of the United States.",
+      "summary": "Turning points in U.S. history, from independence to the present, each tied to a founding record or official report.",
       "turning_points": [
         {
           "year": "1775 to 1783",
           "title": "The American Revolution",
           "text": "Fighting began at Lexington and Concord on April 19, 1775. Congress adopted the Declaration of Independence on July 4, 1776, and the Treaty of Paris of September 1783 recognized U.S. independence. The Revolution was rooted in the ideas of the Enlightenment.",
           "source": "s1"
+        },
+        {
+          "year": "1787 to 1791",
+          "title": "The Constitution and the Bill of Rights",
+          "text": "Delegates who met in Philadelphia from May 1787 signed the Constitution on September 17, 1787. The first ten amendments, the Bill of Rights, were ratified on December 15, 1791.",
+          "source": "s2"
+        },
+        {
+          "year": "1803",
+          "title": "The Louisiana Purchase",
+          "text": "In a treaty signed April 30, 1803, the United States bought 828,000 square miles west of the Mississippi River from France for $15 million, doubling the country's size.",
+          "source": "s4"
+        },
+        {
+          "year": "1830 to 1839",
+          "title": "Indian removal",
+          "text": "Jackson signed the Indian Removal Act on May 28, 1830 to move Native nations to land in the West. In 1838 and 1839 the Cherokees were forced to Indian Territory, and about 4,000 of 16,000 died on the way.",
+          "source": "s5",
+          "event": "trail-of-tears"
+        },
+        {
+          "year": "1846 to 1848",
+          "title": "War with Mexico",
+          "text": "The Mexican-American War ended with the Treaty of Guadalupe Hidalgo on February 2, 1848. Mexico ceded 55 percent of its territory, including present-day California, Nevada and Utah, and the U.S. paid $15 million.",
+          "source": "s6"
+        },
+        {
+          "year": "1861 to 1865",
+          "title": "The Civil War",
+          "text": "Seven Southern states had seceded by the time Lincoln took office. The war's first battle came when Confederate batteries fired on Fort Sumter, South Carolina, on April 12, 1861; the fort surrendered the next day.",
+          "source": "s7",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1863 to 1865",
+          "title": "The end of slavery",
+          "text": "The Emancipation Proclamation of 1863 freed enslaved people only in areas in rebellion. Congress passed the 13th Amendment on January 31, 1865, and it was ratified by December 6, 1865, abolishing slavery nationwide.",
+          "source": "s8",
+          "event": "slavery-united-states"
+        },
+        {
+          "year": "1868",
+          "title": "Citizenship and equal protection",
+          "text": "The 14th Amendment, ratified in July 1868, made all persons born or naturalized in the United States citizens, including the formerly enslaved, and barred states from denying anyone equal protection of the laws.",
+          "source": "s9"
+        },
+        {
+          "year": "1896",
+          "title": "Segregation upheld",
+          "text": "On May 18, 1896, in Plessy v. Ferguson, the Supreme Court upheld a Louisiana law requiring separate railway cars by race. Segregation under state law lasted until Brown v. Board of Education and the civil rights acts of the 1950s and 1960s.",
+          "source": "s10",
+          "event": "jim-crow-segregation"
+        },
+        {
+          "year": "1893 to 1898",
+          "title": "Hawaii and overseas expansion",
+          "text": "U.S.-backed planters overthrew Queen Liliuokalani on January 17, 1893, helped by Marines from the USS Boston. During the war with Spain, Congress annexed Hawaii by joint resolution on July 7, 1898.",
+          "source": "s11",
+          "event": "overthrow-of-hawaii"
+        },
+        {
+          "year": "1917",
+          "title": "Entry into World War I",
+          "text": "After Germany resumed unrestricted submarine warfare and the Zimmermann Telegram was revealed, President Wilson asked Congress for war on April 2, 1917, bringing the United States into World War I.",
+          "source": "s12"
+        },
+        {
+          "year": "1920",
+          "title": "Women win the vote",
+          "text": "The 19th Amendment, ratified August 18, 1920, barred denying the vote on account of sex. Many women of color were still kept from voting for decades by discriminatory state laws.",
+          "source": "s13",
+          "event": "womens-suffrage-campaigns"
+        },
+        {
+          "year": "1935",
+          "title": "The Great Depression and Social Security",
+          "text": "Responding to the suffering of the Great Depression, President Franklin D. Roosevelt signed the Social Security Act in August 1935, creating old-age benefits and unemployment insurance.",
+          "source": "s14"
+        },
+        {
+          "year": "1941",
+          "title": "Pearl Harbor and World War II",
+          "text": "Japan attacked the U.S. naval base at Pearl Harbor, Hawaii on December 7, 1941. Congress declared war on Japan the next day, with one dissenting vote.",
+          "source": "s15"
+        },
+        {
+          "year": "1945",
+          "title": "The end of World War II",
+          "text": "Japan signed its unconditional surrender aboard the USS Missouri in Tokyo Bay on September 2, 1945, ending the war.",
+          "source": "s16"
+        },
+        {
+          "year": "1947",
+          "title": "The Cold War begins",
+          "text": "On March 12, 1947, President Truman asked Congress for $400 million in aid to Greece and Turkey against Soviet pressure, the start of a long bipartisan Cold War foreign policy.",
+          "source": "s17"
+        },
+        {
+          "year": "1954",
+          "title": "Brown v. Board of Education",
+          "text": "On May 17, 1954, a unanimous Supreme Court ruled that state-sanctioned segregation of public schools violated the 14th Amendment, holding that separate educational facilities are inherently unequal.",
+          "source": "s18"
+        },
+        {
+          "year": "1964",
+          "title": "The Civil Rights Act",
+          "text": "Signed by President Johnson on July 2, 1964, the act outlawed segregation in businesses and public places and made employment discrimination illegal.",
+          "source": "s19"
+        },
+        {
+          "year": "1965",
+          "title": "The Voting Rights Act",
+          "text": "After state troopers attacked peaceful marchers in Selma, Alabama, President Johnson signed the Voting Rights Act on August 6, 1965. It outlawed literacy tests and required some states to get federal approval before changing voting rules.",
+          "source": "s21",
+          "event": "march-on-washington-and-selma"
+        },
+        {
+          "year": "1964 to 1973",
+          "title": "The Vietnam War",
+          "text": "Congress passed the Tonkin Gulf Resolution on August 7, 1964, which Presidents Johnson and Nixon used as the legal basis for an undeclared war in Vietnam. Congress repealed it in January 1971.",
+          "source": "s20"
+        },
+        {
+          "year": "2001",
+          "title": "The September 11 attacks",
+          "text": "On September 11, 2001, 19 hijackers crashed four airliners into the World Trade Center, the Pentagon and a field in Pennsylvania. More than 2,600 people died at the World Trade Center, 125 at the Pentagon and 256 on the planes.",
+          "source": "s22",
+          "event": "september-11-attacks"
         }
       ],
       "sources": [
@@ -58,6 +186,186 @@
           "url": "https://www.worldhistory.org/American_Revolution/",
           "checked": "2026-12-17",
           "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "The Constitution of the United States",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/constitution",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Louisiana Purchase Treaty (1803)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/louisiana-purchase-treaty",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "President Andrew Jackson's Message to Congress 'On Indian Removal' (1830)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/jacksons-message-to-congress-on-indian-removal",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Treaty of Guadalupe Hidalgo (1848)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s7",
+          "tier": 1,
+          "title": "Telegram Announcing the Surrender of Fort Sumter (1861)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/telegram-announcing-the-surrender-of-fort-sumter",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "13th Amendment to the U.S. Constitution: Abolition of Slavery (1865)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/13th-amendment",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s9",
+          "tier": 1,
+          "title": "14th Amendment to the U.S. Constitution: Civil Rights (1868)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/14th-amendment",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "Plessy v. Ferguson (1896)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/plessy-v-ferguson",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s11",
+          "tier": 1,
+          "title": "Joint Resolution to Provide for Annexing the Hawaiian Islands (1898)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/joint-resolution-for-annexing-the-hawaiian-islands",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s12",
+          "tier": 1,
+          "title": "President Woodrow Wilson's Address to Congress Leading to a Declaration of War Against Germany (1917)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/address-to-congress-declaration-of-war-against-germany",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s13",
+          "tier": 1,
+          "title": "19th Amendment to the U.S. Constitution: Women's Right to Vote (1920)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/19th-amendment",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s14",
+          "tier": 1,
+          "title": "Social Security Act (1935)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/social-security-act",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s15",
+          "tier": 1,
+          "title": "Joint Address to Congress Leading to a Declaration of War Against Japan (1941)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/joint-address-to-congress-declaration-of-war-against-japan",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s16",
+          "tier": 1,
+          "title": "Surrender of Japan (1945)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/surrender-of-japan",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s17",
+          "tier": 1,
+          "title": "Truman Doctrine (1947)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/truman-doctrine",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s18",
+          "tier": 1,
+          "title": "Brown v. Board of Education (1954)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/brown-v-board-of-education",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s19",
+          "tier": 1,
+          "title": "Civil Rights Act (1964)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/civil-rights-act",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s20",
+          "tier": 1,
+          "title": "Tonkin Gulf Resolution (1964)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s21",
+          "tier": 1,
+          "title": "Voting Rights Act (1965)",
+          "publisher": "National Archives (NARA), Milestone Documents",
+          "url": "https://www.archives.gov/milestone-documents/voting-rights-act",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s22",
+          "tier": 1,
+          "title": "The 9/11 Commission Report: Executive Summary",
+          "publisher": "National Commission on Terrorist Attacks Upon the United States",
+          "url": "https://9-11commission.gov/report/911Report_Exec.htm",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
         }
       ]
     },
@@ -244,6 +552,3483 @@
           "url": "https://www.britannica.com/topic/Qing-dynasty",
           "checked": "",
           "link_status": "not yet opened"
+        }
+      ]
+    }
+  },
+  "us_states": {
+    "Alabama": {
+      "summary": "From Mississippian chiefdoms and French Mobile to cotton, secession, and the center of the civil rights movement.",
+      "turning_points": [
+        {
+          "year": "1540",
+          "title": "The Battle of Mabila",
+          "text": "Hernando de Soto's Spanish forces attacked a walled town of Chief Tascaluza, killing an estimated 2,500 to 3,000 people. Diseases the Spanish brought later killed perhaps three-fourths of the region's Native peoples.",
+          "source": "s1"
+        },
+        {
+          "year": "1702 to 1720",
+          "title": "French Mobile",
+          "text": "French explorers reached Mobile in 1702. It was the capital of French Louisiana from 1711 to 1720 and the first permanent white settlement in Alabama.",
+          "source": "s1"
+        },
+        {
+          "year": "1814",
+          "title": "The Treaty of Fort Jackson",
+          "text": "After the Creek defeat at Horseshoe Bend in the Creek War, the Creek Nation gave up claims to 14 million acres in the treaty of August 1814.",
+          "source": "s1"
+        },
+        {
+          "year": "1819 to 1837",
+          "title": "Statehood and Indian removal",
+          "text": "Alabama was split from the Mississippi Territory and admitted on December 14, 1819. By 1837 the Creeks, Choctaws, Chickasaws and Cherokees had lost virtually all their Alabama land, and most were moved to Oklahoma.",
+          "source": "s1",
+          "event": "trail-of-tears"
+        },
+        {
+          "year": "1820 to 1860",
+          "title": "Cotton and slavery",
+          "text": "The enslaved share of Alabama's population rose from 33 percent in 1820 to 45 percent in 1860, and by 1849 Alabama led all states in cotton production.",
+          "source": "s1",
+          "event": "slavery-united-states"
+        },
+        {
+          "year": "1861",
+          "title": "Secession",
+          "text": "A state convention voted 61 to 39 in January 1861 to leave the Union, and Montgomery became the first capital of the Confederacy.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1901",
+          "title": "A constitution to disfranchise",
+          "text": "The 1901 constitutional convention stripped the vote from nearly all Black voters and many poor whites.",
+          "source": "s1",
+          "event": "jim-crow-segregation"
+        },
+        {
+          "year": "1955 to 1965",
+          "title": "The civil rights movement",
+          "text": "The Montgomery Bus Boycott began in 1955. The violence of officials such as Birmingham's Eugene \"Bull\" Connor and Selma's Sheriff Jim Clark helped push Congress to pass federal civil rights laws, including the Voting Rights Act of 1965.",
+          "source": "s1",
+          "event": "montgomery-bus-boycott"
+        },
+        {
+          "year": "1960s",
+          "title": "Huntsville and the space program",
+          "text": "Huntsville became home to NASA's George C. Marshall Space Flight Center and grew as an engineering center.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "State of Alabama",
+          "publisher": "Encyclopedia of Alabama (Alabama Humanities Alliance and Auburn University)",
+          "url": "https://encyclopediaofalabama.org/article/state-of-alabama/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Alaska": {
+      "summary": "From the first peoples of the Bering Land Bridge to Russian America, the 1867 purchase, oil and Native land claims.",
+      "turning_points": [
+        {
+          "year": "About 15,000 years ago",
+          "title": "The first peoples",
+          "text": "The first people reached Alaska around 15,000 years ago across the Bering Land Bridge.",
+          "source": "s1"
+        },
+        {
+          "year": "1741 to 1784",
+          "title": "Russian America",
+          "text": "A Russian expedition led by Vitus Bering landed near Kayak Island in 1741, and the first Russian settlement was founded at Three Saints Bay on Kodiak Island in 1784.",
+          "source": "s1"
+        },
+        {
+          "year": "1867",
+          "title": "The Alaska Purchase",
+          "text": "The United States bought Alaska from Russia for $7.2 million, roughly two cents an acre.",
+          "source": "s1"
+        },
+        {
+          "year": "1897 to 1900",
+          "title": "Gold rushes",
+          "text": "After gold finds near Sitka in 1872, more than 100,000 prospectors tried to reach the Klondike between 1897 and 1900.",
+          "source": "s1"
+        },
+        {
+          "year": "1942",
+          "title": "War in the Aleutians",
+          "text": "Japan invaded the Aleutian islands of Attu and Kiska in 1942; U.S. forces took about a year to retake them.",
+          "source": "s1"
+        },
+        {
+          "year": "1959 to 1964",
+          "title": "Statehood and the Great Earthquake",
+          "text": "President Eisenhower made Alaska the 49th state on January 3, 1959. In 1964 a magnitude 9.2 earthquake struck southern Alaska, killing about 130 people, mostly in tsunamis.",
+          "source": "s1"
+        },
+        {
+          "year": "1968 to 1980",
+          "title": "Oil and Native land claims",
+          "text": "Oil was found at Prudhoe Bay in 1968. The Alaska Native Claims Settlement Act of 1971 gave Alaska Natives land and money through Native corporations, and a 1980 law set aside over 100 million acres of public land.",
+          "source": "s1"
+        },
+        {
+          "year": "1989",
+          "title": "The Exxon Valdez spill",
+          "text": "The tanker Exxon Valdez hit a reef in Prince William Sound and spilled 11 million gallons of crude oil along 1,500 miles of coast.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Alaska's History",
+          "publisher": "National Park Service (Alaska Public Lands Information Center)",
+          "url": "https://www.nps.gov/anch/learn/historyculture/alaska-s-history.htm",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Arizona": {
+      "summary": "From ancient desert farmers and Spanish missions to the Gadsden Purchase, the Apache wars, copper, water and rapid postwar growth.",
+      "turning_points": [
+        {
+          "year": "Before 1500",
+          "title": "Ancient peoples",
+          "text": "Peoples such as the Ancestral Puebloans (Anasazi) and the Hohokam lived in Arizona long before Europeans arrived.",
+          "source": "s1"
+        },
+        {
+          "year": "1692",
+          "title": "Spanish missions",
+          "text": "Father Eusebio Francisco Kino founded missions in the region, including San Xavier del Bac.",
+          "source": "s1"
+        },
+        {
+          "year": "1848 to 1853",
+          "title": "From Mexico to the United States",
+          "text": "After the Mexican-American War, Mexico ceded the land north of the Gila River in 1848. In the 1853 Gadsden Purchase, Mexico sold a southern strip for $10 million, largely for a railroad route.",
+          "source": "s1"
+        },
+        {
+          "year": "1863",
+          "title": "Arizona Territory",
+          "text": "Congress made Arizona a separate territory, with Prescott as its first capital; Phoenix became the permanent capital in 1889.",
+          "source": "s1"
+        },
+        {
+          "year": "1870s to 1880s",
+          "title": "Mining and copper",
+          "text": "Mining grew quickly in the 1870s, and copper was discovered near Bisbee in the 1880s.",
+          "source": "s1"
+        },
+        {
+          "year": "1886",
+          "title": "The end of the Apache wars",
+          "text": "Apache resistance ended when the last raiding party, led by Geronimo, surrendered to federal forces.",
+          "source": "s1"
+        },
+        {
+          "year": "1910 to 1912",
+          "title": "Statehood",
+          "text": "Congress passed enabling legislation in 1910. A dispute over the proposed constitution's recall of judges delayed admission until February 14, 1912.",
+          "source": "s1"
+        },
+        {
+          "year": "1940 to 1963",
+          "title": "War and growth",
+          "text": "Federal spending and new air bases during World War II revived the economy. Arizona's population nearly tripled between 1940 and 1960, and a 1963 Supreme Court decision secured its share of Colorado River water.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Arizona",
+          "publisher": "EBSCO Research Starters (Charles F. Bahmueller, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-arizona",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Arkansas": {
+      "summary": "From territory and Indian removal to Civil War battles, the Elaine massacre and the Little Rock school crisis.",
+      "turning_points": [
+        {
+          "year": "1803 to 1819",
+          "title": "Purchase and territory",
+          "text": "Present-day Arkansas became part of the United States through the Louisiana Purchase. President Monroe signed the act creating Arkansas Territory on March 2, 1819.",
+          "source": "s1"
+        },
+        {
+          "year": "1817 to 1828",
+          "title": "Removal of Native nations",
+          "text": "The Cherokee were given northwest Arkansas land in 1817 and pushed farther west in 1828; the Quapaw ceded their remaining land in 1824.",
+          "source": "s1"
+        },
+        {
+          "year": "1836",
+          "title": "Statehood",
+          "text": "Arkansas became the 25th state on June 15, 1836.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1865",
+          "title": "Confederacy and Civil War",
+          "text": "Arkansas joined the Confederacy on May 20, 1861. Union victories at Pea Ridge and Prairie Grove in 1862 were followed by federal occupation of most of the state in 1863.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1919",
+          "title": "The Elaine massacre",
+          "text": "Racial violence erupted at Elaine in Phillips County in October 1919; the state timeline counts 30 to 100 deaths.",
+          "source": "s2"
+        },
+        {
+          "year": "1942",
+          "title": "Japanese American camps",
+          "text": "Camps for Japanese Americans were set up near Jerome and Rohwer.",
+          "source": "s2",
+          "event": "japanese-american-incarceration"
+        },
+        {
+          "year": "1957",
+          "title": "Little Rock Central High",
+          "text": "The desegregation of Little Rock's Central High School by nine Black students drew international attention to the civil rights movement.",
+          "source": "s2"
+        },
+        {
+          "year": "1992",
+          "title": "A president from Arkansas",
+          "text": "Governor Bill Clinton was elected the 42nd president of the United States.",
+          "source": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Arkansas History Timeline: 1800s",
+          "publisher": "Arkansas Secretary of State",
+          "url": "https://www.sos.arkansas.gov/education/arkansas-history/arkansas-history-timeline/1800s",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Arkansas History Timeline: 1900 to 2000s",
+          "publisher": "Arkansas Secretary of State",
+          "url": "https://www.sos.arkansas.gov/education/arkansas-history/arkansas-history-timeline/1900-2000s/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "California": {
+      "summary": "From Native nations and Spanish missions to the gold rush, statehood, railroads, oil, aerospace and Silicon Valley.",
+      "turning_points": [
+        {
+          "year": "1542",
+          "title": "First European contact",
+          "text": "Juan Rodriguez Cabrillo reached San Diego Bay, the first European contact with California.",
+          "source": "s1"
+        },
+        {
+          "year": "1769 to 1830s",
+          "title": "The missions",
+          "text": "Father Junipero Serra founded the first mission at San Diego in 1769, and twenty more followed. The missions' secularization under Mexico from the early 1830s was a disaster for Native communities, whose numbers fell to about 15,000 by 1900.",
+          "source": "s1"
+        },
+        {
+          "year": "1821 to 1848",
+          "title": "Mexican California and U.S. conquest",
+          "text": "California became a Mexican province in 1821. The Bear Flag Revolt and the war with Mexico came in 1846, Mexico surrendered California in 1847, and it became U.S. territory in 1848.",
+          "source": "s1"
+        },
+        {
+          "year": "1846 to 1873",
+          "title": "Genocide of California Indians",
+          "text": "After the U.S. takeover and the gold rush, vigilantes, state militias and U.S. Army units killed California Indians in hundreds of massacres; historian Benjamin Madley documented 9,492 to 16,094 direct killings.",
+          "source": "s2",
+          "event": "california-genocide"
+        },
+        {
+          "year": "1848 to 1850",
+          "title": "Gold and statehood",
+          "text": "Gold was found near Sacramento in early 1848, shortly before the peace treaty with Mexico was signed. California entered the Union as a state in 1850.",
+          "source": "s1"
+        },
+        {
+          "year": "1869",
+          "title": "The transcontinental railroad",
+          "text": "The first transcontinental railroad was completed, linking Sacramento with the East. Discriminatory laws later targeted the Chinese workers who had helped build the railroads.",
+          "source": "s1",
+          "event": "chinese-exclusion-act"
+        },
+        {
+          "year": "Late 1900s",
+          "title": "Silicon Valley",
+          "text": "Silicon Valley grew into the largest concentration of high-paying technology companies in the country.",
+          "source": "s1"
+        },
+        {
+          "year": "1930s",
+          "title": "Depression migrants",
+          "text": "During the Great Depression, the state tried to keep out farmers fleeing the drought-stricken Midwest.",
+          "source": "s1"
+        },
+        {
+          "year": "1940s to 1960s",
+          "title": "Industry and growth",
+          "text": "Aircraft, petrochemicals and entertainment drew new residents, and by the early 1960s California had become the most populous state.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of California",
+          "publisher": "EBSCO Research Starters (R. Kent Rasmussen, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-california",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "tier": 2,
+          "title": "Benjamin Madley presents on the genocide of California Indians from 1846 to 1873 (lecture summary)",
+          "publisher": "USC Dornsife Center for Advanced Genocide Research",
+          "url": "https://dornsife.usc.edu/cagr/2016/10/31/benjamin-madley-lecture-summary/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17",
+          "id": "s2"
+        }
+      ]
+    },
+    "Colorado": {
+      "summary": "From the cliff dwellers of Mesa Verde to the gold rush, Ute removal, mining wars, national parks and oil.",
+      "turning_points": [
+        {
+          "year": "About 800 to 1300",
+          "title": "The cliff dwellers",
+          "text": "Ancestral Pueblo people built cliff dwellings by about 800, flourished from 1000 and left around 1300. Mesa Verde National Park was created in 1906 to preserve them.",
+          "source": "s1"
+        },
+        {
+          "year": "1803 to 1848",
+          "title": "Becoming U.S. territory",
+          "text": "Parts of Colorado came to the United States in the Louisiana Purchase of 1803, and more was ceded by Mexico in 1848.",
+          "source": "s1"
+        },
+        {
+          "year": "1858 to 1861",
+          "title": "Gold rush and territory",
+          "text": "Gold was found at Cherry Creek near Denver in 1858 and at Central City in 1859, drawing thousands of miners. Colorado Territory was organized in 1861 and sided with the Union.",
+          "source": "s1"
+        },
+        {
+          "year": "1864",
+          "title": "The Sand Creek Massacre",
+          "text": "On November 29, 1864, about 700 soldiers under Col. John Chivington attacked Black Kettle's camp of Cheyenne and Arapaho people on Big Sandy Creek, who believed they were at peace. At least 150 people were killed, most of them women, children and elderly people.",
+          "source": "s2",
+          "event": "sand-creek-massacre"
+        },
+        {
+          "year": "1876",
+          "title": "Statehood",
+          "text": "Colorado was admitted to the Union on August 1, 1876, the 38th state.",
+          "source": "s3"
+        },
+        {
+          "year": "1879",
+          "title": "Ute removal",
+          "text": "After the Meeker massacre and the last battle with the Utes in 1879, the Utes were forcibly removed to eastern Utah.",
+          "source": "s1"
+        },
+        {
+          "year": "1893 to 1914",
+          "title": "Silver crash and mine wars",
+          "text": "A depression hit in 1893 when the federal government ended silver purchases. Miners' strikes in 1893 and 1894, 1903 and 1904, and the coal strike of 1913 and 1914 were all put down by military force.",
+          "source": "s1",
+          "event": "ludlow-massacre"
+        },
+        {
+          "year": "1915",
+          "title": "National parks and tourism",
+          "text": "Rocky Mountain National Park was created in 1915, and tourism grew quickly after World War I.",
+          "source": "s1"
+        },
+        {
+          "year": "1940s",
+          "title": "War and oil",
+          "text": "Demand for oil and minerals in World War II lifted Colorado out of the Depression, and federal installations opened around Denver. Oil output rose from 1.7 million barrels in 1940 to 23 million in 1950.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Colorado",
+          "publisher": "EBSCO Research Starters (Charles F. Bahmueller, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-colorado",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "tier": 2,
+          "title": "The Sand Creek Massacre (Prologue Magazine, Summer 2001)",
+          "publisher": "U.S. National Archives",
+          "url": "https://www.archives.gov/publications/prologue/2001/summer/sand-creek-massacre-1",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17",
+          "id": "s2"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Connecticut": {
+      "summary": "From Dutch traders and the Pequot War to the Fundamental Orders, the Amistad case and factory towns.",
+      "turning_points": [
+        {
+          "year": "1614 to 1633",
+          "title": "Dutch and English arrivals",
+          "text": "Dutch explorer Adriaen Block sailed the Connecticut River in 1614. In 1633 the Dutch built a trading post near Hartford and English settlers founded Windsor.",
+          "source": "s1"
+        },
+        {
+          "year": "1637",
+          "title": "The Pequot War",
+          "text": "Conflict over land between settlers and the Pequots became the Pequot War, which left 600 Native people dead.",
+          "source": "s1",
+          "event": "pequot-war-mystic-massacre"
+        },
+        {
+          "year": "1639",
+          "title": "The Fundamental Orders",
+          "text": "Wethersfield, Windsor and Hartford formed the Colony of Connecticut under Thomas Hooker's Fundamental Orders. A royal charter of 1662 confirmed self-rule.",
+          "source": "s1"
+        },
+        {
+          "year": "1775 to 1783",
+          "title": "The Revolution",
+          "text": "Connecticut sent about 30,000 soldiers, more per person than any other colony, and supplied the army so heavily it was called the Provisions State.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1784 to 1848",
+          "title": "Gradual end of slavery",
+          "text": "A 1784 law freed children born to enslaved parents at age 25. In 1839 and 1840 the Amistad case ended with the Supreme Court ruling the captive Africans were born free. Connecticut abolished slavery in 1848.",
+          "source": "s1",
+          "event": "slavery-united-states"
+        },
+        {
+          "year": "1788",
+          "title": "Ratifying the Constitution",
+          "text": "Connecticut ratified the U.S. Constitution on January 9, 1788, the 5th of the original thirteen states to do so.",
+          "source": "s2"
+        },
+        {
+          "year": "1800s",
+          "title": "Mills and factories",
+          "text": "Cotton, wool and paper mills and Samuel Colt's arms factories grew the economy.",
+          "source": "s1"
+        },
+        {
+          "year": "1930s",
+          "title": "The Great Depression",
+          "text": "The Depression left 22 percent of Connecticut workers unemployed.",
+          "source": "s1"
+        },
+        {
+          "year": "1974",
+          "title": "First woman governor",
+          "text": "Ella T. Grasso became the first woman elected governor of a U.S. state in her own right.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Connecticut",
+          "publisher": "EBSCO Research Starters (Lauren M. Mitchell, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-connecticut",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Delaware": {
+      "summary": "From Lenape homelands and New Sweden to the first state to ratify the Constitution, DuPont and a divided border state.",
+      "turning_points": [
+        {
+          "year": "Before 1600",
+          "title": "Native peoples",
+          "text": "Lenni-Lenape, Nanticoke and other peoples lived in the area; graves at Island Field are close to 1,000 years old.",
+          "source": "s1"
+        },
+        {
+          "year": "1631 to 1664",
+          "title": "Dutch, Swedes and English",
+          "text": "The Dutch made the first European settlement near Lewes in 1631, Swedes founded Fort Christina near Wilmington in 1638, the Dutch took it in 1655, and the English seized the region in 1664.",
+          "source": "s1"
+        },
+        {
+          "year": "1682 to 1704",
+          "title": "William Penn",
+          "text": "The Duke of York gave Delaware to William Penn in 1682. In 1704 Penn let Delaware form its own assembly.",
+          "source": "s1"
+        },
+        {
+          "year": "1777 to 1778",
+          "title": "The Revolution",
+          "text": "British forces invaded, fought at Brandywine and held Wilmington until June 1778.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1787",
+          "title": "Ratifying the Constitution",
+          "text": "Delaware ratified the U.S. Constitution on December 7, 1787, the 1st of the original thirteen states to do so.",
+          "source": "s2"
+        },
+        {
+          "year": "1790 to 1865",
+          "title": "A slave state in the Union",
+          "text": "The number of enslaved people fell from about 9,000 in 1790 to about 2,000 in 1860, but abolition bills failed. Most Delawareans who fought in the Civil War fought for the Union.",
+          "source": "s1",
+          "event": "slavery-united-states"
+        },
+        {
+          "year": "1802",
+          "title": "DuPont",
+          "text": "Eleuthere Irenee du Pont built a gunpowder mill on the Brandywine River, the start of what became a major chemical company.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Delaware",
+          "publisher": "EBSCO Research Starters (R. Baird Shuman, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-delaware",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Florida": {
+      "summary": "From Spanish St. Augustine and the Seminole wars to citrus, railroads, the space program and Cuban migration.",
+      "turning_points": [
+        {
+          "year": "1513 to 1566",
+          "title": "Spanish Florida",
+          "text": "Juan Ponce de Leon claimed the land for Spain in 1513. St. Augustine, founded in 1566, is the oldest permanent European settlement in what is now the United States.",
+          "source": "s1"
+        },
+        {
+          "year": "1763 to 1819",
+          "title": "Changing flags",
+          "text": "Spain ceded Florida to Britain in 1763, regained it in 1783, and ceded it to the United States in 1819.",
+          "source": "s1"
+        },
+        {
+          "year": "1835 to 1842",
+          "title": "The Seminole War",
+          "text": "After the Seminole War of 1835 to 1842, most Seminoles were forcibly removed west.",
+          "source": "s1"
+        },
+        {
+          "year": "1845",
+          "title": "Statehood",
+          "text": "Florida was admitted to the Union on March 3, 1845, the 27th state.",
+          "source": "s3"
+        },
+        {
+          "year": "1861 to 1868",
+          "title": "Secession and Reconstruction",
+          "text": "Florida seceded in 1861 and was readmitted in 1868. Citrus replaced cotton as the main cash crop.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1884 to 1929",
+          "title": "Railroads, boom and bust",
+          "text": "Railroads completed in 1884 and 1896 linked Florida to Northern markets and tourists. Hurricanes in 1926 and 1928 and then the Great Depression wrecked the economy.",
+          "source": "s1"
+        },
+        {
+          "year": "1923",
+          "title": "The Rosewood Massacre",
+          "text": "In January 1923 white mobs killed Black residents of Rosewood and burned nearly every building in the town. In 1994 the legislature approved compensation for survivors.",
+          "source": "s2",
+          "event": "rosewood-massacre"
+        },
+        {
+          "year": "1958 to 1969",
+          "title": "The space program",
+          "text": "Cape Canaveral became the home of the U.S. space program.",
+          "source": "s1"
+        },
+        {
+          "year": "1959",
+          "title": "Cuban migration",
+          "text": "The Cuban Revolution brought a large emigration to south Florida.",
+          "source": "s1"
+        },
+        {
+          "year": "1971 to 1992",
+          "title": "Tourism and storms",
+          "text": "Walt Disney World opened near Orlando in 1971. Hurricane Andrew in 1992 caused more than $20 billion in damage.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Florida",
+          "publisher": "EBSCO Research Starters (Michael Witkoski, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-florida",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "tier": 2,
+          "title": "How History Forgot Rosewood, a Black Town Razed by a White Mob (2023)",
+          "publisher": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/history/how-history-forgot-rosewood-a-black-town-razed-by-a-white-mob-180981385/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18",
+          "id": "s2"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Georgia": {
+      "summary": "From Guale and Oglethorpe's Savannah to cotton, Cherokee removal, Sherman's march and the rise of Atlanta.",
+      "turning_points": [
+        {
+          "year": "1566",
+          "title": "First lasting European contact",
+          "text": "Chief Guale met the Spanish soldier Pedro Menendez de Aviles, and the coast was known as Guale for a time.",
+          "source": "s1"
+        },
+        {
+          "year": "1732 to 1754",
+          "title": "The colony",
+          "text": "King George II chartered Georgia in 1732 as a buffer against Spanish Florida. James Oglethorpe laid out Savannah in 1733 after a land deal with the Yamacraw chief Tomochichi. Slavery was banned in 1735 but legalized in 1749, and Georgia became a royal colony in 1754.",
+          "source": "s1"
+        },
+        {
+          "year": "1788",
+          "title": "Ratifying the Constitution",
+          "text": "Georgia ratified the U.S. Constitution on January 2, 1788, the 4th of the original thirteen states to do so.",
+          "source": "s2"
+        },
+        {
+          "year": "1793",
+          "title": "The cotton gin",
+          "text": "Eli Whitney invented the cotton gin near Savannah, setting off a cotton boom across the South.",
+          "source": "s1",
+          "event": "slavery-united-states"
+        },
+        {
+          "year": "1832 to 1838",
+          "title": "Cherokee removal",
+          "text": "Georgia ordered the removal of Native Americans in 1832; six years later the Cherokee were forced west on the Trail of Tears.",
+          "source": "s1",
+          "event": "trail-of-tears"
+        },
+        {
+          "year": "1861 to 1870",
+          "title": "Secession, war and readmission",
+          "text": "Georgia seceded in 1861. In 1864 General Sherman burned Atlanta and marched to the sea, taking Savannah in December. Georgia was readmitted in 1870 after ratifying the 15th Amendment.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1880s",
+          "title": "The New South",
+          "text": "Atlanta Constitution owner Henry Grady promoted the \"New South,\" and in 1886 John Pemberton invented Coca-Cola.",
+          "source": "s1"
+        },
+        {
+          "year": "1972",
+          "title": "Atlanta's first Black mayor",
+          "text": "Maynard Jackson became mayor of Atlanta, the first African American to lead a large Southern city.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Georgia",
+          "publisher": "EBSCO Research Starters (Michael Witkoski, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-georgia",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Hawaii": {
+      "summary": "From voyaging settlers and the Kingdom of Hawaii to the 1893 overthrow, annexation, Pearl Harbor and statehood.",
+      "turning_points": [
+        {
+          "year": "About the 700s",
+          "title": "First settlers",
+          "text": "Voyagers in double-hulled canoes settled the islands, bringing plants and animals; voyages between Tahiti and Hawaii are said to have continued from 1100 to 1400.",
+          "source": "s1"
+        },
+        {
+          "year": "1778 to 1779",
+          "title": "Captain Cook",
+          "text": "James Cook was probably the first European to reach the islands, in January 1778. He was killed on the Big Island in February 1779. Within a century, diseases brought by visitors cut the Native population from over 225,000 to about 50,000.",
+          "source": "s1"
+        },
+        {
+          "year": "1810 to 1820",
+          "title": "The Kingdom of Hawaii",
+          "text": "Kamehameha I united the islands as the Kingdom of Hawaii by 1810. The kapu system gave way under Kamehameha II from 1819, and New England missionaries arrived in 1820.",
+          "source": "s1"
+        },
+        {
+          "year": "1893 to 1900",
+          "title": "Overthrow and annexation",
+          "text": "Queen Liliuokalani was deposed in 1893 and a republic led by Sanford B. Dole was created. The United States annexed Hawaii in 1898, and it became a territory in 1900.",
+          "source": "s1",
+          "event": "overthrow-of-hawaii"
+        },
+        {
+          "year": "1941",
+          "title": "Pearl Harbor",
+          "text": "The Japanese bombing of Pearl Harbor on December 7, 1941 showed Hawaii's strategic importance.",
+          "source": "s1"
+        },
+        {
+          "year": "1946 to 1958",
+          "title": "Plantation strikes",
+          "text": "Plantation strikes in 1946, 1948 and 1958 paralyzed shipping.",
+          "source": "s1"
+        },
+        {
+          "year": "1959",
+          "title": "Statehood",
+          "text": "Hawaii was admitted to the Union on August 21, 1959, the 50th state.",
+          "source": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Hawaii",
+          "publisher": "EBSCO Research Starters (R. Baird Shuman, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-hawaii",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Idaho": {
+      "summary": "From Shoshone, Nez Perce and Bannock homelands to mining booms, the Nez Perce War, labor violence and irrigation.",
+      "turning_points": [
+        {
+          "year": "1805",
+          "title": "Lewis and Clark",
+          "text": "Indigenous peoples had lived in Idaho for about 14,000 years when the Lewis and Clark expedition crossed Lemhi Pass in 1805.",
+          "source": "s1"
+        },
+        {
+          "year": "1840s to 1863",
+          "title": "Trails, gold and territory",
+          "text": "Oregon Trail wagon trains crossed Idaho from the 1840s. Mormon settlers founded Franklin, the first town, in 1860, mining strikes followed, and Idaho Territory was created in 1863 with Lewiston as its capital.",
+          "source": "s1"
+        },
+        {
+          "year": "1877 to 1878",
+          "title": "The Nez Perce and Bannock wars",
+          "text": "The Nez Perce fought the U.S. Army at White Bird Canyon in 1877 and surrendered in Montana that October. In 1878 the Bannock rose up when food on their reservation ran short, and federal troops defeated them.",
+          "source": "s1"
+        },
+        {
+          "year": "1884 to 1905",
+          "title": "Silver and mine wars",
+          "text": "A silver strike in the Coeur d'Alene district in 1884 became the nation's largest. Mining violence broke out in 1892 and 1899, and former governor Frank Steunenberg was killed by a bomb in 1905.",
+          "source": "s1"
+        },
+        {
+          "year": "1890",
+          "title": "Statehood",
+          "text": "Idaho was admitted to the Union on July 3, 1890, the 43rd state.",
+          "source": "s2"
+        },
+        {
+          "year": "1906",
+          "title": "Irrigation",
+          "text": "A dam on the Snake River opened more than 100,000 acres to farming.",
+          "source": "s1"
+        },
+        {
+          "year": "1940s",
+          "title": "World War II",
+          "text": "Federal war spending brought prosperity back. People of Japanese ancestry removed from Oregon and Washington worked on Idaho farms.",
+          "source": "s1",
+          "event": "japanese-american-incarceration"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Idaho",
+          "publisher": "EBSCO Research Starters (Charles F. Bahmueller, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-idaho",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Illinois": {
+      "summary": "From Cahokia's great mounds to French forts, the Black Hawk War, Chicago's rise and its industrial conflicts.",
+      "turning_points": [
+        {
+          "year": "By 1300",
+          "title": "Cahokia",
+          "text": "The Mississippian culture dominated central North America; its largest earthen mounds stand at Cahokia in southwestern Illinois.",
+          "source": "s1"
+        },
+        {
+          "year": "1673 to 1783",
+          "title": "French, British and American",
+          "text": "Jolliet and Marquette led the first European expedition in 1673, and the French built forts in the 1680s. The area became British after the French and Indian War. George Rogers Clark took Kaskaskia and Cahokia for the Americans in 1778.",
+          "source": "s1"
+        },
+        {
+          "year": "1812",
+          "title": "Fort Dearborn",
+          "text": "Potawatomi forces killed 52 Americans and destroyed Fort Dearborn, on the site of modern Chicago.",
+          "source": "s1",
+          "event": "war-of-1812"
+        },
+        {
+          "year": "1818",
+          "title": "Statehood",
+          "text": "Illinois was admitted to the Union on December 3, 1818, the 21st state.",
+          "source": "s2"
+        },
+        {
+          "year": "1824 to 1848",
+          "title": "Rejecting slavery",
+          "text": "Voters rejected a convention to legalize slavery in 1824, and the 1848 state constitution abolished it.",
+          "source": "s1"
+        },
+        {
+          "year": "1832",
+          "title": "The Black Hawk War",
+          "text": "Most of Black Hawk's followers were killed, and by 1837 nearly all Native Americans had left the area.",
+          "source": "s1"
+        },
+        {
+          "year": "1837 to 1871",
+          "title": "The rise of Chicago",
+          "text": "Chicago was incorporated in 1837 with 4,200 residents. The Illinois and Michigan Canal opened in 1848, and by 1856 Chicago was the nation's most important railroad center. The Great Chicago Fire of October 1871 killed more than 200 people and left 90,000 homeless.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1865",
+          "title": "The Civil War",
+          "text": "About 250,000 Illinois residents fought for the Union.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1886",
+          "title": "Haymarket",
+          "text": "The Haymarket affair in Chicago left numerous people dead.",
+          "source": "s1",
+          "event": "haymarket-affair"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Illinois",
+          "publisher": "EBSCO Research Starters (Rose Secrest, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-illinois",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Indiana": {
+      "summary": "From French forts on the Wabash to Fallen Timbers and Tippecanoe, statehood, and the steel city of Gary.",
+      "turning_points": [
+        {
+          "year": "1679 to 1732",
+          "title": "French forts",
+          "text": "La Salle reached the region in 1679. The French built Fort Miami, Fort Ouiatanon and Fort Vincennes between 1704 and 1732 to guard the Wabash River route.",
+          "source": "s1"
+        },
+        {
+          "year": "1763 to 1783",
+          "title": "British, then American",
+          "text": "Britain took control after the French and Indian War in 1763. George Rogers Clark captured Vincennes in 1779, and the 1783 peace made the region part of the United States.",
+          "source": "s1"
+        },
+        {
+          "year": "1794 to 1811",
+          "title": "Wars for the Northwest",
+          "text": "The Battle of Fallen Timbers in 1794 and Little Turtle's cession of Miami land in the 1795 Treaty of Greenville were followed by the Battle of Tippecanoe on November 7, 1811.",
+          "source": "s1"
+        },
+        {
+          "year": "1816 to 1825",
+          "title": "Statehood and Indianapolis",
+          "text": "Indiana became a state in 1816 with Corydon as its capital. Indianapolis, founded in 1821, became the capital in 1825.",
+          "source": "s1"
+        },
+        {
+          "year": "1851",
+          "title": "The state constitution",
+          "text": "Indiana adopted the constitution it still uses today.",
+          "source": "s1"
+        },
+        {
+          "year": "1906",
+          "title": "Gary and steel",
+          "text": "Gary was founded near Chicago, and steel became a major industry.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Indiana",
+          "publisher": "EBSCO Research Starters (Rose Secrest, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-indiana",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Iowa": {
+      "summary": "From the Louisiana Purchase and the Black Hawk War to the removal of the Sauk, Meskwaki and Sioux, and the farm economy.",
+      "turning_points": [
+        {
+          "year": "1673 to 1803",
+          "title": "French claim, U.S. purchase",
+          "text": "Marquette and Jolliet saw Iowa from the Mississippi in 1673, France claimed the Mississippi lands in 1682, and the United States bought them in the 1803 Louisiana Purchase.",
+          "source": "s1"
+        },
+        {
+          "year": "1832 to 1851",
+          "title": "Land taken from Native nations",
+          "text": "After the Black Hawk War, a treaty of September 21, 1832 forced the Meskwaki and Sauk to give up land along the Mississippi; in 1842 they agreed to leave Iowa by 1845, and the Sioux were forced to give up all their Iowa land in 1851. In 1856 some Meskwaki bought back about 3,200 acres in Tama County.",
+          "source": "s1"
+        },
+        {
+          "year": "1838 to 1846",
+          "title": "Territory and statehood",
+          "text": "Iowa Territory was created in 1838, with land sold to settlers at $1.25 an acre. Iowa became the 29th state in 1846 with 96,088 people.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1865",
+          "title": "The Civil War",
+          "text": "Iowa sent 70,000 soldiers; 13,001 died.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1926 to 1933",
+          "title": "Hybrid corn and the New Deal",
+          "text": "Henry A. Wallace co-founded Pioneer, the first commercial hybrid seed corn company, in 1926. The Agricultural Adjustment Act of 1933 brought New Deal farm policy.",
+          "source": "s1"
+        },
+        {
+          "year": "1980s",
+          "title": "The farm crisis",
+          "text": "Land prices crashed, many farmers lost their farms, and farming began shifting toward corporations.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Iowa",
+          "publisher": "EBSCO Research Starters (Rowena Wildin, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-iowa",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Kansas": {
+      "summary": "From forced Native resettlement to Bleeding Kansas, homesteads, railroads, prohibition and the Dust Bowl.",
+      "turning_points": [
+        {
+          "year": "1541 to 1806",
+          "title": "Explorers",
+          "text": "Coronado entered the area in 1541 seeking gold. The Louisiana Purchase of 1803 brought it under U.S. control, and Zebulon Pike crossed it in 1806.",
+          "source": "s1"
+        },
+        {
+          "year": "After 1830",
+          "title": "Removed nations resettled",
+          "text": "The federal government forcibly moved many eastern tribes into Kansas.",
+          "source": "s1"
+        },
+        {
+          "year": "1854 to 1863",
+          "title": "Bleeding Kansas",
+          "text": "The Kansas-Nebraska Act of 1854 let settlers decide whether Kansas would allow slavery. John Brown led the Pottawatomie Massacre in May 1856. In 1863 a proslavery force under William Quantrill attacked Lawrence and killed about 150 people.",
+          "source": "s1"
+        },
+        {
+          "year": "1861",
+          "title": "Statehood",
+          "text": "Kansas was admitted to the Union on January 29, 1861, the 34th state.",
+          "source": "s2"
+        },
+        {
+          "year": "1862",
+          "title": "Homesteads",
+          "text": "The Homestead Act let settlers claim 160 acres for a $10 fee and five years of residence, and Kansas grew quickly.",
+          "source": "s1"
+        },
+        {
+          "year": "1880 to 1899",
+          "title": "Prohibition",
+          "text": "Kansas adopted prohibition in 1880, and Carry Nation smashed saloons to enforce it.",
+          "source": "s1"
+        },
+        {
+          "year": "1930s",
+          "title": "Drought",
+          "text": "A multiyear drought devastated wheat farming until World War II revived the economy.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Kansas",
+          "publisher": "EBSCO Research Starters (R. Baird Shuman, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-kansas",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Kentucky": {
+      "summary": "From Adena mound builders and Boone's frontier to a divided border state, the Derby, coal country and the opioid crisis.",
+      "turning_points": [
+        {
+          "year": "About 450 BCE",
+          "title": "The Adena",
+          "text": "The Adena culture built burial mounds in northern Kentucky.",
+          "source": "s1"
+        },
+        {
+          "year": "1767 to 1782",
+          "title": "The frontier",
+          "text": "Daniel Boone explored the area from 1767. Harrodstown was founded in 1774 and Fort Boonesborough in 1775, and Virginia claimed the region as Kentucky County in 1776. The 1782 Battle of Blue Licks is called the last battle of the Revolution.",
+          "source": "s1"
+        },
+        {
+          "year": "1792",
+          "title": "Statehood",
+          "text": "Kentucky was admitted to the Union on June 1, 1792, the 15th state.",
+          "source": "s2"
+        },
+        {
+          "year": "1812 to 1850",
+          "title": "Henry Clay",
+          "text": "Kentucky backed the War of 1812, and Senator Henry Clay helped craft the Missouri Compromise and the Compromise of 1850.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1862",
+          "title": "Neutral, then Union",
+          "text": "Kentucky declared neutrality when the Civil War began, but both sides invaded. A Confederate advance was turned back in summer 1862 and the state stayed in Union hands.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1875",
+          "title": "The Kentucky Derby",
+          "text": "The first Kentucky Derby was run in Louisville.",
+          "source": "s1"
+        },
+        {
+          "year": "1929 to 1940",
+          "title": "The Great Depression",
+          "text": "By 1940 Kentucky ranked last among the states in income per person.",
+          "source": "s1"
+        },
+        {
+          "year": "1990s to today",
+          "title": "The opioid crisis",
+          "text": "The opioid crisis took hold from the 1990s; in 2022 Kentucky's overdose death rate was 53.2 per 100,000.",
+          "source": "s1",
+          "event": "purdue-pharma-oxycontin"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Kentucky",
+          "publisher": "EBSCO Research Starters (2022)",
+          "url": "https://ebsco.com/research-starters/history/history-kentucky",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Louisiana": {
+      "summary": "From mound-building societies and French New Orleans to the Purchase, Reconstruction, Huey Long and civil rights.",
+      "turning_points": [
+        {
+          "year": "About 1 to 1500",
+          "title": "Mound builders",
+          "text": "Farming societies of the Hopewell culture, then the Mississippian culture from about 800 to 1500, built mounds in the region.",
+          "source": "s1"
+        },
+        {
+          "year": "1682 to 1722",
+          "title": "French Louisiana",
+          "text": "La Salle claimed the Mississippi's lands for France and named them for Louis XIV. Bienville founded New Orleans in 1718, and it became the capital in 1722.",
+          "source": "s1"
+        },
+        {
+          "year": "1762 to 1803",
+          "title": "Spanish rule, Acadians and the Purchase",
+          "text": "France gave Louisiana to Spain in 1762, and exiled Acadians (Cajuns) arrived from 1763. Spain returned it to France in 1800, and Napoleon sold it to the United States in 1803.",
+          "source": "s1"
+        },
+        {
+          "year": "1812",
+          "title": "Statehood",
+          "text": "Louisiana was admitted to the Union on April 30, 1812, the 18th state.",
+          "source": "s3"
+        },
+        {
+          "year": "1861 to 1862",
+          "title": "Secession and occupation",
+          "text": "Louisiana left the Union in 1861. A year later the U.S. Navy captured New Orleans and then Baton Rouge.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1866 to 1877",
+          "title": "Reconstruction",
+          "text": "About a third of the state's government leaders were Black, and in 1872 P. B. S. Pinchback became the first Black governor in the United States.",
+          "source": "s1"
+        },
+        {
+          "year": "1873",
+          "title": "The Colfax Massacre",
+          "text": "On Easter Sunday, April 13, 1873, after a disputed election, a white force of 150 or more drove Black defenders into the Grant Parish courthouse at Colfax and set it on fire. At least sixty and perhaps as many as 150 Black men were killed.",
+          "source": "s2",
+          "event": "colfax-massacre"
+        },
+        {
+          "year": "1928 to 1935",
+          "title": "Huey Long",
+          "text": "Huey Long became governor in 1928 and a U.S. senator in 1932, and was assassinated in 1935.",
+          "source": "s1"
+        },
+        {
+          "year": "1960s",
+          "title": "Civil rights",
+          "text": "Legal segregation and voting restrictions continued until Louisiana became a focal point of the civil rights movement.",
+          "source": "s1",
+          "event": "jim-crow-segregation"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Louisiana",
+          "publisher": "EBSCO Research Starters (Carl L. Bankston, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-louisiana",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "tier": 2,
+          "title": "Colfax Massacre (64 Parishes encyclopedia)",
+          "publisher": "Louisiana Endowment for the Humanities",
+          "url": "https://64parishes.org/entry/colfax-massacre",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18",
+          "id": "s2"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Maine": {
+      "summary": "From Abenaki homelands and early colonies to the Revolution at sea, statehood as a free state, shipbuilding and a 1980 land settlement.",
+      "turning_points": [
+        {
+          "year": "1605 to 1608",
+          "title": "Early contact",
+          "text": "George Weymouth landed in 1605 and took five Abenaki men to England. The Popham Colony at the mouth of the Kennebec, founded in 1607, was abandoned in 1608.",
+          "source": "s1"
+        },
+        {
+          "year": "1658",
+          "title": "Part of Massachusetts",
+          "text": "Maine merged with Massachusetts and remained part of it for nearly 150 years.",
+          "source": "s1"
+        },
+        {
+          "year": "1775",
+          "title": "Revolution at sea",
+          "text": "The first sea battle of the Revolution was fought off Machias on June 12, 1775, and the British later bombarded and burned Falmouth, now Portland.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1820",
+          "title": "Statehood",
+          "text": "Under the Missouri Compromise, Maine was admitted as a free state.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1865",
+          "title": "The Civil War",
+          "text": "About 7,500 Maine soldiers were killed.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1980",
+          "title": "Land claims settlement",
+          "text": "The federal government paid the Maine tribes $81.5 million for their land.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Maine",
+          "publisher": "EBSCO Research Starters (Kevin M. Mitchell, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-maine",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Maryland": {
+      "summary": "From a Catholic refuge and early religious toleration to Fort McHenry, the B&O Railroad and the Battle of Antietam.",
+      "turning_points": [
+        {
+          "year": "1634 to 1649",
+          "title": "A refuge for Catholics",
+          "text": "Lord Baltimore's colony was founded in 1634 as a refuge for Catholics. Its 1649 Act Concerning Religion was the first act of religious toleration in the colonies.",
+          "source": "s1"
+        },
+        {
+          "year": "1692 to 1718",
+          "title": "Royal colony",
+          "text": "Maryland became a royal colony in 1692 with the Church of England as its established church, and Catholics lost the right to vote in 1718.",
+          "source": "s1"
+        },
+        {
+          "year": "1788",
+          "title": "Ratifying the Constitution",
+          "text": "Maryland ratified the U.S. Constitution on April 28, 1788, the 7th of the original thirteen states to do so.",
+          "source": "s2"
+        },
+        {
+          "year": "1791",
+          "title": "The capital",
+          "text": "Maryland and Virginia ceded land to create the District of Columbia.",
+          "source": "s1"
+        },
+        {
+          "year": "1814",
+          "title": "Fort McHenry",
+          "text": "After burning Washington, British forces could not take Baltimore past Fort McHenry, and Francis Scott Key wrote the poem that became \"The Star-Spangled Banner.\"",
+          "source": "s1",
+          "event": "war-of-1812"
+        },
+        {
+          "year": "1830",
+          "title": "The B&O Railroad",
+          "text": "The Baltimore and Ohio became the first American railroad to carry passengers and freight.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1864",
+          "title": "A border state at war",
+          "text": "The legislature rejected secession in 1861. The Battle of Antietam in 1862, the bloodiest single day of the war, gave Lincoln grounds to announce the Emancipation Proclamation.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "2024",
+          "title": "Key Bridge collapse",
+          "text": "A container ship struck the Francis Scott Key Bridge in Baltimore, which collapsed, killing six workers.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Maryland",
+          "publisher": "EBSCO Research Starters (Michael Witkoski, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-maryland",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Massachusetts": {
+      "summary": "From Plymouth and the Puritans to the Salem trials, the start of the Revolution, immigration, mill strikes and marriage equality.",
+      "turning_points": [
+        {
+          "year": "1620 to 1621",
+          "title": "Plymouth",
+          "text": "The Mayflower sailed in September 1620 with 102 passengers, whose leaders signed the Mayflower Compact. Half the settlers died that winter; Squanto helped the survivors farm and interpreted for them.",
+          "source": "s1"
+        },
+        {
+          "year": "1630 to 1692",
+          "title": "Puritan Massachusetts",
+          "text": "John Winthrop arrived with more than 1,000 colonists in 1630. Puritan authorities hanged several Quakers in the 1660s, and the Salem witch trials of 1692 sent 19 people to their deaths.",
+          "source": "s1"
+        },
+        {
+          "year": "1770 to 1776",
+          "title": "Toward revolution",
+          "text": "The Boston Massacre of March 1770 killed five people, the first being Crispus Attucks. Protesters dumped tea into Boston Harbor on December 16, 1773. Fighting began at Lexington and Concord in April 1775, and Washington retook Boston in 1776.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1788",
+          "title": "Ratifying the Constitution",
+          "text": "Massachusetts ratified the U.S. Constitution on February 6, 1788, the 6th of the original thirteen states to do so.",
+          "source": "s2"
+        },
+        {
+          "year": "1840s",
+          "title": "Irish immigration",
+          "text": "The Irish potato famine sent hundreds of thousands of immigrants to Massachusetts.",
+          "source": "s1"
+        },
+        {
+          "year": "1912",
+          "title": "The Lawrence strike",
+          "text": "More than 22,000 textile workers went on strike in Lawrence.",
+          "source": "s1"
+        },
+        {
+          "year": "1960 to 1963",
+          "title": "President Kennedy",
+          "text": "Massachusetts senator John F. Kennedy was elected president in 1960 and assassinated in Dallas in 1963.",
+          "source": "s1"
+        },
+        {
+          "year": "2004",
+          "title": "Marriage equality",
+          "text": "Massachusetts became the first state to legalize same-sex marriage, after a 2003 court ruling.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Massachusetts",
+          "publisher": "EBSCO Research Starters (Kevin M. Mitchell, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-massachusetts",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Michigan": {
+      "summary": "From early copper toolmakers and French Detroit to Pontiac's siege, the auto industry, the unions and the 2008 bankruptcies.",
+      "turning_points": [
+        {
+          "year": "About 11,000 years ago",
+          "title": "First peoples and copper",
+          "text": "Michigan's first inhabitants made copper tools, the earliest known use of metal in the Americas.",
+          "source": "s1"
+        },
+        {
+          "year": "1668 to 1701",
+          "title": "French missions and Detroit",
+          "text": "Jacques Marquette founded settlements at Sault Sainte Marie in 1668 and St. Ignace in 1671, and Cadillac founded Detroit in 1701.",
+          "source": "s1"
+        },
+        {
+          "year": "1760 to 1796",
+          "title": "British Detroit and Pontiac's siege",
+          "text": "Detroit was surrendered to the British in 1760. Pontiac's forces besieged it for nearly six months in 1763. The British left in 1796.",
+          "source": "s1"
+        },
+        {
+          "year": "1812 to 1813",
+          "title": "The War of 1812",
+          "text": "The British captured Detroit in August 1812; it was retaken in September 1813 after the American naval victory on Lake Erie.",
+          "source": "s1",
+          "event": "war-of-1812"
+        },
+        {
+          "year": "1837 to 1854",
+          "title": "Statehood",
+          "text": "Michigan became the 26th state in 1837, after the Toledo War with Ohio. The Republican Party was formed in Jackson in 1854.",
+          "source": "s1"
+        },
+        {
+          "year": "1901 to 1941",
+          "title": "Autos and unions",
+          "text": "Oldsmobile began in 1901, Ford in 1903 and General Motors in 1908. By 1932 half of Michigan's industrial workers were jobless, and by 1941 the whole auto industry was unionized.",
+          "source": "s1"
+        },
+        {
+          "year": "2008 to 2009",
+          "title": "Auto bankruptcies",
+          "text": "In the financial crisis, General Motors and Chrysler went bankrupt and were restructured.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Michigan",
+          "publisher": "EBSCO Research Starters (Rose Secrest, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-michigan",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Minnesota": {
+      "summary": "From Dakota and Ojibwe homelands and the fur trade to Fort Snelling, the 1862 war and expulsion, lumber and iron ore.",
+      "turning_points": [
+        {
+          "year": "About 1,000 years ago",
+          "title": "Farming villages",
+          "text": "People of the Mississippian culture built permanent villages and raised corn, beans and squash, after earlier Woodland peoples introduced pottery and burial mounds.",
+          "source": "s1"
+        },
+        {
+          "year": "1658 to 1731",
+          "title": "The fur trade",
+          "text": "French traders reached eastern Minnesota in 1658, Dulhut claimed the area for France in 1679, and Grand Portage became the first permanent European settlement and the hub of the fur trade.",
+          "source": "s1"
+        },
+        {
+          "year": "1819 to 1837",
+          "title": "Fort Snelling and land cessions",
+          "text": "Fort Saint Anthony, renamed Fort Snelling in 1825, was the first permanent American settlement. Treaties in 1837 ceded large amounts of Dakota and Ojibwe land, opening it to settlers.",
+          "source": "s1"
+        },
+        {
+          "year": "1849 to 1858",
+          "title": "Territory and statehood",
+          "text": "Minnesota Territory was created in 1849 with St. Paul as its capital. Minneapolis was founded in 1855, and Minnesota became the 32nd state in 1858.",
+          "source": "s1"
+        },
+        {
+          "year": "1862",
+          "title": "The U.S.-Dakota War",
+          "text": "A Dakota uprising led to more than 500 deaths within a few weeks. The defeated Dakota were forced onto reservations to the west.",
+          "source": "s1",
+          "event": "dakota-1862-execution-expulsion"
+        },
+        {
+          "year": "1880s to 1950s",
+          "title": "Lumber and iron",
+          "text": "The 1880s were the state's fastest growth years, and iron ore mining began in 1884. Most valuable timber was cut by 1920, and the best iron ore was gone by the late 1950s.",
+          "source": "s1"
+        },
+        {
+          "year": "2013",
+          "title": "Marriage equality",
+          "text": "Minnesota legalized same-sex marriage.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Minnesota",
+          "publisher": "EBSCO Research Starters (Rose Secrest, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-minnesota",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Mississippi": {
+      "summary": "From mound-building societies and the Natchez to cotton, secession, white-supremacist rule and Freedom Summer.",
+      "turning_points": [
+        {
+          "year": "1729",
+          "title": "Destruction of the Natchez",
+          "text": "French forces, joined by the Choctaw, destroyed the Natchez nation.",
+          "source": "s1"
+        },
+        {
+          "year": "1798 to 1817",
+          "title": "Territory and statehood",
+          "text": "After Spain recognized northern Mississippi as U.S. territory, Congress organized the Mississippi Territory in 1798. Mississippi became the 20th state in 1817.",
+          "source": "s1"
+        },
+        {
+          "year": "1800 to 1860",
+          "title": "Cotton and removal",
+          "text": "Driven by cotton farming, the population grew from 7,600 settlers in 1800 to 791,305 in 1860, as the federal government forced most of the Southeast's Native peoples to Indian Territory.",
+          "source": "s1",
+          "event": "slavery-united-states"
+        },
+        {
+          "year": "1861 to 1865",
+          "title": "Secession and war",
+          "text": "Mississippi was the second state to secede, and its Jefferson Davis became president of the Confederacy. About 80,000 Mississippians fought for the Confederacy, and almost a third died.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1875 to 1900s",
+          "title": "White rule restored",
+          "text": "By 1875 white citizens had regained power and imposed segregation. By the early 1900s laws and terrorism had shut African Americans out of public life.",
+          "source": "s1",
+          "event": "racial-terror-lynching"
+        },
+        {
+          "year": "1964 to 1965",
+          "title": "Freedom Summer",
+          "text": "Freedom Summer in 1964 was followed by the Civil Rights Act of 1964 and the Voting Rights Act of 1965.",
+          "source": "s1",
+          "event": "march-on-washington-and-selma"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Mississippi",
+          "publisher": "EBSCO Research Starters (Carl L. Bankston, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-mississippi",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Missouri": {
+      "summary": "From French St. Louis to the Missouri Compromise, the Dred Scott case, a divided Civil War state and the Gateway Arch.",
+      "turning_points": [
+        {
+          "year": "1735 to 1764",
+          "title": "French settlements",
+          "text": "Sainte Genevieve, the first permanent French settlement, was founded in 1735, and Pierre Laclede and Auguste Chouteau founded St. Louis in 1764.",
+          "source": "s1"
+        },
+        {
+          "year": "1821",
+          "title": "A slave state by compromise",
+          "text": "Missouri became the 24th state, as a slave state, under the Missouri Compromise, which paired it with Maine as a free state.",
+          "source": "s1",
+          "event": "slavery-united-states"
+        },
+        {
+          "year": "1821",
+          "title": "Statehood",
+          "text": "Missouri was admitted to the Union on August 10, 1821, the 24th state.",
+          "source": "s2"
+        },
+        {
+          "year": "1822 to 1825",
+          "title": "The Santa Fe Trail",
+          "text": "The Santa Fe Trail opened from Independence in 1822; by 1825 almost no Native Americans remained in Missouri.",
+          "source": "s1"
+        },
+        {
+          "year": "1846 to 1857",
+          "title": "Dred Scott",
+          "text": "Dred Scott sued for his freedom in 1846. The Supreme Court ruled against the Scotts in 1857.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1865",
+          "title": "A divided state",
+          "text": "Missouri stayed in the Union, but nearly 35,000 Missourians joined Confederate forces. Missouri freed all enslaved people shortly before the war ended.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1904",
+          "title": "World's Fair and Olympics",
+          "text": "St. Louis hosted a world's fair and became the first U.S. city to host the Olympic Games.",
+          "source": "s1"
+        },
+        {
+          "year": "1965",
+          "title": "The Gateway Arch",
+          "text": "The Gateway Arch in St. Louis opened.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Missouri",
+          "publisher": "EBSCO Research Starters (R. Baird Shuman, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-missouri",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Montana": {
+      "summary": "From nine thousand years of Native history to the fur trade, gold and copper, the Little Bighorn and Jeannette Rankin.",
+      "turning_points": [
+        {
+          "year": "1803 to 1807",
+          "title": "Purchase, explorers and traders",
+          "text": "Montana became U.S. land through the Louisiana Purchase. Lewis and Clark crossed it in 1805 and 1806, and Manuel Lisa built Fort Manuel, the first trading post, in 1807.",
+          "source": "s1"
+        },
+        {
+          "year": "1862 to 1864",
+          "title": "Gold and territory",
+          "text": "Gold found at Grasshopper Creek in 1862 drew more than 500 miners by 1863, and Congress created Montana Territory in 1864.",
+          "source": "s1"
+        },
+        {
+          "year": "1876 to 1877",
+          "title": "Little Bighorn and the Nez Perce",
+          "text": "The Battle of the Little Bighorn was fought in 1876, and Chief Joseph of the Nez Perce surrendered in Montana in 1877.",
+          "source": "s1"
+        },
+        {
+          "year": "1880 to 1881",
+          "title": "Railroad and copper",
+          "text": "The Utah and Northern Railroad crossed Montana in 1880, and Marcus Daly opened a copper mine at Anaconda in 1881.",
+          "source": "s1"
+        },
+        {
+          "year": "1889",
+          "title": "Statehood",
+          "text": "Montana was admitted to the Union on November 8, 1889, the 41st state.",
+          "source": "s2"
+        },
+        {
+          "year": "1917",
+          "title": "Jeannette Rankin",
+          "text": "Montana's Jeannette Rankin was the first woman elected to Congress.",
+          "source": "s1"
+        },
+        {
+          "year": "1973 to 1983",
+          "title": "A new constitution, the end of Butte mining",
+          "text": "A new state constitution took effect in 1973. The Anaconda Copper Mining Company suspended mining in Butte in 1983.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Montana",
+          "publisher": "EBSCO Research Starters (2022)",
+          "url": "https://ebsco.com/research-starters/history/history-montana",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Nebraska": {
+      "summary": "From Omaha, Oto, Pawnee and Ponca villages to the Oregon Trail, homesteads, a one-house legislature and irrigated farms.",
+      "turning_points": [
+        {
+          "year": "1500s",
+          "title": "Farming villages",
+          "text": "Omaha, Oto, Pawnee and Ponca peoples lived in villages and raised beans, corn and squash.",
+          "source": "s1"
+        },
+        {
+          "year": "1803 to 1840s",
+          "title": "Purchase and the trail",
+          "text": "The United States bought the land in the 1803 Louisiana Purchase. The first white settlement was made at Bellevue in 1823, and the Oregon Trail crossed Nebraska in the 1840s.",
+          "source": "s1"
+        },
+        {
+          "year": "1854 to 1867",
+          "title": "Territory, homesteads and statehood",
+          "text": "The Kansas-Nebraska Act created Nebraska Territory in 1854, and Omaha was founded. The Homestead Act of 1862 drew settlers, and Nebraska became the 37th state in 1867 with Lincoln as its capital.",
+          "source": "s1"
+        },
+        {
+          "year": "1877",
+          "title": "Crazy Horse",
+          "text": "Crazy Horse, who had surrendered at Fort Robinson, was killed there.",
+          "source": "s1"
+        },
+        {
+          "year": "1888",
+          "title": "The blizzard",
+          "text": "A blizzard killed more than 200 people in Nebraska.",
+          "source": "s1"
+        },
+        {
+          "year": "1934",
+          "title": "A one-house legislature",
+          "text": "Nebraskans voted to create a single-chamber (unicameral) legislature.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Nebraska",
+          "publisher": "EBSCO Research Starters (R. Baird Shuman, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-nebraska",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Nevada": {
+      "summary": "From Mexican land to the Comstock silver lode, wartime statehood, railroads, legal gambling and the casino economy.",
+      "turning_points": [
+        {
+          "year": "1848 to 1850",
+          "title": "From Mexico to Utah Territory",
+          "text": "The United States took the land at the end of the Mexican-American War in 1848, and in 1850 it became part of the new Utah Territory.",
+          "source": "s1"
+        },
+        {
+          "year": "1859",
+          "title": "The Comstock Lode",
+          "text": "A rich silver lode was found near Virginia City.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1864",
+          "title": "Territory and statehood",
+          "text": "Nevada became a territory in 1861 and a state in 1864; its constitution was sent to Washington by telegram at a cost of $3,416.77.",
+          "source": "s1"
+        },
+        {
+          "year": "1868 to 1905",
+          "title": "Railroads",
+          "text": "A transcontinental railroad reached Nevada in 1868, and in 1905 the Union Pacific built a line through Las Vegas.",
+          "source": "s1"
+        },
+        {
+          "year": "1930s",
+          "title": "Legal gambling",
+          "text": "Nevada legalized gambling to stimulate the economy during the Depression.",
+          "source": "s1"
+        },
+        {
+          "year": "1940s to 1960s",
+          "title": "The casino boom",
+          "text": "The Flamingo Hotel opened in Las Vegas, dozens of large casinos had opened in Las Vegas and Reno by the mid-1950s, and in the 1960s the state let public companies own casinos.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Nevada",
+          "publisher": "EBSCO Research Starters (Charles F. Bahmueller, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-nevada",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "New Hampshire": {
+      "summary": "From Abenaki homelands and the Wentworth governors to the first state constitution, textile mills and the first primary.",
+      "turning_points": [
+        {
+          "year": "1605 to 1621",
+          "title": "Contact and first settlement",
+          "text": "George Weymouth kidnapped five Abenaki men and took them to England in 1605. David Thompson started the first known English settlement, at today's Rye, in 1621.",
+          "source": "s1"
+        },
+        {
+          "year": "1741",
+          "title": "A separate province",
+          "text": "After the boundary with Massachusetts was set in 1740, Benning Wentworth became New Hampshire's first independent governor.",
+          "source": "s1"
+        },
+        {
+          "year": "1774 to 1776",
+          "title": "Revolution",
+          "text": "About 400 men raided the British fort at New Castle in 1774. Governor Wentworth was forced out in June 1775, and in 1776 New Hampshire became the first state to adopt its own constitution.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1788",
+          "title": "Ratifying the Constitution",
+          "text": "New Hampshire ratified the U.S. Constitution on June 21, 1788, the 9th of the original thirteen states to do so.",
+          "source": "s2"
+        },
+        {
+          "year": "1830s to 1840s",
+          "title": "Mill towns",
+          "text": "The Industrial Revolution made Manchester the state's economic center, and Irish immigrants fleeing the potato famine worked in the textile mills.",
+          "source": "s1"
+        },
+        {
+          "year": "1852 to 1854",
+          "title": "President Pierce",
+          "text": "New Hampshire's Franklin Pierce was elected president in 1852 and backed the Kansas-Nebraska Act in 1854.",
+          "source": "s1"
+        },
+        {
+          "year": "1913",
+          "title": "The first primary",
+          "text": "The legislature moved the primary date, starting New Hampshire's tradition of holding the nation's first presidential primary.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of New Hampshire",
+          "publisher": "EBSCO Research Starters (Kevin M. Mitchell, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-new-hampshire",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "New Jersey": {
+      "summary": "From Lenape homelands and Dutch Bergen to the Revolution's turning battles, Paterson's mills and modern disasters.",
+      "turning_points": [
+        {
+          "year": "1660 to 1738",
+          "title": "Dutch, then English",
+          "text": "The Dutch founded Bergen, at today's Jersey City, in 1660. An English fleet took the colony without a fight in 1664. East and West Jersey were united under royal rule in 1702, and New Jersey became a separate colony in 1738.",
+          "source": "s1"
+        },
+        {
+          "year": "1776 to 1778",
+          "title": "Turning battles of the Revolution",
+          "text": "Washington crossed the Delaware and captured Trenton on December 26, 1776, won at Princeton on January 3, 1777, and won again at Monmouth Court House on June 28, 1778.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1787 to 1789",
+          "title": "Constitution and Bill of Rights",
+          "text": "New Jersey ratified the Constitution as the third state, and on November 20, 1789 became the first state to ratify the Bill of Rights.",
+          "source": "s1"
+        },
+        {
+          "year": "1787",
+          "title": "Ratifying the Constitution",
+          "text": "New Jersey ratified the U.S. Constitution on December 18, 1787, the 3rd of the original thirteen states to do so.",
+          "source": "s2"
+        },
+        {
+          "year": "1791 to 1830s",
+          "title": "Industry",
+          "text": "Alexander Hamilton founded the nation's first planned industrial town at Paterson in 1791. Canals and railroads followed in the 1830s.",
+          "source": "s1"
+        },
+        {
+          "year": "1910 to 1912",
+          "title": "Woodrow Wilson",
+          "text": "Woodrow Wilson was elected governor of New Jersey and then president.",
+          "source": "s1"
+        },
+        {
+          "year": "2001",
+          "title": "September 11",
+          "text": "The September 11 attacks killed 750 New Jersey residents.",
+          "source": "s1",
+          "event": "september-11-attacks"
+        },
+        {
+          "year": "2012",
+          "title": "Hurricane Sandy",
+          "text": "Hurricane Sandy struck the New Jersey shore on October 29, 2012.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of New Jersey",
+          "publisher": "EBSCO Research Starters (Rose Secrest, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-new-jersey",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "New Mexico": {
+      "summary": "From ancient Native nations and the Pueblo Revolt to Spanish Santa Fe, U.S. conquest, the Apache wars and the first atomic test.",
+      "turning_points": [
+        {
+          "year": "1540 to 1609",
+          "title": "Spanish conquest",
+          "text": "Coronado set out in 1540 with more than 1,600 men in search of rich cities. Spain founded a colony in 1598, and the capital moved to Santa Fe in 1609.",
+          "source": "s1"
+        },
+        {
+          "year": "1680",
+          "title": "The Pueblo Revolt",
+          "text": "A Native revolt killed hundreds of Spaniards and drove the rest out. Spain reconquered the region twelve years later.",
+          "source": "s1"
+        },
+        {
+          "year": "1821",
+          "title": "Mexico and the Santa Fe Trail",
+          "text": "Mexico won independence from Spain, and William Becknell opened the Santa Fe Trail.",
+          "source": "s1"
+        },
+        {
+          "year": "1848 to 1853",
+          "title": "U.S. rule",
+          "text": "New Mexico came under U.S. rule after the war with Mexico, became a territory in 1850, and grew with the Gadsden Purchase of 1853.",
+          "source": "s1"
+        },
+        {
+          "year": "1862",
+          "title": "Glorieta Pass",
+          "text": "Union troops turned back an invasion by Texas Confederates at Glorieta Pass.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1886",
+          "title": "Geronimo's surrender",
+          "text": "Geronimo surrendered after President Grover Cleveland promised his safety.",
+          "source": "s1"
+        },
+        {
+          "year": "1912",
+          "title": "Statehood",
+          "text": "New Mexico was admitted to the Union on January 6, 1912, the 47th state.",
+          "source": "s2"
+        },
+        {
+          "year": "1945",
+          "title": "Trinity",
+          "text": "The first atomic explosion took place at the Trinity site near Alamogordo.",
+          "source": "s1",
+          "event": "hiroshima-nagasaki"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of New Mexico",
+          "publisher": "EBSCO Research Starters (Charles F. Bahmueller, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-new-mexico",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "New York": {
+      "summary": "From Haudenosaunee and Lenape lands and Dutch New Amsterdam to Saratoga, the Erie Canal, the draft riots and September 11.",
+      "turning_points": [
+        {
+          "year": "1609 to 1664",
+          "title": "New Netherland",
+          "text": "Henry Hudson sailed up the Hudson River for the Dutch in 1609. The Dutch founded Fort Orange (Albany) in 1624 and New Amsterdam on Manhattan in 1625. An English fleet took the colony without a fight in 1664.",
+          "source": "s1"
+        },
+        {
+          "year": "1776 to 1777",
+          "title": "Revolution and Saratoga",
+          "text": "The British captured New York City in 1776. New York adopted its first constitution on April 20, 1777, and on October 17, 1777 General Burgoyne surrendered at Saratoga, a turning point of the Revolution.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1788",
+          "title": "Ratifying the Constitution",
+          "text": "New York ratified the U.S. Constitution on July 26, 1788, the 11th of the original thirteen states to do so.",
+          "source": "s2"
+        },
+        {
+          "year": "1825 to 1827",
+          "title": "The Erie Canal and abolition",
+          "text": "The Erie Canal opened in 1825, linking the Hudson River to Lake Erie and fueling rapid growth. New York abolished slavery in 1827.",
+          "source": "s1"
+        },
+        {
+          "year": "1863",
+          "title": "The draft riots",
+          "text": "Riots against the Civil War draft in New York City led to about 2,000 deaths.",
+          "source": "s1"
+        },
+        {
+          "year": "1975",
+          "title": "The city's fiscal crisis",
+          "text": "New York City needed $4.5 billion in federal funds to avoid bankruptcy.",
+          "source": "s1"
+        },
+        {
+          "year": "2001",
+          "title": "September 11",
+          "text": "The attacks destroyed the World Trade Center towers.",
+          "source": "s1",
+          "event": "september-11-attacks"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of New York State",
+          "publisher": "EBSCO Research Starters (Rose Secrest, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-new-york-state",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "North Carolina": {
+      "summary": "From Roanoke's lost colony and the Tuscarora War to Bentonville, the Wright brothers and the Greensboro sit-ins.",
+      "turning_points": [
+        {
+          "year": "1587 to 1590",
+          "title": "The lost colony",
+          "text": "Colonists settled on Roanoke Island in 1587. When John White returned in 1590 he found it deserted, with \"Croatoan\" carved into a tree.",
+          "source": "s1"
+        },
+        {
+          "year": "1711 to 1731",
+          "title": "Tuscarora War and royal colony",
+          "text": "The Tuscarora War was fought from 1711 to 1715. North Carolina was recognized as a separate colony in 1712 and became a royal colony in 1731.",
+          "source": "s1"
+        },
+        {
+          "year": "1776",
+          "title": "Toward independence",
+          "text": "In April 1776 the provincial congress at Halifax voted for independence.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1789",
+          "title": "Ratifying the Constitution",
+          "text": "North Carolina ratified the U.S. Constitution on November 21, 1789, the 12th of the original thirteen states to do so.",
+          "source": "s3"
+        },
+        {
+          "year": "1861 to 1868",
+          "title": "Civil War",
+          "text": "North Carolina left the Union after the attack on Fort Sumter. The last major battle of the war was fought at Bentonville in March 1865. The state was readmitted in 1868 under a new constitution.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1890 to 1903",
+          "title": "Tobacco and flight",
+          "text": "James B. Duke founded the American Tobacco Company in 1890. On December 17, 1903 the Wright brothers made the first powered flight at Kitty Hawk.",
+          "source": "s1"
+        },
+        {
+          "year": "1898",
+          "title": "The Wilmington coup",
+          "text": "Two days after an election, an armed white mob in Wilmington burned the office of the Black-owned Daily Record, killed Black residents and forced the mayor and city council to resign. A 2006 state report put the dead at as many as sixty.",
+          "source": "s2",
+          "event": "wilmington-coup-1898"
+        },
+        {
+          "year": "1960",
+          "title": "The Greensboro sit-in",
+          "text": "The nation's first sit-in against segregation took place in Greensboro.",
+          "source": "s1"
+        },
+        {
+          "year": "1979",
+          "title": "Greensboro killings",
+          "text": "Five protesters were murdered at an anti-Klan rally.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of North Carolina",
+          "publisher": "EBSCO Research Starters (Michael Witkoski, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-north-carolina",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "tier": 1,
+          "title": "1898 Wilmington Race Riot Commission",
+          "publisher": "North Carolina Department of Natural and Cultural Resources",
+          "url": "https://www.dncr.nc.gov/learn/history-and-archives-education/1898-wilmington-race-riot-commission",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18",
+          "id": "s2"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "North Dakota": {
+      "summary": "From Mandan, Hidatsa and Arikara villages and the fur trade to homesteads, broken treaties, a state bank and oil booms.",
+      "turning_points": [
+        {
+          "year": "About 1300",
+          "title": "Mandan villages",
+          "text": "The Mandans were the earliest known settled people in the area; the Hidatsa and Arikara followed about 300 years later.",
+          "source": "s1"
+        },
+        {
+          "year": "1738 to 1818",
+          "title": "Fur trade and border",
+          "text": "La Verendrye visited the Mandan villages in 1738. Alexander Henry built a trading post at Pembina in 1801, and an 1818 treaty with Britain set the northern border.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1873",
+          "title": "Territory and railroads",
+          "text": "Congress created Dakota Territory in 1861. Fargo and Grand Forks were founded in 1871 and Bismarck in 1872, and railroads arrived in 1872 and 1873.",
+          "source": "s1"
+        },
+        {
+          "year": "1875 to 1877",
+          "title": "Broken treaty",
+          "text": "In 1875 the federal government allowed white settlement on Native land in violation of the 1868 Fort Laramie Treaty. In 1877 it seized Sioux lands in the Dakotas, and most Native people were moved to reservations within a year.",
+          "source": "s1"
+        },
+        {
+          "year": "1889",
+          "title": "Statehood",
+          "text": "North Dakota was admitted to the Union on November 2, 1889, the 39th state.",
+          "source": "s2"
+        },
+        {
+          "year": "1915 to 1919",
+          "title": "The Nonpartisan League",
+          "text": "The farmers' Nonpartisan League helped elect Governor Lynn Frazier, and the state-run Bank of North Dakota was created in 1919.",
+          "source": "s1"
+        },
+        {
+          "year": "1951 to 1978",
+          "title": "Oil",
+          "text": "Oil was discovered at Tioga in 1951, and a major boom began around Williston in 1978.",
+          "source": "s1"
+        },
+        {
+          "year": "2016 to 2017",
+          "title": "Pipeline protests",
+          "text": "Protests erupted over a pipeline carrying Bakken oil; construction stopped for a time and resumed in 2017.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of North Dakota",
+          "publisher": "EBSCO Research Starters (R. Baird Shuman, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-north-dakota",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Ohio": {
+      "summary": "From Adena and Hopewell mound builders to Fallen Timbers, canals, Union armies, Standard Oil and the presidents.",
+      "turning_points": [
+        {
+          "year": "About 2,500 years ago",
+          "title": "Adena and Hopewell",
+          "text": "The Adena built mounds and villages; the Hopewell who followed grew corn and made fine copper work.",
+          "source": "s1"
+        },
+        {
+          "year": "1787 to 1789",
+          "title": "Northwest Territory",
+          "text": "Ohio became part of the Northwest Territory in 1787. Marietta, the first permanent settlement, was founded in 1788, and Cincinnati's site was settled in 1789.",
+          "source": "s1"
+        },
+        {
+          "year": "1794",
+          "title": "Fallen Timbers",
+          "text": "Anthony Wayne defeated a Shawnee-led alliance at Fallen Timbers on August 20, 1794; a treaty the next year transferred much Native land to the United States.",
+          "source": "s1"
+        },
+        {
+          "year": "1803",
+          "title": "Statehood",
+          "text": "Ohio was admitted to the Union on March 1, 1803, the 17th state.",
+          "source": "s2"
+        },
+        {
+          "year": "1825 to 1850",
+          "title": "Canals and farms",
+          "text": "Canals linking the Ohio River and Lake Erie were built from 1825 to 1841. By 1850 Ohio had the largest farm output of any state.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1865",
+          "title": "The Civil War",
+          "text": "Ohio sent 320,000 Union volunteers, and Generals Grant, Sherman and Sheridan were Ohioans.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1869 to 1923",
+          "title": "Ohio presidents",
+          "text": "Seven of the twelve presidents who served from 1869 to 1923 were born in Ohio.",
+          "source": "s1"
+        },
+        {
+          "year": "1870",
+          "title": "Standard Oil",
+          "text": "Standard Oil was founded in Cleveland and soon controlled nearly all U.S. oil production.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Ohio",
+          "publisher": "EBSCO Research Starters (Rose Secrest, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-ohio",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Oklahoma": {
+      "summary": "From Indian Territory and forced removal to the land rush, oil, the Dust Bowl exodus and the Oklahoma City bombing.",
+      "turning_points": [
+        {
+          "year": "1830 to 1842",
+          "title": "Indian Territory",
+          "text": "After Congress passed the Indian Removal Act in 1830, about 75,000 Native Americans were relocated to the area by 1842.",
+          "source": "s1",
+          "event": "trail-of-tears"
+        },
+        {
+          "year": "1861 to 1866",
+          "title": "Civil War and land loss",
+          "text": "About 6,000 Native soldiers fought for the Confederacy, some for the Union. In 1866 the nations of Indian Territory were forced to sign Reconstruction treaties, and the government took back much of their land.",
+          "source": "s1"
+        },
+        {
+          "year": "1889",
+          "title": "The Land Rush",
+          "text": "On April 22, 1889 the federal government opened land to settlers in the Oklahoma Land Rush.",
+          "source": "s1",
+          "event": "dawes-act-allotment"
+        },
+        {
+          "year": "1901 to 1907",
+          "title": "Oil and statehood",
+          "text": "Oil was discovered near Tulsa in 1901. The Twin Territories became the state of Oklahoma in 1907.",
+          "source": "s1"
+        },
+        {
+          "year": "1921",
+          "title": "The Tulsa Race Massacre",
+          "text": "On May 31 and June 1, 1921, white mobs, many of them deputized, looted and burned Greenwood, Tulsa's prosperous Black district. A 2001 state commission estimated 100 to 300 deaths.",
+          "source": "s2",
+          "event": "tulsa-race-massacre"
+        },
+        {
+          "year": "1930s",
+          "title": "The Dust Bowl exodus",
+          "text": "The stock market crash, an oil downturn and drought hit hard, and more than 60,000 \"Okies\" left the state.",
+          "source": "s1"
+        },
+        {
+          "year": "1995",
+          "title": "The Oklahoma City bombing",
+          "text": "On April 19, 1995 Timothy McVeigh bombed the Alfred P. Murrah Federal Building, killing 168 people.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Oklahoma",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://ebsco.com/research-starters/history/history-oklahoma",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "tier": 1,
+          "title": "Tulsa Race Riot: A Report by the Oklahoma Commission to Study the Tulsa Race Riot of 1921 (2001)",
+          "publisher": "Oklahoma Historical Society",
+          "url": "https://www.okhistory.org/research/forms/freport.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; prosecution quote, 100-300 estimate, 1,256 homes, deputies and firearms confirmed 2026-12-17",
+          "id": "s2"
+        }
+      ]
+    },
+    "Oregon": {
+      "summary": "From Native homelands and the fur trade to the Oregon Trail, wars and forced removals, and a state founded with Black exclusion laws.",
+      "turning_points": [
+        {
+          "year": "1792 to 1811",
+          "title": "Explorers and the fur trade",
+          "text": "Captain Robert Gray entered and named the Columbia River in 1792. Lewis and Clark built Fort Clatsop in 1805, and John Jacob Astor's company founded Fort Astoria in 1811.",
+          "source": "s1"
+        },
+        {
+          "year": "1843 to 1848",
+          "title": "The Oregon Trail and U.S. control",
+          "text": "The first large wagon migration of over 900 people arrived on the Oregon Trail in 1843, the year settlers formed a provisional government. The 1846 Oregon Treaty affirmed U.S. sovereignty, and Congress created Oregon Territory in 1848.",
+          "source": "s1"
+        },
+        {
+          "year": "1844",
+          "title": "The Lash Law",
+          "text": "Territorial laws banned slavery but also excluded Black people, and the \"Lash Law\" ordered Black residents whipped twice a year until they left.",
+          "source": "s1"
+        },
+        {
+          "year": "1847 to 1878",
+          "title": "Wars and removals",
+          "text": "The Cayuse War began in 1847 at the Whitman mission. Vigilantes massacred Coquille people in 1854, the Rogue River War began in 1855, and Kalapuya peoples were forcibly moved to the Grand Ronde Reservation in 1856. The Modoc War followed in 1872 and the Nez Perce War in 1877.",
+          "source": "s2"
+        },
+        {
+          "year": "1857 to 1859",
+          "title": "Statehood with exclusion",
+          "text": "The 1857 constitution banned slavery, barred African Americans from living in Oregon and limited voting to white men. Congress admitted Oregon on February 14, 1859, the only state admitted with exclusion laws in its constitution.",
+          "source": "s2"
+        },
+        {
+          "year": "1880 to 1887",
+          "title": "Boarding schools and allotment",
+          "text": "The Forest Grove Indian School, later Chemawa, opened in 1880 to assimilate Native children, and the 1887 General Allotment Act broke up reservations.",
+          "source": "s2",
+          "event": "federal-indian-boarding-schools"
+        },
+        {
+          "year": "1887",
+          "title": "Deep Creek massacre",
+          "text": "Local men robbed and killed 34 Chinese gold miners at Deep Creek in Hells Canyon.",
+          "source": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Oregon Blue Book: Chronology 1543 to 1850",
+          "publisher": "Oregon Secretary of State",
+          "url": "https://sos.oregon.gov/blue-book/explore/Pages/chronology-1543-1850.aspx",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Oregon Blue Book: Chronology 1851 to 1900",
+          "publisher": "Oregon Secretary of State",
+          "url": "https://sos.oregon.gov/blue-book/explore/Pages/chronology-1851-1900.aspx",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Pennsylvania": {
+      "summary": "From New Sweden and William Penn's colony to independence and the Constitution in Philadelphia, oil and Gettysburg.",
+      "turning_points": [
+        {
+          "year": "1638 to 1664",
+          "title": "Swedes, Dutch and English",
+          "text": "Swedish settlers built New Sweden on Tinicum Island in 1638. The Dutch captured it in 1655, and the English took it in 1664.",
+          "source": "s1"
+        },
+        {
+          "year": "1681 to 1682",
+          "title": "William Penn's colony",
+          "text": "Charles II granted the land in 1681, and in 1682 William Penn founded the colony and Philadelphia after making peace with the local Native people.",
+          "source": "s1"
+        },
+        {
+          "year": "1776",
+          "title": "Independence",
+          "text": "The Declaration of Independence was approved in Philadelphia on July 4, 1776.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1780",
+          "title": "Gradual abolition",
+          "text": "Pennsylvania decreed that no Black person born in the state would be enslaved.",
+          "source": "s1",
+          "event": "slavery-united-states"
+        },
+        {
+          "year": "1787",
+          "title": "The Constitution",
+          "text": "The Constitutional Convention met in Philadelphia, and Pennsylvania ratified on December 12, 1787 as the second state.",
+          "source": "s1"
+        },
+        {
+          "year": "1859",
+          "title": "Oil",
+          "text": "The first commercially successful U.S. oil well was drilled at Titusville.",
+          "source": "s1"
+        },
+        {
+          "year": "1863",
+          "title": "Gettysburg",
+          "text": "The Battle of Gettysburg, July 1 to 3, 1863, was a turning point of the Civil War. More than 340,000 Pennsylvanians served in Union forces.",
+          "source": "s1",
+          "event": "american-civil-war"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Pennsylvania",
+          "publisher": "EBSCO Research Starters (R. Baird Shuman, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-pennsylvania",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Rhode Island": {
+      "summary": "From Roger Williams' Providence and King Philip's War to early rebellion, the first American factories and Dorr's Rebellion.",
+      "turning_points": [
+        {
+          "year": "1636 to 1643",
+          "title": "A haven for dissenters",
+          "text": "Roger Williams founded Providence in 1636. Anne Hutchinson, banished from Massachusetts, settled Portsmouth; Newport followed in 1639 and Warwick in 1643, and the towns received a charter from England.",
+          "source": "s1"
+        },
+        {
+          "year": "1675 to 1676",
+          "title": "King Philip's War",
+          "text": "King Philip's War killed thousands of Native people and more than 600 colonists, and most of Providence burned.",
+          "source": "s1",
+          "event": "king-philips-war"
+        },
+        {
+          "year": "1772 to 1776",
+          "title": "Early rebellion",
+          "text": "Providence residents burned the British ship Gaspee in 1772. On May 4, 1776 the assembly renounced allegiance to Britain, two months before the other colonies.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1784 to 1790",
+          "title": "Abolition and ratification",
+          "text": "Rhode Island passed an abolition law in 1784. In 1790 it became the last of the thirteen original states to ratify the Constitution, and the American Industrial Revolution began at Pawtucket.",
+          "source": "s1"
+        },
+        {
+          "year": "1790",
+          "title": "Ratifying the Constitution",
+          "text": "Rhode Island ratified the U.S. Constitution on May 29, 1790, the 13th of the original thirteen states to do so.",
+          "source": "s2"
+        },
+        {
+          "year": "1842",
+          "title": "Dorr's Rebellion",
+          "text": "Thomas Dorr's People's Party led a rebellion over voting rights, after which all adult men could vote regardless of color.",
+          "source": "s1"
+        },
+        {
+          "year": "2020",
+          "title": "A name change",
+          "text": "Voters approved dropping \"Providence Plantations\" from the state's official name.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Rhode Island",
+          "publisher": "EBSCO Research Starters (Lauren M. Mitchell, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-rhode-island",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "South Carolina": {
+      "summary": "From Cofitachequi to Charleston's colony, the Revolution in the South, nullification, the first secession and Reconstruction.",
+      "turning_points": [
+        {
+          "year": "1540",
+          "title": "Cofitachequi",
+          "text": "Hernando de Soto was received by the \"queen\" of the Native nation of Cofitachequi.",
+          "source": "s1"
+        },
+        {
+          "year": "1663 to 1729",
+          "title": "Carolina colony",
+          "text": "Charles II granted Carolina to eight Lords Proprietors in 1663. Settlers arrived in April 1670 and founded Charleston, and South Carolina became a royal colony in 1729.",
+          "source": "s1"
+        },
+        {
+          "year": "1776 to 1781",
+          "title": "The Revolution",
+          "text": "The British were driven back from Charleston in June 1776 but captured it in 1780. The battles of Kings Mountain and Cowpens helped turn the war.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1788",
+          "title": "Ratifying the Constitution",
+          "text": "South Carolina ratified the U.S. Constitution on May 23, 1788, the 8th of the original thirteen states to do so.",
+          "source": "s2"
+        },
+        {
+          "year": "1832 to 1833",
+          "title": "Nullification",
+          "text": "During the Nullification Crisis, President Jackson sent U.S. Navy ships to Charleston.",
+          "source": "s1"
+        },
+        {
+          "year": "1860 to 1861",
+          "title": "Secession and Fort Sumter",
+          "text": "South Carolina was the first state to secede, on December 20, 1860. The Civil War began when Confederate troops fired on Fort Sumter on April 12, 1861.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1868 to 1876",
+          "title": "Reconstruction and its end",
+          "text": "South Carolina was readmitted in 1868. In 1876, under Wade Hampton, white South Carolinians took back control of the state.",
+          "source": "s1"
+        },
+        {
+          "year": "1880s to 1993",
+          "title": "Textiles to automobiles",
+          "text": "The textile industry grew greatly in the 1880s. In 1993 BMW chose South Carolina for its first car plant outside Germany.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of South Carolina",
+          "publisher": "EBSCO Research Starters (Michael Witkoski, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-south-carolina",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "South Dakota": {
+      "summary": "From Arikara and Lakota lands to the Black Hills gold rush and seizure, Wounded Knee in 1890 and 1973.",
+      "turning_points": [
+        {
+          "year": "1500s to early 1800s",
+          "title": "Arikara and Sioux",
+          "text": "The Arikara settled along the Missouri River in the 1500s; the Sioux drove them away in the early 1800s.",
+          "source": "s1"
+        },
+        {
+          "year": "1803 to 1806",
+          "title": "Purchase and Lewis and Clark",
+          "text": "The Louisiana Purchase made the area U.S. property, and Lewis and Clark passed through in 1804 and 1806.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1862",
+          "title": "Dakota Territory",
+          "text": "Dakota Territory was created in 1861 with Yankton as its capital. In 1862 the Santee Sioux were forced into the territory, and the Homestead Act opened land to settlers.",
+          "source": "s1",
+          "event": "dakota-1862-execution-expulsion"
+        },
+        {
+          "year": "1874 to 1877",
+          "title": "The Black Hills",
+          "text": "Gold was found in the Black Hills in 1874, and in 1877 the federal government confiscated the Black Hills from the Sioux.",
+          "source": "s1"
+        },
+        {
+          "year": "1889 to 1890",
+          "title": "Statehood and Wounded Knee",
+          "text": "North and South Dakota became states in 1889. In 1890 government forces killed more than 200 Sioux at Wounded Knee.",
+          "source": "s1",
+          "event": "wounded-knee-massacre"
+        },
+        {
+          "year": "1898",
+          "title": "Direct democracy",
+          "text": "South Dakota became the first state to adopt initiative and referendum laws.",
+          "source": "s1"
+        },
+        {
+          "year": "1973 to 1979",
+          "title": "Wounded Knee occupation and the Black Hills claim",
+          "text": "American Indian Movement members occupied Wounded Knee for 71 days in 1973. In 1979 the U.S. Court of Claims ordered $100 million paid to the Sioux for the Black Hills, which they refused.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of South Dakota",
+          "publisher": "EBSCO Research Starters (R. Baird Shuman, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-south-dakota",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Tennessee": {
+      "summary": "From Cherokee and Chickasaw lands and frontier settlement to statehood, secession, Jim Crow, the Scopes trial and the TVA.",
+      "turning_points": [
+        {
+          "year": "1540 to 1567",
+          "title": "Spanish expeditions",
+          "text": "Hernando de Soto's expedition crossed southeastern Tennessee in 1540, and Juan Pardo's expeditions built a fort near Chattanooga in 1566 and 1567.",
+          "source": "s1"
+        },
+        {
+          "year": "1769 to 1775",
+          "title": "Settlers on Cherokee land",
+          "text": "Permanent white settlement began in 1769. Settlers who had leased land from the Cherokee bought it under the Treaty of Sycamore Shoals in 1775.",
+          "source": "s1"
+        },
+        {
+          "year": "1780",
+          "title": "Kings Mountain",
+          "text": "Frontier fighters took part in the Battle of Kings Mountain in October 1780, the worst British defeat in the South.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1784 to 1796",
+          "title": "Franklin, territory and statehood",
+          "text": "The breakaway state of Franklin under John Sevier lasted four years. The region became the Territory South of the River Ohio in 1790 and the 16th state in 1796.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1866",
+          "title": "Secession and readmission",
+          "text": "Tennessee voted to secede on June 8, 1861. Slavery was abolished in 1865, and Tennessee was the first Confederate state readmitted, on July 25, 1866.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1870 to 1875",
+          "title": "Jim Crow",
+          "text": "Tennessee banned interracial marriage in 1870 and enacted its first Jim Crow laws in 1875.",
+          "source": "s1",
+          "event": "jim-crow-segregation"
+        },
+        {
+          "year": "1925",
+          "title": "The Scopes trial",
+          "text": "The trial of teacher John Scopes for teaching evolution drew national attention.",
+          "source": "s1"
+        },
+        {
+          "year": "1933",
+          "title": "The Tennessee Valley Authority",
+          "text": "Congress created the Tennessee Valley Authority as part of the New Deal.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Tennessee",
+          "publisher": "EBSCO Research Starters (R. Baird Shuman, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-tennessee",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Texas": {
+      "summary": "From Spanish missions and Mexican Texas to revolution, a republic, annexation, secession, oil, NASA and Dallas in 1963.",
+      "turning_points": [
+        {
+          "year": "1690 to 1800",
+          "title": "Spanish Texas",
+          "text": "Spain set up missions in east Texas from 1690. By 1800 it had three permanent settlements: San Antonio, Goliad and Nacogdoches.",
+          "source": "s1"
+        },
+        {
+          "year": "1821",
+          "title": "Mexican Texas",
+          "text": "Texas became part of Mexico, which encouraged colonization, and the Austins brought 300 American families.",
+          "source": "s1"
+        },
+        {
+          "year": "1835 to 1836",
+          "title": "The Texas Revolution",
+          "text": "By 1835 about 20,000 settlers and more than 4,000 enslaved people lived in east Texas. In the revolution, Santa Anna stormed the Alamo and his forces executed about 350 Texan prisoners, and Texas declared itself an independent republic in 1836.",
+          "source": "s1"
+        },
+        {
+          "year": "1845 to 1861",
+          "title": "Annexation and secession",
+          "text": "Texas was annexed as the 28th state in 1845 and joined the Confederacy in 1861.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1845",
+          "title": "Statehood",
+          "text": "Texas was admitted to the Union on December 29, 1845, the 28th state.",
+          "source": "s2"
+        },
+        {
+          "year": "1901",
+          "title": "Spindletop",
+          "text": "The Spindletop oil field near Beaumont launched an oil boom.",
+          "source": "s1"
+        },
+        {
+          "year": "1961 to 1963",
+          "title": "Houston and Dallas",
+          "text": "Houston was chosen for NASA's Manned Spacecraft Center in 1961. President Kennedy was assassinated in Dallas in 1963.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Texas",
+          "publisher": "EBSCO Research Starters (R. Baird Shuman, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-texas",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Utah": {
+      "summary": "From ancient peoples and Spanish expeditions to Mormon settlement, the Utah War, Mountain Meadows, the railroad and statehood.",
+      "turning_points": [
+        {
+          "year": "1776",
+          "title": "The Dominguez-Escalante expedition",
+          "text": "Franciscan priests Dominguez and Escalante led an expedition from Santa Fe through the region looking for a route to California.",
+          "source": "s1"
+        },
+        {
+          "year": "1847 to 1850",
+          "title": "Mormon settlement",
+          "text": "Brigham Young's company reached the Great Salt Lake Valley in 1847. Young declared the state of Deseret, but Congress created the smaller Utah Territory in 1850.",
+          "source": "s1"
+        },
+        {
+          "year": "1853 to 1854",
+          "title": "The Walker War",
+          "text": "The Walker War with the Utes began in 1853 and ended the next year.",
+          "source": "s1"
+        },
+        {
+          "year": "1857 to 1858",
+          "title": "The Utah War and Mountain Meadows",
+          "text": "President Buchanan sent about 2,500 troops toward Salt Lake City in 1857. During the conflict Mormons killed more than 100 non-Mormon emigrants in southern Utah. Peace came in 1858.",
+          "source": "s1"
+        },
+        {
+          "year": "1869",
+          "title": "The transcontinental railroad",
+          "text": "The transcontinental railroad was completed in Utah.",
+          "source": "s1"
+        },
+        {
+          "year": "1890 to 1896",
+          "title": "Polygamy and statehood",
+          "text": "Church president Wilford Woodruff renounced polygamy in 1890. A constitution banning it and separating church and state was ratified in 1895, and Utah became the 45th state in 1896.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Utah",
+          "publisher": "EBSCO Research Starters (Charles F. Bahmueller, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-utah",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Vermont": {
+      "summary": "From the New Hampshire Grants and the Green Mountain Boys to an independent republic, statehood and early environmental law.",
+      "turning_points": [
+        {
+          "year": "1609",
+          "title": "Champlain",
+          "text": "Samuel de Champlain claimed the area for France.",
+          "source": "s1"
+        },
+        {
+          "year": "1750 to 1770",
+          "title": "The Grants and the Green Mountain Boys",
+          "text": "New Hampshire granted 138 towns on 3 million acres between 1750 and 1764. When New York claimed the same land, Ethan Allen's Green Mountain Boys drove out New York settlers.",
+          "source": "s1"
+        },
+        {
+          "year": "1775 to 1777",
+          "title": "Revolution",
+          "text": "The Green Mountain Boys captured Fort Ticonderoga in 1775, and the Battle of Bennington was fought in 1777.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1777 to 1791",
+          "title": "An independent republic",
+          "text": "Residents declared independence in 1777 as New Connecticut, soon renamed Vermont. Vermont paid New York $30,000 to settle the land dispute in 1790 and became the 14th state in 1791.",
+          "source": "s1"
+        },
+        {
+          "year": "1791",
+          "title": "Statehood",
+          "text": "Vermont was admitted to the Union on March 4, 1791, the 14th state.",
+          "source": "s2"
+        },
+        {
+          "year": "1891",
+          "title": "Tourism",
+          "text": "Vermont became the first state to open a state publicity office to attract tourists.",
+          "source": "s1"
+        },
+        {
+          "year": "1970",
+          "title": "Environmental law",
+          "text": "The Environmental Control Law was passed to limit pollution and development.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Vermont",
+          "publisher": "EBSCO Research Starters (Lauren M. Mitchell, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-vermont",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Virginia": {
+      "summary": "From the Powhatan chiefdom and Jamestown to the birth of American slavery, revolution, the Confederate capital and Appomattox.",
+      "turning_points": [
+        {
+          "year": "1607",
+          "title": "Jamestown",
+          "text": "The English founded Jamestown in the lands of the Powhatan Confederacy. Tobacco, first grown by Native Americans, became the colony's crop.",
+          "source": "s1"
+        },
+        {
+          "year": "1619",
+          "title": "Africans arrive; the first assembly",
+          "text": "The first Africans arrived in the colony, and the first legislative assembly met at Jamestown.",
+          "source": "s1",
+          "event": "slavery-united-states"
+        },
+        {
+          "year": "1661 to 1676",
+          "title": "Slavery made law; Bacon's Rebellion",
+          "text": "Virginia legalized slavery in 1661. In 1676 Nathaniel Bacon led a popular revolt against Governor William Berkeley.",
+          "source": "s1",
+          "event": "slavery-united-states"
+        },
+        {
+          "year": "1765 to 1781",
+          "title": "Revolution",
+          "text": "The House of Burgesses opposed the Stamp Act in 1765. Virginia declared independence in June 1776, Thomas Jefferson largely wrote the Declaration of Independence, and American and French forces defeated Cornwallis at Yorktown.",
+          "source": "s1",
+          "event": "american-revolutionary-war"
+        },
+        {
+          "year": "1788",
+          "title": "Ratifying the Constitution",
+          "text": "Virginia ratified the U.S. Constitution on June 25, 1788, the 10th of the original thirteen states to do so.",
+          "source": "s2"
+        },
+        {
+          "year": "1789 to 1825",
+          "title": "Virginia presidents",
+          "text": "Four of the first five presidents, from George Washington to James Monroe, were Virginians.",
+          "source": "s1"
+        },
+        {
+          "year": "1859",
+          "title": "Harpers Ferry",
+          "text": "John Brown seized the federal arsenal at Harpers Ferry; Colonel Robert E. Lee put down the raid.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1865",
+          "title": "Confederate capital and Appomattox",
+          "text": "Virginia left the Union in April 1861 and Richmond became the Confederate capital. Lee surrendered at Appomattox Court House in April 1865, effectively ending the war.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1870",
+          "title": "Readmission",
+          "text": "Virginia was readmitted to the Union on January 26, 1870.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Virginia",
+          "publisher": "EBSCO Research Starters (Michael Witkoski, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-virginia",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Washington": {
+      "summary": "From Coast Salish and Plateau nations and the fur trade to forced treaties, railroads, labor wars, Hanford and Boeing.",
+      "turning_points": [
+        {
+          "year": "1792 to 1825",
+          "title": "Explorers and the fur trade",
+          "text": "Robert Gray explored the Columbia River and George Vancouver explored Puget Sound in 1792. The Hudson's Bay Company dominated the region from 1821 and built Fort Vancouver in 1825.",
+          "source": "s1"
+        },
+        {
+          "year": "1836 to 1847",
+          "title": "The Whitman mission",
+          "text": "Marcus and Narcissa Whitman founded a mission at Waiilatpu in 1836 that the Cayuse resented. In 1847 the Cayuse attacked the mission and killed the Whitmans.",
+          "source": "s1"
+        },
+        {
+          "year": "1846 to 1853",
+          "title": "Border and territory",
+          "text": "The United States and Britain set the boundary at the 49th parallel in 1846. Congress created Washington Territory on March 2, 1853, and its legislature barred Chinese immigrants from voting.",
+          "source": "s1"
+        },
+        {
+          "year": "1855 to 1858",
+          "title": "Treaties and the Yakima War",
+          "text": "Governor Isaac Stevens pressed treaties on the tribes; in the Treaty of Point Elliott fifteen tribes ceded Puget Sound. The Yakima War followed, and tribes were forced onto reservations.",
+          "source": "s1"
+        },
+        {
+          "year": "1883 to 1899",
+          "title": "Railroads, statehood and the Klondike",
+          "text": "The Northern Pacific reached Tacoma in 1883. Washington became the 42nd state on November 11, 1889, and the Klondike gold rush of 1897 to 1899 fueled Seattle's growth.",
+          "source": "s1"
+        },
+        {
+          "year": "1910 to 1919",
+          "title": "Votes for women and labor wars",
+          "text": "Washington gave women the vote in 1910. The Everett Massacre came on November 5, 1916, and in 1919 Seattle held a general strike and labor violence broke out in Centralia.",
+          "source": "s1"
+        },
+        {
+          "year": "1933 to 1945",
+          "title": "Dams and war",
+          "text": "The Grand Coulee Dam, begun in 1933, was completed in 1941. In World War II Japanese Americans were sent to camps, and the Hanford Engineer Works made plutonium for the atomic bomb.",
+          "source": "s1",
+          "event": "japanese-american-incarceration"
+        },
+        {
+          "year": "1980",
+          "title": "Mount St. Helens",
+          "text": "Mount St. Helens erupted.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "Washington (WA)",
+          "publisher": "EBSCO Research Starters (Eric Badertscher, 2023)",
+          "url": "https://ebsco.com/research-starters/geography-and-cartography/washington",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "West Virginia": {
+      "summary": "A state born of the Civil War, shaped by coal: Harpers Ferry, statehood, feuds, mine disasters and the mine wars.",
+      "turning_points": [
+        {
+          "year": "1776 to 1851",
+          "title": "The west against the east",
+          "text": "Western Virginia asked the Continental Congress for independence from Virginia in 1776. Its demands for fairer representation failed in 1829 and were only partly met in 1851.",
+          "source": "s1"
+        },
+        {
+          "year": "1859",
+          "title": "Harpers Ferry",
+          "text": "John Brown seized the federal armory at Harpers Ferry to start a revolt against slavery. He was hanged for treason.",
+          "source": "s1"
+        },
+        {
+          "year": "1861 to 1863",
+          "title": "A new state",
+          "text": "Western counties met at Wheeling in 1861 and formed a new state government, which took the name West Virginia. Lincoln approved its admission in December 1862, and it entered the Union in 1863.",
+          "source": "s1",
+          "event": "american-civil-war"
+        },
+        {
+          "year": "1863",
+          "title": "Statehood",
+          "text": "West Virginia was admitted to the Union on June 20, 1863, the 35th state.",
+          "source": "s2"
+        },
+        {
+          "year": "1882 to 1880s",
+          "title": "The Hatfield-McCoy feud",
+          "text": "The feud killed more than a dozen people.",
+          "source": "s1"
+        },
+        {
+          "year": "1907",
+          "title": "Monongah",
+          "text": "537 people died in mining accidents in 1907, 362 of them in the Monongah mine, the worst mining disaster in U.S. history.",
+          "source": "s1"
+        },
+        {
+          "year": "1920",
+          "title": "The Matewan Massacre",
+          "text": "More than ten people died in a gunfight between striking miners and mine owners' forces.",
+          "source": "s1"
+        },
+        {
+          "year": "1960s",
+          "title": "The War on Poverty",
+          "text": "After decades of deep poverty, West Virginia received major federal aid in President Johnson's War on Poverty.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of West Virginia",
+          "publisher": "EBSCO Research Starters (Michael Witkoski, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-west-virginia",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
+        }
+      ]
+    },
+    "Wisconsin": {
+      "summary": "From effigy-mound builders and the fur trade at Green Bay to statehood, the birth of the Republican Party and the Progressive era.",
+      "turning_points": [
+        {
+          "year": "About 3,000 to 1,000 years ago",
+          "title": "Mound builders and farmers",
+          "text": "Woodland peoples built large mounds; later Mississippian peoples lived in big permanent villages and grew corn, beans and squash.",
+          "source": "s1"
+        },
+        {
+          "year": "1634 to 1717",
+          "title": "French contact and the fur trade",
+          "text": "Jean Nicolet reached Wisconsin in 1634 and made peace with the Ho-Chunk (Winnebago). Iroquois wars in the 1640s drove other nations west into Wisconsin. A French mission was founded at Green Bay in 1671 and a fort in 1717.",
+          "source": "s1"
+        },
+        {
+          "year": "1836 to 1854",
+          "title": "Territory, statehood and a new party",
+          "text": "Wisconsin Territory was created in 1836, and Wisconsin became the 30th state in 1848. The Republican Party of Wisconsin was founded at Ripon in 1854.",
+          "source": "s1"
+        },
+        {
+          "year": "1870s to 1880s",
+          "title": "Mining and lumber",
+          "text": "Zinc mining began in the southwest in the 1870s, lumber boomed in the north, and iron mining followed in the 1880s.",
+          "source": "s1"
+        },
+        {
+          "year": "1900 to 1934",
+          "title": "Progressives and Socialists",
+          "text": "Robert La Follette led the Progressive movement as governor from 1900 to 1906. Milwaukee elected Socialist mayors in 1910, 1916 and 1948, and the Wisconsin Progressive Party was founded in 1934.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Wisconsin",
+          "publisher": "EBSCO Research Starters (Rose Secrest, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-wisconsin",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Wyoming": {
+      "summary": "From Fort Laramie and the overland trails to the railroad, the first votes for women, the Johnson County War and energy.",
+      "turning_points": [
+        {
+          "year": "1807 to 1834",
+          "title": "Explorers and traders",
+          "text": "John Colter crossed the Yellowstone area in 1807. Traders founded Fort William, later Fort Laramie, in 1834.",
+          "source": "s1"
+        },
+        {
+          "year": "1866 to 1868",
+          "title": "Forts and treaties",
+          "text": "The Army opened Fort Phil Kearny in 1866 and closed it in 1868 after a treaty with the Sioux.",
+          "source": "s1"
+        },
+        {
+          "year": "1867 to 1869",
+          "title": "Gold, rails and women's votes",
+          "text": "Gold was found at South Pass in 1867, and the Union Pacific crossed Wyoming in 1868. In 1869 the territorial legislature became the first to give women the vote, jury service and the right to hold office.",
+          "source": "s1"
+        },
+        {
+          "year": "1876",
+          "title": "Fighting over the Black Hills",
+          "text": "After fighting over the Black Hills, the last Native warriors surrendered or fled and were settled on reservations.",
+          "source": "s1"
+        },
+        {
+          "year": "1890",
+          "title": "Statehood",
+          "text": "Wyoming was admitted to the Union on July 10, 1890, the 44th state.",
+          "source": "s2"
+        },
+        {
+          "year": "1892",
+          "title": "The Johnson County War",
+          "text": "The Wyoming Stock Growers Association launched the Johnson County Cattle War.",
+          "source": "s1"
+        },
+        {
+          "year": "1924",
+          "title": "First woman governor",
+          "text": "Wyoming was the first state to elect a woman governor.",
+          "source": "s1"
+        },
+        {
+          "year": "After 1945",
+          "title": "Uranium and missiles",
+          "text": "Uranium was discovered, and Wyoming became a main site for intercontinental missile testing.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "History of Wyoming",
+          "publisher": "EBSCO Research Starters (Charles F. Bahmueller, 2022)",
+          "url": "https://ebsco.com/research-starters/history/history-wyoming",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Admission of States to the Union: A Historical Reference Guide (R47747, updated January 6, 2026)",
+          "publisher": "Congressional Research Service (copy at EveryCRSReport)",
+          "url": "https://www.everycrsreport.com/reports/R47747.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; admission dates checked 2026-12-18"
         }
       ]
     }
