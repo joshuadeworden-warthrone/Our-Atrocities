@@ -5172,15 +5172,19 @@
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [
       "iran-contra-affair"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: CIA account checked; hostage count corrected to 66 (most held 444 days); film-credit claim replaced with what the source says."
       }
     ],
     "id": "argo-canadian-six",
@@ -5210,16 +5214,16 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Six US diplomats escaped the November 1979 seizure of the US embassy in Tehran and hid with Canadian diplomats [s1]. In January 1980 a CIA team, posing as a film crew scouting for a movie called 'Argo', flew them out of Iran on Canadian passports [s1].",
-      "who_was_affected": "Six US diplomats who would otherwise have joined the 52 hostages held for 444 days.",
-      "what_the_records_show": "The CIA has published its own account of the operation [s1].",
+      "what_happened": "Six US State Department staff escaped the November 1979 seizure of the US embassy in Tehran and took refuge in the homes of Canadian embassy officers [s1]. In late January 1980 a CIA team posing as a Canadian film crew, scouting for a movie called 'Argo', brought them out of Iran on Canadian passports [s1].",
+      "who_was_affected": "Six Americans who would otherwise have joined the hostages: 66 US personnel were taken, and most were held for 444 days [s1].",
+      "what_the_records_show": "The CIA has published its own account; its role was kept secret until 1997 [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Who deserves credit?",
           "positions": [
             {
-              "view": "Canada sheltered the diplomats and issued the passports; the 2012 film 'Argo' overstated the CIA's solo role.",
+              "view": "At the time Canada got the public credit ('Thank you Canada!' billboards); the CIA's part stayed secret until 1997. The 2012 film used CIA officer Tony Mendez as an adviser.",
               "source_id": "s1"
             }
           ]
@@ -5234,30 +5238,36 @@
         "publisher": "Central Intelligence Agency",
         "url": "https://www.cia.gov/stories/story/argo-the-ingenious-exfiltration-of-the-canadian-six/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "additions": [
+      "Add a source if the claim that the film 'Argo' understated Canada's role is wanted."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [
       "bay-of-pigs-and-operation-mongoose"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: CIA CSI collection and State Department history checked; added the latter for dates; uncited Penkovsky details moved to additions."
       }
     ],
     "id": "cuban-missile-crisis-intelligence",
@@ -5287,17 +5297,17 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On October 14, 1962 a U-2 spy plane photographed Soviet medium-range missile sites in Cuba [s1]. Analysts identified them using manuals passed by Soviet colonel Oleg Penkovsky, a source run jointly by the CIA and Britain's MI6 [s1]. The evidence let President Kennedy confront Moscow and negotiate the missiles' removal [s1].",
+      "what_happened": "On October 14, 1962 a U-2 spy plane photographed Soviet medium- and intermediate-range missile sites under construction in Cuba [s2]. The CIA's assessments of the missiles drew on material from Soviet colonel Oleg Penkovsky (code-named IRONBARK) [s1]. President Kennedy ordered a naval quarantine on October 22, and on October 28 Khrushchev agreed to remove the missiles [s2].",
       "who_was_affected": "People everywhere: the crisis was the closest the world came to nuclear war.",
       "what_the_records_show": "The CIA's Center for the Study of Intelligence has published the declassified documents [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
-          "question": "What did it cost?",
+          "question": "What led to the crisis, and what did it cost?",
           "positions": [
             {
-              "view": "Penkovsky was caught and executed by the Soviet Union in 1963. The crisis itself followed the US-backed Bay of Pigs invasion and Operation Mongoose.",
-              "source_id": "s1"
+              "view": "The crisis followed the US-backed Bay of Pigs invasion and the planning of Operation Mongoose. The US also secretly agreed to remove its Jupiter missiles from Turkey, which it did in April 1963.",
+              "source_id": "s2"
             }
           ]
         }
@@ -5311,28 +5321,44 @@
         "publisher": "Central Intelligence Agency, Center for the Study of Intelligence",
         "url": "https://www.cia.gov/resources/csi/books-monographs/cuban-missile-crisis-1962/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Cuban Missile Crisis, October 1962 (Milestones in the History of U.S. Foreign Relations)",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/milestones/1961-1968/cuban-missile-crisis",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "additions": [
+      "Add a source for Penkovsky being run jointly by CIA and MI6 and executed in 1963, and for his manuals helping identify the sites."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Bush NDU speech checked; months not in the source were removed from the text."
       }
     ],
     "id": "aq-khan-network-disrupted",
@@ -5362,7 +5388,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "US and British intelligence penetrated the network run by Pakistani scientist A.Q. Khan that sold nuclear weapons technology [s1]. In October 2003 a ship carrying centrifuge parts to Libya was intercepted, and in December Libya agreed to give up its weapons programs [s1]. President Bush described the operation in a February 11, 2004 speech [s1].",
+      "what_happened": "US and British intelligence penetrated the network run by Pakistani scientist A.Q. Khan, which sold nuclear weapons technology [s1]. German and Italian authorities stopped a ship carrying centrifuge parts to Libya, the BBC China, and Libya's leader then agreed to end his nuclear and chemical weapons programs [s1]. President Bush described the operation in a February 11, 2004 speech [s1].",
       "who_was_affected": "People in countries that might have gained nuclear weapons from the network.",
       "what_the_records_show": "President Bush's February 11, 2004 remarks at the National Defense University [s1].",
       "what_those_responsible_said": [],
@@ -5371,7 +5397,7 @@
           "question": "How well did it work?",
           "positions": [
             {
-              "view": "The network had already supplied Iran, North Korea and Libya for years before it was stopped.",
+              "view": "Before it was stopped, the network had given Iran, Libya and North Korea designs for Pakistan's older centrifuges.",
               "source_id": "s1"
             }
           ]
@@ -5386,28 +5412,34 @@
         "publisher": "The White House (archived)",
         "url": "https://georgewbush-whitehouse.archives.gov/news/releases/2004/02/20040211-4.html",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "additions": [
+      "Add a source for the October 2003 interception date and Libya's December 19, 2003 announcement."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: EO 12951 listing and USGS archive page checked; MEDEA and arms-control claims moved to additions."
       }
     ],
     "id": "medea-corona-declassification",
@@ -5437,9 +5469,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Executive Order 12951 of February 22, 1995 declassified more than 860,000 images from the CORONA, ARGON and LANYARD spy satellites (1960 to 1972) [s1]. Scientists, including the MEDEA group, have used them to study climate change, glaciers, deforestation and archaeological sites [s1].",
+      "what_happened": "Executive Order 12951, signed February 22, 1995, released imagery from US spy satellites [s1]. The CORONA, ARGON and LANYARD satellites had taken more than 860,000 images of the Earth's surface between 1960 and 1972, and the declassified images are now in the USGS archive, valued for global change research [s2].",
       "who_was_affected": "Scientists and the public.",
-      "what_the_records_show": "Executive Order 12951 [s1]. Satellite intelligence also verified arms-control treaties such as SALT and START.",
+      "what_the_records_show": "Executive Order 12951 (60 FR 10789) [s1] and the USGS declassified-imagery archive [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -5451,29 +5483,44 @@
         "publisher": "Federal Register / National Archives",
         "url": "https://www.archives.gov/federal-register/executive-orders/1995.html",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Declassified Satellite Imagery - 1",
+        "publisher": "U.S. Geological Survey, EROS Center",
+        "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-1",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add a source for the arms-control verification point or cut it."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "additions": [
+      "Add sources for the MEDEA scientists' use of the images and for satellite verification of SALT and START."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: FDA history page checked; Kefauver-Harris efficacy detail and US trial-samples dispute moved to additions (not on the page)."
       }
     ],
     "id": "thalidomide-kelsey",
@@ -5503,21 +5550,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 1960 FDA medical officer Frances Kelsey refused to approve thalidomide, a sedative already sold in dozens of countries, because the safety data were inadequate [s1]. The drug was found to cause severe birth defects, and the episode led Congress to pass the 1962 Kefauver-Harris amendments requiring proof that drugs are effective and safe [s1].",
-      "who_was_affected": "American families: thousands of babies were born with severe defects in countries where the drug was sold.",
+      "what_happened": "FDA medical officer Frances Kelsey refused to approve thalidomide, a sedative already available in dozens of countries, because of inadequate evidence of its safety, and it was never marketed in the US [s1]. The drug was shown to cause rare, severe birth defects in thousands of babies, and the episode helped Congress pass the 1962 Drug Amendments [s1].",
+      "who_was_affected": "American families. Elsewhere the defects eventually involved thousands of babies [s1].",
       "what_the_records_show": "The FDA's history office documents Kelsey's review [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Was the US fully spared?",
-          "positions": [
-            {
-              "view": "The maker had given samples to US doctors in trials, and some American babies were affected.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -5527,28 +5564,34 @@
         "publisher": "US Food and Drug Administration",
         "url": "https://www.fda.gov/about-fda/fda-history-exhibits/frances-oldham-kelsey-medical-reviewer-famous-averting-public-health-tragedy",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "additions": [
+      "Add a source for the 1962 amendments requiring proof of effectiveness, and for US trial samples reaching American patients."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: NHGRI pages checked; added the fact sheet for funding and open-data claims."
       }
     ],
     "id": "human-genome-project",
@@ -5578,7 +5621,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "From 1990 to 2003 an international project led by the NIH and the Department of Energy sequenced the human genome and released the data freely [s1].",
+      "what_happened": "From 1990 to 2003 an international consortium, funded on the US side by the National Institutes of Health and the Department of Energy, produced the first sequence of the human genome and made the data public shortly after it was generated [s1] [s2].",
       "who_was_affected": "Patients and researchers worldwide; the data underpin genetic testing and new medicines.",
       "what_the_records_show": "The National Human Genome Research Institute documents the project [s1].",
       "what_those_responsible_said": [],
@@ -5592,30 +5635,43 @@
         "publisher": "National Human Genome Research Institute (NIH)",
         "url": "https://www.genome.gov/human-genome-project",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Human Genome Project Fact Sheet",
+        "publisher": "National Human Genome Research Institute",
+        "url": "https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genome-project",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [
       "moon-landing-hoax"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: NASA mission page checked."
       }
     ],
     "id": "apollo-11",
@@ -5646,7 +5702,7 @@
     "content_warning": false,
     "sections": {
       "what_happened": "On July 20, 1969 NASA astronauts Neil Armstrong and Buzz Aldrin landed on the Moon, while Michael Collins orbited above; all three returned on July 24 [s1].",
-      "who_was_affected": "People worldwide; the mission returned lunar samples still studied by scientists.",
+      "who_was_affected": "People worldwide; NASA keeps the samples collected on the Moon for study [s1].",
       "what_the_records_show": "NASA's mission records [s1]. See the moon-landing hoax entry for the evidence that it happened.",
       "what_those_responsible_said": [],
       "what_is_disputed": []
@@ -5659,28 +5715,31 @@
         "publisher": "NASA",
         "url": "https://www.nasa.gov/mission/apollo-11/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: NASA Hubble page checked; mirror repair and expansion-rate claims moved to additions."
       }
     ],
     "id": "hubble-space-telescope",
@@ -5710,8 +5769,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "NASA launched the Hubble Space Telescope on April 24, 1990; after astronauts corrected its flawed mirror in 1993, it transformed astronomy, including measuring the universe's expansion rate [s1].",
-      "who_was_affected": "Scientists and the public; Hubble images are free to use.",
+      "what_happened": "NASA launched the Hubble Space Telescope on April 24, 1990, and it has transformed astronomy, including helping discover dark energy [s1].",
+      "who_was_affected": "Scientists and the public; NASA's galleries let anyone view and download high-resolution Hubble images [s1].",
       "what_the_records_show": "NASA's Hubble mission pages [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
@@ -5724,28 +5783,34 @@
         "publisher": "NASA",
         "url": "https://science.nasa.gov/mission/hubble/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "additions": [
+      "Add a source for the 1993 servicing mission that corrected the flawed mirror and for the expansion-rate measurement."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: USGS Landsat 1 page checked; 'longest record' wording replaced with the page's own."
       }
     ],
     "id": "landsat",
@@ -5775,7 +5840,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Landsat 1 launched on July 23, 1972, beginning the longest continuous record of Earth's land surface from space [s1]. Since 2008 the archive has been free to all [s1].",
+      "what_happened": "Landsat 1 launched on July 23, 1972, and since then Landsat satellites have continuously imaged the Earth's land surface from space [s1]. A 2008 policy change made the data free and open to all [s1].",
       "who_was_affected": "Farmers, scientists, governments and disaster responders worldwide.",
       "what_the_records_show": "The USGS Landsat Missions pages [s1].",
       "what_those_responsible_said": [],
@@ -5789,28 +5854,31 @@
         "publisher": "US Geological Survey",
         "url": "https://www.usgs.gov/landsat-missions/landsat-1",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: old DARPA timeline URL no longer covered ARPANET; replaced with DARPA's ARPANET feature and checked."
       }
     ],
     "id": "arpanet",
@@ -5840,7 +5908,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On October 29, 1969 the first message was sent over ARPANET, a computer network funded by the Defense Department's research agency [s1]. Its packet-switching design and later protocols became the basis of the internet [s1].",
+      "what_happened": "On October 29, 1969 the first computer-to-computer signal was sent over ARPANET, between UCLA and the Stanford Research Institute, in work funded by the Defense Department's Advanced Research Projects Agency [s1]. Its packet-switching design and the later TCP/IP protocols, adopted in January 1983, became the roots of the modern internet [s1].",
       "who_was_affected": "Billions of internet users.",
       "what_the_records_show": "DARPA's own history [s1].",
       "what_those_responsible_said": [],
@@ -5850,32 +5918,35 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "ARPANET (DARPA timeline)",
-        "publisher": "Defense Advanced Research Projects Agency",
-        "url": "https://www.darpa.mil/about-us/timeline/arpanet",
+        "title": "ARPANET",
+        "publisher": "DARPA",
+        "url": "https://www.darpa.mil/news/features/arpanet",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: NWS timeline checked; National Hurricane Center details rephrased to what the timeline shows."
       }
     ],
     "id": "hurricane-warning-system",
@@ -5905,7 +5976,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The federal weather service, founded in 1870, built a national warning system; today NOAA's National Hurricane Center uses satellites, aircraft and models to issue hurricane forecasts and warnings [s1].",
+      "what_happened": "A national weather service was created by Congress in 1870 [s1]. In 1898 President McKinley ordered a hurricane warning network in the West Indies, a hurricane warning service followed in 1935, and forecasters have since added aircraft observations, weather satellites (from 1960) and computer models [s1].",
       "who_was_affected": "People in coastal communities in the US and neighboring countries.",
       "what_the_records_show": "The National Weather Service's history timeline [s1].",
       "what_those_responsible_said": [],
@@ -5919,32 +5990,37 @@
         "publisher": "National Weather Service (NOAA)",
         "url": "https://www.weather.gov/timeline",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add a source on lives saved or forecast accuracy improvements."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "additions": [
+      "Add a source on lives saved or forecast accuracy improvements."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [
       "cointelpro",
       "racial-terror-lynching"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: FBI case history checked; verdict wording corrected; COINTELPRO comparison (not in the source) moved to additions."
       }
     ],
     "id": "mississippi-burning-investigation",
@@ -5974,21 +6050,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After civil rights workers James Chaney, Andrew Goodman and Michael Schwerner disappeared in Neshoba County, Mississippi on June 21, 1964, the FBI opened a major investigation, MIBURN, and found their bodies in August [s1]. In 1967 a federal jury convicted seven men of civil rights violations [s1].",
+      "what_happened": "After civil rights workers James Chaney, Andrew Goodman and Michael Schwerner disappeared in Neshoba County, Mississippi on June 21, 1964, following their arrest by a deputy sheriff, the FBI opened a major investigation, MIBURN, and exhumed their bodies from an earthen dam on August 4 [s1]. On October 20, 1967 seven of the 18 defendants were found guilty, though none of murder [s1].",
       "who_was_affected": "The victims' families and the civil rights movement.",
       "what_the_records_show": "The FBI's own case history [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "The same FBI, the same years",
-          "positions": [
-            {
-              "view": "At the same time the FBI was spying on and disrupting civil rights groups under COINTELPRO; see that entry.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -5998,18 +6064,20 @@
         "publisher": "Federal Bureau of Investigation",
         "url": "https://www.fbi.gov/history/famous-cases/mississippi-burning",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "additions": [
+      "Link the COINTELPRO entry as context: the FBI was surveilling civil rights groups in the same years (needs its own source here)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
@@ -6018,11 +6086,15 @@
       "operation-paperclip",
       "nuremberg-trials"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Tried to verify; source would not open, stays in review."
       }
     ],
     "id": "osi-nazi-prosecutions",
@@ -6076,28 +6148,33 @@
         "publisher": "US Department of Justice",
         "url": "https://www.justice.gov/sites/default/files/criminal/legacy/2011/03/14/12-2008osu-accountability.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: justice.gov PDF fails from this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing."
+      "s1 (the 2008 DOJ report) would not open here. Open it, or add the 2006 OSI history report, and check the 1979 founding, 'more than 100' and Paperclip claims."
     ],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: replaced the CDC overview (no history) with the CDC Museum's polio page; Cutter figures checked and corrected (260 paralyzed, 10 died)."
       }
     ],
     "id": "polio-vaccine-1955",
@@ -6127,7 +6204,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On April 12, 1955 the Salk polio vaccine was declared safe and effective, and the Public Health Service licensed it the same day [s1]. Federal programs then helped vaccinate tens of millions of children, and US polio cases fell sharply [s1].",
+      "what_happened": "In 1955, after field trials the year before, the Salk polio vaccine was licensed in just two hours [s1]. State and local health departments launched campaigns to vaccinate millions, and new US polio cases dropped every year until the last endemic case in 1979 [s1].",
       "who_was_affected": "American children, who had faced yearly polio epidemics.",
       "what_the_records_show": "CDC history of polio vaccination [s1].",
       "what_those_responsible_said": [],
@@ -6136,7 +6213,7 @@
           "question": "The Cutter incident",
           "positions": [
             {
-              "view": "In 1955 faulty vaccine from Cutter Laboratories caused polio in about 40,000 children and killed 10; this led to tighter federal vaccine oversight.",
+              "view": "In 1955 faulty vaccine from Cutter Laboratories caused 40,000 cases of polio in recently vaccinated children; 260 children were paralyzed and ten died. The investigation led to rigid production controls.",
               "source_id": "s1"
             }
           ]
@@ -6147,33 +6224,38 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "History of polio vaccination",
-        "publisher": "Centers for Disease Control and Prevention",
-        "url": "https://www.cdc.gov/polio/about/index.html",
+        "title": "Polio and the Epidemic Intelligence Service (Story of CDC)",
+        "publisher": "CDC Museum",
+        "url": "https://www.cdc.gov/museum/online/story-of-cdc/polio/index.html",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Check s1 URL and the Cutter figures."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "additions": [
+      "Add a source for the April 12, 1955 announcement date."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: guessed URL replaced with the Presidential Unit Citation; 33,000 checked."
       }
     ],
     "id": "coast-guard-katrina-rescues",
@@ -6203,55 +6285,50 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After Hurricane Katrina struck on August 29, 2005, the Coast Guard rescued more than 33,000 people from flooded areas of the Gulf Coast [s1].",
+      "what_happened": "After Hurricane Katrina struck on August 29, 2005, the Coast Guard rescued more than 33,000 people by September 13, using more than 4,500 personnel, 130 small boats and 60 aircraft [s1].",
       "who_was_affected": "Residents trapped by flooding in New Orleans and along the coast.",
-      "what_the_records_show": "The Coast Guard's history of its Katrina response [s1].",
+      "what_the_records_show": "The Presidential Unit Citation awarded to the Coast Guard for its Katrina response [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "The wider response",
-          "positions": [
-            {
-              "view": "The overall federal response to Katrina was widely criticized, including by Congress, for delays.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
         "id": "s1",
         "tier": 1,
-        "title": "Hurricane Katrina (Coast Guard history)",
-        "publisher": "US Coast Guard Historian's Office",
-        "url": "https://www.history.uscg.mil/Browse-by-Topic/Notable-People/All/Article/1748513/",
+        "title": "Presidential Unit Citation, U.S. Coast Guard, Hurricane Katrina (Aug 29 to Sep 13, 2005)",
+        "publisher": "U.S. Coast Guard",
+        "url": "https://www.uscg.mil/Portals/0/OurOrganization/auxiliary/awards/PUC_citation0506.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "s1 URL is a guess; find the Coast Guard history page and a House report on the wider response."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "additions": [
+      "Add the House select committee report 'A Failure of Initiative' (2006) for criticism of the wider federal response."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [
       "nsa-mass-surveillance-2013"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Senate Intelligence Committee report list and Senate Historical Office page checked; Snowden follow-up moved to additions."
       }
     ],
     "id": "church-committee-and-fisa",
@@ -6281,21 +6358,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 1975 and 1976 the Senate's Church Committee investigated the CIA, FBI and NSA and exposed assassination plots, COINTELPRO, mail opening and illegal surveillance [s1]. Congress created permanent intelligence committees and passed the Foreign Intelligence Surveillance Act of 1978, requiring court approval for national-security wiretaps [s1].",
+      "what_happened": "In 1975 and 1976 the Senate's Church Committee investigated the CIA, FBI, IRS and NSA, including the FBI's COINTELPRO and NSA surveillance programs [s2], and reported on assassination plots against foreign leaders and mail opening [s1]. The Senate created a permanent intelligence committee in 1976, and the Foreign Intelligence Surveillance Act of 1978 required warrants from a new FISA Court for national-security wiretaps [s2].",
       "who_was_affected": "Americans whose rights the agencies had violated, and the public.",
-      "what_the_records_show": "The Senate Intelligence Committee publishes the Church Committee's reports [s1].",
+      "what_the_records_show": "The Senate Intelligence Committee publishes the Church Committee's reports and hearings [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Did the reforms hold?",
-          "positions": [
-            {
-              "view": "The 2013 Snowden disclosures showed that mass surveillance later grew under the FISA court's approval; see the NSA entries.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -6305,13 +6372,21 @@
         "publisher": "US Senate Select Committee on Intelligence",
         "url": "https://www.intelligence.senate.gov/resources/intelligence-related-commissions",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities (Church Committee)",
+        "publisher": "U.S. Senate Historical Office",
+        "url": "https://www.senate.gov/about/powers-procedures/investigations/church-committee.htm",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -6322,17 +6397,25 @@
       "cia-assassination-plots",
       "operation-chaos-shamrock-minaret",
       "mkultra"
-    ]
+    ],
+    "additions": [
+      "Add a source for the 2013 Snowden disclosures showing later FISA-court-approved bulk collection."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Tried to verify; report PDF fails from this fetcher, stays in review."
       }
     ],
     "id": "senate-torture-report-2014",
@@ -6386,12 +6469,12 @@
         "publisher": "US Government Publishing Office (govinfo)",
         "url": "https://www.govinfo.gov/content/pkg/CRPT-113srpt288/pdf/CRPT-113srpt288.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: govinfo PDF fails from this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
+      "s1 (the report PDF on govinfo) would not open here; the govinfo details page confirms only the title and date. Open the PDF and check the six-million-pages, 'brutal', 'not effective' and 'misled' findings.",
       "Add a source for the 2015 McCain-Feinstein amendment."
     ],
     "scale": {
@@ -6401,19 +6484,24 @@
     },
     "responds_to": [
       "cia-detention-interrogation"
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [
       "freedom-of-information-act"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: added the LII opinion text, already checked for the Pentagon Papers entry."
       }
     ],
     "id": "new-york-times-v-united-states",
@@ -6443,7 +6531,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On June 30, 1971 the Supreme Court ruled 6 to 3 that the government had not justified stopping The New York Times and The Washington Post from publishing the Pentagon Papers [s1].",
+      "what_happened": "On June 30, 1971 the Supreme Court ruled 6 to 3 that the government had not justified stopping The New York Times and The Washington Post from publishing the Pentagon Papers [s1] [s2].",
       "who_was_affected": "The press and the public.",
       "what_the_records_show": "The decision, 403 U.S. 713 [s1].",
       "what_those_responsible_said": [],
@@ -6457,13 +6545,21 @@
         "publisher": "Library of Congress, US Reports",
         "url": "https://www.loc.gov/item/usrep403713/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "loc.gov fails from this fetcher today (opened 2026-12-18 under pentagon-papers) 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "New York Times Co. v. United States, 403 U.S. 713 (June 30, 1971), opinion text",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "url": "https://www.law.cornell.edu/supremecourt/text/403/713",
+        "link_status": "opened and read under pentagon-papers; date and 6-3 ruling checked 2026-12-18",
+        "archived_url": "",
+        "checked": "2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -6471,7 +6567,8 @@
     },
     "responds_to": [
       "pentagon-papers"
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
@@ -6479,11 +6576,15 @@
     "related": [
       "church-committee-and-fisa"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "s1 opened; break-in claims not in it, stays in review."
       }
     ],
     "id": "media-pennsylvania-fbi-burglary",
@@ -6537,12 +6638,12 @@
         "publisher": "Federal Bureau of Investigation",
         "url": "https://vault.fbi.gov/cointel-pro",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; confirms COINTELPRO (1956–1971) only 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
+      "s1 (FBI Vault) confirms COINTELPRO but not the Media break-in, the Citizens' Commission, the mailed files or the 2014 reveal. Add a source for those (for example the Church Committee's Book III).",
       "Add a source tying the break-in to the Church Committee (for example the committee report)."
     ],
     "scale": {
@@ -6552,20 +6653,25 @@
     },
     "responds_to": [
       "cointelpro"
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [
       "nuremberg-trials",
       "unit-731"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: checked against the judgment text; death-sentence count and Hirohito/Unit 731 dispute moved to additions (not in the pages opened)."
       }
     ],
     "id": "tokyo-war-crimes-tribunal",
@@ -6595,37 +6701,45 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The International Military Tribunal for the Far East tried 28 Japanese leaders for war crimes from 1946 to 1948 [s1]. Seven were sentenced to death, including former prime minister Hideki Tojo [s1].",
+      "what_happened": "The International Military Tribunal for the Far East tried 28 Japanese leaders from 1946 to 1948 [s2]. Its judgment gave verdicts on 25 of them and found former prime minister Hideki Tojo guilty on several counts, including Count 54 [s3].",
       "who_was_affected": "Victims of Japanese war crimes across Asia, including Nanjing.",
-      "what_the_records_show": "The tribunal's records and judgment [s1].",
+      "what_the_records_show": "The tribunal's judgment [s2] [s3]; UVA Law Library keeps a digital archive of Pacific war crimes trials [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Who was left out?",
-          "positions": [
-            {
-              "view": "The US kept Emperor Hirohito from trial and granted Unit 731 leaders immunity.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
         "id": "s1",
         "tier": 2,
-        "title": "International Military Tribunal for the Far East (Tokyo trial) digital collection",
-        "publisher": "University of Virginia Law Library",
-        "url": "https://imtfe.law.virginia.edu/",
+        "title": "Pacific War Crimes Trials archive",
+        "publisher": "UVA Law Library",
+        "url": "https://pwct.law.virginia.edu/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; the old URL redirects here; general archive only 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Judgment of the International Military Tribunal for the Far East (index and list of defendants)",
+        "publisher": "HyperWar (ibiblio), transcription of the 1948 judgment",
+        "url": "https://www.ibiblio.org/hyperwar/PTO/IMTFE/index.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "IMTFE Judgment, Chapter X: Verdicts",
+        "publisher": "HyperWar (ibiblio), transcription of the 1948 judgment",
+        "url": "https://www.ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-10.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -6634,20 +6748,28 @@
     "responds_to": [
       "japan-war-crimes-asia",
       "nanjing-massacre"
-    ]
+    ],
+    "additions": [
+      "Add a source for the seven death sentences (including Tojo), and for the US decisions not to try Emperor Hirohito and to grant Unit 731 leaders immunity."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [
       "ictr",
       "nuremberg-trials"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: ICTY key figures (161) and About page checked; Karadžić and Mladić convictions cited to tribunal records already checked for the Bosnia and Srebrenica entries."
       }
     ],
     "id": "icty",
@@ -6677,7 +6799,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The UN Security Council created the ICTY in 1993 [s1]. It indicted 161 people for crimes in the wars in the former Yugoslavia and convicted Bosnian Serb leaders Radovan Karadžić and Ratko Mladić of genocide at Srebrenica [s1].",
+      "what_happened": "The UN Security Council created the ICTY in May 1993 [s2]. It indicted 161 people for crimes in the wars in the former Yugoslavia [s1], and convicted Bosnian Serb leaders Radovan Karadžić [s3] and Ratko Mladić [s4] of genocide at Srebrenica.",
       "who_was_affected": "Victims of the Yugoslav wars.",
       "what_the_records_show": "The tribunal's key figures and case records [s1].",
       "what_those_responsible_said": [],
@@ -6691,13 +6813,41 @@
         "publisher": "International Criminal Tribunal for the former Yugoslavia",
         "url": "https://www.icty.org/en/cases/key-figures-cases",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "About the ICTY",
+        "publisher": "ICTY",
+        "url": "https://www.icty.org/en/about",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Tribunal convicts Radovan Karadžić for crimes in Bosnia and Herzegovina",
+        "publisher": "ICTY",
+        "url": "https://www.icty.org/en/node/10438",
+        "link_status": "opened and read under bosnian-ethnic-cleansing; genocide conviction checked 2026-12-18",
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Mladić trial judgement summary (22 November 2017)",
+        "publisher": "ICTY",
+        "url": "https://icty.org/x/cases/mladic/tjug/en/171122-summary-en.pdf",
+        "link_status": "opened and read under srebrenica-genocide; genocide conviction checked 2026-12-18",
+        "archived_url": "",
+        "checked": "2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -6707,19 +6857,24 @@
       "srebrenica-genocide",
       "bosnian-ethnic-cleansing",
       "kosovo-war"
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [
       "icty"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Akayesu press release and ICTR page checked; November 1994 founding date moved to additions."
       }
     ],
     "id": "ictr",
@@ -6749,7 +6904,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The UN Security Council created the ICTR in November 1994 [s1]. In September 1998 its judgment against Jean-Paul Akayesu was the first conviction for genocide by an international court [s1].",
+      "what_happened": "The UN Security Council created the ICTR, which closed on December 31, 2015 [s2]. Its September 2, 1998 judgment against Jean-Paul Akayesu was the first-ever judgment by an international court for the crime of genocide [s1].",
       "who_was_affected": "Survivors of the 1994 genocide against the Tutsi.",
       "what_the_records_show": "The Akayesu judgment and tribunal records [s1].",
       "what_those_responsible_said": [],
@@ -6763,13 +6918,21 @@
         "publisher": "UN International Residual Mechanism for Criminal Tribunals",
         "url": "https://unictr.irmct.org/en/news/historic-judgement-finds-akayesu-guilty-genocide",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The ICTR in brief",
+        "publisher": "UN International Residual Mechanism for Criminal Tribunals",
+        "url": "https://unictr.irmct.org/en/tribunal",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -6777,17 +6940,25 @@
     },
     "responds_to": [
       "rwanda-genocide-tutsi"
-    ]
+    ],
+    "additions": [
+      "Add a source for the ICTR's creation by Security Council resolution 955 on November 8, 1994."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Tried to verify; justice.gov.za fails from this fetcher, stays in review."
       }
     ],
     "id": "south-africa-trc",
@@ -6831,29 +7002,34 @@
         "publisher": "Department of Justice and Constitutional Development, South Africa",
         "url": "https://www.justice.gov.za/trc/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: justice.gov.za fails from this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
+      "s1 (justice.gov.za) would not open here. Open it or add another primary source, and check each claim.",
       "No apartheid entry exists yet to pair it with."
     ],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Tried to verify; argentina.gob.ar failed from this fetcher, stays in review."
       }
     ],
     "id": "conadep-and-trial-of-the-juntas",
@@ -6907,12 +7083,12 @@
         "publisher": "Secretaría de Derechos Humanos, Argentina",
         "url": "https://www.argentina.gob.ar/derechoshumanos/ensaf/conadep",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: argentina.gob.ar failed from this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
+      "s1 (argentina.gob.ar) would not open here. Open it and check 8,961, the five convictions and the amnesty dates.",
       "Check s1 URL."
     ],
     "scale": {
@@ -6922,17 +7098,22 @@
     },
     "responds_to": [
       "operation-condor"
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Tried to verify; source site blocks automated readers, stays in review."
       }
     ],
     "id": "brazil-truth-commission",
@@ -6986,13 +7167,12 @@
         "publisher": "Comissão Nacional da Verdade, Government of Brazil",
         "url": "http://cnv.memoriasreveladas.gov.br/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: site shows a bot check 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Verify 434 and 377 against the report."
+      "s1 (cnv.memoriasreveladas.gov.br) shows a bot check here. Open the final report and check 434 and 377 and the amnesty claim, or add another primary source."
     ],
     "scale": {
       "killed": null,
@@ -7001,17 +7181,22 @@
     },
     "responds_to": [
       "brazil-dictatorship-repression"
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: report conclusions checked (200,000, 93 percent, acts of genocide); cited to the court-filed copy."
       }
     ],
     "id": "guatemala-truth-commission",
@@ -7041,7 +7226,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Guatemala's UN-backed Commission for Historical Clarification reported in February 1999 that about 200,000 people were killed or disappeared in the civil war, that state forces committed 93 percent of the documented violations, and that the state committed acts of genocide against Maya groups [s1].",
+      "what_happened": "Guatemala's UN-backed Commission for Historical Clarification estimated that more than 200,000 people were killed or disappeared in the civil war, found that state forces and related paramilitary groups committed 93 percent of the documented violations, and concluded that agents of the state committed acts of genocide against groups of Maya people [s2].",
       "who_was_affected": "Victims of the war, most of them Maya.",
       "what_the_records_show": "The report 'Guatemala: Memory of Silence' [s1].",
       "what_those_responsible_said": [],
@@ -7055,14 +7240,21 @@
         "publisher": "American Association for the Advancement of Science (copy)",
         "url": "https://hrdag.org/wp-content/uploads/2013/01/CEHreport-english.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not reopened; replaced as citation by s2 (same report) 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Guatemala: Memory of Silence. Conclusions and Recommendations (Commission for Historical Clarification, 1999)",
+        "publisher": "Commission for Historical Clarification (copy filed with the U.S. Court of Appeals for the First Circuit)",
+        "url": "https://www.ca1.uscourts.gov/sites/ca1/files/citations/Guatemala%20Memory%20of%20Silence%20Report%20of%20the%20Commission%20for%20Historical%20Clarification%20Conclusions%20and%20Recommendations.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Check s1 URL and the 93 percent figure."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -7070,17 +7262,25 @@
     },
     "responds_to": [
       "guatemala-maya-genocide"
-    ]
+    ],
+    "additions": [
+      "Add a source for the February 25, 1999 presentation date."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: commission report cover letter checked; 2001 reconciliation act claim moved to additions."
       }
     ],
     "id": "tulsa-race-massacre-commission",
@@ -7110,7 +7310,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Oklahoma legislature created a commission in 1997 to study the 1921 Tulsa massacre; its final report in February 2001 recommended reparations [s1]. The legislature passed a reconciliation act but did not pay reparations [s1].",
+      "what_happened": "Under a 1997 joint resolution of the Oklahoma legislature, a commission studied the 1921 Tulsa massacre; its final report in February 2001 said the majority had 'no question about the appropriateness of reparations' [s1].",
       "who_was_affected": "Survivors and descendants of Greenwood.",
       "what_the_records_show": "The commission's final report [s1].",
       "what_those_responsible_said": [],
@@ -7124,13 +7324,11 @@
         "publisher": "Oklahoma Commission (online copy)",
         "url": "https://tulsareparations.z19.web.core.windows.net/Intro.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -7138,17 +7336,25 @@
     },
     "responds_to": [
       "tulsa-race-massacre"
-    ]
+    ],
+    "additions": [
+      "Add a source for the 2001 Tulsa Race Riot Reconciliation Act and the legislature's decision not to pay reparations."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Tried to verify; source failed to open, stays in review."
       }
     ],
     "id": "emmett-till-cold-case-act",
@@ -7202,13 +7408,12 @@
         "publisher": "US Department of Justice",
         "url": "https://www.justice.gov/crt/emmett-till-unsolved-civil-rights-crime-act-0",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: justice.gov page failed from this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Check s1 URL."
+      "s1 (justice.gov) would not open here. Open it or add the act's text (Pub. L. 110-344), and check each claim."
     ],
     "scale": {
       "killed": null,
@@ -7217,17 +7422,22 @@
     },
     "responds_to": [
       "racial-terror-lynching"
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: added the U.S. Code sections for both acts and checked them."
       }
     ],
     "id": "inspector-general-and-whistleblower-acts",
@@ -7257,9 +7467,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Inspector General Act of 1978 created independent watchdog offices inside federal agencies [s1]. The Whistleblower Protection Act of 1989 protected federal employees who report waste, fraud or abuse from retaliation [s1].",
+      "what_happened": "The Inspector General Act of 1978 (Pub. L. 95-452) created offices of inspector general in federal agencies as 'independent and objective units' to audit and investigate [s2]. The Whistleblower Protection Act of 1989 (Pub. L. 101-12) strengthened the ban on retaliating against federal employees who disclose lawbreaking, gross mismanagement, gross waste or abuse of authority [s3].",
       "who_was_affected": "The public, and federal employees who report wrongdoing.",
-      "what_the_records_show": "The Council of the Inspectors General on Integrity and Efficiency describes the system [s1].",
+      "what_the_records_show": "The laws as codified in Title 5 of the U.S. Code [s2] [s3]; Oversight.gov collects inspector general reports [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -7271,29 +7481,51 @@
         "publisher": "Council of the Inspectors General on Integrity and Efficiency (Oversight.gov)",
         "url": "https://www.oversight.gov/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; general whistleblower note only 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "5 U.S.C. § 402, Establishment of Offices of Inspector General",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "url": "https://www.law.cornell.edu/uscode/text/5/402",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "5 U.S.C. § 2302, Prohibited personnel practices",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "url": "https://www.law.cornell.edu/uscode/text/5/2302",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add the text of both acts as sources."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
       "notes": ""
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Interior Cobell page checked; Indian Claims Commission history and its 'old land values' limits moved to additions (not in the source)."
       }
     ],
     "id": "indian-claims-commission-and-cobell",
@@ -7323,21 +7555,11 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Indian Claims Commission, created in 1946, heard tribes' claims for land taken by the United States and awarded money, not land [s1]. In 2010 Congress approved a $3.4 billion settlement of Cobell v. Salazar, a class action over the Interior Department's mismanagement of individual Indian trust accounts [s1].",
+      "what_happened": "Congress approved the $3.4 billion Cobell settlement on November 30, 2010, in the Claims Resolution Act: $1.5 billion in payments to holders of Individual Indian Money accounts and trust-land interests, and a $1.9 billion fund to buy back fractionated trust land [s1].",
       "who_was_affected": "Native nations and individual trust account holders.",
       "what_the_records_show": "The Interior Department's Cobell settlement pages [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Was it enough?",
-          "positions": [
-            {
-              "view": "Commission awards were paid at old land values, without interest, and many tribes wanted land back.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -7347,14 +7569,11 @@
         "publisher": "US Department of the Interior",
         "url": "https://www.doi.gov/cobell",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add a source for the Indian Claims Commission itself."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -7363,17 +7582,25 @@
     "responds_to": [
       "dawes-act-allotment",
       "trail-of-tears"
-    ]
+    ],
+    "additions": [
+      "Add sources for the Indian Claims Commission (1946): money not land, awards at old land values without interest; and for Cobell v. Salazar as a class action over trust mismanagement."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "kind": "positive",
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: added the Parliament of Australia text of the motion (Tier 1) and checked it."
       }
     ],
     "id": "australia-national-apology-2008",
@@ -7403,7 +7630,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On February 13, 2008 Prime Minister Kevin Rudd moved a formal apology in Parliament to the Stolen Generations, saying 'we say sorry' [s1].",
+      "what_happened": "On February 13, 2008 Prime Minister Kevin Rudd moved a formal apology in Parliament to the Stolen Generations, saying 'we say sorry' [s1] [s2].",
       "who_was_affected": "Aboriginal and Torres Strait Islander people removed as children, and their families.",
       "what_the_records_show": "The text of the apology [s1].",
       "what_those_responsible_said": [],
@@ -7417,14 +7644,21 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2008/2/13/full-text-we-say-sorry",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read under stolen-generations; text checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Apology to Australia's Indigenous Peoples (text of the motion, 13 February 2008)",
+        "publisher": "Parliament of Australia",
+        "url": "https://www.aph.gov.au/Visit_Parliament/Art/Icons/Apology_to_Australias_Indigenous_Peoples",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add the Parliament of Australia Hansard as a Tier 1 source."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -7432,6 +7666,7 @@
     },
     "responds_to": [
       "stolen-generations"
-    ]
+    ],
+    "verified_on": "2026-12-18"
   }
 ]
