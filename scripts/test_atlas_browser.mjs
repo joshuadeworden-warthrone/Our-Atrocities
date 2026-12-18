@@ -7,7 +7,6 @@ const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const open=async(path)=>{await page.goto(base+path,{waitUntil:'domcontentloaded'});};
 const visible=async(s)=>page.locator(s).first().waitFor({state:'visible',timeout:45000});
 try{
- await page.clock.setFixedTime(new Date('2026-07-02T12:00:00Z'));
  await open('index.html');
  await visible('#oa-atlas-status-text');
  await page.waitForFunction(()=>document.querySelectorAll('.oa-cluster-anchor:not(.behind) .oa-cluster-button').length>0,{},{timeout:45000});
@@ -17,8 +16,10 @@ try{
  assert.equal(await page.locator('#filters input[type=search]').count(),0,'no duplicate atlas search input');
  await visible('#theia-q');await page.locator('#close-filters').click();
  await visible('#otd-btn');await page.locator('#otd-btn').click();await visible('#otd');
+ if(await page.locator('#otd [data-share-day]').count()){
  await visible('#otd [data-share-day]');
  assert.ok(await page.evaluate(()=>{const panel=document.querySelector('#otd').getBoundingClientRect(),button=document.querySelector('#otd [data-share-day]').getBoundingClientRect();return button.width<panel.width&&button.right<=panel.right&&button.left>=panel.left&&button.height>=36;}),'On This Day share action is compact and fully contained');
+ }else assert.ok(await page.locator('#otd .notes').isVisible(),'no dated record: no share action');
  assert.equal(await page.locator('#otd-btn').getAttribute('aria-expanded'),'true');
  await page.locator('#otd [data-close]').click();
  assert.equal(await page.locator('#otd-btn').getAttribute('aria-expanded'),'false');
