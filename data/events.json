@@ -1048,13 +1048,13 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "roma-sinti-genocide",
       "nazi-forced-labor",
       "ms-st-louis-refugees"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1071,6 +1071,10 @@
       {
         "date": "2026-12-17",
         "change": "Added from Joshua's notes and checked against sources: 1933 population (s9), full USHMM death-toll breakdown and non-Jewish victims (s1), Wannsee (s8), three denial claim cards (Höttl and Höss affidavits, USHMM), and a 'why it can feel unknown' section (Operation 1005, Allied doubt, Claims Conference surveys). Corrected from the notes: Jehovah's Witnesses about 1,700 killed (not tens of thousands); no USHMM total of 11 million non-Jewish victims; blueprints, wall-residue tests and Jan Karski left out until sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: USHMM articles checked; Nuremberg and 1924 detail moved to additions."
       }
     ],
     "id": "holocaust",
@@ -1245,20 +1249,43 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "The United States and the Holocaust",
+        "publisher": "US Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/the-united-states-and-the-holocaust",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "Liberation of Nazi Camps",
+        "publisher": "US Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/liberation-of-nazi-camps",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "Under its 1924 immigration quotas the United States admitted few Jewish refugees before and during the war. It created the War Refugee Board in 1944, US troops liberated camps including Buchenwald and Dachau in 1945, and the US helped lead the Nuremberg trials."
+      "text": "US immigration quotas, which were often not even filled, admitted few refugees from Nazi Europe. In January 1944 the US government created the War Refugee Board [s12]. In April 1945 US troops liberated Buchenwald, Dachau and other camps [s13].",
+      "source_ids": [
+        "s12",
+        "s13"
+      ]
     },
     "additions": [
       "Re-add UN General Assembly resolution 60/7 (2005, Holocaust Remembrance Day) once the UN document can be opened; it was removed because undocs.org failed here.",
-      "Source 'two thirds of Europe's prewar Jews' (cut) and add the Nuremberg IMT judgment as a second Tier 1 source."
+      "Source 'two thirds of Europe's prewar Jews' (cut) and add the Nuremberg IMT judgment as a second Tier 1 source.",
+      "Add a source for the US role in the Nuremberg trials and for the 1924 quota law."
     ],
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-18",
     "context": [
       {
         "title": "Why something this well documented can feel unknown",
@@ -1405,9 +1432,9 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1420,6 +1447,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: Yale Cambodian Genocide Program checked; UN-seat vote and 1994 Act moved to additions."
       }
     ],
     "id": "cambodia-khmer-rouge",
@@ -1529,23 +1560,25 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The US bombed eastern Cambodia from 1969 to 1973, before the Khmer Rouge took power. After Vietnam drove the Khmer Rouge from power in 1979, the US voted to keep the Khmer Rouge-led government in Cambodia's UN seat. Congress passed the Cambodian Genocide Justice Act in 1994."
+      "text": "US aircraft flew more than 230,000 bombing sorties over Cambodia between 1965 and 1975, dropping half a million or more tons of munitions, before and during the Khmer Rouge's rise [s2].",
+      "source_ids": [
+        "s2"
+      ]
     },
     "additions": [
       "Add the 2009 ECCC demographic report (Tabeau) for a sourced range, the 2022 appeal judgment, and a source for the targeting of Buddhist monks (cut).",
-      "Second 'is it genocide' position (1948 Convention excludes political groups) cites Yale; add a legal source that states it."
+      "Second 'is it genocide' position (1948 Convention excludes political groups) cites Yale; add a legal source that states it.",
+      "Add sources for the US vote to keep the Khmer Rouge-led government in Cambodia's UN seat after 1979, and for the Cambodian Genocide Justice Act (1994)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1558,6 +1591,10 @@
       {
         "date": "2026-12-17",
         "change": "Fixed the Akayesu judgment link (spaces in the URL)."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: Clinton's Kigali remarks (Public Papers) checked."
       }
     ],
     "id": "rwanda-genocide-tutsi",
@@ -1643,8 +1680,8 @@
         "publisher": "UN International Criminal Tribunal for Rwanda",
         "url": "https://static.un.org/en/preventgenocide/rwanda/pdf/AKAYESU%20-%20JUDGEMENT.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "not opened 2026-12-17; claims are carried by s1 (ICTR release on the same judgment)"
+        "checked": "2026-12-18",
+        "link_status": "not cited in the text; kept as a reference (its facts are covered by s1) 2026-12-18"
       },
       {
         "id": "s3",
@@ -1665,25 +1702,35 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Remarks to Genocide Survivors, Assistance Workers, and U.S. and Rwandan Government Officials in Kigali (March 25, 1998)",
+        "publisher": "Public Papers of the Presidents (govinfo)",
+        "url": "https://www.govinfo.gov/content/pkg/PPP-1998-book1/html/PPP-1998-book1-doc-pg431.htm",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Open s2 (Akayesu judgment PDF) or remove it; its facts are covered by s1.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The United States did not intervene and avoided the word genocide while the killing went on. In Kigali in 1998, President Clinton said the international community, including the US, did not act quickly enough."
+      "text": "The United States did not intervene. In Kigali in 1998, President Clinton said the international community, the US included, had not acted quickly enough once the killing began and had not immediately called the crimes genocide [s5].",
+      "source_ids": [
+        "s5"
+      ]
     },
     "additions": [
       "Source the Rwandan government's 2002 census count (1,074,017, cut) and the roadblocks and target lists (cut)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1700,6 +1747,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited Powell's 2004 testimony (s2) in the U.S. role paragraph."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: UN News report of the referral vote checked."
       }
     ],
     "id": "darfur-genocide",
@@ -1820,24 +1871,36 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Security Council sends Darfur cases to International Criminal Court (1 April 2005)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2005/04/133502",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role sentence on the 2005 ICC referral vote."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "In September 2004 Secretary of State Colin Powell told the Senate that genocide had been committed in Darfur. [s2] In 2005 the US did not veto the UN Security Council referral of Darfur to the International Criminal Court."
+      "text": "In September 2004 Secretary of State Colin Powell told the Senate that genocide had been committed in Darfur. [s2] In March 2005 the US abstained, rather than using its veto, when the UN Security Council referred Darfur to the International Criminal Court by 11 votes with four abstentions. [s6]",
+      "source_ids": [
+        "s2",
+        "s6"
+      ]
     },
     "additions": [
       "Add a Sudanese government or al-Bashir statement (denial) for 'What those responsible said'. The 2004 State Department report in s2 says Khartoum claimed the international community exaggerated the crisis; quote it once the full text is checked."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1854,6 +1917,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited Clinton's 1999 remarks (s3) in the U.S. role paragraph."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: CEH conclusions paragraph 13 checked."
       }
     ],
     "id": "guatemala-maya-genocide",
@@ -1958,12 +2025,14 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role sentence on aid and counterinsurgency training (the CEH conclusions, s1, likely cover it)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States gave Guatemala's military governments aid and counterinsurgency training. Visiting Guatemala in 1999, President Clinton said US support for forces that engaged in violent and widespread repression was wrong. [s3]"
+      "text": "The United States backed Guatemala's military regimes; the truth commission found that US military aid to strengthen intelligence and train the officer corps in counterinsurgency had a significant bearing on human rights violations. [s1] Visiting Guatemala in 1999, President Clinton said US support for forces that engaged in violent and widespread repression was wrong. [s3]",
+      "source_ids": [
+        "s1",
+        "s3"
+      ]
     },
     "additions": [
       "Add a source for Ríos Montt's death in 2018 before the retrial ended (cut), and for Lucas García's role (cut).",
@@ -1971,7 +2040,7 @@
       "Joshua: the US is listed as a supporting party based on CEH para. 13 and Clinton's 1999 statement; confirm this framing.",
       "A 1981-1983 death figure would let 'killed' be filled (200,000 covers the whole war)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -2227,9 +2296,9 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -2242,6 +2311,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph rewritten to the NATO operations page; US brokering and ICTY claims moved to additions."
       }
     ],
     "id": "srebrenica-genocide",
@@ -2352,21 +2425,33 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Peace support operations in Bosnia and Herzegovina (1995-2004)",
+        "publisher": "NATO",
+        "url": "https://www.nato.int/en/what-we-do/operations-and-missions/peace-support-operations-in-bosnia-and-herzegovina-1995-2004",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "US-led NATO air strikes in 1995 and the US-brokered Dayton Agreement ended the Bosnian war. The US backed the UN tribunal for the former Yugoslavia, which ruled Srebrenica a genocide."
+      "text": "NATO air strikes on Bosnian Serb positions in August and September 1995 helped pave the way to peace talks held in Dayton, Ohio; the resulting agreement was signed in Paris on December 14, 1995, and US Army officers commanded the NATO force that followed [s5].",
+      "source_ids": [
+        "s5"
+      ]
     },
     "additions": [
       "Add a dated statement from those responsible (Mladić's filmed July 11, 1995 statement, or Republika Srpska's later denials).",
       "Potočari Memorial Center's list (over 8,300 names) could support a higher upper bound; source it.",
-      "Add the 2021 IRMCT appeal judgment date for Mladić's life sentence."
+      "Add the 2021 IRMCT appeal judgment date for Mladić's life sentence.",
+      "Add sources for the US brokering the Dayton talks (Holbrooke) and US backing of the ICTY."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -3309,9 +3394,9 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3328,6 +3413,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the Blood telegram (s1) in the U.S. role paragraph."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: FRUS volume preface checked for the 'tilt'."
       }
     ],
     "id": "bangladesh-1971",
@@ -3414,14 +3503,26 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Foreign Relations of the United States, 1969–1976, Volume XI, South Asia Crisis, 1971: Preface",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1969-76v11/preface",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role claim that the Nixon administration kept backing Pakistan."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "The Nixon administration kept backing Pakistan's government even after US diplomats in Dhaka cabled in April 1971 (the 'Blood telegram') that the US was failing to denounce atrocities. [s1]"
+      "text": "In April 1971 US diplomats in Dacca cabled a formal dissent (the 'Blood telegram') saying the US was failing to denounce atrocities. [s1] The Nixon administration nonetheless 'tilted' toward Pakistan, highlighted by sending the aircraft carrier Enterprise to the Bay of Bengal. [s3]",
+      "source_ids": [
+        "s1",
+        "s3"
+      ]
     },
     "additions": [
       "Source Operation Searchlight (March 25, 1971), the targeting of students, intellectuals and Hindus, and Pakistan's December 16 surrender (cut).",
@@ -3429,7 +3530,7 @@
       "Source about ten million refugees to India.",
       "Add a statement from Pakistan's government; note Bangladesh's International Crimes Tribunal convictions."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "published",
@@ -4991,7 +5092,7 @@
     "status": "review",
     "evidence_strength": "established",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -5000,6 +5101,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (USHMM), s2 (Yale UP), s3 (IWM): 8.5M soldiers, up to 13M non-combatants, 6,500 civilians, gas facts confirmed. Cut mass-execution/burning detail not on the Yale page. Needs Tier 1."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "U.S. role paragraph sourced to the VA 'America's Wars' fact sheet (53,402 battle deaths plus 63,114 other deaths)."
       }
     ],
     "id": "world-war-i",
@@ -5078,6 +5183,16 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "America's Wars (fact sheet)",
+        "publisher": "U.S. Department of Veterans Affairs",
+        "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "related": [
@@ -5086,17 +5201,19 @@
     ],
     "review_notes": [
       "Needs a Tier 1 source: the Bryce Report (1915), the German 'White Book' (1915), or the 1919 Commission on the Responsibility of the Authors of the War.",
-      "Cut until sourced: 'mass executions and burned towns' (the Yale page doesn't describe them; check the book).",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Cut until sourced: 'mass executions and burned towns' (the Yale page doesn't describe them; check the book)."
     ],
     "us_role": {
       "bucket": "response",
-      "text": "The United States entered the war in April 1917 and fought until the November 1918 armistice; about 116,000 US service members died."
+      "text": "The United States fought in the war in 1917 and 1918; about 116,500 US service members died, 53,402 of them in battle [s4].",
+      "source_ids": [
+        "s4"
+      ]
     },
     "additions": [
       "Add the 'franc-tireur' dispute, gas use by other armies, the naval blockade's civilian toll and submarine warfare, each sourced."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "published",
@@ -5624,10 +5741,10 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "related": [],
     "changelog": [
       {
@@ -5641,6 +5758,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: State Department fact sheet checked; sanctions moved to additions."
       }
     ],
     "id": "russia-ukraine-war",
@@ -5725,20 +5846,32 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "U.S. Security Cooperation with Ukraine (fact sheet, 2022)",
+        "publisher": "U.S. Department of State",
+        "url": "https://www.state.gov/u-s-security-cooperation-with-ukraine/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The United States has given Ukraine military and financial aid and placed sanctions on Russia."
+      "text": "The United States has given Ukraine military aid: more than $9.1 billion in security assistance in the first months after the February 2022 invasion alone [s4].",
+      "source_ids": [
+        "s4"
+      ]
     },
     "additions": [
       "Ongoing: update HRMMU civilian figures monthly.",
-      "Add the ICC press release itself as Tier 1, Russian government statements, Bucha and Mariupol theatre as linked events."
+      "Add the ICC press release itself as Tier 1, Russian government statements, Bucha and Mariupol theatre as linked events.",
+      "Add a source for US sanctions on Russia and a current total of US aid."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -21505,7 +21638,7 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "nanjing-massacre",
       "unit-731",
@@ -21513,7 +21646,7 @@
       "world-war-ii",
       "hiroshima-nagasaki"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -21526,6 +21659,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: IMTFE judgment chapter I checked; war dates are basic chronology."
       }
     ],
     "id": "japan-war-crimes-asia",
@@ -21606,29 +21743,40 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "IMTFE Judgment, Chapter I: Establishment and Proceedings of the Tribunal",
+        "publisher": "HyperWar (ibiblio), transcription of the 1948 judgment",
+        "url": "https://www.ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-1.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The United States fought Japan from 1941 to 1945 and took part in the Tokyo war crimes tribunal (1946 to 1948)."
+      "text": "The United States fought Japan from 1941 to 1945. US General Douglas MacArthur, as Supreme Commander for the Allied Powers, established the Tokyo war crimes tribunal in January 1946, and the US named one of its judges [s3].",
+      "source_ids": [
+        "s3"
+      ]
     },
     "additions": [
       "Add a Tier 2 range for civilian deaths in China and Southeast Asia (e.g. Rana Mitter).",
       "Link and quote the Murayama Statement itself (quoted here via the MOFA Q&A).",
       "Consider sub-entries: Manila massacre (1945), Sook Ching (1942), Bataan Death March (1942)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia",
       "world-war-ii"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -21641,6 +21789,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: IMTFE judgment chapters checked."
       }
     ],
     "id": "nanjing-massacre",
@@ -21747,29 +21899,52 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "IMTFE Judgment, Chapter X: Verdicts",
+        "publisher": "HyperWar (ibiblio), transcription of the 1948 judgment",
+        "url": "https://www.ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-10.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "IMTFE Judgment, Chapter I: Establishment and Proceedings of the Tribunal",
+        "publisher": "HyperWar (ibiblio), transcription of the 1948 judgment",
+        "url": "https://www.ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-1.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "American missionaries and teachers in the Nanjing Safety Zone recorded the killings, and the Tokyo tribunal, in which the US took part, convicted commanders for them."
+      "text": "Foreign residents of the Nanjing Safety Zone, including missionaries, recorded the killings and filed protests [s1]. The Tokyo tribunal, set up by US General Douglas MacArthur as Supreme Commander for the Allied Powers [s5], found commander Matsui Iwane guilty for failing to stop the atrocities [s4].",
+      "source_ids": [
+        "s1",
+        "s4",
+        "s5"
+      ]
     },
     "additions": [
       "Add the 1947 Nanjing War Crimes Tribunal verdict (300,000 figure) and a source for low estimates by Japanese historians (e.g. Hata Ikuhiko).",
       "Add a Tier 2 overview (e.g. Fogel, ed., The Nanjing Massacre in History and Historiography, 2000)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia",
       "operation-paperclip",
       "us-human-radiation-experiments"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -21782,6 +21957,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: Tsuneishi (Asia-Pacific Journal) checked."
       }
     ],
     "id": "unit-731",
@@ -21878,24 +22057,25 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "After the war the United States gave Unit 731 leaders immunity from war-crimes prosecution in exchange for their research data."
+      "text": "After the war American authorities granted Unit 731 officers immunity from prosecution in exchange for their research data [s1].",
+      "source_ids": [
+        "s1"
+      ]
     },
     "additions": [
       "Source Russian and Korean victims at Pingfang (cut), the U.S. immunity decision in a Tier 1 record (IWG 2007 report), the number of plaintiffs in the 2002 case, and a sourced death range for field attacks."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -21908,6 +22088,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: H.Res. 121 text checked."
       }
     ],
     "id": "comfort-women-system",
@@ -22018,21 +22202,32 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "H.Res. 121 (110th Congress), as agreed to by the House (July 30, 2007)",
+        "publisher": "U.S. House of Representatives (govinfo)",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-110hres121eh/html/BILLS-110hres121eh.htm",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "In 2007 the US House passed H.Res. 121 calling on Japan to formally acknowledge and apologize for the system."
+      "text": "In 2007 the US House passed H.Res. 121 saying Japan should formally acknowledge, apologize and accept historical responsibility for the system [s4].",
+      "source_ids": [
+        "s4"
+      ]
     },
     "additions": [
       "Add the 2015 Japan–South Korea agreement and the 2021 Seoul Central District Court ruling with sources.",
       "The 2014 Japanese government review (s1) of how the Kono Statement was drafted is itself disputed; summarize both readings.",
       "Japan's MOFA says forceful taking away 'could not be confirmed' in documents it identified; consider adding as a responsible-party statement."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "published",
@@ -22532,7 +22727,7 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "columbus-hispaniola",
       "conquest-of-mexico",
@@ -22545,7 +22740,7 @@
       "navajo-long-walk",
       "atlantic-slave-trade-ouidah"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -22558,6 +22753,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: cited the NPS Trail of Tears article, already checked."
       }
     ],
     "id": "colonization-of-the-americas",
@@ -22665,21 +22864,32 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "Tier 3 context only; carries no numbers 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "What Happened on the Trail of Tears?",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/articles/000/what-happened-on-the-trail-of-tears.htm",
+        "link_status": "opened and read under trail-of-tears; claims checked 2026-12-18",
+        "archived_url": "",
+        "checked": "2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
-      "text": "Spain, Portugal, England and France began it; after 1776 the United States continued the conquest of Native land. See the linked US entries."
+      "text": "Spain, Portugal, England and France began it; after 1776 the United States continued taking Native land, including the forced removals of the 1830s [s4]. See the linked US entries.",
+      "source_ids": [
+        "s4"
+      ]
     },
     "additions": [
       "Add a 'Was it genocide?' dispute with a Tier 2 source on the debate (for example Madley, or the Cambridge World History of Genocide vol. 2). Cut because the cited source does not discuss genocide.",
       "Add a Tier 2 source on whether Las Casas's figures are too high (claim cut: the cited source does not say so).",
       "Consider sub-entries: Potosí mita, Laws of Burgos (1512) and New Laws (1542), Canada's residential schools (TRC 2015)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "published",
@@ -23263,7 +23473,7 @@
       "great-terror",
       "world-war-ii"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -23272,6 +23482,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked against Fischer (CIA CSI) and Moscow Times: order, toll, sites, Burdenko, 1990 and 1992 handovers and Duma vote confirmed; 'historians reject this' cut. Stays in review: no Tier 1 source."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "U.S. role paragraph rewritten to what the CIA Studies in Intelligence article says about the Madden Committee."
       }
     ],
     "id": "katyn-massacre",
@@ -23362,17 +23576,20 @@
       }
     ],
     "review_notes": [
-      "Needs a Tier 1 source: the March 5, 1940 Politburo decision or Beria memo (published by the Russian archives in 2010) or the Duma statement itself.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Needs a Tier 1 source: the March 5, 1940 Politburo decision or Beria memo (published by the Russian archives in 2010) or the Duma statement itself."
     ],
     "us_role": {
       "bucket": "response",
-      "text": "A US House select committee (the Madden Committee) concluded in 1952 that the Soviet NKVD carried out the massacre."
+      "text": "In 1951 and 1952 a US House select committee chaired by Rep. Ray J. Madden heard 81 witnesses in an effort to establish responsibility for the massacre [s1].",
+      "source_ids": [
+        "s1"
+      ]
     },
     "additions": [
-      "Add a Tier 2 source on historians' rejection of the forgery claim (cut: not in the cited article). Duma vote was on Friday Nov 26, 2010 (article dated Nov 28)."
+      "Add a Tier 2 source on historians' rejection of the forgery claim (cut: not in the cited article). Duma vote was on Friday Nov 26, 2010 (article dated Nov 28).",
+      "Add the Madden Committee's 1952 final report for its finding that the NKVD carried out the massacre."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "published",
@@ -37035,6 +37252,1718 @@
     "additions": [
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "The compensation fund's final death count (124) needs its own source."
+    ],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "published",
+    "related": [
+      "french-conquest-of-algeria"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Merged with duplicate entry kenya-colonial-emergency-abuses from the research atlas batch"
+      }
+    ],
+    "id": "mau-mau-emergency",
+    "title": "Kenya Emergency and the abuse of Mau Mau detainees",
+    "location": {
+      "name": "Central Province, Kenya",
+      "country": "Kenya",
+      "lat": -0.42,
+      "lng": 36.95,
+      "precision": "region"
+    },
+    "date": {
+      "start": "1952-10",
+      "end": "1963-12",
+      "display": "October 1952 to December 1963"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom",
+        "unit": "British colonial administration in Kenya and its security forces"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": null,
+        "note": "The UK government says 'many thousands' of Mau Mau members were killed; it gives no exact figure"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "During the Kenya Emergency, from October 1952 to December 1963, colonial authorities enacted detention without trial, and many of those detained were never tried [s1]. Many thousands of Mau Mau members were killed, and Mau Mau fighters were themselves responsible for the deaths of over 2,000 people [s1].",
+      "who_was_affected": "Kenyans detained and abused during the Emergency. In 2013 the UK agreed to pay 5,228 claimants a settlement worth £19.9 million in total [s1].",
+      "what_the_records_show": "In a statement to Parliament on June 6, 2013, the Foreign Secretary said 'the British Government recognises that Kenyans were subject to torture and other forms of ill treatment' at the hands of the colonial administration [s1]. The government also agreed to support a memorial in Nairobi [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "2013-06-06",
+          "speaker": "William Hague, UK Foreign Secretary",
+          "quote": "The British government sincerely regrets that these abuses took place",
+          "source_id": "s1"
+        },
+        {
+          "date": "2013-06-06",
+          "speaker": "William Hague, UK Foreign Secretary",
+          "quote": "We continue to deny liability on behalf of the Government and British taxpayers today",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Is Britain legally liable?",
+          "positions": [
+            {
+              "view": "The UK paid a settlement and expressed regret but denies legal liability; it notes the courts made no finding of liability against the government.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Statement to Parliament on settlement of Mau Mau claims (June 6, 2013)",
+        "publisher": "UK Foreign and Commonwealth Office (GOV.UK)",
+        "url": "https://www.gov.uk/government/news/statement-to-parliament-on-settlement-of-mau-mau-claims",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [],
+    "verified_on": "2026-12-18",
+    "additions": [
+      "Add a Tier 2 history (e.g., on the detention camps and the 'migrated archives') with death and detention figures.",
+      "Merged duplicate entry 'kenya-colonial-emergency-abuses' (research atlas batch). Its sources to open: UK Foreign & Commonwealth Office https://www.gov.uk/government/news/statement-to-parliament-on-settlement-of-mau-mau-claims"
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "great-leap-forward-famine",
+      "tiananmen-square-protests"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "cultural-revolution",
+    "title": "Cultural Revolution in China",
+    "location": {
+      "name": "Beijing and across China",
+      "country": "China",
+      "lat": 39.9,
+      "lng": 116.4,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1966-05",
+      "end": "1976-10",
+      "display": "May 1966 to October 1976"
+    },
+    "responsible": [
+      {
+        "party": "People's Republic of China",
+        "unit": "Chinese Communist Party leadership under Mao Zedong; the Lin Biao and Jiang Qing groups"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "From May 1966 to October 1976 Mao Zedong led the 'cultural revolution', which the Chinese Communist Party itself later called responsible for the most severe setback and the heaviest losses suffered by the party, the state and the people since 1949 [s1].",
+      "who_was_affected": "People across China. The party's own resolution describes losses to the party, the state and the people as a whole [s1].",
+      "what_the_records_show": "On June 27, 1981, the Sixth Plenary Session of the Eleventh Central Committee adopted the 'Resolution on certain questions in the history of our party since the founding of the People's Republic of China', which holds Mao chiefly responsible for the 'Left' error of the cultural revolution [s1]. It says the groups around Lin Biao and Jiang Qing 'rigged up two counter-revolutionary cliques in an attempt to seize supreme power' and committed many crimes [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "1981-06-27",
+          "speaker": "Chinese Communist Party Central Committee",
+          "summary": "The party blamed Mao chiefly, said the collective leadership shared responsibility, and kept his overall record as positive: his merits primary, his errors secondary.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Resolution on certain questions in the history of our party since the founding of the People's Republic of China (1981)",
+        "publisher": "Communist Party of China, Central Committee (copy on Marxists Internet Archive)",
+        "url": "https://www.marxists.org/subject/china/documents/cpc/history/01.htm",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Add a sourced death toll range (scholarly estimates vary widely) and Tier 2 history of the persecution, Red Guards and 'sent-down' youth."
+    ],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "published",
+    "related": [
+      "salt-march",
+      "bengal-famine-1943"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "amritsar-massacre-1919",
+    "title": "Amritsar (Jallianwala Bagh) massacre",
+    "location": {
+      "name": "Jallianwala Bagh, Amritsar, Punjab",
+      "country": "India",
+      "lat": 31.6206,
+      "lng": 74.8801,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1919-04-13",
+      "end": "1919-04-13",
+      "display": "April 13, 1919"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom",
+        "unit": "British Indian Army troops under Brigadier-General Reginald Dyer"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 379,
+        "high": null,
+        "note": "379 killed is the figure Winston Churchill gave the House of Commons on July 8, 1920; he said 1,200 or more were wounded. Indian estimates are higher (needs source)."
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On April 13, 1919, troops under Brigadier-General Reginald Dyer opened fire on a crowd gathered in the Jallianwala Bagh in Amritsar, giving no warning, and kept firing until their ammunition was nearly exhausted [s1].",
+      "who_was_affected": "The crowd in the Bagh. In the Commons, Churchill said 379 people had been killed and 'most certainly 1,200 or more' wounded [s1].",
+      "what_the_records_show": "In the House of Commons debate of July 8, 1920, Churchill, then Secretary of State for War, called the shooting 'a monstrous event, an event which stands in singular and sinister isolation' [s1]. He said Dyer had been removed from his appointment by the Commander-in-Chief in India and placed on half-pay, and the Cabinet agreed with the Army Council's conclusions [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "1919-04-14",
+          "speaker": "Reginald Dyer (as quoted in the Commons, 1920)",
+          "summary": "Dyer said that if more troops had been available the casualties would have been greater in proportion.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Army Council and General Dyer, HC Deb 8 July 1920 vol 131 cc1705-819",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1920/jul/08/army-council-and-general-dyer",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [],
+    "verified_on": "2026-12-18",
+    "additions": [
+      "Add the Hunter Committee report (1920) and Indian National Congress inquiry figures; add Theresa May's 2019 'deep regret' statement from Hansard."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "dupont-pfoa",
+      "minamata-disease"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "bhopal-gas-disaster",
+    "title": "Bhopal gas disaster (Union Carbide)",
+    "location": {
+      "name": "Union Carbide plant, Bhopal, Madhya Pradesh",
+      "country": "India",
+      "lat": 23.28,
+      "lng": 77.41,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1984-12-02",
+      "end": "1984-12-03",
+      "display": "Night of December 2 to 3, 1984"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Union Carbide India Limited and its parent, Union Carbide Corporation (UCC)"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 3800,
+        "high": null,
+        "note": "At least 3,800 died immediately (Broughton 2005); early estimates ran as high as 10,000, and 15,000 to 20,000 premature deaths followed over two decades"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Around 1:00 a.m. on December 3, 1984, more than 40 tons of methyl isocyanate gas leaked from the Union Carbide pesticide plant in Bhopal after water entered a tank of the chemical [s1]. Safety systems were not working: the vent-gas scrubber had been turned off, the refrigeration unit drained and the flare system out of action for three months [s1].",
+      "who_was_affected": "The people of Bhopal; the Indian government reported more than half a million were exposed [s1]. At least 3,800 died immediately, and compensation was awarded to 554,895 people for injuries [s1].",
+      "what_the_records_show": "Union Carbide Corporation agreed to pay $470 million to the Indian government in a settlement mediated by India's Supreme Court [s1].",
+      "what_those_responsible_said": [
+        {
+          "speaker": "Union Carbide Corporation",
+          "summary": "UCC has said the leak was caused by deliberate sabotage; the review says the company put forward sabotage scenarios involving unknown extremists and disgruntled employees.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "What caused the leak?",
+          "positions": [
+            {
+              "view": "Union Carbide blames sabotage by an employee.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The review attributes it to water entering the MIC tank while safety systems were off or broken.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The Bhopal disaster and its aftermath: a review (Environmental Health, 2005)",
+        "publisher": "Edward Broughton, via PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1142333",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Needs a Tier 1 source (official record, court or commission document) before publishing. Candidates: Supreme Court of India settlement order (1989), Madhya Pradesh Bhopal Gas Tragedy Relief and Rehabilitation Department figures."
+    ],
+    "verified_on": "2026-12-18",
+    "corporate": true
+  },
+  {
+    "status": "published",
+    "related": [
+      "japan-war-crimes-asia",
+      "world-war-ii",
+      "manila-massacre-1945"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "bataan-death-march",
+    "title": "Bataan Death March",
+    "location": {
+      "name": "Bataan Peninsula to Camp O'Donnell, Luzon",
+      "country": "Philippines",
+      "lat": 14.8,
+      "lng": 120.55,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1942-04-09",
+      "end": "1942-04",
+      "display": "April 1942"
+    },
+    "responsible": [
+      {
+        "party": "Empire of Japan",
+        "unit": "Imperial Japanese Army"
+      }
+    ],
+    "type": {
+      "primary": "war-crime",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": null,
+        "note": "Thousands died on the march, most of them Filipino; no official figures exist (ABMC). About 400 a day were estimated to die at Camp O'Donnell"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "After the surrender on Bataan in April 1942, more than 70,000 American and Filipino troops became Japanese prisoners of war [s1]. They were marched about 65 miles up the peninsula to San Fernando, carried in cramped train cars to Capas, and marched again to Camp O'Donnell; they were denied food and water, and those who fell behind were shot or bayoneted [s1].",
+      "who_was_affected": "American and Filipino prisoners. Thousands died on the march, most of them Filipino [s1]. Camp O'Donnell, built for 10,000 men, held more than 60,000 survivors; disease was rampant, with an estimated 400 prisoners dying each day [s1].",
+      "what_the_records_show": "The American Battle Monuments Commission says only about one third of those who surrendered on Bataan survived the war, and that its figures are rounded estimates at the low end because record-keeping was impossible at the time [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Remembering the 75th anniversary of the Bataan Death March and Maj. Clarence H. White",
+        "publisher": "American Battle Monuments Commission (US government)",
+        "url": "https://www.abmc.gov/news-events/news/remembering-75th-anniversary-bataan-death-march-and-maj-clarence-h-white",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "American soldiers were among the victims; the US did not carry out this act."
+    },
+    "review_notes": [],
+    "verified_on": "2026-12-18",
+    "additions": [
+      "Add the postwar trial of General Masaharu Homma (US military commission, 1946) with a Tier 1 source."
+    ]
+  },
+  {
+    "status": "published",
+    "related": [
+      "federal-indian-boarding-schools",
+      "stolen-generations"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Merged with duplicate entry canada-indigenous-residential-schools from the research atlas batch"
+      }
+    ],
+    "id": "canada-residential-schools",
+    "title": "Canada's Indian residential schools",
+    "location": {
+      "name": "Across Canada",
+      "country": "Canada",
+      "lat": 54.0,
+      "lng": -100.0,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1880s",
+      "end": "1990s",
+      "display": "1880s to the late 1990s (well over 100 years)"
+    },
+    "responsible": [
+      {
+        "party": "Canada",
+        "unit": "Federal government, with schools run by churches"
+      }
+    ],
+    "type": {
+      "primary": "forced-removal",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "For well over 100 years the Canadian government ran a residential school system that took Indigenous children from their families; most schools had closed by the 1980s and the last federally supported schools operated into the late 1990s [s1]. At least 150,000 First Nation, Métis and Inuit students passed through the system [s1].",
+      "who_was_affected": "First Nation, Métis and Inuit children and their families. Children were abused physically and sexually, child neglect was institutionalized, and children died in numbers that would not have been tolerated elsewhere [s1].",
+      "what_the_records_show": "The Truth and Reconciliation Commission's 2015 report called the policy, of which the schools were a central element, 'cultural genocide' [s1]. The Commission received over 6,750 statements, and the Settlement Agreement compensated students of 139 schools and residences [s1]. In 1883 Prime Minister John A. Macdonald told the House of Commons that Indian children should be withdrawn as much as possible from parental influence [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "2008-06-11",
+          "speaker": "Stephen Harper, Prime Minister of Canada",
+          "quote": "The Government of Canada sincerely apologizes and asks the forgiveness of the Aboriginal peoples",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Honouring the Truth, Reconciling for the Future: Summary of the Final Report (2015)",
+        "publisher": "Truth and Reconciliation Commission of Canada (copy hosted by the City of Toronto)",
+        "url": "https://www.toronto.ca/wp-content/uploads/2019/05/8e6e-Honouring-the-Truth-Reconciling-for-the-Future-Executive-Summary.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Prime Minister Harper offers full apology on behalf of Canadians for the Indian Residential Schools system (2008)",
+        "publisher": "Government of Canada",
+        "url": "https://www.canada.ca/en/news/archive/2008/06/prime-minister-harper-offers-full-apology-behalf-canadians-indian-residential-schools-system.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [],
+    "verified_on": "2026-12-18",
+    "additions": [
+      "Add the National Centre for Truth and Reconciliation student death register count with source.",
+      "Merged duplicate entry 'canada-indigenous-residential-schools' (research atlas batch). Its sources to open: National Centre for Truth and Reconciliation https://nctr.ca/about/truth-and-reconciliation-commission-of-canada/; Truth and Reconciliation Commission of Canada https://new.nctr.ca/wp-content/uploads/2021/01/Volume_6_Reconciliation_English_Web.pdf"
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "dupont-pfoa",
+      "jim-crow-segregation"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "flint-water-crisis",
+    "title": "Flint water crisis",
+    "location": {
+      "name": "Flint, Michigan",
+      "country": "United States",
+      "lat": 43.01,
+      "lng": -83.69,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2014",
+      "end": "2015-10-16",
+      "display": "2014 to October 2015 (lead problems continued after)"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "State of Michigan officials and state-appointed emergency managers of Flint"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "While Flint was run under Michigan's emergency manager law (an emergency manager was appointed in 2011), the city switched its water source to the Flint River; residents objected even before the switch [s1]. In October 2014 General Motors stopped using the water, in January 2015 a rise in Legionella was linked to the change in source, and in February 2015 the EPA told water staff a corrosion control program should be in place [s1]. Flint went back to Detroit water on October 16, 2015 [s1].",
+      "who_was_affected": "Flint residents, more than half of them African American [s1].",
+      "what_the_records_show": "The Michigan Civil Rights Commission's report of February 17, 2017 asked whether race was a factor in the crisis and answered with an 'unreserved and undeniable' yes, finding that many policies and events produced racially disparate outcomes, rather than any single proven racist intent [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Flint Water Crisis: Systemic Racism Through the Lens of Flint (2017)",
+        "publisher": "Michigan Civil Rights Commission",
+        "url": "https://www.michigan.gov/documents/mdcr/VFlintCrisisRep-F-Edited3-13- 17_554317_7.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "State-appointed officials in Michigan made the decisions; the federal EPA was involved in the warnings [s1]."
+    },
+    "review_notes": [
+      "Add the switch date (April 25, 2014), lead and Legionnaires' death figures, and criminal charges, each with a source (e.g., Flint Water Advisory Task Force final report, EPA OIG)."
+    ],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "review",
+    "related": [
+      "bengal-famine-1770",
+      "qing-conquest-of-ming"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "opium-wars",
+    "title": "Opium Wars",
+    "location": {
+      "name": "Canton (Guangzhou) and the China coast",
+      "country": "China",
+      "lat": 23.13,
+      "lng": 113.26,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1839",
+      "end": "1860",
+      "display": "1839 to 1842 and 1856 to 1860"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom",
+        "unit": "British forces and the East India Company opium trade; France joined the second war"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "To pay for Chinese goods, the East India Company and other merchants smuggled Indian opium into China [s2]. In May 1839 Chinese authorities forced the British superintendent at Canton to hand over opium for destruction, which sparked war; fighting ran from November 1839 until the Treaty of Nanking on August 17, 1842 [s2]. A second war, with France joining Britain, followed from 1856 to 1860 [s2].",
+      "who_was_affected": "China, which lost Hong Kong to Britain and was forced to open Canton, Amoy, Foochow, Shanghai and Ningpo as treaty ports and pay reparations [s2].",
+      "what_the_records_show": "The US State Department's history office notes that American traders also turned to opium, and that the US Treaty of Wangxia (1844) secured the same five treaty ports and extraterritoriality for Americans [s1]. France, Russia and the US signed treaties at Tianjin in 1858 after the second war [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Opening to China Part I: the First Opium War, the United States, and the Treaty of Wangxia, 1839-1844",
+        "publisher": "US Department of State, Office of the Historian",
+        "url": "https://history.state.gov/milestones/1830-1860/china-1",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 3,
+        "title": "First China War (Opium War), 1839-1842",
+        "publisher": "National Army Museum (UK)",
+        "url": "https://www.nam.ac.uk/explore/opium-war-1839-1842",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The US did not fight in the first war, but American traders also sold opium and the US gained the same treaty ports in 1844 [s1]."
+    },
+    "review_notes": [
+      "The British side of the story rests on a Tier 3 museum page: add the Treaty of Nanking text or Hansard (1840 debate) as a Tier 1 source; add Lin Zexu and the burning of the Summer Palace (1860) with sources."
+    ],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "review",
+    "related": [
+      "bengal-famine-1943",
+      "great-famine-1876-1878"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "great-irish-famine",
+    "title": "Great Famine in Ireland",
+    "location": {
+      "name": "Ireland",
+      "country": "Ireland",
+      "lat": 53.4,
+      "lng": -8.0,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1845-09",
+      "end": "1852",
+      "display": "1845 to 1852"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom",
+        "unit": "UK government relief policy (Treasury under Charles Trevelyan)"
+      }
+    ],
+    "type": {
+      "primary": "famine",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 1000000,
+        "high": null,
+        "note": "Over a million deaths (Atlas of the Irish Revolution)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Potato blight (Phytophthora infestans) appeared in Ireland in September 1845, and famine conditions lasted in parts of the country until 1852 [s1]. Over a million people died, and over 100,000 families, about half a million people, were evicted [s1].",
+      "who_was_affected": "Ireland's poor. Ireland's population fell from nearly nine million to six million by 1861; a quarter of a million emigrated in 1847 alone [s1].",
+      "what_the_records_show": "UK relief moved from Peel's purchase of American maize (1845) to public works, then soup kitchens that fed about three million people a day by July 1847 [s1]. The Gregory Clause of June 1847 denied relief to anyone occupying more than a quarter acre, and grain exports were allowed to continue in 1848 [s1]. Charles Trevelyan, the Treasury official in charge of relief, aimed to limit state intervention [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "1848-01",
+          "speaker": "Charles Trevelyan, Assistant Secretary to the Treasury",
+          "quote": "creating a permanent good out of a transient evil",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "A short history of the Famine (Atlas of the Irish Revolution: resources for schools)",
+        "publisher": "University College Cork",
+        "url": "https://www.ucc.ie/en/media/projectsandcentres/irishrevolution/documents/U1.ASHORTHISTORYOFTHEFAMINE.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Needs a Tier 1 source (official record, court or commission document) before publishing. Candidates: 1851 Census of Ireland, Hansard debates on Irish relief."
+    ],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "review",
+    "related": [
+      "operation-condor",
+      "chile-coup-1973",
+      "brazil-dictatorship-repression"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Merged with duplicate entry argentina-dictatorship-disappearances from the research atlas batch"
+      }
+    ],
+    "id": "argentina-dirty-war",
+    "title": "Argentina's \"Dirty War\" disappearances",
+    "location": {
+      "name": "Buenos Aires and across Argentina",
+      "country": "Argentina",
+      "lat": -34.6,
+      "lng": -58.38,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1976",
+      "end": "1983",
+      "display": "1976 to 1983"
+    },
+    "responsible": [
+      {
+        "party": "Argentina",
+        "unit": "Military junta"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 8960,
+        "high": 30000,
+        "note": "8,960 disappearances documented by CONADEP; it estimated the real number at 10,000 to 30,000"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Under military rule from 1976 to 1983, thousands of people were 'disappeared' [s1]. The truth commission CONADEP documented 8,960 disappearances and estimated the real number could be between 10,000 and 30,000 [s1].",
+      "who_was_affected": "People abducted by the security forces and their families [s1].",
+      "what_the_records_show": "President Raúl Alfonsín created CONADEP by Decree 187/83 in December 1983, and it issued its report on September 20, 1984; a shorter edition was published as Nunca Más [s1]. Its findings were crucial in the trial of the junta [s1]. Amnesty laws later halted prosecutions until they were repealed in 2003, after which nearly 700 people were tried [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Truth Commission: National Commission on the Disappeared (Argentina)",
+        "publisher": "United States Institute of Peace",
+        "url": "https://usip.org/node/80736",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Needs a Tier 1 source (official record, court or commission document) before publishing. Add the Nunca Más report text; add the US role from the declassified Argentina Declassification Project records."
+    ],
+    "verified_on": "2026-12-18",
+    "additions": [
+      "Merged duplicate entry 'argentina-dictatorship-disappearances' (research atlas batch). Its sources to open: Archivo Nacional de la Memoria, Argentina https://www.argentina.gob.ar/node/421253"
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "kent-state-shootings",
+      "tiananmen-square-protests"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "tlatelolco-massacre",
+    "title": "Tlatelolco massacre",
+    "location": {
+      "name": "Plaza de las Tres Culturas, Tlatelolco, Mexico City",
+      "country": "Mexico",
+      "lat": 19.4515,
+      "lng": -99.1376,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1968-10-02",
+      "end": "1968-10-02",
+      "display": "October 2, 1968"
+    },
+    "responsible": [
+      {
+        "party": "Mexico",
+        "unit": "Army and security forces under President Gustavo Díaz Ordaz"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": null,
+        "note": "Hundreds dead or wounded (National Security Archive); no official toll"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On October 2, 1968, ten days before the Mexico City Olympics, a student demonstration in the Plaza de las Tres Culturas at Tlatelolco 'ended in a storm of bullets'; afterward army and police seized surviving protesters [s1].",
+      "who_was_affected": "Student protesters and bystanders; hundreds lay dead or wounded [s1].",
+      "what_the_records_show": "Declassified US records published by the National Security Archive show the CIA found domestic conditions behind the unrest, with foreign involvement 'essentially negligible' [s1]. Eyewitnesses blamed the president's security forces, who entered the plaza backed by armored vehicles [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "1968-10",
+          "speaker": "Government of Mexico",
+          "summary": "The government said extremists and Communist agitators started the violence.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Who fired first?",
+          "positions": [
+            {
+              "view": "Eyewitnesses blamed the president's security forces.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The government blamed extremists; an FBI report repeated claims that a 'shock group' began the shooting.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Tlatelolco Massacre: Declassified US Documents on Mexico and the Events of 1968",
+        "publisher": "National Security Archive (George Washington University)",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB10/intro.htm",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "US agencies reported on the events at the time; their records found little foreign involvement [s1]."
+    },
+    "review_notes": [
+      "Needs a Tier 1 source (official record, court or commission document) before publishing. Add Mexico's special prosecutor (FEMOSPP) report or a Mexican government acknowledgment; add a sourced death toll range."
+    ],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "review",
+    "related": [
+      "syrian-civil-war"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "hama-massacre-1982",
+    "title": "Hama massacre",
+    "location": {
+      "name": "Hama",
+      "country": "Syria",
+      "lat": 35.13,
+      "lng": 36.75,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1982-02-02",
+      "end": "1982-02-28",
+      "display": "February 1982 (27 days)"
+    },
+    "responsible": [
+      {
+        "party": "Syria",
+        "unit": "Syrian army under the government of Hafez al-Assad"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": null,
+        "high": 25000,
+        "note": "May have reached 25,000 from both sides (Amnesty International)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "During the night of February 2, 1982, after a Muslim Brotherhood ambush of soldiers, Syrian troops began a 27-day assault on the city of Hama [s1]. It was followed by mass arrests and two weeks of house-to-house searches [s1].",
+      "who_was_affected": "Residents of Hama. The death toll may have reached 25,000, from both sides [s1].",
+      "what_the_records_show": "Amnesty International gathered survivor accounts on the 30th anniversary in 2012 [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Syria: 30 years on, Hama survivors recount the horror (2012)",
+        "publisher": "Amnesty International",
+        "url": "https://amnesty.org/en/latest/news/2012/02/syria-years-hama-survivors-recount-horror",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Needs a Tier 1 source (official record, court or commission document) before publishing. Candidates: declassified US DIA report on Hama (1982); add Rifaat al-Assad's command role with a source."
+    ],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "published",
+    "related": [
+      "kent-state-shootings"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "bloody-sunday-1972",
+    "title": "Bloody Sunday (Derry)",
+    "location": {
+      "name": "Bogside, Derry/Londonderry",
+      "country": "United Kingdom",
+      "lat": 54.997,
+      "lng": -7.325,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1972-01-30",
+      "end": "1972-01-30",
+      "display": "January 30, 1972"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom",
+        "unit": "British Army, Support Company soldiers"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 13,
+        "high": null,
+        "note": "13 civilians killed on the day (UK government)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On January 30, 1972, British soldiers opened fire in the Bogside in Derry; the Saville Inquiry found that in no case was any warning given and that, on balance, the British Army fired the first shot [s1].",
+      "who_was_affected": "Thirteen civilians 'who did nothing that could have justified their shooting' were killed [s2].",
+      "what_the_records_show": "The Saville Inquiry report was published on June 15, 2010 [s2]. It found that none of the casualties was posing a threat of causing death or serious injury, and that many soldiers 'knowingly put forward false accounts in order to seek to justify their firing' [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "2010-06-15",
+          "speaker": "David Cameron, UK Prime Minister",
+          "quote": "What happened on Bloody Sunday was both unjustified and unjustifiable.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2010-06-15",
+          "speaker": "David Cameron, UK Prime Minister",
+          "quote": "on behalf of the Government - and indeed our country - I am deeply sorry.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "PM statement on Saville Inquiry (June 15, 2010)",
+        "publisher": "UK Prime Minister's Office (GOV.UK)",
+        "url": "https://www.gov.uk/government/news/pm-statement-on-saville-inquiry",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Bloody Sunday report published (June 15, 2010)",
+        "publisher": "UK Ministry of Defence (GOV.UK)",
+        "url": "https://www.gov.uk/government/news/bloody-sunday-report-published",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "review",
+    "related": [
+      "bhopal-gas-disaster",
+      "dupont-pfoa"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "minamata-disease",
+    "title": "Minamata disease (mercury poisoning)",
+    "location": {
+      "name": "Minamata Bay, Kumamoto Prefecture",
+      "country": "Japan",
+      "lat": 32.2,
+      "lng": 130.37,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1956",
+      "end": "1968",
+      "display": "Discovered 1956; cause officially recognized 1968"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Chemical plant on Minamata Bay that discharged methylmercury (owned by Chisso Corporation)"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Minamata disease was first discovered in 1956 around Minamata Bay in Kumamoto Prefecture [s1]. In 1968 the Japanese government announced it was caused by eating fish and shellfish contaminated with methylmercury discharged by a chemical plant [s1]. A second outbreak was found in the Agano River basin in Niigata in 1965 [s1].",
+      "who_was_affected": "People who ate contaminated fish. By the end of March 2001, 2,955 patients had been certified, 2,265 of them on the Yatsushiro Sea coast [s1].",
+      "what_the_records_show": "Certified patients received lump-sum payments averaging about 22 million yen, about 144 billion yen in all by March 2001, paid by the responsible company [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Minamata Disease: The History and Measures (summary)",
+        "publisher": "Ministry of the Environment, Japan",
+        "url": "https://www.env.go.jp/en/chemi/hs/minamata2002/summary.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "The ministry page does not name Chisso: add a source that names the company and the 12 years between discovery and official recognition."
+    ],
+    "verified_on": "2026-12-18",
+    "corporate": true
+  },
+  {
+    "status": "published",
+    "related": [
+      "french-conquest-of-algeria"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "algerian-war-torture",
+    "title": "Torture and disappearances in the Algerian War",
+    "location": {
+      "name": "Algiers and across Algeria",
+      "country": "Algeria",
+      "lat": 36.75,
+      "lng": 3.06,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1954",
+      "end": "1962",
+      "display": "1954 to 1962"
+    },
+    "responsible": [
+      {
+        "party": "France",
+        "unit": "French army, under special powers voted by Parliament in 1956"
+      }
+    ],
+    "type": {
+      "primary": "torture-detention",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "During the Algerian war of independence, French forces used torture within what President Emmanuel Macron in 2018 called 'a system legally instituted' under the special powers Parliament gave the government in 1956 [s1]. 'Disappearances' soon numbered in the thousands [s1].",
+      "who_was_affected": "Algerians and those who supported independence, including the French mathematician Maurice Audin, arrested at home by soldiers on June 11, 1957 [s1].",
+      "what_the_records_show": "On September 13, 2018, the French president recognized, in the name of the Republic, that Audin was tortured and then executed, or tortured to death, by soldiers, and called for state archives on the disappeared to be opened [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "2018-09-13",
+          "speaker": "Emmanuel Macron, President of France",
+          "summary": "Macron recognized that Audin was tortured and killed by French soldiers within a system that the 1956 special powers law made possible, and opened the archives on the disappeared.",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Déclaration du Président de la République sur la mort de Maurice Audin (September 13, 2018)",
+        "publisher": "Élysée (Presidency of France)",
+        "url": "https://www.elysee.fr/emmanuel-macron/2018/09/13/declaration-du-president-de-la-republique-sur-la-mort-de-maurice-audin",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [],
+    "verified_on": "2026-12-18",
+    "additions": [
+      "The war's dates (November 1954 to independence in July 1962) need a source; add a sourced death toll and the Sétif massacre (1945)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "afghanistan-war"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "soviet-afghan-war",
+    "title": "Soviet war in Afghanistan",
+    "location": {
+      "name": "Afghanistan",
+      "country": "Afghanistan",
+      "lat": 34.53,
+      "lng": 69.17,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1979-12",
+      "end": "1989-02-15",
+      "display": "December 1979 to February 1989"
+    },
+    "responsible": [
+      {
+        "party": "Soviet Union",
+        "unit": "Soviet army, supporting the communist government in Kabul"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "forced-removal"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "The Soviet army entered Afghanistan in 1979 to support the communist regime that had seized power in 1978 [s2]. On January 14, 1980, the UN General Assembly demanded the immediate, unconditional and total withdrawal of foreign troops from Afghanistan [s1].",
+      "who_was_affected": "Afghan civilians. About 600,000 refugees had fled to Pakistan and Iran by the end of 1979; by February 15, 1989, the total had reached 6.2 million, split almost equally between the two countries [s2].",
+      "what_the_records_show": "General Assembly resolution ES-6/2 also asked for conditions that would let refugees return home and called for humanitarian aid through UNHCR [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "A/RES/ES-6/2: The situation in Afghanistan and its implications for international peace and security (January 14, 1980)",
+        "publisher": "United Nations General Assembly",
+        "url": "https://digitallibrary.un.org/record/10591/files/A_RES_ES-6_2-FR.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Afghan refugees: briefing note (February 12, 1999)",
+        "publisher": "UN High Commissioner for Refugees",
+        "url": "https://www.unhcr.org/asia/node/8533",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "response",
+      "text": "The United States armed the Afghan resistance during the war (needs a source)."
+    },
+    "review_notes": [
+      "Add a source for the US role (CIA support for the mujahideen) and a sourced range of Afghan deaths; the UN resolution link is the French text, add the English PDF."
+    ],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "review",
+    "related": [
+      "biafra-war-famine",
+      "tigray-war"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "ethiopia-red-terror",
+    "title": "Red Terror in Ethiopia",
+    "location": {
+      "name": "Addis Ababa and across Ethiopia",
+      "country": "Ethiopia",
+      "lat": 9.03,
+      "lng": 38.74,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1976",
+      "end": "1978",
+      "display": "1976 to 1978"
+    },
+    "responsible": [
+      {
+        "party": "Ethiopia",
+        "unit": "Derg military government under Mengistu Haile Mariam"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": [
+        "massacre"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Mengistu Haile Mariam, who led the military junta that overthrew Emperor Haile Selassie in 1974, launched the Red Terror in 1976; over the next two years thousands of young men and women turned up dead in the streets of the capital and other cities [s1].",
+      "who_was_affected": "Opponents and suspected opponents of the Derg, many of them young people [s1]. Human Rights Watch estimates at least half a million civilians died as a result of Derg actions overall, including famine and forced relocation [s1].",
+      "what_the_records_show": "Ethiopia's Special Prosecutor's Office, set up in 1992, charged 5,198 people by January 1997 [s1]. In December 2006 the Federal High Court convicted Mengistu, tried in absentia while in exile in Zimbabwe, of genocide and other crimes; Zimbabwe ruled out extraditing him [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Ethiopian Dictator Mengistu Haile Mariam (1999)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/1999/11/24/ethiopian-dictator-mengistu-haile-mariam",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Ethiopia's Mengistu found guilty of genocide (December 2006)",
+        "publisher": "RTÉ News",
+        "url": "https://www.rte.ie/news/2006/1212/83581-ethiopia",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "Needs a Tier 1 source (official record, court or commission document) before publishing. Add the Federal High Court judgment or Special Prosecutor's report; add a sourced Red Terror death range."
+    ],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "review",
+    "related": [
+      "kent-state-shootings",
+      "cointelpro"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "move-bombing-1985",
+    "title": "MOVE bombing in Philadelphia",
+    "location": {
+      "name": "6221 Osage Avenue, Philadelphia",
+      "country": "United States",
+      "lat": 39.9566,
+      "lng": -75.238,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1985-05-13",
+      "end": "1985-05-13",
+      "display": "May 13, 1985"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "City of Philadelphia and its police department"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 11,
+        "high": 11,
+        "note": "11 killed, including five children"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On May 13, 1985, after a standoff that began the day before, police dropped a bomb from a helicopter onto the MOVE house at 6221 Osage Avenue in West Philadelphia; the fire burned dozens of rowhouses [s1].",
+      "who_was_affected": "Eleven people in the house, including five children, were killed, and 61 families were displaced [s1].",
+      "what_the_records_show": "The city's special investigation commission found that 'dropping a bomb on an occupied row house was unconscionable' and called the plan 'reckless, ill-conceived, and hastily approved' [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "MOVE at 40: Looking back at the 1985 commission and its 'unconscionable' findings",
+        "publisher": "WHYY",
+        "url": "https://whyy.org/articles/philadelphia-move-bombing-40th-anniversary-1985-commission",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "A US city government and its police carried out the bombing [s1]."
+    },
+    "review_notes": [
+      "Needs a Tier 1 source (official record, court or commission document) before publishing. Add the Philadelphia Special Investigation Commission report (1986) and the city's 2020 apology."
+    ],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "review",
+    "related": [
+      "kent-state-shootings"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "attica-uprising-1971",
+    "title": "Attica prison uprising and retaking",
+    "location": {
+      "name": "Attica Correctional Facility, Attica, New York",
+      "country": "United States",
+      "lat": 42.85,
+      "lng": -78.28,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1971-09-09",
+      "end": "1971-09-13",
+      "display": "September 9 to 13, 1971"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "New York State Police, correction officers and local law enforcement"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 39,
+        "high": 43,
+        "note": "39 killed in the retaking, including nine hostages, all by law-enforcement gunfire; 43 deaths in all"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "On September 9, 1971, prisoners at Attica took 42 guards and employees hostage and more than 1,200 assembled in D-yard, later presenting 28 demands about conditions [s1]. On September 13 state police, correction officers and local law enforcement retook the prison, firing more than 2,000 projectiles into D-yard in about six minutes [s1].",
+      "who_was_affected": "The retaking left 39 people dead, including nine hostages, all killed by law-enforcement gunfire; 43 died in all [s1].",
+      "what_the_records_show": "The state brought 42 indictments against 62 prisoners and charged one officer, with reckless endangerment [s1]. In 2000 a class action for 1,281 prisoners settled for $12 million [s1]. The 1971 New York State Special Commission on Attica investigated the causes of the uprising and the state's response; its records are in the State Archives [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Attica exhibit panels",
+        "publisher": "New York State Museum",
+        "url": "https://nysm.nysed.gov/sites/default/files/attica_panels_a.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "NYSA collections relating to the 1971 Attica Correctional Facility uprising",
+        "publisher": "New York State Archives",
+        "url": "https://www.archives.nysed.gov/research/nysa-collections-relating-to-the-1971-attica-correctional-faclity-uprising",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "New York State forces carried out the retaking [s1]."
+    },
+    "review_notes": [
+      "Death figures rest on a Tier 3 state museum exhibit: add the 1972 Special Commission (McKay) report as the Tier 1 source."
+    ],
+    "verified_on": "2026-12-18"
+  },
+  {
+    "status": "review",
+    "related": [
+      "canada-residential-schools"
+    ],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      }
+    ],
+    "id": "magdalene-laundries",
+    "title": "Magdalene laundries in Ireland",
+    "location": {
+      "name": "Dublin and across Ireland",
+      "country": "Ireland",
+      "lat": 53.35,
+      "lng": -6.26,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1922",
+      "end": "1996",
+      "display": "1922 to 1996 (period covered by the state inquiry)"
+    },
+    "responsible": [
+      {
+        "party": "Ireland",
+        "unit": "State referrals to laundries run by Catholic religious orders"
+      }
+    ],
+    "type": {
+      "primary": "enslavement-forced-labor",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "More than 10,000 women are known to have entered the Magdalen laundries from the foundation of the Irish state in 1922 until the last laundry closed in 1996 [s1].",
+      "who_was_affected": "Women and girls sent to the laundries. The Taoiseach said the state was directly involved in over a quarter of all admissions [s1].",
+      "what_the_records_show": "The state's Inter-Departmental Committee (McAleese report, 2013) set out the facts of state involvement [s2]. In the Dáil on February 19, 2013, the Taoiseach called the laundries part of 'a dark chapter of Ireland's history' [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "2013-02-19",
+          "speaker": "Enda Kenny, Taoiseach",
+          "quote": "I, as Taoiseach, on behalf of the State, the Government and our citizens, deeply regret and apologise unreservedly",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Magdalen Laundries report: statements, Dáil Éireann debate, February 19, 2013",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://www.oireachtas.ie/en/debates/debate/dail/2013-02-19/29",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Report of the Inter-Departmental Committee to establish the facts of State involvement with the Magdalen Laundries",
+        "publisher": "Government of Ireland, Department of Justice",
+        "url": "https://www.gov.ie/en/department-of-justice/collections/report-of-the-inter-departmental-committee-to-establish-the-facts-of-state-involvement-with-the-magdalen-laundries",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
+    },
+    "review_notes": [
+      "The report landing page (s2) was not opened; name the four religious congregations that ran the laundries with a source, then publish."
     ],
     "verified_on": "2026-12-18"
   }

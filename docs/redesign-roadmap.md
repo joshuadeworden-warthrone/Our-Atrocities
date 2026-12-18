@@ -67,3 +67,12 @@ The Node spatial and interaction tests exercise the marker guard deterministical
 - Consider collision-aware label placement, keyboard map navigation, timeline persistence, and optional accessible data exports.
 - Add source-level verification and corrections with dated reviewer actions, and continuously review claims before promoting drafts.
 - Perform real-device iOS Safari and Android Chrome tests and assistive-technology audits after CI.
+
+## Atlas and research-interface refinement
+- A desktop right-docked geographic inspector and mobile bottom sheet keep the record group in a consistent location. Cluster titles derive from the historical record country fields, not the underlying polygon; counts are archive counts rather than severity measures.
+- Stable DOM-based symbol markers and count medallions prioritize direct, keyboard-accessible activation; the existing 3D icons remain optional. Geographic labels adapt to camera view and available space.
+- List mode, geographic groups, the map filter, and the research library use Theia's scoped index search. Collection themes and personal stories share Theia's text matching. Theia is an indexed research assistant, not a new generative AI service; where unavailable, existing text matching is a fallback.
+- Library refinements stay in an independently scrollable, sticky desktop sidebar. Smaller screens expose the same controls as an expandable panel.
+- Collections have group navigation, distinct theme symbols, published/under-review data, related themes, and a direct filtered-library route. Coverage still depends on recorded categories and keywords; no new historical claims were added.
+- More contains only secondary routes and primary links that overflow at the current viewport.
+- Next: visual review on physical devices and browser regression workflow; validate label collision at extreme zooms, keyboard flow, font contrast, and portrait licensing before release.

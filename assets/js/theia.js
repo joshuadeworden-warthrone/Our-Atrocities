@@ -203,7 +203,7 @@
         place: [e.location && e.location.name, e.location && e.location.country].join(' '),
         who: (e.responsible || []).map(function (r) { return r.party + ' ' + (r.unit || ''); }).join(' ') + (e.role ? ' ' + e.role : ''),
         types: typesOf(e).map(function (t) { return (TYPE_LABELS[t] || t) + ' ' + t.replace(/-/g, ' '); }).join(' '),
-        body: uncite([s.what_happened, s.who_was_affected, s.what_the_records_show, said, disp, theory, (e.timeline || []).map(function (t) { return t.text || t.event || ''; }).join(' ')].join(' '))
+        body: uncite([s.what_happened, s.who_was_affected, s.what_the_records_show, said, disp, theory, (e.sources||[]).map(function(src){return [src.title,src.publisher].join(' ');}).join(' '), (e.timeline || []).map(function (t) { return t.text || t.event || ''; }).join(' ')].join(' '))
       };
       var d = { e: e, tf: {}, len: {} };
       var seenTerm = {};
@@ -289,6 +289,31 @@
     return p;
   }
 
+  /* Regional filtering is available on every research page, even without the globe app. */
+  var REGIONS = {
+    'North America': ['United States', 'Canada', 'Mexico'],
+    'Central America & Caribbean': ['Cuba', 'Dominican Republic', 'El Salvador', 'Guatemala', 'Haiti', 'Nicaragua', 'Panama', 'Honduras', 'Puerto Rico', 'Grenada', 'Jamaica'],
+    'South America': ['Argentina', 'Chile', 'Venezuela', 'Brazil', 'Colombia', 'Peru', 'Bolivia', 'Paraguay', 'Uruguay', 'Ecuador'],
+    'Europe': ['Austria', 'Belgium', 'Bosnia and Herzegovina', 'Czechia', 'East Germany', 'France', 'Germany', 'Kosovo', 'Netherlands', 'Poland', 'Russia', 'Soviet Union', 'Ukraine', 'United Kingdom', 'Serbia', 'Spain', 'Italy', 'Ireland'],
+    'Middle East & North Africa': ['Iran', 'Iraq', 'Israel', 'Kuwait', 'Lebanon', 'Libya', 'Palestine', 'Saudi Arabia', 'Syria', 'Turkey', 'Yemen', 'Egypt', 'Algeria', 'Jordan'],
+    'Sub-Saharan Africa': ['Benin', 'Democratic Republic of the Congo', 'Ethiopia', 'Mali', 'Namibia', 'Nigeria', 'Rwanda', 'Somalia', 'Sudan', 'Tanzania', 'Uganda', 'South Africa', 'Burundi', 'Kenya', 'Angola', 'Eritrea'],
+    'Central & South Asia': ['Afghanistan', 'Bangladesh', 'India', 'Kazakhstan', 'Pakistan', 'Sri Lanka', 'Turkmenistan', 'Uzbekistan'],
+    'East & Southeast Asia': ['Cambodia', 'China', 'Indonesia', 'Japan', 'Laos', 'Myanmar', 'North Korea', 'Philippines', 'South Korea', 'Thailand', 'Timor-Leste', 'Vietnam', 'Taiwan'],
+    'Oceania & Pacific': ['Marshall Islands', 'Australia', 'New Zealand', 'Guam', 'Samoa']
+  };
+  var regionOfCountry = {};
+  Object.keys(REGIONS).forEach(function (r) { REGIONS[r].forEach(function (c) { regionOfCountry[c] = r; }); });
+  function indexedRegion(e) {
+    var c = countries(e)[0];
+    if (c && regionOfCountry[c]) return regionOfCountry[c];
+    var la = e.location.lat, ln = e.location.lng;
+    if (ln < -30) return la < 12 ? 'South America' : 'North America';
+    if (ln > 110 && la < -10) return 'Oceania & Pacific';
+    if (la > 36 && ln < 45) return 'Europe';
+    if (ln > 60) return la > 0 ? 'East & Southeast Asia' : 'Oceania & Pacific';
+    return la < 12 && ln < 52 ? 'Sub-Saharan Africa' : 'Middle East & North Africa';
+  }
+
   /* ---------- Ranking ---------- */
   // Aliases from data/theia-aliases.json, longest first: "shoah" is searched as "holocaust".
   var userAliases = [];
@@ -366,10 +391,11 @@
   function search(p, live) {
     var terms = fuzzTerms(live ? prefixTerms(p.terms) : p.terms, live ? null : p);
     var hasFilters = p.types.length || p.entities.length || p.regions.length || p.usrole || p.usstate || p.from != null || p.to != null || p.now || p.good || p.theories || p.disputed || p.verified;
-    var regionOf = window.OurAtrocities && window.OurAtrocities.region;
+    var regionOf = window.OurAtrocities && window.OurAtrocities.region || indexedRegion;
     var out = [];
     docs.forEach(function (d) {
       var e = d.e;
+      if (p.scopedIds && !p.scopedIds.has(e.id)) return;
       // Personal stories match by name and text only; filters are about events.
       if (isPerson(e) && ((!terms.length)||p.types.length||p.entities.length||p.regions.length||p.usrole||p.usstate||p.from!=null||p.to!=null||p.now||p.good||p.theories||p.disputed)) return;
       if(p.verified && e.status!=='published')return;
@@ -386,8 +412,8 @@
       if (p.onlyDisproven && e.evidence_strength !== 'disproven') return;
       // Theories and good actions only join a browse-style answer when asked for; a direct text match still finds them.
       if (!terms.length) {
-        if (isTheory(e) && !p.theories) return;
-        if (isGood(e) && !p.good && !p.types.some(function (t) { return typesOf(e).indexOf(t) !== -1; })) return;
+        if (isTheory(e) && !p.theories && !p.scopedIds) return;
+        if (isGood(e) && !p.good && !p.scopedIds && !p.types.some(function (t) { return typesOf(e).indexOf(t) !== -1; })) return;
       }
       if (p.good && !isGood(e) && !p.types.length) return;
       var score = terms.length ? bm25(d, terms) : 1;
@@ -787,6 +813,14 @@
 
   window.Theia = { parse: function (q) { return load().then(function () { return parse(q); }); }, ask: function (q) { ask(q); },
     search: function (q) { return load().then(function () { return answer(q).r.map(function (r) { return r.e.id; }); }); },
+    // Run the same parser and index ranking inside the visible result set, not a separate keyword engine.
+    searchScoped: function(q, ids) { return load().then(function(){
+      if (!String(q).trim()) return ids.slice();
+      var p=parse(q);p.scopedIds=new Set(ids);
+      if (/\b(?:verified|published)(?: records)? only\b/i.test(q))p.verified=true;
+      return search(p,false).map(function(r){return r.e.id;});
+    }); },
+    matchText: function(q, text) { var words=tokens(q),hay=tokens(text);return !words.length||words.every(function(w){return hay.some(function(t){return t.indexOf(w)===0;});}); },
     mapIds: function (q) { return load().then(function () { return mapIdsFor(answer(q)); }); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
 })();

@@ -8,7 +8,7 @@ const read=p=>fs.readFileSync(path.join(base,p),'utf8');
 const data=p=>JSON.parse(read('data/'+p+'.json'));
 const sandbox=vm.createContext({});
 vm.runInContext(read('assets/js/atlas-ux.js'),sandbox);
-const {cluster,geographicLabels,markerGate,bindMarker}=sandbox.OAAtlas;
+const {cluster,geographicLabels,markerGate,bindMarker,clusterSummary,markerGlyph}=sandbox.OAAtlas;
 let clock=0;const gate=markerGate(()=>clock);
 gate.mark({clientX:50,clientY:100});
 assert.equal(gate.blocks({clientX:54,clientY:101}),true,'marker wins over geographic hit');
@@ -52,3 +52,19 @@ for(const [id,p] of Object.entries(portraits)){
 }
 for(const name of ['now.html','progress.html','library.html','people/index.html','collections.html'])assert.ok(fs.existsSync(path.join(base,name)));
 console.log('Passed marker hit priority, suppression expiry, pointer propagation and portrait rights metadata checks.');
+
+const summary=clusterSummary([{location:{country:'Canada'},status:'published'},{location:{country:'United States'},status:'review'}]);
+assert.equal(summary.title,'Canada & United States');assert.equal(summary.published,1);
+assert.notEqual(markerGlyph({type:{primary:'rights-law'}}),markerGlyph({type:{primary:'repression'}}));
+const fakeDoc={readyState:'complete',getElementById:()=>null};
+const synthetic=[{id:'alpha',title:'Civic education archive',location:{country:'Canada',name:'Ottawa',lat:45,lng:-75},date:{start:'1964',display:'1964'},type:{primary:'rights-law'},status:'published',sources:[{publisher:'Example Archive'}]},
+{id:'beta',title:'Civic education library',location:{country:'France',name:'Paris',lat:49,lng:2},date:{start:'1964',display:'1964'},type:{primary:'rights-law'},status:'review'}];
+const scopeVM=vm.createContext({window:{},document:fakeDoc,fetch:async p=>({ok:true,json:async()=>p.includes('theia-index')?{events:synthetic,people:[],states:[],aliases:{}}:[]})});
+vm.runInContext(read('assets/js/theia.js'),scopeVM);
+const theia=scopeVM.window.Theia;
+assert.deepEqual(Array.from(await theia.searchScoped('Civic education',['beta'])),['beta']);
+assert.deepEqual(Array.from(await theia.searchScoped('verified only',['alpha','beta'])),['alpha']);
+assert.deepEqual(Array.from(await theia.searchScoped('Europe',['alpha','beta'])),['beta']);
+assert.deepEqual(Array.from(await theia.searchScoped('Example Archive',['alpha','beta'])),['alpha']);
+assert.ok(theia.matchText('education','Civic education archive'));
+console.log('Passed cluster inspector metadata, category symbols and scoped Theia query, geography, status and source matching.');

@@ -59,16 +59,28 @@ function library(){
 
  $('library-query').value=url.get('q')||'';
  if(url.has('sort'))$('library-sort').value=url.get('sort');else if(page==='now')$('library-sort').value='updates';
- function render(reset){
+ var renderVersion=0;
+ async function render(reset){
+  var version=++renderVersion;
   if(reset)currentPage=1;
   var q=normalize($('library-query').value.trim()),c=collections.find(function(x){return x.id===$('filter-collection').value;}),f={};
   filters.forEach(function(k){f[k]=$('filter-'+k).value;});
   var results=evs.filter(function(e){
    var hay=index.get(e.id),src=countSources(e);
-   return (!q||q.split(/\s+/).every(function(w){return hay.includes(w);}))&&collectionHas(e,c)&&categoryHas(e,f.category)&&(!f.country||country(e).includes(f.country))&&periodHas(e,f.period)&&(!f.evidence||e.evidence_strength===f.evidence)&&(!f.status||(f.status==='published'?e.status==='published':e.status!=='published'))&&(!f.source||(f.source==='primary'?src.primary>0:f.source==='archived'?src.archived>0:src.total===0))&&(!f.saved||saved.has(e.id));
+   return collectionHas(e,c)&&categoryHas(e,f.category)&&(!f.country||country(e).includes(f.country))&&periodHas(e,f.period)&&(!f.evidence||e.evidence_strength===f.evidence)&&(!f.status||(f.status==='published'?e.status==='published':e.status!=='published'))&&(!f.source||(f.source==='primary'?src.primary>0:f.source==='archived'?src.archived>0:src.total===0))&&(!f.saved||saved.has(e.id));
   });
+  var searchRanks=new Map();
+  if(q){
+   $('library-count').textContent='Theia is searching…';
+   try{
+    if(!window.Theia||!window.Theia.searchScoped)throw new Error('Search engine unavailable');
+    var ids=await window.Theia.searchScoped($('library-query').value,results.map(function(e){return e.id;}));ids.forEach(function(id,i){searchRanks.set(id,i);});
+    results=results.filter(function(e){return searchRanks.has(e.id);});
+   }catch(err){results=results.filter(function(e){return q.split(/\s+/).every(function(w){return index.get(e.id).includes(w);});});}
+   if(version!==renderVersion)return;
+  }
   var sort=$('library-sort').value;
-  results.sort(function(a,b){if(sort==='updates')return String((b.current||{}).as_of||'').localeCompare(String((a.current||{}).as_of||''))||a.title.localeCompare(b.title);if(sort==='relevance')return relevance(b,q)-relevance(a,q)||a.title.localeCompare(b.title);if(sort==='oldest'||sort==='newest')return ((year(a)||0)-(year(b)||0))*(sort==='newest'?-1:1)||a.title.localeCompare(b.title);if(sort==='checked')return String(b.last_checked||'').localeCompare(String(a.last_checked||''))||a.title.localeCompare(b.title);return a.title.localeCompare(b.title);});
+  results.sort(function(a,b){if(sort==='updates')return String((b.current||{}).as_of||'').localeCompare(String((a.current||{}).as_of||''))||a.title.localeCompare(b.title);if(sort==='relevance')return q&&searchRanks.size?searchRanks.get(a.id)-searchRanks.get(b.id):relevance(b,q)-relevance(a,q)||a.title.localeCompare(b.title);if(sort==='oldest'||sort==='newest')return ((year(a)||0)-(year(b)||0))*(sort==='newest'?-1:1)||a.title.localeCompare(b.title);if(sort==='checked')return String(b.last_checked||'').localeCompare(String(a.last_checked||''))||a.title.localeCompare(b.title);return a.title.localeCompare(b.title);});
   var pages=Math.max(1,Math.ceil(results.length/pageSize));currentPage=Math.min(currentPage,pages);
   $('library-count').textContent=results.length+' '+(results.length===1?'record':'records')+(c?' · '+c.title:'');
   var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
@@ -96,22 +108,43 @@ function library(){
  render(false);
 }
 function showCollections(){
- var groups=[{title:'Systems and consequences',ids:['colonialism','labor','displacement','repression','mass-violence','famine','medical','environment']},{title:'Rights, resistance and repair',ids:['rights','justice','prevention','gender','disability']},{title:'Evidence and accountability',ids:['documents','claims','press']}];
- var selected=new URLSearchParams(location.search).get('collection'),detail=collections.find(function(c){return c.id===selected;});
- function render(){
-  var q=normalize($('collection-query').value),g=$('collection-grid');
+ var groups=[{title:'Systems and consequences',key:'systems',ids:['colonialism','labor','displacement','repression','mass-violence','famine','medical','environment']},{title:'Rights, resistance and repair',key:'rights',ids:['rights','justice','prevention','gender','disability']},{title:'Evidence and accountability',key:'evidence',ids:['documents','claims','press']}];
+ var selected=new URLSearchParams(location.search).get('collection'),detail=collections.find(function(c){return c.id===selected;}),generation=0,activeGroup='';
+ var members=new Map(collections.map(function(c){return [c.id,evs.filter(function(e){return collectionHas(e,c);})];}));
+ var symbols={'colonialism':'⌖','labor':'⛓','displacement':'⇄','repression':'▥','mass-violence':'✦','famine':'◇','medical':'✚','environment':'⌘','rights':'⚖','justice':'§','prevention':'◎','gender':'≋','disability':'✧','documents':'▤','claims':'?','press':'▣'};
+ function stat(c){var list=members.get(c.id)||[],pub=list.filter(function(e){return e.status==='published';}).length;return {list:list,total:list.length,pub:pub};}
+ function tile(c,group){var m=stat(c);return '<a class="collection collection-'+esc(group.key)+'" href="collections.html?collection='+encodeURIComponent(c.id)+'"><div class="collection-mark"><span class="collection-symbol" aria-hidden="true">'+esc(symbols[c.id]||'◆')+'</span><span>'+m.total+' linked records</span></div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description)+'</p><div class="collection-footer"><span class="collection-published"><i></i>'+m.pub+' published</span><span class="collection-open">Explore <span aria-hidden="true">→</span></span></div></a>';}
+ var g=$('collection-grid'),query=$('collection-query');
+ var toolbar=document.createElement('div');toolbar.className='collection-toolbar';toolbar.innerHTML='<div class="collection-tabs" role="group" aria-label="Collection group"><button data-collection-group="" aria-pressed="true">All themes</button>'+groups.map(function(x){return '<button data-collection-group="'+x.key+'" aria-pressed="false">'+esc(x.title)+'</button>';}).join('')+'</div><span id="collection-match-count" role="status"></span>';
+ g.before(toolbar);
+ toolbar.addEventListener('click',function(ev){var b=ev.target.closest('[data-collection-group]');if(!b)return;activeGroup=b.dataset.collectionGroup;toolbar.querySelectorAll('button').forEach(function(a){a.setAttribute('aria-pressed',String(a===b));});render();});
+ if(detail){
+  var m=stat(detail),related=collections.filter(function(c){return c.id!==detail.id&&(members.get(c.id)||[]).some(function(e){return m.list.some(function(x){return x.id===e.id;});});}).slice(0,3);
+  $('collection-detail').hidden=false;$('collection-detail').innerHTML='<a class="back-link" href="collections.html">← All collections</a><div class="collection-detail-heading"><span class="collection-symbol" aria-hidden="true">'+esc(symbols[detail.id]||'◆')+'</span><div><h2>'+esc(detail.title)+'</h2><p>'+esc(detail.description)+'</p></div></div><div class="collection-detail-metrics"><div><strong>'+m.total+'</strong><span>Linked records</span></div><div><strong>'+m.pub+'</strong><span>Published</span></div><div><strong>'+(m.total-m.pub)+'</strong><span>Under review</span></div></div><div class="collection-detail-actions"><a class="btn primary" href="library.html?collection='+encodeURIComponent(detail.id)+'">Explore all records</a><a class="btn" href="library.html?collection='+encodeURIComponent(detail.id)+'&amp;status=published">Published only</a></div><details class="collection-method"><summary>How this collection is assembled</summary><p>Records are matched by topic categories and keywords. This is a connected archive view, not an exhaustive historical survey. Editorial review and evidence labels remain visible on individual records.</p></details>'+(related.length?'<div class="collection-related"><span>Related themes</span>'+related.map(function(c){return '<a href="collections.html?collection='+encodeURIComponent(c.id)+'">'+esc(c.title)+'</a>';}).join('')+'</div>':'');
+  toolbar.querySelector('.collection-tabs').hidden=true;query.placeholder='Ask Theia about this collection…';
+ }
+ async function render(){
+  var id=++generation,q=query.value.trim(),ids=null;
+  if(q&&window.Theia&&window.Theia.searchScoped){
+   $('collection-match-count').textContent='Theia is searching…';
+   try{ids=new Set(await window.Theia.searchScoped(q,(detail?members.get(detail.id):evs).map(function(e){return e.id;})));}catch(err){}
+   if(id!==generation)return;
+  }
   if(detail){
-   var list=evs.filter(function(e){return collectionHas(e,detail);}),pub=list.filter(function(e){return e.status==='published';}).length;
-   $('collection-detail').hidden=false;$('collection-detail').innerHTML='<a class="back-link" href="collections.html">← All collections</a><h2>'+esc(detail.title)+'</h2><p>'+esc(detail.description)+'</p><div class="collection-statline"><strong>'+list.length+' linked records</strong><span>'+pub+' published</span><span>'+(list.length-pub)+' under review</span></div><p class="small">Records are matched using this collection’s topic categories and keywords. Members are not an exhaustive or individually curated historical survey.</p><a class="btn primary" href="library.html?collection='+encodeURIComponent(detail.id)+'">Explore every matching record</a><h3>Browse published records</h3>';
-   g.className='result-list';g.innerHTML=list.filter(function(e){return e.status==='published'&&(!q||searchText(e).includes(q));}).sort(function(a,b){return (year(a)||0)-(year(b)||0)||a.title.localeCompare(b.title);}).slice(0,12).map(function(e){return '<article class="record-card"><div class="record-kind">'+esc(categoryName(e))+'</div><h3><a href="'+eventURL(e)+'">'+esc(e.title)+'</a></h3><div class="record-date">'+esc(e.date.display)+' · '+esc(country(e).join(', '))+'</div><div class="record-bottom"><span class="chip published">Published</span><span class="chip">'+esc(labels[e.evidence_strength]||'Not assessed')+'</span></div><div class="record-actions"><a href="'+eventURL(e)+'">Read record ↗</a><a href="'+mapURL(e)+'">On globe</a></div></article>';}).join('')||'<p class="empty">No published records match this search. Open the full library to explore records under review.</p>';
+   var list=members.get(detail.id).filter(function(e){return e.status==='published'&&(!q||(ids?ids.has(e.id):searchText(e).includes(normalize(q))));}).sort(function(a,b){return (year(a)||0)-(year(b)||0)||a.title.localeCompare(b.title);});
+   $('collection-match-count').textContent=list.length+' published records'+(list.length>12?' · previewing 12':'');g.className='result-list';g.innerHTML=list.slice(0,12).map(function(e){return '<article class="record-card"><div class="record-kind">'+esc(categoryName(e))+'</div><h3><a href="'+eventURL(e)+'">'+esc(e.title)+'</a></h3><div class="record-date">'+esc(e.date.display)+' · '+esc(country(e).join(', '))+'</div><div class="record-bottom"><span class="chip published">Published</span><span class="chip">'+esc(labels[e.evidence_strength]||'Not assessed')+'</span></div><div class="record-actions"><a href="'+eventURL(e)+'">Read record ↗</a><a href="'+mapURL(e)+'">On globe</a></div></article>';}).join('')||'<p class="empty">No published records match this search. Open the full library to explore records under review.</p>';
    return;
   }
-  g.className='collection-sections';g.innerHTML=groups.map(function(group){var list=collections.filter(function(c){return group.ids.includes(c.id)&&normalize(c.title+' '+c.description).includes(q);});if(!list.length)return '';return '<section class="collection-group"><h2>'+esc(group.title)+'</h2><div class="section-grid">'+list.map(function(c){var matches=evs.filter(function(e){return collectionHas(e,c);}),count=matches.length,pub=matches.filter(function(e){return e.status==='published';}).length;return '<a class="collection" href="collections.html?collection='+encodeURIComponent(c.id)+'"><div class="collection-mark"><span>'+count+' linked records</span><span aria-hidden="true">↗</span></div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description)+'</p><div class="collection-footer"><span>'+pub+' published</span><span class="collection-open">Explore collection</span></div></a>';}).join('')+'</div></section>';}).join('')||'<p class="empty">No matching collection.</p>';
+  var count=0;g.className='collection-sections';g.innerHTML=groups.filter(function(group){return !activeGroup||activeGroup===group.key;}).map(function(group){
+   var list=collections.filter(function(c){return group.ids.includes(c.id)&&(!q||(window.Theia&&window.Theia.matchText?window.Theia.matchText(q,c.title+' '+c.description):normalize(c.title+' '+c.description).includes(normalize(q)))||(ids&&members.get(c.id).some(function(e){return ids.has(e.id);})));});
+   if(!list.length)return '';count+=list.length;return '<section class="collection-group"><h2>'+esc(group.title)+'</h2><div class="section-grid">'+list.map(function(c){return tile(c,group);}).join('')+'</div></section>';
+  }).join('')||'<p class="empty">No matching collection.</p>';
+  $('collection-match-count').textContent=count+' collections';
  }
- $('collection-query').addEventListener('input',render);render();
+ var timer;query.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(render,140);});render();
 }
 function showPeople(){
- function render(){var q=normalize($('people-query').value),f=$('people-filter').value,list=people.filter(function(p){return normalize([p.name,p.role,p.life,p.summary].join(' ')).includes(q)&&(!f||(f==='portrait'?!!portraits[p.id]:f==='published'?p.status==='published':p.status!=='published'));}).sort(function(a,b){return a.name.localeCompare(b.name);});
+ function render(){var q=normalize($('people-query').value),f=$('people-filter').value,list=people.filter(function(p){return (window.Theia&&window.Theia.matchText?window.Theia.matchText(q,[p.name,p.role,p.life,p.summary].join(' ')):normalize([p.name,p.role,p.life,p.summary].join(' ')).includes(q))&&(!f||(f==='portrait'?!!portraits[p.id]:f==='published'?p.status==='published':p.status!=='published'));}).sort(function(a,b){return a.name.localeCompare(b.name);});
  $('people-count').textContent=list.length+' '+(list.length===1?'personal story':'personal stories')+' · '+list.filter(function(p){return !!portraits[p.id];}).length+' images with recorded rights';
  $('people-grid').innerHTML=list.length?list.map(function(p){var e=evs.find(function(e){return e.id===p.event||(p.events||[]).includes(e.id);});return '<article class="person">'+picture(p)+'<div class="person-heading"><h3><a href="people/'+encodeURIComponent(p.id)+'.html?view=text">'+esc(p.name)+'</a></h3><div class="person-life">'+esc(p.life||'')+'</div><div class="role">'+esc(p.role||'Personal story')+'</div></div><div class="record-bottom"><span class="chip '+(p.status==='published'?'published':'review')+'">'+status(p)+'</span><span class="small">'+(p.sources||[]).length+' source citations</span></div><div class="record-actions"><a class="read-record" href="people/'+encodeURIComponent(p.id)+'.html?view=text">Read story ↗</a>'+(e?'<a href="'+eventURL(e)+'">Related record</a>':'')+'</div></article>';}).join(''):'<p class="empty">No matching stories yet.</p>';}
  $('people-query').addEventListener('input',render);$('people-filter').addEventListener('change',render);render();

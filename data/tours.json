@@ -497,5 +497,1411 @@
         "event": "sudan-rsf-genocide"
       }
     ]
+  },
+  "secret-programs-home": {
+    "order": 7,
+    "icon": "covert-program",
+    "title": "Secret Programs at Home: COINTELPRO, MKUltra and the NSA",
+    "blurb": "How three U.S. agencies secretly watched, drugged and disrupted Americans, how each program was found out, and what the country did about it.",
+    "learn": [
+      "What the FBI's COINTELPRO did to activists, including Martin Luther King Jr. and Fred Hampton",
+      "How the CIA's MKUltra tested drugs on people who did not know or agree",
+      "How NSA surveillance of Americans grew from telegrams in 1945 to phone records in 2013",
+      "Why each program was exposed by outsiders, and which reforms lasted"
+    ],
+    "start": {
+      "lat": 38.9,
+      "lng": -77.0,
+      "altitude": 1.5
+    },
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/J._Edgar_Hoover.jpg?width=1000",
+      "alt": "Black and white portrait of J. Edgar Hoover",
+      "caption": "J. Edgar Hoover led the FBI from 1924 until his death in 1972, the whole life of COINTELPRO.",
+      "credit": "Public domain, via Wikimedia Commons",
+      "link": "https://commons.wikimedia.org/wiki/File:J._Edgar_Hoover.jpg"
+    },
+    "intro": "For most of the 20th century, three U.S. agencies ran programs aimed at Americans that they kept secret from Congress, the courts and the public. The FBI tried to break up political movements. The CIA tested drugs on people who never agreed to it. The NSA read and logged Americans' messages. This lesson follows each program from start to exposure, using the government's own records: FBI memos, CIA files, Senate reports and court rulings. Each stop has primary sources you can read yourself and a question to check your understanding. Some stops describe abuse and death.",
+    "outro": "Every program in this lesson was exposed from outside: by burglars with a camera, a reporter, a telephone technician or a contractor with a thumb drive. None was stopped by the agency that ran it. The Church Committee's reforms of the 1970s, including the FISA court, were the biggest response, and later programs were built to fit inside those rules or around them. The open question the lesson leaves you with is the one Senator Frank Church asked in 1975: how do you give an intelligence agency enough power to protect the country without giving it the power to watch the country?",
+    "steps": [
+      {
+        "chapter": "The FBI and dissent",
+        "event": "palmer-raids",
+        "text": "The FBI's habit of treating political dissent as a threat began early. In 1919 a 24-year-old Justice Department lawyer named J. Edgar Hoover was put in charge of a new General Intelligence Division that collected files on suspected radicals. In January 1920 agents and local police arrested thousands of people in raids across about 30 cities, many without warrants, and hundreds of immigrants were deported. Hoover went on to lead the FBI for 48 years.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Radicals_awaiting_deportation.jpg?width=1000",
+          "alt": "Men held in a room after a raid in New York, January 1920",
+          "caption": "People arrested in a New York raid waiting to be processed for deportation, January 3, 1920.",
+          "credit": "Public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Radicals_awaiting_deportation.jpg"
+        },
+        "sources": [
+          {
+            "title": "FBI history: Palmer Raids",
+            "url": "https://www.fbi.gov/history/famous-cases/palmer-raids"
+          }
+        ],
+        "quiz": {
+          "prompt": "Who led the Justice Department division that gathered the files used in the Palmer Raids?",
+          "options": [
+            "A. Mitchell Palmer's private secretary",
+            "J. Edgar Hoover",
+            "President Woodrow Wilson"
+          ],
+          "answer": 1,
+          "explain": "Hoover ran the General Intelligence Division from 1919. He became director of the Bureau in 1924 and held the job until 1972."
+        }
+      },
+      {
+        "chapter": "The FBI and dissent",
+        "event": "cointelpro",
+        "text": "In 1956 the FBI started COINTELPRO, short for Counterintelligence Program. It went beyond watching groups: the aim, in the FBI's own memos, was to \"expose, disrupt, misdirect, discredit, or otherwise neutralize\" them. Targets grew from the Communist Party to the Socialist Workers Party, civil rights and Black nationalist groups, the anti-war New Left and the Ku Klux Klan. Agents sent anonymous letters, fed stories to friendly reporters, got people fired and stirred up violence between rival groups.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/COINTELPRO_-_Jean_Seberg.jpg?width=1000",
+          "alt": "Typed FBI memo with redactions about the actress Jean Seberg",
+          "caption": "A 1970 COINTELPRO memo asking approval to spread a false rumor about the actress Jean Seberg, a supporter of the Black Panther Party.",
+          "credit": "FBI, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:COINTELPRO_-_Jean_Seberg.jpg"
+        },
+        "sources": [
+          {
+            "title": "Church Committee, Book III: COINTELPRO staff report (1976)",
+            "url": "https://aarclibrary.org/publib/church/reports/book3/pdf/ChurchB3_1_COINTELPRO.pdf"
+          },
+          {
+            "title": "FBI Records Vault: COINTELPRO files",
+            "url": "https://vault.fbi.gov/cointel-pro"
+          }
+        ],
+        "quiz": {
+          "prompt": "The Senate's Church Committee later described COINTELPRO as what?",
+          "options": [
+            "A lawful counterespionage program",
+            "A sophisticated vigilante operation",
+            "A program that existed only on paper"
+          ],
+          "answer": 1,
+          "explain": "The committee wrote that the FBI \"conducted a sophisticated vigilante operation aimed squarely at preventing the exercise of First Amendment rights of speech and association.\""
+        }
+      },
+      {
+        "chapter": "The FBI and dissent",
+        "title": "The FBI's anonymous letter to Martin Luther King Jr.",
+        "date": "November 1964",
+        "place": {
+          "name": "Atlanta, Georgia (sent from FBI headquarters)",
+          "lat": 33.749,
+          "lng": -84.388
+        },
+        "text": "The FBI wiretapped Martin Luther King Jr. and bugged his hotel rooms. In November 1964, a month before he received the Nobel Peace Prize, the Bureau mailed him a package with recordings and an unsigned letter written as if by a disappointed Black supporter. It called him a \"fraud\" and ended: \"There is only one thing left for you to do. You know what it is.\" King and his advisers read it as a push toward suicide. The Church Committee confirmed the FBI sent it, and the uncensored draft was found in the National Archives in 2014.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Carta_enviada_anonimamente_pelo_FBI_para_Martin_Luther_King_que_o_Coagiria_ao_suic%C3%ADdio.png?width=1000",
+          "alt": "Typed anonymous letter on plain paper",
+          "caption": "The anonymous letter the FBI sent to Martin Luther King Jr. in 1964, unredacted copy found in the National Archives.",
+          "credit": "FBI, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:A_Carta_enviada_anonimamente_pelo_FBI_para_Martin_Luther_King_que_o_Coagiria_ao_suic%C3%ADdio.png"
+        },
+        "sources": [
+          {
+            "title": "Church Committee, Book III: Dr. Martin Luther King, Jr., Case Study",
+            "url": "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94755-iii.pdf",
+            "note": "see the King case study"
+          },
+          {
+            "title": "NPR: FBI's vicious letter to King holds lessons on surveillance (2014)",
+            "url": "https://www.npr.org/sections/thetwo-way/2014/11/13/363899210/fbis-vicious-letter-to-king-holds-lessons-on-surveillance-hindsight"
+          }
+        ],
+        "quiz": {
+          "prompt": "How did the public learn the FBI wrote the letter?",
+          "options": [
+            "King's family published it in 1964",
+            "The Church Committee investigation in 1975 and 1976",
+            "An FBI agent confessed in 2014"
+          ],
+          "answer": 1,
+          "explain": "The Church Committee's case study on King confirmed it. The full unredacted draft surfaced later, in 2014, in Hoover's files at the National Archives."
+        }
+      },
+      {
+        "chapter": "The FBI and dissent",
+        "title": "The killing of Fred Hampton",
+        "date": "December 4, 1969",
+        "place": {
+          "name": "2337 West Monroe Street, Chicago",
+          "lat": 41.8805,
+          "lng": -87.6862
+        },
+        "text": "Fred Hampton, 21, led the Illinois Black Panther Party. William O'Neal, an FBI informant who was the chapter's head of security, gave his FBI handler a floor plan of Hampton's apartment marking where Hampton slept. Before dawn on December 4, 1969, Chicago police working for the Cook County State's Attorney raided it and fired about 90 shots; the Panthers fired at most one. Hampton and Mark Clark were killed. In 1982 the city, county and federal government paid $1.85 million to settle the survivors' lawsuit, without admitting wrongdoing.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Fred_Hampton_speaks_at_a_rally_in_Grant_Park%2C_Chicago%2C_1969.jpg?width=1000",
+          "alt": "Fred Hampton speaking into microphones at an outdoor rally",
+          "caption": "Fred Hampton speaks at a rally in Grant Park, Chicago, September 1969, three months before he was killed.",
+          "credit": "UPI, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Fred_Hampton_speaks_at_a_rally_in_Grant_Park%2C_Chicago%2C_1969.jpg"
+        },
+        "sources": [
+          {
+            "title": "Church Committee, Book III: The FBI's Covert Action Program to Destroy the Black Panther Party",
+            "url": "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94755-iii.pdf"
+          },
+          {
+            "title": "WTTW: The killing of Fred Hampton (2019)",
+            "url": "https://www.wttw.com/node/31086"
+          }
+        ],
+        "quiz": {
+          "prompt": "What did the FBI informant William O'Neal provide before the raid?",
+          "options": [
+            "A floor plan of the apartment",
+            "A search warrant",
+            "A recording of Hampton's speeches"
+          ],
+          "answer": 0,
+          "explain": "O'Neal's floor plan, marking Hampton's bed, was passed to the police unit that carried out the raid. A federal appeals court later found evidence that the FBI and prosecutors had tried to cover up their role."
+        }
+      },
+      {
+        "chapter": "The FBI and dissent",
+        "event": "media-pennsylvania-fbi-burglary",
+        "text": "On March 8, 1971, while the country watched the Ali and Frazier fight, eight activists calling themselves the Citizens' Commission to Investigate the FBI broke into a small FBI office in Media, Pennsylvania, and took every file. They mailed copies to newspapers. The Washington Post published them despite the Attorney General's request not to. One routing slip carried a strange word, COINTELPRO, which led a reporter to sue for more files. Hoover shut the program down in April 1971. The burglars were never caught and revealed themselves in 2014.",
+        "sources": [
+          {
+            "title": "FBI Records Vault: COINTELPRO",
+            "url": "https://vault.fbi.gov/cointel-pro"
+          }
+        ],
+        "quiz": {
+          "prompt": "Why does this burglary matter to the history of COINTELPRO?",
+          "options": [
+            "It was carried out by the FBI itself",
+            "It exposed the program's name and led to its end",
+            "It led to the arrest of all eight burglars"
+          ],
+          "answer": 1,
+          "explain": "The stolen files named COINTELPRO for the first time. Within weeks Hoover ended it, and the files fed the investigations that followed."
+        }
+      },
+      {
+        "chapter": "The CIA's experiments",
+        "event": "mkultra",
+        "text": "In April 1953 CIA Director Allen Dulles approved MKUltra, a secret program run by chemist Sidney Gottlieb to find drugs and methods that could control behavior or break prisoners. Over about a decade it funded 149 subprojects at some 80 institutions, including universities, hospitals and prisons, often through front foundations so researchers did not know the CIA was paying. Subjects included psychiatric patients, prisoners, addicts and people dosed with LSD without their knowledge in CIA safehouses in New York and San Francisco.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Mkultra-lsd-doc.jpg?width=1000",
+          "alt": "Typed CIA memo with handwritten initials",
+          "caption": "A declassified MKUltra document approving a subproject. Most of the program's files were destroyed in 1973.",
+          "credit": "CIA, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Mkultra-lsd-doc.jpg"
+        },
+        "sources": [
+          {
+            "title": "Senate hearing: Project MKULTRA, the CIA's Program of Research in Behavioral Modification (1977)",
+            "url": "https://www.intelligence.senate.gov/sites/default/files/hearings/95mkultra.pdf"
+          }
+        ],
+        "quiz": {
+          "prompt": "Why did many researchers not know they were working for the CIA?",
+          "options": [
+            "The CIA paid them through front foundations",
+            "They were all CIA employees",
+            "The program was public at the time"
+          ],
+          "answer": 0,
+          "explain": "Money flowed through fronts such as the Society for the Investigation of Human Ecology, so many scientists thought they had ordinary research grants."
+        }
+      },
+      {
+        "chapter": "The CIA's experiments",
+        "title": "The death of Frank Olson",
+        "date": "November 1953",
+        "place": {
+          "name": "Hotel Statler, New York City",
+          "lat": 40.7497,
+          "lng": -73.991
+        },
+        "text": "Frank Olson was an Army biological weapons scientist. On November 19, 1953, at a work retreat in rural Maryland, CIA officers secretly put LSD in his drink. He became deeply disturbed, and nine days later he fell to his death from a 13th-floor window of a New York hotel while in the care of a CIA escort. His family was told it was a suicide brought on by a breakdown. They learned about the LSD only in 1975, from the Rockefeller Commission report. President Ford apologized, and Congress paid the family $750,000. His sons believe he was killed; a court dismissed their 2012 lawsuit as filed too late.",
+        "sources": [
+          {
+            "title": "Ford Library: Olson family compensation case files (1975 to 1976)",
+            "url": "https://www.fordlibrarymuseum.gov/library/document/0067/1563112.pdf"
+          },
+          {
+            "title": "Rockefeller Commission report (June 1975)",
+            "url": "https://www.fordlibrarymuseum.gov/rockefeller-commission-report-june-1975"
+          }
+        ],
+        "quiz": {
+          "prompt": "How did Frank Olson's family learn he had been given LSD?",
+          "options": [
+            "From the CIA in 1953",
+            "From a 1975 government report",
+            "From his own diary"
+          ],
+          "answer": 1,
+          "explain": "The Rockefeller Commission report in June 1975 mentioned an unnamed Army employee given LSD who later died. The family recognized the story as their father's."
+        }
+      },
+      {
+        "chapter": "The CIA's experiments",
+        "title": "The files survive: the 1977 MKUltra hearing",
+        "date": "August 3, 1977",
+        "place": {
+          "name": "U.S. Senate, Washington, D.C.",
+          "lat": 38.8899,
+          "lng": -77.0091
+        },
+        "text": "In 1973, as he was leaving the CIA, Director Richard Helms let Gottlieb destroy the MKUltra files. In 1977 a Freedom of Information request turned up about 20,000 pages of financial records that had been stored in the wrong place and survived. CIA Director Stansfield Turner told a Senate hearing what they showed: 149 subprojects, tests on unwitting people and at least 44 colleges and universities involved. Without those misfiled receipts, most of what we know would be gone.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/DeclassifiedMKULTRA.jpg?width=1000",
+          "alt": "Page of a declassified CIA document",
+          "caption": "A page from the MKUltra documents released after 1977.",
+          "credit": "CIA, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:DeclassifiedMKULTRA.jpg"
+        },
+        "sources": [
+          {
+            "title": "Senate hearing transcript: Project MKULTRA (August 3, 1977)",
+            "url": "https://www.intelligence.senate.gov/sites/default/files/hearings/95mkultra.pdf"
+          }
+        ],
+        "quiz": {
+          "prompt": "Why do we know as much as we do about MKUltra?",
+          "options": [
+            "The CIA published its files in 1973",
+            "Misfiled financial records escaped destruction",
+            "Sidney Gottlieb wrote a memoir"
+          ],
+          "answer": 1,
+          "explain": "The main files were destroyed in 1973. About 20,000 pages of budget and payment records stored elsewhere were found in 1977."
+        }
+      },
+      {
+        "chapter": "Reading America's mail",
+        "event": "operation-chaos-shamrock-minaret",
+        "text": "The NSA's spying on Americans started before the NSA existed. Under Operation SHAMROCK, from 1945 to 1975, the big telegraph companies handed over copies of international telegrams every day; at its height analysts reviewed about 150,000 messages a month. Under Project MINARET, from 1967 to 1973, the NSA kept watch lists of about 1,650 Americans, including Martin Luther King Jr., Muhammad Ali and two sitting senators, Frank Church and Howard Baker. The CIA's Operation CHAOS kept files on thousands of anti-war Americans, though its charter barred it from domestic spying.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg?width=1000",
+          "alt": "Aerial view of large office buildings and parking lots",
+          "caption": "NSA headquarters at Fort Meade, Maryland.",
+          "credit": "National Security Agency, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg"
+        },
+        "sources": [
+          {
+            "title": "Church Committee, Book III: National Security Agency surveillance affecting Americans",
+            "url": "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94755-iii.pdf"
+          },
+          {
+            "title": "Rockefeller Commission, Chapter 11: Operation CHAOS",
+            "url": "https://www.fordlibrarymuseum.gov/library/exhibits/intelligence/RockComm_Chap11_CHAOS.pdf"
+          }
+        ],
+        "quiz": {
+          "prompt": "Which of these people was on the NSA's MINARET watch list?",
+          "options": [
+            "Senator Frank Church",
+            "President Lyndon Johnson",
+            "J. Edgar Hoover"
+          ],
+          "answer": 0,
+          "explain": "Church, who would later lead the investigation of the NSA, was on the list, as was Senator Howard Baker. The list was declassified in 2013."
+        }
+      },
+      {
+        "chapter": "Reading America's mail",
+        "event": "watergate-cover-up",
+        "text": "Watergate broke the wall of secrecy. The 1972 break-in, the White House cover-up and the tapes showed a president using the CIA and FBI for political ends. In December 1974 reporter Seymour Hersh revealed in The New York Times that the CIA had spied on thousands of Americans. Inside the CIA, officers had already compiled a 693-page list of possibly illegal activities, nicknamed the \"Family Jewels\"; it stayed secret until 2007.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/FBI_photo_of_Mark_Felt.jpg?width=1000",
+          "alt": "Official portrait of a gray-haired man in a suit",
+          "caption": "Mark Felt, the FBI's number two official, was the secret source known as Deep Throat.",
+          "credit": "FBI, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:FBI_photo_of_Mark_Felt.jpg"
+        },
+        "sources": [
+          {
+            "title": "CIA reading room: the \"Family Jewels\" (released 2007)",
+            "url": "https://www.cia.gov/readingroom/collection/family-jewels"
+          },
+          {
+            "title": "United States v. Nixon, 418 U.S. 683 (1974)",
+            "url": "https://www.loc.gov/item/usrep418683/"
+          }
+        ]
+      },
+      {
+        "chapter": "Reading America's mail",
+        "event": "church-committee-and-fisa",
+        "text": "In 1975 the Senate created a committee led by Frank Church to investigate the intelligence agencies. Its reports in 1976 laid out COINTELPRO, MKUltra, SHAMROCK, assassination plots and more. Church warned on national television that the NSA's power \"could be turned around on the American people, and no American would have any privacy left.\" Congress created permanent intelligence committees, and in 1978 passed the Foreign Intelligence Surveillance Act, which required a special court's approval to spy on people in the United States.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Church_Committee_Report_Book_III.pdf?width=600",
+          "alt": "Cover page of a Senate report",
+          "caption": "Book III of the Church Committee's final report, 1976.",
+          "credit": "U.S. Senate, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Church_Committee_Report_Book_III.pdf"
+        },
+        "sources": [
+          {
+            "title": "Senate Intelligence Committee: the Church Committee reports",
+            "url": "https://www.intelligence.senate.gov/resources/intelligence-related-commissions"
+          },
+          {
+            "title": "Senate history: the Church Committee",
+            "url": "https://www.senate.gov/about/powers-procedures/investigations/church-committee.htm"
+          }
+        ],
+        "quiz": {
+          "prompt": "What did the Foreign Intelligence Surveillance Act of 1978 create?",
+          "options": [
+            "A special court that approves spying inside the U.S.",
+            "A ban on all wiretaps",
+            "A new spy agency"
+          ],
+          "answer": 0,
+          "explain": "FISA set up the Foreign Intelligence Surveillance Court. Critics later noted it met in secret and heard only the government's side."
+        }
+      },
+      {
+        "chapter": "After 9/11",
+        "title": "Room 641A: the NSA inside AT&T",
+        "date": "2001 to 2006",
+        "place": {
+          "name": "AT&T building, 611 Folsom Street, San Francisco",
+          "lat": 37.7856,
+          "lng": -122.3965
+        },
+        "text": "In October 2001 President Bush secretly authorized the NSA to collect Americans' communications without the court approval FISA required. The New York Times revealed the program in December 2005. In 2006 Mark Klein, an AT&T technician, came forward with documents showing that internet traffic in San Francisco was being split with a prism and copied into a locked room, 641A, that only NSA-cleared staff could enter. In 2008 Congress gave the phone companies legal immunity, and the lawsuits against them were dismissed.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Room_641A_exterior.jpg?width=1000",
+          "alt": "A plain door inside an office building",
+          "caption": "The door of Room 641A, photographed by AT&T technician Mark Klein.",
+          "credit": "Mark Klein, CC BY-SA 3.0, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Room_641A_exterior.jpg"
+        },
+        "sources": [
+          {
+            "title": "Declaration of Mark Klein in Hepting v. AT&T (2006), public unredacted version (EFF)",
+            "url": "https://www.eff.org/document/public-unredacted-klein-declaration"
+          }
+        ],
+        "quiz": {
+          "prompt": "What did Congress do about the phone companies in 2008?",
+          "options": [
+            "Fined them for illegal spying",
+            "Gave them legal immunity for helping",
+            "Banned them from working with the NSA"
+          ],
+          "answer": 1,
+          "explain": "The FISA Amendments Act of 2008 gave retroactive immunity to companies that had helped the program, ending most lawsuits."
+        }
+      },
+      {
+        "chapter": "After 9/11",
+        "event": "nsa-mass-surveillance-2013",
+        "text": "On March 12, 2013, Senator Ron Wyden asked the Director of National Intelligence, James Clapper, under oath whether the NSA collected \"any type of data at all on millions or hundreds of millions of Americans.\" Clapper answered \"No, sir... not wittingly.\" Three months later The Guardian published a secret court order, leaked by NSA contractor Edward Snowden, requiring Verizon to hand over records of every call its customers made, every day. Clapper later said his answer had been the \"least untruthful\" one he could give.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Edward_Snowden-2.jpg?width=1000",
+          "alt": "A young man in glasses speaking in a hotel room",
+          "caption": "Edward Snowden in Hong Kong, June 2013, in the interview where he revealed himself as the source.",
+          "credit": "Laura Poitras / Praxis Films, CC BY 3.0, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Edward_Snowden-2.jpg"
+        },
+        "sources": [
+          {
+            "title": "Video: Wyden questions Clapper, March 12, 2013 (U.S. Senate)",
+            "url": "https://commons.wikimedia.org/wiki/File:Ron_Wyden_and_James_Clapper_-_12_March_2013.webm"
+          },
+          {
+            "title": "Privacy and Civil Liberties Oversight Board: report on the Section 215 telephone records program (2014)",
+            "url": "https://www.judiciary.senate.gov/download/privacy-and-civil-liberties-oversight-board-report?download=1"
+          }
+        ],
+        "quiz": {
+          "prompt": "What did the leaked Verizon order require?",
+          "options": [
+            "Recordings of all calls",
+            "Records of who called whom, when and for how long, for all customers",
+            "Only records of suspected terrorists"
+          ],
+          "answer": 1,
+          "explain": "It covered metadata, not the calls' content, but for every customer. The government's privacy board later found the program had not stopped a single attack on its own."
+        }
+      },
+      {
+        "chapter": "After 9/11",
+        "event": "prism-section-702",
+        "text": "The Snowden files also showed PRISM, under which the NSA collected emails, chats and photos from nine U.S. tech companies. It runs under Section 702 of FISA, which targets foreigners abroad but sweeps in their conversations with Americans. The FBI can then search that data for Americans' names without a warrant. Courts later found the FBI had done this improperly many times, including searches on protesters and political donors. Congress has renewed Section 702 several times without adding a warrant rule, and its future was still being fought over in 2026.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/PRISM_Collection_Details.jpg?width=1000",
+          "alt": "Leaked NSA slide listing company logos and types of data",
+          "caption": "A leaked NSA slide listing PRISM providers and the kinds of data collected.",
+          "credit": "National Security Agency, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:PRISM_Collection_Details.jpg"
+        },
+        "sources": [
+          {
+            "title": "Privacy and Civil Liberties Oversight Board: report on Section 702 (2014)",
+            "url": "https://irp.fas.org/offdocs/pclob-702.pdf"
+          }
+        ],
+        "quiz": {
+          "prompt": "What is a \"backdoor search\"?",
+          "options": [
+            "Hacking into a phone",
+            "The FBI searching foreign-intelligence data for Americans' names without a warrant",
+            "A search of a house through the back door"
+          ],
+          "answer": 1,
+          "explain": "Because Americans talk to foreigners, their messages end up in Section 702 data. Searching that data for an American's name, without a warrant, is what critics call a backdoor search."
+        }
+      },
+      {
+        "chapter": "After 9/11",
+        "title": "Courts rule, Congress ends bulk phone records",
+        "date": "2015 to 2020",
+        "place": {
+          "name": "U.S. Court of Appeals for the Second Circuit, New York",
+          "lat": 40.7143,
+          "lng": -74.0036
+        },
+        "text": "On May 7, 2015, a federal appeals court ruled in ACLU v. Clapper that the Patriot Act never authorized the bulk phone-records program. Weeks later Congress passed the USA FREEDOM Act, ending bulk collection and making phone companies keep the records instead. The NSA shut down even the smaller program in 2019 after it kept collecting records it had no right to. In 2020 another appeals court said the old program was illegal and likely unconstitutional. It was the first time since the 1970s that Congress cut back an NSA program.",
+        "sources": [
+          {
+            "title": "Lawfare: Metadata collection violated FISA, Ninth Circuit rules (2020)",
+            "url": "https://www.lawfaremedia.org/metadata-collection-violated-fisa-ninth-circuit-rules"
+          }
+        ],
+        "quiz": {
+          "prompt": "What did the USA FREEDOM Act of 2015 do?",
+          "options": [
+            "Ended the NSA's bulk collection of phone records",
+            "Pardoned Edward Snowden",
+            "Abolished the FISA court"
+          ],
+          "answer": 0,
+          "explain": "Records stayed with phone companies, and the government had to ask for specific ones. Snowden still faces Espionage Act charges."
+        }
+      }
+    ]
+  },
+  "whistleblowers": {
+    "order": 8,
+    "icon": "justice-accountability",
+    "title": "The Whistleblowers Who Changed the Record",
+    "blurb": "The insiders who told the public what their own government or company was hiding, from 1777 to the drone wars, and what it cost them.",
+    "learn": [
+      "Who blew the whistle on Tuskegee, My Lai, the Pentagon Papers, Watergate, Abu Ghraib, CIA torture and NSA surveillance",
+      "Why John Kiriakou went to prison after exposing waterboarding",
+      "How the Espionage Act has been used against people who talked to reporters",
+      "What protections whistleblowers have, and where they stop"
+    ],
+    "start": {
+      "lat": 38.9,
+      "lng": -77.0,
+      "altitude": 1.5
+    },
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Kiriakou_cropped.jpg?width=1000",
+      "alt": "John Kiriakou speaking at a conference",
+      "caption": "John Kiriakou, the former CIA officer who publicly confirmed waterboarding in 2007, speaking in Berlin in 2017.",
+      "credit": "Thomas Schmidt, CC BY-SA 4.0, via Wikimedia Commons",
+      "link": "https://commons.wikimedia.org/wiki/File:John_Kiriakou_cropped.jpg"
+    },
+    "intro": "Much of what this site documents came to light because someone on the inside decided to tell. Some went through official channels, some went to reporters, and some did both. Some were praised, and some went to prison. This lesson follows a chain of whistleblowers from the Revolutionary War to the present, with the records they exposed and what happened to them afterward. As you go, notice two questions: did the official channels work, and who was punished, the people who did the wrong or the people who revealed it?",
+    "outro": "A pattern runs through this lesson. The people who carried out the torture at the CIA's prisons, the warrantless surveillance and the killings at My Lai were rarely punished. Several of the people who revealed them were. Laws now protect federal employees who report waste and abuse through official channels, but those protections are weakest for intelligence workers, and the Espionage Act allows no defense that a leak served the public interest. Whether that balance is right is one of the oldest arguments in American government, and it started in 1777.",
+    "steps": [
+      {
+        "chapter": "Founding",
+        "title": "America's first whistleblower law",
+        "date": "1777 to 1778",
+        "place": {
+          "name": "Continental Congress, Philadelphia",
+          "lat": 39.9489,
+          "lng": -75.15
+        },
+        "text": "In 1777 ten sailors and marines on the warship Warren met in secret and petitioned Congress about their commander, Esek Hopkins, head of the Continental Navy. They said he had tortured captured British sailors and neglected his duties. Congress suspended Hopkins, who sued two of the men, Samuel Shaw and Richard Marven, for libel. On July 30, 1778, Congress declared it the duty of everyone in the nation's service to report misconduct by officials, and it paid the men's legal costs.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Esek_Hopkins_portrait.jpg?width=1000",
+          "alt": "Painted portrait of a naval commander in an 18th-century coat",
+          "caption": "Esek Hopkins, commander of the Continental Navy, in a painting by Martin Johnson Heade, 1857.",
+          "credit": "Public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Esek_Hopkins_portrait.jpg"
+        },
+        "sources": [
+          {
+            "title": "Journals of the Continental Congress, July 30, 1778 (page scan, National Whistleblower Day)",
+            "url": "https://nationalwhistleblowerday.org/wp-content/uploads/2025/04/continental-congress-journal-july-1778.pdf"
+          }
+        ],
+        "quiz": {
+          "prompt": "What did Congress do when Esek Hopkins sued the sailors who reported him?",
+          "options": [
+            "Fined the sailors",
+            "Paid their legal costs and declared reporting misconduct a duty",
+            "Stayed out of it"
+          ],
+          "answer": 1,
+          "explain": "The July 30, 1778 resolution is often called the first American whistleblower law."
+        }
+      },
+      {
+        "chapter": "Exposing abuse",
+        "event": "tuskegee-syphilis-study",
+        "text": "Peter Buxtun was a 27-year-old Public Health Service employee in San Francisco when he learned in 1966 that the government had been watching hundreds of Black men in Alabama go untreated for syphilis since 1932, even after penicillin became the cure. He protested inside the agency for six years and was told the study would continue. In 1972 he gave the story to Associated Press reporter Jean Heller. Her article ran on July 25, 1972, and the study ended that November.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Tuskegee-syphilis-study_doctor-injecting-subject.jpg?width=1000",
+          "alt": "A doctor drawing blood from a man's arm",
+          "caption": "A government doctor draws blood from a man in the Tuskegee study, around 1932.",
+          "credit": "National Archives, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Tuskegee-syphilis-study_doctor-injecting-subject.jpg"
+        },
+        "sources": [
+          {
+            "title": "CDC: The Untreated Syphilis Study at Tuskegee, timeline",
+            "url": "https://www.cdc.gov/tuskegee/about/timeline.html"
+          }
+        ],
+        "quiz": {
+          "prompt": "How long did Peter Buxtun try official channels before going to the press?",
+          "options": [
+            "A few days",
+            "About six years",
+            "He never used official channels"
+          ],
+          "answer": 1,
+          "explain": "He raised it internally from 1966. Only the AP story in 1972 ended the study, 40 years after it began."
+        }
+      },
+      {
+        "chapter": "Exposing abuse",
+        "event": "my-lai-massacre",
+        "text": "On March 16, 1968, U.S. soldiers killed about 500 unarmed villagers at My Lai. Helicopter pilot Hugh Thompson landed between the troops and fleeing villagers to stop it. The Army covered it up for a year. Then Ron Ridenhour, a soldier who had heard accounts from men who were there, mailed a letter in March 1969 to 30 members of Congress and officials. That letter, and Seymour Hersh's reporting that November, forced an investigation. Of 26 men charged, only Lieutenant William Calley was convicted.",
+        "sources": [
+          {
+            "title": "Peers Report summary (Army review of the My Lai investigations, 1970)",
+            "url": "https://www.digitalhistory.uh.edu/active_learning/explorations/vietnam/peers_report.cfm"
+          }
+        ],
+        "quiz": {
+          "prompt": "What forced the Army to investigate My Lai?",
+          "options": [
+            "The Army's own reports in 1968",
+            "Ron Ridenhour's letters to Congress in 1969",
+            "A Vietnamese government protest"
+          ],
+          "answer": 1,
+          "explain": "The official reports in 1968 called it a battle. Ridenhour's letter started the investigation that produced the Peers Report."
+        }
+      },
+      {
+        "chapter": "Exposing abuse",
+        "event": "pentagon-papers",
+        "text": "Daniel Ellsberg, a military analyst at the RAND Corporation, helped write a secret Defense Department history of the Vietnam War. It showed four presidents had misled the public. In 1969 he secretly photocopied its 7,000 pages, and in June 1971 The New York Times began publishing it. The Nixon administration won a court order to stop publication, but on June 30, 1971 the Supreme Court ruled 6 to 3 that the papers could print. Ellsberg was charged under the Espionage Act; the case was thrown out in 1973 when the government's own misconduct came out, including a White House break-in at his psychiatrist's office.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Daniel_Ellsberg.jpg?width=1000",
+          "alt": "An elderly man with white hair",
+          "caption": "Daniel Ellsberg in 2018. He died in 2023.",
+          "credit": "Kushal Das, CC BY-SA 4.0, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Daniel_Ellsberg.jpg"
+        },
+        "sources": [
+          {
+            "title": "National Archives: the full Pentagon Papers (2011 release)",
+            "url": "https://www.archives.gov/research/pentagon-papers"
+          },
+          {
+            "title": "New York Times Co. v. United States, 403 U.S. 713 (1971)",
+            "url": "https://www.law.cornell.edu/supremecourt/text/403/713"
+          }
+        ],
+        "quiz": {
+          "prompt": "Why was Ellsberg's Espionage Act case dismissed in 1973?",
+          "options": [
+            "The jury found him not guilty",
+            "The judge found government misconduct, including a break-in at his psychiatrist's office",
+            "Congress pardoned him"
+          ],
+          "answer": 1,
+          "explain": "The White House \"plumbers\" had burglarized the office looking for material to discredit him. The judge dismissed all charges."
+        }
+      },
+      {
+        "chapter": "Exposing abuse",
+        "event": "watergate-cover-up",
+        "text": "Mark Felt was the FBI's second-highest official. In 1972 and 1973 he secretly guided Washington Post reporters Bob Woodward and Carl Bernstein, confirming what the Bureau was learning about the Watergate break-in and the White House cover-up. For 33 years he was known only as \"Deep Throat.\" He revealed himself in 2005. Felt was also convicted in 1980 of authorizing illegal break-ins against anti-war activists, and was pardoned by President Reagan, a reminder that whistleblowers are not always simple heroes.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/FBI_photo_of_Mark_Felt.jpg?width=1000",
+          "alt": "Official portrait of a gray-haired man in a suit",
+          "caption": "Mark Felt, FBI associate director, in an official photo from the early 1970s.",
+          "credit": "FBI, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:FBI_photo_of_Mark_Felt.jpg"
+        },
+        "sources": [
+          {
+            "title": "Miller Center: Watergate, the cover-up",
+            "url": "https://millercenter.org/the-presidency/educational-resources/watergate/watergate-cover"
+          }
+        ],
+        "quiz": {
+          "prompt": "What else is Mark Felt known for besides being Deep Throat?",
+          "options": [
+            "Leading the Church Committee",
+            "Being convicted of authorizing illegal FBI break-ins",
+            "Founding the FBI"
+          ],
+          "answer": 1,
+          "explain": "He and another FBI official were convicted in 1980 for break-ins at the homes of activists' friends and relatives. Reagan pardoned them in 1981."
+        }
+      },
+      {
+        "chapter": "Exposing abuse",
+        "event": "big-tobacco-concealment",
+        "text": "Jeffrey Wigand was head of research at the tobacco company Brown and Williamson until he was fired in 1993. In 1995 and 1996, despite a confidentiality agreement and threats of lawsuits, he testified in a Mississippi court and told CBS's 60 Minutes that company executives knew nicotine was addictive and manipulated it. CBS first held back the interview out of fear of being sued. His testimony fed the 1998 settlement in which tobacco companies agreed to pay states more than $200 billion.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeffrey_Wigand_%28cropped%29.jpg?width=1000",
+          "alt": "A man in glasses speaking at a podium",
+          "caption": "Jeffrey Wigand speaking about ethics in 2006.",
+          "credit": "Melvin \"Buddy\" Baker, CC BY 2.0, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Jeffrey_Wigand_%28cropped%29.jpg"
+        },
+        "sources": [
+          {
+            "title": "Frontline: Inside the tobacco deal, timeline",
+            "url": "https://www.pbs.org/wgbh/pages/frontline/shows/settlement/timelines/april94.html"
+          }
+        ],
+        "quiz": {
+          "prompt": "Why did CBS first hold back its Wigand interview?",
+          "options": [
+            "It doubted his facts",
+            "It feared a lawsuit from the tobacco company",
+            "He asked them to"
+          ],
+          "answer": 1,
+          "explain": "CBS lawyers worried about being sued for interfering with Wigand's confidentiality agreement. It aired in February 1996."
+        }
+      },
+      {
+        "chapter": "Protections",
+        "event": "inspector-general-and-whistleblower-acts",
+        "text": "After Watergate, Congress built official channels. The Inspector General Act of 1978 put independent watchdogs inside federal agencies. The Whistleblower Protection Act of 1989 made it illegal to fire or punish most federal workers for reporting lawbreaking, waste or danger. But intelligence employees were largely left out, and the law protects reports made through official channels, not leaks to reporters. Many of the people in the rest of this lesson fell into that gap.",
+        "sources": [
+          {
+            "title": "5 U.S.C. 2302: prohibited personnel practices",
+            "url": "https://www.law.cornell.edu/uscode/text/5/2302"
+          },
+          {
+            "title": "Oversight.gov: the federal inspectors general",
+            "url": "https://www.oversight.gov/"
+          }
+        ],
+        "quiz": {
+          "prompt": "Which group did the 1989 Whistleblower Protection Act largely leave out?",
+          "options": [
+            "Postal workers",
+            "Intelligence agency employees",
+            "Members of Congress"
+          ],
+          "answer": 1,
+          "explain": "Employees of the CIA, NSA, FBI and similar agencies were excluded. Later laws and directives added limited protections."
+        }
+      },
+      {
+        "chapter": "The war on terror",
+        "event": "abu-ghraib",
+        "text": "Army Specialist Joseph Darby was serving at Abu Ghraib prison in Iraq when a fellow soldier gave him a CD of photos. They showed prisoners being abused and humiliated. On January 13, 2004, Darby gave a copy to Army investigators with an anonymous note. The photos became public in April 2004. Darby's name was then revealed by the Defense Secretary in a televised hearing, and he and his family faced threats at home and had to move.",
+        "sources": [
+          {
+            "title": "Taguba Report: investigation of the 800th Military Police Brigade (2004)",
+            "url": "https://hrlibrary.law.umn.edu/OathBetrayed/Taguba-Report.pdf"
+          }
+        ],
+        "quiz": {
+          "prompt": "How did Joseph Darby report the Abu Ghraib photos?",
+          "options": [
+            "He posted them online",
+            "He gave them to Army investigators",
+            "He sent them to a newspaper"
+          ],
+          "answer": 1,
+          "explain": "Darby went through official military channels. The images reached CBS and The New Yorker later, from other sources."
+        }
+      },
+      {
+        "chapter": "The war on terror",
+        "event": "cia-detention-interrogation",
+        "text": "After 9/11 the CIA held prisoners in secret prisons and used what it called \"enhanced interrogation techniques,\" including waterboarding. The program was classified, and the White House said the United States did not torture. In 2014 the Senate Intelligence Committee's report found the methods were more brutal than the CIA had told anyone and did not produce intelligence that could not be gotten otherwise. The next stop is about the first insider who said it in public.",
+        "sources": [
+          {
+            "title": "Senate Intelligence Committee: study of the CIA's detention and interrogation program (2014)",
+            "url": "https://www.govinfo.gov/content/pkg/CRPT-113srpt288/pdf/CRPT-113srpt288.pdf"
+          }
+        ]
+      },
+      {
+        "chapter": "The war on terror",
+        "title": "John Kiriakou: the CIA officer who confirmed waterboarding",
+        "date": "2007 to 2015",
+        "place": {
+          "name": "Federal courthouse, Alexandria, Virginia",
+          "lat": 38.8048,
+          "lng": -77.0469
+        },
+        "text": "John Kiriakou spent 14 years at the CIA and led the 2002 team that captured the prisoner Abu Zubaydah in Pakistan. On December 10, 2007, in an ABC News interview, he became the first CIA officer to confirm publicly that the agency waterboarded prisoners, and he called it torture. In 2012 he was charged with leaking classified information, including the name of a covert officer he gave to a reporter. He pleaded guilty to one count of disclosing the identity of a covert agent and was sentenced in January 2013 to 30 months. He was the only CIA employee to go to prison in connection with the torture program, and he had not tortured anyone.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Kiriakou_cropped.jpg?width=1000",
+          "alt": "John Kiriakou speaking at a conference",
+          "caption": "John Kiriakou speaking in Berlin in 2017.",
+          "credit": "Thomas Schmidt, CC BY-SA 4.0, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:John_Kiriakou_cropped.jpg"
+        },
+        "sources": [
+          {
+            "title": "Justice Department: Former CIA officer sentenced to 30 months for revealing identity of covert CIA officer (January 25, 2013)",
+            "url": "https://www.justice.gov/usao-edva/pr/former-cia-officer-sentenced-30-months-revealing-identity-20-plus-year-covert-cia"
+          },
+          {
+            "title": "Senate Intelligence Committee study of the CIA program (on Abu Zubaydah's waterboarding)",
+            "url": "https://www.govinfo.gov/content/pkg/CRPT-113srpt288/pdf/CRPT-113srpt288.pdf"
+          }
+        ],
+        "quiz": {
+          "prompt": "What crime did Kiriakou plead guilty to?",
+          "options": [
+            "Waterboarding a prisoner",
+            "Revealing the name of a covert CIA officer to a reporter",
+            "Lying to Congress"
+          ],
+          "answer": 1,
+          "explain": "He pleaded guilty to one count under the Intelligence Identities Protection Act; Espionage Act charges were dropped. No one who ran or carried out the waterboarding was prosecuted. The Senate report later found Abu Zubaydah was waterboarded 83 times."
+        }
+      },
+      {
+        "chapter": "The surveillance state",
+        "title": "Thomas Drake and the NSA",
+        "date": "2001 to 2011",
+        "place": {
+          "name": "NSA headquarters, Fort Meade, Maryland",
+          "lat": 39.1086,
+          "lng": -76.7712
+        },
+        "text": "Thomas Drake was a senior NSA official who, with colleagues including William Binney, complained through official channels about a wasteful surveillance program and about warrantless spying on Americans. They went to the Pentagon's inspector general and congressional staff. Later Drake talked to a reporter about unclassified waste. In 2010 he was charged under the Espionage Act with crimes that could have meant 35 years in prison. In 2011 the case collapsed; he pleaded to a misdemeanor and got probation, and the judge called the government's handling \"unconscionable.\"",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomas_drake_1783.JPG?width=1000",
+          "alt": "A man reading at a panel discussion",
+          "caption": "Thomas Drake at a Georgetown University panel in 2014.",
+          "credit": "Slowking, GFDL 1.2, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Thomas_drake_1783.JPG"
+        },
+        "sources": [
+          {
+            "title": "Defense Department Inspector General audit of TRAILBLAZER and THINTHREAD (2004, redacted)",
+            "url": "https://commons.wikimedia.org/wiki/File:Redacted-dod-oig-audit-requirements-for-the.pdf"
+          }
+        ],
+        "quiz": {
+          "prompt": "How did Thomas Drake's Espionage Act case end?",
+          "options": [
+            "A 35-year sentence",
+            "A misdemeanor plea and probation",
+            "A presidential pardon"
+          ],
+          "answer": 1,
+          "explain": "The ten felony counts were dropped. The audit he and colleagues had prompted largely backed their complaints about waste."
+        }
+      },
+      {
+        "chapter": "The surveillance state",
+        "title": "Chelsea Manning and the war logs",
+        "date": "2010 to 2017",
+        "place": {
+          "name": "Fort Meade, Maryland (court-martial)",
+          "lat": 39.1056,
+          "lng": -76.7397
+        },
+        "text": "Chelsea Manning, an Army intelligence analyst in Iraq, gave WikiLeaks hundreds of thousands of military reports and diplomatic cables in 2010, along with a video of a 2007 helicopter attack in Baghdad that killed two Reuters journalists and others. The logs documented civilian deaths that had not been reported. In 2013 a military court convicted Manning of Espionage Act and other charges, acquitted her of aiding the enemy, and sentenced her to 35 years. President Obama commuted the sentence in 2017 after about seven years in custody. Officials argued the leaks put informants at risk; a Pentagon review did not publicly identify anyone killed as a result.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Bradley_Manning_US_Army.jpg?width=1000",
+          "alt": "Army portrait photo of a young soldier",
+          "caption": "U.S. Army photo of Chelsea Manning, taken in 2012 under her former name.",
+          "credit": "U.S. Army, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Bradley_Manning_US_Army.jpg"
+        },
+        "sources": [
+          {
+            "title": "New York Times Co. v. United States (the Pentagon Papers precedent cited in leak cases)",
+            "url": "https://www.law.cornell.edu/supremecourt/text/403/713"
+          }
+        ],
+        "quiz": {
+          "prompt": "What happened to Chelsea Manning's 35-year sentence?",
+          "options": [
+            "It was served in full",
+            "President Obama commuted it in 2017",
+            "An appeals court threw it out"
+          ],
+          "answer": 1,
+          "explain": "She was released in May 2017. The commutation shortened the sentence but did not erase the conviction."
+        }
+      },
+      {
+        "chapter": "The surveillance state",
+        "event": "nsa-mass-surveillance-2013",
+        "text": "In June 2013 Edward Snowden, an NSA contractor, gave journalists thousands of documents showing the agency was collecting records of nearly every phone call in the United States. He said he had seen colleagues who complained through channels get nowhere. He was charged under the Espionage Act and ended up in Russia, which later made him a citizen. Courts and Congress then cut back the phone-records program, and the reporting won the Pulitzer Prize. Supporters call him a whistleblower; critics say he harmed intelligence work far beyond the domestic programs.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Edward_Snowden-2.jpg?width=1000",
+          "alt": "A young man in glasses speaking in a hotel room",
+          "caption": "Edward Snowden in Hong Kong, June 2013.",
+          "credit": "Laura Poitras / Praxis Films, CC BY 3.0, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Edward_Snowden-2.jpg"
+        },
+        "sources": [
+          {
+            "title": "Privacy and Civil Liberties Oversight Board: report on the Section 215 program (2014)",
+            "url": "https://www.judiciary.senate.gov/download/privacy-and-civil-liberties-oversight-board-report?download=1"
+          }
+        ],
+        "quiz": {
+          "prompt": "What changed after Snowden's disclosures?",
+          "options": [
+            "Nothing",
+            "Congress ended NSA bulk phone-records collection in 2015",
+            "The NSA was abolished"
+          ],
+          "answer": 1,
+          "explain": "The USA FREEDOM Act ended bulk collection. Section 702 programs such as PRISM continued."
+        }
+      },
+      {
+        "chapter": "The surveillance state",
+        "title": "Reality Winner and Daniel Hale",
+        "date": "2017 to 2021",
+        "place": {
+          "name": "Augusta, Georgia",
+          "lat": 33.4735,
+          "lng": -82.0105
+        },
+        "text": "Two later cases show how hard the government has come down on leaks to the press. Reality Winner, an Air Force veteran working as an NSA contractor in Augusta, Georgia, mailed a reporter a classified report on Russian hacking attempts against U.S. election systems in 2017. She received 63 months, at the time the longest sentence ever given for an unauthorized leak to the media. Daniel Hale, a former Air Force intelligence analyst, gave The Intercept documents on the U.S. drone program showing that, in one five-month stretch in Afghanistan, most people killed were not the intended targets. He was sentenced in 2021 to 45 months.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Reality_Winner_2025_Texas_Book_Festival.jpg?width=1000",
+          "alt": "A woman speaking at a book festival",
+          "caption": "Reality Winner at the Texas Book Festival in 2025.",
+          "credit": "Larry D. Moore, CC BY 4.0, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Reality_Winner_2025_Texas_Book_Festival.jpg"
+        },
+        "sources": [
+          {
+            "title": "Espionage Act, 18 U.S.C. 793",
+            "url": "https://www.law.cornell.edu/uscode/text/18/793",
+            "note": "the law used in most modern leak cases"
+          }
+        ],
+        "quiz": {
+          "prompt": "Under the Espionage Act, can a defendant argue that a leak served the public interest?",
+          "options": [
+            "Yes, it is a full defense",
+            "No, courts do not allow it",
+            "Only if a reporter testifies"
+          ],
+          "answer": 1,
+          "explain": "Courts have not allowed a public-interest defense. That is why critics say the law treats whistleblowers who talk to the press the same as spies who sell secrets."
+        }
+      }
+    ]
+  },
+  "genocide-law": {
+    "order": 9,
+    "icon": "justice-accountability",
+    "title": "How Genocide Became a Crime: From Lemkin to Nuremberg",
+    "blurb": "A crime without a name: how one lawyer's idea, a trial in Berlin and the judgment at Nuremberg turned mass murder of peoples into a crime under international law.",
+    "learn": [
+      "Why there was no law against destroying a people before 1944",
+      "Who Raphael Lemkin was and how he invented the word genocide",
+      "What the Nuremberg trials did, and did not, decide",
+      "How the 1948 Genocide Convention is used in courts today"
+    ],
+    "start": {
+      "lat": 48,
+      "lng": 12,
+      "altitude": 1.9
+    },
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Detail_of_Gravestone_of_Raphael_Lemkin_-_Father_of_Genocide_Studies_-_Mount_Hebron_Cemetery_-_Queens_-_NY_-_USA_%2852491656339%29.jpg?width=1000",
+      "alt": "Gravestone engraved Dr. Raphael Lemkin, father of the Genocide Convention",
+      "caption": "The grave of Raphael Lemkin in Queens, New York. He died in 1959 nearly penniless.",
+      "credit": "Adam Jones, CC BY 2.0, via Wikimedia Commons",
+      "link": "https://commons.wikimedia.org/wiki/File:Detail_of_Gravestone_of_Raphael_Lemkin_-_Father_of_Genocide_Studies_-_Mount_Hebron_Cemetery_-_Queens_-_NY_-_USA_%2852491656339%29.jpg"
+    },
+    "intro": "In 1941, as German forces killed Jews and others across Eastern Europe, Winston Churchill said the world was in the presence of \"a crime without a name.\" Three years later it had one. This lesson follows the word genocide from a law student's question in 1921 to the first international convictions in the 1990s. Most of it is the story of one man, Raphael Lemkin, a Polish Jewish lawyer who lost most of his family in the Holocaust and spent his life making the destruction of peoples a crime. Some stops describe mass killing.",
+    "outro": "Lemkin's word now appears in treaties, court judgments and the names of museums. The 1948 definition he fought for has been used to convict people for the genocides in Rwanda and at Srebrenica, and it is being tested now at the International Court of Justice in cases about Myanmar's treatment of the Rohingya and Israel's war in Gaza. It also has limits that Lemkin's critics and admirers still argue over: it requires proof of intent to destroy a group, and it leaves out political groups, which the Soviet Union and others insisted on removing in 1948. As you look at the genocides on this map, ask how each one fits that definition, and what it would take for a court to say so.",
+    "steps": [
+      {
+        "chapter": "A crime without a name",
+        "event": "armenian-genocide",
+        "text": "In 1915 the Ottoman government deported and killed Armenians across Anatolia; most scholars put the deaths at about one million or more. On May 24, 1915, Britain, France and Russia warned that they would hold Ottoman leaders personally responsible for \"crimes against humanity and civilization.\" It was one of the first uses of that phrase in diplomacy. Ottoman military courts in 1919 convicted some leaders, mostly in absentia, but the trials collapsed and no international court existed to try anyone.",
+        "sources": [
+          {
+            "title": "U.S. Ambassador Morgenthau to the State Department, July 10, 1915",
+            "url": "https://history.state.gov/historicaldocuments/frus1915Supp/d1400"
+          },
+          {
+            "title": "USHMM: The Armenian Genocide (1915-16), in depth",
+            "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth"
+          }
+        ],
+        "quiz": {
+          "prompt": "What phrase did the Allies use in their May 1915 warning?",
+          "options": [
+            "War crimes",
+            "Crimes against humanity and civilization",
+            "Genocide"
+          ],
+          "answer": 1,
+          "explain": "The word genocide did not exist yet. \"Crimes against humanity\" would return at Nuremberg 30 years later."
+        }
+      },
+      {
+        "chapter": "A crime without a name",
+        "title": "A trial in Berlin and a student's question",
+        "date": "June 2 to 3, 1921",
+        "place": {
+          "name": "Criminal court, Berlin",
+          "lat": 52.5254,
+          "lng": 13.3436
+        },
+        "text": "On March 15, 1921, a young Armenian survivor named Soghomon Tehlirian shot and killed Talaat Pasha, the former Ottoman interior minister who had organized the deportations, on a Berlin street. At his two-day trial, survivors described the massacres, and a German jury acquitted him. In Lwów, then in Poland, a 21-year-old student named Raphael Lemkin followed the case. He later wrote that he asked his professor why a man could be tried for killing one person, but a government that killed a million faced no law at all.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Soghomon_Tehlirian_1921.jpg?width=1000",
+          "alt": "Black and white portrait of a young man in a suit",
+          "caption": "Soghomon Tehlirian in 1921, the year of his trial in Berlin.",
+          "credit": "Public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Soghomon_Tehlirian_1921.jpg"
+        },
+        "sources": [
+          {
+            "title": "Verdict of the Ottoman military tribunal, July 5, 1919 (translation)",
+            "url": "https://www.armenian-genocide.org/Affirmation.237/current_category.50/affirmation_detail.html",
+            "note": "the trials Talaat escaped by fleeing to Germany"
+          }
+        ],
+        "quiz": {
+          "prompt": "What did Lemkin find unjust about the Tehlirian case?",
+          "options": [
+            "That Tehlirian was acquitted",
+            "That there was no law to punish a government for killing a whole people",
+            "That the trial was held in Germany"
+          ],
+          "answer": 1,
+          "explain": "Lemkin's question, why killing one person is a crime but killing a people is not, shaped the rest of his life."
+        }
+      },
+      {
+        "chapter": "A crime without a name",
+        "title": "Lemkin's first proposal: crimes of barbarity",
+        "date": "October 1933",
+        "place": {
+          "name": "Madrid",
+          "lat": 40.4168,
+          "lng": -3.7038
+        },
+        "text": "By 1933 Lemkin was a public prosecutor in Warsaw. That October, months after Hitler came to power, he submitted a proposal to an international legal conference in Madrid. It called for two new international crimes: \"barbarity,\" the destruction of a racial, religious or social group, and \"vandalism,\" the destruction of a group's culture and art. The Polish government, wary of Germany, kept him from traveling; his paper was circulated but not adopted. He was soon pushed out of his prosecutor's job.",
+        "sources": [
+          {
+            "title": "Lemkin's 1933 Madrid paper, original French pamphlet (Google Arts and Culture)",
+            "url": "https://artsandculture.google.com/asset/les-actes-constituant-un-danger-general-interetatique-consideres-comme-delits-de-droit-des-gens-raphael-lemkin/tAFM10Ikh48_Cg"
+          }
+        ],
+        "quiz": {
+          "prompt": "What two crimes did Lemkin propose in 1933?",
+          "options": [
+            "Genocide and ethnic cleansing",
+            "Barbarity and vandalism",
+            "Aggression and terrorism"
+          ],
+          "answer": 1,
+          "explain": "Barbarity covered physical destruction of groups; vandalism covered destruction of their culture. Both ideas fed into the word he would coin later."
+        }
+      },
+      {
+        "chapter": "The word",
+        "event": "holocaust",
+        "text": "When Germany invaded Poland in 1939, Lemkin fled east and then north to Sweden, and in 1941 reached the United States to teach at Duke University. His parents stayed behind. Nazi Germany and its collaborators murdered about six million Jews, along with Roma, disabled people, Poles, Soviet prisoners and others. Lemkin later learned that 49 of his relatives, including his parents, had been killed.",
+        "sources": [
+          {
+            "title": "USHMM: Documenting numbers of victims of the Holocaust",
+            "url": "https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution"
+          },
+          {
+            "title": "The Wannsee Protocol (USHMM)",
+            "url": "https://encyclopedia.ushmm.org/content/en/article/wannsee-protocol"
+          }
+        ]
+      },
+      {
+        "chapter": "The word",
+        "title": "Axis Rule in Occupied Europe: the word is born",
+        "date": "November 1944",
+        "place": {
+          "name": "Carnegie Endowment for International Peace, Washington, D.C.",
+          "lat": 38.9046,
+          "lng": -77.0394
+        },
+        "text": "In November 1944 the Carnegie Endowment published Lemkin's book Axis Rule in Occupied Europe, a 700-page study of Nazi occupation laws. In chapter nine he introduced a new word, made from the Greek genos (race or tribe) and the Latin -cide (killing): \"By 'genocide' we mean the destruction of a nation or of an ethnic group.\" He explained that it did not have to mean killing everyone at once; it could be a coordinated plan to destroy the foundations of a group's life, its language, culture, religion, economy and children.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/ICRC-Library_RaphaelLemkin-DedicationTo_MaxHuber.jpg?width=1000",
+          "alt": "Handwritten dedication inside a book",
+          "caption": "Lemkin's handwritten dedication, dated October 1945, in a copy of Axis Rule in Occupied Europe held by the Red Cross library in Geneva.",
+          "credit": "Roman Deckert, CC BY-SA 4.0, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:ICRC-Library_RaphaelLemkin-DedicationTo_MaxHuber.jpg"
+        },
+        "sources": [
+          {
+            "title": "Lemkin, Axis Rule in Occupied Europe, chapter IX: Genocide (1944)",
+            "url": "https://phdn.org/archives/www.ess.uwe.ac.uk/genocide/Lemkina.html"
+          }
+        ],
+        "quiz": {
+          "prompt": "Where does the word genocide come from?",
+          "options": [
+            "Greek genos (race, tribe) plus Latin -cide (killing)",
+            "A German legal term",
+            "A word used in the 1915 Allied warning"
+          ],
+          "answer": 0,
+          "explain": "Lemkin built it the way words like homicide are built. He wanted a term that would be easy to use in any language."
+        }
+      },
+      {
+        "chapter": "Nuremberg",
+        "title": "The London Charter",
+        "date": "August 8, 1945",
+        "place": {
+          "name": "Church House, London",
+          "lat": 51.4988,
+          "lng": -0.1292
+        },
+        "text": "Three months after Germany surrendered, the United States, Britain, France and the Soviet Union signed the London Charter, creating an International Military Tribunal to try the top Nazi leaders. Article 6 listed three crimes: crimes against peace (starting a war of aggression), war crimes, and crimes against humanity, including \"extermination\" and \"persecutions on political, racial or religious grounds.\" U.S. Supreme Court Justice Robert H. Jackson, the chief American negotiator and prosecutor, pushed for it. Lemkin lobbied to have genocide named as a crime, but it was not in the Charter.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Attorney_Gen._Robert_H._Jackson%2C_7-12-40_LCCN2016877861.jpg?width=1000",
+          "alt": "Black and white photo of Robert H. Jackson at a desk",
+          "caption": "Robert H. Jackson in 1940. In 1945 he led the U.S. team at Nuremberg.",
+          "credit": "Harris & Ewing, Library of Congress, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Attorney_Gen._Robert_H._Jackson%2C_7-12-40_LCCN2016877861.jpg"
+        },
+        "sources": [
+          {
+            "title": "Charter of the International Military Tribunal (Avalon Project, Yale Law School)",
+            "url": "https://avalon.law.yale.edu/imt/imtconst.asp"
+          }
+        ],
+        "quiz": {
+          "prompt": "Which of these was NOT one of the three crimes in the London Charter?",
+          "options": [
+            "Crimes against peace",
+            "Genocide",
+            "Crimes against humanity"
+          ],
+          "answer": 1,
+          "explain": "Genocide was not a separate crime in the Charter. Lemkin's word appeared only in the indictment."
+        }
+      },
+      {
+        "chapter": "Nuremberg",
+        "event": "nuremberg-trials",
+        "text": "The trial of 22 top Nazi leaders opened on November 20, 1945. In his opening statement Jackson said: \"The wrongs which we seek to condemn and punish have been so calculated, so malignant, and so devastating, that civilization cannot tolerate their being ignored, because it cannot survive their being repeated.\" The indictment charged the defendants with \"deliberate and systematic genocide,\" the first time the word appeared in an international legal document. On October 1, 1946, the tribunal sentenced 12 to death and seven to prison and acquitted three.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Defendants_in_the_dock_at_the_Nuremberg_Trials.jpg?width=1000",
+          "alt": "Rows of defendants seated in a courtroom dock with guards behind them",
+          "caption": "Defendants in the dock at Nuremberg. Front row from left: Hermann Göring, Rudolf Hess, Joachim von Ribbentrop and Wilhelm Keitel.",
+          "credit": "U.S. government, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Defendants_in_the_dock_at_the_Nuremberg_Trials.jpg"
+        },
+        "sources": [
+          {
+            "title": "Robert H. Jackson, opening statement before the International Military Tribunal (November 21, 1945)",
+            "url": "https://www.roberthjackson.org/speech-and-writing/opening-statement-before-the-international-military-tribunal/"
+          },
+          {
+            "title": "Harvard Law School Nuremberg Trials Project: affidavit of Rudolf Höss, commandant of Auschwitz",
+            "url": "https://nuremberg.law.harvard.edu/documents/1757-affidavit-concerning-auschwitz-concentration?mode=text"
+          }
+        ],
+        "quiz": {
+          "prompt": "Where did the word genocide first appear in an international legal document?",
+          "options": [
+            "The London Charter",
+            "The Nuremberg indictment",
+            "The Treaty of Versailles"
+          ],
+          "answer": 1,
+          "explain": "The October 1945 indictment used it in Count Three. The final judgment, though, did not convict anyone of genocide as such."
+        }
+      },
+      {
+        "chapter": "Nuremberg",
+        "title": "The limit Nuremberg set",
+        "date": "October 1, 1946",
+        "place": {
+          "name": "Palace of Justice, Nuremberg",
+          "lat": 49.4554,
+          "lng": 11.048
+        },
+        "text": "The judgment had a limit that troubled Lemkin. The tribunal ruled it could punish crimes against humanity only if they were connected to the war. Persecution of German Jews before September 1939, the boycotts, the Nuremberg Laws and the 1938 pogrom, fell outside its reach. The message, as Lemkin saw it, was that a government could destroy a group of its own citizens in peacetime and break no international law. He set out to change that at the new United Nations.",
+        "sources": [
+          {
+            "title": "Judgment of the International Military Tribunal: the law relating to war crimes and crimes against humanity (Avalon Project)",
+            "url": "https://avalon.law.yale.edu/imt/judlawre.asp"
+          }
+        ],
+        "quiz": {
+          "prompt": "What limit did the Nuremberg judgment place on crimes against humanity?",
+          "options": [
+            "They had to be connected to the war",
+            "They had to involve more than a million victims",
+            "They applied only to soldiers"
+          ],
+          "answer": 0,
+          "explain": "That is why Lemkin wanted a separate treaty making genocide a crime in war or peace."
+        }
+      },
+      {
+        "chapter": "Nuremberg",
+        "title": "The Einsatzgruppen trial: \"the biggest murder trial in history\"",
+        "date": "September 1947 to April 1948",
+        "place": {
+          "name": "Courtroom 600, Palace of Justice, Nuremberg",
+          "lat": 49.4545,
+          "lng": 11.0477
+        },
+        "text": "After the main trial, U.S. military courts at Nuremberg held 12 more. In one, 24 commanders of the Einsatzgruppen, mobile killing squads that shot more than a million Jews and others in the occupied Soviet Union, were tried using the units' own reports of how many they had killed. The chief prosecutor, Benjamin Ferencz, was 27 and had never tried a case. He opened by asking the court to affirm \"the right of man to live in peace and dignity regardless of his race or creed,\" and he charged genocide. All the defendants who lived to verdict were convicted, and 14 were sentenced to death; four were executed. Ferencz spent the rest of his life, until his death in 2023, campaigning for an international criminal court.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Benjamin_Ferencz.jpg?width=1000",
+          "alt": "An elderly man standing in a wood-paneled courtroom",
+          "caption": "Benjamin Ferencz in 2012, back in Courtroom 600 where he prosecuted the Einsatzgruppen case.",
+          "credit": "Adam Jones, CC BY-SA 3.0, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Benjamin_Ferencz.jpg"
+        },
+        "sources": [
+          {
+            "title": "USHMM: The Nuremberg Trials (including the subsequent trials)",
+            "url": "https://encyclopedia.ushmm.org/content/en/article/the-nuremberg-trials"
+          }
+        ],
+        "quiz": {
+          "prompt": "What evidence was central to the Einsatzgruppen trial?",
+          "options": [
+            "Confessions under torture",
+            "The killing units' own reports of their victims",
+            "Satellite photos"
+          ],
+          "answer": 1,
+          "explain": "The units sent regular reports to Berlin counting the people they had shot. Ferencz built the case on them."
+        }
+      },
+      {
+        "chapter": "Nuremberg",
+        "event": "tokyo-war-crimes-tribunal",
+        "text": "A parallel tribunal in Tokyo, from 1946 to 1948, tried 28 Japanese leaders for aggression and atrocities across Asia, including the Nanjing massacre. Seven were hanged. Justice Radhabinod Pal of India dissented, arguing the trial was victors' justice, and critics noted that Emperor Hirohito was never charged and the Allies' own bombing of cities was off the table. Those criticisms, also raised at Nuremberg, shaped the push for a permanent, neutral court.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/IMTFE_court_chamber_2.jpg?width=1000",
+          "alt": "A large courtroom with judges, lawyers and defendants",
+          "caption": "The International Military Tribunal for the Far East in session, Tokyo, 1946.",
+          "credit": "Public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:IMTFE_court_chamber_2.jpg"
+        },
+        "sources": [
+          {
+            "title": "IMTFE judgment, chapter X: verdicts",
+            "url": "https://www.ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-10.html"
+          }
+        ],
+        "quiz": {
+          "prompt": "What was a main criticism of the Tokyo and Nuremberg tribunals?",
+          "options": [
+            "They were too lenient on everyone",
+            "They were victors' justice that ignored Allied actions",
+            "They used no evidence"
+          ],
+          "answer": 1,
+          "explain": "Only the losing side was tried. A permanent court with its own rules was meant to answer that criticism."
+        }
+      },
+      {
+        "chapter": "The Convention",
+        "title": "The UN declares genocide a crime",
+        "date": "December 11, 1946",
+        "place": {
+          "name": "UN General Assembly, Flushing Meadows, New York",
+          "lat": 40.7462,
+          "lng": -73.8448
+        },
+        "text": "Ten weeks after the Nuremberg verdict, the new UN General Assembly, meeting in a former skating rink in Queens, unanimously passed Resolution 96(I). It declared that \"genocide is a crime under international law\" whether committed by private individuals, officials or governments, and \"whether the crime is committed on religious, racial, political or any other grounds.\" Lemkin had spent months buttonholing delegates in the hallways to get it on the agenda. It asked for a treaty to follow.",
+        "sources": [
+          {
+            "title": "UN General Assembly Resolution 96(I), The Crime of Genocide (1946)",
+            "url": "https://digitallibrary.un.org/record/209873"
+          }
+        ],
+        "quiz": {
+          "prompt": "Which groups did Resolution 96 in 1946 say genocide could target?",
+          "options": [
+            "Only racial groups",
+            "Religious, racial, political or any other groups",
+            "Only national groups"
+          ],
+          "answer": 1,
+          "explain": "The 1946 resolution included political groups. The 1948 Convention would drop them."
+        }
+      },
+      {
+        "chapter": "The Convention",
+        "title": "The Genocide Convention",
+        "date": "December 9, 1948",
+        "place": {
+          "name": "Palais de Chaillot, Paris",
+          "lat": 48.8625,
+          "lng": 2.2883
+        },
+        "text": "On December 9, 1948, the UN General Assembly adopted the Convention on the Prevention and Punishment of the Crime of Genocide, the first human rights treaty of the UN. Article II defines genocide as acts \"committed with intent to destroy, in whole or in part, a national, ethnical, racial or religious group, as such\": killing its members, causing serious harm, imposing conditions meant to destroy it, preventing births, and forcibly transferring its children. Political and social groups were left out after objections from the Soviet Union and others. Cultural destruction, which Lemkin cared about, was also cut.",
+        "sources": [
+          {
+            "title": "Convention on the Prevention and Punishment of the Crime of Genocide (UN Audiovisual Library of International Law)",
+            "url": "https://legal.un.org/avl/HA/cppcg/cppcg.html"
+          }
+        ],
+        "quiz": {
+          "prompt": "Which kind of group is NOT protected by the 1948 definition of genocide?",
+          "options": [
+            "Religious groups",
+            "Political groups",
+            "National groups"
+          ],
+          "answer": 1,
+          "explain": "Political groups were removed during the negotiations. That is why mass killings of political enemies, like Stalin's Great Terror or Cambodia's killing of perceived class enemies, are often argued over under the genocide label."
+        }
+      },
+      {
+        "chapter": "The Convention",
+        "event": "universal-declaration-of-human-rights",
+        "text": "The next day, December 10, 1948, in the same hall, the General Assembly adopted the Universal Declaration of Human Rights, drafted by a committee chaired by Eleanor Roosevelt. The two documents were meant to work together: the Convention to punish the worst crime against groups, and the Declaration to set out the rights every individual has. The Declaration is not a treaty, but much of it has since been written into binding law.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Eleanor_Roosevelt_UDHR.jpg?width=1000",
+          "alt": "Eleanor Roosevelt holding a large printed poster",
+          "caption": "Eleanor Roosevelt holds the Universal Declaration of Human Rights, Lake Success, New York, November 1949.",
+          "credit": "FDR Presidential Library and Museum, CC BY 2.0, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Eleanor_Roosevelt_UDHR.jpg"
+        },
+        "sources": [
+          {
+            "title": "Universal Declaration of Human Rights (UN text)",
+            "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+          }
+        ]
+      },
+      {
+        "chapter": "The Convention",
+        "title": "Lemkin dies; the U.S. holds out",
+        "date": "1959 to 1988",
+        "place": {
+          "name": "U.S. Senate, Washington, D.C.",
+          "lat": 38.8899,
+          "lng": -77.0091
+        },
+        "text": "The Convention took effect in January 1951. Lemkin, who was nominated for the Nobel Peace Prize several times, died in New York in 1959, poor and largely forgotten; only a handful of people came to his funeral. The United States, the country where he had done his work, did not ratify. Opponents in the Senate feared it could be used against America over segregation and lynching. Senator William Proxmire of Wisconsin gave a speech urging ratification every day the Senate met from 1967 to 1986, 3,211 speeches in all. The Senate finally approved in 1986, and the U.S. joined in November 1988.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/William_Proxmire.jpg?width=1000",
+          "alt": "Official portrait of Senator William Proxmire",
+          "caption": "Senator William Proxmire gave 3,211 Senate speeches calling for ratification of the Genocide Convention.",
+          "credit": "U.S. government, public domain, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:William_Proxmire.jpg"
+        },
+        "sources": [
+          {
+            "title": "Senate history: Proxmire's 3,211 speeches for the Genocide Convention",
+            "url": "https://www.senate.gov/about/powers-procedures/treaties/proxmire-and-the-genocide-treaty.htm"
+          }
+        ],
+        "quiz": {
+          "prompt": "How many speeches did Senator Proxmire give urging the U.S. to ratify the Genocide Convention?",
+          "options": [
+            "32",
+            "321",
+            "3,211"
+          ],
+          "answer": 2,
+          "explain": "He spoke every day the Senate was in session for 19 years. The U.S. became a party 40 years after the Convention was adopted."
+        }
+      },
+      {
+        "chapter": "The law in action",
+        "event": "ictr",
+        "text": "For 50 years no international court used the Convention. That changed after the 1994 genocide of Tutsi in Rwanda. On September 2, 1998, the UN tribunal for Rwanda, sitting in Arusha, Tanzania, convicted Jean-Paul Akayesu, a former town mayor, of genocide. It was the first conviction for genocide by an international court, and the first ruling that rape and sexual violence could be acts of genocide. Two days later former Prime Minister Jean Kambanda, who had pleaded guilty, was sentenced to life.",
+        "sources": [
+          {
+            "title": "ICTR: Historic judgement finds Akayesu guilty of genocide",
+            "url": "https://unictr.irmct.org/en/news/historic-judgement-finds-akayesu-guilty-genocide"
+          }
+        ],
+        "quiz": {
+          "prompt": "What was new about the Akayesu judgment in 1998?",
+          "options": [
+            "The first conviction for genocide by an international court",
+            "The first trial of a head of state",
+            "The first trial held in Europe"
+          ],
+          "answer": 0,
+          "explain": "It also recognized rape as a possible act of genocide, which changed how courts treat sexual violence in war."
+        }
+      },
+      {
+        "chapter": "The law in action",
+        "event": "srebrenica-genocide",
+        "text": "In July 1995 Bosnian Serb forces killed about 8,000 Bosniak men and boys after capturing Srebrenica. In 2004 the appeals chamber of the UN tribunal for the former Yugoslavia ruled it was genocide, in the case of General Radislav Krstić, and in 2007 the International Court of Justice held that Serbia had failed to prevent it. Ratko Mladić and Radovan Karadžić were later convicted of genocide and sentenced to life.",
+        "sources": [
+          {
+            "title": "ICTY: Krstić appeals judgement summary (April 19, 2004)",
+            "url": "https://icty.org/x/cases/krstic/acjug/en/040419_Krsti_summary_en.pdf"
+          },
+          {
+            "title": "ICJ: Bosnia and Herzegovina v. Serbia and Montenegro, judgment press release (2007)",
+            "url": "https://api.icj-cij.org/sites/default/files/case-related/91/091-20070226-PRE-01-00-EN.pdf"
+          }
+        ]
+      },
+      {
+        "chapter": "The law in action",
+        "title": "The International Criminal Court",
+        "date": "1998 to today",
+        "place": {
+          "name": "International Criminal Court, The Hague",
+          "lat": 52.1066,
+          "lng": 4.3242
+        },
+        "text": "On July 17, 1998, 120 countries voted in Rome to create a permanent International Criminal Court, the court Benjamin Ferencz and others had campaigned for since Nuremberg. It opened in The Hague in 2002. Article 6 of its Rome Statute copies Lemkin's 1948 definition of genocide word for word. The United States, Russia, China, India and Israel are not members. The court has issued arrest warrants for sitting leaders, including Sudan's Omar al-Bashir on genocide charges, but it depends on countries to make arrests.",
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/International_Criminal_Court_2022.jpg?width=1000",
+          "alt": "Modern glass and stone buildings of the International Criminal Court",
+          "caption": "The International Criminal Court in The Hague.",
+          "credit": "Choinowski, CC BY-SA 4.0, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:International_Criminal_Court_2022.jpg"
+        },
+        "sources": [
+          {
+            "title": "Rome Statute of the International Criminal Court",
+            "url": "https://www.icc-cpi.int/sites/default/files/RS-Eng.pdf"
+          }
+        ],
+        "quiz": {
+          "prompt": "How does the Rome Statute define genocide?",
+          "options": [
+            "With a new, broader definition",
+            "With the same words as the 1948 Convention",
+            "It does not mention genocide"
+          ],
+          "answer": 1,
+          "explain": "Article 6 repeats Article II of the 1948 Convention, so Lemkin's definition, with its limits, is still the law."
+        }
+      }
+    ]
   }
 }
