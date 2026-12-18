@@ -45,6 +45,51 @@
         "credit": "Harry S. Truman Library, public domain",
         "link": "https://trumanlibrary.gov/photograph-records/2023-142"
       }
+    ],
+    "bp-deepwater-horizon": [
+      {
+        "src": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/100421-G-XXXXL-_003_-_Deepwater_Horizon_fire.jpg",
+        "alt": "Fireboats spray water on the burning Deepwater Horizon oil rig at sea, with heavy black smoke",
+        "caption": "Fireboat crews battle the burning remains of the Deepwater Horizon rig, April 21, 2010, as the Coast Guard searched for the missing crew.",
+        "credit": "U.S. Coast Guard, public domain (via USGS)",
+        "link": "https://www.usgs.gov/media/images/battling-blaze-deepwater-horizon-oilrig"
+      }
+    ],
+    "holocaust": [
+      {
+        "src": "https://www.trumanlibrary.gov/sites/default/files/styles/tiff_conversion/public/photographs/72/72-3225.tif.jpg?itok=p_wqgdVn",
+        "alt": "Emaciated former prisoners lying in wooden bunks in a barrack at Buchenwald",
+        "caption": "Russian, Polish and Dutch slave laborers in a barrack at Buchenwald at its liberation, April 1945. U.S. Army Signal Corps photograph.",
+        "credit": "Harry S. Truman Library & Museum, public domain",
+        "link": "https://www.trumanlibrary.gov/photograph-records/72-3225"
+      }
+    ],
+    "wounded-knee-massacre": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Burial_of_the_dead_at_the_battle_of_Wounded_Knee,_S.D._LCCN2007681010.jpg?width=1200",
+        "alt": "Soldiers and civilians standing over a long trench grave in snow at Wounded Knee",
+        "caption": "Burial of the Lakota dead in a mass grave at Wounded Knee, South Dakota, after the massacre of December 29, 1890.",
+        "credit": "Library of Congress via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Burial_of_the_dead_at_the_battle_of_Wounded_Knee,_S.D._LCCN2007681010.jpg"
+      }
+    ],
+    "agent-orange": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Defoliation_agent_spraying.jpg?width=1200",
+        "alt": "A U.S. Army helicopter spraying a defoliant mist over land in Vietnam",
+        "caption": "A U.S. Army helicopter sprays a defoliation agent in South Vietnam. Photo by SPC5 Brian K. Grigsby.",
+        "credit": "U.S. Army via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Defoliation_agent_spraying.jpg"
+      }
+    ],
+    "trail-of-tears": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Trail_of_tears_map_NPS.jpg?width=1200",
+        "alt": "Map of the routes of the Cherokee removal from the Southeast to Indian Territory",
+        "caption": "Routes of the Cherokee removal, 1838 to 1839, from the National Park Service.",
+        "credit": "U.S. National Park Service via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Trail_of_tears_map_NPS.jpg"
+      }
     ]
   }
 }
