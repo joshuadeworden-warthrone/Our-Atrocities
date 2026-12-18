@@ -65,6 +65,9 @@ def event_page(ev):
          f"<p class='meta'>{e_(ev['date']['display'])} · {e_(ev['location']['name'])}<br>"
          f"Responsible: {e_('; '.join(r['party'] + (' (' + r['unit'] + ')' if r.get('unit') else '') for r in ev.get('responsible', [])))}<br>"
          f"Type: {e_(', '.join(TYPE_LABELS.get(t, t) for t in types))} · Evidence: {e_(ev.get('evidence_strength'))} · Killed: {e_(killed(ev))}</p>"]
+    is_claim = ev.get("evidence_strength") in ("unproven", "disproven")
+    if is_claim:
+        b[1] = f"<p class='meta'>Claim check · {e_(ev['date']['display'])} · {e_(ev['location']['name'])}<br>Evidence: {e_(ev.get('evidence_strength'))}</p>"
     if ev.get("content_warning"):
         b.append("<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>")
     ur = ev.get("us_role") or {}
@@ -72,7 +75,7 @@ def event_page(ev):
         b.append(f"<p><b>U.S. relationship: {e_(US_ROLES[ur['bucket']])}.</b> {cited(ev, ur.get('text', ''))}{''.join(ref(ev, i) for i in ur.get('source_ids', []))}</p>")
     if ev.get("status") != "published":
         b.append("<p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>")
-    for key, title in [("what_happened", "What happened"), ("who_was_affected", "Who was affected"), ("what_the_records_show", "What the records show")]:
+    for key, title in [("what_happened", "Background and origin" if is_claim else "What happened"), ("who_was_affected", "Why this matters" if is_claim else "Who was affected"), ("what_the_records_show", "What the records show")]:
         if s.get(key): b.append(f"<h2>{title}</h2><p>{cited(ev, s[key])}</p>")
     for c in ev.get("context") or []:
         if c.get("title") and c.get("text"): b.append(f"<h2>{e_(c['title'])}</h2><p>{cited(ev, c['text'])}</p>")
@@ -89,9 +92,9 @@ def event_page(ev):
             b.append(f"<p><b>{e_(d['question'])}</b></p><ul>" + "".join(f"<li>{cited(ev, p['view'])}{ref(ev, p.get('source_id'))}</li>" for p in d.get("positions", [])) + "</ul>")
     strength = ev.get("evidence_strength")
     if strength == "disproven":
-        b.insert(2, "<p class='banner'><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim.</p>")
+        b.insert(2, "<p class='banner'><b>Disproven theory.</b> Available evidence contradicts the specific claim examined here.</p>")
     elif strength == "unproven":
-        b.insert(2, "<p class='banner'><b>Theory, not established fact.</b> The record does not settle the core claim either way.</p>")
+        b.insert(2, "<p class='banner'><b>Theory, not established fact.</b> The available record does not establish the specific claim.</p>")
     th = ev.get("theory") or {}
     def item(x):
         if isinstance(x, str): return f"<li>{e_(x)}</li>"
@@ -101,6 +104,11 @@ def event_page(ev):
         b.append(f"<h2>The claim</h2><p>{e_(th['claim'])}</p>")
         if th.get("what_is_supported"): b.append("<h2>What the record supports</h2><ul>" + "".join(item(x) for x in th["what_is_supported"]) + "</ul>")
         if th.get("what_is_not_supported"): b.append("<h2>What the record does not support</h2><ul>" + "".join(item(x) for x in th["what_is_not_supported"]) + "</ul>")
+    if is_claim and ev.get("claims"):
+        b.append("<h2>Claim by claim</h2><ul>")
+        for c in ev["claims"]:
+            b.append(f"<li><b>{e_(c.get('claim'))} — {e_(c.get('verdict'))}</b>: {e_(c.get('evidence'))}{''.join(ref(ev, sid) for sid in c.get('sources_for', []))}</li>")
+        b.append("</ul>")
     dc = [d for d in ev.get("declassified", []) if d.get("what")]
     if dc:
         b.append("<h2>How it came to light</h2><ol>" + "".join(f"<li><b>{e_(d.get('date'))}</b> {e_(d['what'])}{ref(ev, d.get('source_id'))}</li>" for d in dc) + "</ol>")
@@ -180,10 +188,11 @@ def index_body(events):
     """All events grouped by era, then by how the U.S. relates to them; good actions listed last."""
     row = lambda ev: f"<li><a href='{e_(ev['id'])}.html'>{e_(ev['title'])}</a> <span class='note'>{e_(ev['date']['display'])}</span></li>"
     good = [e for e in events if e.get("kind") in ("good", "positive")]
-    rest = sorted([e for e in events if e not in good], key=year)
+    claims = [e for e in events if e.get("evidence_strength") in ("unproven", "disproven")]
+    rest = sorted([e for e in events if e not in good and e not in claims], key=year)
     counts = {k: sum(1 for e in rest if (e.get("us_role") or {}).get("bucket") == k) for k in US_ROLES}
     b = ["<h1>All events</h1><p><a href='../library.html'>Open the interactive research library</a></p>", "<p class='note'>" + " · ".join(f"{e_(v)}: {counts[k]}" for k, v in US_ROLES.items()) + "</p>",
-         "<p>" + " · ".join(f"<a href='#era-{i}'>{e_(n)}</a>" for i, (_, _, n) in enumerate(ERAS)) + " · <a href='#good'>The good</a></p>"]
+         "<p>" + " · ".join(f"<a href='#era-{i}'>{e_(n)}</a>" for i, (_, _, n) in enumerate(ERAS)) + " · <a href='#claims'>Claims</a> · <a href='#good'>The good</a></p>"]
     for i, (lo, hi, name) in enumerate(ERAS):
         evs = [e for e in rest if lo <= year(e) <= hi]
         if not evs: continue
@@ -191,6 +200,11 @@ def index_body(events):
         for k, label in list(US_ROLES.items()) + [("", "U.S. relationship not yet set")]:
             grp = [e for e in evs if (e.get("us_role") or {}).get("bucket", "") == k]
             if grp: b.append(f"<h3>{e_(label)}</h3><ul>" + "".join(row(e) for e in grp) + "</ul>")
+    if claims:
+        b.append("<h2 id='claims'>Claims and fact-checks</h2><p>These are not documented atrocities. Review each claim's evidence and editorial status.</p><ul>")
+        for e in claims:
+            b.append(f"<li><a href='{e_(e['id'])}.html'>{e_(e['title'])}</a> <span class='note'>{e_(e.get('evidence_strength'))} · {'Published' if e.get('status') == 'published' else 'Under review'}</span></li>")
+        b.append("</ul>")
     if good:
         b.append(f"<h2 id='good'>The good ({len(good)})</h2><ul>" + "".join(row(e) for e in sorted(good, key=year)) + "</ul>")
     return "\n".join(b)
@@ -262,6 +276,8 @@ def main():
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": ev["title"], "description": desc,
               "dateModified": ev.get("last_checked"), "about": {"@type": "Event", "name": ev["title"], "startDate": str(ev["date"].get("start")),
               "location": {"@type": "Place", "name": ev["location"].get("name")}}, "image": og_image(base, ev["id"])}
+        if ev.get("evidence_strength") in ("unproven", "disproven"):
+            ld["about"] = {"@type": "Thing", "name": ev["title"]}
         (OUT / f"{ev['id']}.html").write_text(clone(template, base, ev["title"], desc, f"events/{ev['id']}.html", og_image(base, ev["id"]),
                                                    {"event": ev["id"]}, body, ld), encoding="utf-8")
     pdir = ROOT / "people"; pdir.mkdir(exist_ok=True)
