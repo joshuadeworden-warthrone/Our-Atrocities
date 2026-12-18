@@ -240,3 +240,18 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .library-immersive .library-top-tools>.btn{width:auto;flex:0 1 auto;max-width:100%;margin:0;min-height:36px;font-size:12px}
 .library-immersive .record-header .save{font-weight:600}
 @media(max-width:650px){.library-immersive .theia-input-wrap input{padding-inline-start:44px}.library-immersive .theia-input-wrap .theia-eye{left:13px;width:21px;height:12px}.library-immersive .library-top-tools>.library-language-control{flex:0 0 auto}.library-immersive .library-top-tools>.btn{margin:0;min-height:36px}.library-immersive .library-categories{padding-bottom:4px}}
+
+/* One consistent eye identity and compact navigation controls. */
+.collection-search .theia-wordmark::before{display:none}
+.collection-search .theia-input-wrap{display:block;position:relative;width:100%;min-width:0}
+.collection-search .theia-input-wrap .theia-eye{position:absolute;z-index:1;left:17px;top:50%;width:22px;height:13px;transform:translateY(-50%) rotate(45deg) scale(.82);border-radius:75% 0;background:radial-gradient(circle at 50% 50%,#120d02 0 22%,#f7d77a 24% 40%,#c98b2b 42% 58%,rgba(0,0,0,0) 60%),#f3ead2;box-shadow:0 0 8px rgba(247,215,122,.55);pointer-events:none}
+.collection-search .theia-input-wrap input{display:block;width:100%;padding-inline-start:49px}
+.collection-search .theia-input-wrap:focus-within .theia-eye{box-shadow:0 0 13px 2px rgba(247,215,122,.75)}
+.site-nav .nav-more summary{display:inline-flex;align-items:center;gap:.52em;list-style:none;line-height:1.3}
+.site-nav .nav-more summary::-webkit-details-marker{display:none}
+.site-nav .nav-more summary::marker{content:""}
+.site-nav .nav-more summary::after{content:"";display:inline-block;flex:none;width:.43em;height:.43em;margin:0 .12em .21em 0;border-right:.12em solid currentColor;border-bottom:.12em solid currentColor;transform:rotate(45deg);box-sizing:content-box}
+.site-nav .nav-more[open] summary::after{transform:rotate(225deg);margin-bottom:-.15em}
+.record-card>div:has(.record-summary){min-width:0}
+.record-card .record-summary{display:block;max-width:100%;min-width:0;font:400 13px/1.45 var(--sans);color:#cad3dc;margin:3px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:650px){.collection-search .theia-input-wrap input{padding-inline-start:44px}.collection-search .theia-input-wrap .theia-eye{left:13px;width:21px;height:12px}}

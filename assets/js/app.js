@@ -167,8 +167,8 @@
     // Pre-rendered pages (events/<id>.html, people/<id>.html) start the app at their story.
     if (!raw && window.OA_START) raw = new URLSearchParams(window.OA_START).toString();
     var p = new URLSearchParams(raw);
-    s.q = p.get('q') || '';
     s.ask = p.get('ask') || '';
+    s.q = s.ask ? '' : (p.get('q') || '');
     s.types = (p.get('type') || '').split(',').filter(Boolean);
     s.from = p.get('from') === 'all' ? null : p.get('from') ? parseInt(p.get('from'), 10) : DEFAULT_FROM;
     s.to = p.get('to') ? parseInt(p.get('to'), 10) : null;
@@ -247,7 +247,7 @@
     if(!state.q)return null;
     if(filterSearchCache.q===state.q)return filterSearchCache.ids;
     var q=state.q;filterSearchCache={q:q,ids:null};
-    if(window.Theia&&window.Theia.searchScoped)window.Theia.searchScoped(q,events.map(function(e){return e.id;})).then(function(ids){if(filterSearchCache.q!==q)return;filterSearchCache.ids=new Set(ids);if(state.q===q){update();renderSuggest();}}).catch(function(){});
+    if(window.Theia&&window.Theia.searchScoped)window.Theia.searchScoped(q,events.map(function(e){return e.id;})).then(function(ids){if(filterSearchCache.q!==q)return;filterSearchCache.ids=new Set(ids);if(state.q===q)update();}).catch(function(){});
     return null;
   }
   function matches(e) {
@@ -349,7 +349,6 @@
     });
   }
   function syncControls() {
-    $('f-q').value = state.q;
     $('f-from').value = state.from != null ? state.from : '';
     $('f-to').value = state.to != null ? state.to : '';
     $('f-party').value = state.party;
@@ -385,10 +384,6 @@
     $('f-from').placeholder = yearMin;
     $('f-to').placeholder = new Date().getFullYear();
 
-    $('f-q').addEventListener('input', function () { state.q = this.value.trim(); update(); renderSuggest(); });
-    $('f-suggest').addEventListener('click', function (ev) {
-      var b = ev.target.closest('button[data-id]'); if (b) openStory(b.getAttribute('data-id'));
-    });
     $('f-from').addEventListener('change', function () { state.from = this.value === '' ? null : parseInt(this.value, 10); syncTimeline(); update(); });
     $('f-to').addEventListener('change', function () { state.to = this.value === '' ? null : parseInt(this.value, 10); syncTimeline(); update(); });
     $('f-party').addEventListener('change', function () { state.party = this.value; update(); });
@@ -1149,7 +1144,7 @@
     var label = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
     var fmtMd = function (m) { var d = new Date(2000, parseInt(m.slice(0, 2), 10) - 1, parseInt(m.slice(3), 10)); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
     var title = items.exact || !items.length ? 'On this day, ' + label : 'This week in history';
-    var b = document.createElement('button'); b.type = 'button'; b.id = 'otd-btn'; b.className = 'otd-btn';
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'otd-btn'; b.className = 'otd-btn';b.setAttribute('aria-controls','otd');b.setAttribute('aria-expanded','false');
     b.innerHTML = '<span class="btn-ico ico-clock" aria-hidden="true"></span>On this day · ' + esc(label) + (items.length ? ' <b>' + items.length + '</b>' : '');
     if (!items.exact && items.length) b.innerHTML = '<span class="btn-ico ico-clock" aria-hidden="true"></span>This week in history <b>' + items.length + '</b>';
     document.body.appendChild(b);
@@ -1157,18 +1152,18 @@
     panel.innerHTML = '<div class="otd-head"><b>' + esc(title) + '</b><button type="button" class="icon" data-close aria-label="Close">&times;</button></div>' +
       (items.length ? '<ol>' + items.map(function (x) {
         return '<li><button type="button" data-go="' + esc(x.e.id) + '"><span class="yr">' + x.year + (items.exact ? '' : '<small>' + esc(fmtMd(x.md)) + '</small>') + '</span><span><b>' + esc(x.e.title) + '</b><br>' + esc(x.text) + '</span></button></li>';
-      }).join('') + '</ol><button type="button" class="primary otd-share" data-share-day>Share today\'s story</button>' : '<p class="notes">No dated events on the map fall on this day yet. Check back tomorrow.</p>');
+      }).join('') + '</ol><div class="otd-footer"><button type="button" class="primary otd-share" data-share-day>'+(items.exact?'Share today\'s story':'Share this week\'s story')+'</button></div>' : '<p class="notes">No dated events on the map fall on this day yet. Check back tomorrow.</p>');
     document.body.appendChild(panel);
-    b.addEventListener('click', function () { panel.hidden = !panel.hidden; });
+    b.addEventListener('click', function () { panel.hidden = !panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden)); });
     panel.addEventListener('click', function (ev) {
-      if (ev.target.closest('[data-close]')) { panel.hidden = true; return; }
+      if (ev.target.closest('[data-close]')) { panel.hidden = true;b.setAttribute('aria-expanded','false');b.focus({preventScroll:true});return; }
       if (ev.target.closest('[data-share-day]')) {
         // One post a day: a share card for today's top story, labelled with the date.
         var x = items[0], d = eventCardData(x.e);
         d.eyebrow = (items.exact ? 'On this day, ' + label : 'This week in history') + ' · ' + x.year;
         openShareCard(d); return;
       }
-      var g = ev.target.closest('[data-go]'); if (g) { if (window.innerWidth <= 700) panel.hidden = true; openStory(g.getAttribute('data-go')); }
+      var g = ev.target.closest('[data-go]'); if (g) { if (window.innerWidth <= 700){panel.hidden=true;b.setAttribute('aria-expanded','false');}openStory(g.getAttribute('data-go')); }
     });
   }
   function closeStory() {
@@ -1300,23 +1295,6 @@
     syncSel();
   }
 
-  /* ---------- Search suggestions ---------- */
-  function renderSuggest() {
-    var box = $('f-suggest');
-    if (!state.q) { box.innerHTML = ''; return; }
-    var list = shown.slice(0, 6);
-    if (list.length < 6 && state.from != null) {
-      // Also suggest matches from before the timeline's start, so searching finds older events.
-      var from = state.from; state.from = null;
-      var older = events.filter(function (e) { return shown.indexOf(e) === -1 && matches(e); });
-      state.from = from;
-      list = list.concat(older.slice(0, 6 - list.length));
-    }
-    box.innerHTML = list.map(function (e) {
-      return '<button type="button" data-id="' + esc(e.id) + '">' + esc(e.title) + ' <small>' + esc(e.date.display) + '</small></button>';
-    }).join('');
-  }
-
   /* ---------- About ---------- */
   function setupAbout() {
     var open = function () { $('about').hidden = false; $('about-start').focus(); };
@@ -1377,13 +1355,12 @@
       (m ? '<img src="' + esc(m.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
       '<span class="file-badge badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span></div>' +
       '<div class="lesson-info"><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' +
-      '<h3>' + esc(e.title) + '</h3><p>' + esc(teaser(e)) + '</p>' +
+      '<h3>' + esc(e.title) + '</h3><p class="record-teaser" title="'+esc(teaser(e))+'">' + esc(teaser(e)) + '</p>' +
       (rv ? '<p class="chapters">Came to light: ' + rv + '</p>' : '') +
       '<button type="button" class="primary" data-go="' + esc(e.id) + '">' + (isTheory(e) ? 'Check the claim' : 'Open the file') + '</button></div></article>';
   }
   function teaser(e) {
-    var t = (e.theory && e.theory.claim) ? 'The claim: ' + e.theory.claim : ((e.sections && e.sections.what_happened) || '');
-    return t.length > 150 ? t.slice(0, 147).replace(/\s+\S*$/, '') + '…' : t;
+    return window.OAResearch&&window.OAResearch.describeRecord ? window.OAResearch.describeRecord(e) : 'Explore the historical context and supporting evidence.';
   }
   function lastUpdate(e) {
     var u = ((e.current && e.current.updates) || []).map(function (x) { return x.date || ''; }).sort();
@@ -1413,7 +1390,7 @@
     return '<button type="button" class="topic-card" data-go="' + esc(e.id) + '" style="--c:' + markerColor(e) + '">' +
       '<span class="card-top"><span class="card-glyph">' + esc(glyph(e)) + '</span>' + cardBadge(e) + '</span>' +
       '<b>' + esc(e.title) + '</b><span class="yrs">' + esc(e.date.display) + (rv && state.section === 'covert' ? ' · came to light ' + rv : '') + '</span>' +
-      '<span class="teaser">' + esc(teaser(e)) + '</span>' + (nk ? '<span class="deeper">' + nk + ' incidents inside</span>' : '') + '</button>';
+      '<span class="teaser" title="'+esc(teaser(e))+'">' + esc(teaser(e)) + '</span>' + (nk ? '<span class="deeper">' + nk + ' incidents inside</span>' : '') + '</button>';
   }
   function groupHtml(title, list, featured) {
     return '<section class="topic-group' + (featured ? ' featured' : '') + '"><h3>' + esc(title) + ' <small>' + list.length + '</small></h3><div class="topic-grid">' +
@@ -1946,13 +1923,14 @@
         if (ev.target.closest('[data-ask-clear]')) {
           var keep = state.section; state = defaultState(); state.section = keep; state.covert = keep === 'covert';
           refreshFilterOptions(); syncControls(); renderLegend(); refreshColors(); $('story').hidden = true; update();
-        } else if (ev.target.closest('[data-ask-edit]') && window.Theia) window.Theia.ask(state.ask);
+        } else if (ev.target.closest('[data-ask-edit]') && window.Theia) window.Theia.ask(state.ask || state.q);
       });
     }
-    chip.hidden = !state.ask;
-    if (!state.ask) return;
-    var ready = !!askIds();
-    chip.innerHTML = '<span class="theia-eye" aria-hidden="true"></span><button type="button" class="ask-q" data-ask-edit title="Open this answer in Theia">' + esc(state.ask) + '</button>' +
+    var query=state.ask||state.q;
+    chip.hidden = !query;
+    if (!query) return;
+    var ready = state.ask ? !!askIds() : !!filterSearchIds();
+    chip.innerHTML = '<span class="theia-eye" aria-hidden="true"></span><button type="button" class="ask-q" data-ask-edit title="Open this answer in Theia">' + esc(query) + '</button>' +
       '<span class="ask-n">' + (ready ? shown.length + ' on the globe' : 'Looking\u2026') + '</span>' +
       '<button type="button" class="ask-clear" data-ask-clear aria-label="Clear the Theia search from the globe">Clear</button>';
   }
