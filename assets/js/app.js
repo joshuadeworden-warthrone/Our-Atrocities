@@ -1587,12 +1587,22 @@
   /* ---------- Guided tour ---------- */
   var tours = {};
   var tour = { active: false, name: '', steps: [], i: -1, def: null, progress: null };
-  function tourSteps(def) {
+  // A step either follows an event on the map ("event") or is a lesson-only stop with its own
+  // title, date and place. Either kind can carry its own image, primary sources and quiz question.
+  function tourSteps(def, key) {
     var byId = {};
     events.forEach(function (e) { byId[e.id] = e; });
-    return def.steps.filter(function (s) { return byId[s.event]; }).map(function (s) {
-      return { event: byId[s.event], text: s.text || summarize(byId[s.event]), chapter: s.chapter || '' };
-    });
+    return def.steps.map(function (s, k) {
+      var e = s.event && byId[s.event];
+      if (!e && s.title && s.place) {
+        e = { id: 'stop-' + (key || 'lesson') + '-' + k, _stop: true, title: s.title, date: { display: s.date || '' },
+          location: { name: s.place.name || '', lat: s.place.lat, lng: s.place.lng }, type: { primary: def.icon || '' } };
+      }
+      if (!e) return null;
+      var q = s.quiz || (e._stop ? null : (learning[e.id] || {}).question) || null;
+      return { event: e, text: s.text || summarize(e), chapter: s.chapter || '', image: s.image || null,
+        sources: s.sources || [], q: q, qkey: s.quiz ? 'lesson:' + (key || '') + ':' + k : e.id };
+    }).filter(Boolean);
   }
   function summarize(e) {
     var t = (e.sections && e.sections.what_happened) || '';
@@ -1601,13 +1611,15 @@
     return out;
   }
   function lessonList() {
-    return Object.keys(tours).map(function (k) { return { key: k, def: tours[k], steps: tourSteps(tours[k]) }; })
+    return Object.keys(tours).map(function (k) { return { key: k, def: tours[k], steps: tourSteps(tours[k], k) }; })
       .filter(function (l) { return l.steps.length >= 2; })
       .sort(function (a, b) { return (a.def.order || 99) - (b.def.order || 99); });
   }
   function lessonCover(l) {
+    if (l.def.image) return l.def.image;
     var ids = (l.def.cover ? [l.def.cover] : []).concat(l.steps.map(function (s) { return s.event.id; }));
     for (var i = 0; i < ids.length; i++) { var m = (media[ids[i]] || [])[0]; if (m) return m; }
+    for (var j = 0; j < l.steps.length; j++) if (l.steps[j].image) return l.steps[j].image;
     return null;
   }
   function renderLessons() {
@@ -1639,20 +1651,22 @@
   // Teacher mode: a print-ready worksheet with an answer key on its own page.
   function openWorksheet(key) {
     var def = tours[key]; if (!def) return;
-    var steps = tourSteps(def), base = siteBase();
+    var steps = tourSteps(def, key), base = siteBase();
     var lines = function (n) { return '<div class="lines">' + new Array(n + 1).join('<span></span>') + '</div>'; };
     var keyRows = [];
     var body = steps.map(function (s, i) {
-      var e = s.event, L = learning[e.id] || {}, q = L.question;
+      var e = s.event, L = e._stop ? {} : learning[e.id] || {}, q = s.q;
       var h = '<section class="stop"><h2>' + (i + 1) + '. ' + esc(e.title) + '</h2><p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name || '') + (s.chapter ? ' · ' + esc(s.chapter) : '') + '</p>' +
-        '<p>' + esc(s.text) + '</p><p class="src">Full story and sources: ' + esc(base + 'events/' + e.id + '.html') + '</p>';
+        '<p>' + esc(s.text) + '</p>' +
+        (s.sources.length ? '<p class="src">Primary sources: ' + s.sources.map(function (x) { return esc(x.title) + ' (' + esc(x.url) + ')'; }).join('; ') + '</p>' : '') +
+        (e._stop ? '' : '<p class="src">Full story and sources: ' + esc(base + 'events/' + e.id + '.html') + '</p>');
       if (q) {
         h += '<p class="q"><b>Question.</b> ' + esc(q.prompt) + '</p><ol type="A">' + q.options.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol>';
         keyRows.push('<li><b>' + (i + 1) + '. ' + esc(e.title) + ':</b> ' + String.fromCharCode(65 + q.answer) + '. ' + esc(q.options[q.answer]) + ' <span class="ex">' + esc(q.explain || '') + '</span></li>');
       } else {
         h += '<p class="q"><b>Question.</b> In one sentence, who was responsible and what do the records show?</p>' + lines(2);
       }
-      h += '<p class="q"><b>Think about it.</b> ' + esc(L.reflect || (e.questions_to_consider || [])[0] || 'What surprised you most, and why?') + '</p>' + lines(3);
+      h += '<p class="q"><b>Think about it.</b> ' + esc(L.reflect || (e.questions_to_consider || [])[0] || 'What surprised you most, and why?') + '</p>' + lines(e._stop ? 2 : 3);
       return h + '</section>';
     }).join('');
     var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Worksheet: ' + esc(def.title) + '</title><style>' +
@@ -1707,7 +1721,7 @@
     $('story').hidden = true;
     showTopics(false); $('topics-open').hidden = true;
     var progress = loadProgress(name);
-    var steps = tourSteps(def);
+    var steps = tourSteps(def, name);
     tour = { active: true, name: name, def: def, steps: steps, i: -1 };
     if (resume && !progress.done && progress.i >= 0 && progress.i < steps.length) tour.i = progress.i;
     document.body.classList.add('touring');
@@ -1731,15 +1745,14 @@
     var n = tour.steps.length;
     $('tour-dots').innerHTML = tour.steps.map(function (s, k) {
       var cls = k === tour.i ? 'current' : (k < tour.i ? 'done' : '');
-      var q = (learning[s.event.id] || {}).question, a = study.answers[s.event.id];
-      if (q && a === q.answer) cls += ' correct';
+      if (s.q && study.answers[s.qkey] === s.q.answer) cls += ' correct';
       return '<button type="button" role="tab" class="' + cls + '" data-i="' + k + '" aria-label="Stop ' + (k + 1) + ' of ' + n + ': ' + esc(s.event.title) + '"' +
         (k === tour.i ? ' aria-selected="true"' : '') + ' title="' + esc(s.event.title) + '"></button>';
     }).join('');
   }
-  function quizHtml(e) {
-    var q = (learning[e.id] || {}).question; if (!q) return '';
-    var a = study.answers[e.id];
+  function quizHtml(e, q, key) {
+    q = q || (learning[e.id] || {}).question; if (!q) return '';
+    var a = study.answers[key || e.id];
     var answered = a != null;
     var h = '<div class="quiz"><h4>Check your understanding</h4><p>' + esc(q.prompt) + '</p><div class="opts">';
     q.options.forEach(function (o, k) {
@@ -1762,12 +1775,12 @@
     var q = quizHtml(e), r = reflectHtml(e);
     return q || r ? '<h3>Learn more</h3>' + q + r : '';
   }
-  function bindLearning(e, root) {
+  function bindLearning(e, root, q, key) {
     Array.prototype.forEach.call(root.querySelectorAll('[data-opt]'), function (b) {
       b.addEventListener('click', function () {
-        study.answers[e.id] = parseInt(b.getAttribute('data-opt'), 10); saveStudy();
-        var box = root.querySelector('.quiz'); var tmp = document.createElement('div'); tmp.innerHTML = quizHtml(e);
-        box.replaceWith(tmp.firstChild); bindLearning(e, root);
+        study.answers[key || e.id] = parseInt(b.getAttribute('data-opt'), 10); saveStudy();
+        var box = root.querySelector('.quiz'); var tmp = document.createElement('div'); tmp.innerHTML = quizHtml(e, q, key);
+        box.replaceWith(tmp.firstChild); bindLearning(e, root, q, key);
         var fb = root.querySelector('.quiz .feedback'); if (fb) fb.scrollIntoView({ block: 'nearest' });
         if (tour.active) renderDots();
       });
@@ -1781,17 +1794,17 @@
       });
     }
   }
-  function figureHtml(e, small) {
-    var m = (media[e.id] || [])[0]; if (!m) return '';
+  function figureHtml(e, small, img) {
+    var m = img || (media[e.id] || [])[0]; if (!m) return '';
     return '<figure class="' + (small ? 'thumb' : 'photo') + '"><img src="' + esc(m.src) + '" alt="' + esc(m.alt || '') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()">' +
       (small ? '' : '<figcaption>' + esc(m.caption || '') + ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.credit || 'Source') + '</a></figcaption>') + '</figure>';
   }
   function summaryHtml() {
-    var asked = tour.steps.filter(function (s) { return (learning[s.event.id] || {}).question && study.answers[s.event.id] != null; });
-    var right = asked.filter(function (s) { return study.answers[s.event.id] === learning[s.event.id].question.answer; }).length;
+    var asked = tour.steps.filter(function (s) { return s.q && study.answers[s.qkey] != null; });
+    var right = asked.filter(function (s) { return study.answers[s.qkey] === s.q.answer; }).length;
     var notes = tour.steps.filter(function (s) { return (study.notes[s.event.id] || '').trim(); });
     var h = '<p>You finished all ' + tour.steps.length + ' lessons in ' + esc(tour.def.title) + '.</p>';
-    if (asked.length) h += '<div class="summary-score">' + right + ' of ' + asked.length + '</div><p>questions answered correctly in the full stories.</p>';
+    if (asked.length) h += '<div class="summary-score">' + right + ' of ' + asked.length + '</div><p>questions answered correctly.</p>';
     else h += '<p class="notes">Open any stop\'s full story to answer its question and add your own notes.</p>';
     if (notes.length) {
       h += '<h3 class="tour-step">Your notes</h3><dl class="summary-notes">' + notes.map(function (s) {
@@ -1807,7 +1820,7 @@
     saveProgress();
     renderDots();
     $('tour-back').disabled = intro;
-    $('tour-read').hidden = intro || outro;
+    $('tour-read').hidden = intro || outro || !!(tour.steps[i] && tour.steps[i].event._stop);
     $('tour-next').innerHTML = intro ? 'Begin &rarr;' : outro ? 'Back to lessons' : (i === n - 1 ? 'See my results &rarr;' : 'Next &rarr;');
     var body = $('tour-body');
     if (intro) {
@@ -1836,11 +1849,16 @@
       tourEventId = s.event.id;
       $('tour-step').textContent = 'Lesson ' + (i + 1) + ' of ' + n + (s.chapter ? ' · ' + s.chapter : '') + ' · ' + s.event.date.display;
       $('tour-title').textContent = s.event.title;
-      body.innerHTML = figureHtml(s.event, true) + '<p>' + esc(s.text) + '</p>' +
-        ((learning[s.event.id] || {}).question ? '<p class="notes">The full story has a question to check your understanding.</p>' : '');
+      var stepQuiz = s.q && (s.event._stop || s.qkey !== s.event.id);
+      body.innerHTML = figureHtml(s.event, !s.image, s.image) + '<p>' + esc(s.text) + '</p>' +
+        (s.sources.length ? '<div class="tour-sources"><h4>Primary sources</h4><ul>' + s.sources.map(function (x) {
+          return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a>' + (x.note ? ' <span class="notes">' + esc(x.note) + '</span>' : '') + '</li>';
+        }).join('') + '</ul></div>' : '') +
+        (stepQuiz ? quizHtml(s.event, s.q, s.qkey) : s.q ? '<p class="notes">The full story has a question to check your understanding.</p>' : '');
+      if (stepQuiz) bindLearning(s.event, body, s.q, s.qkey);
       $('story').hidden = true;
       if (globe) {
-        setNodes(shown.indexOf(s.event) === -1 ? shown.concat([s.event]) : shown);
+        if (!s.event._stop) setNodes(shown.indexOf(s.event) === -1 ? shown.concat([s.event]) : shown);
         globe.arcsData(i > 0 ? [arcBetween(tour.steps[i - 1].event, s.event)] : []);
         flyTo(s.event);
       }
