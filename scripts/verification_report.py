@@ -2,7 +2,7 @@
 """Write docs/verification-status.md: which entries are published and what each one in review still needs."""
 import json
 
-FILES = [("Events", "data/events.json"), ("Good actions", "data/good.json"), ("Personal stories", "data/people.json")]
+FILES = [("Events", "data/events.json"), ("Expansion research drafts", "data/expansion.json"), ("Good actions", "data/good.json"), ("Personal stories", "data/people.json")]
 
 
 def items(path):

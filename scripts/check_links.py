@@ -7,7 +7,7 @@ Run locally:  python3 scripts/check_links.py
 import json, pathlib, urllib.request, urllib.error, concurrent.futures as cf, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FILES = ["events.json", "good.json", "people.json"]
+FILES = ["events.json", "expansion.json", "good.json", "people.json"]
 UA = "Mozilla/5.0 (compatible; OurAtrocitiesLinkCheck/1.0)"
 
 def entries():

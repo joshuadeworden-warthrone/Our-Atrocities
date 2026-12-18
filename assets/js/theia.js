@@ -134,9 +134,9 @@
   function isPerson(e) { return e.kind === 'person'; }
   // Same rule as app.js isCovert: covert program, human experiment or covert intervention, or any checked theory.
   var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention'];
-  function isCovert(e) { return isTheory(e) || !!e.theory || typesOf(e).some(function (t) { return COVERT_TYPES.indexOf(t) !== -1; }); }
+  function isCovert(e) { return isTheory(e) || !!e.theory || !!e.corporate || typesOf(e).some(function (t) { return COVERT_TYPES.indexOf(t) !== -1; }); }
   // The section tab an entry belongs to when opened from Theia.
-  function sectionOf(e) { return isGood(e) ? 'good' : isCovert(e) ? 'covert' : isNow(e) ? 'now' : ''; }
+  function sectionOf(e) { return isGood(e) ? 'good' : isTheory(e) ? 'claims' : isCovert(e) ? 'covert' : isNow(e) ? 'now' : ''; }
   function uncite(s) { return String(s || '').replace(/\s*\[s\d+\]/g, ''); }
   var ABBR = /(?:\b(?:Col|Gen|Lt|Capt|Sgt|Maj|Adm|Gov|Sen|Rep|Pres|Mr|Mrs|Ms|Dr|St|Mt|Ft|No|Jr|Sr|Inc|Co|vs|approx|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec)|\b[A-Z]|\bU\.S|\bU\.N|\bD\.C)\.$/;
   function sentences(s) {
@@ -159,16 +159,16 @@
     if (ready) return ready;
     var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
     // The prebuilt index (scripts/build_theia_index.py) is one small file; the full data files are the fallback.
-    ready = get('data/theia-index.json').then(function (ix) {
+    ready = Promise.all([get('data/theia-index.json'),get('data/expansion.json')]).then(function (rs) { var ix=rs[0], extra=rs[1]||[];
       if (ix && ix.events) {
         Object.keys(ix.aliases || {}).forEach(function (k) { userAliases.push([norm(k), norm(ix.aliases[k])]); });
         usStates = ix.states || [];
-        build(ix.events.concat((ix.people || []).map(personDoc)));
+        var ids=new Set(ix.events.map(function(e){return e.id;})); build(ix.events.concat(extra.filter(function(e){return !ids.has(e.id);}), (ix.people || []).map(personDoc)));
         return;
       }
       return Promise.all([get('data/events.json'), get('data/good.json'), get('data/current-patches.json'), get('data/places.json'), get('data/theia-aliases.json'), get('data/people.json')]).then(function (res) {
         if (res[4] && res[4].aliases) Object.keys(res[4].aliases).forEach(function (k) { userAliases.push([norm(k), norm(res[4].aliases[k])]); });
-        var all = (res[0] || []).slice(), seen = {};
+        var all = (res[0] || []).concat(extra), seen = {};
         all.forEach(function (e) { seen[e.id] = 1; });
         var good = res[1] && (Array.isArray(res[1]) ? res[1] : res[1].events || []);
         (good || []).forEach(function (e) { if (!seen[e.id]) { if (!e.kind) e.kind = 'positive'; all.push(e); seen[e.id] = 1; } });
@@ -237,10 +237,11 @@
   /* ---------- Understanding the question ---------- */
   function parse(q) {
     var p = { raw: q, terms: [], types: [], entities: [], regions: [], usrole: '', usstate: '', from: null, to: null, sort: '', theories: false, onlyDisproven: false,
-      good: false, now: false, count: false, disputed: false, understood: [] };
+      good: false, verified: false, now: false, count: false, disputed: false, understood: [] };
     var s = ' ' + expandAliases(norm(q)) + ' ';
     var take = function (re, fn) { s = s.replace(re, function () { fn.apply(null, arguments); return ' '; }); };
     var thisYear = new Date().getFullYear();
+    take(/ (?:verified only|verified records only|published only|published records only|only verified|only published)(?= )/g,function(){p.verified=true;});
 
     // Relative dates: "last 20 years", "past decade", "this century".
     take(/ (?:in )?(?:the )?(?:last|past) (\d{1,3}) years?(?= )/g, function (m, n) { p.from = thisYear - +n; });
@@ -364,13 +365,14 @@
   }
   function search(p, live) {
     var terms = fuzzTerms(live ? prefixTerms(p.terms) : p.terms, live ? null : p);
-    var hasFilters = p.types.length || p.entities.length || p.regions.length || p.usrole || p.usstate || p.from != null || p.to != null || p.now || p.good || p.theories || p.disputed;
+    var hasFilters = p.types.length || p.entities.length || p.regions.length || p.usrole || p.usstate || p.from != null || p.to != null || p.now || p.good || p.theories || p.disputed || p.verified;
     var regionOf = window.OurAtrocities && window.OurAtrocities.region;
     var out = [];
     docs.forEach(function (d) {
       var e = d.e;
       // Personal stories match by name and text only; filters are about events.
       if (isPerson(e) && (hasFilters || !terms.length)) return;
+      if(p.verified && e.status!=='published')return;
       if (p.usrole && (!e.us_role || e.us_role.bucket !== p.usrole)) return;
       if (p.regions.length && regionOf && e.location && p.regions.indexOf(regionOf(e)) === -1) return;
       if (p.types.length && !typesOf(e).some(function (t) { return p.types.indexOf(t) !== -1; })) return;
@@ -402,10 +404,10 @@
     });
     if (!hasFilters && !terms.length) return [];
     var sortFn;
-    if (p.sort === 'deadliest' || (p.count && !terms.length)) sortFn = function (a, b) { return killedHigh(b.e) - killedHigh(a.e); };
+    if (p.sort === 'deadliest' || (p.count && !terms.length)) sortFn = function (a, b) { return (startYear(a.e)||0)-(startYear(b.e)||0)||a.e.title.localeCompare(b.e.title); };
     else if (p.sort === 'newest') sortFn = function (a, b) { return (startYear(b.e) || 0) - (startYear(a.e) || 0); };
     else if (p.sort === 'oldest' || (!terms.length && (p.from != null || p.to != null))) sortFn = function (a, b) { return (startYear(a.e) || 0) - (startYear(b.e) || 0); };
-    else if (!terms.length) sortFn = function (a, b) { return killedHigh(b.e) - killedHigh(a.e); };
+    else if (!terms.length) sortFn = function (a, b) { return (startYear(a.e)||0)-(startYear(b.e)||0)||a.e.title.localeCompare(b.e.title); };
     else sortFn = function (a, b) { return b.score - a.score; };
     if (p.types.length && !terms.length) {
       var base = sortFn;
@@ -492,17 +494,16 @@
     }).join('') + '</ol>';
   }
   function chip(e) {
-    if (isPerson(e)) return '<span class="theia-chip person">Personal story</span>';
+    if (isPerson(e)) return '<span class="theia-chip person">Personal story</span><span class="theia-chip">'+(e.status==='published'?'Published':'Under review')+'</span>';
     var ev = e.evidence_strength;
     return '<span class="theia-chip ev-' + esc(ev) + '" title="How strong the evidence is">' + esc(EVIDENCE_LABELS[ev] || ev) + '</span>' +
+      '<span class="theia-chip ' + (e.status==='published'?'good':'review') + '">' + (e.status==='published'?'Published':'Under review') + '</span>' +
       (isGood(e) ? '<span class="theia-chip good">The good</span>' : '') +
       (isNow(e) ? '<span class="theia-chip now">Now</span>' : '');
   }
   function meta(e) {
     if (isPerson(e)) return esc([e.role, e.date && e.date.display].filter(Boolean).join(' · '));
     var bits = [e.date && e.date.display, e.location && e.location.name].filter(Boolean);
-    var k = killedText(e);
-    if (k && !isGood(e)) bits.push(k + ' killed');
     return esc(bits.join(' · '));
   }
   function openAttr(e) { return isPerson(e) ? 'data-person="' + esc(e.personId) + '"' : 'data-open="' + esc(e.id) + '"'; }
@@ -523,17 +524,17 @@
     h += '<div class="theia-feature-head"><h3>' + esc(e.title) + '</h3>' + chip(e) + '</div>';
     h += '<p class="theia-meta">' + meta(e) + '</p>';
     if (e.content_warning) h += '<p class="theia-cw">Content warning: describes killing and abuse.</p>';
-    if (isTheory(e)) h += '<p class="theia-theory">This is a theory checked against the record, not a documented event. ' + (e.evidence_strength === 'disproven' ? 'The record contradicts it.' : 'The record does not support it.') + '</p>';
-    h += answerLines(e, p);
+    if (isTheory(e)) h += '<p class="theia-theory">This is a theory checked against the record, not a documented event. ' + (e.evidence_strength === 'disproven' ? 'The available record contradicts the core claim.' : 'The available record does not establish the core claim.') + '</p>';
+    h += e.content_warning ? '<p class="theia-note">Open the record to read the contextual account and its citations.</p>' : answerLines(e,p);
     var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote; })[0];
-    if (said) h += '<blockquote><p>\u201c' + esc(said.quote) + '\u201d</p><footer>' + esc(said.speaker) + (said.date ? ', ' + esc(said.date) : '') + '</footer></blockquote>';
+    if (said && !e.content_warning) h += '<blockquote><p>\u201c' + esc(said.quote) + '\u201d</p><footer>' + esc(said.speaker) + (said.date ? ', ' + esc(said.date) : '') + '</footer></blockquote>';
     var disp = (s.what_is_disputed || []).filter(function (d) { return d.question; });
     if (disp.length) h += '<p class="theia-disputed"><b>Still disputed:</b> ' + esc(disp[0].question) + (disp.length > 1 ? ' <small>(and ' + (disp.length - 1) + ' more)</small>' : '') + '</p>';
     h += sourcesHtml(e, 3);
     var con = connections(e).slice(0, 4);
     if (con.length) h += '<h4 class="theia-more">' + (isPerson(e) ? 'The event' : 'Connected on the record') + '</h4><ul class="theia-list">' + con.map(rowHtml).join('') + '</ul>';
     h += '<div class="theia-actions"><button type="button" class="primary" ' + openAttr(e) + '>' + (isPerson(e) ? 'Read their story' : 'Read the full story') + '</button>' +
-      (isPerson(e) ? '<a href="people/' + encodeURIComponent(e.personId) + '.html">Text page</a>' : '<a href="events/' + encodeURIComponent(e.id) + '.html">Text page</a>') + '</div>';
+      (isPerson(e) ? '<a href="people/' + encodeURIComponent(e.personId) + '.html?view=text">Text page</a>' : '<a href="events/' + encodeURIComponent(e.id) + '.html?view=text">Text page</a>') + '</div>';
     return h + '</article>';
   }
   function rowHtml(e) {
@@ -563,6 +564,7 @@
     else if (p.to != null) parts.push('before ' + p.to);
     if (p.now) parts.push('that are ongoing or in court');
     if (p.disputed) parts.push('with open disputes');
+    if(p.verified)parts.push('published records only');
     if (p.good) parts.push('from "The good"');
     if (p.terms.length) return 'for \u201c' + esc(p.raw) + '\u201d';
     return parts.length ? 'on ' + parts.join(', ') : '';
@@ -570,16 +572,16 @@
   var US_ROLE_TEXT = { perpetrated: 'perpetrated by the U.S.', backed: 'U.S.-backed or complicit', response: 'with a U.S. witness, relief or response role', none: 'with little or no U.S. role' };
   function footHtml() {
     var list = events.filter(function (e) { return !isPerson(e); });
-    var done = list.filter(function (e) { return e.verified_on; }).length;
+    var done = list.filter(function (e) { return e.status==='published'; }).length;
     return '<p class="theia-note theia-foot">Theia answers only from this site\u2019s sourced entries and keeps each entry\u2019s evidence label. ' +
-      fmt(done) + ' of ' + fmt(list.length) + ' entries have had every source opened and checked; the rest are marked as in review. ' +
-      '<a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/blob/main/docs/evidence-standard.md" target="_blank" rel="noopener">How evidence is judged</a></p>';
+      fmt(done) + ' of ' + fmt(list.length) + ' records are marked published; the remaining records are still under editorial review. ' +
+      '<a href="methodology.html" target="_blank" rel="noopener">How evidence is judged</a></p>';
   }
   function answerHtml(p, results) {
     if (!results.length) {
       var issue = 'https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?title=' + encodeURIComponent('Suggest an entry: ' + p.raw);
       return '<p class="theia-lead">I found nothing on the map ' + (describe(p) || 'for that') + '.</p>' +
-        '<p class="theia-note">I only answer from entries that meet the site\u2019s evidence standard, so a missing entry means it has not been researched yet, not that it did not happen.</p>' +
+        '<p class="theia-note">I search only the records in this archive, including labeled drafts. No match here does not establish that an event did not happen.</p>' +
         '<div class="theia-actions"><a href="' + esc(issue) + '" target="_blank" rel="noopener">Suggest this as a new entry</a></div>' + examplesHtml('Try one of these');
     }
     var top = results[0].e, n = results.length;
@@ -589,18 +591,10 @@
     if (p.terms.length && n > 1 && n <= 6 && !p.sort && results[1].score >= results[0].score * 0.8 && connections(top).indexOf(results[1].e) === -1) {
       h += '<p class="theia-didyou">Did you mean ' + results.slice(0, 2).map(function (r) { return '<button type="button" class="link" ' + openAttr(r.e) + '>' + esc(r.e.title) + '</button>'; }).join(' or ') + '?</p>';
     }
-    if (p.count && single) {
-      var k = killedText(top);
-      h += '<p class="theia-lead">' + (k ? '<b>' + esc(k) + '</b> people were killed in ' + (/^the /i.test(top.title) ? '' : 'the ') + esc(top.title) + ', according to the sources on this entry.' : 'This entry gives no death toll for ' + esc(top.title) + '.') + '</p>';
-      if (top.scale && top.scale.killed && top.scale.killed.note) h += '<p class="theia-note">' + esc(top.scale.killed.note) + '</p>';
-    } else if (single) {
-      h += '<p class="theia-lead">Here is what the record shows.</p>';
+    if(single) {
+      h += '<p class="theia-lead">Here is the matching record.</p>';
     } else {
-      h += '<p class="theia-lead">I found <b>' + n + '</b> ' + (n === 1 ? 'entry' : 'entries') + ' ' + (describe(p) || '') + '.';
-      if (!p.terms.length && (p.sort === 'deadliest' || p.count || (p.from == null && p.to == null && p.sort !== 'newest'))) {
-        var dead = results.filter(function (r) { return killedHigh(r.e); })[0];
-        if (dead) h += ' The deadliest recorded is <b>' + esc(dead.e.title) + '</b> (' + esc(killedText(dead.e)) + ' killed).';
-      }
+      h += '<p class="theia-lead">I found <b>' + n + '</b> ' + (n===1?'record':'records') + ' ' + (describe(p)||'') + '.';
       var open = results.filter(function (r) { return ((r.e.sections || {}).what_is_disputed || []).length; }).length;
       if (open) h += ' ' + open + ' of them still have open disputes, shown on each story.';
       h += '</p>';
@@ -624,11 +618,11 @@
         '<dl class="theia-facts">' +
         (e.date && e.date.display ? '<dt>When</dt><dd>' + esc(e.date.display) + '</dd>' : '') +
         (e.location && e.location.name ? '<dt>Where</dt><dd>' + esc(e.location.name) + '</dd>' : '') +
-        (killedText(e) && !isGood(e) ? '<dt>Killed</dt><dd>' + esc(killedText(e)) + '</dd>' : '') +
+        
         (who ? '<dt>Responsible</dt><dd>' + esc(who) + '</dd>' : '') +
         (ur ? '<dt>U.S. role</dt><dd>' + esc(ur.charAt(0).toUpperCase() + ur.slice(1)) + '</dd>' : '') +
         '<dt>Sources</dt><dd>' + (e.sources || []).length + ', ' + (e.sources || []).filter(function (s) { return s.tier === 1; }).length + ' primary</dd></dl>' +
-        answerLines(e, { terms: x.p.terms, fixed: x.p.fixed }).replace(/^([\s\S]*?<\/p>)[\s\S]*$/, '$1') +
+        (e.content_warning ? '<p class="theia-note">Open the record to read its content note and account.</p>' : answerLines(e, { terms: x.p.terms, fixed: x.p.fixed }).replace(/^([\s\S]*?<\/p>)[\s\S]*$/, '$1')) +
         '<div class="theia-actions"><button type="button" class="primary" ' + openAttr(e) + '>Read the full story</button></div></article>';
     };
     return '<p class="theia-lead">Side by side: <b>' + esc(a.r[0].e.title) + '</b> and <b>' + esc(b.r[0].e.title) + '</b>.</p>' +
@@ -666,10 +660,10 @@
   function introHtml() {
     var r = recent();
     return '<p class="theia-lead">Ask me about anything on the map.</p>' +
-      '<p class="theia-note">I am Theia, named for the Titaness of sight and light. I answer only from this site\u2019s documented entries, I show each one\u2019s evidence label, and I link the records so you can check for yourself.</p>' +
+      '<p class="theia-note">I am Theia, named for the Titaness of sight and light. I search this archive, including clearly labeled drafts, not the entire internet. I show evidence and editorial status and link the records. Add “verified only” to a question to search published records.</p>' +
       (r.length ? '<p class="theia-note">Your recent searches <button type="button" class="link theia-clear" data-clear-recent>Clear</button></p><div class="theia-examples theia-recent">' +
         r.map(function (x) { return '<button type="button" data-ask="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '') +
-      examplesHtml('For example');
+      examplesHtml('For example') + '<div class="theia-actions"><button type="button" data-ask="verified only">Browse published records only</button><a href="library.html">Open research library</a></div>';
   }
 
   /* ---------- Interface ---------- */

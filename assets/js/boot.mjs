@@ -1,15 +1,17 @@
-// Load three.js first and share it with globe.gl (which uses window.THREE when present),
-// then load the classic scripts in order.
-import * as THREE from '../vendor/three/three.module.min.js';
-window.THREE = THREE;
-// Cache-busting: index.html loads boot.mjs?v=..., and the same version is added to each script.
-const VERSION = new URL(import.meta.url).search;
-const scripts = ['assets/vendor/globe.gl.min.js', 'assets/vendor/topojson-client.min.js', 'assets/js/icons.js', 'assets/js/app.js', 'assets/js/theia.js'];
-(function next(i) {
-  if (i >= scripts.length) return;
-  const s = document.createElement('script');
-  s.src = scripts[i] + VERSION;
-  s.onload = () => next(i + 1);
-  s.onerror = () => next(i + 1);
+// Initialize the research interface before expensive graphics. The atlas's list and
+// library remain available when WebGL, textures, or the 3D library fail.
+const VERSION = '?v=20261218-institution-1';
+const css = document.createElement('link');
+css.rel = 'stylesheet'; css.href = 'assets/css/institution.css' + VERSION;
+if (!document.querySelector('link[href^="assets/css/institution.css"]')) document.head.appendChild(css);
+const load = (src) => new Promise(resolve => {
+  const s = document.createElement('script'); s.src = src + VERSION;
+  s.onload = () => resolve(true); s.onerror = () => resolve(false);
   document.body.appendChild(s);
-})(0);
+});
+await load('assets/js/atlas-ux.js');
+try { window.THREE = await import('../vendor/three/three.module.min.js'); } catch(e) { console.warn('3D engine unavailable', e); }
+await Promise.all([load('assets/vendor/globe.gl.min.js'), load('assets/vendor/topojson-client.min.js')]);
+if (window.THREE) await load('assets/js/icons.js');
+await load('assets/js/app.js');
+await load('assets/js/theia.js');

@@ -61,6 +61,8 @@ def slim_person(p):
 
 def build():
     events = load("events.json", [])
+    seen_events = {e["id"] for e in events}
+    events += [e for e in load("expansion.json", []) if e["id"] not in seen_events]
     good = load("good.json", [])
     good = good if isinstance(good, list) else good.get("events", [])
     patches = load("current-patches.json", {})
