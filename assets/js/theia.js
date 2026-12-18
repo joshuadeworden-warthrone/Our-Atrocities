@@ -159,9 +159,9 @@
     if (ready) return ready;
     var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
     // The prebuilt index (scripts/build_theia_index.py) is one small file; the full data files are the fallback.
-    ready = Promise.all([get('data/theia-index.json'),get('data/expansion.json')]).then(function (rs) { var ix=rs[0], extra=rs[1]||[];
+    ready = Promise.all([get('data/theia-index.json'),get('data/expansion.json'),get('data/theia-aliases.json')]).then(function (rs) { var ix=rs[0], extra=rs[1]||[];
       if (ix && ix.events) {
-        Object.keys(ix.aliases || {}).forEach(function (k) { userAliases.push([norm(k), norm(ix.aliases[k])]); });
+        var aliases=(rs[2]&&rs[2].aliases)||ix.aliases||{}; Object.keys(aliases).forEach(function (k) { userAliases.push([norm(k), norm(aliases[k])]); });
         usStates = ix.states || [];
         var ids=new Set(ix.events.map(function(e){return e.id;})); build(ix.events.concat(extra.filter(function(e){return !ids.has(e.id);}), (ix.people || []).map(personDoc)));
         return;

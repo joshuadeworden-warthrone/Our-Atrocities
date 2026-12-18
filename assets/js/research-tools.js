@@ -188,6 +188,7 @@
   "dupont-pfoa":"Industrial chemical exposure, public health concerns and corporate accountability."
  };
  function describeRecord(e){
+  if(e.claim_theme&&['unproven','disproven'].includes(e.evidence_strength)&&typeof e.summary==='string'&&e.summary.trim())return e.summary.trim();
   if(e.evidence_strength==='unproven')return 'Reviews an unproven historical claim against the available evidence.';
   if(e.evidence_strength==='disproven')return 'Explains why the historical claim is not supported by the evidence.';
   if(e.evidence_strength==='contested')return 'Examines disputed historical accounts and the limits of the available evidence.';
