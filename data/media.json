@@ -1944,6 +1944,24 @@
         "credit": "David B. Gleason via Wikimedia Commons, CC BY-SA 2.0",
         "link": "https://commons.wikimedia.org/wiki/File:The_Pentagon_January_2008.jpg"
       }
+    ],
+    "haarp-weather-claims": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/HAARP_Antenna_Grid.jpg?width=1200",
+        "alt": "A grid of tall metal dipole antennas in the Alaska tundra",
+        "caption": "One of the dipole antennas of the HAARP array, Gakona, Alaska, 2016.",
+        "credit": "A. Secoy via Wikimedia Commons, CC BY-SA 4.0",
+        "link": "https://commons.wikimedia.org/wiki/File:HAARP_Antenna_Grid.jpg"
+      }
+    ],
+    "cern-claims": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/CERN_LHC_Tunnel1.jpg?width=1200",
+        "alt": "A long curving tunnel lined with blue cylindrical magnets",
+        "caption": "The Large Hadron Collider tunnel at CERN, June 2008.",
+        "credit": "Julian Herzog via Wikimedia Commons, CC BY-SA 3.0",
+        "link": "https://commons.wikimedia.org/wiki/File:CERN_LHC_Tunnel1.jpg"
+      }
     ]
   }
 }
