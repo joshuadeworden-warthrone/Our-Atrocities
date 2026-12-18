@@ -51,7 +51,7 @@ try{
  assert.ok(await page.evaluate(()=>document.body.classList.contains('oa-hide-precision')));
  await page.locator('#oa-layer-remove').click();
  assert.equal(await page.locator('#oa-flat-historical path').count(),0);
- await page.locator('#oa-layer-panel summary').click();
+ await page.locator('#oa-layer-close').click();
  await page.locator('[data-view=list]').click();await visible('#oa-atlas-list');
  await visible('#oa-atlas-list .oa-record-row');
  await visible('#oa-list-query');

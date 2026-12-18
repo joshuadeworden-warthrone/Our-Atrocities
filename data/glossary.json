@@ -1,19 +1,202 @@
 [
- {"term":"Primary source","es":"Fuente primaria","group":"Evidence","definition":"Material created by a participant, witness or institution at the time of the matter being studied, or a firsthand account. It still requires evaluation of origin, context and reliability.","definition_es":"Material creado por una persona, testigo o institución vinculada directamente al asunto estudiado, o un relato de primera mano. Debe evaluarse su origen, contexto y fiabilidad.","source":"methodology.html"},
- {"term":"Secondary source","es":"Fuente secundaria","group":"Evidence","definition":"A work that interprets, synthesizes or analyzes other evidence. Its reliability depends on its method, documentation and accuracy.","definition_es":"Obra que interpreta, sintetiza o analiza otras pruebas. Su fiabilidad depende del método, la documentación y la exactitud.","source":"methodology.html"},
- {"term":"Corroboration","es":"Corroboración","group":"Evidence","definition":"Comparing independent evidence to see whether it supports the same material finding. Repeated references to one original source are not independent confirmation.","definition_es":"Comparación de pruebas independientes para determinar si respaldan un mismo hallazgo. Las referencias repetidas a una sola fuente no constituyen confirmación independiente.","source":"methodology.html"},
- {"term":"Provenance","es":"Procedencia","group":"Evidence","definition":"The documented origin and history of a record, including its creator, custodian and the circumstances in which it became available.","definition_es":"Origen e historial documentados de un registro, incluidos su creador, custodio y las circunstancias de su disponibilidad.","source":"methodology.html"},
- {"term":"Archival copy","es":"Copia archivada","group":"Evidence","definition":"A preserved version of a document or web page. Its availability is not, by itself, proof that its claims are accurate or that the copy is complete.","definition_es":"Versión conservada de un documento o página web. Su disponibilidad no demuestra por sí sola la exactitud de sus afirmaciones ni que esté completa.","source":"methodology.html"},
- {"term":"Evidence strength","es":"Solidez de la evidencia","group":"Evidence","definition":"The archive’s assessment of how well the available records support a claim. This is separate from a court judgment or the archive’s publication status.","definition_es":"Evaluación del archivo sobre el respaldo que los registros disponibles ofrecen a una afirmación. Es distinta de una sentencia judicial y del estado de publicación.","source":"methodology.html"},
- {"term":"Editorial review","es":"Revisión editorial","group":"Evidence","definition":"The process of checking an entry, its citations and the way uncertainty is described before it is cleared for publication.","definition_es":"Proceso de revisar una entrada, sus citas y la descripción de la incertidumbre antes de autorizar su publicación.","source":"methodology.html"},
- {"term":"Contested claim","es":"Afirmación controvertida","group":"Evidence","definition":"A material claim for which reliable evidence or interpretations conflict. The unresolved question and the competing evidence should be stated explicitly.","definition_es":"Afirmación importante sobre la que hay pruebas o interpretaciones fiables en conflicto. Deben explicarse la cuestión no resuelta y las pruebas contrapuestas.","source":"methodology.html"},
- {"term":"Geographic precision","es":"Precisión geográfica","group":"Geography","definition":"The level of detail with which a location is documented. A representative or regional point locates a record broadly and should not be read as an exact site.","definition_es":"Nivel de detalle con el que se documenta un lugar. Un punto representativo o regional sitúa el registro de forma general y no equivale a un lugar exacto.","source":"methodology.html"},
- {"term":"Historical boundaries","es":"Fronteras históricas","group":"Geography","definition":"A reconstruction of the political geography of a stated date or period. Boundaries can reflect a dataset’s definitions, uncertainties and treatment of disputed territories.","definition_es":"Reconstrucción de la geografía política de una fecha o período. Las fronteras pueden reflejar las definiciones, incertidumbres y criterios sobre territorios disputados de un conjunto de datos.","source":"https://icr.ethz.ch/data/cshapes/"},
- {"term":"Colonialism","es":"Colonialismo","group":"History","definition":"A system in which an external power exercises political, economic or territorial control over a people or place. Historical arrangements and their consequences differ across contexts.","definition_es":"Sistema en el que una potencia externa ejerce control político, económico o territorial sobre una población o lugar. Las formas históricas y sus consecuencias varían según el contexto.","source":"collections.html?collection=colonialism"},
- {"term":"Forced displacement","es":"Desplazamiento forzado","group":"History","definition":"Movement that people are compelled to undertake, rather than freely choose. The precise circumstances and legal classification depend on the evidence and applicable law.","definition_es":"Movimiento que las personas se ven obligadas a realizar, en lugar de elegirlo libremente. Las circunstancias y la clasificación jurídica dependen de las pruebas y del derecho aplicable.","source":"collections.html?collection=displacement"},
- {"term":"Declassification","es":"Desclasificación","group":"History","definition":"Removal of a security classification from information previously subject to access restrictions. A declassified record may remain incomplete or partly redacted.","definition_es":"Eliminación de una clasificación de seguridad de información que estaba sujeta a restricciones. Un documento desclasificado puede seguir incompleto o censurado parcialmente.","source":"collections.html?collection=documents"},
- {"term":"War crimes","es":"Crímenes de guerra","group":"Law","definition":"Serious violations of the laws applicable in armed conflict for which individuals may bear criminal responsibility. Consult the relevant legal instruments and judicial findings for a particular case.","definition_es":"Violaciones graves de las normas aplicables en conflictos armados que pueden generar responsabilidad penal individual. Para un caso concreto, consulte los instrumentos jurídicos y las decisiones judiciales pertinentes.","source":"https://ihl-databases.icrc.org/en/ihl-treaties/icc-statute-1998/article-8"},
- {"term":"International humanitarian law","es":"Derecho internacional humanitario","group":"Law","definition":"The body of rules governing armed conflict intended to protect persons not taking part in hostilities and limit the means and methods of warfare.","definition_es":"Conjunto de normas de los conflictos armados destinado a proteger a quienes no participan en las hostilidades y limitar los medios y métodos de combate.","source":"https://www.icrc.org/en/legal-factsheet/penal-repression-serious-violations-ihl-factsheet"},
- {"term":"Transitional justice","es":"Justicia transicional","group":"Law","definition":"Processes through which a society addresses the legacy of serious past human rights violations, including truth-seeking, accountability, repair and measures to prevent recurrence.","definition_es":"Procesos mediante los cuales una sociedad aborda el legado de violaciones graves de derechos humanos, incluida la búsqueda de la verdad, la rendición de cuentas, la reparación y la prevención de su repetición.","source":"https://www.ohchr.org/sites/default/files/Documents/Publications/HR-PUB-13-05.pdf"},
- {"term":"Reparations","es":"Reparaciones","group":"Law","definition":"Measures intended to address harm experienced by persons or communities. Forms and legal entitlements depend on the applicable framework and circumstances.","definition_es":"Medidas destinadas a responder al daño sufrido por personas o comunidades. Las formas y los derechos jurídicos dependen del marco aplicable y las circunstancias.","source":"https://www.ohchr.org/sites/default/files/Documents/Publications/HR-PUB-13-05.pdf"}
+  {
+    "term": "Primary source",
+    "es": "Fuente primaria",
+    "group": "Evidence",
+    "definition": "Material created by a participant, witness or institution at the time of the matter being studied, or a firsthand account. It still requires evaluation of origin, context and reliability.",
+    "definition_es": "Material creado por una persona, testigo o institución vinculada directamente al asunto estudiado, o un relato de primera mano. Debe evaluarse su origen, contexto y fiabilidad.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Secondary source",
+    "es": "Fuente secundaria",
+    "group": "Evidence",
+    "definition": "A work that interprets, synthesizes or analyzes other evidence. Its reliability depends on its method, documentation and accuracy.",
+    "definition_es": "Obra que interpreta, sintetiza o analiza otras pruebas. Su fiabilidad depende del método, la documentación y la exactitud.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Corroboration",
+    "es": "Corroboración",
+    "group": "Evidence",
+    "definition": "Comparing independent evidence to see whether it supports the same material finding. Repeated references to one original source are not independent confirmation.",
+    "definition_es": "Comparación de pruebas independientes para determinar si respaldan un mismo hallazgo. Las referencias repetidas a una sola fuente no constituyen confirmación independiente.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Provenance",
+    "es": "Procedencia",
+    "group": "Evidence",
+    "definition": "The documented origin and history of a record, including its creator, custodian and the circumstances in which it became available.",
+    "definition_es": "Origen e historial documentados de un registro, incluidos su creador, custodio y las circunstancias de su disponibilidad.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Archival copy",
+    "es": "Copia archivada",
+    "group": "Evidence",
+    "definition": "A preserved version of a document or web page. Its availability is not, by itself, proof that its claims are accurate or that the copy is complete.",
+    "definition_es": "Versión conservada de un documento o página web. Su disponibilidad no demuestra por sí sola la exactitud de sus afirmaciones ni que esté completa.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Evidence strength",
+    "es": "Solidez de la evidencia",
+    "group": "Evidence",
+    "definition": "The archive’s assessment of how well the available records support a claim. This is separate from a court judgment or the archive’s publication status.",
+    "definition_es": "Evaluación del archivo sobre el respaldo que los registros disponibles ofrecen a una afirmación. Es distinta de una sentencia judicial y del estado de publicación.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Editorial review",
+    "es": "Revisión editorial",
+    "group": "Evidence",
+    "definition": "The process of checking an entry, its citations and the way uncertainty is described before it is cleared for publication.",
+    "definition_es": "Proceso de revisar una entrada, sus citas y la descripción de la incertidumbre antes de autorizar su publicación.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Contested claim",
+    "es": "Afirmación controvertida",
+    "group": "Evidence",
+    "definition": "A material claim for which reliable evidence or interpretations conflict. The unresolved question and the competing evidence should be stated explicitly.",
+    "definition_es": "Afirmación importante sobre la que hay pruebas o interpretaciones fiables en conflicto. Deben explicarse la cuestión no resuelta y las pruebas contrapuestas.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Geographic precision",
+    "es": "Precisión geográfica",
+    "group": "Geography",
+    "definition": "The level of detail with which a location is documented. A representative or regional point locates a record broadly and should not be read as an exact site.",
+    "definition_es": "Nivel de detalle con el que se documenta un lugar. Un punto representativo o regional sitúa el registro de forma general y no equivale a un lugar exacto.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Historical boundaries",
+    "es": "Fronteras históricas",
+    "group": "Geography",
+    "definition": "A reconstruction of the political geography of a stated date or period. Boundaries can reflect a dataset’s definitions, uncertainties and treatment of disputed territories.",
+    "definition_es": "Reconstrucción de la geografía política de una fecha o período. Las fronteras pueden reflejar las definiciones, incertidumbres y criterios sobre territorios disputados de un conjunto de datos.",
+    "source": "https://icr.ethz.ch/data/cshapes/"
+  },
+  {
+    "term": "Colonialism",
+    "es": "Colonialismo",
+    "group": "History",
+    "definition": "A system in which an external power exercises political, economic or territorial control over a people or place. Historical arrangements and their consequences differ across contexts.",
+    "definition_es": "Sistema en el que una potencia externa ejerce control político, económico o territorial sobre una población o lugar. Las formas históricas y sus consecuencias varían según el contexto.",
+    "source": "collections.html?collection=colonialism"
+  },
+  {
+    "term": "Forced displacement",
+    "es": "Desplazamiento forzado",
+    "group": "History",
+    "definition": "Movement that people are compelled to undertake, rather than freely choose. The precise circumstances and legal classification depend on the evidence and applicable law.",
+    "definition_es": "Movimiento que las personas se ven obligadas a realizar, en lugar de elegirlo libremente. Las circunstancias y la clasificación jurídica dependen de las pruebas y del derecho aplicable.",
+    "source": "collections.html?collection=displacement"
+  },
+  {
+    "term": "Declassification",
+    "es": "Desclasificación",
+    "group": "History",
+    "definition": "Removal of a security classification from information previously subject to access restrictions. A declassified record may remain incomplete or partly redacted.",
+    "definition_es": "Eliminación de una clasificación de seguridad de información que estaba sujeta a restricciones. Un documento desclasificado puede seguir incompleto o censurado parcialmente.",
+    "source": "collections.html?collection=documents"
+  },
+  {
+    "term": "War crimes",
+    "es": "Crímenes de guerra",
+    "group": "Law",
+    "definition": "Serious violations of the laws applicable in armed conflict for which individuals may bear criminal responsibility. Consult the relevant legal instruments and judicial findings for a particular case.",
+    "definition_es": "Violaciones graves de las normas aplicables en conflictos armados que pueden generar responsabilidad penal individual. Para un caso concreto, consulte los instrumentos jurídicos y las decisiones judiciales pertinentes.",
+    "source": "https://ihl-databases.icrc.org/en/ihl-treaties/icc-statute-1998/article-8"
+  },
+  {
+    "term": "International humanitarian law",
+    "es": "Derecho internacional humanitario",
+    "group": "Law",
+    "definition": "The body of rules governing armed conflict intended to protect persons not taking part in hostilities and limit the means and methods of warfare.",
+    "definition_es": "Conjunto de normas de los conflictos armados destinado a proteger a quienes no participan en las hostilidades y limitar los medios y métodos de combate.",
+    "source": "https://www.icrc.org/en/legal-factsheet/penal-repression-serious-violations-ihl-factsheet"
+  },
+  {
+    "term": "Transitional justice",
+    "es": "Justicia transicional",
+    "group": "Law",
+    "definition": "Processes through which a society addresses the legacy of serious past human rights violations, including truth-seeking, accountability, repair and measures to prevent recurrence.",
+    "definition_es": "Procesos mediante los cuales una sociedad aborda el legado de violaciones graves de derechos humanos, incluida la búsqueda de la verdad, la rendición de cuentas, la reparación y la prevención de su repetición.",
+    "source": "https://www.ohchr.org/sites/default/files/Documents/Publications/HR-PUB-13-05.pdf"
+  },
+  {
+    "term": "Reparations",
+    "es": "Reparaciones",
+    "group": "Law",
+    "definition": "Measures intended to address harm experienced by persons or communities. Forms and legal entitlements depend on the applicable framework and circumstances.",
+    "definition_es": "Medidas destinadas a responder al daño sufrido por personas o comunidades. Las formas y los derechos jurídicos dependen del marco aplicable y las circunstancias.",
+    "source": "https://www.ohchr.org/sites/default/files/Documents/Publications/HR-PUB-13-05.pdf"
+  },
+  {
+    "term": "Genocide",
+    "es": "Genocidio",
+    "group": "Law",
+    "definition": "A crime under the Genocide Convention involving one or more specified acts and a particular intent to destroy a protected national, ethnic, racial or religious group, entirely or partly. The necessary legal elements must be established for each case.",
+    "definition_es": "Crimen definido por la Convención sobre el Genocidio que implica uno o varios actos especificados y la intención particular de destruir total o parcialmente a un grupo nacional, étnico, racial o religioso protegido. Los elementos jurídicos deben establecerse en cada caso.",
+    "source": "https://www.un.org/en/genocide-prevention/definition"
+  },
+  {
+    "term": "Crimes against humanity",
+    "es": "Crímenes de lesa humanidad",
+    "group": "Law",
+    "definition": "Under Article 7 of the Rome Statute, specified criminal acts connected to an extensive or systematic assault on a civilian population, committed with awareness of that broader attack. Legal elements and jurisdiction must be assessed in context.",
+    "definition_es": "Conforme al artículo 7 del Estatuto de Roma, determinados actos delictivos vinculados a un ataque extenso o sistemático contra una población civil, cometidos con conocimiento de dicho ataque. Los elementos jurídicos y la jurisdicción deben evaluarse en su contexto.",
+    "source": "https://ihl-databases.icrc.org/en/ihl-treaties/icc-statute-1998/article-7"
+  },
+  {
+    "term": "Oral history",
+    "es": "Historia oral",
+    "group": "Evidence",
+    "definition": "A recorded or transcribed account of remembered experience. It can provide perspectives missing from institutional records and should be interpreted in the context of memory, interview conditions and documentation.",
+    "definition_es": "Relato grabado o transcrito de experiencias recordadas. Puede aportar perspectivas ausentes de los registros institucionales y debe interpretarse considerando la memoria, las condiciones de la entrevista y la documentación.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Testimony",
+    "es": "Testimonio",
+    "group": "Evidence",
+    "definition": "An account given by a person concerning matters they experienced or observed. Its form and evidentiary role vary; it should be evaluated respectfully and alongside other available evidence.",
+    "definition_es": "Relato de una persona sobre hechos que experimentó u observó. Su forma y función probatoria varían; debe evaluarse con respeto y junto con las demás pruebas disponibles.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Chronology",
+    "es": "Cronología",
+    "group": "History",
+    "definition": "An ordering of records by date. When dates are uncertain or span a period, a chronology should preserve that uncertainty rather than imply an exact sequence.",
+    "definition_es": "Ordenación de registros por fecha. Cuando las fechas son inciertas o abarcan un período, debe conservarse esa incertidumbre en lugar de sugerir una secuencia exacta.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Historical context",
+    "es": "Contexto histórico",
+    "group": "History",
+    "definition": "The social, political, economic and cultural circumstances surrounding a historical record. Context can clarify relationships and interpretations without excusing or minimizing harm.",
+    "definition_es": "Circunstancias sociales, políticas, económicas y culturales que rodean un registro histórico. El contexto puede aclarar relaciones e interpretaciones sin justificar ni minimizar el daño.",
+    "source": "methodology.html"
+  },
+  {
+    "term": "Citation",
+    "es": "Cita bibliográfica",
+    "group": "Evidence",
+    "definition": "Information that enables a reader to identify and locate a source. A complete citation distinguishes the source's creator or publisher, title and access information from the archive's own editorial record.",
+    "definition_es": "Información que permite identificar y localizar una fuente. Una cita completa distingue el creador o la editorial, el título y el acceso a la fuente del registro editorial del archivo.",
+    "source": "research.html"
+  },
+  {
+    "term": "Temporal uncertainty",
+    "es": "Incertidumbre temporal",
+    "group": "Geography",
+    "definition": "A limitation in the precision of the recorded date or period. A year or date range should not be treated as a known specific day.",
+    "definition_es": "Limitación en la precisión de la fecha o del período registrado. Un año o intervalo no debe interpretarse como un día específico conocido.",
+    "source": "methodology.html"
+  }
 ]
