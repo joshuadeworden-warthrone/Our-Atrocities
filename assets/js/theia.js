@@ -741,7 +741,9 @@
       var p = parse(q);if(publishedToggle&&publishedToggle.checked)p.verified=true;var r = search(p, true).slice(0, 8).map(function (x) { return x.e; });
       // Skip if the reader kept typing or already pressed Enter on this question.
       if (input.value.trim() !== q || q === asked) return;
-      live.innerHTML = '<p class="theia-note">Press Enter to ask Theia, or pick an entry.</p>' + groupedHtml(r, 8);
+      var queryLink='library.html?q='+encodeURIComponent(q)+(publishedToggle&&publishedToggle.checked?'&status=published':'');
+      var correction=p.fixedPairs&&p.fixedPairs.length&&r.length?'<p class="theia-fixed">Suggested spelling: <button type="button" class="link" data-ask="'+esc(correctedQuery(p))+'">'+esc(correctedQuery(p))+'</button></p>':'';
+      live.innerHTML = correction+(r.length?'<p class="theia-note">Matching records · choose a result or press Enter to search.</p>'+groupedHtml(r,8):'<p class="theia-note">No matching titles yet. Try a broader subject, place, era or source publisher, or press Enter for the full archive search.</p>')+'<div class="theia-actions"><button type="button" data-ask="'+esc(q)+'">Search archive</button><a href="'+esc(queryLink)+'">Open in research library ↗</a></div>';
     });
   }
   function openEntry(t) {

@@ -537,7 +537,7 @@
     if (typeof globe.onZoom === 'function') {
       globe.onZoom(function (pov) {
         if (window.OAIcons) window.OAIcons.setScale(Math.max(0.6, Math.min(2.4, 0.35 + pov.altitude * 0.8)));
-        scheduleCrowding();
+        scheduleCrowding();scheduleMarkerSeparation();
         updateAtlasLabels();
         var z = Math.max(0.75, Math.min(1.35, 1.6 - pov.altitude * 0.35));
         $('globe').style.setProperty('--zoom', z.toFixed(2));
@@ -573,7 +573,7 @@
     var stop = function () { controls.autoRotate = false; };
     $('globe').addEventListener('pointerdown', stop);
     $('globe').addEventListener('wheel', stop, { passive: true });
-    window.addEventListener('resize', function () { globe.width(window.innerWidth).height(window.innerHeight); });
+    window.addEventListener('resize', function () { globe.width(window.innerWidth).height(window.innerHeight);scheduleMarkerSeparation(); });
   }
   function plat(e) { return e._lat != null ? e._lat : e.location.lat; }
   function plng(e) { return e._lng != null ? e._lng : e.location.lng; }
@@ -597,7 +597,7 @@
     var el = nodeCache[e.id];
     if (!el) {
       el = document.createElement('div');
-      el.className = 'node-anchor';
+      el.className = 'node-anchor';el.dataset.markerId=e.id;
       el.innerHTML = '<button type="button" class="node" aria-label="' + esc(e.title) + '"><span class="oa-node-symbol" aria-hidden="true">' + esc(glyph(e)) + '</span></button>' +
         '<span class="node-shadow"></span><span class="node-label"><b>' + esc(e.title) + '</b><br>' + esc(e.date.display) + '</span>';
       if(window.OAAtlas)window.OAAtlas.bindMarker(el.querySelector('.node'));
@@ -626,7 +626,7 @@
   // Cluster counts represent records, never casualty severity. At close zoom co-located
   // records remain accessible through a chooser instead of being hidden behind each other.
   function clusterElement(e) {
-    var el = document.createElement('div'); el.className = 'oa-cluster-anchor';
+    var el = document.createElement('div'); el.className = 'oa-cluster-anchor';el.dataset.markerId=e.id;
     var button = document.createElement('button'); button.type = 'button'; button.className = 'oa-cluster-button';
     button.innerHTML = '<span class="oa-cluster-number">'+e.members.length+'</span>';
     button.style.setProperty('--cluster-size',Math.min(40,34+Math.round(Math.log2(e.members.length)*1.5))+'px'); button.setAttribute('aria-label', e.members.length + ' records in this area');
@@ -679,6 +679,14 @@
       globe.htmlElementsData(atlasLabelRecords.concat(data.clusters));
     } else {globe.objectsData([]);globe.htmlElementsData(atlasLabelRecords.concat(data.clusters,data.singles));}
     globe.ringsData([]);
+    scheduleMarkerSeparation();
+  }
+  var markerSeparationTimer=null;
+  // Avoid measuring and rewriting DOM during camera gestures; the screen
+  // offsets remain anchored and a single layout pass runs when motion settles.
+  function scheduleMarkerSeparation(){
+    clearTimeout(markerSeparationTimer);
+    markerSeparationTimer=setTimeout(function(){if(window.OAAtlas)requestAnimationFrame(function(){window.OAAtlas.separateGlobeMarkers();});},350);
   }
   var crowdTimer = null;
   function scheduleCrowding() {if(crowdTimer)return;crowdTimer=setTimeout(function(){crowdTimer=null;renderClustered(false);},125);}
@@ -724,7 +732,9 @@
   /* ---------- Story panel ---------- */
   function sourceRef(e, sid) {
     var i = (e.sources || []).findIndex(function (s) { return s.id === sid; });
-    return i === -1 ? '' : ' <a href="#src-' + esc(e.id) + '-' + esc(sid) + '" class="ref" data-source-ref="src-' + esc(e.id) + '-' + esc(sid) + '">[' + (i + 1) + ']</a>';
+    if(i===-1)return '';
+    var source=e.sources[i],label='Source '+(i+1)+': '+(source.title||'Untitled source')+(source.publisher?' · '+source.publisher:'');
+    return ' <a href="#src-' + esc(e.id) + '-' + esc(sid) + '" class="ref" data-source-ref="src-' + esc(e.id) + '-' + esc(sid) + '" aria-label="'+esc(label)+'" title="'+esc(label)+'">[' + (i + 1) + ']</a>';
   }
   // Turn inline markers like [s3] in a sentence into numbered links to the source list.
   function cited(e, text) {

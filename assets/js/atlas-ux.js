@@ -65,6 +65,41 @@
     });
     return {singles:singles,clusters:clusters};
   }
+  // Screen-space offsets preserve the underlying geographic coordinates and
+  // never combine unrelated records. Dense areas use bounded leader lines.
+  function separateMarkers(points,bounds){
+    var assigned=[],result=new Map(),gap=4,maxOffset=100;
+    var sorted=points.slice().sort(function(a,b){return (b.priority||0)-(a.priority||0)||String(a.id).localeCompare(String(b.id));});
+    sorted.forEach(function(p){
+      if(!Number.isFinite(p.x)||!Number.isFinite(p.y)){result.set(p.id,{dx:0,dy:0});return;}
+      var best=null,bestCost=Infinity,near=assigned.filter(function(q){var limit=maxOffset+p.r+q.r+gap;return Math.abs(p.x-q.x)<=limit&&Math.abs(p.y-q.y)<=limit;});
+      function consider(dx,dy){
+        var x=p.x+dx,y=p.y+dy,r=p.r,overlap=0;
+        if(bounds&&(x-r<bounds.left||x+r>bounds.right||y-r<bounds.top||y+r>bounds.bottom))return;
+        for(var q of near){var sx=x-q.x,sy=y-q.y,need=r+q.r+gap,dist=sx*sx+sy*sy;if(dist<need*need){var d=need-Math.sqrt(dist);overlap+=d*d;}}
+        var cost=overlap*1000+dx*dx+dy*dy;if(cost<bestCost){bestCost=cost;best={x:x,y:y,r:r,dx:dx,dy:dy};}
+      }
+      consider(0,0);
+      if(bestCost>0){for(var d=16;d<=maxOffset;d+=14){for(var i=0;i<16;i++){var angle=i*Math.PI/8;consider(Math.round(Math.cos(angle)*d),Math.round(Math.sin(angle)*d));}}}
+      if(!best)best={x:p.x,y:p.y,r:p.r,dx:0,dy:0};
+      assigned.push(best);result.set(p.id,{dx:best.dx,dy:best.dy});
+    });
+    return result;
+  }
+  function separateGlobeMarkers(){
+    var root=$('globe');if(!root||currentMode!=='globe')return;
+    var points=[],nodes=new Map();
+    if(root.querySelector('.oa-cluster-button:active,.node:active'))return;
+    root.querySelectorAll('.oa-cluster-anchor,.node-anchor').forEach(function(el,i){
+      var button=el.querySelector('.oa-cluster-button,.node');if(!button)return;
+      if(el.classList.contains('behind'))return;
+      var r=el.getBoundingClientRect(),id=el.dataset.markerId||String(i);
+      if(r.x<0||r.x>innerWidth||r.y<0||r.y>innerHeight)return;
+      nodes.set(id,el);points.push({id:id,x:r.x,y:r.y,r:button.offsetWidth/2+2,priority:el.classList.contains('active')?3:el.classList.contains('oa-cluster-anchor')?2:1});
+    });
+    var offsets=separateMarkers(points,{left:4,top:76,right:innerWidth-4,bottom:innerHeight-4});
+    nodes.forEach(function(el,id){var p=offsets.get(id),length=Math.hypot(p.dx,p.dy),key=p.dx+','+p.dy;if(el.dataset.markerOffset===key)return;el.dataset.markerOffset=key;el.style.setProperty('--oa-dx',p.dx+'px');el.style.setProperty('--oa-dy',p.dy+'px');el.style.setProperty('--oa-leader-length',length+'px');el.style.setProperty('--oa-leader-angle',Math.atan2(p.dy,p.dx)+'rad');el.classList.toggle('oa-marker-displaced',length>0);});
+  }
   // Labels follow present-day geographic features, not inferred historical boundaries.
   function geographicLabels(features) {
     return (features || []).map(function(f) {
@@ -98,7 +133,7 @@
       button.addEventListener(name,function(ev){pointerGate.mark(ev);ev.stopPropagation();});
     });
   }
-  var layerOptions={density:'balanced',precision:true,base:'photo'},historicalLayer=null;
+  var layerOptions={density:'balanced',precision:true,base:'photo'},historicalLayer=null,historicalInput=null;
   function parseHistorical(data){
     if(!data||data.type!=='FeatureCollection'||!Array.isArray(data.features)||!data.features.length||data.features.length>2000)throw Error('Choose a nonempty GeoJSON FeatureCollection with up to 2,000 polygon features.');
     var paths=[],vertices=0;
@@ -110,6 +145,19 @@
     });
     if(!paths.length)throw Error('No valid boundary outlines.');
     return paths;
+  }
+  function selectHistoricalDate(data,date){
+    if(!data||data.type!=='FeatureCollection'||!Array.isArray(data.features))throw Error('Choose a GeoJSON FeatureCollection.');
+    var day=String(date||'').trim();
+    function iso(v){var m=String(v||'').match(/^(\d{4}-\d{2}-\d{2})(?:T.*)?$/);return m?m[1]:'';}
+    function range(f){var p=f.properties||{};return {from:iso(p.startdate||p.startDate||p.valid_from),to:iso(p.enddate||p.endDate||p.valid_to)};}
+    var dated=data.features.some(function(f){var r=range(f);return r.from||r.to;});
+    if(!dated)return data;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||Number.isNaN(Date.parse(day))||new Date(day+'T00:00:00Z').toISOString().slice(0,10)!==day)throw Error('For a dated dataset, enter a date in YYYY-MM-DD format.');
+    if(data.features.some(function(f){var r=range(f);return !r.from||!r.to||r.from>r.to;}))throw Error('Every feature in a dated dataset must have valid start and end dates.');
+    var features=data.features.filter(function(f){var r=range(f);return r.from<=day&&day<=r.to;});
+    if(!features.length)throw Error('No polygons cover that date in the supplied dataset.');
+    return {type:'FeatureCollection',features:features};
   }
   function historicalPath(ring){return ring.map(function(p,i){var pt=proj(p[1],p[0]);return (!i||Math.abs(p[0]-ring[i-1][0])>180?'M':'L')+pt[0].toFixed(1)+' '+pt[1].toFixed(1);}).join('');}
   var ui={}, callbacks={}, currentMode='globe', currentRecords=[], flatFeatures=[], flatLabels=[], flatScale=1, flatCenter={lat:0,lng:0}, flatDrag=null, flatMoved=false, flatPointers=new Map(), flatRenderFrame=0;
@@ -154,7 +202,7 @@
     maptools.innerHTML='<div class="oa-view-switch" role="group" aria-label="View mode"><button data-view="globe" aria-pressed="true">3D</button><button data-view="map" aria-pressed="false">2D</button><button data-view="list" aria-pressed="false">'+lang('List','Lista')+'</button></div><div class="oa-map-control" role="group" aria-label="Map controls"><button data-map-action="plus" aria-label="Zoom in" title="Zoom in">+</button><button data-map-action="minus" aria-label="Zoom out" title="Zoom out">−</button><button data-map-action="home" aria-label="Reset map" title="Reset map">⌂</button><button data-map-action="labels" aria-label="Toggle geographic labels" title="Toggle geographic labels" aria-pressed="true">Aa</button><button data-map-action="borders" aria-label="Toggle present-day borders" title="Toggle present-day borders" aria-pressed="true">▧</button><button data-map-action="markers" aria-label="Switch between symbols and 3D icons" title="Toggle 3D marker icons" aria-pressed="false">◇</button><button data-map-action="rotate" aria-label="Toggle globe rotation" title="Toggle globe rotation" aria-pressed="false">↻</button></div>';
     document.body.appendChild(maptools);
     var layers=document.createElement('details');layers.className='oa-layer-panel';layers.id='oa-layer-panel';
-    layers.innerHTML='<summary aria-label="Atlas layers">Layers</summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><h3>Map appearance</h3><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><input type="checkbox" id="oa-layer-precision" checked> Indicate geographic uncertainty</label><p class="oa-layer-hint">Clusters stay local to the mapped country and, where known, state. Large groups occur only at the same mapped coordinates.</p><p class="oa-layer-hint">Dashed symbols indicate a location not recorded as exact. No precise radius is inferred.</p><h3>Historical boundaries</h3><p class="oa-layer-hint">Load a dated polygon GeoJSON slice. No file is uploaded. The historical outline is an imported reference, not a verified archive claim. Modern geography remains a separate layer.</p><a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener">CShapes historical mapping source ↗</a><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No historical layer loaded. Present-day boundaries are shown.</p></div>';
+    layers.innerHTML='<summary aria-label="Atlas layers">Layers</summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><h3>Map appearance</h3><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><input type="checkbox" id="oa-layer-precision" checked> Indicate geographic uncertainty</label><p class="oa-layer-hint">Clusters stay local to the mapped country and, where known, state. Large groups occur only at the same mapped coordinates.</p><p class="oa-layer-hint">Dashed symbols indicate a location not recorded as exact. No precise radius is inferred.</p><h3>Historical boundaries</h3><p class="oa-layer-hint">Import an attributed polygon GeoJSON snapshot or a simplified date-stamped dataset. If it contains startdate and enddate fields, choose a date (YYYY-MM-DD) to see only matching outlines. Files stay on this device. Modern borders remain a separate layer.</p><a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener">CShapes historical mapping source ↗</a><p class="oa-layer-hint">CShapes is licensed CC BY-NC-SA 4.0. Use the publisher’s citation and respect its licensing terms. No historical boundary dataset is distributed with this archive.</p><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950-01-01"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No historical layer loaded. Present-day boundaries are shown.</p></div>';
     maptools.appendChild(layers);
     var boundaryLegend=document.createElement('div');boundaryLegend.id='oa-historical-legend';boundaryLegend.className='oa-historical-legend';boundaryLegend.hidden=true;document.body.appendChild(boundaryLegend);
     function refreshLayers(){document.body.classList.toggle('oa-hide-precision',!layerOptions.precision);if(callbacks.layers)callbacks.layers(layerOptions,historicalLayer);if(currentMode==='map')renderFlat();}
@@ -165,12 +213,12 @@
     $('oa-layer-precision').addEventListener('change',function(){layerOptions.precision=this.checked;refreshLayers();});
     $('oa-layer-import').addEventListener('click',async function(){
       var f=$('oa-layer-file').files[0],date=$('oa-layer-date').value.trim(),credit=$('oa-layer-credit').value.trim();
-      if(!f||!date||!credit){$('oa-layer-status').textContent='Choose a GeoJSON file and enter its date and attribution.';return;}
-      if(f.size>10*1024*1024){$('oa-layer-status').textContent='Choose a simplified GeoJSON file under 10 MB.';return;}
-      try{var paths=parseHistorical(JSON.parse(await f.text()));historicalLayer={date:date,credit:credit,paths:paths};boundaryLegend.textContent='Imported historical outline · '+date+' · '+credit;boundaryLegend.hidden=false;$('oa-layer-status').textContent='Loaded '+paths.length+' boundary outlines. Source: '+credit;$('oa-layer-remove').disabled=false;refreshLayers();}
+      if((!f&&!historicalInput)||!date||!credit){$('oa-layer-status').textContent='Choose a GeoJSON file and enter its date and attribution.';return;}
+      if(f&&f.size>35*1024*1024){$('oa-layer-status').textContent='Choose a simplified GeoJSON file under 35 MB.';return;}
+      try{var input=f?JSON.parse(await f.text()):historicalInput;var paths=parseHistorical(selectHistoricalDate(input,date));historicalInput=input;historicalLayer={date:date,credit:credit,paths:paths};boundaryLegend.textContent='Imported historical outline · '+date+' · '+credit;boundaryLegend.hidden=false;$('oa-layer-status').textContent='Loaded '+paths.length+' boundary outlines. Source: '+credit;$('oa-layer-remove').disabled=false;refreshLayers();}
       catch(e){$('oa-layer-status').textContent=e.message||'Invalid GeoJSON.';}
     });
-    $('oa-layer-remove').addEventListener('click',function(){historicalLayer=null;boundaryLegend.hidden=true;$('oa-layer-remove').disabled=true;$('oa-layer-status').textContent='Historical layer removed. Present-day boundary setting is unchanged.';refreshLayers();});
+    $('oa-layer-remove').addEventListener('click',function(){historicalLayer=null;historicalInput=null;$('oa-layer-file').value='';boundaryLegend.hidden=true;$('oa-layer-remove').disabled=true;$('oa-layer-status').textContent='Historical layer removed. Present-day boundary setting is unchanged.';refreshLayers();});
     document.addEventListener('pointerdown',function(e){if(layers.open&&!layers.contains(e.target))layers.open=false;});
     var status=document.createElement('div');status.className='oa-atlas-status';status.id='oa-atlas-status';status.setAttribute('role','status');
     status.innerHTML='<span class="oa-status-dot"></span><span id="oa-atlas-status-text">'+lang('Preparing the atlas…','Preparando el atlas…')+'</span><a href="transparency.html">'+lang('Coverage & verification','Cobertura y verificación')+'</a>';document.body.appendChild(status);
@@ -402,18 +450,57 @@
     var show=ui.tools.querySelector('[data-map-action="labels"]').getAttribute('aria-pressed')==='true';$('oa-flat-world').classList.toggle('oa-hide-borders',ui.tools.querySelector('[data-map-action="borders"]').getAttribute('aria-pressed')!=='true');
     labels.innerHTML=show?flatLabels.filter(function(l){return (l.kind==='country'||l.kind==='state'&&flatScale>=3)&&l.area>60/flatScale;}).slice(0,flatScale>2?130:28).map(function(l){var p=proj(l.lat,l.lng);return '<text x="'+p[0]+'" y="'+p[1]+'" class="oa-map-label" font-size="'+(8/Math.sqrt(flatScale))+'">'+esc(l.name)+'</text>';}).join(''):'';
     var c=cluster(currentRecords,2.25/flatScale,ui.selected,layerOptions.density),units=6/flatScale;ui.flatClusterMap={};
-    markers.innerHTML=c.singles.map(function(e){var p=proj(e.location.lat,e.location.lng);return '<g data-record="'+esc(e.id)+'" role="button" tabindex="0" aria-label="'+esc(e.title)+'" transform="translate('+p+')"><circle r="'+(units*1.15)+'" class="oa-flat-pin '+(e.location.precision==='exact'?'':'oa-flat-uncertain')+'"/><text class="oa-flat-glyph" font-size="'+(9/flatScale)+'" dy=".35em">'+esc(markerGlyph(e))+'</text><title>'+esc(e.title)+' · '+esc(window.OAResearch?window.OAResearch.precision(e).label:'Location precision not recorded')+'</title></g>';}).join('')+c.clusters.map(function(g,i){var p=proj(g.location.lat,g.location.lng);ui.flatClusterMap[i]=g;return '<g data-cluster="'+i+'" data-cluster-size="'+g.members.length+'" data-colocated="'+g.colocated+'" role="button" tabindex="0" aria-label="'+g.members.length+' records in this area" transform="translate('+p+')"><circle r="'+(units*2.1)+'" class="oa-flat-cluster-halo"/><circle r="'+(units*1.7)+'" class="oa-flat-cluster"/><text font-size="'+(12/flatScale)+'" class="oa-cluster-text" dy=".35em">'+g.members.length+'</text></g>';}).join('');
+    var matrix=svg.getScreenCTM(),v=flatView(),pixelScale=matrix&&Math.abs(matrix.a)>0?Math.abs(matrix.a):1;
+    var entries=c.singles.map(function(e){return {id:e.id,p:proj(e.location.lat,e.location.lng),r:units*1.15,e:e,priority:e.id===ui.selected?3:1};}).concat(c.clusters.map(function(g,i){ui.flatClusterMap[i]=g;return {id:g.id,p:proj(g.location.lat,g.location.lng),r:units*1.8,g:g,i:i,priority:2};}));
+    var points=entries.filter(function(m){return m.p[0]>=v.x&&m.p[0]<=v.x+v.w&&m.p[1]>=v.y&&m.p[1]<=v.y+v.h;}).map(function(m){return {id:m.id,x:(m.p[0]-v.x)*pixelScale,y:(m.p[1]-v.y)*pixelScale,r:m.r*pixelScale,priority:m.priority};});
+    var offsets=separateMarkers(points,{left:0,top:0,right:v.w*pixelScale,bottom:v.h*pixelScale});
+    markers.innerHTML=entries.map(function(m){
+      var shift=offsets.get(m.id)||{dx:0,dy:0},dx=shift.dx/pixelScale,dy=shift.dy/pixelScale;
+      var line=dx||dy?'<line x1="0" y1="0" x2="'+dx+'" y2="'+dy+'" class="oa-flat-marker-leader"/>':'';
+      var e=m.e,g=m.g;
+      return '<g transform="translate('+m.p+')">'+line+(e?'<g data-record="'+esc(e.id)+'" role="button" tabindex="0" aria-label="'+esc(e.title)+'" transform="translate('+dx+' '+dy+')"><circle r="'+(units*1.15)+'" class="oa-flat-pin '+(e.location.precision==='exact'?'':'oa-flat-uncertain')+'"/><text class="oa-flat-glyph" font-size="'+(9/flatScale)+'" dy=".35em">'+esc(markerGlyph(e))+'</text><title>'+esc(e.title)+' · '+esc(window.OAResearch?window.OAResearch.precision(e).label:'Location precision not recorded')+'</title></g>':'<g data-cluster="'+m.i+'" data-cluster-size="'+g.members.length+'" data-colocated="'+g.colocated+'" role="button" tabindex="0" aria-label="'+g.members.length+' records in this area" transform="translate('+dx+' '+dy+')"><circle r="'+(units*2.1)+'" class="oa-flat-cluster-halo"/><circle r="'+(units*1.7)+'" class="oa-flat-cluster"/><text font-size="'+(12/flatScale)+'" class="oa-cluster-text" dy=".35em">'+g.members.length+'</text></g>')+'</g>';
+    }).join('');
   }
+  var progressCleanup=null;
   function enrichStory(el){
     if(!el||el.hidden)return;
     var headings=Array.from(el.querySelectorAll('h3'));
     if(headings.length<3 || el.querySelector('.oa-story-contents'))return;
+    if(progressCleanup)progressCleanup();
     var nav=document.createElement('nav');nav.className='oa-story-contents';nav.setAttribute('aria-label','In this record');
     var title=document.createElement('h4');title.textContent='In this record';nav.appendChild(title);
     var list=document.createElement('div');nav.appendChild(list);
-    headings.forEach(function(h,i){h.id='oa-section-'+i;var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.addEventListener('click',function(ev){ev.preventDefault();h.scrollIntoView({behavior:'auto',block:'start'});h.setAttribute('tabindex','-1');h.focus({preventScroll:true});});list.appendChild(a);});
+    var linked=0,unlinked=0,totalRefs=new Set();
+    headings.forEach(function(h,i){
+      h.id='oa-section-'+i;var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.addEventListener('click',function(ev){ev.preventDefault();h.scrollIntoView({behavior:'auto',block:'start'});h.setAttribute('tabindex','-1');h.focus({preventScroll:true});});list.appendChild(a);
+      // Count only references already attached to narrative paragraphs; never
+      // infer support from the source list, nor equate a reference with verification.
+      var n=h.nextElementSibling,refs=new Set(),paragraphs=0;
+      while(n&&!['H2','H3'].includes(n.tagName)){
+        if(n.matches('p:not(.notes):not(.meta)')&&n.textContent.trim().length>42){paragraphs++;if(n.querySelector('[data-source-ref]'))linked++;else unlinked++;}
+        n.querySelectorAll('[data-source-ref]').forEach(function(r){refs.add(r.dataset.sourceRef);totalRefs.add(r.dataset.sourceRef);});
+        n=n.nextElementSibling;
+      }
+      if(refs.size){var badge=document.createElement('span');badge.className='oa-section-source-count';badge.textContent=refs.size+' linked '+(refs.size===1?'source':'sources');badge.title='Distinct numbered source references in this section, not verification.';a.appendChild(badge);}
+    });
+    var coverage=document.createElement('details');coverage.className='oa-citation-coverage';var summary=document.createElement('summary');summary.textContent='Citation coverage in this record';coverage.appendChild(summary);
+    var note=document.createElement('p');note.textContent=totalRefs.size+' distinct source references appear in the article sections. '+linked+' narrative paragraphs contain an inline reference; '+unlinked+' do not. These counts measure placement of existing links only, not accuracy, corroboration or completeness. A paragraph without a link may need editorial review.';coverage.appendChild(note);nav.appendChild(coverage);
     headings[0].before(nav);
+    var meter=document.createElement('div');meter.className='oa-reading-progress';meter.setAttribute('role','progressbar');meter.setAttribute('aria-label','Reading position in this record');meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax','100');meter.setAttribute('aria-valuenow','0');meter.innerHTML='<span></span><small>0% through article</small>';el.prepend(meter);
+    var full=document.documentElement.classList.contains('text-view'),target=full?window:el;
+    function update(){
+      if(el.hidden||!meter.isConnected)return;
+      var value=full?Math.max(0,Math.min(1,(innerHeight-el.getBoundingClientRect().top)/Math.max(el.scrollHeight,1))):el.scrollTop/Math.max(1,el.scrollHeight-el.clientHeight);
+      if(!full&&el.scrollHeight<=el.clientHeight+1)value=1;
+      var pct=Math.round(100*Math.max(0,Math.min(1,value)));meter.setAttribute('aria-valuenow',pct);meter.firstElementChild.style.width=pct+'%';meter.lastElementChild.textContent=pct+'% through article';
+      var current=0,edge=full?120:el.getBoundingClientRect().top+70;
+      headings.forEach(function(h,i){if(h.getBoundingClientRect().top<=edge)current=i;});
+      Array.from(list.children).forEach(function(a,i){if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+    }
+    target.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
+    progressCleanup=function(){target.removeEventListener('scroll',update);window.removeEventListener('resize',update);progressCleanup=null;};
+    requestAnimationFrame(update);
   }
-  globalThis.OAAtlas={markerGate:markerGate,suppressGeography:suppressGeography,bindMarker:bindMarker,install:install,cluster:cluster,geographicLabels:geographicLabels,connect:function(c){callbacks=c||{};},update:update,ready:ready,fail:fail,showMode:showMode,openCluster:openCluster,closeCluster:closeCluster,clusterSummary:clusterSummary,markerGlyph:markerGlyph,features:setFeatures,parseHistorical:parseHistorical,layerOptions:function(){return layerOptions;},historicalLayer:function(){return historicalLayer;},enrichStory:enrichStory,mode:function(){return currentMode;}};
+  globalThis.OAAtlas={markerGate:markerGate,suppressGeography:suppressGeography,bindMarker:bindMarker,install:install,cluster:cluster,separateMarkers:separateMarkers,separateGlobeMarkers:separateGlobeMarkers,geographicLabels:geographicLabels,connect:function(c){callbacks=c||{};},update:update,ready:ready,fail:fail,showMode:showMode,openCluster:openCluster,closeCluster:closeCluster,clusterSummary:clusterSummary,markerGlyph:markerGlyph,features:setFeatures,parseHistorical:parseHistorical,selectHistoricalDate:selectHistoricalDate,layerOptions:function(){return layerOptions;},historicalLayer:function(){return historicalLayer;},enrichStory:enrichStory,mode:function(){return currentMode;}};
   if(typeof document!=='undefined')install();
 })();

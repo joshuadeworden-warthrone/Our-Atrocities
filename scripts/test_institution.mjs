@@ -113,3 +113,22 @@ assert.match(R.cite([example],'bibtex'),/@misc/);assert.match(R.cite([example],'
 assert.ok(data('collections').every(c=>data('collection-guides')[c.id]?.questions?.length>=3));
 assert.ok(data('glossary').every(t=>t.term&&t.definition&&t.definition_es&&t.source));
 console.log('Passed historical overlay validation, geographic precision, citation formats, local workspace and exhibition guide coverage.');
+
+// Screen-space separation never edits the supplied map coordinates.
+const overlapPoints=[{id:'cluster',x:200,y:200,r:22,priority:2},{id:'node',x:200,y:200,r:16,priority:1},{id:'other',x:205,y:200,r:16,priority:1}];
+const offsets=sandbox.OAAtlas.separateMarkers(overlapPoints,{left:0,top:0,right:500,bottom:500});
+assert.equal(offsets.get('cluster').dx,0);
+assert.ok(Math.hypot(offsets.get('node').dx,offsets.get('node').dy)>=42,'overlapping marker separated');
+assert.ok(Math.hypot(offsets.get('other').dx,offsets.get('other').dy)<=100);
+assert.equal(overlapPoints[1].x,200);
+const dated={type:'FeatureCollection',features:[
+ {...fixture.features[0],properties:{startdate:'1900-01-01',enddate:'1949-12-31'}},
+ {...fixture.features[0],properties:{startdate:'1950-01-01',enddate:'2000-12-31'}}
+]};
+assert.equal(sandbox.OAAtlas.selectHistoricalDate(dated,'1940-01-01').features.length,1);
+assert.equal(sandbox.OAAtlas.selectHistoricalDate(dated,'1950-01-01').features[0].properties.startdate,'1950-01-01');
+assert.throws(()=>sandbox.OAAtlas.selectHistoricalDate(dated,'1950'));
+assert.throws(()=>sandbox.OAAtlas.selectHistoricalDate(dated,'1850-01-01'));
+assert.ok(all.filter(R.hasSpecificDescription).length>=100,'expanded individually written catalogue scopes');
+assert.ok(Object.keys(data('media').events).length>=106,'expanded real source media catalogue');
+console.log('Passed collision separation, date-filtered historical geometry, expanded record descriptions and image catalogue.');
