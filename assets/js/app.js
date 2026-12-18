@@ -67,7 +67,7 @@
   var PARTY_PALETTE = ['#e0a458', '#4f9dde', '#d7263d', '#7bc47f', '#c45bd6', '#f2e94e', '#f46036', '#5fd3c6', '#9b6b43', '#8a8fa3'];
   var zoomScale = 1, zoomTimer = null;
   var learning = {}, media = {}, people = [];
-  var placeFeatures = null, places = { aliases: {}, states: {}, countries: {} };
+  var placeFeatures = null, places = { aliases: {}, states: {}, countries: {} }, countryHistory = {};
   var yearMin = 1500, yearMax = new Date().getFullYear();
   // "?view=text" shows the story as a plain reading page without the globe (the old
   // "Permanent page" link opened the same globe view, so it looked like a refresh).
@@ -1447,6 +1447,7 @@
       return '<li><button type="button" data-go="' + esc(e.id) + '">' + esc(e.title) + ' <small>' + esc(e.date.display) + '</small></button></li>';
     }).join('') + '</ul>';
   }
+  function slug(n) { return String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function openPlace(f) {
     if (!f) return;
     if (tour.active) return;
@@ -1463,6 +1464,17 @@
       if (info.statehood) h += '<dt>Statehood</dt><dd>' + esc(info.statehood) + '</dd>';
       h += '</dl>';
       if (info.summary) h += '<p>' + esc(info.summary) + '</p>';
+    }
+    var hist = !isState && countryHistory[name];
+    if (hist && hist.turning_points && hist.turning_points.length) {
+      var hs = {}; (hist.sources || []).forEach(function (s, i) { hs[s.id] = { n: i + 1, s: s }; });
+      h += '<h3>General history</h3><ol class="place-history">' + hist.turning_points.map(function (t) {
+        var src = hs[t.source];
+        return '<li><span class="ph-year">' + esc(t.year) + '</span><b>' + esc(t.title) + '</b><p>' + esc(t.text) +
+          (src ? ' <a class="theia-cite" href="' + esc(src.s.url) + '" target="_blank" rel="noopener" title="' + esc(src.s.title + ', ' + src.s.publisher) + '">[' + src.n + ']</a>' : '') + '</p>' +
+          (t.event ? '<button type="button" data-go="' + esc(t.event) + '">Read the entry</button>' : '') + '</li>';
+      }).join('') + '</ol>';
+      h += '<p class="notes"><a href="history/' + esc(slug(name)) + '.html">Full history page for ' + esc(name) + '</a></p>';
     }
     h += '<h3>Events on the map here</h3>';
     h += here.length ? eventButtons(here) : '<p class="notes">No events on the map are located here yet.</p>';
@@ -1904,16 +1916,17 @@
   // Start every data request at once; nothing waits on anything else.
   var getOpt = function (u, dflt) { return fetch(u).then(function (r) { return r.ok ? r.json() : dflt; }).catch(function () { return dflt; }); };
   var pending = {
-    tours: getOpt('data/tours.json', {}), places: getOpt('data/places.json', null),
+    tours: getOpt('data/tours.json', {}), places: getOpt('data/places.json', null), history: getOpt('data/history.json', null),
     learning: getOpt('data/learning.json', {}), media: getOpt('data/media.json', {}),
     good: getOpt('data/good.json', null), patches: getOpt('data/current-patches.json', null), people: getOpt('data/people.json', null),
     events: fetch('data/events.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
   };
-  Promise.all([pending.tours, pending.places, pending.learning, pending.media])
+  Promise.all([pending.tours, pending.places, pending.learning, pending.media, pending.history])
     .then(function (res) {
       tours = res[0] || {};
       var pl = res[1]; if (pl) places = { aliases: pl.aliases || {}, states: pl.states || {}, countries: pl.countries || {} };
       learning = (res[2] && res[2].events) || {}; media = (res[3] && res[3].events) || {};
+      countryHistory = (res[4] && res[4].countries) || {};
       return pending.events;
     })
     .then(function (main) {
