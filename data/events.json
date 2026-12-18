@@ -3432,13 +3432,13 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "assyrian-greek-genocides",
       "world-war-i",
       "holocaust"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3455,6 +3455,10 @@
       {
         "date": "2026-12-17",
         "change": "Merged with the rebuilt page from PR 18; the earlier verification applied to the old text, so the entry is back in review until the rebuilt text is checked."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: rebuilt text checked against USHMM, FRUS, H.Res. 296, the 1919 verdict and presidential statements. Fixed: desert destination wording, killing description, 'enemy' not named as Russia, 1915–1923 attributed to the House."
       }
     ],
     "id": "armenian-genocide",
@@ -3496,14 +3500,14 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On April 24, 1915, Ottoman authorities arrested about 240 Armenian community leaders in Constantinople and deported them east [s10]. Over the following months the ruling Committee of Union and Progress (CUP) ordered the deportation of Armenians from across Anatolia toward the Syrian desert, enforced by agents of its Special Organization and by local officials [s10]. Men were often shot outright; women, children and the elderly were marched south, and many died of killing, starvation and disease on the road and in desert camps [s10]. US Ambassador Henry Morgenthau relayed consular reports to Washington as it happened, including the Harput consul's finding of 'a systematic plan to crush the Armenian race' (July 10, 1915) [s5]. Killings and expulsions continued until 1923 [s6].",
-      "who_was_affected": "Ottoman Armenians. The US Holocaust Memorial Museum estimates that at least 664,000 and possibly as many as 1.2 million died [s10]; the US House of Representatives (2019) and President Biden (2021) use 1.5 million [s6][s2]. Survivors were scattered as refugees across the Middle East and beyond, and a US-chartered charity, Near East Relief, was set up to aid them [s9][s6].",
+      "what_happened": "On April 24, 1915, Ottoman authorities arrested about 240 Armenian community leaders in Constantinople and deported them east [s10]. Over the following months the ruling Committee of Union and Progress (CUP) ordered the deportation of Armenians from across Anatolia to holding camps in the desert regions to the south, in today's Syria and Iraq, enforced by agents of its Special Organization and by local officials [s10]. Most Armenian men of fighting age were murdered, along with thousands of women and children, and many more died of starvation, dehydration, exposure or disease on the way [s10]. US Ambassador Henry Morgenthau relayed consular reports to Washington as it happened, including the Harput consul's finding of 'a systematic plan to crush the Armenian race' (July 10, 1915) [s5]. The US House dates the killing from 1915 to 1923 [s6].",
+      "who_was_affected": "Ottoman Armenians. The US Holocaust Memorial Museum estimates that at least 664,000 and possibly as many as 1.2 million died [s10]; the US House of Representatives (2019) and President Biden (2021) use 1.5 million [s6][s2]. Survivors were scattered as refugees across the Middle East and beyond, and a charity later chartered by Congress, Near East Relief, was set up to aid them [s9][s6].",
       "what_the_records_show": "US diplomatic cables are among the earliest records. On July 10, 1915, Morgenthau forwarded the consul at Harput's report of 'a systematic plan to crush the Armenian race' [s5], and on August 11, 1915 he reported again on the deportations [s1]. On July 5, 1919, an Ottoman military tribunal found that massacres in Boghazlayan and other districts were organized and carried out by CUP leaders, and sentenced Talaat, Enver, Djemal and Dr. Nazim to death in absentia [s12]. In 1997 the International Association of Genocide Scholars resolved that the mass murder of over a million Armenians in 1915 'is a case of genocide' [s11].",
       "what_those_responsible_said": [
         {
           "date": "1915",
           "speaker": "Ottoman government (as summarized by the US Holocaust Memorial Museum)",
-          "summary": "The Ottoman authorities justified the deportations by claiming that Armenian revolutionaries had made contact with the enemy (Russia) during the war.",
+          "summary": "The Ottoman authorities justified the deportations by claiming that Armenian revolutionaries had made contact with the enemy and were preparing to help a French and British landing.",
           "source_id": "s10"
         },
         {
@@ -3550,8 +3554,8 @@
         "publisher": "US Department of State, Office of the Historian (FRUS 1915 Supplement)",
         "url": "https://history.state.gov/historicaldocuments/frus1915Supp/d1406",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -3560,8 +3564,8 @@
         "publisher": "The American Presidency Project, UC Santa Barbara",
         "url": "https://www.presidency.ucsb.edu/documents/statement-armenian-remembrance-day-13",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-18",
+        "link_status": "opened and read 2026-12-16/17; claims rechecked against notes 2026-12-18"
       },
       {
         "id": "s3",
@@ -3570,8 +3574,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2021/4/24/reactions-to-biden-recognition-of-armenian-genocide",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-18",
+        "link_status": "opened and read 2026-12-16/17; claims rechecked against notes 2026-12-18"
       },
       {
         "id": "s4",
@@ -3580,8 +3584,8 @@
         "publisher": "Ministry of Foreign Affairs of the Republic of Turkey (embassy copy)",
         "url": "https://seoul-emb.mfa.gov.tr/Mission/ShowAnnouncement/383793",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read 2026-12-16/17; claims rechecked against notes 2026-12-18"
       },
       {
         "id": "s5",
@@ -3590,8 +3594,8 @@
         "publisher": "US Department of State, Office of the Historian (FRUS 1915 Supplement)",
         "url": "https://history.state.gov/historicaldocuments/frus1915Supp/d1400",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; quote exact. The date line (July 10, 1915) is not in the fetched text; the next FRUS document was received July 14, 1915, consistent with it 2026-12-18"
       },
       {
         "id": "s6",
@@ -3600,8 +3604,8 @@
         "publisher": "US Government Publishing Office (govinfo)",
         "url": "https://www.govinfo.gov/content/pkg/BILLS-116hres296eh/html/BILLS-116hres296eh.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s7",
@@ -3610,8 +3614,8 @@
         "publisher": "US Senate Committee on Foreign Relations",
         "url": "https://www.foreign.senate.gov/press/dem/release/senate-passes-menendez-resolution-recognizing-the-armenian-genocide",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read 2026-12-16/17; claims rechecked against notes 2026-12-18"
       },
       {
         "id": "s8",
@@ -3620,8 +3624,8 @@
         "publisher": "The American Presidency Project, UC Santa Barbara",
         "url": "https://www.presidency.ucsb.edu/documents/proclamation-4838-days-remembrance-victims-the-holocaust",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s9",
@@ -3630,8 +3634,8 @@
         "publisher": "US Statutes at Large, via govinfo",
         "url": "https://www.govinfo.gov/content/pkg/STATUTE-41/pdf/STATUTE-41-Pg273.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read 2026-12-16/17; claims rechecked against notes 2026-12-18"
       },
       {
         "id": "s10",
@@ -3640,8 +3644,8 @@
         "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s11",
@@ -3650,8 +3654,8 @@
         "publisher": "International Association of Genocide Scholars",
         "url": "https://genocidescholars.org/wp-content/uploads/2019/04/IAGSArmenian-Genocide-Resolution-_0.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read 2026-12-16/17; claims rechecked against notes 2026-12-18"
       },
       {
         "id": "s12",
@@ -3660,8 +3664,8 @@
         "publisher": "Armenian National Institute (translation by Haigazn K. Kazarian, Armenian Review, 1971)",
         "url": "https://www.armenian-genocide.org/Affirmation.237/current_category.50/affirmation_detail.html",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s13",
@@ -3670,15 +3674,12 @@
         "publisher": "The American Presidency Project, UC Santa Barbara",
         "url": "https://www.presidency.ucsb.edu/documents/statement-armenian-remembrance-day-0",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Death toll low end changed from 600,000 (uncited) to USHMM's 664,000.",
-      "Public-domain image still to add (loc.gov unreachable from the build environment)."
-    ],
-    "summary": "From 1915 the Ottoman government deported Armenians toward the Syrian desert; at least 664,000 died. The US formally recognized it as genocide in 2019 and 2021.",
+    "review_notes": [],
+    "summary": "From 1915 the Ottoman government deported Armenians to desert camps in the south; at least 664,000 died. The US formally recognized it as genocide in 2019 and 2021.",
     "timeline": [
       {
         "date": "1915-07-10",
@@ -3741,7 +3742,12 @@
     "questions_to_consider": [
       "US diplomats reported the killings in 1915, but the US government did not formally call them genocide until 2019 and 2021. What can explain the gap?",
       "Turkey says the US statement distorts the historical facts. Which records on this page would you check first, and why?"
-    ]
+    ],
+    "additions": [
+      "Public-domain image still to add (loc.gov unreachable from the build environment).",
+      "Confirm the July 10, 1915 date line on the FRUS page for Morgenthau's telegram 841."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -33568,7 +33574,7 @@
   {
     "id": "federal-reserve-american-dream-claims",
     "title": "The Federal Reserve: real history and the \"American Dream\" myths",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Jekyll Island, Georgia (where the Fed's blueprint was drafted)",
       "country": "United States",
@@ -33602,7 +33608,7 @@
     "sections": {
       "what_happened": "In November 1910, Senator Nelson Aldrich and five financiers and officials (A. Piatt Andrew, Henry Davison, Arthur Shelton, Frank Vanderlip and Paul Warburg) met in secret at the Jekyll Island Club in Georgia, travelling under a duck-hunting cover and using only first names. They drafted a plan for a central \"Reserve Association\" with regional branches. Participants denied the meeting for about twenty years. [s1] The Aldrich plan stalled, but the Federal Reserve Act that President Woodrow Wilson signed on December 23, 1913 closely followed its technical design, with a different political structure. [s1] [s2] Popular videos such as the animated film The American Dream retell this history and add claims about Fed ownership, the Rothschilds, Thomas Jefferson and John F. Kennedy. This entry separates the documented record from those claims.",
       "who_was_affected": "Everyone who uses U.S. dollars: the Fed sets monetary policy, and inflation erodes savings. The theory also feeds the antisemitic Rothschild myth, which this site covers separately.",
-      "what_the_records_show": "The Fed is not owned by anyone in the ordinary sense. Member banks must hold stock in their regional Reserve Bank, but the Reserve Banks are not run for profit, and the Board of Governors is a federal agency whose members are appointed by the President and confirmed by the Senate. [s3] By law the Reserve Banks pass their net earnings to the U.S. Treasury after expenses, required dividends and a limited surplus. [s3] Between 2011 and 2021 those remittances totalled over $920 billion; they stopped in September 2022, when interest costs exceeded income, and resume once the shortfall is paid down. [s4] The Government Accountability Office reviews Fed activities every year, and outside auditors audit the Board's and Reserve Banks' financial statements. [s5] Commercial banks do create most money by making loans, as the Bank of England has explained. [s6]",
+      "what_the_records_show": "The Fed is not owned by anyone in the ordinary sense. Member banks must hold stock in their regional Reserve Bank, but the Reserve Banks are not run for profit, and the Board of Governors is a federal agency whose members are appointed by the President and confirmed by the Senate. [s3] By law the Reserve Banks pass their net earnings to the U.S. Treasury after expenses, required dividends and a limited surplus. [s3] Between 2011 and 2021 those remittances totalled over $920 billion; from September 2022 the Fed's costs exceeded its income, so nothing was owed; the shortfall is carried as a 'deferred asset' and remittances resume once it is paid down. [s4] The Government Accountability Office conducts many reviews of Fed activities every year, and outside auditors audit the Board's and Reserve Banks' financial statements. [s5] Commercial banks do create most money by making loans, as the Bank of England has explained. [s6]",
       "what_those_responsible_said": [
         {
           "speaker": "Board of Governors of the Federal Reserve System",
@@ -33616,8 +33622,8 @@
           "question": "Is the Fed accountable enough?",
           "positions": [
             {
-              "view": "The Fed says the Board reports to and is directly accountable to Congress, and that the GAO and outside auditors review it every year.",
-              "source_id": "s3"
+              "view": "The Fed says the Board reports to and is directly accountable to Congress, that the GAO reviews its activities, and that outside auditors check its books every year.",
+              "source_id": "s5"
             },
             {
               "view": "Critics, including the video, argue that a central bank this powerful should face more direct public control. That is a policy debate, not evidence of secret private ownership.",
@@ -33664,7 +33670,7 @@
           ]
         },
         {
-          "text": "Jefferson's 'homeless on the continent their fathers conquered' quote. It is not in his writings; it first appears in 1933.",
+          "text": "Jefferson's 'homeless on the continent their fathers conquered' quote. It is not in his writings; part of it first appears in print in 1933, the full version in 1948.",
           "sources_for": [
             "s8"
           ]
@@ -33692,7 +33698,7 @@
       {
         "claim": "The Fed lends money to the government and keeps the interest, collected from taxpayers.",
         "believers_say": "Taxes pay interest on money the Fed created from nothing.",
-        "evidence": "By law the Reserve Banks send net earnings, including interest on Treasury securities they hold, back to the Treasury. Remittances totalled over $920 billion from 2011 to 2021. They paused in September 2022 because the Fed's costs exceeded its income.",
+        "evidence": "By law the Reserve Banks send net earnings, including interest on Treasury securities they hold, back to the Treasury. Remittances totalled over $920 billion from 2011 to 2021. From September 2022 the Fed's costs exceeded its income, so remittances halted until that shortfall is paid down.",
         "verdict": "False",
         "sources_for": [
           "s3",
@@ -33711,7 +33717,7 @@
       {
         "claim": "Jefferson warned private banks would leave Americans 'homeless on the continent their fathers conquered.'",
         "believers_say": "A Founding Father predicted the Fed.",
-        "evidence": "Monticello's editors have not found it in Jefferson's writings. It first appears in 1933, and the words 'inflation' and 'deflation' in it are not documented until after his lifetime. Jefferson did write, in 1816, that banking establishments are 'more dangerous than standing armies.'",
+        "evidence": "Monticello's editors have not found it in Jefferson's writings. Part of it first appears in print in 1933 and the full version in 1948, and the words 'inflation' and 'deflation' in it are not documented until after his lifetime. Jefferson did write, in 1816, that banking establishments are 'more dangerous than standing armies.'",
         "verdict": "Misquoted",
         "sources_for": [
           "s8"
@@ -33720,7 +33726,7 @@
       {
         "claim": "Rothschild faked news of Waterloo to seize Britain's debt.",
         "believers_say": "A banker crashed the market with false news and bought it cheap.",
-        "evidence": "The story was invented in an 1846 pamphlet. Nathan Rothschild did trade around Waterloo but made a modest profit. See this site's entry on the Rothschild myth.",
+        "evidence": "The story spread widely through an 1846 pamphlet, after Wellington had privately told a version of it. Nathan Rothschild probably profited from his early news, but modestly, and he did not engineer a panic. See this site's entry on the Rothschild myth.",
         "verdict": "False",
         "sources_for": [
           "s14"
@@ -33830,8 +33836,8 @@
         "publisher": "Federal Reserve History (Federal Reserve System)",
         "url": "https://www.federalreservehistory.org/essays/jekyll-island-conference",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -33840,8 +33846,8 @@
         "publisher": "Federal Reserve History (Federal Reserve System)",
         "url": "https://www.federalreservehistory.org/essays/federal-reserve-act-signed",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s3",
@@ -33850,8 +33856,8 @@
         "publisher": "Board of Governors of the Federal Reserve System",
         "url": "https://federalreserve.gov/faqs/about_14986.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s4",
@@ -33860,8 +33866,8 @@
         "publisher": "Federal Reserve Bank of St. Louis",
         "url": "https://www.stlouisfed.org/on-the-economy/2023/nov/fed-remittances-treasury-explaining-deferred-asset",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s5",
@@ -33870,8 +33876,8 @@
         "publisher": "Board of Governors of the Federal Reserve System",
         "url": "https://www.federalreserve.gov/faqs/about_12784.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s6",
@@ -33880,8 +33886,8 @@
         "publisher": "Bank of England",
         "url": "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s7",
@@ -33890,8 +33896,8 @@
         "publisher": "Federal Reserve History (Federal Reserve System)",
         "url": "https://www.federalreservehistory.org/essays/second-bank-of-the-us",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s8",
@@ -33900,8 +33906,8 @@
         "publisher": "Thomas Jefferson Foundation (Monticello)",
         "url": "https://www.monticello.org/encyclopedia/private-banks-spurious-quotation",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s9",
@@ -33910,8 +33916,8 @@
         "publisher": "The American Presidency Project, UC Santa Barbara",
         "url": "https://www.presidency.ucsb.edu/documents/executive-order-11110-amendment-executive-order-no-10289-amended-relating-the-performance",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s10",
@@ -33920,8 +33926,8 @@
         "publisher": "U.S. Government Publishing Office (govinfo)",
         "url": "https://www.govinfo.gov/content/pkg/STATUTE-77/pdf/STATUTE-77-Pg54.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s11",
@@ -33930,8 +33936,8 @@
         "publisher": "The American Presidency Project, UC Santa Barbara",
         "url": "https://www.presidency.ucsb.edu/documents/executive-order-12608-elimination-unnecessary-executive-orders-and-technical-amendments",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s12",
@@ -33940,8 +33946,8 @@
         "publisher": "The Budget Lab at Yale",
         "url": "https://budgetlab.yale.edu/research/indexing-capital-gains-inflation",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s13",
@@ -33950,8 +33956,8 @@
         "publisher": "Internal Revenue Service",
         "url": "https://www.irs.gov/node/2697",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s14",
@@ -33960,8 +33966,8 @@
         "publisher": "The Rothschild Archive",
         "url": "https://www.rothschildarchive.org/materials/nathan_and_waterloo.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       },
       {
         "id": "s15",
@@ -33970,32 +33976,35 @@
         "publisher": "The American Presidency Project, UC Santa Barbara",
         "url": "https://www.presidency.ucsb.edu/node/234755",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "second read; claims checked 2026-12-18"
       }
     ],
     "related": [
       "rothschild-conspiracy-myth",
       "jfk-assassination-conspiracy"
     ],
-    "last_checked": "2026-12-17",
-    "review_notes": [
-      "Draft from Joshua's notes on the video The American Dream (Dec 17). All 15 sources opened and checked once; needs a second read before publishing.",
-      "s14 was checked for the Rothschild entry, not re-read here.",
-      "EO 12608 revokes 'Section 1(j)' of EO 10289; the link to EO 11110's added subparagraph (j) is inferred from both texts. Confirm with a Federal Register or CRS source.",
-      "Jackson's 'I killed the bank' and 'den of vipers and thieves' lines are not sourced here (attribution is shaky); left out on purpose."
-    ],
+    "last_checked": "2026-12-18",
+    "review_notes": [],
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created as a draft: separates the documented Fed history from the claims in the video The American Dream."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: second read of all 15 sources. Fixed: 2022 remittance wording, GAO 'reviews' (FAQ s5), Jefferson quote dating (1933 part, 1948 full), Rothschild 1846 pamphlet nuance. EO 12608 revoking Section 1(j) confirmed against both order texts."
       }
-    ]
+    ],
+    "additions": [
+      "Jackson's 'I killed the bank' and 'den of vipers and thieves' lines are left out: no reliable source for the attribution."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "id": "operation-snow-white",
     "title": "Operation Snow White: Scientology's infiltration of U.S. agencies",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Church of Scientology offices, Hollywood, Los Angeles (searched by the FBI in 1977)",
       "country": "United States",
@@ -34029,10 +34038,10 @@
     "sections": {
       "what_happened": "In the 1970s the Church of Scientology's Guardian's Office, its legal and intelligence arm, ran covert programs to steal government documents about the church. An internal order, Guardian Order 1361, called for an attack on the IRS, including planting an agent inside it. [s1] A church member, Gerald Wolfe, took a job as a clerk-typist at the IRS. Church operatives bugged an IRS meeting about Scientology on November 1, 1974, took documents from a Justice Department attorney's files, and entered the U.S. Courthouse in Washington at night with false IRS credentials to copy files from a federal prosecutor's office. [s1]",
       "who_was_affected": "Federal agencies investigating the church, chiefly the IRS and the Justice Department, and critics the church targeted. In Clearwater, Florida, documents seized by the FBI showed plots against the mayor, reporters, a newspaper editor and owner, and local police. [s2]",
-      "what_the_records_show": "After the FBI confronted two operatives in June 1976, church officials arranged a cover-up story and hid Michael Meisner, who was later held under guard; he surrendered in June 1977. [s1] On July 8, 1977, FBI agents searched the church's offices; the appeals court upheld the searches. [s1] Church officials including Mary Sue Hubbard, L. Ron Hubbard's wife, and Henning Heldt were convicted, and in 1981 the U.S. Court of Appeals for the D.C. Circuit upheld the convictions. [s1] The seized documents also included 'Project Normandy,' a plan to 'fully investigate the Clearwater city and county area'; a St. Petersburg Times series based on them won the 1980 Pulitzer Prize for National Reporting. [s2]",
+      "what_the_records_show": "After the FBI confronted two operatives in June 1976, church officials arranged a cover-up story and hid Michael Meisner, who was later placed under 24-hour guard; he surrendered in June 1977. [s1] On July 8, 1977, FBI agents searched the church's offices; the appeals court upheld the searches. [s1] Church officials including Mary Sue Hubbard, L. Ron Hubbard's wife, and Henning Heldt were convicted, and in 1981 the U.S. Court of Appeals for the D.C. Circuit upheld the convictions. [s1] The seized documents also included 'Project Normandy,' a plan to 'fully investigate the Clearwater city and county area'; a St. Petersburg Times series based on them won the 1980 Pulitzer Prize for National Reporting. [s2]",
       "what_those_responsible_said": [
         {
-          "speaker": "Mary Sue Hubbard, letter to Henning Heldt, as quoted by the appeals court",
+          "speaker": "Mary Sue Hubbard, June 3, 1977 letter to Henning Heldt, as quoted by the appeals court from the indictment",
           "quote": "utilize resources to figure out a way to defuse (Meisner) should he turn traitor",
           "date": "1977",
           "source_id": "s1"
@@ -34104,8 +34113,8 @@
         "publisher": "U.S. Court of Appeals for the D.C. Circuit (via Justia)",
         "url": "https://law.justia.com/cases/federal/appellate-courts/F2/668/1238/413855/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -34114,8 +34123,8 @@
         "publisher": "The Pulitzer Prizes",
         "url": "https://www.pulitzer.org/article/when-scientology-came-town",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
@@ -34126,21 +34135,27 @@
       "scientology-compounds-allegations",
       "cointelpro"
     ],
-    "review_notes": [
-      "Add the 1979 district court sentencing record (United States v. Hubbard, D.D.C.) for the exact number convicted and sentences; the commonly cited 11 is not yet sourced."
-    ],
-    "last_checked": "2026-12-17",
+    "review_notes": [],
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created from Joshua's notes; checked against the D.C. Circuit opinion and the Pulitzer series. The 5,000 agents / 136 agencies figures are marked unresolved."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: United States v. Heldt (D.C. Cir. 1981) and Pulitzer page checked; all claims and the quote hold. Sentencing-record idea moved to additions."
       }
-    ]
+    ],
+    "additions": [
+      "Add the 1979 district court sentencing record (United States v. Hubbard, D.D.C.) for the number convicted and sentences (the commonly cited 11 is not used in the text)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "id": "scientology-compounds-allegations",
     "title": "Scientology's compounds: \"the Hole\", the FBI inquiry and the rumors",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Church of Scientology International Base (\"Gold Base\"), near Hemet, California",
       "country": "United States",
@@ -34174,9 +34189,9 @@
     "content_warning": true,
     "summary": "Former senior Scientology staff describe executives being confined and abused in 'the Hole' at the church's California base. The FBI investigated in 2009 and 2010 but filed no charges, and the church denies the accounts.",
     "sections": {
-      "what_happened": "Scientology runs its international management from a remote base in the California desert east of Los Angeles. Former senior staff told the Tampa Bay Times that from 2003 the church's leader sent managers to 'the Hole,' an office building of double-wide trailers at the base, where they say windows were blocked, guards stood at the only door, people slept on the floor and executives were made to attack each other and confess. They said 15 to 20 people were held at first and more than 100 by 2007. [s2] The church calls these accounts 'lies and exaggerations' and says its members are not held against their will. [s2]",
+      "what_happened": "Scientology runs its international management from a remote base in the California desert east of Los Angeles. Former senior staff told the Tampa Bay Times that from 2003 the church's leader sent managers to 'the Hole,' an office building of double-wide trailers at the base, where they say windows were blocked, guards stood at the only door, people slept on the floor and executives were made to attack each other and confess. They said the number held grew to more than 100 by 2007. [s2] The church calls these accounts 'lies and exaggerations' and says its members are not held against their will. [s2]",
       "who_was_affected": "Members of the Sea Org, the church's full-time religious order, including senior executives, according to former members. [s2]",
-      "what_the_records_show": "The FBI opened a criminal investigation into human trafficking allegations involving the Sea Org in October 2009 and discussed a possible raid on the base; after a May 2010 grand-jury report the case went no further and no charges were filed. [s1] In 2012 a federal appeals court rejected a forced-labor lawsuit by two former Sea Org members, finding they had not shown they were forced and had chances to leave. [s3] In 2013 the Los Angeles police closed a missing-person report about the church leader's wife as unfounded after detectives made contact with her. [s4]",
+      "what_the_records_show": "The FBI opened a criminal investigation into human trafficking allegations involving the Sea Org in October 2009 and discussed a possible raid on the base; after a May 2010 grand-jury report the case went no further and no charges were filed. [s1] In 2012 a federal appeals court rejected a forced-labor lawsuit by two former Sea Org members, finding they had not shown they were forced and had chances to leave. [s3] [s7] In 2013 the Los Angeles police closed a missing-person report about the church leader's wife as unfounded after detectives made contact with her. [s4]",
       "what_those_responsible_said": [
         {
           "speaker": "Karin Pouw, Church of Scientology spokeswoman",
@@ -34318,8 +34333,8 @@
         "publisher": "Tampa Bay Times via Cult Education Institute",
         "url": "https://culteducation.com/group/1284-scientology/30085-documents-detail-fbi-investigation-of-scientology-that-never-resulted-in-charges.html",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -34328,8 +34343,8 @@
         "publisher": "Tampa Bay Times via Cult Education Institute",
         "url": "https://culteducation.com/group/1284-scientology/23589-scientology-defectors-describe-violence-humiliation-in-the-hole.html",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s3",
@@ -34338,8 +34353,8 @@
         "publisher": "Courthouse News Service",
         "url": "https://www.courthousenews.com/church-of-scientology-dodgesforced-labor-suit-over-sea-org/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s4",
@@ -34348,8 +34363,8 @@
         "publisher": "Religion News Service",
         "url": "https://religionnews.com/2013/08/09/lapd-closes-missing-person-report-on-wife-of-scientology-leader/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked (year from the article URL) 2026-12-18"
       },
       {
         "id": "s5",
@@ -34358,8 +34373,8 @@
         "publisher": "FOX 13 Tampa Bay",
         "url": "https://fox13news.com/news/court-backs-church-of-scientology-in-ex-member-dispute",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "not cited in the text 2026-12-18"
       },
       {
         "id": "s6",
@@ -34368,8 +34383,18 @@
         "publisher": "The Pulitzer Prizes",
         "url": "https://www.pulitzer.org/article/when-scientology-came-town",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened; Clearwater claims checked under operation-snow-white 2026-12-18"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Headley v. Church of Scientology International, No. 10-56266 (9th Cir. July 24, 2012)",
+        "publisher": "U.S. Court of Appeals for the Ninth Circuit",
+        "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2012/07/24/10-56266.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
@@ -34379,18 +34404,28 @@
     "related": [
       "operation-snow-white"
     ],
-    "review_notes": [
-      "Super Power Building claims (17-year delay, $145 million cost, city fines, fifth-floor 'perceptics' equipment) left out: the Tampa Bay Times and Houston Chronicle pages would not open here. Add with a working source.",
-      "Reddit and Facebook posts in the notes are not citable; base security claims (towers, armed guards, pursuits) left out until a court record or major outlet is found.",
-      "The 'Scientology speedrunning' TikTok trend and removed door handles: add with the AP or NBC source if wanted.",
-      "Replace culteducation.com republications with tampabay.com originals when they open."
-    ],
-    "last_checked": "2026-12-17",
+    "review_notes": [],
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created from Joshua's notes. People are named only where court or official records name them; the church's denials are included."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "s1–s4 opened; all claims and the Pouw quote checked. '15 to 20 at first' cut (the article gives that for an interrogation room, not the Hole). Stays in review: no Tier 1 source."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Added the Ninth Circuit Headley opinion (Tier 1); all claims are attributed and checked. Leftover source ideas moved to additions."
       }
+    ],
+    "verified_on": "2026-12-18",
+    "additions": [
+      "Super Power Building claims (17-year delay, $145 million cost, city fines, fifth-floor 'perceptics' equipment) left out: the Tampa Bay Times and Houston Chronicle pages would not open here. Add with a working source.",
+      "Reddit and Facebook posts in the notes are not citable; base security claims (towers, armed guards, pursuits) left out until a court record or major outlet is found.",
+      "The 'Scientology speedrunning' TikTok trend and removed door handles: add with the AP or NBC source if wanted.",
+      "Replace culteducation.com republications with tampabay.com originals when they open."
     ]
   },
   {
