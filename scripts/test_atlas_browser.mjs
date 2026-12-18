@@ -57,6 +57,8 @@ try{
  await page.locator('#oa-cluster-zoom').click();
  await page.locator('#oa-close-cluster').click();
  await page.locator('[data-view=map]').click();await visible('#oa-flat-map');
+ await page.waitForFunction(()=>document.querySelector('#oa-flat-world [data-place-kind=state]'));
+ assert.ok(await page.locator('#oa-flat-markers [data-cluster-size]').evaluateAll(nodes=>nodes.every(n=>Number(n.dataset.clusterSize)<=10||n.dataset.colocated==='true')),'2D local cluster cap');
  const mapSvg=page.locator('#oa-map-svg'),view=()=>mapSvg.getAttribute('viewBox');
  const initialView=await view();
  const mapBox=await mapSvg.boundingBox();
@@ -98,6 +100,15 @@ try{
  console.log('Cluster filter, 2D map and list search passed.');
  await open('library.html');
  await visible('.record-card');
+ async function checkLibraryControls(){
+  const result=await page.evaluate(()=>{
+   const input=document.querySelector('#library-query').getBoundingClientRect(),eye=document.querySelector('.theia-input-wrap .theia-eye').getBoundingClientRect();
+   const select=document.querySelector('.library-language-field select').getBoundingClientRect(),arrow=document.querySelector('.library-language-chevron').getBoundingClientRect();
+   return {eye:eye.left>=input.left&&eye.right<=input.right&&eye.top>=input.top&&eye.bottom<=input.bottom,arrow:arrow.left>=select.left&&arrow.right<select.right&&select.right<=innerWidth};
+  });
+  assert.ok(result.eye,'Theia eye is inside the search input');assert.ok(result.arrow,'language chevron remains inset and visible');
+ }
+ await checkLibraryControls();
  assert.ok(await page.locator('#library-filters').isHidden(),'filter dialog starts closed');
  await page.locator('#mobile-filters').click();await visible('#library-filters');
  assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'),'true');
@@ -115,6 +126,11 @@ try{
  await page.waitForFunction(()=>!document.querySelector('#library-count').textContent.includes('searching')&&document.querySelector('.record-card'));
  await page.locator('.record-card button[data-save]').first().click();
  assert.equal(await page.locator('.record-card button[data-save]').first().getAttribute('aria-pressed'),'true');
+ await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.__oaCopied=text;}}}));
+ const selectedCard=page.locator('.record-card').first();
+ const selectedTitle=await selectedCard.locator('h3').innerText();
+ await selectedCard.locator('[data-citation]').click();await page.waitForFunction(()=>!!window.__oaCopied);
+ assert.ok(await page.evaluate(title=>window.__oaCopied.includes(title)&&window.__oaCopied.includes('Our Atrocities.')&&window.__oaCopied.includes('/events/'),selectedTitle),'Cite copies the full citation and record URL');
  await page.locator('#library-table').click();
  await page.waitForFunction(()=>document.querySelector('#library-results').classList.contains('table-view'));
  await page.goto(base+'library.html');await visible('.record-card');
@@ -178,6 +194,7 @@ try{
   await open(route);await page.waitForFunction(()=>document.querySelector('main')&&document.querySelector('main').innerText.length>30);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' has horizontal overflow');
  }
+ await open('library.html');await visible('.record-card');await checkLibraryControls();
  await open('index.html');await visible('#oa-atlas-status-text');
  await page.locator('[data-view=list]').click();await visible('#oa-atlas-list');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile atlas overflow');

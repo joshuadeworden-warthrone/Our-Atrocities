@@ -502,12 +502,12 @@
             states.forEach(function (f) { f.properties.kind = 'state'; });
           }
           placeFeatures = { countries: countries, states: states };
+          assignPlaces();
           if (window.OAAtlas) {
             atlasLabels = window.OAAtlas.geographicLabels(countries.concat(states));
-            window.OAAtlas.features(countries, atlasLabels);
+            window.OAAtlas.features(countries, atlasLabels, states);
             updateAtlasLabels();
           }
-          assignPlaces();
           globe.polygonsData(countries.concat(states))
             .polygonAltitude(function (d) { return d.properties.kind === 'state' ? 0.005 : 0.004; })
             .polygonCapColor(function (d) {
@@ -634,8 +634,9 @@
     var el = document.createElement('div'); el.className = 'oa-cluster-anchor';
     var button = document.createElement('button'); button.type = 'button'; button.className = 'oa-cluster-button';
     button.innerHTML = '<span class="oa-cluster-number">'+e.members.length+'</span>';
-    button.style.setProperty('--cluster-size',Math.min(48,34+Math.round(Math.log2(e.members.length)*2))+'px'); button.setAttribute('aria-label', e.members.length + ' records in this area');
-    button.title = e.members.length + ' records · click to explore';
+    button.style.setProperty('--cluster-size',Math.min(40,34+Math.round(Math.log2(e.members.length)*1.5))+'px'); button.setAttribute('aria-label', e.members.length + ' records in this area');
+    button.title = e.members.length + (e.colocated?' records at the same mapped location':' local records') + ' · click to explore';
+    button.dataset.clusterSize=e.members.length;button.dataset.colocated=String(e.colocated);
     el.appendChild(button);
     if(window.OAAtlas)window.OAAtlas.bindMarker(button);
     button.addEventListener('click', function(ev) {
@@ -1985,7 +1986,7 @@
       open:openStory,
       cluster:function(){ if(globe)globe.controls().autoRotate=false; $('story').hidden=true;document.body.classList.remove('story-open');state.event='';state.person='';writeHash();if(window.OAIcons)window.OAIcons.setActive(null);$('filters').classList.remove('open');document.body.classList.remove('filters-open');$('toggle-filters').setAttribute('aria-expanded','false');showTopics(false); },
 
-      place:function(name){ var f=placeFeatures && placeFeatures.countries.find(function(x){return x.properties.name===name;}); if(f)openPlace(f); },
+      place:function(name,kind){ var f=placeFeatures && (kind==='state'?placeFeatures.states:placeFeatures.countries).find(function(x){return x.properties.name===name;}); if(f)openPlace(f); },
       mode:function(mode,tools){if(globe){if(mode==='globe'){if(tools){labelsVisible=tools.querySelector('[data-map-action=labels]').getAttribute('aria-pressed')==='true';bordersVisible=tools.querySelector('[data-map-action=borders]').getAttribute('aria-pressed')==='true';updateAtlasLabels();globe.polygonStrokeColor(globe.polygonStrokeColor());}globe.resumeAnimation && globe.resumeAnimation(); globe.width(innerWidth).height(innerHeight);}else {globe.pauseAnimation && globe.pauseAnimation();}}},
       layers:function(options,historical){
         if(!globe)return;var P=window.OAPrefs||{};
@@ -2022,7 +2023,11 @@
         globe = null; console.warn('Globe unavailable:', err);
         if(window.OAAtlas) window.OAAtlas.fail('WebGL could not initialize. You can still use the 2D map or records list.');
         else $('globe').innerHTML = '<p class="noscript">The globe is unavailable. <a href="library.html">Open the research library</a>.</p>';
-        if(window.topojson && window.OAAtlas)fetch('assets/vendor/countries-110m.json').then(function(r){return r.json();}).then(function(data){var f=topojson.feature(data,data.objects.countries).features;window.OAAtlas.features(f,window.OAAtlas.geographicLabels(f));}).catch(function(){});
+        if(window.topojson && window.OAAtlas)Promise.all([getJson('assets/vendor/countries-110m.json'),getJson('assets/vendor/us-states-10m.json').catch(function(){return null;})]).then(function(res){
+          var f=topojson.feature(res[0],res[0].objects.countries).features,st=res[1]?topojson.feature(res[1],res[1].objects.states).features:[];
+          f.forEach(function(x){x.properties.kind='country';});st.forEach(function(x){x.properties.kind='state';});
+          placeFeatures={countries:f,states:st};assignPlaces();window.OAAtlas.features(f,window.OAAtlas.geographicLabels(f.concat(st)),st);
+        }).catch(function(){});
       }
     }
     fitSectionToEvent();

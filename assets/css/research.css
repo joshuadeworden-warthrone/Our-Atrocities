@@ -222,3 +222,21 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .library-immersive .table-view .record-actions{margin-top:0}
 @media(max-width:1050px){.library-immersive .result-list:not(.table-view){grid-template-columns:repeat(2,minmax(0,1fr))}.library-immersive .table-view .record-card{grid-template-columns:135px minmax(0,1fr) minmax(0,1fr)}.library-immersive .table-view .record-media{grid-row:span 2}.library-immersive .table-view .record-actions{grid-column:2/-1;flex-direction:row;flex-wrap:wrap}}
 @media(max-width:650px){.library-immersive .result-list:not(.table-view){grid-template-columns:1fr}.library-immersive .table-view .record-card{grid-template-columns:104px minmax(0,1fr);gap:9px}.library-immersive .table-view .record-media{grid-row:span 3}.library-immersive .table-view .record-header,.library-immersive .table-view .record-bottom,.library-immersive .table-view .record-actions{grid-column:2}.library-immersive .table-view .record-actions{padding:7px 0}.library-immersive .library-filter-trigger{min-height:44px}.library-filter-head,.library-filter-fields,.library-filter-footer{padding-inline:18px}}
+
+/* Keep the original Theia eye inside the Library input, with room for its glow. */
+.library-immersive .theia-wordmark::before{display:none}
+.library-immersive .theia-input-wrap{position:relative;display:block;width:100%;min-width:0}
+.library-immersive .theia-input-wrap .theia-eye{position:absolute;z-index:1;left:17px;top:50%;width:22px;height:13px;transform:translateY(-50%) rotate(45deg) scale(.82);border-radius:75% 0;background:radial-gradient(circle at 50% 50%,#120d02 0 22%,#f7d77a 24% 40%,#c98b2b 42% 58%,rgba(0,0,0,0) 60%),#f3ead2;box-shadow:0 0 8px rgba(247,215,122,.55);pointer-events:none}
+.library-immersive .theia-input-wrap input{display:block;width:100%;padding-inline-start:49px}
+.library-immersive .theia-input-wrap:focus-within .theia-eye{box-shadow:0 0 13px 2px rgba(247,215,122,.75)}
+/* Compact locale control beside the other library actions, not against the viewport edge. */
+.library-immersive .library-top-tools{display:flex;justify-content:flex-start;align-items:center;gap:10px 12px;overflow:visible}
+.library-immersive .library-top-tools>.library-categories{flex:1 1 100%;min-width:0;overflow-x:auto}
+.library-immersive .library-top-tools>.library-language-control{display:inline-flex;flex:0 0 auto;flex-flow:row nowrap;align-items:center;gap:8px;max-width:100%;margin:0;padding:0}
+.library-language-label{white-space:nowrap;line-height:1.25;color:#b7c3ce;font-size:12px}
+.library-language-field{display:inline-flex;position:relative;min-width:0;max-width:100%;align-items:center}
+.library-immersive .library-language-field select{appearance:none;-webkit-appearance:none;min-height:36px;width:auto;min-width:110px;max-width:100%;padding:7px 29px 7px 10px;font-size:13px;line-height:1.4;cursor:pointer}
+.library-language-chevron{position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:1.5px solid #c9d1de;border-bottom:1.5px solid #c9d1de;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.library-immersive .library-top-tools>.btn{width:auto;flex:0 1 auto;max-width:100%;margin:0;min-height:36px;font-size:12px}
+.library-immersive .record-header .save{font-weight:600}
+@media(max-width:650px){.library-immersive .theia-input-wrap input{padding-inline-start:44px}.library-immersive .theia-input-wrap .theia-eye{left:13px;width:21px;height:12px}.library-immersive .library-top-tools>.library-language-control{flex:0 0 auto}.library-immersive .library-top-tools>.btn{margin:0;min-height:36px}.library-immersive .library-categories{padding-bottom:4px}}

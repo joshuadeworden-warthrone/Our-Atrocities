@@ -14,22 +14,54 @@
     g.forEach(function (p) { var a=p.lat*rad,b=p.lng*rad; x+=Math.cos(a)*Math.cos(b);y+=Math.cos(a)*Math.sin(b);z+=Math.sin(a); });
     return {lat:Math.atan2(z,Math.hypot(x,y))/rad,lng:Math.atan2(y,x)/rad};
   }
+  // Group by the catalogue's country and mapped modern administrative area.
+  // Administrative assignment is only a navigation aid, not an assertion about
+  // the historical jurisdiction or the precision of a record's location.
+  function countryKey(e){
+    return String((e.location||{}).country||'').split(';').map(function(v){return v.trim().toLowerCase();}).filter(Boolean).sort().join(';');
+  }
+  function stateName(e){var l=e.location||{};return String(l.state||l.province||l.region_state||e._state||'').trim();}
+  function coordinateKey(lat,lng){return lat.toFixed(5)+','+norm(lng).toFixed(5);}
+  function regionKey(e){
+    var l=e.location||{},country=countryKey(e),state=stateName(e);
+    if(state)return country+'|'+state.toLowerCase();
+    // Until state geometry is available, avoid merging distinct US coordinates.
+    if(/(^|;)(united states( of america)?|usa|u\.s\.)(;|$)/.test(country))return country+'|unassigned:'+coordinateKey(l.lat,l.lng);
+    return country;
+  }
   function cluster(records, altitude, selected, density) {
-    var factor=density==="detailed"?.48:density==="compact"?1.55:1;
-    var radius = Math.max(.14, Math.min(20, altitude * 6.3*factor)), groups=[], singles=[];
-    records.slice().sort(function(a,b){return a.id.localeCompare(b.id);}).forEach(function (e) {
-      if (e.id === selected) { singles.push(e); return; }
-      var p={lat:e.location.lat,lng:e.location.lng,record:e};
-      if (!Number.isFinite(p.lat)||!Number.isFinite(p.lng)) return;
-      var best=null, d=radius;
-      groups.forEach(function(g){var n=distance(p,g.center);if(n<d){d=n;best=g;}});
-      if(!best){groups.push({center:p,points:[p]});return;}
-      best.points.push(p);best.center=mean(best.points);
+    var factor=density==="detailed"?.55:density==="compact"?1.25:1;
+    // Complete-link diameter, not just distance from a moving centroid: a chain
+    // of neighboring records cannot quietly grow into a regional supercluster.
+    var limit=density==="detailed"?.70:density==="compact"?2:1.35;
+    var radius=Math.max(.035,Math.min(limit,Math.pow(Math.max(.03,altitude),1.25)*factor)),maxMembers=10;
+    var groups=[],singles=[],sites=new Map();
+    records.slice().sort(function(a,b){return a.id.localeCompare(b.id);}).forEach(function(e){
+      if(e.id===selected){singles.push(e);return;}
+      var l=e.location||{};if(!Number.isFinite(l.lat)||!Number.isFinite(l.lng))return;
+      var region=regionKey(e),key=region+'|'+coordinateKey(l.lat,l.lng),site=sites.get(key);
+      if(!site){site={region:region,points:[],center:{lat:l.lat,lng:l.lng}};sites.set(key,site);}
+      site.points.push({lat:l.lat,lng:l.lng,record:e});
+    });
+    // Co-located points are atomic. Splitting them into identical clickable
+    // markers would hide records. A large same-coordinate site stays separate
+    // from all neighboring locations and remains browsable in its inspector.
+    Array.from(sites.values()).sort(function(a,b){return b.points.length-a.points.length||a.points[0].record.id.localeCompare(b.points[0].record.id);}).forEach(function(site){
+      var best=null,bestDistance=Infinity;
+      groups.forEach(function(g){
+        if(g.region!==site.region||g.points.length+site.points.length>maxMembers)return;
+        var d=distance(site.center,g.center);if(d>=bestDistance||d>radius)return;
+        if(!g.points.every(function(p){return site.points.every(function(q){return distance(p,q)<=radius;});}))return;
+        best=g;bestDistance=d;
+      });
+      if(!best){groups.push({region:site.region,center:site.center,points:site.points.slice(),sites:1});return;}
+      best.points=best.points.concat(site.points);best.sites++;best.center=mean(best.points);
     });
     var clusters=[];
     groups.forEach(function(g){
-      if(g.points.length===1) singles.push(g.points[0].record);
-      else clusters.push({id:'cluster:'+g.points.map(function(p){return p.record.id;}).join('|'),location:g.center,members:g.points.map(function(p){return p.record;}),cluster:true});
+      if(g.points.length===1){singles.push(g.points[0].record);return;}
+      var members=g.points.map(function(p){return p.record;}).sort(function(a,b){return a.id.localeCompare(b.id);});
+      clusters.push({id:'cluster:'+members.map(function(e){return e.id;}).join('|'),location:g.center,members:members,cluster:true,colocated:g.sites===1,region:g.region});
     });
     return {singles:singles,clusters:clusters};
   }
@@ -121,7 +153,7 @@
     maptools.innerHTML='<div class="oa-view-switch" role="group" aria-label="View mode"><button data-view="globe" aria-pressed="true">3D</button><button data-view="map" aria-pressed="false">2D</button><button data-view="list" aria-pressed="false">'+lang('List','Lista')+'</button></div><div class="oa-map-control" role="group" aria-label="Map controls"><button data-map-action="plus" aria-label="Zoom in" title="Zoom in">+</button><button data-map-action="minus" aria-label="Zoom out" title="Zoom out">−</button><button data-map-action="home" aria-label="Reset map" title="Reset map">⌂</button><button data-map-action="labels" aria-label="Toggle geographic labels" title="Toggle geographic labels" aria-pressed="true">Aa</button><button data-map-action="borders" aria-label="Toggle present-day borders" title="Toggle present-day borders" aria-pressed="true">▧</button><button data-map-action="markers" aria-label="Switch between symbols and 3D icons" title="Toggle 3D marker icons" aria-pressed="false">◇</button><button data-map-action="rotate" aria-label="Toggle globe rotation" title="Toggle globe rotation" aria-pressed="false">↻</button></div>';
     document.body.appendChild(maptools);
     var layers=document.createElement('details');layers.className='oa-layer-panel';layers.id='oa-layer-panel';
-    layers.innerHTML='<summary aria-label="Atlas layers">Layers</summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><h3>Map appearance</h3><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><input type="checkbox" id="oa-layer-precision" checked> Indicate geographic uncertainty</label><p class="oa-layer-hint">Dashed symbols indicate a location not recorded as exact. No precise radius is inferred.</p><h3>Historical boundaries</h3><p class="oa-layer-hint">Load a dated polygon GeoJSON slice. No file is uploaded. The historical outline is an imported reference, not a verified archive claim. Modern geography remains a separate layer.</p><a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener">CShapes historical mapping source ↗</a><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No historical layer loaded. Present-day boundaries are shown.</p></div>';
+    layers.innerHTML='<summary aria-label="Atlas layers">Layers</summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><h3>Map appearance</h3><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><input type="checkbox" id="oa-layer-precision" checked> Indicate geographic uncertainty</label><p class="oa-layer-hint">Clusters stay local to the mapped country and, where known, state. Large groups occur only at the same mapped coordinates.</p><p class="oa-layer-hint">Dashed symbols indicate a location not recorded as exact. No precise radius is inferred.</p><h3>Historical boundaries</h3><p class="oa-layer-hint">Load a dated polygon GeoJSON slice. No file is uploaded. The historical outline is an imported reference, not a verified archive claim. Modern geography remains a separate layer.</p><a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener">CShapes historical mapping source ↗</a><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No historical layer loaded. Present-day boundaries are shown.</p></div>';
     maptools.appendChild(layers);
     var boundaryLegend=document.createElement('div');boundaryLegend.id='oa-historical-legend';boundaryLegend.className='oa-historical-legend';boundaryLegend.hidden=true;document.body.appendChild(boundaryLegend);
     function refreshLayers(){document.body.classList.toggle('oa-hide-precision',!layerOptions.precision);if(callbacks.layers)callbacks.layers(layerOptions,historicalLayer);if(currentMode==='map')renderFlat();}
@@ -173,7 +205,7 @@
     flat.addEventListener('click',function(ev){
       if(flatMoved&&ev.detail!==0){ev.preventDefault();return;}var c=ev.target.closest('[data-cluster]'),r=ev.target.closest('[data-record]'),p=ev.target.closest('[data-place]');
       if(c&&ui.flatClusterMap[c.dataset.cluster]){var g=ui.flatClusterMap[c.dataset.cluster];openCluster(g.members,c,function(){flatCenter=g.location;flatScale=Math.min(16,flatScale*1.8);renderFlat();});}
-      else if(r)selectRecord(ev);else if(p&&callbacks.place)callbacks.place(p.dataset.place);
+      else if(r)selectRecord(ev);else if(p&&callbacks.place)callbacks.place(p.dataset.place,p.dataset.placeKind);
     });
     flat.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-record],[data-cluster],[data-place]')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
     var svg=$('oa-map-svg');
@@ -241,7 +273,10 @@
   function markerGlyph(e){return ['unproven','disproven'].includes(e.evidence_strength)?'?':glyphs[(e.type||{}).primary]||'◆';}
   function clusterSummary(records){
     var countries=Array.from(new Set(records.flatMap(function(e){return String((e.location||{}).country||'').split(';').map(function(x){return x.trim();}).filter(Boolean);}))).sort();
-    return {title:countries.length===1?countries[0]:countries.length===2?countries.join(' & '):'Regional records',countries:countries,published:records.filter(function(e){return e.status==='published';}).length};
+    var state=records.length?stateName(records[0]):'',local=state&&records.every(function(e){return stateName(e)===state;});
+    var title=local?state:countries.length===1?countries[0]:countries.length===2?countries.join(' & '):'Regional records';
+    var samePoint=records.length>1&&records.every(function(e){return Number.isFinite(e.location&&e.location.lat)&&Number.isFinite(e.location&&e.location.lng)&&coordinateKey(e.location.lat,e.location.lng)===coordinateKey(records[0].location.lat,records[0].location.lng);});
+    return {title:title,countries:countries,area:local?countries.join(' · ')+' · mapped administrative area':countries.length>2?countries.join(' · '):'Local geographic records',colocated:samePoint,published:records.filter(function(e){return e.status==='published';}).length};
   }
   function closeCluster(focus){
     if(!ui.tray||ui.tray.hidden)return;ui.tray.hidden=true;ui.tray.classList.remove('expanded');document.body.classList.remove('cluster-open','cluster-expanded');
@@ -274,7 +309,7 @@
     ui.clusterOpener=opener;ui.clusterRecords=records;ui.clusterZoom=zoom;
     var info=clusterSummary(records);
     $('oa-cluster-title').textContent=info.title;
-    $('oa-cluster-note').textContent=info.countries.length>2?info.countries.join(' · '):'Geographic records';
+    $('oa-cluster-note').textContent=info.area+(info.colocated?' · Same mapped location':'');
     $('oa-cluster-count').textContent=records.length;$('oa-cluster-published').textContent=info.published;
     $('oa-cluster-query').value='';$('oa-cluster-sort').value='chronological';$('oa-cluster-zoom').disabled=!zoom;
     ui.tray.hidden=false;ui.tray.classList.remove('expanded');ui.tray.scrollTop=0;document.body.classList.remove('cluster-expanded');document.body.classList.add('cluster-open');$('oa-cluster-expand').setAttribute('aria-pressed','false');$('oa-cluster-expand').textContent='⛶';$('oa-cluster-expand').setAttribute('aria-label','Expand record explorer');renderClusterRows();$('oa-close-cluster').focus({preventScroll:true});
@@ -309,7 +344,7 @@
     ui.loader.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){ui.loader.hidden=true;showMode(b.dataset.fallback);});});
     ui.loader.hidden=currentMode!=='globe';
   }
-  function setFeatures(features,labels){flatFeatures=features||[];flatLabels=labels||[];if(currentMode==='map')renderFlat();}
+  function setFeatures(features,labels,states){flatFeatures=(features||[]).concat(states||[]);flatLabels=labels||[];if($('oa-flat-world'))$('oa-flat-world').textContent='';if(currentMode==='map')renderFlat();}
   var proj=function(lat,lng){return [(lng+180)/360*1000,(90-lat)/180*500];};
   function pathGeometry(f){
     var g=f.geometry;if(!g)return '';var polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
@@ -360,12 +395,12 @@
     if(!ui.flat)return;
     var world=$('oa-flat-world'),labels=$('oa-flat-labels'),markers=$('oa-flat-markers'),svg=$('oa-map-svg');
     renderFlatViewport();
-    if(!world.childNodes.length && flatFeatures.length)world.innerHTML=flatFeatures.map(function(f,i){return '<path d="'+pathGeometry(f)+'" data-place="'+esc(f.properties.name||'')+'" class="oa-world-path" tabindex="-1"><title>'+esc(f.properties.name||'')+'</title></path>';}).join('');
+    if(!world.childNodes.length && flatFeatures.length)world.innerHTML=flatFeatures.map(function(f,i){return '<path d="'+pathGeometry(f)+'" data-place="'+esc(f.properties.name||'')+'" data-place-kind="'+esc(f.properties.kind||'country')+'" class="oa-world-path" tabindex="-1"><title>'+esc(f.properties.name||'')+'</title></path>';}).join('');
       $('oa-flat-historical').innerHTML=historicalLayer?historicalLayer.paths.map(function(r){return '<path d="'+historicalPath(r)+'" class="oa-historical-path"/>';}).join(''):'';
     var show=ui.tools.querySelector('[data-map-action="labels"]').getAttribute('aria-pressed')==='true';$('oa-flat-world').classList.toggle('oa-hide-borders',ui.tools.querySelector('[data-map-action="borders"]').getAttribute('aria-pressed')!=='true');
-    labels.innerHTML=show?flatLabels.filter(function(l){return l.kind==='country'&&l.area>60/flatScale;}).slice(0,flatScale>2?130:28).map(function(l){var p=proj(l.lat,l.lng);return '<text x="'+p[0]+'" y="'+p[1]+'" class="oa-map-label" font-size="'+(8/Math.sqrt(flatScale))+'">'+esc(l.name)+'</text>';}).join(''):'';
+    labels.innerHTML=show?flatLabels.filter(function(l){return (l.kind==='country'||l.kind==='state'&&flatScale>=3)&&l.area>60/flatScale;}).slice(0,flatScale>2?130:28).map(function(l){var p=proj(l.lat,l.lng);return '<text x="'+p[0]+'" y="'+p[1]+'" class="oa-map-label" font-size="'+(8/Math.sqrt(flatScale))+'">'+esc(l.name)+'</text>';}).join(''):'';
     var c=cluster(currentRecords,2.25/flatScale,ui.selected,layerOptions.density),units=6/flatScale;ui.flatClusterMap={};
-    markers.innerHTML=c.singles.map(function(e){var p=proj(e.location.lat,e.location.lng);return '<g data-record="'+esc(e.id)+'" role="button" tabindex="0" aria-label="'+esc(e.title)+'" transform="translate('+p+')"><circle r="'+(units*1.15)+'" class="oa-flat-pin '+(e.location.precision==='exact'?'':'oa-flat-uncertain')+'"/><text class="oa-flat-glyph" font-size="'+(9/flatScale)+'" dy=".35em">'+esc(markerGlyph(e))+'</text><title>'+esc(e.title)+' · '+esc(window.OAResearch?window.OAResearch.precision(e).label:'Location precision not recorded')+'</title></g>';}).join('')+c.clusters.map(function(g,i){var p=proj(g.location.lat,g.location.lng);ui.flatClusterMap[i]=g;return '<g data-cluster="'+i+'" role="button" tabindex="0" aria-label="'+g.members.length+' records in this area" transform="translate('+p+')"><circle r="'+(units*2.1)+'" class="oa-flat-cluster-halo"/><circle r="'+(units*1.7)+'" class="oa-flat-cluster"/><text font-size="'+(12/flatScale)+'" class="oa-cluster-text" dy=".35em">'+g.members.length+'</text></g>';}).join('');
+    markers.innerHTML=c.singles.map(function(e){var p=proj(e.location.lat,e.location.lng);return '<g data-record="'+esc(e.id)+'" role="button" tabindex="0" aria-label="'+esc(e.title)+'" transform="translate('+p+')"><circle r="'+(units*1.15)+'" class="oa-flat-pin '+(e.location.precision==='exact'?'':'oa-flat-uncertain')+'"/><text class="oa-flat-glyph" font-size="'+(9/flatScale)+'" dy=".35em">'+esc(markerGlyph(e))+'</text><title>'+esc(e.title)+' · '+esc(window.OAResearch?window.OAResearch.precision(e).label:'Location precision not recorded')+'</title></g>';}).join('')+c.clusters.map(function(g,i){var p=proj(g.location.lat,g.location.lng);ui.flatClusterMap[i]=g;return '<g data-cluster="'+i+'" data-cluster-size="'+g.members.length+'" data-colocated="'+g.colocated+'" role="button" tabindex="0" aria-label="'+g.members.length+' records in this area" transform="translate('+p+')"><circle r="'+(units*2.1)+'" class="oa-flat-cluster-halo"/><circle r="'+(units*1.7)+'" class="oa-flat-cluster"/><text font-size="'+(12/flatScale)+'" class="oa-cluster-text" dy=".35em">'+g.members.length+'</text></g>';}).join('');
   }
   function enrichStory(el){
     if(!el||el.hidden)return;

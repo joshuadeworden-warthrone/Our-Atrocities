@@ -21,13 +21,31 @@ for(const name of ['pointerdown','pointerup','mousedown','mouseup','touchstart',
 }
 
 const record=(id,lat,lng)=>({id,location:{lat,lng}});
-const items=[record('a',0,179),record('b',0,-179),record('c',30,20)];
+const items=[record('a',0,179.6),record('b',0,-179.6),record('c',30,20)];
 let result=cluster(items,2,'');
 assert.equal(result.clusters.length,1,'dateline cluster');
 assert.equal(result.clusters[0].members.length,2);
 assert.equal(result.singles.length,1);
 assert.equal(cluster(items,.13,'').singles.length,3,'zoom reveal');
 assert.equal(cluster(items,2,'a').singles.length,3,'selected marker separated');
+// Administrative boundaries are hard constraints even for immediately adjacent points.
+const regional=(id,lat,lng,country,state)=>({id,location:{lat,lng,country},_state:state});
+const boundary=[regional('a',40,-74,'United States','New York'),regional('b',40,-74.01,'United States','New Jersey'),regional('c',40,-74.02,'United States','New York')];
+let bounded=cluster(boundary,4,'','compact');
+assert.equal(bounded.clusters.length,1);assert.equal(bounded.clusters[0].members.length,2);assert.equal(bounded.singles[0].id,'b');
+assert.equal(cluster([regional('a',45,0,'Example A',''),regional('b',45,0.001,'Example B','')],4,'','compact').clusters.length,0,'country boundaries');
+assert.equal(cluster([regional('a',40,-74,'United States',''),regional('b',40,-74.01,'United States','')],4,'','compact').clusters.length,0,'unassigned states conservatively remain separate');
+const chain=Array.from({length:8},(_,i)=>regional('chain'+i,0,i*.8,'Example',''));
+for(const group of cluster(chain,4,'','compact').clusters){let lons=group.members.map(x=>x.location.lng);assert.ok(Math.max(...lons)-Math.min(...lons)<=2,'complete-link diameter limit');}
+const dense=Array.from({length:24},(_,i)=>regional('dense'+i,40,-74+i*.005,'United States','New York'));
+const capped=cluster(dense,4,'','compact');
+assert.equal(capped.singles.length+capped.clusters.reduce((n,g)=>n+g.members.length,0),24);
+assert.ok(capped.clusters.every(g=>g.members.length<=10),'local cluster cap');
+const site=Array.from({length:18},(_,i)=>regional('site'+i,40,-74,'United States','New York'));
+let colocated=cluster(site.concat(regional('neighbor',40,-74.05,'United States','New York')),4,'','compact');
+assert.equal(colocated.clusters.length,1);assert.equal(colocated.clusters[0].members.length,18);assert.ok(colocated.clusters[0].colocated);assert.equal(colocated.singles[0].id,'neighbor');
+assert.equal(clusterSummary(site).title,'New York');
+console.log('Passed state and country borders, distance diameter, record cap and co-located exceptions.');
 assert.equal(geographicLabels([{properties:{name:'Test'},geometry:{type:'Polygon',coordinates:[[[0,0],[2,0],[2,2],[0,2],[0,0]]]}}])[0].lat,1);
 const events=data('events'),goodRaw=data('good'),good=Array.isArray(goodRaw)?goodRaw:goodRaw.events,extra=data('expansion'),all=[...events,...good,...extra];
 assert.equal(new Set(all.map(e=>e.id)).size,all.length,'unique record identifiers');
