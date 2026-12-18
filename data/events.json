@@ -43304,5 +43304,894 @@
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
       }
     ]
+  },
+  {
+    "id": "ancient-astronauts",
+    "title": "Ancient astronauts: did aliens build the pyramids?",
+    "status": "review",
+    "location": {
+      "name": "Giza pyramids, Egypt",
+      "country": "Egypt",
+      "lat": 29.9792,
+      "lng": 31.1342,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1968",
+      "end": "",
+      "display": "1968 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: archaeologists and institutions, said to hide evidence that aliens built ancient monuments; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The ancient-astronaut theory holds that extraterrestrial visitors helped ancient peoples build monuments such as the pyramids. Erich von Däniken's 1968 best-seller 'Chariots of the Gods' popularized it, and television series such as 'Ancient Aliens' still repeat it [s1]. Archaeology has found the workers' towns, bakeries and supply systems that show how people built Giza [s1].",
+      "who_was_affected": "No direct victims. The theory credits outsiders with work that excavations attribute to the ancient peoples themselves [s1].",
+      "what_the_records_show": "Excavated settlements and building evidence at sites such as Giza, Göbekli Tepe and Troy document human construction [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The ancient-astronaut theory claims aliens helped build ancient wonders; excavations show the human workforces, tools and supply systems behind them, and no alien evidence has been found.",
+      "background": "Ancient monuments such as the Giza pyramids took huge planning and labour, and their scale has long impressed visitors [s1].",
+      "origins": "Von Däniken's 'Chariots of the Gods' (1968) proposed that aliens helped build monuments such as the pyramids; he later said his book contained 238 question marks and that he had 'asked' rather than claimed [s1]. He died in January 2026 [s1].",
+      "documented_facts": [
+        {
+          "text": "At Giza, archaeologists have found planned worker settlements, bakeries and food-supply systems.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Göbekli Tepe's great pillars were raised by hunter-gatherers without writing.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Troy's successive settlement layers show gradual human rebuilding.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The size and precision of ancient monuments.",
+          "reliability": "Impressive, but excavations show the human labour and organization behind them [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Von Däniken's questions about how ancient people could have done it.",
+          "reliability": "Questions are not evidence; the author himself described his book as asking, not claiming [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Worker towns, bakeries and supply systems at Giza document a human workforce [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Skilled ancient societies organized labour and food over long periods; archaeology traces this step by step [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Exact building techniques at some ancient sites are still debated by archaeologists; these are questions about how people built them, not whether people did."
+      ],
+      "assessment": "Unproven. No artefact, record or remains of extraterrestrial visitors has been found, and excavations document the human builders of the monuments cited [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Aliens helped build the pyramids.",
+        "believers_say": "Ancient people lacked the technology.",
+        "evidence": "Excavated worker settlements, bakeries and supply systems at Giza show a human workforce [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Von Däniken claimed proof of alien visits.",
+        "believers_say": "His book proved it.",
+        "evidence": "He said his book posed 238 questions and only 'asked' [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1968",
+        "event": "'Chariots of the Gods' is published.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2026-01",
+        "event": "Erich von Däniken dies.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might people find it easier to credit aliens than ancient workers?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Blum, S., \"Why do some people still believe that aliens shaped ancient civilizations?\" (2026, from The Conversation)",
+        "publisher": "Live Science",
+        "url": "https://www.livescience.com/archaeology/why-do-some-people-still-believe-that-aliens-shaped-ancient-civilizations",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "atlantis-lost-civilizations",
+      "uap-disclosure"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "atlantis-lost-civilizations",
+    "title": "Atlantis and lost civilizations: Plato's story and the search for it",
+    "status": "review",
+    "location": {
+      "name": "Atlantic Ocean beyond the Strait of Gibraltar (where Plato placed Atlantis)",
+      "country": "International waters",
+      "lat": 36.0,
+      "lng": -7.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "-360",
+      "end": "",
+      "display": "Plato's account c. 360 BCE; searches to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: archaeologists and historians, said to ignore or hide a lost advanced civilization; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Atlantis appears in two dialogues by the Greek philosopher Plato, 'Timaeus' and 'Critias,' written around 360 BCE [s1]. He described a powerful island civilization near what is now the Strait of Gibraltar that sank about 9,000 years before his time [s1]. 'Few, if any, scientists think Atlantis existed'; many classicists read it as Plato's illustration of his ideas about ideal societies and moral decline [s1].",
+      "who_was_affected": "No victims; the theory is a claim about lost history.",
+      "what_the_records_show": "Plato's dialogues are the only ancient source for Atlantis [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Atlantis is a sunken civilization in Plato's philosophical dialogues; no archaeological trace of it has been found, and most scholars treat it as a teaching story.",
+      "background": "Plato said the story had been passed down by poets and priests, and described concentric islands in the Atlantic [s1].",
+      "origins": "The account comes only from Plato [s1]. Later searchers have proposed many real places; oceanographer Robert Ballard notes the eruption of Santorini about 3,600 years ago coincided with the collapse of Minoan civilization, but he does not think Santorini was Atlantis because the timing does not match Plato's date [s1].",
+      "documented_facts": [
+        {
+          "text": "Plato's 'Timaeus' and 'Critias' are the earliest and only ancient accounts of Atlantis.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Classicist James Romm argues Plato used the story to express his philosophical ideas.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Plato's detailed description.",
+          "reliability": "A single literary source, written by a philosopher who used invented stories to make arguments; it is not corroborated [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Real ancient disasters such as the Santorini eruption.",
+          "reliability": "Real, but they do not match Plato's time or place [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "No archaeological remains of Plato's Atlantis have been found, and few if any scientists think it existed [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A moral tale by Plato about pride and decline, perhaps colored by memories of real floods and eruptions [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Whether real disasters, such as the Santorini eruption, shaped the story Plato told is still discussed [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Unproven. The only source is Plato's dialogues, scholars read it largely as philosophy, and no physical evidence of the civilization has been found [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Atlantis was a real civilization that sank.",
+        "believers_say": "Plato recorded true history passed down by priests.",
+        "evidence": "Plato is the only source, and no remains have been found; few if any scientists think it existed [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Plato wrote about Atlantis.",
+        "believers_say": "The story is ancient.",
+        "evidence": "True: in 'Timaeus' and 'Critias,' around 360 BCE [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "c. 1600 BCE",
+        "event": "Santorini erupts; the Minoan civilization later collapses (about 3,600 years ago).",
+        "source_id": "s1"
+      },
+      {
+        "date": "c. 360 BCE",
+        "event": "Plato writes 'Timaeus' and 'Critias.'",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might a philosopher invent a story, and how can we tell myth from history?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Drye, W., \"Atlantis\" (2017, updated 2025)",
+        "publisher": "National Geographic",
+        "url": "https://www.nationalgeographic.com/history/article/atlantis",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "ancient-astronauts",
+      "tartaria-mud-flood"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "tartaria-mud-flood",
+    "title": "Tartaria and the 'mud flood': an empire that never was",
+    "status": "review",
+    "location": {
+      "name": "Central Asia and Siberia (the region old European maps labeled 'Tartary')",
+      "country": "Russia; Mongolia; Central Asia",
+      "lat": 50.0,
+      "lng": 80.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2010s",
+      "end": "",
+      "display": "Online theory, 2010s to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: historians and elites, said to have erased a global empire and its buildings from history; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Tartaria theory claims that a vast, advanced empire once spanned the world, built landmarks such as the U.S. Capitol and Notre-Dame, and was wiped out by 'mud floods,' with its history erased [s1][s2]. 'Tartary' was a real name Europeans and Russians used for a large region of Asia, not an empire with global reach [s1]. A fact-check found 'no historical or scientific evidence' for the theory [s2].",
+      "who_was_affected": "No victims; scholars are concerned by the claim that an elite civilization was systematically erased [s1].",
+      "what_the_records_show": "Historical maps and building records explain the features cited [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Tartaria is an online theory of a lost global empire buried by 'mud floods'; it misreads old maps that used 'Tartary' for a region of Asia and ordinary features like basement windows.",
+      "background": "Western Europeans and Russians used 'Tartary' for a large region of Asia; the word 'tartar' meant 'barbarian,' and Martino Martini's mid-1600s book helped spread the vague label [s1].",
+      "origins": "The theory is 'relatively new'; interest has grown over the last decade, mainly on social media [s1]. Believers claim landmarks such as the U.S. Capitol, Notre-Dame, the Taj Mahal and the Tower of Jewels at San Francisco's 1915 fair as Tartarian [s1].",
+      "documented_facts": [
+        {
+          "text": "'Tartary' was a European and Russian name for a large region of Asia, and today the related term mainly refers to the Crimean Tatars.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Ground-level windows are often used to light basements, and road levels have been built up over time, covering lower parts of buildings.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Old maps labelled 'Tartaria.'",
+          "reliability": "Misread: they name a region, not a global empire [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "evidence": "Windows 'going into the ground' as signs of a mud flood.",
+          "reliability": "Explained by basements and built-up road levels [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The buildings claimed as Tartarian have documented, separate histories; the fact-check found no historical or scientific evidence for the empire or a global mud flood [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Sharing misinformation online helps believers bond and feel they belong, communication scholars find [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Why the theory has spread so widely since the 2010s is a subject for communication research; the sources reviewed here point to belonging and online community [s1]."
+      ],
+      "assessment": "Unproven. No historical record or geological layer supports a lost global empire or a worldwide mud flood, and its main exhibits have ordinary explanations [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "A global Tartarian empire built the world's great buildings.",
+        "believers_say": "Its architecture was taken over and its history erased.",
+        "evidence": "'Tartary' was a European label for part of Asia; the fact-check found no evidence of such an empire [s1][s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "A worldwide 'mud flood' buried cities in the 1800s.",
+        "believers_say": "Ground floors were buried, so windows sit below street level.",
+        "evidence": "Basement windows and raised road levels explain the photos; no geological evidence shows a global mud flood [s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "mid-1600s",
+        "event": "Martino Martini's book spreads the label 'Tartary.'",
+        "source_id": "s1"
+      },
+      {
+        "date": "2023-05-11",
+        "event": "Lead Stories finds no evidence for Tartaria or a mud flood.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2025-05-30",
+        "event": "Discover reviews the theory's spread online.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "What would a real lost empire leave behind for archaeologists to find?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Lucchesi, E. L. B., \"What Is the Lost Empire of Tartaria?\" (updated May 30, 2025)",
+        "publisher": "Discover Magazine",
+        "url": "https://www.discovermagazine.com/what-is-the-lost-empire-of-tartaria-45702",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Payne, E., \"Fact Check: NO Evidence Of Old 'Tartarian Empire' Or Of 'Mud Flood' Resetting Society\" (May 11, 2023)",
+        "publisher": "Lead Stories",
+        "url": "https://leadstories.com/hoax-alert/2023/05/fact-check-no-evidence-of-old-tartarian-empire-or-of-mud-flood-resetting-society.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "atlantis-lost-civilizations",
+      "flat-earth"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "mandela-effect",
+    "title": "The Mandela Effect: shared false memories, not parallel worlds",
+    "status": "review",
+    "location": {
+      "name": "University of Chicago, Illinois (where the Visual Mandela Effect was studied)",
+      "country": "United States",
+      "lat": 41.7886,
+      "lng": -87.5987,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2009",
+      "end": "",
+      "display": "2009 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "No one is accused; some believers explain shared false memories as evidence of parallel realities, which is not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Mandela Effect is the name for shared false memories, coined in 2009 by paranormal researcher Fiona Broome after finding that many people 'remembered' Nelson Mandela dying in prison in the 1980s; he died in 2013 [s2]. A 2022 University of Chicago study found 'consistent, confident, and widespread false memories' of famous images, such as a monocle on the Monopoly man, who never wore one [s1].",
+      "who_was_affected": "No victims; researchers warn that repeated misinformation, including AI images, could create false memories [s2].",
+      "what_the_records_show": "Psychology experiments document the effect and test its causes [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Mandela Effect is a real, measurable pattern of shared false memories; claims that it proves history was changed or that we slip between parallel worlds are not supported.",
+      "background": "Memory recall is reconstruction, not playback: people fill gaps with expectations and imagination, and forget a memory's source faster than its content [s2].",
+      "origins": "Fiona Broome coined the term in 2009 [s2]. Wilma Bainbridge and Deepasri Prasad's 2022 study in 'Psychological Science' named a 'Visual Mandela Effect' [s1].",
+      "documented_facts": [
+        {
+          "text": "People widely and confidently misremember the same details: a monocle on the Monopoly mascot, a black tail tip on Pikachu, a cornucopia in the Fruit of the Loom logo.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Bainbridge and Prasad found such memories can form even against what stereotypes would predict.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Many people sharing the same 'wrong' memory.",
+          "reliability": "Real and measured [s1]. Shared errors show how memory works, not that the past changed.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Mandela died in 2013 of a lung infection, not in prison in the 1980s [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The researchers found people tend to remember and forget the same things, a pattern in human memory [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Imagination and memory use the same brain area, the hippocampus; repeated imagining can feel like experience [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Source confusion: we forget where we saw something faster than what we saw [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Researchers have not pinpointed a single cause of the Visual Mandela Effect [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Unproven for the parallel-universe explanation. The effect itself is well documented as shared false memory [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Many people share the same false memories.",
+        "believers_say": "Too many people remember it for it to be wrong.",
+        "evidence": "True: the 2022 study found consistent, confident false memories of famous images [s1].",
+        "label": "well-documented",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Shared false memories prove we moved between parallel universes or history was changed.",
+        "believers_say": "Reality shifted.",
+        "evidence": "The records did not change, and psychology explains how shared errors form [s1][s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2009",
+        "event": "Fiona Broome coins the term.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2013",
+        "event": "Nelson Mandela dies.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2022-07-15",
+        "event": "UChicago researchers report the Visual Mandela Effect.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2025-07-30",
+        "event": "Researchers warn AI images may deepen false memories.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "How could you check a memory you are sure of?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Steimer, S., \"Can you pick out the correct version of these famous pop culture icons?\" (July 15, 2022)",
+        "publisher": "University of Chicago News",
+        "url": "https://news.uchicago.edu/story/visual-mandela-effect-false-memories-psychology-neuroscience-pikachu-mr-monopoly-waldo",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Wells, S., \"The Mandela effect tricks our brains with false memories. Is AI making it worse?\" (July 30, 2025)",
+        "publisher": "National Geographic",
+        "url": "https://www.nationalgeographic.com/culture/article/what-is-mandela-effect-ai",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "simulation-hypothesis"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "simulation-hypothesis",
+    "title": "The simulation hypothesis: a philosophical argument, not a cover-up",
+    "status": "published",
+    "location": {
+      "name": "University of Oxford, England (where Bostrom published the argument)",
+      "country": "United Kingdom",
+      "lat": 51.7548,
+      "lng": -1.2544,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2003",
+      "end": "",
+      "display": "2003 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "No one is accused; this is a philosophical hypothesis that reality is a computer simulation"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In 2003 Oxford philosopher Nick Bostrom argued that at least one of three things is true: civilizations almost always die out before they can run detailed simulations of their ancestors, or they almost never choose to, or we are almost certainly living in a simulation [s1]. Bostrom did not claim we are simulated [s1]. It is a philosophical argument, often confused online with conspiracy claims, and scientists say it is arguably not testable [s2].",
+      "who_was_affected": "No victims.",
+      "what_the_records_show": "The original paper and later analyses are public [s1][s2][s3].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The simulation hypothesis is a 2003 philosophical argument that we might live in a computer simulation; it has no direct evidence for or against it and may not be testable.",
+      "background": "Bostrom's paper first circulated in 2001 and appeared in 'Philosophical Quarterly' in 2003 [s1]. He suggested spreading belief 'roughly evenly' across his three options [s1].",
+      "origins": "The idea became popular in tech culture; Elon Musk said in 2016 that 'The odds that we are in base reality is one in billions' [s2]. Astronomer David Kipping's Bayesian analysis instead found the odds 'pretty much even,' tilting slightly toward base reality [s2].",
+      "documented_facts": [
+        {
+          "text": "Bostrom's argument is a trilemma, not a claim that we are simulated.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "A 2022 preprint concluded that 'No direct observations provide evidence in favor or against the simulation hypothesis.'",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Bostrom's probability argument.",
+          "reliability": "A valid philosophical argument whose conclusion is conditional; it does not show which option is true [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Proposed physics signatures, such as discrete spacetime in cosmic rays.",
+          "reliability": "Conjectures only; physicist Zohreh Davoudi notes base reality could produce the same effect [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Kipping argues the hypothesis is too elaborate to be favored over the simpler natural explanation [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Neukart and colleagues argue a simulation of the universe from within cannot be exact, given quantum limits on prediction [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Reality is what it appears to be; Occam's razor favors this simpler view [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Whether any experiment could ever test the hypothesis is itself unresolved [s2][s3].",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "assessment": "Unproven. There is no direct evidence either way, and leading analysts say it may not be testable [s2][s3]. It is a philosophical hypothesis, not a documented conspiracy.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "We are almost certainly living in a computer simulation.",
+        "believers_say": "Technology will make simulated worlds common, so we are probably in one.",
+        "evidence": "Bostrom's own argument only says one of three options holds; Kipping's analysis gives roughly even odds, and no observation decides it [s1][s2][s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "claim": "Bostrom proved we live in a simulation.",
+        "believers_say": "An Oxford philosopher proved it.",
+        "evidence": "He did not; he split his belief roughly evenly among three options [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2001",
+        "event": "First version of Bostrom's paper.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2003",
+        "event": "Published in 'Philosophical Quarterly.'",
+        "source_id": "s1"
+      },
+      {
+        "date": "2016",
+        "event": "Elon Musk says the odds of base reality are 'one in billions.'",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Can a claim be meaningful if no experiment could ever test it?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Bostrom, N., \"Are You Living in a Computer Simulation?\" Philosophical Quarterly 53 (211), 2003, pp. 243-255",
+        "publisher": "simulation-argument.com (author's copy)",
+        "url": "https://www.simulation-argument.com/simulation",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Ananthaswamy, A., \"Do We Live in a Simulation? Chances Are about 50-50\"",
+        "publisher": "Scientific American",
+        "url": "https://www.scientificamerican.com/article/do-we-live-in-a-simulation-chances-are-about-50-50/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Neukart, F. et al., \"Do we live in a (quantum) simulation? Constraints, observations, and experiments on the simulation hypothesis\" (preprint)",
+        "publisher": "arXiv",
+        "url": "https://arxiv.org/pdf/2212.04921",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "mandela-effect"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
   }
 ]
