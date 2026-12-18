@@ -510,7 +510,11 @@
               hovered = d || null;
               globe.polygonCapColor(globe.polygonCapColor());
             })
-            .onPolygonClick(function (d) { openPlace(d); })
+            .onPolygonClick(function (d) {
+              // States sit on top of the U.S. outline: a click inside a state opens that state, not the whole country.
+              if (d && d.properties.kind === 'country' && d.properties.name === 'United States of America' && hovered && hovered.properties.kind === 'state') d = hovered;
+              openPlace(d);
+            })
             .polygonsTransitionDuration(0);
         }).catch(function () { /* borders are optional */ });
     }
@@ -1259,7 +1263,7 @@
 
   /* ---------- Topic cards (Covert & theories) ---------- */
   var TOPIC_GROUPS = [
-    ['Corporate Cover-ups', function (e) { return !isTheory(e) && /tobacco/i.test(e.id); }],
+    ['Corporate Cover-ups', function (e) { return !isTheory(e) && (e.corporate || /tobacco/i.test(e.id)); }],
     ['Political Cover-ups', function (e) { return !isTheory(e) && /watergate|nayirah|iran-contra|iraq-wmd/i.test(e.id); }],
     ['Documented Secret Programs', function (e) { return !isTheory(e) && e.type.primary === 'covert-program'; }],
     ['Human Experimentation', function (e) { return !isTheory(e) && e.type.primary === 'human-experimentation'; }],
@@ -1465,6 +1469,9 @@
       h += '</dl>';
       if (info.summary) h += '<p>' + esc(info.summary) + '</p>';
     }
+    if (isState && countryHistory['United States']) {
+      h += '<p class="place-links"><button type="button" id="place-us-history">U.S. general history</button> <a href="history/united-states.html">Full U.S. history page</a></p>';
+    }
     var hist = !isState && countryHistory[name];
     if (hist && hist.turning_points && hist.turning_points.length) {
       var hs = {}; (hist.sources || []).forEach(function (s, i) { hs[s.id] = { n: i + 1, s: s }; });
@@ -1499,6 +1506,8 @@
       if (isState) state.usstate = name; else state.country = name;
       syncControls(); update();
     });
+    var ush = $('place-us-history');
+    if (ush) ush.addEventListener('click', function () { window.OurAtrocities.openPlace('United States'); });
     var pp = $('place-party');
     if (pp) pp.addEventListener('click', function () { state.party = name; syncControls(); update(); });
     if (globe) { globe.controls().autoRotate = false; }

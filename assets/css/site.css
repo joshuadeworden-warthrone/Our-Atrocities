@@ -645,3 +645,4 @@ body.story-open .legend, body.story-open .timeline { display: none; }
 .place-history .ph-year { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .place-history p { margin: 2px 0 6px; font-size: 15px; }
 .place-history button { font-size: 13px; padding: 3px 10px; }
+.place-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; }

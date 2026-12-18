@@ -45,6 +45,24 @@
         "credit": "Harry S. Truman Library, public domain",
         "link": "https://trumanlibrary.gov/photograph-records/2023-142"
       }
+    ],
+    "bp-deepwater-horizon": [
+      {
+        "src": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/100421-G-XXXXL-_003_-_Deepwater_Horizon_fire.jpg",
+        "alt": "Fireboats spray water on the burning Deepwater Horizon oil rig at sea, with heavy black smoke",
+        "caption": "Fireboat crews battle the burning remains of the Deepwater Horizon rig, April 21, 2010, as the Coast Guard searched for the missing crew.",
+        "credit": "U.S. Coast Guard, public domain (via USGS)",
+        "link": "https://www.usgs.gov/media/images/battling-blaze-deepwater-horizon-oilrig"
+      }
+    ],
+    "holocaust": [
+      {
+        "src": "https://www.trumanlibrary.gov/sites/default/files/styles/tiff_conversion/public/photographs/72/72-3225.tif.jpg?itok=p_wqgdVn",
+        "alt": "Emaciated former prisoners lying in wooden bunks in a barrack at Buchenwald",
+        "caption": "Russian, Polish and Dutch slave laborers in a barrack at Buchenwald at its liberation, April 1945. U.S. Army Signal Corps photograph.",
+        "credit": "Harry S. Truman Library & Museum, public domain",
+        "link": "https://www.trumanlibrary.gov/photograph-records/72-3225"
+      }
     ]
   }
 }

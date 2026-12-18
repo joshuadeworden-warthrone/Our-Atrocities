@@ -207,6 +207,22 @@
     "incas": "spanish conquest inca",
     "inca": "spanish conquest inca",
     "pizarro": "spanish conquest inca",
-    "atahualpa": "spanish conquest inca"
+    "atahualpa": "spanish conquest inca",
+    "dieselgate": "volkswagen dieselgate emissions",
+    "vw": "volkswagen dieselgate",
+    "deepwater horizon": "bp deepwater horizon",
+    "bp oil spill": "bp deepwater horizon",
+    "gulf oil spill": "bp deepwater horizon",
+    "737 max": "boeing 737 max",
+    "boeing": "boeing 737 max",
+    "teflon": "dupont pfoa",
+    "c8": "dupont pfoa",
+    "pfas": "dupont pfoa",
+    "dark waters": "dupont pfoa",
+    "oxycontin": "purdue pharma oxycontin",
+    "opioids": "purdue pharma oxycontin opioid",
+    "sacklers": "purdue pharma oxycontin",
+    "gm recall": "gm ignition switch",
+    "corporate cover ups": "corporate cover up tobacco volkswagen bp boeing dupont purdue gm"
   }
 }

@@ -15802,7 +15802,8 @@
       "bucket": "response",
       "text": "In 2006 a US federal court (United States v. Philip Morris) found that the major tobacco companies had deceived the public about the dangers of smoking."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "corporate": true
   },
   {
     "id": "nayirah-testimony",
@@ -35651,5 +35652,469 @@
       "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
       "Needs primary accounts (e.g. Xerez, Guaman Poma) and a Tier 2 history (Hemming, The Conquest of the Incas); add the mita forced labor at Potosí with its own source."
     ]
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (corporate cover-ups batch from Joshua's list)"
+      }
+    ],
+    "id": "volkswagen-dieselgate",
+    "title": "Volkswagen 'Dieselgate': emissions cheating and the cover-up",
+    "location": {
+      "name": "Wolfsburg (Volkswagen headquarters)",
+      "country": "Germany",
+      "lat": 52.43,
+      "lng": 10.79,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2009",
+      "end": "2017-01-11",
+      "display": "Model years 2009 to 2016; guilty plea January 2017"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Volkswagen AG (six executives and employees indicted)"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 590000,
+        "high": 590000,
+        "note": "U.S. vehicles with the defeat device"
+      },
+      "notes": "Joshua's list cites about 11 million vehicles worldwide and over $39 billion in total costs; those figures need their own source."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Volkswagen sold about 590,000 diesel vehicles in the United States, model years 2009 to 2016, fitted with a defeat device: software that detected emissions tests and switched the cars into a cleaner mode. On the road, nitrogen oxide (NOx) emissions could reach up to 40 times U.S. standards. After a 2014 study exposed the gap, employees pursued a strategy to 'disclose as little as possible' and for more than 18 months gave regulators data meant to make it appear that innocent technical problems were to blame. [s1]",
+      "who_was_affected": "People exposed to the extra air pollution, and car buyers misled about their vehicles.",
+      "what_the_records_show": "On January 11, 2017 Volkswagen AG agreed to plead guilty to three felony counts and pay a $2.8 billion criminal fine plus $1.5 billion in civil settlements, with an independent monitor. Six executives and employees were indicted; charges are accusations and they are presumed innocent unless convicted. [s1]",
+      "what_is_disputed": [],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Volkswagen AG Agrees to Plead Guilty and Pay $4.3 Billion in Criminal and Civil Penalties (January 11, 2017)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/opa/pr/volkswagen-ag-agrees-plead-guilty-and-pay-43-billion-criminal-and-civil-penalties-six",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "response",
+      "text": "The U.S. Justice Department and EPA prosecuted Volkswagen; it pleaded guilty in U.S. federal court.",
+      "source_ids": [
+        "s1"
+      ]
+    },
+    "review_notes": [
+      "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
+      "Add the worldwide figure (about 11 million vehicles) and total costs with a source."
+    ],
+    "corporate": true
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (corporate cover-ups batch from Joshua's list)"
+      }
+    ],
+    "id": "bp-deepwater-horizon",
+    "title": "BP Deepwater Horizon: 11 deaths, the spill and the lie about its size",
+    "location": {
+      "name": "Macondo well, Gulf of Mexico",
+      "country": "United States",
+      "lat": 28.736,
+      "lng": -88.387,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2010-04-20",
+      "end": "2013-01-29",
+      "display": "April 20, 2010 (blowout); guilty plea sentenced January 2013"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "BP Exploration and Production Inc."
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 11,
+        "high": 11,
+        "note": "Workers killed in the explosion"
+      },
+      "affected": null,
+      "notes": "Total spill volume (often given as about 4.9 million barrels) needs its own source."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On April 20, 2010 the Deepwater Horizon rig exploded at BP's Macondo well in the Gulf of Mexico, killing 11 men and starting a massive oil spill. BP publicly estimated the flow at 5,000 barrels a day; the government's Flow Rate Technical Group concluded more than 60,000 barrels a day were leaking. BP pleaded guilty to obstructing Congress over what it told lawmakers about the flow. [s1]",
+      "who_was_affected": "The 11 workers killed, their families, Gulf Coast communities, fisheries and wildlife.",
+      "what_the_records_show": "BP pleaded guilty to 14 counts, including 11 felony manslaughter counts and one felony count of obstruction of Congress, and admitted its well site leaders negligently caused the 11 deaths and the spill. It paid $4 billion in criminal fines and penalties, described as the largest criminal resolution in U.S. history at the time. [s1]",
+      "what_is_disputed": [],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "BP Exploration and Production Inc. Pleads Guilty, Is Sentenced to Pay Record $4 Billion for Crimes Surrounding Deepwater Horizon (January 29, 2013)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/opa/pr/bp-exploration-and-production-inc-pleads-guilty-sentencedto-pay-record-4-billion-crimes",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "response",
+      "text": "The U.S. Justice Department prosecuted BP; the spill happened in U.S. waters.",
+      "source_ids": [
+        "s1"
+      ]
+    },
+    "review_notes": [
+      "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
+      "Add the total spill volume and the civil Clean Water Act settlement with sources."
+    ],
+    "corporate": true
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (corporate cover-ups batch from Joshua's list)"
+      }
+    ],
+    "id": "boeing-737-max",
+    "title": "Boeing 737 MAX: hidden flight-control changes and two crashes",
+    "location": {
+      "name": "Renton, Washington (737 MAX assembly)",
+      "country": "United States",
+      "lat": 47.49,
+      "lng": -122.21,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2016-11",
+      "end": "2021-01-07",
+      "display": "November 2016 to January 2021"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "The Boeing Company (737 MAX Flight Technical Pilots)"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 346,
+        "high": 346,
+        "note": "Lion Air 610 (189) and Ethiopian Airlines 302 (157)"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In November 2016 two Boeing 737 MAX Flight Technical Pilots learned of an important change to MCAS, an automated flight-control system, but did not share it with the FAA group that sets pilot training. As a result MCAS information was left out of the July 2017 FAA report, airline manuals and pilot training. Lion Air Flight 610 crashed into the Java Sea on October 29, 2018, and Ethiopian Airlines Flight 302 crashed near Ejere, Ethiopia on March 10, 2019. [s1]",
+      "who_was_affected": "The 346 people killed: 189 on Lion Air 610 and 157 on Ethiopian Airlines 302, and their families.",
+      "what_the_records_show": "On January 7, 2021 Boeing was charged with conspiracy to defraud the United States through 'misleading statements, half-truths, and omissions' to the FAA, and entered a deferred prosecution agreement paying over $2.5 billion: a $243.6 million criminal penalty, $1.77 billion to airline customers and a $500 million fund for crash victims' beneficiaries. [s1]",
+      "what_is_disputed": [],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Boeing Charged with 737 Max Fraud Conspiracy and Agrees to Pay over $2.5 Billion (January 7, 2021)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/archives/opa/pr/boeing-charged-737-max-fraud-conspiracy-and-agrees-pay-over-25-billion",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "response",
+      "text": "The U.S. Justice Department charged Boeing with defrauding the FAA.",
+      "source_ids": [
+        "s1"
+      ]
+    },
+    "review_notes": [
+      "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
+      "Later events (2024 breach finding, 2025 non-prosecution agreement) need checking and sourcing."
+    ],
+    "corporate": true
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (corporate cover-ups batch from Joshua's list)"
+      }
+    ],
+    "id": "dupont-pfoa",
+    "title": "DuPont and PFOA (C8): hidden health risks",
+    "location": {
+      "name": "Washington Works plant, Parkersburg, West Virginia",
+      "country": "United States",
+      "lat": 39.27,
+      "lng": -81.67,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1981",
+      "end": "2005-12-14",
+      "display": "1981 to 2004; EPA settlement December 2005"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "E.I. du Pont de Nemours and Company"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "The Parkersburg water contamination, the C8 Science Panel's findings and the later class-action settlements (the story told in the film Dark Waters) need their own sources."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "DuPont used PFOA (also called C8) to make Teflon and other products. The EPA charged that from as early as 1981 to as recently as 2004 DuPont failed to report information it had about PFOA's 'substantial risk of injury to human health or the environment,' including human health information, environmental contamination and animal toxicity studies. [s1]",
+      "who_was_affected": "Workers and people living near DuPont's plants whose water was contaminated, as later court cases showed.",
+      "what_the_records_show": "On December 14, 2005 DuPont agreed to pay $10.25 million, then the largest civil administrative penalty EPA had ever obtained under any federal environmental statute, plus $6.25 million for environmental projects, for violations of the Toxic Substances Control Act and the Resource Conservation and Recovery Act. [s1]",
+      "what_is_disputed": [],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "EPA Settles PFOA Case Against DuPont for Largest Environmental Administrative Penalty in Agency History (December 14, 2005)",
+        "publisher": "U.S. Environmental Protection Agency",
+        "url": "https://19january2021snapshot.epa.gov/enforcement/reference-news-release-epa-settles-pfoa-case-against-dupont-largest-environmental_.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "response",
+      "text": "The U.S. EPA brought the case against DuPont.",
+      "source_ids": [
+        "s1"
+      ]
+    },
+    "review_notes": [
+      "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
+      "Add the C8 Science Panel's probable links and the 2017 Ohio Valley settlement with sources."
+    ],
+    "corporate": true
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (corporate cover-ups batch from Joshua's list)"
+      }
+    ],
+    "id": "purdue-pharma-oxycontin",
+    "title": "Purdue Pharma and OxyContin",
+    "location": {
+      "name": "Stamford, Connecticut (Purdue headquarters)",
+      "country": "United States",
+      "lat": 41.05,
+      "lng": -73.54,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2007",
+      "end": "2020-10-21",
+      "display": "Guilty pleas 2007 and 2020"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Purdue Pharma L.P."
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Purdue's role in opioid deaths is not a court finding here; national overdose data needs its own source. Purdue's earlier 2007 guilty plea for misbranding also needs a source."
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Purdue Pharma, maker of the opioid OxyContin, agreed in October 2020 to plead guilty to a conspiracy to defraud the United States, including misleading the Drug Enforcement Administration about its controls against diversion, and to two conspiracies to violate the Anti-Kickback Statute by paying doctors and an electronic health records company to boost OxyContin prescriptions. [s1]",
+      "who_was_affected": "Patients and communities hit by the U.S. opioid epidemic.",
+      "what_the_records_show": "The October 21, 2020 resolution totaled more than $8 billion: a $3.544 billion criminal fine, $2 billion in criminal forfeiture and a $2.8 billion civil settlement. Members of the Sackler family agreed to pay $225 million to resolve civil False Claims Act liability, with no finding of liability and no criminal release. [s1]",
+      "what_is_disputed": [],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Justice Department Announces Global Resolution of Criminal and Civil Investigations with Opioid Manufacturer Purdue Pharma (October 21, 2020)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/opa/pr/justice-department-announces-global-resolution-criminal-and-civil-investigations-opioid",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "response",
+      "text": "The U.S. Justice Department prosecuted Purdue.",
+      "source_ids": [
+        "s1"
+      ]
+    },
+    "review_notes": [
+      "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
+      "Add the 2007 plea and the bankruptcy settlement history with sources."
+    ],
+    "corporate": true
+  },
+  {
+    "status": "review",
+    "related": [],
+    "last_checked": "2026-12-18",
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created (corporate cover-ups batch from Joshua's list)"
+      }
+    ],
+    "id": "gm-ignition-switch",
+    "title": "General Motors' hidden ignition-switch defect",
+    "location": {
+      "name": "Detroit, Michigan (GM headquarters)",
+      "country": "United States",
+      "lat": 42.33,
+      "lng": -83.04,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2012",
+      "end": "2015-09-17",
+      "display": "Spring 2012 to February 2014; charges September 2015"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "General Motors Company"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": {
+        "low": 15,
+        "high": null,
+        "note": "Deaths GM acknowledged as of September 2015"
+      },
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "A defective ignition switch in some GM cars could slip out of 'Run,' turning off the frontal airbags and raising the risk of death or serious injury. GM knew of the link by spring 2012 but did not disclose it until February 2014, concealing it from the National Highway Traffic Safety Administration and misleading consumers. [s1]",
+      "who_was_affected": "Drivers and passengers of the affected cars; GM acknowledged 15 deaths tied to the switch.",
+      "what_the_records_show": "On September 17, 2015 GM was charged with concealing material facts from NHTSA and with wire fraud, entered a deferred prosecution agreement with an independent monitor, and agreed to forfeit $900 million. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "GM acknowledged 15 deaths at the time of the charges; its later compensation fund accepted more claims.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Manhattan U.S. Attorney Announces Criminal Charges Against General Motors and Deferred Prosecution Agreement (September 17, 2015)",
+        "publisher": "U.S. Attorney's Office, Southern District of New York",
+        "url": "https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-criminal-charges-against-general-motors-and-deferred",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "us_role": {
+      "bucket": "response",
+      "text": "The U.S. Attorney's Office in Manhattan charged GM.",
+      "source_ids": [
+        "s1"
+      ]
+    },
+    "review_notes": [
+      "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
+      "The compensation fund's final death count (124) needs its own source."
+    ],
+    "corporate": true
   }
 ]
