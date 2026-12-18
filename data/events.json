@@ -2296,9 +2296,9 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -2311,6 +2311,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph rewritten to the NATO operations page; US brokering and ICTY claims moved to additions."
       }
     ],
     "id": "srebrenica-genocide",
@@ -2421,21 +2425,33 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Peace support operations in Bosnia and Herzegovina (1995-2004)",
+        "publisher": "NATO",
+        "url": "https://www.nato.int/en/what-we-do/operations-and-missions/peace-support-operations-in-bosnia-and-herzegovina-1995-2004",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "US-led NATO air strikes in 1995 and the US-brokered Dayton Agreement ended the Bosnian war. The US backed the UN tribunal for the former Yugoslavia, which ruled Srebrenica a genocide."
+      "text": "NATO air strikes on Bosnian Serb positions in August and September 1995 helped pave the way to peace talks held in Dayton, Ohio; the resulting agreement was signed in Paris on December 14, 1995, and US Army officers commanded the NATO force that followed [s5].",
+      "source_ids": [
+        "s5"
+      ]
     },
     "additions": [
       "Add a dated statement from those responsible (Mladić's filmed July 11, 1995 statement, or Republika Srpska's later denials).",
       "Potočari Memorial Center's list (over 8,300 names) could support a higher upper bound; source it.",
-      "Add the 2021 IRMCT appeal judgment date for Mladić's life sentence."
+      "Add the 2021 IRMCT appeal judgment date for Mladić's life sentence.",
+      "Add sources for the US brokering the Dayton talks (Holbrooke) and US backing of the ICTY."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
