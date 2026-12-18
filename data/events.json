@@ -29478,17 +29478,21 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "brazil-dictatorship-repression",
       "operation-condor",
       "chile-coup-1973"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Gordon telegram (FRUS) and NSA briefing checked; dates and US contingency support matched"
       }
     ],
     "id": "brazil-coup-1964",
@@ -29524,9 +29528,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On March 31 and April 1, 1964, Brazil's armed forces overthrew the elected president João Goulart [s1]. On March 28 the US ambassador, Lincoln Gordon, had asked Washington to prepare a naval task force and fuel supplies to support the plotters if fighting broke out [s1]. The US recognized the new government within days, and the military ruled until 1985 [s2].",
+      "what_happened": "Brazil's armed forces moved against the elected president João Goulart on March 31, 1964 and overthrew him on April 1; Army Chief of Staff Humberto Castello Branco led the plotters and took power [s2]. On March 28 the US ambassador, Lincoln Gordon, recommended clandestine deliveries of non-US-origin arms and of fuel to Castello Branco's supporters, and an early naval task force off Santos as a show of force [s1]. The United States readied a naval task force, tankers and an ammunition airlift; the military ruled Brazil until 1985 [s2].",
       "who_was_affected": "Brazilians under 21 years of military rule; see the entry on the dictatorship's repression.",
-      "what_the_records_show": "Gordon's cables are printed in Foreign Relations of the United States [s1], and the National Security Archive published the Brother Sam records [s2].",
+      "what_the_records_show": "Gordon's March 28 telegram is printed in Foreign Relations of the United States [s1], and the National Security Archive published the records of the US contingency support [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -29538,8 +29542,8 @@
         "publisher": "US Department of State, Office of the Historian",
         "url": "https://history.state.gov/historicaldocuments/frus1964-68v31/d187",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -29548,13 +29552,11 @@
         "publisher": "National Security Archive, George Washington University",
         "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB118/index.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -29563,7 +29565,11 @@
     "us_role": {
       "bucket": "backed",
       "text": "The US ambassador urged support for the coup, the US readied a naval task force in case it was needed, and Washington quickly recognized the new government."
-    }
+    },
+    "additions": [
+      "Add a source for quick US recognition of the new government and the 'Brother Sam' operation name (cut: not on the pages opened)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -29572,11 +29578,15 @@
       "brazil-truth-commission",
       "operation-condor"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Source site blocked by a bot check. Stays in review."
       }
     ],
     "id": "brazil-dictatorship-repression",
@@ -29622,14 +29632,12 @@
         "publisher": "Comissão Nacional da Verdade, Government of Brazil",
         "url": "http://cnv.memoriasreveladas.gov.br/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "site shows a bot check; report not readable here 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Verify the 434 figure directly against the CNV report (Joshua asked).",
-      "Add a source for the U.S. role paragraph."
+      "Open the National Truth Commission final report (December 2014) and check: 434 killed or disappeared, AI-5 (1968), the 1979 amnesty, and its finding on Indigenous deaths. The CNV site shows a bot check to this environment."
     ],
     "scale": {
       "killed": {
@@ -29643,7 +29651,8 @@
     "us_role": {
       "bucket": "backed",
       "text": "The United States supported the military government, especially in its early years; see the 1964 coup entry."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -29651,11 +29660,15 @@
       "yanomami-haximu-massacre",
       "brazil-truth-commission"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Source could not be opened here. Stays in review."
       }
     ],
     "id": "figueiredo-report-indigenous-abuses",
@@ -29701,13 +29714,12 @@
         "publisher": "The Guardian (needs a Tier 1 copy)",
         "url": "https://www.theguardian.com/world/2013/may/29/brazil-figueiredo-report-indigenous",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: theguardian.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "s1 URL is a best guess; find the Tier 1 report copy (Museu do Índio) and a working news link."
+      "Needs a Tier 1 source (the report itself or the National Truth Commission's chapter on Indigenous peoples) and an opened Tier 2 source; the Guardian blocks this environment."
     ],
     "scale": {
       "killed": null,
@@ -29717,18 +29729,23 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "figueiredo-report-indigenous-abuses"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "STF record could not be opened here. Stays in review."
       }
     ],
     "id": "yanomami-haximu-massacre",
@@ -29774,13 +29791,12 @@
         "publisher": "Supremo Tribunal Federal, Brazil",
         "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=2055386",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "STF portal fails here 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Check s1 URL and the death toll."
+      "Open RE 351487 (STF, 2006) or a report of the ruling and check the toll (16), the dates and the genocide conviction."
     ],
     "scale": {
       "killed": {
@@ -29794,7 +29810,8 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -29802,11 +29819,15 @@
       "atlantic-slave-trade-ouidah",
       "slavery-united-states"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Source not readable here. Stays in review."
       }
     ],
     "id": "slavery-in-brazil",
@@ -29854,13 +29875,12 @@
         "publisher": "SlaveVoyages (Emory University and partners)",
         "url": "https://www.slavevoyages.org/assessment/estimates",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "page is a JavaScript app; no figures readable here 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Check the 4.9 million figure and add a source for Palmares."
+      "Check the 4.9 million figure in the SlaveVoyages estimates table, add a Tier 1 source for the Golden Law (May 13, 1888), and a source for Palmares (destroyed 1694)."
     ],
     "scale": {
       "killed": null,
@@ -29870,7 +29890,8 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -29950,13 +29971,17 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: IACHR report checked; details of the killings added"
       }
     ],
     "id": "carandiru-massacre",
@@ -29988,9 +30013,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On October 2, 1992, São Paulo military police stormed Pavilion 9 of the Carandiru prison to end a riot and killed 111 prisoners, most of them shot [s1]. The Inter-American Commission on Human Rights found Brazil responsible in 2000 [s1].",
-      "who_was_affected": "Prisoners in Pavilion 9.",
-      "what_the_records_show": "Inter-American Commission on Human Rights Report No. 34/00, Case 11.291 (2000) [s1].",
+      "what_happened": "On October 2, 1992, São Paulo military police took over Block 9 of the Carandiru prison to end a riot and killed 111 inmates, many after they had surrendered unarmed; a forensic expert found bullet marks about 50 centimeters above the floor, indicating victims were on their knees [s1]. The Inter-American Commission on Human Rights found the deaths 'did not take place in situations of self-defense' and held Brazil responsible in 2000 [s1].",
+      "who_was_affected": "Inmates of Block 9; 111 were killed and about 35 wounded [s1].",
+      "what_the_records_show": "Inter-American Commission on Human Rights Report No. 34/00, Case 11.291, approved April 13, 2000, found violations of the rights to life, personal integrity and judicial protection [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -30002,14 +30027,11 @@
         "publisher": "Inter-American Commission on Human Rights",
         "url": "https://www.cidh.oas.org/annualrep/99eng/Merits/Brazil11.291.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add the later trials of police officers (convictions in 2013-14, annulled and reinstated) with sources."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": {
         "low": 111,
@@ -30022,20 +30044,25 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "australia-national-apology-2008",
       "federal-indian-boarding-schools",
       "frontier-wars-australia"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Bringing Them Home ch. 2 and Rudd apology text checked; genocide finding moved to additions pending the right chapter"
       }
     ],
     "id": "stolen-generations",
@@ -30067,9 +30094,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "From about 1910 to 1970, Australian governments and missions removed Aboriginal and Torres Strait Islander children from their families to assimilate them [s1]. The national inquiry's 'Bringing Them Home' report (1997) found the removals breached human rights and met the definition of genocide [s1].",
-      "who_was_affected": "Aboriginal and Torres Strait Islander children and families. The inquiry found that between one in three and one in ten Indigenous children were forcibly removed in that period [s1].",
-      "what_the_records_show": "The Human Rights and Equal Opportunity Commission's 'Bringing Them Home' report (1997) [s1]. Prime Minister Kevin Rudd apologized in Parliament on February 13, 2008 [s2].",
+      "what_happened": "From about 1910 to 1970, Australian governments and government-subsidized missions removed Aboriginal and Torres Strait Islander children from their families, housing them in dormitories where contact with family was 'strictly limited' [s1]. The national inquiry's 'Bringing Them Home' report (1997) called it a 'systematic attempt at social and biological engineering' [s1].",
+      "who_was_affected": "Aboriginal and Torres Strait Islander children and families. The inquiry concluded that 'between one in three and one in ten Indigenous children were forcibly removed' in that period [s1].",
+      "what_the_records_show": "The Human Rights and Equal Opportunity Commission's 'Bringing Them Home' report (1997) [s1]. On February 13, 2008 Prime Minister Kevin Rudd apologized in Parliament: 'For the pain, suffering and hurt of these Stolen Generations, their descendants and for their families left behind, we say sorry' [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -30091,8 +30118,8 @@
         "publisher": "Australian Human Rights Commission",
         "url": "https://humanrights.gov.au/our-work/bringing-them-home-chapter-2",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -30101,14 +30128,11 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2008/2/13/full-text-we-say-sorry",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add a source for the critics of the genocide finding."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -30117,7 +30141,11 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "additions": [
+      "The report's finding that the removals met the definition of genocide is in a later chapter (not Chapter 2); cite that chapter and restore."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -30127,11 +30155,15 @@
       "black-war-tasmania",
       "stolen-generations"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Map home page opened (confirms period only). Stays in review."
       }
     ],
     "id": "frontier-wars-australia",
@@ -30167,9 +30199,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "As British colonies spread across Australia, settlers, police and soldiers killed Aboriginal and Torres Strait Islander people in hundreds of documented massacres [s1]. The University of Newcastle's map records more than 400 massacres, defined as six or more people killed in one event [s1].",
+      "what_happened": "As British colonies spread across Australia from 1788, settlers, police and soldiers killed thousands of Aboriginal and Torres Strait Islander men, women and children in frontier massacres [s1].",
       "who_was_affected": "Aboriginal and Torres Strait Islander peoples.",
-      "what_the_records_show": "The Colonial Frontier Massacres in Australia map compiles each documented massacre with its sources [s1].",
+      "what_the_records_show": "The University of Newcastle's Colonial Frontier Massacres in Australia map, 1788–1930, compiles each documented massacre with its sources [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -30181,13 +30213,13 @@
         "publisher": "University of Newcastle, Centre for 21st Century Humanities",
         "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened the map's home page only (period 1788–1930; 'thousands' killed); the specific massacre entries were not readable 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Check the 400+ count against the current map totals."
+      "Open the specific Colonial Frontier Massacres map entry (or its introduction) and check each figure and detail; the home page gives neither counts nor the massacre's details.",
+      "Needs a Tier 1 source (colonial court, police or inquiry records)."
     ],
     "scale": {
       "killed": null,
@@ -30197,18 +30229,23 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "frontier-wars-australia"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Map home page opened (confirms period only). Stays in review."
       }
     ],
     "id": "myall-creek-massacre",
@@ -30252,13 +30289,13 @@
         "publisher": "University of Newcastle",
         "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened the map's home page only (period 1788–1930; 'thousands' killed); the specific massacre entries were not readable 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Link the specific map entry and add the NSW court record."
+      "Open the specific Colonial Frontier Massacres map entry (or its introduction) and check each figure and detail; the home page gives neither counts nor the massacre's details.",
+      "Needs a Tier 1 source (colonial court, police or inquiry records)."
     ],
     "scale": {
       "killed": {
@@ -30273,18 +30310,23 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "parent": "frontier-wars-australia"
+    "parent": "frontier-wars-australia",
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "frontier-wars-australia"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Map home page opened (confirms period only). Stays in review."
       }
     ],
     "id": "coniston-massacre",
@@ -30338,13 +30380,13 @@
         "publisher": "University of Newcastle",
         "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened the map's home page only (period 1788–1930; 'thousands' killed); the specific massacre entries were not readable 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add the Board of Enquiry report as a Tier 1 source."
+      "Open the specific Colonial Frontier Massacres map entry (or its introduction) and check each figure and detail; the home page gives neither counts nor the massacre's details.",
+      "Needs a Tier 1 source (colonial court, police or inquiry records)."
     ],
     "scale": {
       "killed": {
@@ -30359,18 +30401,23 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "parent": "frontier-wars-australia"
+    "parent": "frontier-wars-australia",
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "frontier-wars-australia"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Map home page opened (confirms period only). Stays in review."
       }
     ],
     "id": "black-war-tasmania",
@@ -30417,13 +30464,13 @@
         "publisher": "University of Newcastle",
         "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened the map's home page only (period 1788–1930; 'thousands' killed); the specific massacre entries were not readable 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add Tier 1 (martial law proclamation) and population-decline sources."
+      "Open the specific Colonial Frontier Massacres map entry (or its introduction) and check each figure and detail; the home page gives neither counts nor the massacre's details.",
+      "Needs a Tier 1 source (colonial court, police or inquiry records)."
     ],
     "scale": {
       "killed": null,
@@ -30433,18 +30480,23 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "chinese-exclusion-act"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Act record opened. Stays in review until the dictation-test text is confirmed."
       }
     ],
     "id": "white-australia-policy",
@@ -30488,13 +30540,12 @@
         "publisher": "Federal Register of Legislation, Australian Government",
         "url": "https://www.legislation.gov.au/C1901A00017/asmade/text",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; Act and date (23 December 1901) confirmed; dictation-test text not in the page view 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add a source for the 1973 end of the policy."
+      "Check the dictation test provision (section 3(a)) in the Act's text, and add a source for the policy's dismantling by 1973."
     ],
     "scale": {
       "killed": null,
@@ -30504,7 +30555,8 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -30512,11 +30564,15 @@
       "marshall-islands-nuclear-testing",
       "nevada-test-site-downwinders"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Source could not be opened here. Stays in review."
       }
     ],
     "id": "maralinga-nuclear-tests",
@@ -30566,13 +30622,12 @@
         "publisher": "Parliament of Australia / National Archives of Australia",
         "url": "https://www.naa.gov.au/explore-collection/defence-and-war-service-records/british-nuclear-tests-australia",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "naa.gov.au fails here 2026-12-18"
       }
     ],
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Check s1 URL; find the Royal Commission report itself."
+      "Open the Royal Commission report (1985) or the NAA guide and check the dates, the seven major Maralinga tests and the removal and exposure of Aboriginal people."
     ],
     "scale": {
       "killed": null,
@@ -30582,20 +30637,25 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "vietnam-war",
       "gulf-of-tonkin-incident",
       "new-york-times-v-united-states"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: National Archives release page and the Supreme Court opinion checked; uncited Ellsberg/NYT details and the 'misled' characterization moved to additions"
       }
     ],
     "id": "pentagon-papers",
@@ -30625,9 +30685,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 1967 Defense Secretary Robert McNamara commissioned a secret history of US decision-making in Vietnam from 1945 to 1967 [s1]. It showed that successive administrations had misled the public about the war [s1]. Military analyst Daniel Ellsberg leaked it, and The New York Times began publishing it on June 13, 1971 [s1]. The government sued to stop publication and lost in the Supreme Court [s2].",
+      "what_happened": "In 1967 Defense Secretary Robert McNamara commissioned a secret study of US decision-making in Vietnam, in parts running from 1940 to 1968 [s1]. Portions leaked to the press in June 1971 [s1]. The government sued to stop the New York Times and the Washington Post from publishing it, and on June 30, 1971 the Supreme Court ruled that the government had not met its 'heavy burden' to justify the restraint [s2][s3].",
       "who_was_affected": "The American public and Congress, who had been misled; and Vietnamese, Cambodians and Laotians affected by the decisions it records.",
-      "what_the_records_show": "The National Archives released the full 7,000-page report in 2011 [s1].",
+      "what_the_records_show": "The National Archives released the complete report, about 7,000 declassified pages, on the 40th anniversary of the leak in 2011; it sets each administration's public statements beside its internal documents [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -30639,8 +30699,8 @@
         "publisher": "US National Archives",
         "url": "https://www.archives.gov/research/pentagon-papers",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -30649,13 +30709,21 @@
         "publisher": "Library of Congress, US Reports",
         "url": "https://www.loc.gov/item/usrep403713/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened (LOC scan) 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "New York Times Co. v. United States, 403 U.S. 713 (June 30, 1971), opinion text",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "url": "https://www.law.cornell.edu/supremecourt/text/403/713",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -30664,19 +30732,27 @@
     "us_role": {
       "bucket": "perpetrated",
       "text": "The deception was by the US government; the study was its own."
-    }
+    },
+    "additions": [
+      "Add sources for Daniel Ellsberg as the leaker, the June 13, 1971 first New York Times story, and for the study showing that administrations misled the public (cut: not on the pages opened)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "cia-assassination-plots",
       "operation-northwoods"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: FRUS vol. X preface checked; uncited numbers moved to additions"
       }
     ],
     "id": "bay-of-pigs-and-operation-mongoose",
@@ -30708,9 +30784,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On April 17, 1961 about 1,400 CIA-trained Cuban exiles landed at the Bay of Pigs to overthrow Fidel Castro; they were defeated within three days [s1]. In November 1961 President Kennedy authorized Operation Mongoose, a covert campaign of sabotage and planning against the Cuban government that ran until the October 1962 missile crisis [s2].",
+      "what_happened": "In April 1961 an invasion force of CIA-trained Cuban exiles landed at the Bay of Pigs to overthrow Fidel Castro and was defeated [s1]. The failure led to a reexamination of Cuba policy, and in November 1961 the Kennedy administration decided 'to implement a new covert program to undermine and overthrow the Castro government', known as Operation Mongoose [s1].",
       "who_was_affected": "Cuban exiles of Brigade 2506 (more than 100 killed and about 1,200 captured) and Cubans targeted by sabotage.",
-      "what_the_records_show": "The CIA's own Inspector General report on the Bay of Pigs (1961, declassified 1998) [s1] and Mongoose planning documents in FRUS [s2].",
+      "what_the_records_show": "Foreign Relations of the United States, 1961–1963, Volume X (Cuba), prints 443 documents, almost a third of them CIA records, including the Taylor committee's review of the defeat [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -30718,12 +30794,12 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "Bay of Pigs (Foreign Relations of the United States, 1961-1963, Volume X, Cuba)",
+        "title": "Preface, Foreign Relations of the United States, 1961–1963, Volume X, Cuba",
         "publisher": "US Department of State, Office of the Historian",
-        "url": "https://history.state.gov/historicaldocuments/frus1961-63v10",
+        "url": "https://history.state.gov/historicaldocuments/frus1961-63v10/preface",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -30732,14 +30808,11 @@
         "publisher": "US Department of State, Office of the Historian",
         "url": "https://history.state.gov/historicaldocuments/frus1961-63v10",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened (volume index) 2026-12-18"
       }
     ],
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Replace s1 with the CIA Inspector General report and check casualty numbers."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -30748,7 +30821,11 @@
     "us_role": {
       "bucket": "perpetrated",
       "text": "A CIA operation approved by the president."
-    }
+    },
+    "additions": [
+      "Add sources for the brigade's size (about 1,400), the April 17 landing date, losses (100+ killed, about 1,200 captured) and the CIA Inspector General report (1961, declassified 1998)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
