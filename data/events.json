@@ -25599,7 +25599,7 @@
       "operation-condor",
       "cia-assassination-plots"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -25608,6 +25608,10 @@
       {
         "date": "2026-12-17",
         "change": "Added Coatsworth's ReVista table (s3) as a source for the U.S. role paragraph."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Church Committee report and NSA briefing checked; spending figure and Track II added; 'no hard evidence of direct assistance' finding added. Stays in review until the Chilean commission reports are cited for the repression."
       }
     ],
     "id": "chile-coup-1973",
@@ -25648,9 +25652,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On September 11, 1973 Chile's armed forces overthrew the elected government of Salvador Allende, who died in the presidential palace [s2]. Under Gen. Augusto Pinochet the military government killed, disappeared and tortured opponents until 1990 [s2]. A US Senate committee found that the CIA had spent millions to weaken Allende's government from 1970 onward [s1].",
+      "what_happened": "On September 11, 1973 Chile's armed forces overthrew the elected government of Salvador Allende [s1]. General Augusto Pinochet then ruled as dictator for almost two decades [s2]. The Senate's Church Committee found that US covert involvement in Chile from 1963 to 1973 was 'extensive and continuous': after Allende won a plurality in 1970, President Nixon directed the CIA to try to organize a military coup to block his inauguration, and 'eight million dollars was spent, covertly' between 1970 and the 1973 coup [s1][s2]. The committee found 'no hard evidence of direct U.S. assistance to the coup' itself [s1].",
       "who_was_affected": "Chileans who opposed or were suspected of opposing the military government.",
-      "what_the_records_show": "The Senate's Church Committee report 'Covert Action in Chile, 1963-1973' (1975) [s1] and declassified documents published by the National Security Archive [s2].",
+      "what_the_records_show": "The Senate's Church Committee staff report 'Covert Action in Chile, 1963-1973' (1975) [s1] and declassified documents published by the National Security Archive [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -25662,8 +25666,8 @@
         "publisher": "US Senate Select Committee on Intelligence",
         "url": "https://www.intelligence.senate.gov/sites/default/files/94chile.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -25672,8 +25676,8 @@
         "publisher": "National Security Archive, George Washington University",
         "url": "https://nsarchive.gwu.edu/briefing-book/intelligence/2025-12-04/covert-action-chile-significance-church-committee-report-50",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s3",
@@ -25682,8 +25686,8 @@
         "publisher": "Harvard University, David Rockefeller Center for Latin American Studies",
         "url": "https://revista.drclas.harvard.edu/united-states-interventions/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "not opened; carries no claims 2026-12-18"
       }
     ],
     "us_role": {
@@ -25694,21 +25698,25 @@
       ]
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add the Rettig and Valech commission figures (about 3,200 killed or disappeared; about 38,000 tortured) with sources.",
-      "senate.gov PDFs often fail here; AARC has copies."
-    ]
+      "Add the Rettig and Valech commission figures (about 3,200 killed or disappeared; about 38,000 tortured) as Tier 1 sources for the killings, disappearances and torture, which the sources opened only call a 'brutal dictatorship'.",
+      "Allende's death in the palace needs a source."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "chile-coup-1973"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Source opened; it does not carry the claims. Stays in review."
       }
     ],
     "id": "operation-condor",
@@ -25781,8 +25789,8 @@
         "publisher": "Office of the Director of National Intelligence, Intel.gov",
         "url": "https://www.intelligence.gov/argentina-declassification-project",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; project page covers releases on 'human rights abuses in Argentina between 1975 and 1984' but none of the entry's claims 2026-12-18"
       }
     ],
     "us_role": {
@@ -25790,9 +25798,9 @@
       "text": "US officials knew of the Condor program and supported the regimes involved, according to declassified records."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "s1 URL needs checking; add CONADEP Nunca Más and a FRUS volume."
-    ]
+      "None of the entry's claims (Condor countries, cross-border killings, CONADEP 8,961, 30,000 estimate) are on the source page. Add CONADEP's Nunca Más, a FRUS volume or National Security Archive Condor documents."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -25800,11 +25808,15 @@
       "el-mozote-massacre",
       "iran-contra-affair"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Romero and Jesuit killings and dates checked against the Truth Commission report; toll and attribution share not yet found in the part read. Stays in review."
       }
     ],
     "id": "el-salvador-civil-war",
@@ -25845,7 +25857,7 @@
       "killed": {
         "low": 75000,
         "high": 75000,
-        "note": "About 75,000 killed (UN-backed Truth Commission)"
+        "note": "About 75,000 killed (commonly cited; not yet found in the report text read)"
       },
       "affected": null,
       "notes": ""
@@ -25853,7 +25865,7 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "From 1980 to 1992 El Salvador's US-backed government fought the FMLN guerrillas [s1]. The UN-sponsored Truth Commission found that the great majority of the serious acts of violence it examined were committed by government forces and allied death squads, including the 1980 killing of Archbishop Óscar Romero and the 1989 murder of six Jesuit priests [s1].",
+      "what_happened": "From 1980 the US-backed government of El Salvador fought the FMLN guerrillas; a peace agreement was signed on January 16, 1992 [s1]. The UN-sponsored Truth Commission documented killings by government forces, including the assassination of Archbishop Óscar Romero by a sniper during mass on March 24, 1980, and the army's killing of six Jesuit priests, their housekeeper Elba Ramos and her 15-year-old daughter Celina at the Central American University on November 16, 1989 [s1].",
       "who_was_affected": "Salvadoran civilians, especially rural communities suspected of supporting the guerrillas.",
       "what_the_records_show": "The Commission on the Truth for El Salvador reported in 1993 as 'From Madness to Hope' [s1].",
       "what_those_responsible_said": [],
@@ -25867,8 +25879,8 @@
         "publisher": "United States Institute of Peace (copy)",
         "url": "https://www.usip.org/sites/default/files/file/ElSalvador-Report.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; read to chapter IV (fetch cut off) 2026-12-18"
       }
     ],
     "us_role": {
@@ -25876,9 +25888,10 @@
       "text": "The US gave the Salvadoran government billions in military and economic aid and trained its troops."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
+      "Check the 75,000 toll and the 'great majority of violence by government forces and death squads' finding against the full report (the fetch here cut off partway).",
       "Add a Tier 1 source for the US aid total."
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -25886,11 +25899,15 @@
       "el-salvador-civil-war",
       "my-lai-massacre"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Report opened but the case section could not be read here. Stays in review."
       }
     ],
     "id": "el-mozote-massacre",
@@ -25945,8 +25962,8 @@
         "publisher": "United States Institute of Peace (copy)",
         "url": "https://www.usip.org/sites/default/files/file/ElSalvador-Report.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; the El Mozote case section was past the part the fetch could read 2026-12-18"
       }
     ],
     "us_role": {
@@ -25954,21 +25971,27 @@
       "text": "The Atlácatl Battalion had been trained by US advisers; US officials disputed the first reports."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add Inter-American Court of Human Rights judgment (2012) for the later victim count."
+      "Check the El Mozote section of the Truth Commission report: dates (December 11-12, 1981), more than 500 identified victims, the finding wording and the 1992 exhumations.",
+      "Add the Inter-American Court of Human Rights judgment (2012) for the later victim count.",
+      "Add a source for US officials questioning the reports at the time."
     ],
-    "parent": "el-salvador-civil-war"
+    "parent": "el-salvador-civil-war",
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "indonesia-mass-killings-1965"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "NSA briefing book checked; Ford quote added; toll replaced with the estimates on the page (CAVR figure uncited). Stays in review: needs Tier 1."
       }
     ],
     "id": "east-timor-occupation",
@@ -26004,9 +26027,9 @@
     },
     "scale": {
       "killed": {
-        "low": 102800,
-        "high": 102800,
-        "note": "At least 102,800 conflict-related deaths (CAVR truth commission, 2005), most from hunger and illness"
+        "low": 100000,
+        "high": 200000,
+        "note": "More than 100,000 dead by 1980 (estimates cited by the National Security Archive); Amnesty International: 200,000, 1975–1999. CAVR's 102,800 not yet cited."
       },
       "affected": null,
       "notes": ""
@@ -26014,10 +26037,17 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Indonesia invaded East Timor on December 7, 1975, the day after President Ford and Secretary of State Kissinger met President Suharto in Jakarta and raised no objection [s1]. The occupation lasted until 1999 [s1].",
-      "who_was_affected": "The people of East Timor. The country's truth commission (CAVR) estimated at least 102,800 conflict-related deaths, most from hunger and illness caused by forced displacement.",
+      "what_happened": "Indonesia began a general invasion of East Timor on December 7, 1975, the day after President Ford and Secretary of State Kissinger met President Suharto in Jakarta and assured him they would not oppose it [s1]. Ford told Suharto: 'We will understand and will not press you on the issue' [s1]. The occupation ended only after an international peacekeeping force arrived in 1999 [s1].",
+      "who_was_affected": "The people of East Timor. Estimates cited by the National Security Archive include 60,000 to 100,000 killed in the first year, more than 100,000 dead from military action, starvation or disease by 1980, and an Amnesty International estimate of 200,000 dead from 1975 to 1999 [s1].",
       "what_the_records_show": "Declassified State Department records of the December 6, 1975 meeting are published by the National Security Archive [s1].",
-      "what_those_responsible_said": [],
+      "what_those_responsible_said": [
+        {
+          "date": "1975-12-06",
+          "speaker": "President Gerald Ford, meeting with President Suharto in Jakarta",
+          "quote": "We will understand and will not press you on the issue.",
+          "source_id": "s1"
+        }
+      ],
       "what_is_disputed": []
     },
     "sources": [
@@ -26028,8 +26058,8 @@
         "publisher": "National Security Archive, George Washington University",
         "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB62/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
@@ -26037,9 +26067,9 @@
       "text": "US leaders approved the invasion in advance and US weapons were used in it, per declassified records."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add the CAVR (Chega!) report as a Tier 1 source for the death toll."
-    ]
+      "Add the CAVR (Chega!) report as a Tier 1 source; s1 is Tier 2 (it reproduces the declassified meeting record)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -26047,11 +26077,15 @@
       "korean-war",
       "no-gun-ri-massacre"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Checked against Hun Joon Kim (2014): toll corrected to about 30,000; unsourced details flagged. Stays in review: needs Tier 1."
       }
     ],
     "id": "jeju-uprising",
@@ -26086,9 +26120,9 @@
     },
     "scale": {
       "killed": {
-        "low": 25000,
+        "low": 30000,
         "high": 30000,
-        "note": "25,000 to 30,000 killed (South Korean government 4.3 Committee, 2003)"
+        "note": "'An estimated thirty thousand deaths' (Hun Joon Kim, 2014)"
       },
       "affected": null,
       "notes": ""
@@ -26096,8 +26130,8 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On April 3, 1948, leftist rebels on Jeju Island attacked police stations in protest against police abuses and the division of Korea [s1]. South Korean forces and right-wing youth groups crushed the uprising, killing tens of thousands, most of them civilians, and burning hundreds of villages [s1]. In 2003 President Roh Moo-hyun apologized for the state's role [s2].",
-      "who_was_affected": "The people of Jeju, about one in ten of the island's population.",
+      "what_happened": "On April 3, 1948, leftist rebels on Jeju Island rose up against South Korea's authorities [s1]. The 'Jeju 4.3 events', armed uprisings and counterinsurgency lasting until 1954, included mass arrests and detentions, forced relocations, torture and 'many large-scale massacres of civilians' [s1]. An official report was issued in 2003, followed by an official apology from President Roh Moo-hyun [s1].",
+      "who_was_affected": "The people of Jeju: an estimated 30,000 died, about 10 percent of the province's 1947 population [s1].",
       "what_the_records_show": "South Korea's National Committee for Investigation of the Truth about the Jeju April Third Incident reported in 2003 [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
@@ -26110,8 +26144,8 @@
         "publisher": "Project MUSE",
         "url": "https://muse.jhu.edu/book/43596",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -26120,8 +26154,8 @@
         "publisher": "Korea JoongAng Daily",
         "url": "https://www.koreajoongangdaily.com/korea/roh-weighs-apology-for-jeju-april-3-massacre/11067660",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened; headline reports Roh weighing an apology, so claims now rest on s1 2026-12-18"
       }
     ],
     "us_role": {
@@ -26129,10 +26163,11 @@
       "text": "The uprising began under the US military government, and US advisers worked with the forces that suppressed it."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "s2 headline is \"weighs\"; replace with a report of the October 2003 apology itself.",
-      "Add the 2003 committee report as a Tier 1 source and a source for the US advisory role."
-    ]
+      "Needs a Tier 1 source: the 2003 Jeju 4.3 Committee report or the text of Roh's apology.",
+      "Rebel attacks on police stations, the protest motives, right-wing youth groups and village burnings are not in the source opened; add a source.",
+      "Add a source for the US military government's advisory role."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
