@@ -23,7 +23,13 @@ try{
  assert.ok(await page.locator('#story').isHidden(),'a cluster must not open geography or a record behind it');
  await page.waitForFunction(()=>document.querySelectorAll('#oa-cluster-body .oa-record-row').length>1);
  assert.ok(await page.evaluate(()=>{var r=document.querySelector('#oa-cluster-tray').getBoundingClientRect();return r.right<=innerWidth&&r.left>innerWidth/2;}),'cluster inspector is docked at right');
- console.log('Single-click 3D cluster inspector and right docking passed.');
+ assert.ok(await page.evaluate(()=>document.querySelector('#oa-cluster-tray').clientHeight>innerHeight*.75),'dock uses most of the viewport height');
+ assert.equal(await page.locator('#oa-cluster-body').evaluate(el=>getComputedStyle(el).overflowY),'visible','the tray scrolls, not a compressed record list');
+ await page.locator('#oa-cluster-expand').click();
+ assert.equal(await page.locator('#oa-cluster-expand').getAttribute('aria-pressed'),'true');
+ assert.ok(await page.locator('#oa-cluster-tray').evaluate(el=>el.clientWidth>innerWidth*.7),'expanded explorer width');
+ await page.locator('#oa-cluster-expand').click();
+ console.log('Single-click 3D cluster inspector, full-height scrolling and expanded explorer passed.');
  await page.locator('#oa-cluster-query').fill('zzzzzzzzzzzzzz');
  await page.waitForFunction(()=>document.querySelector('#oa-cluster-body .oa-empty'));
  await page.locator('#oa-cluster-query').fill('');
@@ -32,6 +38,20 @@ try{
  await page.locator('[data-view=map]').click();await visible('#oa-flat-map');
  await page.locator('[data-map-action=borders]').click();
  assert.equal(await page.locator('#oa-flat-world').evaluate(e=>e.classList.contains('oa-hide-borders')),true);
+ // Synthetic test geometry, not a claim about any historical boundary.
+ await page.locator('#oa-layer-panel summary').click();
+ await page.locator('#oa-layer-date').fill('Test fixture');
+ await page.locator('#oa-layer-credit').fill('Synthetic regression fixture');
+ await page.locator('#oa-layer-file').setInputFiles({name:'fixture.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify({type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Polygon',coordinates:[[[0,0],[10,0],[10,10],[0,0]]]},properties:{}}]}))});
+ await page.locator('#oa-layer-import').click();
+ await page.waitForFunction(()=>document.querySelectorAll('#oa-flat-historical path').length===1);
+ await page.locator('#oa-layer-density').selectOption('detailed');
+ assert.equal(await page.evaluate(()=>OAAtlas.layerOptions().density),'detailed');
+ await page.locator('#oa-layer-precision').uncheck();
+ assert.ok(await page.evaluate(()=>document.body.classList.contains('oa-hide-precision')));
+ await page.locator('#oa-layer-remove').click();
+ assert.equal(await page.locator('#oa-flat-historical path').count(),0);
+ await page.locator('#oa-layer-close').click();
  await page.locator('[data-view=list]').click();await visible('#oa-atlas-list');
  await visible('#oa-atlas-list .oa-record-row');
  await visible('#oa-list-query');
@@ -56,7 +76,38 @@ try{
  await page.locator('.collection-tabs button[data-collection-group=rights]').click();
  await page.waitForFunction(()=>document.querySelectorAll('.collection-group').length===1);
  await page.locator('.collection').first().click();await visible('#collection-detail');
- console.log('Collection directory and detail passed.');
+ await visible('#exhibition-timeline');
+ await visible('#exhibition-context');
+ await visible('#exhibition-records');
+ await visible('#exhibition-sources');
+ await page.locator('#collection-detail [data-oa-save=collection]').click();
+ assert.equal(await page.locator('#collection-detail [data-oa-save=collection]').getAttribute('aria-pressed'),'true');
+ let period=page.locator('#exhibition-timeline button[data-period]:not([disabled])').first();
+ await period.click();
+ assert.equal(await period.getAttribute('aria-pressed'),'true');
+ await page.locator('#exhibition-period').selectOption('');
+ await page.locator('#exhibition-status').selectOption('');
+ await visible('#collection-grid .record-card');
+ await page.locator('#exhibition-sources a[href^="source.html?"]').first().click();
+ await visible('.desk-provenance');
+ await page.locator('[data-oa-save=source]').click();
+ await page.locator('[data-note-key]').fill('Private test note');
+ assert.ok(await page.evaluate(()=>Object.values(OAResearch.notes()).includes('Private test note')));
+ const citation=page.waitForEvent('download');
+ await page.locator('#source-format').selectOption('ris');
+ await page.locator('[data-desk-action=download]').click();
+ assert.ok((await citation).suggestedFilename().endsWith('.ris'));
+ await open('workspace.html');await visible('#desk-items');
+ await page.locator('[data-desk-tab=collections]').click();
+ await visible('#desk-items .desk-item');
+ await page.locator('[data-desk-tab=notes]').click();await visible('#desk-items textarea');
+ assert.equal(await page.locator('#desk-items textarea').first().inputValue(),'Private test note');
+ await open('glossary.html');await visible('#glossary-results article');
+ await page.locator('#desk-language').selectOption('es');await visible('#glossary-query');
+ await page.waitForFunction(()=>document.documentElement.lang==='es');
+ await page.locator('#glossary-query').fill('fuente primaria');await page.waitForFunction(()=>document.querySelector('#glossary-results')?.innerText.includes('Fuente primaria'));
+ await page.locator('#desk-language').selectOption('en');await page.waitForFunction(()=>document.documentElement.lang==='en');
+ console.log('Exhibitions, primary-source viewer, timeline, saved workspace, citation download and bilingual glossary passed.');
  await open('people/index.html');await visible('.person');
  assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav');const primary=Array.from(n.children).filter(e=>e.tagName==='A'&&getComputedStyle(e).display!=='none').map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>primary.includes(e.href)).length;}),0,'More has no visible primary-link duplicates');
  assert.equal(await page.locator('.person-portrait img').count(),3);
@@ -73,7 +124,7 @@ try{
  await open('progress.html');await visible('.record-card');
  assert.equal(await page.locator('#filter-category').inputValue(),'good');
  await page.setViewportSize({width:390,height:844});
- for (const route of ['library.html','collections.html','people/index.html','now.html','progress.html']){
+ for (const route of ['library.html','collections.html','collections.html?collection=rights','people/index.html','now.html','progress.html','workspace.html','glossary.html']){
   await open(route);await page.waitForFunction(()=>document.querySelector('main')&&document.querySelector('main').innerText.length>30);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' has horizontal overflow');
  }

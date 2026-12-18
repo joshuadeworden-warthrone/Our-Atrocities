@@ -3,7 +3,7 @@
 'use strict';
 var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-var page=document.currentScript.dataset.page, evs=[], people=[], collections=[], queue=[], portraits={};
+var page=document.currentScript.dataset.page, evs=[], people=[], collections=[], queue=[], portraits={},guides={};
 var labels={established:'Established','well-documented':'Well documented',contested:'Contested',unproven:'Unproven claim',disproven:'Disproven claim'};
 var types={'genocide':'Genocide','massacre':'Massacre','war-crime':'War crime','torture-detention':'Torture and detention abuse','forced-removal':'Forced removal and internment','enslavement-forced-labor':'Enslavement and forced labor','repression':'Repression','famine':'Famine','covert-intervention':'Covert intervention','protest-resistance':'Protest and resistance','covert-program':'Covert program','human-experimentation':'Human experimentation','conquest-occupation':'Conquest and occupation','rights-law':'Rights and laws','welfare-opportunity':'Welfare and opportunity','humanitarian-aid':'Humanitarian aid','environment-health':'Environment and health','redress-apology':'Redress and apology','justice-accountability':'Justice and accountability','science-security':'Science and security'};
 var normalize=function(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
@@ -44,6 +44,15 @@ function card(e){
 }
 function library(){
  var filters=['collection','category','country','period','evidence','status','source','saved'];
+ var R=window.OAResearch,tr=R?R.tr:function(en){return en;},top=document.querySelector('.library-top-tools');if(top){var work=document.createElement('a');work.className='btn';work.href='workspace.html';work.textContent=tr('Research workspace','Espacio de investigación');top.appendChild(work);
+ if(R){var language=document.createElement('label');language.className='collection-language';language.innerHTML='Language / Idioma <select aria-label="Research interface language"><option value="en">English</option><option value="es">Español</option></select>';language.querySelector('select').value=R.lang();language.addEventListener('change',function(e){if(R.write(R.keys.lang,e.target.value))location.reload();});top.appendChild(language);}}
+ if(R&&R.lang()==='es'){
+  var translations={'All records':'Todos los registros','History':'Historia','Covert':'Operaciones encubiertas','Claims':'Afirmaciones','Now':'Ahora','Copy view link':'Copiar enlace','Filters':'Filtros','Refine results':'Refinar resultados','Collection':'Colección','Record category':'Categoría','Country':'País','Historical period':'Período histórico','Evidence strength':'Solidez de la evidencia','Editorial review':'Revisión editorial','Source availability':'Disponibilidad de fuentes','Saved records':'Registros guardados','All collections':'Todas las colecciones','All categories':'Todas las categorías','Covert operations':'Operaciones encubiertas','Claims & fact-checks':'Afirmaciones y verificaciones','All countries':'Todos los países','All periods':'Todos los períodos','Grid':'Cuadrícula','Table':'Tabla','Previous':'Anterior','Next':'Siguiente','Search the archive':'Buscar en el archivo','Search':'Buscar','Sort':'Ordenar','Reset filters':'Restablecer filtros','Published':'Publicado','Under review':'En revisión','Any status':'Cualquier estado','Relevance / published first':'Relevancia / publicados primero','Name A–Z':'Nombre A–Z','Oldest first':'Más antiguos','Newest first':'Más recientes','Recently checked':'Revisados recientemente','Recently recorded update':'Actualización reciente'};
+  document.querySelectorAll('.library-top-tools button,.filter-panel h2,.filter-panel option,.filter-caption,.result-bar label,.result-bar option,.result-bar button,.pagination button,#mobile-filters,#filters-reset,.theia-identity span,.searchbar button').forEach(function(el){if(el.classList.contains('filter-caption')){Array.from(el.childNodes).filter(function(n){return n.nodeType===3;}).forEach(function(n){var t=n.textContent.trim();if(translations[t])n.textContent=translations[t];});}else if(translations[el.textContent.trim()])el.textContent=translations[el.textContent.trim()];});
+  $('library-query').placeholder='Pregunte a Theia o busque registros…';
+  var title=document.querySelector('.hero h1');if(title&&page==='library')title.textContent='Biblioteca de investigación';
+ }
+
  var defaults=page==='now'?'now':page==='progress'?'good':'';
  var index=new Map(evs.map(function(e){return [e.id,searchText(e)];}));
 
@@ -82,13 +91,13 @@ function library(){
   var sort=$('library-sort').value;
   results.sort(function(a,b){if(sort==='updates')return String((b.current||{}).as_of||'').localeCompare(String((a.current||{}).as_of||''))||a.title.localeCompare(b.title);if(sort==='relevance')return q&&searchRanks.size?searchRanks.get(a.id)-searchRanks.get(b.id):relevance(b,q)-relevance(a,q)||a.title.localeCompare(b.title);if(sort==='oldest'||sort==='newest')return ((year(a)||0)-(year(b)||0))*(sort==='newest'?-1:1)||a.title.localeCompare(b.title);if(sort==='checked')return String(b.last_checked||'').localeCompare(String(a.last_checked||''))||a.title.localeCompare(b.title);return a.title.localeCompare(b.title);});
   var pages=Math.max(1,Math.ceil(results.length/pageSize));currentPage=Math.min(currentPage,pages);
-  $('library-count').textContent=results.length+' '+(results.length===1?'record':'records')+(c?' · '+c.title:'');
+  $('library-count').textContent=results.length+' '+(results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+c.title:'');
   var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
   document.querySelectorAll('[data-library-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.libraryCategory===f.category));});
 
   $('library-results').classList.toggle('table-view',layout==='table');
   $('library-results').innerHTML=results.length?results.slice((currentPage-1)*pageSize,currentPage*pageSize).map(card).join(''):'<p class="empty">No matching records in this archive. Try broader filters or suggest a new record.</p>';
-  $('library-page').textContent='Page '+currentPage+' of '+pages;
+  $('library-page').textContent=tr('Page','Página')+' '+currentPage+' / '+pages;
   $('library-prev').disabled=currentPage===1;$('library-next').disabled=currentPage===pages;
   var p=new URLSearchParams();if(defaults&&!f.category)p.set('category','');if($('library-query').value.trim())p.set('q',$('library-query').value.trim());filters.forEach(function(k){if(f[k])p.set(k,f[k]);});if(sort!=='relevance')p.set('sort',sort);if(layout!=='grid')p.set('layout',layout);if(currentPage>1)p.set('page',String(currentPage));history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():''));
  }
@@ -114,6 +123,7 @@ function showCollections(){
  var symbols={'colonialism':'⌖','labor':'⛓','displacement':'⇄','repression':'▥','mass-violence':'✦','famine':'◇','medical':'✚','environment':'⌘','rights':'⚖','justice':'§','prevention':'◎','gender':'≋','disability':'✧','documents':'▤','claims':'?','press':'▣'};
  function stat(c){var list=members.get(c.id)||[],pub=list.filter(function(e){return e.status==='published';}).length;return {list:list,total:list.length,pub:pub};}
  function tile(c,group){var m=stat(c);return '<a class="collection collection-'+esc(group.key)+'" href="collections.html?collection='+encodeURIComponent(c.id)+'"><div class="collection-mark"><span class="collection-symbol" aria-hidden="true">'+esc(symbols[c.id]||'◆')+'</span><span>'+m.total+' linked records</span></div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description)+'</p><div class="collection-footer"><span class="collection-published"><i></i>'+m.pub+' published</span><span class="collection-open">Explore <span aria-hidden="true">→</span></span></div></a>';}
+ if(detail&&window.OAExhibitions&&window.OAResearch){window.OAExhibitions.open({detail:detail,list:members.get(detail.id),guide:guides[detail.id],people:people,collections:collections,members:members,country:country,symbol:symbols[detail.id],categoryName:categoryName,labels:labels,searchText:searchText});return;}
  var g=$('collection-grid'),query=$('collection-query');
  var toolbar=document.createElement('div');toolbar.className='collection-toolbar';toolbar.innerHTML='<div class="collection-tabs" role="group" aria-label="Collection group"><button data-collection-group="" aria-pressed="true">All themes</button>'+groups.map(function(x){return '<button data-collection-group="'+x.key+'" aria-pressed="false">'+esc(x.title)+'</button>';}).join('')+'</div><span id="collection-match-count" role="status"></span>';
  g.before(toolbar);
@@ -164,10 +174,10 @@ function transparency(){
  $('transparency-content').innerHTML=h;
  $('research-queue').innerHTML='<p class="small">'+queue.length+' proposed research subjects. None is presented as a verified new record until separately researched.</p>'+queue.map(function(q){return '<div class="queue-row"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.scope)+(q.source_lead?' · <a href="'+esc(q.source_lead)+'" target="_blank" rel="noopener">Source lead ↗</a>':' · Source discovery needed')+'</p></div><aside>'+esc(q.region)+'</aside></div>';}).join('');
 }
-Promise.all([get('data/events.json',true),get('data/good.json',true),get('data/expansion.json'),get('data/people.json'),get('data/collections.json'),get('data/research-queue.json'),get('data/current-patches.json'),get('data/portraits.json')]).then(function(r){
+Promise.all([get('data/events.json',true),get('data/good.json',true),get('data/expansion.json'),get('data/people.json'),get('data/collections.json'),get('data/research-queue.json'),get('data/current-patches.json'),get('data/portraits.json'),get('data/collection-guides.json')]).then(function(r){
  var seen=new Set();evs=asArray(r[0],'events').concat(asArray(r[1],'events'),asArray(r[2],'events')).filter(function(e){if(!e||!e.id||!e.type||seen.has(e.id))return false;seen.add(e.id);return true;});
  var patches=r[6]&&(r[6].patches||r[6])||{};evs.forEach(function(e){var p=patches[e.id];if(!p)return;if(p.current)e.current=p.current;if(p.court)e.court=p.court;if(p.sources_add){e.sources=e.sources||[];p.sources_add.forEach(function(s){if(!e.sources.some(function(x){return x.id===s.id;}))e.sources.push(s);});}});
- people=asArray(r[3],'people');collections=asArray(r[4],'collections');queue=asArray(r[5],'queue');portraits=r[7]||{};
+ people=asArray(r[3],'people');collections=asArray(r[4],'collections');queue=asArray(r[5],'queue');portraits=r[7]||{};guides=r[8]||{};
  if(['library','now','progress'].includes(page))library();else if(page==='collections')showCollections();else if(page==='people')showPeople();else if(page==='transparency')transparency();
 }).catch(function(e){var target=$('library-results')||$('collection-grid')||$('people-grid')||$('transparency-content');if(target)target.innerHTML='<p class="empty">Archive data could not be loaded. <a href="events/index.html">Open the original text index</a> or try refreshing.</p>';console.error(e);});
 })();
