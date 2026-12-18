@@ -26,7 +26,7 @@
 <!-- seo:end -->
 <link rel="stylesheet" href="assets/css/site.css?v=20261218c">
 <link rel="stylesheet" href="assets/css/theia.css?v=20261218c">
-<link rel="stylesheet" href="assets/css/institution.css?v=20261218-institution-1">
+<link rel="stylesheet" href="assets/css/institution.css?v=20261218-layout-1">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
 <link rel="preload" href="data/events.json" as="fetch" crossorigin>
@@ -79,10 +79,6 @@
     <h2 id="filters-title">Filter events</h2>
     <button type="button" id="close-filters" class="icon" aria-label="Close filters">&times;</button>
   </div>
-  <label class="field">Search
-    <input type="search" id="f-q" placeholder="Name, place, unit…" autocomplete="off" aria-controls="f-suggest">
-  </label>
-  <div id="f-suggest" class="suggest" role="listbox" aria-label="Matching events"></div>
   <fieldset class="field"><legend>Type of event</legend><div id="f-type" class="checks"></div></fieldset>
   <fieldset class="field"><legend>Years</legend>
     <div class="range">
@@ -202,7 +198,7 @@
 <h2>How it came to light</h2><ol><li><b>1975</b> Rockefeller Commission reports CIA drug testing on unwitting people and the death of Frank Olson <sup class="ref">[2]</sup></li><li><b>1977-08-03</b> Senate hearing on about 20,000 pages of surviving MKUltra financial records found after John Marks&#x27;s FOIA requests <sup class="ref">[1]</sup></li><li><b>2024-12</b> National Security Archive publishes key MKUltra records from the Marks collection <sup class="ref">[4]</sup></li><li><b>2026-06-30</b> House task force holds a hearing on MKUltra <sup class="ref">[10]</sup></li></ol>
 <h2>Key dates</h2><ol><li><b>1950-04-20</b> CIA Director Hillenkoetter authorizes BLUEBIRD, using drugs, hypnosis and polygraphs in interrogation. <sup class="ref">[4]</sup></li><li><b>1951</b> BLUEBIRD becomes ARTICHOKE under Deputy Director Allen Dulles. <sup class="ref">[4]</sup></li><li><b>1953-04-13</b> Dulles, now CIA Director, approves MKUltra; Sidney Gottlieb runs it. <sup class="ref">[1]</sup></li><li><b>1953</b> CIA safehouse opens in New York&#x27;s Greenwich Village to dose unwitting people with LSD. <sup class="ref">[5]</sup></li><li><b>1953-11-28</b> Frank Olson dies in New York nine days after being secretly given LSD at a CIA retreat. <sup class="ref">[3]</sup></li><li><b>1955</b> Operation Midnight Climax: a San Francisco safehouse where sex workers lure men to be dosed and watched through a two-way mirror. <sup class="ref">[5]</sup></li><li><b>1957</b> Dr. Ewen Cameron&#x27;s &#x27;depatterning&#x27; work at Montreal&#x27;s Allan Memorial Institute receives CIA funding through a front. <sup class="ref">[4]</sup></li><li><b>1957</b> Prisoners at the Atlanta federal penitentiary, including Whitey Bulger, are dosed with LSD in CIA-funded tests. <sup class="ref">[7]</sup></li><li><b>1963-07-26</b> CIA Inspector General criticizes the program and urges an end to testing on unwitting Americans. <sup class="ref">[4]</sup></li><li><b>1964</b> MKUltra is renamed MKSEARCH and scaled back; it ends in 1972. <sup class="ref">[1]</sup></li><li><b>1973-01</b> Helms orders MKUltra records destroyed. <sup class="ref">[1]</sup></li><li><b>1975-07-21</b> President Ford apologizes to the Olson family at the White House. <sup class="ref">[3]</sup></li><li><b>1977-08-03</b> Senate hearing on the surviving records. <sup class="ref">[1]</sup></li><li><b>2025-07</b> Quebec Superior Court authorizes a class action for Montreal victims against Canada, McGill University and the Royal Victoria Hospital. <sup class="ref">[8]</sup></li><li><b>2026-06-30</b> House task force hearing on MKUltra. <sup class="ref">[10]</sup></li></ol>
 <h2>Questions to consider</h2><ul><li>Most MKUltra files were destroyed. How should historians handle a story when the main records are gone?</li><li>Why do you think the surviving records were financial ones, and what can money records tell us?</li><li>Many scientists didn&#x27;t know the CIA was paying them. Are they responsible for what their research was used for?</li><li>Prisoners, patients and sex workers were chosen as subjects. Why do you think the CIA chose people with little power?</li></ul>
-<h2>Related events</h2><ul><li><a href='cointelpro.html'>COINTELPRO: FBI campaign against U.S. activist groups</a></li><li><a href='us-human-radiation-experiments.html'>U.S. human radiation experiments</a></li><li><a href='tuskegee-syphilis-study.html'>Tuskegee syphilis study</a></li></ul>
+<h2>Related events</h2><ul><li><a href='events/cointelpro.html'>COINTELPRO: FBI campaign against U.S. activist groups</a></li><li><a href='events/us-human-radiation-experiments.html'>U.S. human radiation experiments</a></li><li><a href='events/tuskegee-syphilis-study.html'>Tuskegee syphilis study</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.intelligence.senate.gov/sites/default/files/hearings/95mkultra.pdf'>Project MKULTRA, the CIA&#x27;s Program of Research in Behavioral Modification: Joint Hearing, August 3, 1977</a>, U.S. Senate Select Committee on Intelligence and Subcommittee on Health and Scientific Research. <span class='note'>Primary record</span></li>
 <li id='s2'><a href='https://www.fordlibrarymuseum.gov/rockefeller-commission-report-june-1975'>Report to the President by the Commission on CIA Activities Within the United States (Rockefeller Commission), June 1975</a>, Gerald R. Ford Presidential Library. <span class='note'>Primary record</span></li>
@@ -265,7 +261,7 @@
 </noscript>
 
 <script>window.OA_START = {"event": "mkultra"};</script>
-<script type="module" src="assets/js/boot.mjs?v=20261218-institution-1"></script>
+<script type="module" src="assets/js/boot.mjs?v=20261218-mission-1"></script>
 <script nomodule src="assets/vendor/globe.gl.min.js?v=20261218c"></script>
 <script nomodule src="assets/vendor/topojson-client.min.js?v=20261218c"></script>
 <script nomodule src="assets/js/app.js?v=20261218c"></script>
