@@ -14,8 +14,9 @@
     g.forEach(function (p) { var a=p.lat*rad,b=p.lng*rad; x+=Math.cos(a)*Math.cos(b);y+=Math.cos(a)*Math.sin(b);z+=Math.sin(a); });
     return {lat:Math.atan2(z,Math.hypot(x,y))/rad,lng:Math.atan2(y,x)/rad};
   }
-  function cluster(records, altitude, selected) {
-    var radius = Math.max(.14, Math.min(14, altitude * 6.3)), groups=[], singles=[];
+  function cluster(records, altitude, selected, density) {
+    var factor=density==="detailed"?.48:density==="compact"?1.55:1;
+    var radius = Math.max(.14, Math.min(20, altitude * 6.3*factor)), groups=[], singles=[];
     records.slice().sort(function(a,b){return a.id.localeCompare(b.id);}).forEach(function (e) {
       if (e.id === selected) { singles.push(e); return; }
       var p={lat:e.location.lat,lng:e.location.lng,record:e};
@@ -65,6 +66,20 @@
       button.addEventListener(name,function(ev){pointerGate.mark(ev);ev.stopPropagation();});
     });
   }
+  var layerOptions={density:'balanced',precision:true,base:'photo'},historicalLayer=null;
+  function parseHistorical(data){
+    if(!data||data.type!=='FeatureCollection'||!Array.isArray(data.features)||!data.features.length||data.features.length>2000)throw Error('Choose a nonempty GeoJSON FeatureCollection with up to 2,000 polygon features.');
+    var paths=[],vertices=0;
+    data.features.forEach(function(f){
+      var g=f&&f.geometry;if(!g||!['Polygon','MultiPolygon'].includes(g.type))throw Error('Only Polygon and MultiPolygon features are supported.');
+      var polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+      if(!Array.isArray(polys))throw Error('Invalid polygon geometry.');
+      polys.forEach(function(poly){if(!Array.isArray(poly)||!poly.length)throw Error('Invalid polygon.');poly.forEach(function(ring){if(!Array.isArray(ring)||ring.length<4)throw Error('Invalid polygon ring.');var pts=ring.map(function(p){vertices++;if(vertices>100000||!Array.isArray(p)||!Number.isFinite(p[0])||!Number.isFinite(p[1])||p[0]<-180||p[0]>180||p[1]<-90||p[1]>90)throw Error('Use a simplified WGS84 GeoJSON slice (maximum 100,000 coordinates).');return [p[0],p[1]];});if(pts[0][0]!==pts[pts.length-1][0]||pts[0][1]!==pts[pts.length-1][1])throw Error('Polygon rings must be closed.');paths.push(pts);});});
+    });
+    if(!paths.length)throw Error('No valid boundary outlines.');
+    return paths;
+  }
+  function historicalPath(ring){return ring.map(function(p,i){var pt=proj(p[1],p[0]);return (!i||Math.abs(p[0]-ring[i-1][0])>180?'M':'L')+pt[0].toFixed(1)+' '+pt[1].toFixed(1);}).join('');}
   var ui={}, callbacks={}, currentMode='globe', currentRecords=[], flatFeatures=[], flatLabels=[], flatScale=1, flatCenter={lat:0,lng:0}, flatDrag=null, flatMoved=false;
   var lang=function(en,es){return window.OAPrefs && window.OAPrefs.lang()==='es'?es:en;};
   function install() {
@@ -82,7 +97,7 @@
     brand.parentNode.insertBefore(link,brand);link.appendChild(brand);
     var nav=document.createElement('nav');nav.className='oa-institution-nav';nav.setAttribute('aria-label','Research navigation');
     nav.innerHTML='<a href="index.html" aria-current="page">'+lang('Atlas','Atlas')+'</a><a href="library.html">'+lang('Library','Biblioteca')+'</a><a href="collections.html">'+lang('Collections','Colecciones')+'</a><a href="people/index.html">'+lang('People','Personas')+'</a><details class="oa-nav-more"><summary>'+lang('More','Más')+'</summary><div><a href="now.html">Now · updates</a><a href="progress.html">The Good · progress &amp; repair</a><a href="history/index.html">'+lang('Country histories','Historias por país')+'</a><a href="transparency.html">'+lang('Transparency','Transparencia')+'</a><a href="methodology.html">'+lang('Evidence standard','Norma de evidencia')+'</a><a href="research.html">'+lang('Research sources','Fuentes')+'</a><a href="about.html">'+lang('About our mission','Nuestra misión')+'</a></div></details>';
-    header.appendChild(nav);if(window.OANavigation)window.OANavigation.init();
+    header.appendChild(nav);if(window.OAResearch)window.OAResearch.bind();if(window.OANavigation)window.OANavigation.init();
     var menu=nav.querySelector('details');
     menu.addEventListener('keydown',function(ev){if(ev.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}});
     document.addEventListener('pointerdown',function(ev){if(menu.open&&!menu.contains(ev.target))menu.open=false;});
@@ -105,17 +120,36 @@
     var maptools=document.createElement('div'); maptools.className='oa-canvas-tools';
     maptools.innerHTML='<div class="oa-view-switch" role="group" aria-label="View mode"><button data-view="globe" aria-pressed="true">3D</button><button data-view="map" aria-pressed="false">2D</button><button data-view="list" aria-pressed="false">'+lang('List','Lista')+'</button></div><div class="oa-map-control" role="group" aria-label="Map controls"><button data-map-action="plus" aria-label="Zoom in" title="Zoom in">+</button><button data-map-action="minus" aria-label="Zoom out" title="Zoom out">−</button><button data-map-action="home" aria-label="Reset map" title="Reset map">⌂</button><button data-map-action="labels" aria-label="Toggle geographic labels" title="Toggle geographic labels" aria-pressed="true">Aa</button><button data-map-action="borders" aria-label="Toggle present-day borders" title="Toggle present-day borders" aria-pressed="true">▧</button><button data-map-action="markers" aria-label="Switch between symbols and 3D icons" title="Toggle 3D marker icons" aria-pressed="false">◇</button><button data-map-action="rotate" aria-label="Toggle globe rotation" title="Toggle globe rotation" aria-pressed="false">↻</button></div>';
     document.body.appendChild(maptools);
+    var layers=document.createElement('details');layers.className='oa-layer-panel';layers.id='oa-layer-panel';
+    layers.innerHTML='<summary aria-label="Atlas layers">Layers</summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><h3>Map appearance</h3><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><input type="checkbox" id="oa-layer-precision" checked> Indicate geographic uncertainty</label><p class="oa-layer-hint">Dashed symbols indicate a location not recorded as exact. No precise radius is inferred.</p><h3>Historical boundaries</h3><p class="oa-layer-hint">Load a dated polygon GeoJSON slice. No file is uploaded. The historical outline is an imported reference, not a verified archive claim. Modern geography remains a separate layer.</p><a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener">CShapes historical mapping source ↗</a><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No historical layer loaded. Present-day boundaries are shown.</p></div>';
+    maptools.appendChild(layers);
+    var boundaryLegend=document.createElement('div');boundaryLegend.id='oa-historical-legend';boundaryLegend.className='oa-historical-legend';boundaryLegend.hidden=true;document.body.appendChild(boundaryLegend);
+    function refreshLayers(){document.body.classList.toggle('oa-hide-precision',!layerOptions.precision);if(callbacks.layers)callbacks.layers(layerOptions,historicalLayer);if(currentMode==='map')renderFlat();}
+    $('oa-layer-close').addEventListener('click',function(){layers.open=false;layers.querySelector('summary').focus();});
+    layers.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();layers.open=false;layers.querySelector('summary').focus();}});
+    $('oa-layer-density').addEventListener('change',function(){layerOptions.density=this.value;refreshLayers();});
+    $('oa-layer-base').addEventListener('change',function(){layerOptions.base=this.value;refreshLayers();});
+    $('oa-layer-precision').addEventListener('change',function(){layerOptions.precision=this.checked;refreshLayers();});
+    $('oa-layer-import').addEventListener('click',async function(){
+      var f=$('oa-layer-file').files[0],date=$('oa-layer-date').value.trim(),credit=$('oa-layer-credit').value.trim();
+      if(!f||!date||!credit){$('oa-layer-status').textContent='Choose a GeoJSON file and enter its date and attribution.';return;}
+      if(f.size>10*1024*1024){$('oa-layer-status').textContent='Choose a simplified GeoJSON file under 10 MB.';return;}
+      try{var paths=parseHistorical(JSON.parse(await f.text()));historicalLayer={date:date,credit:credit,paths:paths};boundaryLegend.textContent='Imported historical outline · '+date+' · '+credit;boundaryLegend.hidden=false;$('oa-layer-status').textContent='Loaded '+paths.length+' boundary outlines. Source: '+credit;$('oa-layer-remove').disabled=false;refreshLayers();}
+      catch(e){$('oa-layer-status').textContent=e.message||'Invalid GeoJSON.';}
+    });
+    $('oa-layer-remove').addEventListener('click',function(){historicalLayer=null;boundaryLegend.hidden=true;$('oa-layer-remove').disabled=true;$('oa-layer-status').textContent='Historical layer removed. Present-day boundary setting is unchanged.';refreshLayers();});
+    document.addEventListener('pointerdown',function(e){if(layers.open&&!layers.contains(e.target))layers.open=false;});
     var status=document.createElement('div');status.className='oa-atlas-status';status.id='oa-atlas-status';status.setAttribute('role','status');
     status.innerHTML='<span class="oa-status-dot"></span><span id="oa-atlas-status-text">'+lang('Preparing the atlas…','Preparando el atlas…')+'</span><a href="transparency.html">'+lang('Coverage & verification','Cobertura y verificación')+'</a>';document.body.appendChild(status);
     var loader=document.createElement('div');loader.id='oa-atlas-loading';loader.className='oa-loader';loader.setAttribute('role','status');
     loader.innerHTML='<span class="oa-loader-ring" aria-hidden="true"></span><h2>'+lang('Loading the Historical Atlas','Cargando el atlas histórico')+'</h2><p>'+lang('Preparing the globe and its records.','Preparando el globo y sus registros.')+'</p><a href="library.html">'+lang('Open research library instead','Abrir biblioteca de investigación')+'</a>';
     document.body.appendChild(loader);
     var flat=document.createElement('div');flat.id='oa-flat-map';flat.className='oa-flat-map';flat.hidden=true;
-    flat.innerHTML='<div class="oa-map-frame"><svg id="oa-map-svg" viewBox="0 0 1000 500" role="img" aria-label="World map, modern boundaries."><g id="oa-flat-world"></g><g id="oa-flat-labels"></g><g id="oa-flat-markers"></g></svg><div class="oa-map-caption">Present-day boundaries · equirectangular projection · locations may be approximate</div></div>';document.body.appendChild(flat);
+    flat.innerHTML='<div class="oa-map-frame"><svg id="oa-map-svg" viewBox="0 0 1000 500" role="img" aria-label="World map, modern boundaries."><g id="oa-flat-world"></g><g id="oa-flat-historical"></g><g id="oa-flat-labels"></g><g id="oa-flat-markers"></g></svg><div class="oa-map-caption">Present-day boundaries · equirectangular projection · locations may be approximate</div></div>';document.body.appendChild(flat);
     var list=document.createElement('section');list.id='oa-atlas-list';list.className='oa-atlas-list';list.hidden=true;list.setAttribute('aria-label','Current records');
     list.innerHTML='<header><div class="oa-list-heading"><h2>Records in this view</h2><a href="library.html">Full research library ↗</a></div><label class="oa-theia-search oa-theia-large"><span class="oa-theia-name">Theia</span><input type="search" id="oa-list-query" placeholder="Search these records by title, place, subject or question…" autocomplete="off"></label><p id="oa-list-count" role="status"></p></header><div id="oa-atlas-list-body"></div>';document.body.appendChild(list);
     var tray=document.createElement('aside');tray.id='oa-cluster-tray';tray.className='oa-cluster-tray';tray.hidden=true;tray.setAttribute('aria-labelledby','oa-cluster-title');
-    tray.innerHTML='<header><div class="oa-inspector-heading"><span class="oa-inspector-kicker">Geographic record group</span><h2 id="oa-cluster-title"></h2><p id="oa-cluster-note"></p></div><button id="oa-close-cluster" aria-label="Close record group">×</button></header><div class="oa-cluster-overview"><div><strong id="oa-cluster-count"></strong><span>Records</span></div><div><strong id="oa-cluster-published"></strong><span>Published</span></div><button type="button" id="oa-cluster-zoom">◎ Zoom to area</button></div><div class="oa-cluster-tools"><label class="oa-theia-search"><span class="oa-theia-name">Theia</span><input type="search" id="oa-cluster-query" placeholder="Search this group…" autocomplete="off"></label><div class="oa-group-sort"><span id="oa-cluster-results" role="status"></span><label>Sort <select id="oa-cluster-sort"><option value="chronological">Chronological</option><option value="title">Title A–Z</option><option value="recent">Newest first</option></select></label></div></div><div id="oa-cluster-body"></div>';document.body.appendChild(tray);
+    tray.innerHTML='<header><div class="oa-inspector-heading"><h2 id="oa-cluster-title"></h2><span id="oa-cluster-note"></span></div><div class="oa-inspector-actions"><button type="button" id="oa-cluster-expand" aria-pressed="false" aria-label="Expand record explorer" title="Expand record explorer">⛶</button><button id="oa-close-cluster" aria-label="Close record group">×</button></div></header><div class="oa-cluster-overview"><div><strong id="oa-cluster-count"></strong><span> records</span></div><div><strong id="oa-cluster-published"></strong><span> published</span></div><button type="button" id="oa-cluster-zoom">◎ Zoom to area</button></div><div class="oa-cluster-tools"><label class="oa-theia-search"><span class="oa-theia-name">Theia</span><input type="search" id="oa-cluster-query" placeholder="Search this group…" autocomplete="off"></label><div class="oa-group-sort"><span id="oa-cluster-results" role="status"></span><label>Sort <select id="oa-cluster-sort"><option value="chronological">Chronological</option><option value="title">Title A–Z</option><option value="recent">Newest first</option></select></label></div></div><div id="oa-cluster-body"></div>';document.body.appendChild(tray);
     ui={loader:loader,tools:maptools,status:status,flat:flat,list:list,tray:tray};
     maptools.addEventListener('click',function(ev){
       var b=ev.target.closest('button');if(!b)return;
@@ -130,6 +164,7 @@
     });
     function closeGroup(){closeCluster(true);}
     $('oa-close-cluster').addEventListener('click',closeGroup);
+    $('oa-cluster-expand').addEventListener('click',function(){var expanded=tray.classList.toggle('expanded');document.body.classList.toggle('cluster-expanded',expanded);this.setAttribute('aria-pressed',String(expanded));this.setAttribute('aria-label',expanded?'Return to docked record inspector':'Expand record explorer');this.title=this.getAttribute('aria-label');this.textContent=expanded?'↙':'⛶';});
     tray.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();closeGroup();}});
     var groupTimer,listTimer;$('oa-cluster-query').addEventListener('input',function(){clearTimeout(groupTimer);groupTimer=setTimeout(renderClusterRows,120);});$('oa-cluster-sort').addEventListener('change',renderClusterRows);$('oa-list-query').addEventListener('input',function(){clearTimeout(listTimer);listTimer=setTimeout(renderList,120);});
     $('oa-cluster-zoom').addEventListener('click',function(){if(ui.clusterZoom)ui.clusterZoom();});
@@ -163,12 +198,13 @@
     return {title:countries.length===1?countries[0]:countries.length===2?countries.join(' & '):'Regional records',countries:countries,published:records.filter(function(e){return e.status==='published';}).length};
   }
   function closeCluster(focus){
-    if(!ui.tray||ui.tray.hidden)return;ui.tray.hidden=true;document.body.classList.remove('cluster-open');
+    if(!ui.tray||ui.tray.hidden)return;ui.tray.hidden=true;ui.tray.classList.remove('expanded');document.body.classList.remove('cluster-open','cluster-expanded');
     if(focus&&ui.clusterOpener&&ui.clusterOpener.isConnected)ui.clusterOpener.focus({preventScroll:true});
   }
   function recordRow(e){
     var status=e.status==='published'?'Published':'Under review', evidence=String(e.evidence_strength||'Not assessed').replace(/-/g,' '),type=String((e.type||{}).primary||'Historical record').replace(/-/g,' ');
-    return '<a class="oa-record-row" data-record="'+esc(e.id)+'" href="events/'+esc(e.id)+'.html?view=text"><span class="oa-row-symbol" aria-hidden="true">'+esc(markerGlyph(e))+'</span><div class="oa-row-copy"><span class="oa-row-type">'+esc(type)+'</span><b>'+esc(e.title)+'</b><span>'+esc((e.date||{}).display)+' · '+esc((e.location||{}).country)+'</span><span class="oa-row-evidence"><i class="'+(e.status==='published'?'published':'review')+'">'+esc(status)+'</i> · '+esc(evidence)+'</span></div><span class="oa-row-arrow" aria-hidden="true">›</span></a>';
+    var precision=window.OAResearch?window.OAResearch.precision(e):{label:'Location precision not recorded',exact:false};
+    return '<a class="oa-record-row" data-record="'+esc(e.id)+'" href="events/'+esc(e.id)+'.html?view=text"><span class="oa-row-symbol" aria-hidden="true">'+esc(markerGlyph(e))+'</span><div class="oa-row-copy"><span class="oa-row-type">'+esc(type)+'</span><b>'+esc(e.title)+'</b><span>'+esc((e.date||{}).display)+' · '+esc((e.location||{}).country)+'</span><span class="oa-row-evidence"><i class="'+(e.status==='published'?'published':'review')+'">'+esc(status)+'</i> · '+esc(evidence)+'</span><span class="oa-row-precision '+(precision.exact?'exact':'uncertain')+'">'+esc(precision.label)+'</span></div><span class="oa-row-arrow" aria-hidden="true">›</span></a>';
   }
   function byDate(a,b){return (parseInt((a.date||{}).start,10)||0)-(parseInt((b.date||{}).start,10)||0)||a.title.localeCompare(b.title);}
   function scoped(q,records){
@@ -192,10 +228,10 @@
     ui.clusterOpener=opener;ui.clusterRecords=records;ui.clusterZoom=zoom;
     var info=clusterSummary(records);
     $('oa-cluster-title').textContent=info.title;
-    $('oa-cluster-note').textContent=info.countries.length>2?info.countries.join(' · '):'Records grouped by geographic proximity.';
+    $('oa-cluster-note').textContent=info.countries.length>2?info.countries.join(' · '):'Geographic records';
     $('oa-cluster-count').textContent=records.length;$('oa-cluster-published').textContent=info.published;
     $('oa-cluster-query').value='';$('oa-cluster-sort').value='chronological';$('oa-cluster-zoom').disabled=!zoom;
-    ui.tray.hidden=false;document.body.classList.add('cluster-open');renderClusterRows();$('oa-close-cluster').focus({preventScroll:true});
+    ui.tray.hidden=false;ui.tray.classList.remove('expanded');ui.tray.scrollTop=0;document.body.classList.remove('cluster-expanded');document.body.classList.add('cluster-open');$('oa-cluster-expand').setAttribute('aria-pressed','false');$('oa-cluster-expand').textContent='⛶';$('oa-cluster-expand').setAttribute('aria-label','Expand record explorer');renderClusterRows();$('oa-close-cluster').focus({preventScroll:true});
   }
   function showMode(mode){
     if(!ui.flat)return;currentMode=mode;document.body.dataset.atlasView=mode; if(ui.loader)ui.loader.hidden=mode!=='globe'||!!ui.loaded;
@@ -204,7 +240,7 @@
     ui.tools.querySelectorAll('[data-map-action]').forEach(function(b){b.disabled=mode==='list'||(mode==='map'&&['rotate','markers'].includes(b.dataset.mapAction));});
     if(mode==='map')renderFlat();
     if(mode==='list')renderList();
-    if(callbacks.mode)callbacks.mode(mode,ui.tools);
+    if(callbacks.mode)callbacks.mode(mode,ui.tools);if(callbacks.layers)callbacks.layers(layerOptions,historicalLayer);$('oa-layer-panel').hidden=mode==='list';
   }
   function update(records, selected){
     currentRecords=records;ui.selected=selected;if(ui.tray&&!ui.tray.hidden){var ids=new Set(records.map(function(e){return e.id;}));if(ui.clusterRecords.some(function(e){return !ids.has(e.id);}))closeCluster(false);}
@@ -239,10 +275,11 @@
     var center=proj(flatCenter.lat,flatCenter.lng),w=1000/flatScale,h=500/flatScale;
     svg.setAttribute('viewBox',[Math.max(0,Math.min(1000-w,center[0]-w/2)),Math.max(0,Math.min(500-h,center[1]-h/2)),w,h].join(' '));
     if(!world.childNodes.length && flatFeatures.length)world.innerHTML=flatFeatures.map(function(f,i){return '<path d="'+pathGeometry(f)+'" data-place="'+esc(f.properties.name||'')+'" class="oa-world-path" tabindex="-1"><title>'+esc(f.properties.name||'')+'</title></path>';}).join('');
+      $('oa-flat-historical').innerHTML=historicalLayer?historicalLayer.paths.map(function(r){return '<path d="'+historicalPath(r)+'" class="oa-historical-path"/>';}).join(''):'';
     var show=ui.tools.querySelector('[data-map-action="labels"]').getAttribute('aria-pressed')==='true';$('oa-flat-world').classList.toggle('oa-hide-borders',ui.tools.querySelector('[data-map-action="borders"]').getAttribute('aria-pressed')!=='true');
     labels.innerHTML=show?flatLabels.filter(function(l){return l.kind==='country'&&l.area>60/flatScale;}).slice(0,flatScale>2?130:28).map(function(l){var p=proj(l.lat,l.lng);return '<text x="'+p[0]+'" y="'+p[1]+'" class="oa-map-label" font-size="'+(8/Math.sqrt(flatScale))+'">'+esc(l.name)+'</text>';}).join(''):'';
-    var c=cluster(currentRecords,2.25/flatScale,ui.selected),units=6/flatScale;ui.flatClusterMap={};
-    markers.innerHTML=c.singles.map(function(e){var p=proj(e.location.lat,e.location.lng);return '<g data-record="'+esc(e.id)+'" role="button" tabindex="0" aria-label="'+esc(e.title)+'" transform="translate('+p+')"><circle r="'+(units*1.15)+'" class="oa-flat-pin"/><text class="oa-flat-glyph" font-size="'+(9/flatScale)+'" dy=".35em">'+esc(markerGlyph(e))+'</text><title>'+esc(e.title)+'</title></g>';}).join('')+c.clusters.map(function(g,i){var p=proj(g.location.lat,g.location.lng);ui.flatClusterMap[i]=g;return '<g data-cluster="'+i+'" role="button" tabindex="0" aria-label="'+g.members.length+' records in this area" transform="translate('+p+')"><circle r="'+(units*2.1)+'" class="oa-flat-cluster-halo"/><circle r="'+(units*1.7)+'" class="oa-flat-cluster"/><text font-size="'+(12/flatScale)+'" class="oa-cluster-text" dy=".35em">'+g.members.length+'</text></g>';}).join('');
+    var c=cluster(currentRecords,2.25/flatScale,ui.selected,layerOptions.density),units=6/flatScale;ui.flatClusterMap={};
+    markers.innerHTML=c.singles.map(function(e){var p=proj(e.location.lat,e.location.lng);return '<g data-record="'+esc(e.id)+'" role="button" tabindex="0" aria-label="'+esc(e.title)+'" transform="translate('+p+')"><circle r="'+(units*1.15)+'" class="oa-flat-pin '+(e.location.precision==='exact'?'':'oa-flat-uncertain')+'"/><text class="oa-flat-glyph" font-size="'+(9/flatScale)+'" dy=".35em">'+esc(markerGlyph(e))+'</text><title>'+esc(e.title)+' · '+esc(window.OAResearch?window.OAResearch.precision(e).label:'Location precision not recorded')+'</title></g>';}).join('')+c.clusters.map(function(g,i){var p=proj(g.location.lat,g.location.lng);ui.flatClusterMap[i]=g;return '<g data-cluster="'+i+'" role="button" tabindex="0" aria-label="'+g.members.length+' records in this area" transform="translate('+p+')"><circle r="'+(units*2.1)+'" class="oa-flat-cluster-halo"/><circle r="'+(units*1.7)+'" class="oa-flat-cluster"/><text font-size="'+(12/flatScale)+'" class="oa-cluster-text" dy=".35em">'+g.members.length+'</text></g>';}).join('');
   }
   function enrichStory(el){
     if(!el||el.hidden)return;
@@ -254,6 +291,6 @@
     headings.forEach(function(h,i){h.id='oa-section-'+i;var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.addEventListener('click',function(ev){ev.preventDefault();h.scrollIntoView({behavior:'auto',block:'start'});h.setAttribute('tabindex','-1');h.focus({preventScroll:true});});list.appendChild(a);});
     headings[0].before(nav);
   }
-  globalThis.OAAtlas={markerGate:markerGate,suppressGeography:suppressGeography,bindMarker:bindMarker,install:install,cluster:cluster,geographicLabels:geographicLabels,connect:function(c){callbacks=c||{};},update:update,ready:ready,fail:fail,showMode:showMode,openCluster:openCluster,closeCluster:closeCluster,clusterSummary:clusterSummary,markerGlyph:markerGlyph,features:setFeatures,enrichStory:enrichStory,mode:function(){return currentMode;}};
+  globalThis.OAAtlas={markerGate:markerGate,suppressGeography:suppressGeography,bindMarker:bindMarker,install:install,cluster:cluster,geographicLabels:geographicLabels,connect:function(c){callbacks=c||{};},update:update,ready:ready,fail:fail,showMode:showMode,openCluster:openCluster,closeCluster:closeCluster,clusterSummary:clusterSummary,markerGlyph:markerGlyph,features:setFeatures,parseHistorical:parseHistorical,layerOptions:function(){return layerOptions;},historicalLayer:function(){return historicalLayer;},enrichStory:enrichStory,mode:function(){return currentMode;}};
   if(typeof document!=='undefined')install();
 })();

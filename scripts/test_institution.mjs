@@ -68,3 +68,24 @@ assert.deepEqual(Array.from(await theia.searchScoped('Europe',['alpha','beta']))
 assert.deepEqual(Array.from(await theia.searchScoped('Example Archive',['alpha','beta'])),['alpha']);
 assert.ok(theia.matchText('education','Civic education archive'));
 console.log('Passed cluster inspector metadata, category symbols and scoped Theia query, geography, status and source matching.');
+
+// Research roadmap primitives use synthetic fixtures, never invented historical data.
+const fixture={type:'FeatureCollection',features:[{type:'Feature',properties:{name:'Test'},geometry:{type:'Polygon',coordinates:[[[0,0],[2,0],[2,2],[0,2],[0,0]]]}}]};
+assert.equal(sandbox.OAAtlas.parseHistorical(fixture).length,1);
+assert.throws(()=>sandbox.OAAtlas.parseHistorical({type:'FeatureCollection',features:[{geometry:{type:'Point',coordinates:[1,2]}}]}));
+assert.throws(()=>sandbox.OAAtlas.parseHistorical({type:'FeatureCollection',features:[{geometry:{type:'Polygon',coordinates:[[[0,0],[181,0],[1,1],[0,0]]]}}]}));
+const kv=new Map();const researchContext=vm.createContext({localStorage:{getItem:k=>kv.get(k)||null,setItem:(k,v)=>kv.set(k,v)}});
+vm.runInContext(read('assets/js/research-tools.js'),researchContext);
+const R=researchContext.OAResearch;
+assert.equal(R.precision({location:{precision:'exact'}}).exact,true);
+assert.equal(R.precision({location:{precision:'representative'}}).exact,false);
+assert.equal(R.toggle('collection','test'),true);assert.equal(R.saved('collection','test'),true);
+assert.equal(R.toggle('collection','test'),false);
+assert.equal(R.setNote('record:test','Research note'),true);assert.equal(R.notes()['record:test'],'Research note');
+assert.equal(R.sourceURL('a b','s1'),'source.html?record=a%20b&source=s1');
+assert.equal(R.safeURL('javascript:alert(1)'),'');
+const example={id:'test',title:'Example source',publisher:'Archive',url:'https://example.com',date:'1940',kind:'source'};
+assert.match(R.cite([example],'bibtex'),/@misc/);assert.match(R.cite([example],'ris'),/TY  - ELEC/);assert.match(R.cite([example],'plain'),/Example source/);
+assert.ok(data('collections').every(c=>data('collection-guides')[c.id]?.questions?.length>=3));
+assert.ok(data('glossary').every(t=>t.term&&t.definition&&t.definition_es&&t.source));
+console.log('Passed historical overlay validation, geographic precision, citation formats, local workspace and exhibition guide coverage.');
