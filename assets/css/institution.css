@@ -312,3 +312,12 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 @media(max-width:700px){.oa-layer-content{top:143px;right:9px;max-height:calc(100dvh - 157px)}}
 .oa-layer-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid #405062}.oa-layer-heading h3{font-size:17px;margin:0}.oa-layer-heading button{display:grid;place-items:center;min-width:32px;min-height:32px;border:1px solid #526375;border-radius:6px;background:#0b121c;color:#f4e6cf;font-size:20px;cursor:pointer}
 @media(min-width:701px){.oa-layer-content{right:105px}}
+
+/* The unoccupied atlas surface always owns its pan and zoom gestures. */
+.oa-institution:not(.text-view) #globe,.oa-institution:not(.text-view) #globe canvas,.oa-institution:not(.text-view) .node,.oa-institution:not(.text-view) .oa-cluster-button{touch-action:none}
+.oa-flat-map{touch-action:none;overscroll-behavior:contain;cursor:grab;overflow:hidden}
+.oa-map-frame{width:min(100%,calc(max(160px,100dvh - 280px)*2));max-width:1600px}
+#oa-map-svg{width:100%;aspect-ratio:2/1;height:auto;max-height:none;cursor:grab;touch-action:none}
+.oa-flat-map.is-dragging,.oa-flat-map.is-dragging #oa-map-svg,.oa-flat-map.is-dragging #oa-map-svg *{cursor:grabbing!important;user-select:none}
+#oa-map-svg:focus-visible{outline:2px solid #d1ae75;outline-offset:4px}
+@media(max-width:650px){.oa-flat-map{padding:20px 12px 135px}.oa-map-frame{width:100%}}

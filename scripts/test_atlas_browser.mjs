@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const base='http://127.0.0.1:8765/';
-const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const browser=await chromium.launch({headless:true,...(process.env.OA_CHROMIUM?{executablePath:process.env.OA_CHROMIUM}:{}),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const page=await browser.newPage({viewport:{width:1440,height:960},reducedMotion:'reduce'});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const open=async(path)=>{await page.goto(base+path,{waitUntil:'domcontentloaded'});};
@@ -19,6 +19,27 @@ try{
   if(await el.evaluate(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})){marker=el;break;}
  }
  assert.ok(marker,'a cluster is physically clickable on the 3D globe');
+ // Wheel over a projected HTML marker or side control must operate the globe,
+ // not the browser's page zoom. A cancelable wheel event is used for the pinch path.
+ const wheelOn=async(el,deltaY,ctrlKey=false)=>el.evaluate((target,{deltaY,ctrlKey})=>{
+   const r=target.getBoundingClientRect(),e=new WheelEvent('wheel',{deltaY,ctrlKey,clientX:r.x+r.width/2,clientY:r.y+r.height/2,bubbles:true,cancelable:true});
+   target.dispatchEvent(e);return e.defaultPrevented;
+ },{deltaY,ctrlKey});
+ const zoomCss=()=>page.locator('#globe').evaluate(el=>el.style.getPropertyValue('--zoom'));
+ const initialZoom=await zoomCss();
+ assert.ok(await wheelOn(page.locator('[data-map-action=labels]'),-120,true),'pinch on side controls is captured');
+ await page.waitForFunction(initial=>document.querySelector('#globe').style.getPropertyValue('--zoom')!==initial,initialZoom);
+ const afterSide=await zoomCss();
+ const single=page.locator('.node-anchor:not(.behind) .node').first();
+ await single.waitFor({state:'attached'});
+ assert.ok(await wheelOn(single,-120),'wheel on an individual marker is captured');
+ await page.waitForFunction(old=>document.querySelector('#globe').style.getPropertyValue('--zoom')!==old,afterSide);
+ assert.ok(await wheelOn(marker,120),'wheel on a cluster is captured');
+ // Reset the globe and reacquire the visible cluster after zoom changes its grouping.
+ await page.locator('[data-map-action=home]').click();await page.waitForTimeout(800);
+ marker=null;
+ for(let i=0;i<await candidates.count();i++){const el=candidates.nth(i);if(await el.evaluate(b=>{const r=b.getBoundingClientRect();return r.width&&r.height&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})){marker=el;break;}}
+ assert.ok(marker);
  await marker.click({timeout:10000});await visible('#oa-cluster-tray');
  assert.ok(await page.locator('#story').isHidden(),'a cluster must not open geography or a record behind it');
  await page.waitForFunction(()=>document.querySelectorAll('#oa-cluster-body .oa-record-row').length>1);
@@ -36,6 +57,21 @@ try{
  await page.locator('#oa-cluster-zoom').click();
  await page.locator('#oa-close-cluster').click();
  await page.locator('[data-view=map]').click();await visible('#oa-flat-map');
+ const mapSvg=page.locator('#oa-map-svg'),view=()=>mapSvg.getAttribute('viewBox');
+ const initialView=await view();
+ const mapBox=await mapSvg.boundingBox();
+ await page.mouse.move(mapBox.x+mapBox.width*.52,mapBox.y+mapBox.height*.55);
+ await page.mouse.wheel(0,-400);await page.waitForTimeout(250);
+ const zoomedView=await view();assert.ok(Number(zoomedView.split(' ')[2])<Number(initialView.split(' ')[2]),'2D wheel zoom');
+ await page.mouse.move(mapBox.x+mapBox.width*.55,mapBox.y+mapBox.height*.5);
+ await page.mouse.down();await page.mouse.move(mapBox.x+mapBox.width*.55-80,mapBox.y+mapBox.height*.5+40,{steps:8});await page.mouse.up();
+ assert.notEqual(await view(),zoomedView,'2D drag pans the view');
+ const draggedView=await view();
+ await mapSvg.focus();await page.keyboard.press('ArrowRight');
+ assert.notEqual(await view(),draggedView,'keyboard panning');
+ assert.ok(await wheelOn(page.locator('[data-map-action=labels]'),-100,true),'2D pinch over side control is captured');
+ await page.locator('[data-map-action=home]').click();
+ assert.equal(await view(),initialView,'2D reset fits world');
  await page.locator('[data-map-action=borders]').click();
  assert.equal(await page.locator('#oa-flat-world').evaluate(e=>e.classList.contains('oa-hide-borders')),true);
  // Synthetic test geometry, not a claim about any historical boundary.
@@ -62,16 +98,30 @@ try{
  console.log('Cluster filter, 2D map and list search passed.');
  await open('library.html');
  await visible('.record-card');
- assert.equal(await page.locator('.filter-panel').evaluate(el=>getComputedStyle(el).position),'sticky');
+ assert.ok(await page.locator('#library-filters').isHidden(),'filter dialog starts closed');
+ await page.locator('#mobile-filters').click();await visible('#library-filters');
+ assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'),'true');
+ await page.keyboard.press('Escape');await page.locator('#library-filters').waitFor({state:'hidden'});
+ assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'),'false');
+ assert.ok(await page.locator('.record-media').count()>0,'record cards include media or explicit fallback');
+ assert.ok(await page.locator('.record-media-missing').count()>0,'uncatalogued media is labelled');
  await page.locator('#library-query').fill('Civil Rights Act of 1964');
  await page.waitForFunction(()=>document.querySelector('#library-count')?.textContent?.includes('record')&&Array.from(document.querySelectorAll('.record-card h3')).some(el=>el.textContent.toLowerCase().includes('civil rights act')));
+ await page.locator('#mobile-filters').click();
  await page.locator('#filter-source').selectOption('primary');
+ await page.locator('#library-filter-done').click();
+ assert.equal(await page.locator('#library-filter-count').textContent(),'1');
+ await page.locator('#library-filters').waitFor({state:'hidden'});
  await page.waitForFunction(()=>!document.querySelector('#library-count').textContent.includes('searching')&&document.querySelector('.record-card'));
  await page.locator('.record-card button[data-save]').first().click();
  assert.equal(await page.locator('.record-card button[data-save]').first().getAttribute('aria-pressed'),'true');
  await page.locator('#library-table').click();
  await page.waitForFunction(()=>document.querySelector('#library-results').classList.contains('table-view'));
- console.log('Library query, source filter and save passed.');
+ await page.goto(base+'library.html');await visible('.record-card');
+ await page.locator('#library-query').fill('Christopher Columbus');
+ await page.waitForFunction(()=>document.querySelector('.record-media img')&&Array.from(document.querySelectorAll('.record-card h3')).some(el=>el.textContent.toLowerCase().includes('columbus')));
+ assert.ok(await page.locator('.record-media figcaption a').first().getAttribute('href'),'image attribution visible');
+ console.log('Library query, filter dialog, image attribution and save passed.');
  await open('collections.html');await visible('.collection');
  await page.locator('.collection-tabs button[data-collection-group=rights]').click();
  await page.waitForFunction(()=>document.querySelectorAll('.collection-group').length===1);

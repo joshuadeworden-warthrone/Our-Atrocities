@@ -1993,6 +1993,9 @@
         if(typeof globe.pathsData==='function')globe.pathsData(historical?historical.paths:[]).pathPoints(function(r){return r;}).pathPointLat(function(p){return p[1];}).pathPointLng(function(p){return p[0];}).pathPointAlt(.009).pathColor(function(){return '#ddb479';}).pathStroke(null);
         renderClustered(true);
       },
+      zoom:function(factor){if(!globe)return;var p=globe.pointOfView();globe.controls().autoRotate=false;
+        globe.pointOfView({lat:p.lat,lng:p.lng,altitude:Math.max(.13,Math.min(4,p.altitude/factor))},0);
+      },
       action:function(k,b){if(!globe)return;var p=globe.pointOfView(), controls=globe.controls();
         if(k==='plus'||k==='minus')globe.pointOfView({lat:p.lat,lng:p.lng,altitude:Math.max(.13,Math.min(4,p.altitude*(k==='plus'?.65:1.5)))},350);
         if(k==='home')globe.pointOfView({lat:39,lng:-98,altitude:2.3},650);
