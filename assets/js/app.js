@@ -81,9 +81,9 @@
     if (window.OA_START) { window.OA_START = null; try { history.replaceState(null, '', document.baseURI); } catch (e) {} }
     else if (/(^|[#&])(event|person)=/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   }
-  // The timeline opens on 1900 to today (Joshua, Dec 17). Older events (such as the Mongol conquests) appear when the
+  // The timeline opens on 1992 to today (Joshua, Dec 18; was 1900). Older events (such as the Mongol conquests) appear when the
   // reader drags the timeline back, searches for them, or opens one directly.
-  var DEFAULT_FROM = 1900;
+  var DEFAULT_FROM = 1992;
 
   function defaultState() {
     return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', region: '', has: [], killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
@@ -788,10 +788,14 @@
     h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
     if(window.OAResearch){var prec=window.OAResearch.precision(e);h+='<p class="oa-location-precision"><span class="'+(prec.exact?'exact':'uncertain')+'">'+esc(prec.label)+'</span> · <a href="glossary.html">What location precision means</a></p>';}
     h += '<p class="meta">' + (good ? 'Done by: ' : 'Responsible: ') + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
-    h += [e.type.primary].concat(e.type.secondary || []).map(function (t) {
+    // The death toll sits beside the type tags, near the top, for every event (Joshua, Dec 18). The Good shows people helped.
+    var toll;
+    if (good) { var helped = amountText(e.scale && e.scale.affected); toll = helped ? '<span class="tag oa-toll good"><small>Helped</small> ' + esc(helped) + '</span>' : ''; }
+    else { var kt = killedText(e); toll = '<span class="tag oa-toll' + (kt === 'Not estimated' ? ' none' : '') + '"><small>Killed</small> ' + esc(kt) + '</span>'; }
+    h += '<div class="oa-story-tags">' + toll + [e.type.primary].concat(e.type.secondary || []).map(function (t) {
       var ti = typeInfo[t] || { label: t, color: '#888' };
       return '<span class="tag" style="border-color:' + ti.color + '">' + esc(ti.label) + '</span>';
-    }).join('');
+    }).join('') + '</div>';
     h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>' + esc(evidenceLabel[e.evidence_strength] || 'Not assessed') + '</b></div>' +
       '<div><small>Editorial review</small><b>' + (e.status === 'published' ? 'Published' : 'Under review') + '</b></div>' +
       '<div><small>Legal record</small><b>' + ((e.court || []).length ? 'See court record below' : 'Not separately classified') + '</b></div></div>' +
@@ -800,8 +804,6 @@
     h += '<div class="oa-provenance"><div><strong>'+sources.length+'</strong><span>Source citations</span></div><div><strong>'+primary+'</strong><span>Primary records</span></div><div><strong>'+archived+'</strong><span>Archived links</span></div></div><p class="oa-provenance-note">'+(e.last_checked?'Recorded review date: '+esc(e.last_checked)+'. ':'No recorded review date. ')+'Source counts are not a measure of certainty.</p>';
 
     h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="library.html">Research library</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
-    if (good) { var helped = amountText(e.scale && e.scale.affected); if (helped) h += '<span class="tag good">Helped: ' + esc(helped) + '</span>'; }
-    else h += '<span class="tag">Killed: ' + esc(killedText(e)) + '</span>';
     return h;
   }
   function storyHtml(e) {

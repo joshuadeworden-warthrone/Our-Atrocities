@@ -378,3 +378,17 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 }
 /* Globe labels: the 3D renderer writes an inline depth z-index on every marker, so a nearer neighbour could cover the selected label. */
 .oa-institution .node-anchor.active,.oa-institution .node-anchor:hover,.oa-institution .node-anchor:focus-within{z-index:2147483000!important}
+/* Every Theia search bar carries a gold border glow (Joshua, Dec 18), brighter while typing. */
+.oa-institution .theia-form,.oa-institution .theia-toggle,.oa-theia-search,.oa-cluster-tools .oa-theia-search{border-color:#d1ae75!important;box-shadow:0 0 0 1px #d1ae7533,0 0 14px 1px rgba(240,200,90,.32)!important}
+.oa-institution .theia-form:focus-within,.oa-institution .theia.open .theia-form,.oa-theia-search:focus-within{border-color:#f0c85a!important;box-shadow:0 0 0 1px #f0c85a55,0 0 22px 3px rgba(240,200,90,.45)!important}
+/* Death toll beside the type tags at the top of every story (Joshua, Dec 18). */
+.oa-story-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
+.oa-story-tags .tag{margin:0}
+.oa-institution .story .tag.oa-toll,.story .tag.oa-toll{font-size:13px;font-weight:700;padding:4px 9px;color:#ffd9d9;border-color:#e05858;background:#e0585822;letter-spacing:.01em}
+.oa-institution .story .tag.oa-toll small,.story .tag.oa-toll small{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#f0a0a0;margin-right:3px}
+.oa-institution .story .tag.oa-toll.none{color:#c6d0dc;border-color:#5a6676;background:#ffffff08}
+.oa-institution .story .tag.oa-toll.none small{color:#9aa6b4}
+.oa-institution .story .tag.oa-toll.good{color:#d8f5e0;border-color:#6fd08c;background:#6fd08c1c}
+.oa-institution .story .tag.oa-toll.good small{color:#9fdcb1}
+/* Long titles wrap inside the marker popup instead of running out of its box (Joshua, Dec 18). */
+.oa-institution .node-anchor .node-label,.node-anchor .node-label{white-space:normal;width:max-content;min-width:0;max-width:min(260px,72vw);overflow-wrap:break-word;text-wrap:balance;box-sizing:border-box}
