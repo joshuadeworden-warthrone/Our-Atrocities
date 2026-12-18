@@ -319,6 +319,14 @@ figure.photo figcaption { font-size: 13px; color: var(--muted); margin-top: 6px;
 figure.thumb { margin: 0 0 10px; }
 figure.thumb img { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #0d1220; }
 @media (max-width: 700px) { figure.thumb img { height: 110px; } }
+.tour figure.photo { margin: 0 0 10px; }
+.tour figure.photo img { max-height: 200px; object-fit: contain; background: #0b0f1a; }
+.tour figure.photo figcaption { font-size: 12px; }
+.tour-sources { margin: 10px 0; padding: 8px 12px; border-left: 2px solid var(--accent); background: rgba(255,255,255,.03); border-radius: 0 6px 6px 0; }
+.tour-sources h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.tour-sources ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.tour-sources li { margin: 2px 0; }
+@media (max-width: 700px) { .tour figure.photo img { max-height: 130px; } }
 .legend .glyph { width: 14px; text-align: center; font-size: 13px; text-shadow: 0 0 6px currentColor; }
 
 /* ---------- Lessons (collection cards) ---------- */
