@@ -3,7 +3,7 @@
 'use strict';
 var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-var page=document.currentScript.dataset.page, evs=[], people=[], collections=[], queue=[];
+var page=document.currentScript.dataset.page, evs=[], people=[], collections=[], queue=[], portraits={};
 var labels={established:'Established','well-documented':'Well documented',contested:'Contested',unproven:'Unproven claim',disproven:'Disproven claim'};
 var types={'genocide':'Genocide','massacre':'Massacre','war-crime':'War crime','torture-detention':'Torture and detention abuse','forced-removal':'Forced removal and internment','enslavement-forced-labor':'Enslavement and forced labor','repression':'Repression','famine':'Famine','covert-intervention':'Covert intervention','protest-resistance':'Protest and resistance','covert-program':'Covert program','human-experimentation':'Human experimentation','conquest-occupation':'Conquest and occupation','rights-law':'Rights and laws','welfare-opportunity':'Welfare and opportunity','humanitarian-aid':'Humanitarian aid','environment-health':'Environment and health','redress-apology':'Redress and apology','justice-accountability':'Justice and accountability','science-security':'Science and security'};
 var normalize=function(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
@@ -26,57 +26,128 @@ function categoryHas(e,c){if(!c)return true;if(c==='claims')return theory(e);if(
 function option(select,value,label){var o=document.createElement('option');o.value=value;o.textContent=label||value;select.appendChild(o);}
 function periodHas(e,p){if(!p)return true;var y=year(e),ranges={ancient:[-99999,1499],early:[1500,1799],1800:[1800,1899],1900:[1900,1945],cold:[1946,1991],modern:[1992,99999]};return y!==null&&ranges[p]&&y>=ranges[p][0]&&y<=ranges[p][1];}
 var saved=new Set(), currentPage=1, layout='grid', pageSize=24;
+var categoryName=function(e){return theory(e)?'Claim check':good(e)?'The Good':types[e.type.primary]||e.type.primary;};
+function countSources(e){var src=e.sources||[];return {total:src.length,primary:src.filter(function(s){return s.tier===1;}).length,archived:src.filter(function(s){return !!s.archived_url;}).length};}
+function searchText(e){
+ var sections=e.sections||{},flatten=function(x){return typeof x==='string'?x:Array.isArray(x)?x.map(flatten).join(' '):x&&typeof x==='object'?Object.values(x).map(flatten).join(' '):'';};
+ return normalize([e.title,e.id,(e.location||{}).name,country(e).join(' '),(e.responsible||[]).map(function(r){return r.party;}).join(' '),types[e.type.primary],flatten(sections),(e.sources||[]).map(function(x){return [x.publisher,x.title].join(' ');}).join(' ')].join(' '));
+}
+function relevance(e,q){if(!q)return e.status==='published'?2:0;var t=normalize(e.title),w=q.split(/\s+/);return (t===q?100:0)+(t.includes(q)?30:0)+w.filter(function(x){return t.includes(x);}).length*8+(e.status==='published'?2:0);}
+function picture(p,full){var m=portraits[p.id];if(!m)return '<div class="person-portrait portrait-missing" aria-label="Portrait not yet cleared"><span>Portrait pending</span></div>';
+ return '<figure class="person-portrait"><img src="'+esc(m.src)+'" alt="'+esc(m.alt)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden class="portrait-missing">Image unavailable</span><figcaption><a href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.credit)+'</a> · '+(m.license_url?'<a href="'+esc(m.license_url)+'" target="_blank" rel="noopener">'+esc(m.license)+'</a>':esc(m.license))+'</figcaption></figure>';}
+function sectionLabel(id){return {'history':'History','covert':'Covert','claims':'Claims','good':'The Good','now':'Now'}[id]||'All records';}
+
 try{saved=new Set(JSON.parse(localStorage.getItem('oa-saved-records')||'[]'));}catch(e){}
 function card(e){
- var num=(e.sources||[]).length, primary=(e.sources||[]).filter(function(s){return s.tier===1;}).length;
- var kind=theory(e)?'Claim check':good(e)?'The Good':types[e.type.primary]||e.type.primary;
- return '<article class="record-card"><div><div class="record-kind">'+esc(kind)+'</div><h3><a href="'+eventURL(e)+'">'+esc(e.title)+'</a></h3><div class="record-date">'+esc((e.date||{}).display||'')+' · '+esc(country(e).join(', '))+'</div></div><div class="record-bottom"><span class="chip '+(e.status==='published'?'published':'review')+'">'+status(e)+'</span><span class="chip '+(theory(e)?'claim':'')+'">'+esc(labels[e.evidence_strength]||'Not assessed')+'</span><span class="small">'+num+' sources · '+primary+' primary</span></div><div class="record-actions"><a href="'+mapURL(e)+'">View on globe ↗</a><button class="save" data-save="'+esc(e.id)+'" aria-pressed="'+saved.has(e.id)+'">'+(saved.has(e.id)?'Saved ✓':'Save record')+'</button></div></article>';
+ var c=countSources(e),kind=categoryName(e),current=e.current&&e.current.status;
+ return '<article class="record-card"><div class="record-header"><div class="record-kind">'+esc(kind)+'</div><button class="save" data-save="'+esc(e.id)+'" aria-label="'+(saved.has(e.id)?'Remove saved record':'Save record')+'" aria-pressed="'+saved.has(e.id)+'">'+(saved.has(e.id)?'Saved ✓':'Save +')+'</button></div><div><h3><a href="'+eventURL(e)+'">'+esc(e.title)+'</a></h3><div class="record-date">'+esc((e.date||{}).display||'')+' · '+esc(country(e).join(', '))+'</div>'+(current?'<div class="current-meta">Recorded update: '+esc(e.current.as_of||'Date not recorded')+'</div>':'')+'</div><div class="record-bottom"><span class="chip '+(e.status==='published'?'published':'review')+'">'+status(e)+'</span><span class="chip '+(theory(e)?'claim':'')+'">'+esc(labels[e.evidence_strength]||'Not assessed')+'</span><span class="small">'+c.total+' citations · '+c.primary+' primary'+(c.archived?' · '+c.archived+' archived':'')+'</span></div><div class="record-actions"><a class="read-record" href="'+eventURL(e)+'">Read record ↗</a><a href="'+mapURL(e)+'">On globe</a><button class="citation-copy" data-citation="'+esc(e.id)+'">Cite</button></div></article>';
 }
 function library(){
- var filters=['collection','category','country','period','evidence','status','saved'];
+ var filters=['collection','category','country','period','evidence','status','source','saved'];
+ var defaults=page==='now'?'now':page==='progress'?'good':'';
+ var index=new Map(evs.map(function(e){return [e.id,searchText(e)];}));
+
  collections.forEach(function(c){option($('filter-collection'),c.id,c.title);});
  Array.from(new Set(evs.flatMap(country))).sort().forEach(function(c){option($('filter-country'),c);});
  Object.keys(labels).forEach(function(k){option($('filter-evidence'),k,labels[k]);});
  var url=new URLSearchParams(location.search);
  filters.forEach(function(k){if(url.has(k))$('filter-'+k).value=url.get(k);});
+ if(defaults&&!url.has('category'))$('filter-category').value=defaults;
+ if(url.get('layout')==='table')layout='table';
+ ['grid','table'].forEach(function(k){$('library-'+k).setAttribute('aria-pressed',String(k===layout));});
+ currentPage=Math.max(1,parseInt(url.get('page')||'1',10)||1);
+
  $('library-query').value=url.get('q')||'';
- if(url.has('sort'))$('library-sort').value=url.get('sort');
- function render(reset){
+ if(url.has('sort'))$('library-sort').value=url.get('sort');else if(page==='now')$('library-sort').value='updates';
+ var renderVersion=0;
+ async function render(reset){
+  var version=++renderVersion;
   if(reset)currentPage=1;
   var q=normalize($('library-query').value.trim()),c=collections.find(function(x){return x.id===$('filter-collection').value;}),f={};
   filters.forEach(function(k){f[k]=$('filter-'+k).value;});
   var results=evs.filter(function(e){
-   var hay=normalize([e.title,(e.location||{}).name,country(e).join(' '),(e.responsible||[]).map(function(r){return r.party;}).join(' '),types[e.type.primary],e.id].join(' '));
-   return (!q||q.split(/\s+/).every(function(w){return hay.includes(w);}))&&collectionHas(e,c)&&categoryHas(e,f.category)&&(!f.country||country(e).includes(f.country))&&periodHas(e,f.period)&&(!f.evidence||e.evidence_strength===f.evidence)&&(!f.status||(f.status==='published'?e.status==='published':e.status!=='published'))&&(!f.saved||saved.has(e.id));
+   var hay=index.get(e.id),src=countSources(e);
+   return collectionHas(e,c)&&categoryHas(e,f.category)&&(!f.country||country(e).includes(f.country))&&periodHas(e,f.period)&&(!f.evidence||e.evidence_strength===f.evidence)&&(!f.status||(f.status==='published'?e.status==='published':e.status!=='published'))&&(!f.source||(f.source==='primary'?src.primary>0:f.source==='archived'?src.archived>0:src.total===0))&&(!f.saved||saved.has(e.id));
   });
+  var searchRanks=new Map();
+  if(q){
+   $('library-count').textContent='Theia is searching…';
+   try{
+    if(!window.Theia||!window.Theia.searchScoped)throw new Error('Search engine unavailable');
+    var ids=await window.Theia.searchScoped($('library-query').value,results.map(function(e){return e.id;}));ids.forEach(function(id,i){searchRanks.set(id,i);});
+    results=results.filter(function(e){return searchRanks.has(e.id);});
+   }catch(err){results=results.filter(function(e){return q.split(/\s+/).every(function(w){return index.get(e.id).includes(w);});});}
+   if(version!==renderVersion)return;
+  }
   var sort=$('library-sort').value;
-  results.sort(function(a,b){if(sort==='oldest'||sort==='newest')return ((year(a)||0)-(year(b)||0))*(sort==='newest'?-1:1)||a.title.localeCompare(b.title);if(sort==='checked')return String(b.last_checked||'').localeCompare(String(a.last_checked||''))||a.title.localeCompare(b.title);return a.title.localeCompare(b.title);});
+  results.sort(function(a,b){if(sort==='updates')return String((b.current||{}).as_of||'').localeCompare(String((a.current||{}).as_of||''))||a.title.localeCompare(b.title);if(sort==='relevance')return q&&searchRanks.size?searchRanks.get(a.id)-searchRanks.get(b.id):relevance(b,q)-relevance(a,q)||a.title.localeCompare(b.title);if(sort==='oldest'||sort==='newest')return ((year(a)||0)-(year(b)||0))*(sort==='newest'?-1:1)||a.title.localeCompare(b.title);if(sort==='checked')return String(b.last_checked||'').localeCompare(String(a.last_checked||''))||a.title.localeCompare(b.title);return a.title.localeCompare(b.title);});
   var pages=Math.max(1,Math.ceil(results.length/pageSize));currentPage=Math.min(currentPage,pages);
-  $('library-count').textContent=results.length+' records'+(c?' · '+c.title:'');
+  $('library-count').textContent=results.length+' '+(results.length===1?'record':'records')+(c?' · '+c.title:'');
+  var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
+  document.querySelectorAll('[data-library-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.libraryCategory===f.category));});
+
   $('library-results').classList.toggle('table-view',layout==='table');
   $('library-results').innerHTML=results.length?results.slice((currentPage-1)*pageSize,currentPage*pageSize).map(card).join(''):'<p class="empty">No matching records in this archive. Try broader filters or suggest a new record.</p>';
   $('library-page').textContent='Page '+currentPage+' of '+pages;
   $('library-prev').disabled=currentPage===1;$('library-next').disabled=currentPage===pages;
-  var p=new URLSearchParams();if($('library-query').value.trim())p.set('q',$('library-query').value.trim());filters.forEach(function(k){if(f[k])p.set(k,f[k]);});if(sort!=='title')p.set('sort',sort);history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():''));
+  var p=new URLSearchParams();if(defaults&&!f.category)p.set('category','');if($('library-query').value.trim())p.set('q',$('library-query').value.trim());filters.forEach(function(k){if(f[k])p.set(k,f[k]);});if(sort!=='relevance')p.set('sort',sort);if(layout!=='grid')p.set('layout',layout);if(currentPage>1)p.set('page',String(currentPage));history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():''));
  }
  ['library-sort'].concat(filters.map(function(k){return 'filter-'+k;})).forEach(function(id){$(id).addEventListener('change',function(){render(true);});});
  $('library-search').addEventListener('submit',function(e){e.preventDefault();render(true);});
  var timer; $('library-query').addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){render(true);},180);});
- $('filters-reset').addEventListener('click',function(){filters.forEach(function(k){$('filter-'+k).value='';});$('library-query').value='';$('library-sort').value='title';render(true);});
+ $('filters-reset').addEventListener('click',function(){filters.forEach(function(k){$('filter-'+k).value='';});$('filter-category').value=defaults;$('library-query').value='';$('library-sort').value='relevance';render(true);});
+ $('active-filters').addEventListener('click',function(ev){var b=ev.target.closest('[data-clear]');if(!b)return;if(b.dataset.clear==='q')$('library-query').value='';else $('filter-'+b.dataset.clear).value='';render(true);});
+ $('library-categories').addEventListener('click',function(ev){var b=ev.target.closest('[data-library-category]');if(!b)return;$('filter-category').value=b.dataset.libraryCategory;render(true);});
+ $('mobile-filters').addEventListener('click',function(){var panel=document.querySelector('.filter-panel'),open=panel.classList.toggle('mobile-open');$('mobile-filters').setAttribute('aria-expanded',String(open));});
+ $('copy-library-view').addEventListener('click',function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy view link';},1800);}).catch(function(){prompt('Copy view link',location.href);});else prompt('Copy view link',location.href);});
+
  ['grid','table'].forEach(function(k){$('library-'+k).addEventListener('click',function(){layout=k;['grid','table'].forEach(function(m){$('library-'+m).setAttribute('aria-pressed',String(k===m));});render(false);});});
  $('library-prev').addEventListener('click',function(){currentPage--;render(false);$('library-count').scrollIntoView({block:'start'});});
  $('library-next').addEventListener('click',function(){currentPage++;render(false);$('library-count').scrollIntoView({block:'start'});});
- $('library-results').addEventListener('click',function(ev){var b=ev.target.closest('button[data-save]');if(!b)return;var id=b.dataset.save;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem('oa-saved-records',JSON.stringify(Array.from(saved)));}catch(e){}if($('filter-saved').value){render(false);}else{b.setAttribute('aria-pressed',String(saved.has(id)));b.textContent=saved.has(id)?'Saved ✓':'Save record';}});
- render(true);
+ $('library-results').addEventListener('click',function(ev){var cite=ev.target.closest('button[data-citation]');if(cite){var e=evs.find(function(x){return x.id===cite.dataset.citation;});if(e){var str='Our Atrocities. “'+e.title+'.” '+(e.date&&e.date.display||'')+'. '+(e.status==='published'?'Published record.':'Record under editorial review.')+' '+new URL(eventURL(e),document.baseURI).href;if(navigator.clipboard)navigator.clipboard.writeText(str).then(function(){cite.textContent='Copied';setTimeout(function(){cite.textContent='Cite';},1800);}).catch(function(){prompt('Copy citation',str);});else prompt('Copy citation',str);}return;}var b=ev.target.closest('button[data-save]');if(!b)return;var id=b.dataset.save;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem('oa-saved-records',JSON.stringify(Array.from(saved)));}catch(e){}if($('filter-saved').value){render(false);}else{b.setAttribute('aria-pressed',String(saved.has(id)));b.textContent=saved.has(id)?'Saved ✓':'Save +';b.setAttribute('aria-label',saved.has(id)?'Remove saved record':'Save record');}});
+ render(false);
 }
 function showCollections(){
- $('collection-grid').innerHTML=collections.map(function(c){var count=evs.filter(function(e){return collectionHas(e,c);}).length;return '<a class="collection" href="library.html?collection='+encodeURIComponent(c.id)+'"><div class="collection-mark"><span>CURATED COLLECTION</span><span aria-hidden="true">↗</span></div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description)+'</p><span class="collection-count">'+count+' matching records</span></a>';}).join('');
+ var groups=[{title:'Systems and consequences',key:'systems',ids:['colonialism','labor','displacement','repression','mass-violence','famine','medical','environment']},{title:'Rights, resistance and repair',key:'rights',ids:['rights','justice','prevention','gender','disability']},{title:'Evidence and accountability',key:'evidence',ids:['documents','claims','press']}];
+ var selected=new URLSearchParams(location.search).get('collection'),detail=collections.find(function(c){return c.id===selected;}),generation=0,activeGroup='';
+ var members=new Map(collections.map(function(c){return [c.id,evs.filter(function(e){return collectionHas(e,c);})];}));
+ var symbols={'colonialism':'⌖','labor':'⛓','displacement':'⇄','repression':'▥','mass-violence':'✦','famine':'◇','medical':'✚','environment':'⌘','rights':'⚖','justice':'§','prevention':'◎','gender':'≋','disability':'✧','documents':'▤','claims':'?','press':'▣'};
+ function stat(c){var list=members.get(c.id)||[],pub=list.filter(function(e){return e.status==='published';}).length;return {list:list,total:list.length,pub:pub};}
+ function tile(c,group){var m=stat(c);return '<a class="collection collection-'+esc(group.key)+'" href="collections.html?collection='+encodeURIComponent(c.id)+'"><div class="collection-mark"><span class="collection-symbol" aria-hidden="true">'+esc(symbols[c.id]||'◆')+'</span><span>'+m.total+' linked records</span></div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description)+'</p><div class="collection-footer"><span class="collection-published"><i></i>'+m.pub+' published</span><span class="collection-open">Explore <span aria-hidden="true">→</span></span></div></a>';}
+ var g=$('collection-grid'),query=$('collection-query');
+ var toolbar=document.createElement('div');toolbar.className='collection-toolbar';toolbar.innerHTML='<div class="collection-tabs" role="group" aria-label="Collection group"><button data-collection-group="" aria-pressed="true">All themes</button>'+groups.map(function(x){return '<button data-collection-group="'+x.key+'" aria-pressed="false">'+esc(x.title)+'</button>';}).join('')+'</div><span id="collection-match-count" role="status"></span>';
+ g.before(toolbar);
+ toolbar.addEventListener('click',function(ev){var b=ev.target.closest('[data-collection-group]');if(!b)return;activeGroup=b.dataset.collectionGroup;toolbar.querySelectorAll('button').forEach(function(a){a.setAttribute('aria-pressed',String(a===b));});render();});
+ if(detail){
+  var m=stat(detail),related=collections.filter(function(c){return c.id!==detail.id&&(members.get(c.id)||[]).some(function(e){return m.list.some(function(x){return x.id===e.id;});});}).slice(0,3);
+  $('collection-detail').hidden=false;$('collection-detail').innerHTML='<a class="back-link" href="collections.html">← All collections</a><div class="collection-detail-heading"><span class="collection-symbol" aria-hidden="true">'+esc(symbols[detail.id]||'◆')+'</span><div><h2>'+esc(detail.title)+'</h2><p>'+esc(detail.description)+'</p></div></div><div class="collection-detail-metrics"><div><strong>'+m.total+'</strong><span>Linked records</span></div><div><strong>'+m.pub+'</strong><span>Published</span></div><div><strong>'+(m.total-m.pub)+'</strong><span>Under review</span></div></div><div class="collection-detail-actions"><a class="btn primary" href="library.html?collection='+encodeURIComponent(detail.id)+'">Explore all records</a><a class="btn" href="library.html?collection='+encodeURIComponent(detail.id)+'&amp;status=published">Published only</a></div><details class="collection-method"><summary>How this collection is assembled</summary><p>Records are matched by topic categories and keywords. This is a connected archive view, not an exhaustive historical survey. Editorial review and evidence labels remain visible on individual records.</p></details>'+(related.length?'<div class="collection-related"><span>Related themes</span>'+related.map(function(c){return '<a href="collections.html?collection='+encodeURIComponent(c.id)+'">'+esc(c.title)+'</a>';}).join('')+'</div>':'');
+  toolbar.querySelector('.collection-tabs').hidden=true;query.placeholder='Ask Theia about this collection…';
+ }
+ async function render(){
+  var id=++generation,q=query.value.trim(),ids=null;
+  if(q&&window.Theia&&window.Theia.searchScoped){
+   $('collection-match-count').textContent='Theia is searching…';
+   try{ids=new Set(await window.Theia.searchScoped(q,(detail?members.get(detail.id):evs).map(function(e){return e.id;})));}catch(err){}
+   if(id!==generation)return;
+  }
+  if(detail){
+   var list=members.get(detail.id).filter(function(e){return e.status==='published'&&(!q||(ids?ids.has(e.id):searchText(e).includes(normalize(q))));}).sort(function(a,b){return (year(a)||0)-(year(b)||0)||a.title.localeCompare(b.title);});
+   $('collection-match-count').textContent=list.length+' published records'+(list.length>12?' · previewing 12':'');g.className='result-list';g.innerHTML=list.slice(0,12).map(function(e){return '<article class="record-card"><div class="record-kind">'+esc(categoryName(e))+'</div><h3><a href="'+eventURL(e)+'">'+esc(e.title)+'</a></h3><div class="record-date">'+esc(e.date.display)+' · '+esc(country(e).join(', '))+'</div><div class="record-bottom"><span class="chip published">Published</span><span class="chip">'+esc(labels[e.evidence_strength]||'Not assessed')+'</span></div><div class="record-actions"><a href="'+eventURL(e)+'">Read record ↗</a><a href="'+mapURL(e)+'">On globe</a></div></article>';}).join('')||'<p class="empty">No published records match this search. Open the full library to explore records under review.</p>';
+   return;
+  }
+  var count=0;g.className='collection-sections';g.innerHTML=groups.filter(function(group){return !activeGroup||activeGroup===group.key;}).map(function(group){
+   var list=collections.filter(function(c){return group.ids.includes(c.id)&&(!q||(window.Theia&&window.Theia.matchText?window.Theia.matchText(q,c.title+' '+c.description):normalize(c.title+' '+c.description).includes(normalize(q)))||(ids&&members.get(c.id).some(function(e){return ids.has(e.id);})));});
+   if(!list.length)return '';count+=list.length;return '<section class="collection-group"><h2>'+esc(group.title)+'</h2><div class="section-grid">'+list.map(function(c){return tile(c,group);}).join('')+'</div></section>';
+  }).join('')||'<p class="empty">No matching collection.</p>';
+  $('collection-match-count').textContent=count+' collections';
+ }
+ var timer;query.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(render,140);});render();
 }
 function showPeople(){
- function render(){var q=normalize($('people-query').value),list=people.filter(function(p){return normalize([p.name,p.role,p.life,p.summary].join(' ')).includes(q);}).sort(function(a,b){return a.name.localeCompare(b.name);});
- $('people-count').textContent=list.length+' personal stories · editorial status shown separately';
- $('people-grid').innerHTML=list.length?list.map(function(p){var e=evs.find(function(e){return e.id===p.event||(p.events||[]).includes(e.id);});return '<article class="person"><div class="person-heading"><div class="role">'+esc(p.role||'Personal story')+'</div><h3><a href="people/'+encodeURIComponent(p.id)+'.html?view=text">'+esc(p.name)+'</a></h3><div class="person-life">'+esc(p.life||'')+'</div></div><div class="record-bottom"><span class="chip '+(p.status==='published'?'published':'review')+'">'+status(p)+'</span><span class="small">'+(p.sources||[]).length+' sources</span></div><div class="record-actions"><a href="people/'+encodeURIComponent(p.id)+'.html?view=text">Read story ↗</a>'+(e?'<a href="'+eventURL(e)+'">Related record</a>':'')+'</div></article>';}).join(''):'<p class="empty">No matching stories yet.</p>';}
- $('people-query').addEventListener('input',render);render();
+ function render(){var q=normalize($('people-query').value),f=$('people-filter').value,list=people.filter(function(p){return (window.Theia&&window.Theia.matchText?window.Theia.matchText(q,[p.name,p.role,p.life,p.summary].join(' ')):normalize([p.name,p.role,p.life,p.summary].join(' ')).includes(q))&&(!f||(f==='portrait'?!!portraits[p.id]:f==='published'?p.status==='published':p.status!=='published'));}).sort(function(a,b){return a.name.localeCompare(b.name);});
+ $('people-count').textContent=list.length+' '+(list.length===1?'personal story':'personal stories')+' · '+list.filter(function(p){return !!portraits[p.id];}).length+' images with recorded rights';
+ $('people-grid').innerHTML=list.length?list.map(function(p){var e=evs.find(function(e){return e.id===p.event||(p.events||[]).includes(e.id);});return '<article class="person">'+picture(p)+'<div class="person-heading"><h3><a href="people/'+encodeURIComponent(p.id)+'.html?view=text">'+esc(p.name)+'</a></h3><div class="person-life">'+esc(p.life||'')+'</div><div class="role">'+esc(p.role||'Personal story')+'</div></div><div class="record-bottom"><span class="chip '+(p.status==='published'?'published':'review')+'">'+status(p)+'</span><span class="small">'+(p.sources||[]).length+' source citations</span></div><div class="record-actions"><a class="read-record" href="people/'+encodeURIComponent(p.id)+'.html?view=text">Read story ↗</a>'+(e?'<a href="'+eventURL(e)+'">Related record</a>':'')+'</div></article>';}).join(''):'<p class="empty">No matching stories yet.</p>';}
+ $('people-query').addEventListener('input',render);$('people-filter').addEventListener('change',render);render();
 }
 function transparency(){
  var actual=evs.filter(function(e){return !theory(e)&&!good(e);}),claims=evs.filter(theory),positives=evs.filter(good),pub=evs.filter(function(e){return e.status==='published';}),review=evs.length-pub.length;
@@ -93,10 +164,10 @@ function transparency(){
  $('transparency-content').innerHTML=h;
  $('research-queue').innerHTML='<p class="small">'+queue.length+' proposed research subjects. None is presented as a verified new record until separately researched.</p>'+queue.map(function(q){return '<div class="queue-row"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.scope)+(q.source_lead?' · <a href="'+esc(q.source_lead)+'" target="_blank" rel="noopener">Source lead ↗</a>':' · Source discovery needed')+'</p></div><aside>'+esc(q.region)+'</aside></div>';}).join('');
 }
-Promise.all([get('data/events.json',true),get('data/good.json',true),get('data/expansion.json'),get('data/people.json'),get('data/collections.json'),get('data/research-queue.json'),get('data/current-patches.json')]).then(function(r){
+Promise.all([get('data/events.json',true),get('data/good.json',true),get('data/expansion.json'),get('data/people.json'),get('data/collections.json'),get('data/research-queue.json'),get('data/current-patches.json'),get('data/portraits.json')]).then(function(r){
  var seen=new Set();evs=asArray(r[0],'events').concat(asArray(r[1],'events'),asArray(r[2],'events')).filter(function(e){if(!e||!e.id||!e.type||seen.has(e.id))return false;seen.add(e.id);return true;});
  var patches=r[6]&&(r[6].patches||r[6])||{};evs.forEach(function(e){var p=patches[e.id];if(!p)return;if(p.current)e.current=p.current;if(p.court)e.court=p.court;if(p.sources_add){e.sources=e.sources||[];p.sources_add.forEach(function(s){if(!e.sources.some(function(x){return x.id===s.id;}))e.sources.push(s);});}});
- people=asArray(r[3],'people');collections=asArray(r[4],'collections');queue=asArray(r[5],'queue');
- if(page==='library')library();else if(page==='collections')showCollections();else if(page==='people')showPeople();else if(page==='transparency')transparency();
+ people=asArray(r[3],'people');collections=asArray(r[4],'collections');queue=asArray(r[5],'queue');portraits=r[7]||{};
+ if(['library','now','progress'].includes(page))library();else if(page==='collections')showCollections();else if(page==='people')showPeople();else if(page==='transparency')transparency();
 }).catch(function(e){var target=$('library-results')||$('collection-grid')||$('people-grid')||$('transparency-content');if(target)target.innerHTML='<p class="empty">Archive data could not be loaded. <a href="events/index.html">Open the original text index</a> or try refreshing.</p>';console.error(e);});
 })();

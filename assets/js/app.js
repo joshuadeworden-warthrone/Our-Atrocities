@@ -66,7 +66,7 @@
   var state = defaultState();
   var partyColor = {};
   var PARTY_PALETTE = ['#e0a458', '#4f9dde', '#d7263d', '#7bc47f', '#c45bd6', '#f2e94e', '#f46036', '#5fd3c6', '#9b6b43', '#8a8fa3'];
-  var zoomScale = 1, zoomTimer = null, atlasLabels = [], labelsVisible = true, lastClusterSignature = '', markerList = [];
+  var zoomScale = 1, zoomTimer = null, atlasLabels = [], labelsVisible = true, bordersVisible=true, lastClusterSignature = '', markerList = [], atlasLabelRecords = [], use3DIcons = false;
   var learning = {}, media = {}, people = [];
   var placeFeatures = null, places = { aliases: {}, states: {}, countries: {} }, countryHistory = {}, stateHistory = {};
   var yearMin = 1500, yearMax = new Date().getFullYear();
@@ -242,6 +242,14 @@
     });
     return null;
   }
+  var filterSearchCache={q:'',ids:null};
+  function filterSearchIds(){
+    if(!state.q)return null;
+    if(filterSearchCache.q===state.q)return filterSearchCache.ids;
+    var q=state.q;filterSearchCache={q:q,ids:null};
+    if(window.Theia&&window.Theia.searchScoped)window.Theia.searchScoped(q,events.map(function(e){return e.id;})).then(function(ids){if(filterSearchCache.q!==q)return;filterSearchCache.ids=new Set(ids);if(state.q===q){update();renderSuggest();}}).catch(function(){});
+    return null;
+  }
   function matches(e) {
     if (state.ask) { var ids = askIds(); return !ids || (!!ids[e.id] && filterRest(e)); }
     if (!inSection(e)) return false;
@@ -258,7 +266,7 @@
     if (state.q) {
       var hay = [e.title, e.location && e.location.name, e.location && e.location.country,
         (e.responsible || []).map(function (r) { return r.party + ' ' + (r.unit || ''); }).join(' ')].join(' ').toLowerCase();
-      if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+      var ids=filterSearchIds();if(ids?!ids.has(e.id):hay.indexOf(state.q.toLowerCase())===-1)return false;
     }
     if (state.types.length) {
       var ts = [e.type.primary].concat(e.type.secondary || []);
@@ -431,7 +439,7 @@
       .htmlLat(function (e) { return plat(e); })
       .htmlLng(function (e) { return plng(e); })
       .htmlAltitude(0.01)
-      .htmlElement(function(e) { return e.cluster ? clusterElement(e) : nodeElement(e); })
+      .htmlElement(function(e) { return e.cluster ? clusterElement(e) : e.geoLabel ? geoLabelElement(e) : nodeElement(e); })
       .htmlTransitionDuration(0)
       .htmlElementVisibilityModifier(function (el, visible) { el.classList.toggle('behind', !visible); })
       .objectLat(function (e) { return plat(e); })
@@ -445,7 +453,7 @@
           '<span style="color:' + markerColor(e) + '">' + esc(glyph(e)) + ' ' + esc(isTheory(e) ? evidenceLabel[e.evidence_strength] : (ti.label || '')) + '</span><br>' +
           '<b>' + esc(e.title) + '</b><br><span style="opacity:.75">' + esc(e.date.display) + ' · click to open</span></div>';
       })
-      .onObjectClick(function (e) { openStory(e.id); })
+      .onObjectClick(function (e, ev) { if(window.OAAtlas&&window.OAAtlas.suppressGeography(ev))return;openStory(e.id); })
       .onObjectHover(function (e) {
         if (hoverObj && window.OAIcons) window.OAIcons.setHover(hoverObj, false);
         hoverObj = e ? iconCache[iconKey(e)] : null;
@@ -507,7 +515,7 @@
               return d.properties.kind === 'state' ? 'rgba(224,164,88,0.22)' : 'rgba(255,255,255,0.08)';
             })
             .polygonSideColor(function () { return 'rgba(0,0,0,0)'; })
-            .polygonStrokeColor(function (d) { return d.properties.kind === 'state' ? 'rgba(201,164,106,0.33)' : 'rgba(210,221,231,0.26)'; })
+            .polygonStrokeColor(function (d) { return !bordersVisible?'rgba(0,0,0,0)':d.properties.kind === 'state' ? 'rgba(201,164,106,0.33)' : 'rgba(210,221,231,0.33)'; })
             .polygonLabel(function (d) {
               return '<span style="font:12px system-ui;background:rgba(10,14,24,.85);padding:3px 7px;border-radius:5px">' +
                 esc(d.properties.name) + (d.properties.kind === 'state' ? ' <span style="opacity:.7">(U.S. state)</span>' : '') + '</span>';
@@ -518,6 +526,7 @@
               globe.polygonCapColor(globe.polygonCapColor());
             })
             .onPolygonClick(function (d, ev, at) {
+              if(window.OAAtlas&&window.OAAtlas.suppressGeography(ev))return;
               // States sit on top of the U.S. outline: a click or tap inside a state opens that state, not the whole country.
               if (d && d.properties.kind === 'country' && d.properties.name === 'United States of America') {
                 var st = at && typeof at.lat === 'number' && states.find(function (f) { return featureContains(f, at.lng, at.lat); });
@@ -587,14 +596,15 @@
     });
   }
   var nodeCache = {};
-  function nodeSize(e) { return e.parent ? 13 : 17; }
+  function nodeSize(e) { return e.parent ? 23 : 28; }
   function nodeElement(e) {
     var el = nodeCache[e.id];
     if (!el) {
       el = document.createElement('div');
       el.className = 'node-anchor';
-      el.innerHTML = '<button type="button" class="node" aria-label="' + esc(e.title) + '"><span class="gem"></span></button>' +
+      el.innerHTML = '<button type="button" class="node" aria-label="' + esc(e.title) + '"><span class="oa-node-symbol" aria-hidden="true">' + esc(glyph(e)) + '</span></button>' +
         '<span class="node-shadow"></span><span class="node-label"><b>' + esc(e.title) + '</b><br>' + esc(e.date.display) + '</span>';
+      if(window.OAAtlas)window.OAAtlas.bindMarker(el.querySelector('.node'));
       el.querySelector('.node').addEventListener('click', function (ev) { ev.stopPropagation(); openStory(e.id); });
       el.style.setProperty('--d', (-(Object.keys(nodeCache).length * 0.37) % 3).toFixed(2) + 's');
       nodeCache[e.id] = el;
@@ -605,8 +615,8 @@
     el.classList.toggle('active', state.event === e.id);
     return el;
   }
-  var iconCache = {}, hoverObj = null;
-  function glyph(e) { var g = window.OAIcons ? window.OAIcons.glyphs : {}; return isTheory(e) ? (g.theory || '?') : (g[e.type.primary] || '◆'); }
+  var iconCache = {}, hoverObj = null, stableClusters = new Map(), stableGeoLabels = new Map(), visibleAtlasMarkers = [];
+  function glyph(e) { if(window.OAAtlas)return window.OAAtlas.markerGlyph(e);var g = window.OAIcons ? window.OAIcons.glyphs : {}; return isTheory(e) ? (g.theory || '?') : (g[e.type.primary] || '◆'); }
   function iconKey(e) { return e.id + '|' + markerColor(e); }
   function iconObject(e) {
     var k = iconKey(e);
@@ -621,42 +631,59 @@
   function clusterElement(e) {
     var el = document.createElement('div'); el.className = 'oa-cluster-anchor';
     var button = document.createElement('button'); button.type = 'button'; button.className = 'oa-cluster-button';
-    button.textContent = e.members.length; button.setAttribute('aria-label', e.members.length + ' records in this area');
+    button.innerHTML = '<span class="oa-cluster-number">'+e.members.length+'</span>';
+    button.style.setProperty('--cluster-size',Math.min(48,34+Math.round(Math.log2(e.members.length)*2))+'px'); button.setAttribute('aria-label', e.members.length + ' records in this area');
     button.title = e.members.length + ' records · click to explore';
     el.appendChild(button);
+    if(window.OAAtlas)window.OAAtlas.bindMarker(button);
     button.addEventListener('click', function(ev) {
-      ev.stopPropagation(); if (window.OAAtlas) window.OAAtlas.openCluster(e.members, button);
-      if (globe) globe.pointOfView({lat:e.location.lat,lng:e.location.lng,altitude:Math.max(.16,globe.pointOfView().altitude*.48)}, 650);
+      ev.stopPropagation();
+      if (window.OAAtlas) window.OAAtlas.openCluster(e.members, button, function(){
+        if (globe) globe.pointOfView(framing(e,Math.max(.16,globe.pointOfView().altitude*.48)), 650);
+      });
     });
     return el;
   }
+  function geoLabelElement(e){
+    var el=document.createElement('div');el.className='oa-geographic-label '+(e.kind==='state'?'is-state':'is-country');el.textContent=e.name;el.setAttribute('aria-hidden','true');return el;
+  }
   function updateAtlasLabels() {
-    if(!globe || !globe.labelsData || !atlasLabels.length) return;
-    var alt = globe.pointOfView().altitude, lim = alt > 1.4 ? 18 : alt > .65 ? 45 : 110;
-    var labels=labelsVisible ? atlasLabels.filter(function(l) { return l.kind==='country' || alt < .55; }).slice(0,lim) : [];
-    globe.labelsData(labels).labelLat('lat').labelLng('lng').labelText('name')
-      .labelSize(function(l){return l.kind==='state' ? .25 : .38;}).labelDotRadius(.02)
-      .labelColor(function(){return 'rgba(235,234,225,.90)';}).labelResolution(2)
-      .labelAltitude(.012).labelsTransitionDuration(0);
+    if(!globe||!atlasLabels.length)return;
+    var p=globe.pointOfView(),alt=p.altitude,lim=alt>1.4?24:alt>.65?48:85,rad=Math.PI/180,chosen=[];
+    var canProject=typeof globe.getScreenCoords==='function',markerScreens=canProject?visibleAtlasMarkers.map(function(e){return globe.getScreenCoords(plat(e),plng(e),.01);}):[];
+
+    if(labelsVisible)atlasLabels.forEach(function(l){
+      if(chosen.length>=lim||l.kind!=='country'&&alt>=.58)return;
+      var dot=Math.sin(p.lat*rad)*Math.sin(l.lat*rad)+Math.cos(p.lat*rad)*Math.cos(l.lat*rad)*Math.cos((l.lng-p.lng)*rad);
+      if(dot<1/(1+alt)-.07)return;
+      var point=canProject?globe.getScreenCoords(l.lat,l.lng,.01):null;
+      if(point&&(!Number.isFinite(point.x)||!Number.isFinite(point.y)||point.x<24||point.x>innerWidth-24||point.y<135||point.y>innerHeight-130))return;
+      if(point&&markerScreens.some(function(m){return m&&Math.abs(m.x-point.x)<l.name.length*3.4+14&&Math.abs(m.y-point.y)<19;}))return;
+      if(point&&chosen.some(function(a){return a.point&&Math.abs(a.point.x-point.x)<(l.name.length+a.name.length)*3.1+18&&Math.abs(a.point.y-point.y)<23;}))return;
+      chosen.push({id:'geo:'+l.kind+':'+l.name,geoLabel:true,name:l.name,kind:l.kind,location:{lat:l.lat,lng:l.lng},point:point});
+    });
+    var next=new Map();atlasLabelRecords=chosen.map(function(l){var old=stableGeoLabels.get(l.id)||l;next.set(l.id,old);return old;});stableGeoLabels=next;
+    scheduleCrowding();
   }
   function setNodes(list) {
-    markerList = list.slice(); renderClustered(true);
+    markerList = list.slice(); renderClustered(true);updateAtlasLabels();
   }
   function renderClustered(force) {
     if(!globe)return;
     var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event) : {singles:markerList,clusters:[]};
-    var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',');
+    var nextClusters=new Map();data.clusters=data.clusters.map(function(g){var old=stableClusters.get(g.id)||g;nextClusters.set(g.id,old);return old;});stableClusters=nextClusters;visibleAtlasMarkers=data.clusters.concat(data.singles);
+    var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',')+';'+atlasLabelRecords.map(function(e){return e.id;}).join(',')+';'+use3DIcons;
     if(!force && key===lastClusterSignature)return;lastClusterSignature=key;
-    if(window.OAIcons) {
+    if(window.OAIcons && use3DIcons) {
       var keys={}; data.singles.forEach(function(e){keys[iconKey(e)]=1;});
       window.OAIcons.prune(function(o){return o.userData.event && keys[iconKey(o.userData.event)] && iconCache[iconKey(o.userData.event)]===o;});
       globe.objectsData(data.singles);
-      globe.htmlElementsData(data.clusters);
-    } else globe.htmlElementsData(data.clusters.concat(data.singles));
+      globe.htmlElementsData(atlasLabelRecords.concat(data.clusters));
+    } else {globe.objectsData([]);globe.htmlElementsData(atlasLabelRecords.concat(data.clusters,data.singles));}
     globe.ringsData([]);
   }
   var crowdTimer = null;
-  function scheduleCrowding() {clearTimeout(crowdTimer);crowdTimer=setTimeout(function(){renderClustered(false);},125);}
+  function scheduleCrowding() {if(crowdTimer)return;crowdTimer=setTimeout(function(){crowdTimer=null;renderClustered(false);},125);}
   function hexA(hex, a) {
     var n = parseInt(hex.slice(1), 16);
     return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + Math.max(0, a).toFixed(2) + ')';
@@ -677,7 +704,7 @@
       var used = {};
       events.filter(inSection).forEach(function (e) { used[e.type.primary] = 1; });
       rows = TYPES.filter(function (t) { return used[t[0]]; }).map(function (t) {
-        var gl = window.OAIcons ? window.OAIcons.glyphs[t[0]] : '';
+        var gl = window.OAAtlas ? window.OAAtlas.markerGlyph({type:{primary:t[0]}}) : (window.OAIcons ? window.OAIcons.glyphs[t[0]] : '');
         var on = state.types.indexOf(t[0]) !== -1;
         return '<button type="button" class="lg-row" data-type="' + esc(t[0]) + '" aria-pressed="' + on + '" title="Show only this type (click again to clear)">' +
           (gl ? '<span class="glyph" style="color:' + t[2] + '">' + gl + '</span>' : '<span class="swatch" style="background:' + t[2] + '"></span>') + esc(t[1]) + '</button>';
@@ -759,7 +786,10 @@
     h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>' + esc(evidenceLabel[e.evidence_strength] || 'Not assessed') + '</b></div>' +
       '<div><small>Editorial review</small><b>' + (e.status === 'published' ? 'Published' : 'Under review') + '</b></div>' +
       '<div><small>Legal record</small><b>' + ((e.court || []).length ? 'See court record below' : 'Not separately classified') + '</b></div></div>' +
-      '<a class="oa-method-link" href="methodology.html">How to interpret these labels</a>';
+      '<details class="oa-evidence-explainer"><summary>Understand these classifications</summary><p>Evidence strength describes the support for the claim. Editorial status describes the archive’s own review process. Legal record indicates whether separate court material is present; it does not determine guilt or innocence.</p><a href="methodology.html">Read the full evidence standard ↗</a></details>';
+    var sources=e.sources||[],primary=sources.filter(function(x){return x.tier===1;}).length,archived=sources.filter(function(x){return !!x.archived_url;}).length;
+    h += '<div class="oa-provenance"><div><strong>'+sources.length+'</strong><span>Source citations</span></div><div><strong>'+primary+'</strong><span>Primary records</span></div><div><strong>'+archived+'</strong><span>Archived links</span></div></div><p class="oa-provenance-note">'+(e.last_checked?'Recorded review date: '+esc(e.last_checked)+'. ':'No recorded review date. ')+'Source counts are not a measure of certainty.</p>';
+
     h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="library.html">Research library</a></div>';
     if (good) { var helped = amountText(e.scale && e.scale.affected); if (helped) h += '<span class="tag good">Helped: ' + esc(helped) + '</span>'; }
     else h += '<span class="tag">Killed: ' + esc(killedText(e)) + '</span>';
@@ -851,7 +881,7 @@
     var rel = (e.related || []).filter(function (id) { return id !== e.id && events.some(function (x) { return x.id === id; }); });
     if (rel.length) h += '<h3>Related events</h3>' + linkList(rel);
     h += learningHtml(e);
-    h += '<h3>Check for yourself</h3><p class="notes">Primary records first. Source type is distinct from evidence strength. Open the original or its archived copy to inspect the record.</p><ol class="oa-source-cards">' + (e.sources || []).map(function (src) {
+    h += '<h3>Check for yourself</h3><p class="notes">Source citations are listed in their original reference order. Source type is distinct from evidence strength. Open the original or its archived copy to inspect the record.</p><ol class="oa-source-cards">' + (e.sources || []).map(function (src) {
       var arch = src.archived_url ? ' · <a href="' + esc(src.archived_url) + '" rel="noopener" target="_blank">archived copy</a>' : '';
       return '<li tabindex="-1" id="src-' + esc(e.id) + '-' + esc(src.id) + '"><span class="oa-source-tier">Tier ' + esc(src.tier || '—') + ' · ' + esc(TIER_NAMES[src.tier] || 'Unclassified') + '</span><b>' + esc(src.title) + '</b><span class="notes">' + esc(src.publisher || '') + (src.checked ? ' · Recorded check: ' + esc(src.checked) : '') + '</span>' +
         (src.page || src.pages ? '<span class="notes">Pages: ' + esc(src.page || src.pages) + '</span>' : '') + '<div class="oa-source-links"><a href="' + esc(src.url) + '" rel="noopener" target="_blank">Original document ↗</a>' + arch + '</div></li>';
@@ -885,7 +915,7 @@
   var flight = 0;
   function framing(e, altitude) {
     var narrow = window.innerWidth <= 700;
-    var storyOpen = !$('story').hidden;
+    var storyOpen = !$('story').hidden || document.body.classList.contains('cluster-open');
     var lngShift = !narrow && storyOpen ? altitude * 14 : 0;
     var latShift = narrow ? altitude * 10 : 0;
     return { lat: plat(e) - latShift, lng: plng(e) + lngShift, altitude: altitude };
@@ -910,6 +940,7 @@
   }
 
   function openStory(id, opts) {
+    if(window.OAAtlas)window.OAAtlas.closeCluster(false);
     var e = events.find(function (x) { return x.id === id; });
     if (!e) return;
     if (!tour.active && !inSection(e)) {
@@ -972,8 +1003,12 @@
     h += '<h2><span class="eyebrow">Personal story' + (evs[0] ? ' · ' + esc(evs[0].title) : '') + '</span>' + esc(p.name) + '</h2>';
     if (evs.length) h += '<p class="part-of">Part of ' + evs.map(function (x) { return '<button type="button" class="link" data-go="' + esc(x.id) + '">' + esc(x.title) + '</button>'; }).join(' · ') + '</p>';
     h += '<p class="meta">' + esc(p.role || '') + (p.life ? ' · ' + esc(p.life) : '') + '</p>';
-    if (p.portrait && p.portrait.src) h += '<figure class="photo"><img src="' + esc(p.portrait.src) + '" alt="' + esc(p.portrait.alt || p.name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"><figcaption>' +
-      (p.portrait.link ? '<a href="' + esc(p.portrait.link) + '" target="_blank" rel="noopener">' + esc(p.portrait.credit || 'Source') + '</a>' : esc(p.portrait.credit || '')) + '</figcaption></figure>';
+    if (p.portrait && p.portrait.src) h += '<figure class="photo oa-person-portrait"><img src="' + esc(p.portrait.src) + '" alt="' + esc(p.portrait.alt || p.name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div hidden class="oa-portrait-unavailable">Archival image unavailable. Follow the source link below.</div><figcaption>' +
+      (p.portrait.link ? '<a href="' + esc(p.portrait.link) + '" target="_blank" rel="noopener">' + esc(p.portrait.credit || 'Source') + '</a>' : esc(p.portrait.credit || '')) +
+      (p.portrait.license_url?' · <a href="'+esc(p.portrait.license_url)+'" target="_blank" rel="noopener">'+esc(p.portrait.license)+'</a>':' · '+esc(p.portrait.license||'Rights information at source'))+'</figcaption></figure>';
+    else h += '<div class="oa-portrait-unavailable"><strong>Portrait not yet cleared</strong><span>The archive has not established a suitable, rights-cleared image of this person.</span></div>';
+    h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>'+esc(evidenceLabel[p.evidence_strength]||'Not assessed')+'</b></div><div><small>Editorial review</small><b>'+(p.status==='published'?'Published':'Under review')+'</b></div><div><small>Source citations</small><b>'+(p.sources||[]).length+'</b></div></div>';
+    h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html'+(TEXT_VIEW?'">View on globe':'?view=text">Read full profile ↗')+'</a><a href="people/index.html">People index</a></div>';
     if (p.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
     (p.story || []).forEach(function (para) { h += '<p class="person-para">' + esc(para) + '</p>'; });
     (p.quotes || []).filter(function (q) { return q.quote; }).forEach(function (q) {
@@ -985,7 +1020,7 @@
     if (tl.length) h += '<h3>Key dates</h3><ol class="key-dates">' + tl.map(function (t) { return '<li><b>' + esc(t.date) + '</b> ' + esc(t.text) + src(t.source_id) + '</li>'; }).join('') + '</ol>';
     var others = evs.length ? peopleFor(evs[0].id).filter(function (x) { return x.id !== p.id; }) : [];
     if (others.length) h += '<h3>More personal stories</h3><div class="people-grid">' + others.map(personCard).join('') + '</div>';
-    h += '<h3>Check for yourself</h3><ol>' + (p.sources || []).map(function (s) {
+    h += '<h3>Sources and references</h3><ol class="oa-source-cards">' + (p.sources || []).map(function (s) {
       return '<li id="src-' + esc(p.id) + '-' + esc(s.id) + '"><a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.title) + '</a>, ' + esc(s.publisher || '') + '. <span class="notes">' + esc(TIER_NAMES[s.tier] || '') + '</span></li>';
     }).join('') + '</ol>';
     h += '<div class="story-nav"><button type="button" data-card="1">Share card</button></div>';
@@ -1498,6 +1533,7 @@
   function openPlace(f) {
     if (!f) return;
     if (tour.active) return;
+    if(window.OAAtlas)window.OAAtlas.closeCluster(false);
     var isState = f.properties.kind === 'state';
     var name = isState ? f.properties.name : countryName(f);
     var info = isState ? places.states[name] : places.countries[name];
@@ -1944,12 +1980,17 @@
     renderLegend();
     if (window.OAAtlas) window.OAAtlas.connect({
       open:openStory,
+      cluster:function(){ if(globe)globe.controls().autoRotate=false; $('story').hidden=true;document.body.classList.remove('story-open');state.event='';state.person='';writeHash();if(window.OAIcons)window.OAIcons.setActive(null);$('filters').classList.remove('open');document.body.classList.remove('filters-open');$('toggle-filters').setAttribute('aria-expanded','false');showTopics(false); },
+
       place:function(name){ var f=placeFeatures && placeFeatures.countries.find(function(x){return x.properties.name===name;}); if(f)openPlace(f); },
-      mode:function(mode){if(globe){if(mode==='globe'){globe.resumeAnimation && globe.resumeAnimation(); globe.width(innerWidth).height(innerHeight);}else {globe.pauseAnimation && globe.pauseAnimation();}}},
+      mode:function(mode,tools){if(globe){if(mode==='globe'){if(tools){labelsVisible=tools.querySelector('[data-map-action=labels]').getAttribute('aria-pressed')==='true';bordersVisible=tools.querySelector('[data-map-action=borders]').getAttribute('aria-pressed')==='true';updateAtlasLabels();globe.polygonStrokeColor(globe.polygonStrokeColor());}globe.resumeAnimation && globe.resumeAnimation(); globe.width(innerWidth).height(innerHeight);}else {globe.pauseAnimation && globe.pauseAnimation();}}},
       action:function(k,b){if(!globe)return;var p=globe.pointOfView(), controls=globe.controls();
         if(k==='plus'||k==='minus')globe.pointOfView({lat:p.lat,lng:p.lng,altitude:Math.max(.13,Math.min(4,p.altitude*(k==='plus'?.65:1.5)))},350);
         if(k==='home')globe.pointOfView({lat:39,lng:-98,altitude:2.3},650);
         if(k==='labels'){labelsVisible=!labelsVisible;b.setAttribute('aria-pressed',String(labelsVisible));updateAtlasLabels();}
+        if(k==='borders'){bordersVisible=!bordersVisible;b.setAttribute('aria-pressed',String(bordersVisible));globe.polygonStrokeColor(globe.polygonStrokeColor());}
+        if(k==='markers'&&!window.OAIcons){b.disabled=true;return;}
+        if(k==='markers'&&window.OAIcons){use3DIcons=!use3DIcons;b.setAttribute('aria-pressed',String(use3DIcons));renderClustered(true);}
         if(k==='rotate'){controls.autoRotate=!controls.autoRotate;b.setAttribute('aria-pressed',String(controls.autoRotate));}
       }
     });
@@ -2015,7 +2056,7 @@
   var pending = {
     tours: getOpt('data/tours.json', {}), places: getOpt('data/places.json', null), history: getOpt('data/history.json', null),
     learning: getOpt('data/learning.json', {}), media: getOpt('data/media.json', {}),
-    expansion: getOpt('data/expansion.json', []), good: getOpt('data/good.json', null), patches: getOpt('data/current-patches.json', null), people: getOpt('data/people.json', null),
+    expansion: getOpt('data/expansion.json', []), good: getOpt('data/good.json', null), patches: getOpt('data/current-patches.json', null), people: getOpt('data/people.json', null), portraits:getOpt('data/portraits.json', {}),
     events: fetch('data/events.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
   };
   Promise.all([pending.tours, pending.places, pending.learning, pending.media, pending.history])
@@ -2028,8 +2069,9 @@
       return pending.events;
     })
     .then(function (main) {
-      return Promise.all([pending.good, pending.patches, pending.people, pending.expansion]).then(function (extra) {
+      return Promise.all([pending.good, pending.patches, pending.people, pending.expansion, pending.portraits]).then(function (extra) {
         people = (extra[2] && (extra[2].people || (Array.isArray(extra[2]) ? extra[2] : []))) || [];
+        people.forEach(function(p){if(extra[4]&&extra[4][p.id])p.portrait=extra[4][p.id];});
         var all = main.concat(extra[3] || []), seen = {};
         all.forEach(function (e) { seen[e.id] = 1; });
         var good = extra[0] && (Array.isArray(extra[0]) ? extra[0] : extra[0].events || []);

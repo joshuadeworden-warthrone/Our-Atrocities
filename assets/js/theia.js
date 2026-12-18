@@ -203,7 +203,7 @@
         place: [e.location && e.location.name, e.location && e.location.country].join(' '),
         who: (e.responsible || []).map(function (r) { return r.party + ' ' + (r.unit || ''); }).join(' ') + (e.role ? ' ' + e.role : ''),
         types: typesOf(e).map(function (t) { return (TYPE_LABELS[t] || t) + ' ' + t.replace(/-/g, ' '); }).join(' '),
-        body: uncite([s.what_happened, s.who_was_affected, s.what_the_records_show, said, disp, theory, (e.timeline || []).map(function (t) { return t.text || t.event || ''; }).join(' ')].join(' '))
+        body: uncite([s.what_happened, s.who_was_affected, s.what_the_records_show, said, disp, theory, (e.sources||[]).map(function(src){return [src.title,src.publisher].join(' ');}).join(' '), (e.timeline || []).map(function (t) { return t.text || t.event || ''; }).join(' ')].join(' '))
       };
       var d = { e: e, tf: {}, len: {} };
       var seenTerm = {};
@@ -289,6 +289,31 @@
     return p;
   }
 
+  /* Regional filtering is available on every research page, even without the globe app. */
+  var REGIONS = {
+    'North America': ['United States', 'Canada', 'Mexico'],
+    'Central America & Caribbean': ['Cuba', 'Dominican Republic', 'El Salvador', 'Guatemala', 'Haiti', 'Nicaragua', 'Panama', 'Honduras', 'Puerto Rico', 'Grenada', 'Jamaica'],
+    'South America': ['Argentina', 'Chile', 'Venezuela', 'Brazil', 'Colombia', 'Peru', 'Bolivia', 'Paraguay', 'Uruguay', 'Ecuador'],
+    'Europe': ['Austria', 'Belgium', 'Bosnia and Herzegovina', 'Czechia', 'East Germany', 'France', 'Germany', 'Kosovo', 'Netherlands', 'Poland', 'Russia', 'Soviet Union', 'Ukraine', 'United Kingdom', 'Serbia', 'Spain', 'Italy', 'Ireland'],
+    'Middle East & North Africa': ['Iran', 'Iraq', 'Israel', 'Kuwait', 'Lebanon', 'Libya', 'Palestine', 'Saudi Arabia', 'Syria', 'Turkey', 'Yemen', 'Egypt', 'Algeria', 'Jordan'],
+    'Sub-Saharan Africa': ['Benin', 'Democratic Republic of the Congo', 'Ethiopia', 'Mali', 'Namibia', 'Nigeria', 'Rwanda', 'Somalia', 'Sudan', 'Tanzania', 'Uganda', 'South Africa', 'Burundi', 'Kenya', 'Angola', 'Eritrea'],
+    'Central & South Asia': ['Afghanistan', 'Bangladesh', 'India', 'Kazakhstan', 'Pakistan', 'Sri Lanka', 'Turkmenistan', 'Uzbekistan'],
+    'East & Southeast Asia': ['Cambodia', 'China', 'Indonesia', 'Japan', 'Laos', 'Myanmar', 'North Korea', 'Philippines', 'South Korea', 'Thailand', 'Timor-Leste', 'Vietnam', 'Taiwan'],
+    'Oceania & Pacific': ['Marshall Islands', 'Australia', 'New Zealand', 'Guam', 'Samoa']
+  };
+  var regionOfCountry = {};
+  Object.keys(REGIONS).forEach(function (r) { REGIONS[r].forEach(function (c) { regionOfCountry[c] = r; }); });
+  function indexedRegion(e) {
+    var c = countries(e)[0];
+    if (c && regionOfCountry[c]) return regionOfCountry[c];
+    var la = e.location.lat, ln = e.location.lng;
+    if (ln < -30) return la < 12 ? 'South America' : 'North America';
+    if (ln > 110 && la < -10) return 'Oceania & Pacific';
+    if (la > 36 && ln < 45) return 'Europe';
+    if (ln > 60) return la > 0 ? 'East & Southeast Asia' : 'Oceania & Pacific';
+    return la < 12 && ln < 52 ? 'Sub-Saharan Africa' : 'Middle East & North Africa';
+  }
+
   /* ---------- Ranking ---------- */
   // Aliases from data/theia-aliases.json, longest first: "shoah" is searched as "holocaust".
   var userAliases = [];
@@ -366,12 +391,13 @@
   function search(p, live) {
     var terms = fuzzTerms(live ? prefixTerms(p.terms) : p.terms, live ? null : p);
     var hasFilters = p.types.length || p.entities.length || p.regions.length || p.usrole || p.usstate || p.from != null || p.to != null || p.now || p.good || p.theories || p.disputed || p.verified;
-    var regionOf = window.OurAtrocities && window.OurAtrocities.region;
+    var regionOf = window.OurAtrocities && window.OurAtrocities.region || indexedRegion;
     var out = [];
     docs.forEach(function (d) {
       var e = d.e;
+      if (p.scopedIds && !p.scopedIds.has(e.id)) return;
       // Personal stories match by name and text only; filters are about events.
-      if (isPerson(e) && (hasFilters || !terms.length)) return;
+      if (isPerson(e) && ((!terms.length)||p.types.length||p.entities.length||p.regions.length||p.usrole||p.usstate||p.from!=null||p.to!=null||p.now||p.good||p.theories||p.disputed)) return;
       if(p.verified && e.status!=='published')return;
       if (p.usrole && (!e.us_role || e.us_role.bucket !== p.usrole)) return;
       if (p.regions.length && regionOf && e.location && p.regions.indexOf(regionOf(e)) === -1) return;
@@ -386,8 +412,8 @@
       if (p.onlyDisproven && e.evidence_strength !== 'disproven') return;
       // Theories and good actions only join a browse-style answer when asked for; a direct text match still finds them.
       if (!terms.length) {
-        if (isTheory(e) && !p.theories) return;
-        if (isGood(e) && !p.good && !p.types.some(function (t) { return typesOf(e).indexOf(t) !== -1; })) return;
+        if (isTheory(e) && !p.theories && !p.scopedIds) return;
+        if (isGood(e) && !p.good && !p.scopedIds && !p.types.some(function (t) { return typesOf(e).indexOf(t) !== -1; })) return;
       }
       if (p.good && !isGood(e) && !p.types.length) return;
       var score = terms.length ? bm25(d, terms) : 1;
@@ -426,17 +452,18 @@
   }
 
   // If a word Theia read as a filter (like "Japanese" or "war") rules everything out, read it as a plain search word instead.
-  function answer(q) {
+  function answer(q, publishedOnly) {
+    publishedOnly=!!publishedOnly||/\b(?:verified|published)(?: records)? only\b/i.test(q);
     // "My Lai vs Haditha", "compare Tulsa and Rosewood": answer each side, then show them together.
     var cm = String(q).match(/^\s*(?:compare\s+)?(.+?)\s+(?:vs\.?|versus|compared (?:to|with))\s+(.+?)\s*\??$/i) || String(q).match(/^\s*compare\s+(.+?)\s+(?:and|with|to)\s+(.+?)\s*\??$/i);
     if (cm) {
-      var a = answer(cm[1]), b = answer(cm[2]);
+      var a = answer(cm[1],publishedOnly), b = answer(cm[2],publishedOnly);
       if (a.r.length && b.r.length && a.r[0].e !== b.r[0].e) return { p: a.p, r: a.r, compare: [a, b] };
     }
-    var p = parse(q), r = search(p, false);
+    var p = parse(q);if(publishedOnly)p.verified=true;var r = search(p, false);
     if (!r.length && (p.types.length || p.entities.length || p.regions.length || p.usstate)) {
       var steps = [function (x) { x.entities = []; x.regions = []; x.usstate = ''; }, function (x) { x.types = []; }];
-      var loose = parse(q);
+      var loose = parse(q);if(publishedOnly)loose.verified=true;
       for (var i = 0; i < steps.length && !r.length; i++) {
         steps[i](loose);
         loose.terms = tokens(q).filter(function (t) { return !/^\d+s?$/.test(t); });
@@ -659,15 +686,15 @@
   }
   function introHtml() {
     var r = recent();
-    return '<p class="theia-lead">Ask me about anything on the map.</p>' +
-      '<p class="theia-note">I am Theia, named for the Titaness of sight and light. I search this archive, including clearly labeled drafts, not the entire internet. I show evidence and editorial status and link the records. Add “verified only” to a question to search published records.</p>' +
+    return '<p class="theia-lead">Search the historical record.</p>' +
+      '<p class="theia-note">Theia searches only this archive, not the entire internet. It includes clearly labeled drafts unless published-only search is selected. I show evidence and editorial status and link the records. Add “verified only” to a question to search published records.</p>' +
       (r.length ? '<p class="theia-note">Your recent searches <button type="button" class="link theia-clear" data-clear-recent>Clear</button></p><div class="theia-examples theia-recent">' +
         r.map(function (x) { return '<button type="button" data-ask="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '') +
       examplesHtml('For example') + '<div class="theia-actions"><button type="button" data-ask="verified only">Browse published records only</button><a href="library.html">Open research library</a></div>';
   }
 
   /* ---------- Interface ---------- */
-  var box, input, panel, live, timer, scrim, asked = '';
+  var box, input, panel, live, timer, scrim, publishedToggle, asked = '';
   function openPanel() {
     panel.hidden = false; if (scrim) scrim.hidden = false;
     document.body.classList.add('theia-open'); box.classList.add('open'); input.setAttribute('aria-expanded', 'true');
@@ -689,12 +716,14 @@
     clearTimeout(timer); asked = q;
     if (!q) { live.innerHTML = introHtml(); return; }
     remember(q);
+    var effective=publishedToggle&&publishedToggle.checked&&!/\b(?:verified|published)(?: records)? only\b/i.test(q)?q+' published only':q;
     live.innerHTML = '<p class="theia-note">Looking\u2026</p>';
     load().then(function () {
-      var a = answer(q);
+      var a = answer(effective);
+      if(input.value.trim()!==q||asked!==q)return;
       if (a.r.length) {
         // Filter the globe to this answer without leaving a history step per keystroke-free question.
-        var gh = globeHash(q, a);
+        var gh = globeHash(effective, a);
         if (location.hash.replace(/^#/, '') !== gh) location.hash = gh;
       }
       if (a.compare) { live.innerHTML = compareHtml(a.compare[0], a.compare[1]); live.scrollTop = 0; return; }
@@ -709,7 +738,7 @@
     if (!q) { asked = ''; live.innerHTML = introHtml(); return; }
     if (q === asked) return;
     load().then(function () {
-      var p = parse(q), r = search(p, true).slice(0, 8).map(function (x) { return x.e; });
+      var p = parse(q);if(publishedToggle&&publishedToggle.checked)p.verified=true;var r = search(p, true).slice(0, 8).map(function (x) { return x.e; });
       // Skip if the reader kept typing or already pressed Enter on this question.
       if (input.value.trim() !== q || q === asked) return;
       live.innerHTML = '<p class="theia-note">Press Enter to ask Theia, or pick an entry.</p>' + groupedHtml(r, 8);
@@ -735,6 +764,9 @@
   function setup() {
     box = $('theia'); input = $('theia-q'); panel = $('theia-panel'); live = $('theia-answer');
     if (!box || !input) return;
+    var scope=document.createElement('div');scope.className='theia-research-scope';scope.innerHTML='<label><input type="checkbox" id="theia-published"> Published records only</label><a href="library.html">Research library ↗</a>';live.before(scope);publishedToggle=scope.querySelector('input');
+    publishedToggle.addEventListener('change',function(){if(input.value.trim())ask(input.value);else live.innerHTML=introHtml();});
+    input.placeholder='Search the historical record…';
     // A soft scrim behind the open panel, like a command palette. Clicking it closes Theia.
     scrim = document.createElement('div'); scrim.className = 'theia-scrim'; scrim.hidden = true; scrim.setAttribute('aria-hidden', 'true');
     document.body.appendChild(scrim);
@@ -781,6 +813,14 @@
 
   window.Theia = { parse: function (q) { return load().then(function () { return parse(q); }); }, ask: function (q) { ask(q); },
     search: function (q) { return load().then(function () { return answer(q).r.map(function (r) { return r.e.id; }); }); },
+    // Run the same parser and index ranking inside the visible result set, not a separate keyword engine.
+    searchScoped: function(q, ids) { return load().then(function(){
+      if (!String(q).trim()) return ids.slice();
+      var p=parse(q);p.scopedIds=new Set(ids);
+      if (/\b(?:verified|published)(?: records)? only\b/i.test(q))p.verified=true;
+      return search(p,false).map(function(r){return r.e.id;});
+    }); },
+    matchText: function(q, text) { var words=tokens(q),hay=tokens(text);return !words.length||words.every(function(w){return hay.some(function(t){return t.indexOf(w)===0;});}); },
     mapIds: function (q) { return load().then(function () { return mapIdsFor(answer(q)); }); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
 })();

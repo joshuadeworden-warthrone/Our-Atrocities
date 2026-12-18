@@ -8,7 +8,18 @@ const read=p=>fs.readFileSync(path.join(base,p),'utf8');
 const data=p=>JSON.parse(read('data/'+p+'.json'));
 const sandbox=vm.createContext({});
 vm.runInContext(read('assets/js/atlas-ux.js'),sandbox);
-const {cluster,geographicLabels}=sandbox.OAAtlas;
+const {cluster,geographicLabels,markerGate,bindMarker,clusterSummary,markerGlyph}=sandbox.OAAtlas;
+let clock=0;const gate=markerGate(()=>clock);
+gate.mark({clientX:50,clientY:100});
+assert.equal(gate.blocks({clientX:54,clientY:101}),true,'marker wins over geographic hit');
+assert.equal(gate.blocks({clientX:150,clientY:100}),false,'unrelated geography remains clickable');
+clock=700;assert.equal(gate.blocks({clientX:50,clientY:100}),false,'marker guard expires');
+gate.mark({clientX:5,clientY:5});gate.clear();assert.equal(gate.blocks(),false,'new background gesture clears guard');
+const listeners={};bindMarker({addEventListener:(name,fn)=>listeners[name]=fn});
+for(const name of ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click']){
+ let stopped=false;listeners[name]({clientX:22,clientY:55,stopPropagation(){stopped=true;}});assert.ok(stopped,name+' must not propagate beneath a marker');
+}
+
 const record=(id,lat,lng)=>({id,location:{lat,lng}});
 const items=[record('a',0,179),record('b',0,-179),record('c',30,20)];
 let result=cluster(items,2,'');
@@ -33,3 +44,27 @@ assert.ok(data('collections').length>=10);
 assert.ok(data('research-queue').length>=20);
 console.log('Passed spatial clustering, zoom and selection, geographic labels, unique records, draft provenance and catalog coverage.');
 console.log(all.length+' events, '+extra.length+' research drafts; '+data('collections').length+' collections.');
+
+const portraits=data('portraits'),people=data('people').people;
+for(const [id,p] of Object.entries(portraits)){
+ assert.ok(people.some(x=>x.id===id),'portrait refers to a real profile');
+ assert.ok(p.src.startsWith('https://')&&p.link.startsWith('https://')&&p.alt&&p.credit&&p.license,'portrait provenance');
+}
+for(const name of ['now.html','progress.html','library.html','people/index.html','collections.html'])assert.ok(fs.existsSync(path.join(base,name)));
+console.log('Passed marker hit priority, suppression expiry, pointer propagation and portrait rights metadata checks.');
+
+const summary=clusterSummary([{location:{country:'Canada'},status:'published'},{location:{country:'United States'},status:'review'}]);
+assert.equal(summary.title,'Canada & United States');assert.equal(summary.published,1);
+assert.notEqual(markerGlyph({type:{primary:'rights-law'}}),markerGlyph({type:{primary:'repression'}}));
+const fakeDoc={readyState:'complete',getElementById:()=>null};
+const synthetic=[{id:'alpha',title:'Civic education archive',location:{country:'Canada',name:'Ottawa',lat:45,lng:-75},date:{start:'1964',display:'1964'},type:{primary:'rights-law'},status:'published',sources:[{publisher:'Example Archive'}]},
+{id:'beta',title:'Civic education library',location:{country:'France',name:'Paris',lat:49,lng:2},date:{start:'1964',display:'1964'},type:{primary:'rights-law'},status:'review'}];
+const scopeVM=vm.createContext({window:{},document:fakeDoc,fetch:async p=>({ok:true,json:async()=>p.includes('theia-index')?{events:synthetic,people:[],states:[],aliases:{}}:[]})});
+vm.runInContext(read('assets/js/theia.js'),scopeVM);
+const theia=scopeVM.window.Theia;
+assert.deepEqual(Array.from(await theia.searchScoped('Civic education',['beta'])),['beta']);
+assert.deepEqual(Array.from(await theia.searchScoped('verified only',['alpha','beta'])),['alpha']);
+assert.deepEqual(Array.from(await theia.searchScoped('Europe',['alpha','beta'])),['beta']);
+assert.deepEqual(Array.from(await theia.searchScoped('Example Archive',['alpha','beta'])),['alpha']);
+assert.ok(theia.matchText('education','Civic education archive'));
+console.log('Passed cluster inspector metadata, category symbols and scoped Theia query, geography, status and source matching.');

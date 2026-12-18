@@ -47,3 +47,32 @@ Study the clarity and methods, not their branding or proprietary designs:
 - Our World in Data: https://ourworldindata.org/
 
 This is an independent project; inclusion of a reference does not imply affiliation or endorsement.
+
+## Second refinement: interaction and research usability
+
+The first-click defect was reproduced on the merged live atlas: selecting a cluster above a state opened the underlying state's panel. The second refinement adds a pointer-intent guard, stops interaction events at the HTML marker, and guards both underlying object and polygon callbacks. Cluster selection opens the record chooser without moving the camera; the dedicated zoom button performs camera navigation. The 2D view follows the same interaction contract.
+
+The common header, panels, landscape and mobile controls, library cards, collections and biographies use the same visual system. The library searches indexed record text and source metadata, exposes relevance/published-first ordering and source availability, preserves view state in the URL, offers local saves and copies individual record citations. Collections are grouped by subject and open their own detail view. Now is retained as a short title and receives a date-oriented page for developing records. The Good is retained as the recognizable project section with the descriptor **Progress & repair**.
+
+The portrait registry records source, credit, alternative text and rights information separately from historical claims. Use real archival images only. For any profile without rights-cleared imagery or where an image does not load, display a transparent placeholder and source link when available. Do not fabricate an image of a real person. Respect family wishes and context, particularly for children and Indigenous cultural materials.
+
+### Browser regression gate
+
+The Node spatial and interaction tests exercise the marker guard deterministically. The Playwright browser test checks the actual click on a visible 3D cluster, requires the group to open without revealing an underlying story, and also exercises 2D/list, library search and bookmarks, collection details, portrait metadata, dedicated sections and mobile widths. The GitHub Actions workflow runs it on a local server. The actual browser test must pass before deploying; results should be reviewed for any device-specific WebGL differences. It does not validate external portrait host uptime or constitute WCAG conformance.
+
+### Further atlas engineering
+
+- Historical border layers require dated, licensed geospatial datasets and should never represent disputed historical sovereignty as settled.
+- Improve multi-location records with explicit precision and region overlays. Do not change event coordinates without source review.
+- Consider collision-aware label placement, keyboard map navigation, timeline persistence, and optional accessible data exports.
+- Add source-level verification and corrections with dated reviewer actions, and continuously review claims before promoting drafts.
+- Perform real-device iOS Safari and Android Chrome tests and assistive-technology audits after CI.
+
+## Atlas and research-interface refinement
+- A desktop right-docked geographic inspector and mobile bottom sheet keep the record group in a consistent location. Cluster titles derive from the historical record country fields, not the underlying polygon; counts are archive counts rather than severity measures.
+- Stable DOM-based symbol markers and count medallions prioritize direct, keyboard-accessible activation; the existing 3D icons remain optional. Geographic labels adapt to camera view and available space.
+- List mode, geographic groups, the map filter, and the research library use Theia's scoped index search. Collection themes and personal stories share Theia's text matching. Theia is an indexed research assistant, not a new generative AI service; where unavailable, existing text matching is a fallback.
+- Library refinements stay in an independently scrollable, sticky desktop sidebar. Smaller screens expose the same controls as an expandable panel.
+- Collections have group navigation, distinct theme symbols, published/under-review data, related themes, and a direct filtered-library route. Coverage still depends on recorded categories and keywords; no new historical claims were added.
+- More contains only secondary routes and primary links that overflow at the current viewport.
+- Next: visual review on physical devices and browser regression workflow; validate label collision at extreme zooms, keyboard flow, font contrast, and portrait licensing before release.

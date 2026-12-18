@@ -1,17 +1,19 @@
 // Initialize the research interface before expensive graphics. The atlas's list and
 // library remain available when WebGL, textures, or the 3D library fail.
-const VERSION = '?v=20261218-institution-1';
+const VERSION = '?v=20261218-institution-3';
 const css = document.createElement('link');
 css.rel = 'stylesheet'; css.href = 'assets/css/institution.css' + VERSION;
-if (!document.querySelector('link[href^="assets/css/institution.css"]')) document.head.appendChild(css);
+const olderCss = document.querySelector('link[href^="assets/css/institution.css"]');
+if (olderCss) olderCss.href = css.href; else document.head.appendChild(css);
 const load = (src) => new Promise(resolve => {
   const s = document.createElement('script'); s.src = src + VERSION;
   s.onload = () => resolve(true); s.onerror = () => resolve(false);
   document.body.appendChild(s);
 });
+await load('assets/js/shared-navigation.js');
+await load('assets/js/theia.js');
 await load('assets/js/atlas-ux.js');
 try { window.THREE = await import('../vendor/three/three.module.min.js'); } catch(e) { console.warn('3D engine unavailable', e); }
 await Promise.all([load('assets/vendor/globe.gl.min.js'), load('assets/vendor/topojson-client.min.js')]);
 if (window.THREE) await load('assets/js/icons.js');
 await load('assets/js/app.js');
-await load('assets/js/theia.js');
