@@ -23,7 +23,8 @@ try{
  assert.ok(await page.locator('#story').isHidden(),'a cluster must not open geography or a record behind it');
  await page.waitForFunction(()=>document.querySelectorAll('#oa-cluster-body .oa-record-row').length>1);
  assert.ok(await page.evaluate(()=>{var r=document.querySelector('#oa-cluster-tray').getBoundingClientRect();return r.right<=innerWidth&&r.left>innerWidth/2;}),'cluster inspector is docked at right');
- await page.locator('#oa-cluster-query').fill('zzzzzz-no-record');
+ console.log('Single-click 3D cluster inspector and right docking passed.');
+ await page.locator('#oa-cluster-query').fill('zzzzzzzzzzzzzz');
  await page.waitForFunction(()=>document.querySelector('#oa-cluster-body .oa-empty'));
  await page.locator('#oa-cluster-query').fill('');
  await page.locator('#oa-cluster-zoom').click();
@@ -38,6 +39,7 @@ try{
  await page.waitForFunction(()=>document.querySelector('#oa-atlas-list-body .oa-empty'));
  await page.locator('#oa-list-query').fill('');
  await visible('#oa-atlas-list .oa-record-row');
+ console.log('Cluster filter, 2D map and list search passed.');
  await open('library.html');
  await visible('.record-card');
  assert.equal(await page.locator('.filter-panel').evaluate(el=>getComputedStyle(el).position),'sticky');
@@ -49,10 +51,12 @@ try{
  assert.equal(await page.locator('.record-card button[data-save]').first().getAttribute('aria-pressed'),'true');
  await page.locator('#library-table').click();
  await page.waitForFunction(()=>document.querySelector('#library-results').classList.contains('table-view'));
+ console.log('Library query, source filter and save passed.');
  await open('collections.html');await visible('.collection');
  await page.locator('.collection-tabs button[data-collection-group=rights]').click();
  await page.waitForFunction(()=>document.querySelectorAll('.collection-group').length===1);
  await page.locator('.collection').first().click();await visible('#collection-detail');
+ console.log('Collection directory and detail passed.');
  await open('people/index.html');await visible('.person');
  assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav');const primary=Array.from(n.children).filter(e=>e.tagName==='A'&&getComputedStyle(e).display!=='none').map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>primary.includes(e.href)).length;}),0,'More has no visible primary-link duplicates');
  assert.equal(await page.locator('.person-portrait img').count(),3);
@@ -78,4 +82,4 @@ try{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile atlas overflow');
  assert.deepEqual(errors,[],'no uncaught page errors');
  console.log('Passed desktop 3D cluster click, 2D and list fallback, research filtering, saving, collections, portraits, dedicated views and mobile width checks.');
-} finally {await browser.close();}
+} catch(error){ console.error('Browser smoke test failed at '+page.url()+': '+error.message);console.error('Uncaught page errors:',errors);throw error; } finally {await browser.close();}
