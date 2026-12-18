@@ -378,8 +378,8 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 }
 /* Globe labels: the 3D renderer writes an inline depth z-index on every marker, so a nearer neighbour could cover the selected label. */
 .oa-institution .node-anchor.active,.oa-institution .node-anchor:hover,.oa-institution .node-anchor:focus-within{z-index:2147483000!important}
-/* Every Theia search bar carries a gold border glow (Joshua, Dec 18), brighter while typing. */
-.oa-institution .theia-form,.oa-institution .theia-toggle,.oa-theia-search,.oa-cluster-tools .oa-theia-search{border-color:#d1ae75!important;box-shadow:0 0 0 1px #d1ae7533,0 0 14px 1px rgba(240,200,90,.32)!important}
+/* Every Theia search bar has a gold border; it glows only while selected (Joshua, Dec 18). */
+.oa-institution .theia-form,.oa-institution .theia-toggle,.oa-theia-search,.oa-cluster-tools .oa-theia-search{border:1px solid #d1ae75!important;box-shadow:none!important}
 .oa-institution .theia-form:focus-within,.oa-institution .theia.open .theia-form,.oa-theia-search:focus-within{border-color:#f0c85a!important;box-shadow:0 0 0 1px #f0c85a55,0 0 22px 3px rgba(240,200,90,.45)!important}
 /* Death toll beside the type tags at the top of every story (Joshua, Dec 18). */
 .oa-story-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
@@ -392,3 +392,6 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution .story .tag.oa-toll.good small{color:#9fdcb1}
 /* Long titles wrap inside the marker popup instead of running out of its box (Joshua, Dec 18). */
 .oa-institution .node-anchor .node-label,.node-anchor .node-label{white-space:normal;width:max-content;min-width:0;max-width:min(260px,72vw);overflow-wrap:break-word;text-wrap:balance;box-sizing:border-box}
+.float-tooltip-kap{max-width:300px!important;white-space:normal!important}
+.oa-institution .node-anchor .node-label{transform:translateX(calc(-50% + var(--oa-lx,0px)))}
+.oa-institution .node-anchor.label-below .node-label{bottom:auto;top:calc(23px + var(--oa-dy,0px))}

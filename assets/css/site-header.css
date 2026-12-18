@@ -17,3 +17,9 @@
 .site-header .nav-more a{color:#f3f0e9;font-size:13px;text-decoration:none;padding:8px 10px;border-radius:6px}
 .site-header .nav-more a:hover{background:#17202c;color:#d1ae75}
 @media(max-width:650px){.site-header .header-inner{min-height:62px;padding:10px 4vw;gap:7px}.site-header .wordmark{font-size:14px}.site-header .brand-symbol{width:22px;height:22px}.site-header .site-nav>a{display:none}.site-header .nav-more summary{padding:7px;font-size:12px}}
+
+/* The Our Atrocities logo: the same turning red gem and ring as the globe page header (pre-rendered from its 3D model). */
+.brand-symbol.oa-logo,.wordmark .brand-symbol.oa-logo{--logo:28px;display:block;flex:none;width:var(--logo);height:var(--logo);clip-path:none;background:url(../img/logo-spin.webp) 0 0/calc(var(--logo)*48) var(--logo) no-repeat;filter:drop-shadow(0 0 6px rgba(230,57,70,.45));animation:oa-logo-turn 2.86s steps(48) infinite}
+@keyframes oa-logo-turn{to{background-position:calc(var(--logo)*-48) 0}}
+@media(max-width:650px){.brand-symbol.oa-logo,.wordmark .brand-symbol.oa-logo{--logo:24px}}
+@media(prefers-reduced-motion:reduce){.brand-symbol.oa-logo,.wordmark .brand-symbol.oa-logo{animation:none;background-position:calc(var(--logo)*-8) 0}}
