@@ -646,3 +646,10 @@ body.story-open .legend, body.story-open .timeline { display: none; }
 .place-history p { margin: 2px 0 6px; font-size: 15px; }
 .place-history button { font-size: 13px; padding: 3px 10px; }
 .place-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+
+/* Button icons: one size, scaled to the text (Dec 18) */
+.btn-ico, .topics-pill::before { content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-right: .45em; vertical-align: -0.17em; background-color: var(--accent); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; font-size: inherit; }
+.topics-pill::before { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E"); color: inherit; }
+.ico-play { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M7 4.5v15l13-7.5z'/%3E%3C/svg%3E"); width: .9em; height: .9em; vertical-align: -0.1em; }
+.ico-clock { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E"); }
+.action-btn .btn-ico, .otd-btn .btn-ico { margin-right: .4em; font-size: inherit; }

@@ -529,6 +529,27 @@
         scheduleCrowding();
         var z = Math.max(0.75, Math.min(1.35, 1.6 - pov.altitude * 0.35));
         $('globe').style.setProperty('--zoom', z.toFixed(2));
+        sharpTiles(pov.altitude);
+      });
+    }
+    // Close up, swap the 4K Earth image for a sharper NASA Blue Marble one (public domain), loaded once on the first zoom-in:
+    // 16K on desktops whose graphics card supports it, 8K elsewhere. Lite mode keeps the small image.
+    var sharpState = 0;
+    function sharpTiles(alt) {
+      if (lite || sharpState || alt > 1.3) return;
+      var T3 = window.THREE, r = globe.renderer(), gm = globe.globeMaterial();
+      if (!T3 || !T3.TextureLoader || !r || !gm) return;
+      sharpState = 1;
+      var max = r.capabilities ? r.capabilities.maxTextureSize : 4096;
+      var url = max >= 16384 && window.innerWidth > 700 && (navigator.deviceMemory || 8) >= 4 ? 'assets/img/earth-blue-marble-16k.jpg'
+        : max >= 8192 ? 'assets/img/earth-blue-marble-8k.jpg' : null;
+      if (!url) return;
+      new T3.TextureLoader().load(url, function (tex) {
+        if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace;
+        tex.anisotropy = r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 1;
+        var old = gm.map; gm.map = tex; gm.needsUpdate = true;
+        if (old && old !== tex) old.dispose();
+        sharpState = 2;
       });
     }
     var controls = globe.controls();
@@ -1073,8 +1094,8 @@
     var fmtMd = function (m) { var d = new Date(2000, parseInt(m.slice(0, 2), 10) - 1, parseInt(m.slice(3), 10)); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
     var title = items.exact || !items.length ? 'On this day, ' + label : 'This week in history';
     var b = document.createElement('button'); b.type = 'button'; b.id = 'otd-btn'; b.className = 'otd-btn';
-    b.innerHTML = '<span aria-hidden="true">◷</span> On this day · ' + esc(label) + (items.length ? ' <b>' + items.length + '</b>' : '');
-    if (!items.exact && items.length) b.innerHTML = '<span aria-hidden="true">◷</span> This week in history <b>' + items.length + '</b>';
+    b.innerHTML = '<span class="btn-ico ico-clock" aria-hidden="true"></span>On this day · ' + esc(label) + (items.length ? ' <b>' + items.length + '</b>' : '');
+    if (!items.exact && items.length) b.innerHTML = '<span class="btn-ico ico-clock" aria-hidden="true"></span>This week in history <b>' + items.length + '</b>';
     document.body.appendChild(b);
     var panel = document.createElement('div'); panel.id = 'otd'; panel.className = 'otd'; panel.hidden = true;
     panel.innerHTML = '<div class="otd-head"><b>' + esc(title) + '</b><button type="button" class="icon" data-close aria-label="Close">&times;</button></div>' +
