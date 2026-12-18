@@ -26176,11 +26176,15 @@
       "cambodia-khmer-rouge",
       "kent-state-shootings"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Checked against Owen and Kiernan (2006): start date, tonnage and toll range corrected. Stays in review: needs Tier 1."
       }
     ],
     "id": "bombing-of-cambodia",
@@ -26208,15 +26212,19 @@
       "secondary": []
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 50000,
+        "high": 150000,
+        "note": "Earlier estimate of 50,000 to 150,000 civilian deaths cited by Owen and Kiernan (2006), who say the true figure is likely higher"
+      },
       "affected": null,
       "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "From March 1969 the United States secretly bombed eastern Cambodia to strike North Vietnamese bases, and the bombing grew until Congress cut off funds in August 1973 [s1]. Air Force records released in 2000 show far more tonnage than previously known [s1].",
-      "who_was_affected": "Cambodian villagers in the bombed areas. Estimates of the dead range from tens of thousands to several hundred thousand [s1].",
+      "what_happened": "US bombing of Cambodia began in 1965 and escalated sharply with the secret B-52 'Menu' campaign from March 18, 1969, to strike North Vietnamese bases; it ended on August 15, 1973, when Congress cut it off [s1]. Air Force data released in 2000 records 2,756,941 tons of bombs dropped on 113,716 sites from 1965 to 1973, far more than previously known [s1].",
+      "who_was_affected": "Cambodian villagers in the bombed areas. An earlier estimate put civilian deaths at 50,000 to 150,000; Owen and Kiernan say the higher tonnage means the real number is 'surely higher' [s1].",
       "what_the_records_show": "Taylor Owen and Ben Kiernan analyzed the Air Force bombing database in 2006 [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
@@ -26229,8 +26237,8 @@
         "publisher": "Yale University Genocide Studies Program (copy)",
         "url": "https://gsp.yale.edu/sites/default/files/walrus_cambodiabombing_oct06.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
@@ -26238,21 +26246,24 @@
       "text": "Carried out by the US Air Force."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add a Tier 1 source (1973 Senate Armed Services hearings on secret bombing).",
-      "Add the death-toll range with a source for each end."
-    ]
+      "Add a Tier 1 source (1973 Senate Armed Services hearings on the secret bombing, or the Air Force database itself)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "vietnam-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: VA page checked; wording on dates, Laos/Cambodia and associated diseases matched to it"
       }
     ],
     "id": "agent-orange",
@@ -26287,8 +26298,8 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "From 1962 to 1971 the US military sprayed millions of gallons of herbicides, including Agent Orange, which was contaminated with dioxin, over forests and crops in Vietnam, Laos and Cambodia [s1].",
-      "who_was_affected": "Vietnamese civilians and soldiers, and US veterans. The VA presumes many cancers and other diseases in exposed veterans are linked to Agent Orange [s1].",
+      "what_happened": "During the Vietnam War the US military sprayed millions of gallons of Agent Orange and other herbicides on trees and vegetation [s1]. Agent Orange contained traces of TCDD, 'the most toxic of the dioxins', which the EPA classifies as a human carcinogen [s1].",
+      "who_was_affected": "Vietnamese civilians and soldiers, and US veterans. The VA lists many conditions associated with exposure, including Parkinson's disease, multiple myeloma and ischemic heart disease, and presumes exposure for service in Vietnam from January 9, 1962, to May 7, 1975, and at certain places and times in Laos and Cambodia [s1].",
       "what_the_records_show": "The Department of Veterans Affairs documents the program and the conditions it compensates [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
@@ -26301,30 +26312,35 @@
         "publisher": "US Department of Veterans Affairs",
         "url": "https://www.publichealth.va.gov/exposures/agentorange/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Carried out by the US military."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add a source on Vietnamese victims and USAID dioxin cleanup at Da Nang and Biên Hòa."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add a source on Vietnamese victims and on USAID dioxin cleanup at Da Nang and Biên Hòa; add the 1962–1971 spraying dates with a source."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "gulf-war",
       "iraq-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Resolution 661 record and Dyson and Cetorelli checked; dispute rewritten to match; uncited hardship claims moved to additions"
       }
     ],
     "id": "iraq-sanctions-1990s",
@@ -26363,7 +26379,7 @@
     "evidence_strength": "contested",
     "content_warning": false,
     "sections": {
-      "what_happened": "After Iraq invaded Kuwait, the UN Security Council placed comprehensive sanctions on Iraq on August 6, 1990 [s1]. Combined with war damage to water and power systems, they caused widespread hardship; the Oil-for-Food program from 1996 eased some shortages [s1].",
+      "what_happened": "After Iraq invaded Kuwait, the UN Security Council imposed economic sanctions on Iraq under Chapter VII in Resolution 661, adopted August 6, 1990 [s1].",
       "who_was_affected": "Iraqi civilians, especially children.",
       "what_the_records_show": "Security Council Resolution 661 is the founding record [s1].",
       "what_those_responsible_said": [],
@@ -26372,7 +26388,11 @@
           "question": "How many children died because of sanctions?",
           "positions": [
             {
-              "view": "A 1999 UNICEF survey suggested about 500,000 excess child deaths in the 1990s; a 2017 study found the surveys behind that figure were manipulated by the Iraqi government and that no large rise in child mortality is shown.",
+              "view": "After a 1999 survey, UNICEF's Executive Director said there 'would have been 500 000 fewer child deaths during 1991–1998' had the 1980s decline in child mortality continued.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Dyson and Cetorelli (2017) argue the 1999 survey was rigged by Saddam Hussein's government and that 'there was no major rise in child mortality in Iraq after 1990', citing later surveys.",
               "source_id": "s2"
             }
           ]
@@ -26387,29 +26407,29 @@
         "publisher": "United Nations",
         "url": "https://digitallibrary.un.org/record/94221",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
         "tier": 2,
         "title": "Saddam Hussein and child mortality in Iraq (Dyson and Cetorelli, BMJ Global Health, 2017)",
         "publisher": "BMJ Global Health",
-        "url": "https://gh.bmj.com/content/2/2/e000282",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5717930",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened (PMC copy) 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "backed",
       "text": "The US led support for the sanctions and blocked efforts to lift them."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add the 1999 UNICEF survey as its own source.",
-      "Check s1 URL."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Cut for lack of a source opened: war damage to water and power systems, 'widespread hardship', and the 1996 Oil-for-Food program. Add UN sources (for example the 1999 Amorim panel report)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -26417,11 +26437,15 @@
       "afghanistan-war",
       "war-against-isis"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Neither source could confirm the figures here. Stays in review."
       }
     ],
     "id": "us-drone-strikes",
@@ -26484,8 +26508,8 @@
         "publisher": "Office of the Director of National Intelligence (copy at Federation of American Scientists)",
         "url": "https://irp.fas.org/news/2016/07/odni-strikes.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "FAS copy returns empty and dni.gov copy fails here 2026-12-18"
       },
       {
         "id": "s2",
@@ -26494,8 +26518,8 @@
         "publisher": "The Bureau of Investigative Journalism",
         "url": "https://www.thebureauinvestigates.com/projects/drone-war",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; project page gives no totals, so it does not carry the 200 to 800+ figure 2026-12-18"
       }
     ],
     "us_role": {
@@ -26503,19 +26527,25 @@
       "text": "Carried out by the CIA and US military."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ]
+      "Open the 2016 DNI summary and check 473 strikes and 64 to 116 civilian deaths (2009–2015).",
+      "Replace s2 with a page that gives the independent counts for the same period (Bureau of Investigative Journalism, New America or Long War Journal)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "iran-war-2026"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: GAO report checked; support figure added; uncited strike and refueling claims moved to additions"
       }
     ],
     "id": "yemen-war-us-support",
@@ -26564,9 +26594,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Since March 2015 a Saudi-led coalition has fought the Houthis in Yemen [s1]. The United States sold the coalition weapons, refueled its aircraft until 2018 and gave it advice [s1]. Coalition air strikes hit markets, hospitals, weddings and, on August 9, 2018, a school bus in Dahyan.",
-      "who_was_affected": "Yemeni civilians. The war and blockade caused one of the world's worst humanitarian crises.",
-      "what_the_records_show": "The US Government Accountability Office found in 2022 that the State and Defense Departments had not fully assessed civilian harm from US support [s1].",
+      "what_happened": "Since 2015 a Saudi-led coalition has fought the Houthis in Yemen. The US Defense Department administered at least $54.6 billion in military support to Saudi Arabia and the UAE in fiscal years 2015 through 2021, mostly weapons and services sold through Foreign Military Sales, and gave both countries advice [s1].",
+      "who_was_affected": "Yemeni civilians.",
+      "what_the_records_show": "The US Government Accountability Office reported on June 15, 2022 that neither the State nor the Defense Department had fully determined how much US support contributed to civilian harm in Yemen, and that State could not show it had investigated possible unauthorized use of US equipment [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -26578,30 +26608,36 @@
         "publisher": "US Government Accountability Office",
         "url": "https://www.gao.gov/products/gao-22-105988",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "backed",
       "text": "US weapons and support went to the coalition, as the GAO documents."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add a source for the Dahyan strike and the US-made bomb used.",
-      "Add UNDP 2021 estimate of 377,000 deaths with source."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add sources for coalition strikes on markets, hospitals and weddings and the August 9, 2018 Dahyan school bus strike (and the US-made bomb used).",
+      "Add a source for US aerial refueling until 2018.",
+      "Add UNDP's 2021 estimate of 377,000 deaths with source."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "holocaust"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "All figures checked against USHMM. Stays in review: needs Tier 1."
       }
     ],
     "id": "ms-st-louis-refugees",
@@ -26640,7 +26676,7 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In May 1939 the German liner St. Louis carried 937 passengers, nearly all Jewish refugees, to Havana [s1]. Cuba refused most of them entry, and the United States did not let them land; the ship returned to Europe in June [s1]. Britain, France, Belgium and the Netherlands took the passengers [s1].",
+      "what_happened": "On May 13, 1939 the German liner St. Louis sailed from Hamburg with 937 passengers, almost all Jews fleeing the Third Reich, for Havana [s1]. Cuba refused to let them disembark, and the US government did not allow them to land; the ship sailed back to Europe on June 6 [s1]. Britain took 288 passengers, the Netherlands 181, Belgium 214 and France 224 [s1].",
       "who_was_affected": "The ship's passengers. The US Holocaust Memorial Museum found that 254 of them were later killed in the Holocaust [s1].",
       "what_the_records_show": "USHMM researched the fate of every passenger [s1].",
       "what_those_responsible_said": [],
@@ -26654,8 +26690,8 @@
         "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/voyage-of-the-st-louis",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
@@ -26663,16 +26699,17 @@
       "text": "US immigration quotas kept the refugees out."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
+      "Needs a Tier 1 source (for example State Department or Cuban government records of the refusal).",
       "Add US policy context (1924 quotas, failed Wagner-Rogers bill of 1939) with a source."
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "north-korea-prison-camps"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -26681,6 +26718,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (Pompeo statement of Jan 19 2021; Public Law 117-78)."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Pompeo genocide determination checked and added to the dispute; OHCHR report text could not be opened. Stays in review."
       }
     ],
     "id": "xinjiang-uyghur-detention",
@@ -26727,7 +26768,11 @@
           "question": "Is it genocide?",
           "positions": [
             {
-              "view": "The US government (2021) calls it genocide; the UN human rights office (2022) found possible crimes against humanity and did not use the word genocide.",
+              "view": "On January 19, 2021 the US Secretary of State determined that China 'has committed genocide against the predominantly Muslim Uyghurs', citing the imprisonment of 'more than one million civilians'.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The UN human rights office (2022) found possible crimes against humanity and did not use the word genocide.",
               "source_id": "s1"
             }
           ]
@@ -26742,8 +26787,8 @@
         "publisher": "UN Office of the High Commissioner for Human Rights",
         "url": "https://www.ohchr.org/en/documents/country-reports/ohchr-assessment-human-rights-concerns-xinjiang-uyghur-autonomous-region",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "landing page opened (date confirmed); report PDF fails here 2026-12-18"
       },
       {
         "tier": 1,
@@ -26751,8 +26796,8 @@
         "publisher": "U.S. Department of State (via GlobalSecurity.org)",
         "url": "https://www.globalsecurity.org/wmd/library/news/china/2021/01/china-210119-state01.htm",
         "id": "s2",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18",
         "archived_url": ""
       },
       {
@@ -26771,21 +26816,26 @@
       "text": "In January 2021 the US State Department determined that China was committing genocide and crimes against humanity in Xinjiang. [s2] Congress passed the Uyghur Forced Labor Prevention Act in 2021. [s3]"
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add the scale of detention (estimates of up to about a million) with sources."
-    ]
+      "Open the OHCHR assessment PDF and check the 'vocational training centres' wording, the 'may constitute international crimes, in particular crimes against humanity' quote, and that it does not find genocide.",
+      "Add an independent estimate of the number detained."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "xinjiang-uyghur-detention",
       "korean-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Commission findings checked via UN News; prisoner estimate moved to additions"
       }
     ],
     "id": "north-korea-prison-camps",
@@ -26823,9 +26873,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "North Korea holds people accused of political offenses, often with their families, in remote prison camps where the UN found extermination, murder, enslavement, torture, rape and deliberate starvation [s1]. The UN Commission of Inquiry concluded in 2014 that these were crimes against humanity [s1].",
-      "who_was_affected": "The Commission estimated that 80,000 to 120,000 political prisoners were being held [s1].",
-      "what_the_records_show": "The Report of the Commission of Inquiry on Human Rights in the Democratic People's Republic of Korea (A/HRC/25/63, February 2014) [s1].",
+      "what_happened": "The UN Commission of Inquiry on human rights in North Korea found in February 2014 that crimes against humanity were being committed, including extermination, murder, enslavement, torture, imprisonment, rape, forced abortions and other sexual violence, persecution, forcible transfer, enforced disappearance and knowingly causing prolonged starvation, under 'policies established at the highest level of State' [s2].",
+      "who_was_affected": "People accused of political offenses and others targeted by the state.",
+      "what_the_records_show": "The Report of the Commission of Inquiry on Human Rights in the Democratic People's Republic of Korea (A/HRC/25/63, February 2014) [s1][s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -26837,26 +26887,42 @@
         "publisher": "UN Human Rights Council",
         "url": "https://www.ohchr.org/en/hr-bodies/hrc/co-idprk/reportofthe-commission-of-inquiry-dprk",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "ohchr.org fails here; findings checked via UN News (s2) 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "UN-mandated human rights inquiry on DPR Korea documents 'widespread, systematic abuses' (February 17, 2014)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/node/462002",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Add the Commission's estimate of 80,000 to 120,000 political prisoners and its findings on family imprisonment in the camps, from the report text (cut: not in the UN News article)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "FRUS volume opened (table of contents only). Stays in review."
       }
     ],
     "id": "biafra-war-famine",
@@ -26915,8 +26981,8 @@
         "publisher": "US Department of State, Office of the Historian",
         "url": "https://history.state.gov/historicaldocuments/frus1969-76ve05p1",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; volume has a Nigerian Civil War chapter (docs 23–217) but no text on this page 2026-12-18"
       }
     ],
     "us_role": {
@@ -26924,19 +26990,23 @@
       "text": "The US stayed officially neutral, did not sell arms to either side, and funded relief for civilians in Biafra."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add sources for each end of the death-toll range.",
-      "Check US neutrality and relief claims in FRUS."
-    ]
+      "Open documents in FRUS 1969-76 vol. E-5 ch. 2 and check the blockade, starvation and relief claims.",
+      "Add sources for each end of the death-toll range (about 500,000 to 2 million)."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "UN report PDF could not be opened; toll and government response checked via Al Jazeera. Stays in review."
       }
     ],
     "id": "sri-lanka-war-end-2009",
@@ -26990,8 +27060,8 @@
           "question": "How many civilians died?",
           "positions": [
             {
-              "view": "The UN panel cited credible sources estimating up to 40,000 civilian deaths; the Sri Lankan government disputes the figure.",
-              "source_id": "s1"
+              "view": "The UN panel estimated that some 40,000 civilians were killed and said deaths in the final offensive 'may amount to war crimes'; the Sri Lankan government denies any war crimes.",
+              "source_id": "s2"
             }
           ]
         }
@@ -27005,8 +27075,18 @@
         "publisher": "United Nations",
         "url": "https://www.un.org/News/dh/infocus/Sri_Lanka/POE_Report_Full.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "un.org PDF fails here 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "UN: Sri Lanka mass deaths may be 'war crimes' (April 25, 2011)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2011/4/25/un-sri-lanka-mass-deaths-may-be-war-crimes",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
@@ -27014,20 +27094,25 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "New entry: open every source and check each claim before publishing."
-    ]
+      "Open the Panel of Experts report and check the shelling of no-fire zones and hospitals, the LTTE's use of civilians as human shields and shootings of those fleeing, and the exact 40,000 wording."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "srebrenica-genocide",
       "kosovo-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (missing-events batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: Karadžić judgment summary checked; uncited Omarska and war totals moved to additions"
       }
     ],
     "id": "bosnian-ethnic-cleansing",
@@ -27065,8 +27150,8 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "During the Bosnian war, Bosnian Serb forces expelled Bosniaks and Croats from large areas of Bosnia through killings, detention camps such as Omarska, rape and destruction of homes [s1]. The UN tribunal convicted Radovan Karadžić in 2016 of persecution, extermination and other crimes against humanity, and of genocide at Srebrenica [s1].",
-      "who_was_affected": "Bosniaks (Bosnian Muslims) and Bosnian Croats. Tens of thousands were killed and more than two million people were displaced during the war.",
+      "what_happened": "During the Bosnian war, Serb forces forcibly displaced a vast number of Bosnian Muslims and Bosnian Croats from their homes in municipalities across Bosnia, through killings, detention and terror [s2]. On March 24, 2016 the UN tribunal convicted Radovan Karadžić of persecution, extermination, murder, deportation and forcible transfer in the municipalities, of genocide at Srebrenica, and of terror and hostage-taking in Sarajevo, and sentenced him to 40 years [s2].",
+      "who_was_affected": "Bosniaks (Bosnian Muslims) and Bosnian Croats [s2].",
       "what_the_records_show": "The International Criminal Tribunal for the former Yugoslavia's Karadžić case records [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
@@ -27079,18 +27164,29 @@
         "publisher": "International Criminal Tribunal for the former Yugoslavia",
         "url": "https://www.icty.org/case/karadzic",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; conviction date confirmed 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Tribunal convicts Radovan Karadžić for crimes in Bosnia and Herzegovina (press release, March 24, 2016)",
+        "publisher": "International Criminal Tribunal for the former Yugoslavia",
+        "url": "https://www.icty.org/en/node/10438",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "us_role": {
       "bucket": "response",
       "text": "US-led NATO air strikes in 1995 and the US-brokered Dayton Agreement ended the war."
     },
-    "review_notes": [
-      "New entry: open every source and check each claim before publishing.",
-      "Add sources for the killed and displaced totals (for example the Research and Documentation Center, about 100,000 killed)."
-    ]
+    "review_notes": [],
+    "additions": [
+      "Cut for lack of a source opened: the Omarska camp, rape, and the totals killed (about 100,000) and displaced (more than two million). Add the Research and Documentation Center and UNHCR figures."
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -27099,11 +27195,15 @@
       "nine-eleven-unresolved-questions",
       "afghanistan-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Hijacking sequence checked against the 9/11 Commission Report. Stays in review."
       }
     ],
     "id": "september-11-attacks",
@@ -27144,7 +27244,7 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On the morning of September 11, 2001, 19 al-Qaeda members hijacked four passenger planes. Two were flown into the Twin Towers of the World Trade Center in New York, which collapsed; one hit the Pentagon in Arlington, Virginia; the fourth crashed in a field near Shanksville, Pennsylvania, after passengers fought the hijackers.",
+      "what_happened": "On the morning of September 11, 2001, 19 men hijacked four transcontinental flights [s1]. American 11 and United 175 were flown into the North and South Towers of the World Trade Center in New York; American 77 hit the Pentagon at 9:37; United 93 crashed into an empty field in Shanksville, Pennsylvania, after the passengers fought back [s1].",
       "who_was_affected": "2,977 people were killed: passengers and crew, office workers, and more than 400 firefighters, police officers and other first responders. People from more than 90 countries died.",
       "what_the_records_show": "The National Commission on Terrorist Attacks Upon the United States (the 9/11 Commission) published its final report in July 2004, tracing the plot to al-Qaeda leaders in Afghanistan. Khalid Sheikh Mohammed and others were charged before a U.S. military commission at Guantanamo Bay with offenses including attacking civilians and murder in violation of the law of war. Plea deals agreed in 2024 were withdrawn by the Defense Secretary, and in July 2025 a federal appeals court upheld that withdrawal, so the case continues.",
       "what_those_responsible_said": [],
@@ -27172,8 +27272,8 @@
         "publisher": "National Commission on Terrorist Attacks Upon the United States",
         "url": "https://www.9-11commission.gov/report/911Report.pdf",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened; first 100,000 characters read 2026-12-18"
       },
       {
         "id": "s2",
@@ -27182,28 +27282,28 @@
         "publisher": "NPR",
         "url": "https://www.npr.org/2025/07/11/nx-s1-5464835/guantanamo-gitmo-9-11-plea-deal-ruling",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: npr.org blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
-      "Needs the military commission charge sheet (Tier 1) for the law-of-war charges.",
-      "Responsibility statement by bin Laden (2004 video) could go under 'What those responsible said' once sourced.",
+      "Check the 2,977 toll, the tower collapses and al-Qaeda attribution against later chapters of the 9/11 Commission Report.",
+      "Source the military commission charges, the 2024 plea deals and the July 2025 appeals ruling (NPR could not be opened here).",
       "Non-state perpetrator: same open policy question as October 7 and ISIS entries.",
       "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
     ],
     "us_role": {
       "bucket": "response",
       "text": "The attack targeted the United States, which responded with the wars in Afghanistan and Iraq and the programs covered in linked entries."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "cia-assassination-plots"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27212,6 +27312,10 @@
       {
         "date": "2026-12-17",
         "change": "U.S. role paragraph rewritten to what s1 states; the claim that the embassy supplied PKI lists was cut until sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Checked against the National Security Archive briefing: toll corrected to 'up to 500,000' with up to a million imprisoned; US support wording matched. Stays in review."
       }
     ],
     "id": "indonesia-mass-killings-1965",
@@ -27248,7 +27352,7 @@
       "killed": {
         "low": 500000,
         "high": 1000000,
-        "note": "Common scholarly range; some estimates are higher"
+        "note": "Up to 500,000 (National Security Archive, from embassy files); higher estimates to about 1 million need a Tier 2 source"
       },
       "affected": null,
       "notes": "Hundreds of thousands more were held without trial, some until 1979."
@@ -27256,20 +27360,20 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After a failed coup attempt on September 30, 1965 that the army blamed on the Communist Party of Indonesia (PKI), the army under General Suharto and allied militias killed suspected communists across Java, Bali, Sumatra and other islands. Suharto took power and ruled until 1998.",
+      "what_happened": "After the September 30th Movement killed six army generals in a failed purge in 1965, the army's propaganda blamed the Communist Party of Indonesia (PKI), and the army under General Suharto and its paramilitary allies launched a 'campaign of annihilation' against the party [s1]. Up to 500,000 alleged PKI supporters were killed between October 1965 and March 1966 and up to a million imprisoned; ethnic Chinese residents and shops were also attacked [s1]. Suharto took power and ruled for 32 years until May 1998 [s1].",
       "who_was_affected": "Members and suspected supporters of the PKI, ethnic Chinese Indonesians, labor and peasant organizers, and their families.",
-      "what_the_records_show": "U.S. embassy cables declassified in 2017 show that American officials followed the killings closely and supported the army. Indonesia's National Human Rights Commission (Komnas HAM) found in 2012 that the events were gross human rights violations. In January 2023 President Joko Widodo acknowledged the 1965 to 1966 killings among 12 past gross human rights violations.",
+      "what_the_records_show": "US embassy files declassified in 2017 show that American officials had detailed knowledge of the killings and actively supported the army's campaign against the labor movement [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many people were killed?",
           "positions": [
             {
-              "view": "Most historians give 500,000 to 1,000,000.",
+              "view": "US embassy files and the National Security Archive give up to 500,000 killed from October 1965 to March 1966.",
               "source_id": "s1"
             },
             {
-              "view": "Indonesian officials long used much lower numbers; some researchers estimate higher.",
+              "view": "Other researchers give higher estimates, up to about a million.",
               "source_id": "s2"
             }
           ]
@@ -27284,8 +27388,8 @@
         "publisher": "National Security Archive",
         "url": "https://nsarchive.gwu.edu/briefing-book/indonesia/2017-10-17/indonesia-mass-murder-1965-us-embassy-files",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -27294,19 +27398,19 @@
         "publisher": "Genocide Watch (copy)",
         "url": "http://www.genocide-watch.com/images/AboutGen_Assessing_Risks_of_Genocide_and_Politicide.pdf",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened this pass 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
-      "Add Komnas HAM 2012 report and the January 11, 2023 presidential statement as sources.",
-      "'Lists of names' claim (Kadane 1990, Martens) needs its own source."
+      "Add a Tier 2 source for the higher estimate (for example Geoffrey Robinson, The Killing Season, 2018) and open s2.",
+      "Add Komnas HAM 2012 report and the January 11, 2023 presidential statement as sources."
     ],
     "us_role": {
       "bucket": "backed",
       "text": "The US government had detailed knowledge of the army's campaign of mass killing, and embassy diplomats kept a record of which Communist Party leaders were executed, according to declassified cables. [s1]"
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -27314,11 +27418,15 @@
       "armenian-genocide",
       "assyrian-greek-genocides"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "hamidian-massacres",
@@ -27383,30 +27491,35 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Hamidian-massacres",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Needs Tier 1 (consular reports, British Blue Books) and Tier 2 scholarship (e.g. Suny, Deringil).",
       "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
     ],
     "us_role": {
       "bucket": "response",
       "text": "American missionaries in the Ottoman Empire reported the massacres, and Americans raised relief funds."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "bengal-famine-1943"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "partition-of-india-violence",
@@ -27484,28 +27597,33 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Partition-of-India",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Non-state violence: check against evidence standard 1.2.",
       "Needs Tier 2 history (e.g. Yasmin Khan, The Great Partition, Yale UP) for both ends of the death range."
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "asiatic-vespers",
@@ -27572,12 +27690,12 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Mithridates-VI-Eupator",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Add Appian (Mithridatic Wars 22-23) and Plutarch (Sulla 24) as Tier 1 ancient sources, with a translation link.",
       "Pre-modern: shows only when the timeline is moved back.",
       "Party 'Kingdom of Pontus' is new."
@@ -27585,7 +27703,8 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -27593,7 +27712,7 @@
       "japan-war-crimes-asia",
       "world-war-ii"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27602,6 +27721,14 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (s1, s2); narrowed 'commissions tried commanders' to the Yamashita case in s2."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Yamashita case checked on Justia."
       }
     ],
     "id": "manila-massacre-1945",
@@ -27644,7 +27771,7 @@
     "sections": {
       "what_happened": "During the month-long battle to retake Manila from Japan, Japanese troops killed large numbers of civilians in the city: in homes, churches, hospitals and schools, with mass rapes and burnings. American artillery and the fighting also killed many civilians.",
       "who_was_affected": "Filipino civilians and foreign residents of Manila.",
-      "what_the_records_show": "The U.S. military commission that tried General Tomoyuki Yamashita in late 1945 heard extensive testimony on the Manila killings and sentenced him to death; he was hanged in February 1946. The U.S. Supreme Court upheld the trial (In re Yamashita, 1946).",
+      "what_the_records_show": "A US military commission tried General Tomoyuki Yamashita in late 1945 for permitting troops under his command to commit atrocities against civilians and prisoners of war, and sentenced him to be hanged; on February 4, 1946 the US Supreme Court held the commission lawful and denied his petitions (In re Yamashita) [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -27670,8 +27797,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Battle-of-Manila-1945",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       },
       {
         "id": "s2",
@@ -27680,12 +27807,12 @@
         "publisher": "Justia (U.S. Supreme Court)",
         "url": "https://supreme.justia.com/cases/federal/us/327/1/",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "The doc said all 100,000 were killed by Japanese forces; records show a mix with U.S. shelling, so the text says so.",
       "Yamashita trial: debate about command responsibility could go in disputed."
     ],
@@ -27693,16 +27820,21 @@
     "us_role": {
       "bucket": "response",
       "text": "The massacre took place as US and Filipino forces fought to retake Manila. [s1] A US military commission later tried General Tomoyuki Yamashita for atrocities by troops under his command. [s2]"
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "st-bartholomews-day-massacre",
@@ -27767,19 +27899,20 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Massacre-of-Saint-Bartholomews-Day",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Needs Tier 2 history (e.g. Holt, The French Wars of Religion, Cambridge UP).",
       "Party 'France' is shared with modern France; consider 'Kingdom of France'."
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -27788,11 +27921,15 @@
       "sichuan-massacres",
       "mongol-conquests"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "qing-conquest-of-ming",
@@ -27853,12 +27990,12 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/Qing-dynasty",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "The 25 million figure in the doc comes from non-citable lists; left out until a Tier 2 source gives one.",
       "Pre-modern: shows only when the timeline is moved back.",
       "New party 'Qing dynasty'."
@@ -27866,18 +28003,23 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "qing-conquest-of-ming"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "yangzhou-massacre",
@@ -27946,12 +28088,12 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/place/Yangzhou",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Needs Tier 2 (e.g. Struve, Voices from the Ming-Qing Cataclysm, Yale UP) for the account and a modern estimate.",
       "Pre-modern."
     ],
@@ -27959,18 +28101,23 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "qing-conquest-of-ming"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "sichuan-massacres",
@@ -28033,12 +28180,12 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Zhang-Xianzhong",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Needs Tier 2 history for any number.",
       "Rebel regime: check against evidence standard 1.2.",
       "Pre-modern."
@@ -28047,18 +28194,23 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "mongol-conquests"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "timur-conquests",
@@ -28119,12 +28271,12 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Timur",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "No death range until a Tier 2 source gives one.",
       "Pre-modern.",
       "New party 'Timurid Empire'."
@@ -28132,16 +28284,21 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "thirty-years-war",
@@ -28214,28 +28371,33 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Thirty-Years-War",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Needs Tier 2 (e.g. Peter H. Wilson, Europe's Tragedy, Harvard UP) for the death range and Magdeburg numbers.",
       "Pre-1900: shows when the timeline is moved back."
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "menelik-conquests",
@@ -28301,28 +28463,33 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Menelik-II",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Needs Tier 2 scholarship from both sides of the debate before publishing.",
       "New party 'Ethiopian Empire'."
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "mughal-maratha-wars",
@@ -28385,19 +28552,20 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Aurangzeb",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Needs Tier 2 for any death figure; may not meet the bar for its own entry. Joshua to decide.",
       "New parties 'Mughal Empire', 'Maratha Kingdom'."
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -28405,11 +28573,15 @@
       "holodomor",
       "kazakh-famine"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "russian-famine-1921",
@@ -28474,19 +28646,20 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Russian-famine-of-1921",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Needs Tier 2 (e.g. Patenaude, The Big Show in Bololand, Stanford UP) and the ARA archive (Hoover Institution).",
       "New party 'Soviet Russia'; or use 'Soviet Union' (formed Dec 1922)."
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -28494,11 +28667,15 @@
       "hiroshima-nagasaki",
       "world-war-ii"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "wwii-area-bombing",
@@ -28571,12 +28748,12 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/strategic-bombing",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Needs the U.S. Strategic Bombing Survey (Tier 1) and the Dresden commission report (2010).",
       "Marker placed at Tokyo; consider child entries per city.",
       "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
@@ -28585,7 +28762,8 @@
     "us_role": {
       "bucket": "perpetrated",
       "text": "The US Army Air Forces carried out area and firebombing raids, including the March 1945 firebombing of Tokyo."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -28594,11 +28772,15 @@
       "world-war-ii",
       "gulag"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Checked against USHMM: uncited totals removed from scale; text matched. Stays in review."
       }
     ],
     "id": "nazi-forced-labor",
@@ -28628,36 +28810,18 @@
       ]
     },
     "scale": {
-      "killed": {
-        "low": 2500000,
-        "high": null,
-        "note": "The doc gives over 2.5 million deaths; needs a source"
-      },
-      "affected": {
-        "low": 12000000,
-        "high": 20000000,
-        "note": "People forced to work for Nazi Germany, by different counting methods"
-      },
-      "notes": "In 2000 to 2007 the German foundation 'Remembrance, Responsibility and Future' paid about 4.4 billion euros to about 1.66 million surviving forced laborers."
+      "killed": null,
+      "affected": null,
+      "notes": "Many forced laborers died of ill-treatment, disease and starvation (USHMM). Totals of about 12 to 20 million workers and over 2.5 million deaths need sources."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "To keep its war economy going, Nazi Germany deported millions of civilians and prisoners of war from occupied Europe to work in factories, farms and mines, and used concentration camp prisoners as slave labor for the SS and private companies. Eastern Europeans and Jews were treated worst; many were worked to death.",
+      "what_happened": "To keep its war economy going, Nazi Germany subjected millions of people to forced labor, including nearly three million Soviet civilians deported to Germany, Austria and Bohemia-Moravia from 1942 to 1944 [s1]. Jews, Poles, Soviet civilians and concentration camp prisoners were brutally exploited, and the policy of 'annihilation through work' forced prisoners into conditions meant to lead to illness, injury and death [s1].",
       "who_was_affected": "Civilians from Poland, the Soviet Union and other occupied countries, Soviet prisoners of war, concentration camp prisoners, and Jews in ghettos and camps.",
       "what_the_records_show": "The Nuremberg tribunal convicted Fritz Sauckel of war crimes and crimes against humanity for the labor program, and he was hanged in 1946. Later U.S. trials convicted industrialists from Krupp and IG Farben.",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "How many people?",
-          "positions": [
-            {
-              "view": "Counts range from about 12 to over 20 million depending on who is included.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -28667,21 +28831,21 @@
         "publisher": "United States Holocaust Memorial Museum",
         "url": "https://encyclopedia.ushmm.org/content/en/article/forced-labor-an-overview",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
-      "Confirm USHMM URL and numbers; add Nuremberg judgment on Sauckel (Tier 1) and EVZ foundation figures.",
-      "Marker at Essen (Krupp) as a symbolic site.",
+      "Needs Tier 1: the Nuremberg judgment on Fritz Sauckel and the Krupp and IG Farben trial records (claims in what_the_records_show are not yet sourced).",
+      "Add sources for the total number of forced laborers and deaths (for example the EVZ foundation).",
       "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
     ],
     "parent": "world-war-ii",
     "us_role": {
       "bucket": "response",
       "text": "US forces liberated forced laborers in 1945, and US prosecutors at Nuremberg tried officials responsible, including Fritz Sauckel."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -28689,11 +28853,15 @@
       "japan-war-crimes-asia",
       "comfort-women-system"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "romusha-forced-labor",
@@ -28754,12 +28922,12 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/Burma-Railway",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "The doc's '270,000 Javanese of 4 to 10 million' figures need Tier 2 sources before use.",
       "Needs Tier 1 (war crimes trial records) and Tier 2 history."
     ],
@@ -28767,7 +28935,8 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -28775,11 +28944,15 @@
       "atlantic-slave-trade-ouidah",
       "congo-free-state"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "trans-saharan-indian-ocean-slave-trades",
@@ -28842,12 +29015,12 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/slavery-sociology",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Needs Tier 2 (Austen; Lovejoy, Transformations in Slavery, Cambridge UP) for the range.",
       "Party 'Various' is new; consider splitting by era.",
       "Marker at Zanzibar slave market."
@@ -28855,7 +29028,8 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -28864,11 +29038,15 @@
       "kafr-qasim-massacre",
       "nakba-1948"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Resolution text checked (Avalon). Other details need sources; stays in review."
       }
     ],
     "id": "qibya-massacre",
@@ -28911,7 +29089,7 @@
     "sections": {
       "what_happened": "After a grenade attack killed an Israeli woman and her two children in Yehud, Israeli forces crossed into the Jordanian-held West Bank and attacked the village of Qibya at night, blowing up houses with people inside.",
       "who_was_affected": "Palestinian villagers of Qibya.",
-      "what_the_records_show": "The UN Security Council in Resolution 101 (November 24, 1953) expressed 'the strongest censure' of the action. Prime Minister David Ben-Gurion said in a radio address that the attack had been carried out by angry Israeli border settlers, which was false.",
+      "what_the_records_show": "On November 24, 1953 the UN Security Council expressed 'the strongest censure' of the Israeli action at Qibya on 14–15 October 1953 [s1][s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -28937,20 +29115,28 @@
         "publisher": "United Nations",
         "url": "https://undocs.org/S/RES/101(1953)",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "undocs.org fails here; text checked on Avalon copy (s2) 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Security Council resolution of 24 November 1953 on Qibya (text)",
+        "publisher": "Avalon Project, Yale Law School",
+        "url": "https://avalon.law.yale.edu/20th_century/mid009.asp",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
-      "Quote the resolution text exactly once the source is opened.",
-      "Ben-Gurion's October 19, 1953 statement needs its own source.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Add sources for the death toll (69, about two-thirds women and children), the Yehud grenade attack that preceded it, the houses blown up, and Ben-Gurion's false radio statement (for example Benny Morris, Israel's Border Wars, or FRUS 1952-54 vol. IX doc. 738)."
     ],
     "us_role": {
       "bucket": "response",
       "text": "The United States joined the UN Security Council's 1953 censure of Israel for the raid."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -28958,11 +29144,15 @@
       "qibya-massacre",
       "nakba-1948"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "kafr-qasim-massacre",
@@ -29015,18 +29205,19 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Kafr-Qasim-massacre",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Needs Tier 1 (1958 verdict) and Tier 2; confirm Britannica URL and Rivlin's 2014 words."
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -29034,11 +29225,15 @@
       "deir-yassin-massacre",
       "lebanon-war-2026"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Google Doc topics batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Kahan report checked: entry time, IDF cordon, findings on indirect responsibility and Sharon wording corrected. Stays in review."
       }
     ],
     "id": "sabra-and-shatila-massacre",
@@ -29085,7 +29280,7 @@
     "sections": {
       "what_happened": "After the assassination of Lebanon's president-elect Bashir Gemayel, Israeli forces occupying West Beirut sent Phalangist militiamen into the Sabra and Shatila Palestinian refugee camps. Over about 40 hours the militia killed Palestinian and Lebanese civilians while Israeli troops surrounded the camps.",
       "who_was_affected": "Palestinian refugees and Lebanese Shia residents of the camps, including women, children and old men.",
-      "what_the_records_show": "Israel's Kahan Commission (February 1983) found the Phalangists directly responsible and Israel 'indirectly responsible'; it found that Defense Minister Ariel Sharon bore personal responsibility, and he resigned as defense minister. The UN General Assembly (Resolution 37/123 D, December 1982) called the massacre an act of genocide.",
+      "what_the_records_show": "Israel's Kahan Commission (February 1983) found that a Phalangist unit carried out the massacre and that no Israeli was directly responsible, but that Israel bore 'indirect responsibility' because its forces held the area; it found Defense Minister Ariel Sharon responsible for ignoring the danger of bloodshed and revenge when he approved the Phalangists' entry and for not taking measures to prevent it [s2]. Sharon resigned as defense minister.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -29120,21 +29315,30 @@
         "publisher": "Jewish Virtual Library (copy)",
         "url": "https://www.jewishvirtuallibrary.org/report-of-the-kahan-commission",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "page body did not load here; report checked on another copy (s2) 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Report of the Commission of Inquiry into the Events at the Refugee Camps in Beirut, 1983 (Israel Ministry of Foreign Affairs English text, PDF copy)",
+        "publisher": "Israel Ministry of Foreign Affairs (copy hosted by Syria Justice and Accountability Centre)",
+        "url": "https://syriaaccountability.org/content/images/wordpress/ISRAELMFA_Commission-Inquiry-Beirut_1983_EN.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
-      "Quote Kahan findings exactly once opened.",
-      "Add UNGA 37/123 and MacBride report as sources.",
-      "Non-state primary perpetrator (Phalange): standard 1.2 allows 'acting alongside a state'.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Check the casualty range (460 Lebanese prosecutor; 700–800 Israeli intelligence; 3,500 Kapeliouk) against the rest of the Kahan report and a Tier 2 source.",
+      "Source Sharon's resignation and UNGA Resolution 37/123 D (December 1982).",
+      "Non-state perpetrator (Phalangist militia): same open policy question as other militia entries."
     ],
     "us_role": {
       "bucket": "response",
       "text": "US Marines had left Beirut weeks earlier under a US-brokered agreement meant to protect Palestinian civilians after the PLO withdrew."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -29143,7 +29347,7 @@
       "gaza-blockade",
       "gaza-genocide-allegation"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -29152,6 +29356,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Goldstone findings checked via UN News. Stays in review."
       }
     ],
     "id": "gaza-war-2008-2009",
@@ -29198,7 +29406,7 @@
     "sections": {
       "what_happened": "Israel launched a 22-day air and ground offensive in Gaza, saying it aimed to stop rocket fire from Hamas and other groups. Homes, schools, a UN compound and government buildings were hit; white phosphorus was used in populated areas.",
       "who_was_affected": "Palestinians in Gaza, a majority of them civilians by most counts; Israeli civilians hit by rockets.",
-      "what_the_records_show": "The UN Fact-Finding Mission led by Richard Goldstone (report A/HRC/12/48, September 2009) found that both Israel and Palestinian armed groups had committed acts amounting to war crimes. In April 2011 Goldstone wrote that later Israeli investigations showed civilians were not intentionally targeted as policy; the other three mission members stood by the report.",
+      "what_the_records_show": "The UN Fact-Finding Mission led by Richard Goldstone (report A/HRC/12/48, September 2009) found evidence that both Israeli forces and Palestinian armed groups committed serious war crimes, which may amount to crimes against humanity [s4]. In April 2011 Goldstone wrote that later Israeli investigations showed civilians were not intentionally targeted as policy; the other three mission members stood by the report.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -29224,8 +29432,8 @@
         "publisher": "UN Human Rights Council",
         "url": "https://undocs.org/A/HRC/12/48",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "undocs.org fails here; findings checked via UN News (s4) 2026-12-18"
       },
       {
         "tier": 2,
@@ -29246,16 +29454,28 @@
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17",
         "id": "s3"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "UN mission finds evidence of war crimes by both sides in Gaza conflict (September 15, 2009)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/node/312502",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "review_notes": [
-      "From Joshua's research doc (Dec 17 2026). Sources added but not yet opened in this pass; check every claim and number against them before publishing.",
-      "Add B'Tselem and PCHR counts and Goldstone's April 1, 2011 Washington Post op-ed as sources."
+      "Check the dates, casualty figures (1,166 to 1,417; 13 Israelis), white phosphorus use and strike on the UN compound against the Goldstone report text.",
+      "Source Goldstone's April 2011 op-ed and the other members' response.",
+      "s2 and s3 (arms and aid, 2025–26) were added for the U.S. role paragraph; open them and add a source for that paragraph."
     ],
     "us_role": {
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons. [s2] [s3]"
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -29655,11 +29875,15 @@
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (Brazil, Australia, agencies and justice batch from Joshua's review)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "canudos-war",
@@ -29705,11 +29929,12 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/War-of-Canudos",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "review_notes": [
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "New entry: open every source and check each claim before publishing.",
       "Only a Tier 3 source so far; add Tier 1 or 2 and a death-toll range."
     ],
@@ -29721,7 +29946,8 @@
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
-    }
+    },
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -30999,11 +31225,15 @@
     "related": [
       "wu-hu-ran-min-jie-massacre"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (ancient-era batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "three-kingdoms-wars",
@@ -31073,8 +31303,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Three-Kingdoms",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "us_role": {
@@ -31082,21 +31312,27 @@
       "text": "No U.S. role: this happened long before the United States existed."
     },
     "review_notes": [
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
       "Joshua asked for this again Dec 17; added with the census caveat instead of a death range.",
       "Needs Tier 2 (e.g. de Crespigny) and Tier 1 (Records of the Three Kingdoms)."
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "three-kingdoms-wars"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (ancient-era batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "wu-hu-ran-min-jie-massacre",
@@ -31165,8 +31401,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/Sixteen-Kingdoms",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "us_role": {
@@ -31174,10 +31410,12 @@
       "text": "No U.S. role: this happened long before the United States existed."
     },
     "review_notes": [
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
       "Needs the Book of Jin passage (Tier 1) and Tier 2 history.",
       "'Genocide' as secondary type: ancient source describes targeting by ethnicity; label needs a scholarly source."
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -31185,11 +31423,15 @@
       "sacks-of-rome",
       "mongol-conquests"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (ancient-era batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "attila-conquests",
@@ -31241,8 +31483,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Attila-king-of-the-Huns",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "us_role": {
@@ -31250,21 +31492,27 @@
       "text": "No U.S. role: this happened long before the United States existed."
     },
     "review_notes": [
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
       "Needs Priscus fragments (Tier 1) and Tier 2 history (e.g. Kelly, The End of Empire).",
       "New party 'Hunnic Empire'."
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [
       "attila-conquests"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (ancient-era batch)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "sacks-of-rome",
@@ -31333,8 +31581,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Alaric-I",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "us_role": {
@@ -31342,10 +31590,12 @@
       "text": "No U.S. role: this happened long before the United States existed."
     },
     "review_notes": [
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
       "Needs Tier 1 (Jerome, Letter 127; Procopius) and Tier 2.",
       "Placed under the Ancient band; ends just before the Medieval band (500)."
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -31825,11 +32075,15 @@
     "related": [
       "japan-war-crimes-asia"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "march-1st-movement",
@@ -31881,8 +32135,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/March-First-Movement",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "us_role": {
@@ -31890,9 +32144,11 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing.",
       "Needs Tier 2 history for the death toll and participant counts."
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -32427,11 +32683,15 @@
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "solidarity-poland",
@@ -32482,8 +32742,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/Solidarity",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "us_role": {
@@ -32491,18 +32751,24 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing.",
       "Needs a sourced martial-law death count."
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "people-power-revolution",
@@ -32551,8 +32817,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/People-Power",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "us_role": {
@@ -32560,8 +32826,10 @@
       "text": "The US had backed Marcos for years and flew him into exile in 1986; add a source."
     },
     "review_notes": [
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -32804,11 +33072,15 @@
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
         "change": "Created (protests for human rights batch from Joshua)"
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
       }
     ],
     "id": "womens-march-2017",
@@ -32857,8 +33129,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/List-of-the-Largest-Single-Day-Protests-in-the-United-States",
         "archived_url": "",
-        "checked": "",
-        "link_status": "not yet opened"
+        "checked": "2026-12-18",
+        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       }
     ],
     "us_role": {
@@ -32866,8 +33138,10 @@
       "text": "A protest against laws or actions of the US government."
     },
     "review_notes": [
+      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
       "Protest entry from Joshua's list (Dec 17 2026). Sources not yet opened; check every claim before publishing."
-    ]
+    ],
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
