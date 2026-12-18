@@ -37,7 +37,7 @@ def page(title, desc, body, canonical):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
-<link rel="canonical" href="{e_(canonical)}">
+<link rel="canonical" href="{e_(canonical if canonical.startswith("http") else site_url() + canonical)}">
 <style>body{{max-width:760px;margin:40px auto;padding:0 18px;font:17px/1.6 system-ui,sans-serif;background:#05070d;color:#e8ebf2}}a{{color:#e0a458}}h2{{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#e0a458;margin-top:28px}}blockquote{{border-left:3px solid #e0a458;margin:12px 0;padding:6px 12px;background:#121a2b}}.meta,.note{{color:#9aa3b5;font-size:15px}}.banner{{background:#3a2a10;border:1px solid #7a5a20;padding:8px 12px;border-radius:8px}}</style>
 </head><body>
 <p><a href="../index.html">&larr; Back to the map</a></p>
@@ -110,9 +110,10 @@ def event_page(ev):
     qs = [q for q in ev.get("questions_to_consider", []) if q]
     if qs:
         b.append("<h2>Questions to consider</h2><ul>" + "".join(f"<li>{e_(q)}</li>" for q in qs) + "</ul>")
+    # Event pages carry <base href="../">, so links are relative to the site root.
     rel = [r for r in ev.get("related", []) if r != ev["id"] and r in ALL_IDS]
     if rel:
-        b.append("<h2>Related events</h2><ul>" + "".join(f"<li><a href='{e_(r)}.html'>{e_(ALL_IDS[r])}</a></li>" for r in rel) + "</ul>")
+        b.append("<h2>Related events</h2><ul>" + "".join(f"<li><a href='events/{e_(r)}.html'>{e_(ALL_IDS[r])}</a></li>" for r in rel) + "</ul>")
     b.append("<h2>Check for yourself</h2><ol>")
     for src in ev.get("sources", []):
         arch = f" · <a href='{e_(src['archived_url'])}'>archived copy</a>" if src.get("archived_url") else ""
@@ -284,7 +285,7 @@ def main():
         "".join(f"<li><a href='{slug(n)}.html'>{e_(n)}</a></li>" for n in sorted(hist)) + "</ul>" +
         ("<h2>U.S. states</h2><ul>" + "".join(f"<li><a href='us-{slug(n)}.html'>{e_(n)}</a></li>" for n in sorted(states)) + "</ul>" if states else ""), "history/index.html"), encoding="utf-8")
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../library.html'>Open the searchable research library →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html", f"{base}research.html", f"{base}about.html", f"{base}history/index.html", f"{base}library.html", f"{base}collections.html", f"{base}people/index.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html", f"{base}research.html", f"{base}about.html", f"{base}history/index.html", f"{base}library.html", f"{base}collections.html", f"{base}people/index.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")

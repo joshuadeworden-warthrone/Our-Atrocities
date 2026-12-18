@@ -26,7 +26,7 @@
 <!-- seo:end -->
 <link rel="stylesheet" href="assets/css/site.css?v=20261218c">
 <link rel="stylesheet" href="assets/css/theia.css?v=20261218c">
-<link rel="stylesheet" href="assets/css/institution.css?v=20261218-institution-1">
+<link rel="stylesheet" href="assets/css/institution.css?v=20261218-layout-1">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
 <link rel="preload" href="data/events.json" as="fetch" crossorigin>
@@ -79,10 +79,6 @@
     <h2 id="filters-title">Filter events</h2>
     <button type="button" id="close-filters" class="icon" aria-label="Close filters">&times;</button>
   </div>
-  <label class="field">Search
-    <input type="search" id="f-q" placeholder="Name, place, unit…" autocomplete="off" aria-controls="f-suggest">
-  </label>
-  <div id="f-suggest" class="suggest" role="listbox" aria-label="Matching events"></div>
   <fieldset class="field"><legend>Type of event</legend><div id="f-type" class="checks"></div></fieldset>
   <fieldset class="field"><legend>Years</legend>
     <div class="range">
@@ -194,7 +190,7 @@
 <h2>What the records show</h2><p>The Minnesota Historical Society describes the trials, the 303 death sentences, Lincoln&#x27;s review (he expanded the criteria beyond rape to include &#x27;massacres&#x27; of civilians) and the hanging.</p>
 <h2>What is disputed</h2>
 <p><b>Were the trials fair?</b></p><ul><li>The Minnesota Historical Society notes the defendants had no lawyers and the proceedings were held in a language foreign to them. <sup class="ref">[1]</sup></li></ul>
-<h2>Related events</h2><ul><li><a href='trail-of-tears.html'>Trail of Tears (Cherokee Removal)</a></li><li><a href='american-civil-war.html'>American Civil War</a></li></ul>
+<h2>Related events</h2><ul><li><a href='events/trail-of-tears.html'>Trail of Tears (Cherokee Removal)</a></li><li><a href='events/american-civil-war.html'>American Civil War</a></li></ul>
 <h2>Check for yourself</h2><ol>
 <li id='s1'><a href='https://www.mnhs.org/usdakotawar/stories/history/aftermath/trials-hanging'>The Trials and Hanging</a>, Minnesota Historical Society, U.S.-Dakota War of 1862. <span class='note'>Reference</span></li>
 </ol>
@@ -247,7 +243,7 @@
 </noscript>
 
 <script>window.OA_START = {"event": "dakota-1862-execution-expulsion"};</script>
-<script type="module" src="assets/js/boot.mjs?v=20261218-institution-1"></script>
+<script type="module" src="assets/js/boot.mjs?v=20261218-mission-1"></script>
 <script nomodule src="assets/vendor/globe.gl.min.js?v=20261218c"></script>
 <script nomodule src="assets/vendor/topojson-client.min.js?v=20261218c"></script>
 <script nomodule src="assets/js/app.js?v=20261218c"></script>
