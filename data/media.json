@@ -63,6 +63,33 @@
         "credit": "Harry S. Truman Library & Museum, public domain",
         "link": "https://www.trumanlibrary.gov/photograph-records/72-3225"
       }
+    ],
+    "wounded-knee-massacre": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Burial_of_the_dead_at_the_battle_of_Wounded_Knee,_S.D._LCCN2007681010.jpg?width=1200",
+        "alt": "Soldiers and civilians standing over a long trench grave in snow at Wounded Knee",
+        "caption": "Burial of the Lakota dead in a mass grave at Wounded Knee, South Dakota, after the massacre of December 29, 1890.",
+        "credit": "Library of Congress via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Burial_of_the_dead_at_the_battle_of_Wounded_Knee,_S.D._LCCN2007681010.jpg"
+      }
+    ],
+    "agent-orange": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Defoliation_agent_spraying.jpg?width=1200",
+        "alt": "A U.S. Army helicopter spraying a defoliant mist over land in Vietnam",
+        "caption": "A U.S. Army helicopter sprays a defoliation agent in South Vietnam. Photo by SPC5 Brian K. Grigsby.",
+        "credit": "U.S. Army via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Defoliation_agent_spraying.jpg"
+      }
+    ],
+    "trail-of-tears": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Trail_of_tears_map_NPS.jpg?width=1200",
+        "alt": "Map of the routes of the Cherokee removal from the Southeast to Indian Territory",
+        "caption": "Routes of the Cherokee removal, 1838 to 1839, from the National Park Service.",
+        "credit": "U.S. National Park Service via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Trail_of_tears_map_NPS.jpg"
+      }
     ]
   }
 }
