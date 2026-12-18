@@ -546,7 +546,7 @@
         updateAtlasLabels();
         var z = Math.max(0.75, Math.min(1.35, 1.6 - pov.altitude * 0.35));
         $('globe').style.setProperty('--zoom', z.toFixed(2));
-        sharpTiles(pov.altitude);
+        if(!window.OAAtlas||window.OAAtlas.layerOptions().base==='photo')sharpTiles(pov.altitude);
       });
     }
     // Close up, swap the 4K Earth image for a sharper NASA Blue Marble one (public domain), loaded once on the first zoom-in:
@@ -562,6 +562,7 @@
         : max >= 8192 ? 'assets/img/earth-blue-marble-8k.jpg' : null;
       if (!url) return;
       new T3.TextureLoader().load(url, function (tex) {
+        if(window.OAAtlas&&window.OAAtlas.layerOptions().base!=='photo'){tex.dispose();sharpState=0;return;}
         if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace;
         tex.anisotropy = r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 1;
         var old = gm.map; gm.map = tex; gm.needsUpdate = true;
@@ -612,6 +613,7 @@
     el.style.setProperty('--c', markerColor(e));
     el.style.setProperty('--s', nodeSize(e) + 'px');
     el.classList.toggle('theory', isTheory(e));
+    var precision=window.OAResearch?window.OAResearch.precision(e):{label:'Location precision not recorded',exact:false};el.classList.toggle('oa-node-uncertain',!precision.exact);el.querySelector('.node').setAttribute('aria-label',e.title+' · '+precision.label);el.querySelector('.node').title=precision.label;
     el.classList.toggle('active', state.event === e.id);
     return el;
   }
@@ -670,7 +672,7 @@
   }
   function renderClustered(force) {
     if(!globe)return;
-    var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event) : {singles:markerList,clusters:[]};
+    var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event,window.OAAtlas.layerOptions().density) : {singles:markerList,clusters:[]};
     var nextClusters=new Map();data.clusters=data.clusters.map(function(g){var old=stableClusters.get(g.id)||g;nextClusters.set(g.id,old);return old;});stableClusters=nextClusters;visibleAtlasMarkers=data.clusters.concat(data.singles);
     var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',')+';'+atlasLabelRecords.map(function(e){return e.id;}).join(',')+';'+use3DIcons;
     if(!force && key===lastClusterSignature)return;lastClusterSignature=key;
@@ -778,6 +780,7 @@
     var par = e.parent && events.find(function (x) { return x.id === e.parent; });
     if (par) h += '<p class="part-of">Part of <button type="button" class="link" data-go="' + esc(par.id) + '">' + esc(par.title) + '</button></p>';
     h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
+    if(window.OAResearch){var prec=window.OAResearch.precision(e);h+='<p class="oa-location-precision"><span class="'+(prec.exact?'exact':'uncertain')+'">'+esc(prec.label)+'</span> · <a href="glossary.html">What location precision means</a></p>';}
     h += '<p class="meta">' + (good ? 'Done by: ' : 'Responsible: ') + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
     h += [e.type.primary].concat(e.type.secondary || []).map(function (t) {
       var ti = typeInfo[t] || { label: t, color: '#888' };
@@ -790,7 +793,7 @@
     var sources=e.sources||[],primary=sources.filter(function(x){return x.tier===1;}).length,archived=sources.filter(function(x){return !!x.archived_url;}).length;
     h += '<div class="oa-provenance"><div><strong>'+sources.length+'</strong><span>Source citations</span></div><div><strong>'+primary+'</strong><span>Primary records</span></div><div><strong>'+archived+'</strong><span>Archived links</span></div></div><p class="oa-provenance-note">'+(e.last_checked?'Recorded review date: '+esc(e.last_checked)+'. ':'No recorded review date. ')+'Source counts are not a measure of certainty.</p>';
 
-    h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="library.html">Research library</a></div>';
+    h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="library.html">Research library</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
     if (good) { var helped = amountText(e.scale && e.scale.affected); if (helped) h += '<span class="tag good">Helped: ' + esc(helped) + '</span>'; }
     else h += '<span class="tag">Killed: ' + esc(killedText(e)) + '</span>';
     return h;
@@ -884,7 +887,7 @@
     h += '<h3>Check for yourself</h3><p class="notes">Source citations are listed in their original reference order. Source type is distinct from evidence strength. Open the original or its archived copy to inspect the record.</p><ol class="oa-source-cards">' + (e.sources || []).map(function (src) {
       var arch = src.archived_url ? ' · <a href="' + esc(src.archived_url) + '" rel="noopener" target="_blank">archived copy</a>' : '';
       return '<li tabindex="-1" id="src-' + esc(e.id) + '-' + esc(src.id) + '"><span class="oa-source-tier">Tier ' + esc(src.tier || '—') + ' · ' + esc(TIER_NAMES[src.tier] || 'Unclassified') + '</span><b>' + esc(src.title) + '</b><span class="notes">' + esc(src.publisher || '') + (src.checked ? ' · Recorded check: ' + esc(src.checked) : '') + '</span>' +
-        (src.page || src.pages ? '<span class="notes">Pages: ' + esc(src.page || src.pages) + '</span>' : '') + '<div class="oa-source-links"><a href="' + esc(src.url) + '" rel="noopener" target="_blank">Original document ↗</a>' + arch + '</div></li>';
+        (src.page || src.pages ? '<span class="notes">Pages: ' + esc(src.page || src.pages) + '</span>' : '') + '<div class="oa-source-links"><a href="' + esc(src.url) + '" rel="noopener" target="_blank">Original document ↗</a>' + arch + (window.OAResearch?' <a class="oa-source-view" href="'+window.OAResearch.sourceURL(e.id,src.id)+'">Inspect source &amp; cite</a>':'') + '</div></li>';
     }).join('') + '</ol>';
     var log = (e.changelog || []).filter(function (c) { return c.change; });
     if (log.length) h += '<details class="changelog"><summary>Change log (' + log.length + ')</summary><ol>' + log.map(function (c) { return '<li><b>' + esc(c.date) + '</b> ' + esc(c.change) + '</li>'; }).join('') + '</ol></details>';
@@ -1984,6 +1987,12 @@
 
       place:function(name){ var f=placeFeatures && placeFeatures.countries.find(function(x){return x.properties.name===name;}); if(f)openPlace(f); },
       mode:function(mode,tools){if(globe){if(mode==='globe'){if(tools){labelsVisible=tools.querySelector('[data-map-action=labels]').getAttribute('aria-pressed')==='true';bordersVisible=tools.querySelector('[data-map-action=borders]').getAttribute('aria-pressed')==='true';updateAtlasLabels();globe.polygonStrokeColor(globe.polygonStrokeColor());}globe.resumeAnimation && globe.resumeAnimation(); globe.width(innerWidth).height(innerHeight);}else {globe.pauseAnimation && globe.pauseAnimation();}}},
+      layers:function(options,historical){
+        if(!globe)return;var P=window.OAPrefs||{};
+        if(globe.__oaBase!==options.base){globe.__oaBase=options.base;globe.globeImageUrl(options.base==='terrain'?'assets/img/earth-topology.jpg':(P.lite&&P.lite()?'assets/img/earth-blue-marble-lite.jpg':'assets/img/earth-blue-marble.jpg'));}
+        if(typeof globe.pathsData==='function')globe.pathsData(historical?historical.paths:[]).pathPoints(function(r){return r;}).pathPointLat(function(p){return p[1];}).pathPointLng(function(p){return p[0];}).pathPointAlt(.009).pathColor(function(){return '#ddb479';}).pathStroke(null);
+        renderClustered(true);
+      },
       action:function(k,b){if(!globe)return;var p=globe.pointOfView(), controls=globe.controls();
         if(k==='plus'||k==='minus')globe.pointOfView({lat:p.lat,lng:p.lng,altitude:Math.max(.13,Math.min(4,p.altitude*(k==='plus'?.65:1.5)))},350);
         if(k==='home')globe.pointOfView({lat:39,lng:-98,altitude:2.3},650);

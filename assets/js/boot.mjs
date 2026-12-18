@@ -1,6 +1,6 @@
 // Initialize the research interface before expensive graphics. The atlas's list and
 // library remain available when WebGL, textures, or the 3D library fail.
-const VERSION = '?v=20261218-institution-3';
+const VERSION = '?v=20261218-research-4';
 const css = document.createElement('link');
 css.rel = 'stylesheet'; css.href = 'assets/css/institution.css' + VERSION;
 const olderCss = document.querySelector('link[href^="assets/css/institution.css"]');
@@ -12,6 +12,7 @@ const load = (src) => new Promise(resolve => {
 });
 await load('assets/js/shared-navigation.js');
 await load('assets/js/theia.js');
+await load('assets/js/research-tools.js');
 await load('assets/js/atlas-ux.js');
 try { window.THREE = await import('../vendor/three/three.module.min.js'); } catch(e) { console.warn('3D engine unavailable', e); }
 await Promise.all([load('assets/vendor/globe.gl.min.js'), load('assets/vendor/topojson-client.min.js')]);
