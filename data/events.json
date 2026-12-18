@@ -1048,13 +1048,13 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "roma-sinti-genocide",
       "nazi-forced-labor",
       "ms-st-louis-refugees"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1071,6 +1071,10 @@
       {
         "date": "2026-12-17",
         "change": "Added from Joshua's notes and checked against sources: 1933 population (s9), full USHMM death-toll breakdown and non-Jewish victims (s1), Wannsee (s8), three denial claim cards (Höttl and Höss affidavits, USHMM), and a 'why it can feel unknown' section (Operation 1005, Allied doubt, Claims Conference surveys). Corrected from the notes: Jehovah's Witnesses about 1,700 killed (not tens of thousands); no USHMM total of 11 million non-Jewish victims; blueprints, wall-residue tests and Jan Karski left out until sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: USHMM articles checked; Nuremberg and 1924 detail moved to additions."
       }
     ],
     "id": "holocaust",
@@ -1245,20 +1249,43 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "The United States and the Holocaust",
+        "publisher": "US Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/the-united-states-and-the-holocaust",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "Liberation of Nazi Camps",
+        "publisher": "US Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/liberation-of-nazi-camps",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "Under its 1924 immigration quotas the United States admitted few Jewish refugees before and during the war. It created the War Refugee Board in 1944, US troops liberated camps including Buchenwald and Dachau in 1945, and the US helped lead the Nuremberg trials."
+      "text": "US immigration quotas, which were often not even filled, admitted few refugees from Nazi Europe. In January 1944 the US government created the War Refugee Board [s12]. In April 1945 US troops liberated Buchenwald, Dachau and other camps [s13].",
+      "source_ids": [
+        "s12",
+        "s13"
+      ]
     },
     "additions": [
       "Re-add UN General Assembly resolution 60/7 (2005, Holocaust Remembrance Day) once the UN document can be opened; it was removed because undocs.org failed here.",
-      "Source 'two thirds of Europe's prewar Jews' (cut) and add the Nuremberg IMT judgment as a second Tier 1 source."
+      "Source 'two thirds of Europe's prewar Jews' (cut) and add the Nuremberg IMT judgment as a second Tier 1 source.",
+      "Add a source for the US role in the Nuremberg trials and for the 1924 quota law."
     ],
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-18",
     "context": [
       {
         "title": "Why something this well documented can feel unknown",
@@ -1405,9 +1432,9 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1420,6 +1447,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: Yale Cambodian Genocide Program checked; UN-seat vote and 1994 Act moved to additions."
       }
     ],
     "id": "cambodia-khmer-rouge",
@@ -1529,23 +1560,25 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The US bombed eastern Cambodia from 1969 to 1973, before the Khmer Rouge took power. After Vietnam drove the Khmer Rouge from power in 1979, the US voted to keep the Khmer Rouge-led government in Cambodia's UN seat. Congress passed the Cambodian Genocide Justice Act in 1994."
+      "text": "US aircraft flew more than 230,000 bombing sorties over Cambodia between 1965 and 1975, dropping half a million or more tons of munitions, before and during the Khmer Rouge's rise [s2].",
+      "source_ids": [
+        "s2"
+      ]
     },
     "additions": [
       "Add the 2009 ECCC demographic report (Tabeau) for a sourced range, the 2022 appeal judgment, and a source for the targeting of Buddhist monks (cut).",
-      "Second 'is it genocide' position (1948 Convention excludes political groups) cites Yale; add a legal source that states it."
+      "Second 'is it genocide' position (1948 Convention excludes political groups) cites Yale; add a legal source that states it.",
+      "Add sources for the US vote to keep the Khmer Rouge-led government in Cambodia's UN seat after 1979, and for the Cambodian Genocide Justice Act (1994)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1558,6 +1591,10 @@
       {
         "date": "2026-12-17",
         "change": "Fixed the Akayesu judgment link (spaces in the URL)."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: Clinton's Kigali remarks (Public Papers) checked."
       }
     ],
     "id": "rwanda-genocide-tutsi",
@@ -1643,8 +1680,8 @@
         "publisher": "UN International Criminal Tribunal for Rwanda",
         "url": "https://static.un.org/en/preventgenocide/rwanda/pdf/AKAYESU%20-%20JUDGEMENT.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "not opened 2026-12-17; claims are carried by s1 (ICTR release on the same judgment)"
+        "checked": "2026-12-18",
+        "link_status": "not cited in the text; kept as a reference (its facts are covered by s1) 2026-12-18"
       },
       {
         "id": "s3",
@@ -1665,25 +1702,35 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Remarks to Genocide Survivors, Assistance Workers, and U.S. and Rwandan Government Officials in Kigali (March 25, 1998)",
+        "publisher": "Public Papers of the Presidents (govinfo)",
+        "url": "https://www.govinfo.gov/content/pkg/PPP-1998-book1/html/PPP-1998-book1-doc-pg431.htm",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Open s2 (Akayesu judgment PDF) or remove it; its facts are covered by s1.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The United States did not intervene and avoided the word genocide while the killing went on. In Kigali in 1998, President Clinton said the international community, including the US, did not act quickly enough."
+      "text": "The United States did not intervene. In Kigali in 1998, President Clinton said the international community, the US included, had not acted quickly enough once the killing began and had not immediately called the crimes genocide [s5].",
+      "source_ids": [
+        "s5"
+      ]
     },
     "additions": [
       "Source the Rwandan government's 2002 census count (1,074,017, cut) and the roadblocks and target lists (cut)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1700,6 +1747,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited Powell's 2004 testimony (s2) in the U.S. role paragraph."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: UN News report of the referral vote checked."
       }
     ],
     "id": "darfur-genocide",
@@ -1820,24 +1871,36 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Security Council sends Darfur cases to International Criminal Court (1 April 2005)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2005/04/133502",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role sentence on the 2005 ICC referral vote."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "In September 2004 Secretary of State Colin Powell told the Senate that genocide had been committed in Darfur. [s2] In 2005 the US did not veto the UN Security Council referral of Darfur to the International Criminal Court."
+      "text": "In September 2004 Secretary of State Colin Powell told the Senate that genocide had been committed in Darfur. [s2] In March 2005 the US abstained, rather than using its veto, when the UN Security Council referred Darfur to the International Criminal Court by 11 votes with four abstentions. [s6]",
+      "source_ids": [
+        "s2",
+        "s6"
+      ]
     },
     "additions": [
       "Add a Sudanese government or al-Bashir statement (denial) for 'What those responsible said'. The 2004 State Department report in s2 says Khartoum claimed the international community exaggerated the crisis; quote it once the full text is checked."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1854,6 +1917,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited Clinton's 1999 remarks (s3) in the U.S. role paragraph."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: CEH conclusions paragraph 13 checked."
       }
     ],
     "id": "guatemala-maya-genocide",
@@ -1958,12 +2025,14 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role sentence on aid and counterinsurgency training (the CEH conclusions, s1, likely cover it)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States gave Guatemala's military governments aid and counterinsurgency training. Visiting Guatemala in 1999, President Clinton said US support for forces that engaged in violent and widespread repression was wrong. [s3]"
+      "text": "The United States backed Guatemala's military regimes; the truth commission found that US military aid to strengthen intelligence and train the officer corps in counterinsurgency had a significant bearing on human rights violations. [s1] Visiting Guatemala in 1999, President Clinton said US support for forces that engaged in violent and widespread repression was wrong. [s3]",
+      "source_ids": [
+        "s1",
+        "s3"
+      ]
     },
     "additions": [
       "Add a source for Ríos Montt's death in 2018 before the retrial ended (cut), and for Lucas García's role (cut).",
@@ -1971,7 +2040,7 @@
       "Joshua: the US is listed as a supporting party based on CEH para. 13 and Clinton's 1999 statement; confirm this framing.",
       "A 1981-1983 death figure would let 'killed' be filled (200,000 covers the whole war)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -3309,9 +3378,9 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3328,6 +3397,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the Blood telegram (s1) in the U.S. role paragraph."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: FRUS volume preface checked for the 'tilt'."
       }
     ],
     "id": "bangladesh-1971",
@@ -3414,14 +3487,26 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Foreign Relations of the United States, 1969–1976, Volume XI, South Asia Crisis, 1971: Preface",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1969-76v11/preface",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role claim that the Nixon administration kept backing Pakistan."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "The Nixon administration kept backing Pakistan's government even after US diplomats in Dhaka cabled in April 1971 (the 'Blood telegram') that the US was failing to denounce atrocities. [s1]"
+      "text": "In April 1971 US diplomats in Dacca cabled a formal dissent (the 'Blood telegram') saying the US was failing to denounce atrocities. [s1] The Nixon administration nonetheless 'tilted' toward Pakistan, highlighted by sending the aircraft carrier Enterprise to the Bay of Bengal. [s3]",
+      "source_ids": [
+        "s1",
+        "s3"
+      ]
     },
     "additions": [
       "Source Operation Searchlight (March 25, 1971), the targeting of students, intellectuals and Hindus, and Pakistan's December 16 surrender (cut).",
@@ -3429,7 +3514,7 @@
       "Source about ten million refugees to India.",
       "Add a statement from Pakistan's government; note Bangladesh's International Crimes Tribunal convictions."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "published",
@@ -4991,7 +5076,7 @@
     "status": "review",
     "evidence_strength": "established",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -5000,6 +5085,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (USHMM), s2 (Yale UP), s3 (IWM): 8.5M soldiers, up to 13M non-combatants, 6,500 civilians, gas facts confirmed. Cut mass-execution/burning detail not on the Yale page. Needs Tier 1."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "U.S. role paragraph sourced to the VA 'America's Wars' fact sheet (53,402 battle deaths plus 63,114 other deaths)."
       }
     ],
     "id": "world-war-i",
@@ -5078,6 +5167,16 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "America's Wars (fact sheet)",
+        "publisher": "U.S. Department of Veterans Affairs",
+        "url": "https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "related": [
@@ -5086,17 +5185,19 @@
     ],
     "review_notes": [
       "Needs a Tier 1 source: the Bryce Report (1915), the German 'White Book' (1915), or the 1919 Commission on the Responsibility of the Authors of the War.",
-      "Cut until sourced: 'mass executions and burned towns' (the Yale page doesn't describe them; check the book).",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Cut until sourced: 'mass executions and burned towns' (the Yale page doesn't describe them; check the book)."
     ],
     "us_role": {
       "bucket": "response",
-      "text": "The United States entered the war in April 1917 and fought until the November 1918 armistice; about 116,000 US service members died."
+      "text": "The United States fought in the war in 1917 and 1918; about 116,500 US service members died, 53,402 of them in battle [s4].",
+      "source_ids": [
+        "s4"
+      ]
     },
     "additions": [
       "Add the 'franc-tireur' dispute, gas use by other armies, the naval blockade's civilian toll and submarine warfare, each sourced."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "published",
@@ -5624,10 +5725,10 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "related": [],
     "changelog": [
       {
@@ -5641,6 +5742,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: State Department fact sheet checked; sanctions moved to additions."
       }
     ],
     "id": "russia-ukraine-war",
@@ -5725,20 +5830,32 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "U.S. Security Cooperation with Ukraine (fact sheet, 2022)",
+        "publisher": "U.S. Department of State",
+        "url": "https://www.state.gov/u-s-security-cooperation-with-ukraine/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The United States has given Ukraine military and financial aid and placed sanctions on Russia."
+      "text": "The United States has given Ukraine military aid: more than $9.1 billion in security assistance in the first months after the February 2022 invasion alone [s4].",
+      "source_ids": [
+        "s4"
+      ]
     },
     "additions": [
       "Ongoing: update HRMMU civilian figures monthly.",
-      "Add the ICC press release itself as Tier 1, Russian government statements, Bucha and Mariupol theatre as linked events."
+      "Add the ICC press release itself as Tier 1, Russian government statements, Bucha and Mariupol theatre as linked events.",
+      "Add a source for US sanctions on Russia and a current total of US aid."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "review",
@@ -21505,7 +21622,7 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "nanjing-massacre",
       "unit-731",
@@ -21513,7 +21630,7 @@
       "world-war-ii",
       "hiroshima-nagasaki"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -21526,6 +21643,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: IMTFE judgment chapter I checked; war dates are basic chronology."
       }
     ],
     "id": "japan-war-crimes-asia",
@@ -21606,29 +21727,40 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "IMTFE Judgment, Chapter I: Establishment and Proceedings of the Tribunal",
+        "publisher": "HyperWar (ibiblio), transcription of the 1948 judgment",
+        "url": "https://www.ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-1.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The United States fought Japan from 1941 to 1945 and took part in the Tokyo war crimes tribunal (1946 to 1948)."
+      "text": "The United States fought Japan from 1941 to 1945. US General Douglas MacArthur, as Supreme Commander for the Allied Powers, established the Tokyo war crimes tribunal in January 1946, and the US named one of its judges [s3].",
+      "source_ids": [
+        "s3"
+      ]
     },
     "additions": [
       "Add a Tier 2 range for civilian deaths in China and Southeast Asia (e.g. Rana Mitter).",
       "Link and quote the Murayama Statement itself (quoted here via the MOFA Q&A).",
       "Consider sub-entries: Manila massacre (1945), Sook Ching (1942), Bataan Death March (1942)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia",
       "world-war-ii"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -21641,6 +21773,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: IMTFE judgment chapters checked."
       }
     ],
     "id": "nanjing-massacre",
@@ -21747,29 +21883,52 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "IMTFE Judgment, Chapter X: Verdicts",
+        "publisher": "HyperWar (ibiblio), transcription of the 1948 judgment",
+        "url": "https://www.ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-10.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "IMTFE Judgment, Chapter I: Establishment and Proceedings of the Tribunal",
+        "publisher": "HyperWar (ibiblio), transcription of the 1948 judgment",
+        "url": "https://www.ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-1.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "American missionaries and teachers in the Nanjing Safety Zone recorded the killings, and the Tokyo tribunal, in which the US took part, convicted commanders for them."
+      "text": "Foreign residents of the Nanjing Safety Zone, including missionaries, recorded the killings and filed protests [s1]. The Tokyo tribunal, set up by US General Douglas MacArthur as Supreme Commander for the Allied Powers [s5], found commander Matsui Iwane guilty for failing to stop the atrocities [s4].",
+      "source_ids": [
+        "s1",
+        "s4",
+        "s5"
+      ]
     },
     "additions": [
       "Add the 1947 Nanjing War Crimes Tribunal verdict (300,000 figure) and a source for low estimates by Japanese historians (e.g. Hata Ikuhiko).",
       "Add a Tier 2 overview (e.g. Fogel, ed., The Nanjing Massacre in History and Historiography, 2000)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia",
       "operation-paperclip",
       "us-human-radiation-experiments"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -21782,6 +21941,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: Tsuneishi (Asia-Pacific Journal) checked."
       }
     ],
     "id": "unit-731",
@@ -21878,24 +22041,25 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "After the war the United States gave Unit 731 leaders immunity from war-crimes prosecution in exchange for their research data."
+      "text": "After the war American authorities granted Unit 731 officers immunity from prosecution in exchange for their research data [s1].",
+      "source_ids": [
+        "s1"
+      ]
     },
     "additions": [
       "Source Russian and Korean victims at Pingfang (cut), the U.S. immunity decision in a Tier 1 record (IWG 2007 report), the number of plaintiffs in the 2002 case, and a sourced death range for field attacks."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -21908,6 +22072,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: H.Res. 121 text checked."
       }
     ],
     "id": "comfort-women-system",
@@ -22018,21 +22186,32 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "H.Res. 121 (110th Congress), as agreed to by the House (July 30, 2007)",
+        "publisher": "U.S. House of Representatives (govinfo)",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-110hres121eh/html/BILLS-110hres121eh.htm",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "In 2007 the US House passed H.Res. 121 calling on Japan to formally acknowledge and apologize for the system."
+      "text": "In 2007 the US House passed H.Res. 121 saying Japan should formally acknowledge, apologize and accept historical responsibility for the system [s4].",
+      "source_ids": [
+        "s4"
+      ]
     },
     "additions": [
       "Add the 2015 Japan–South Korea agreement and the 2021 Seoul Central District Court ruling with sources.",
       "The 2014 Japanese government review (s1) of how the Kono Statement was drafted is itself disputed; summarize both readings.",
       "Japan's MOFA says forceful taking away 'could not be confirmed' in documents it identified; consider adding as a responsible-party statement."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "published",
@@ -22532,7 +22711,7 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "columbus-hispaniola",
       "conquest-of-mexico",
@@ -22545,7 +22724,7 @@
       "navajo-long-walk",
       "atlantic-slave-trade-ouidah"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -22558,6 +22737,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Verified: U.S. role paragraph sourced: cited the NPS Trail of Tears article, already checked."
       }
     ],
     "id": "colonization-of-the-americas",
@@ -22665,21 +22848,32 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "Tier 3 context only; carries no numbers 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "What Happened on the Trail of Tears?",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/articles/000/what-happened-on-the-trail-of-tears.htm",
+        "link_status": "opened and read under trail-of-tears; claims checked 2026-12-18",
+        "archived_url": "",
+        "checked": "2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
-      "text": "Spain, Portugal, England and France began it; after 1776 the United States continued the conquest of Native land. See the linked US entries."
+      "text": "Spain, Portugal, England and France began it; after 1776 the United States continued taking Native land, including the forced removals of the 1830s [s4]. See the linked US entries.",
+      "source_ids": [
+        "s4"
+      ]
     },
     "additions": [
       "Add a 'Was it genocide?' dispute with a Tier 2 source on the debate (for example Madley, or the Cambridge World History of Genocide vol. 2). Cut because the cited source does not discuss genocide.",
       "Add a Tier 2 source on whether Las Casas's figures are too high (claim cut: the cited source does not say so).",
       "Consider sub-entries: Potosí mita, Laws of Burgos (1512) and New Laws (1542), Canada's residential schools (TRC 2015)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "published",
@@ -23263,7 +23457,7 @@
       "great-terror",
       "world-war-ii"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -23272,6 +23466,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked against Fischer (CIA CSI) and Moscow Times: order, toll, sites, Burdenko, 1990 and 1992 handovers and Duma vote confirmed; 'historians reject this' cut. Stays in review: no Tier 1 source."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "U.S. role paragraph rewritten to what the CIA Studies in Intelligence article says about the Madden Committee."
       }
     ],
     "id": "katyn-massacre",
@@ -23362,17 +23560,20 @@
       }
     ],
     "review_notes": [
-      "Needs a Tier 1 source: the March 5, 1940 Politburo decision or Beria memo (published by the Russian archives in 2010) or the Duma statement itself.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
+      "Needs a Tier 1 source: the March 5, 1940 Politburo decision or Beria memo (published by the Russian archives in 2010) or the Duma statement itself."
     ],
     "us_role": {
       "bucket": "response",
-      "text": "A US House select committee (the Madden Committee) concluded in 1952 that the Soviet NKVD carried out the massacre."
+      "text": "In 1951 and 1952 a US House select committee chaired by Rep. Ray J. Madden heard 81 witnesses in an effort to establish responsibility for the massacre [s1].",
+      "source_ids": [
+        "s1"
+      ]
     },
     "additions": [
-      "Add a Tier 2 source on historians' rejection of the forgery claim (cut: not in the cited article). Duma vote was on Friday Nov 26, 2010 (article dated Nov 28)."
+      "Add a Tier 2 source on historians' rejection of the forgery claim (cut: not in the cited article). Duma vote was on Friday Nov 26, 2010 (article dated Nov 28).",
+      "Add the Madden Committee's 1952 final report for its finding that the NKVD carried out the massacre."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18"
   },
   {
     "status": "published",
