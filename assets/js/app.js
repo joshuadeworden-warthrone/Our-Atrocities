@@ -444,7 +444,7 @@
       .objectThreeObject(iconObject)
       .objectLabel(function (e) {
         var ti = typeInfo[e.type.primary] || {};
-        return '<div style="background:rgba(10,14,24,.94);padding:7px 11px;border-radius:8px;font:13px system-ui;border:1px solid ' + markerColor(e) + '">' +
+        return '<div style="box-sizing:border-box;max-width:280px;white-space:normal;overflow-wrap:break-word;background:rgba(10,14,24,.94);padding:7px 11px;border-radius:8px;font:13px system-ui;border:1px solid ' + markerColor(e) + '">' +
           '<span style="color:' + markerColor(e) + '">' + esc(glyph(e)) + ' ' + esc(isTheory(e) ? evidenceLabel[e.evidence_strength] : (ti.label || '')) + '</span><br>' +
           '<b>' + esc(e.title) + '</b><br><span style="opacity:.75">' + esc(e.date.display) + ' · click to open</span></div>';
       })
@@ -602,6 +602,9 @@
         '<span class="node-shadow"></span><span class="node-label"><b>' + esc(e.title) + '</b><br>' + esc(e.date.display) + '</span>';
       if(window.OAAtlas)window.OAAtlas.bindMarker(el.querySelector('.node'));
       el.querySelector('.node').addEventListener('click', function (ev) { ev.stopPropagation(); openStory(e.id); });
+      el.addEventListener('mouseenter', function () { labelHover = el; fitLabel(el); kickLabelLoop(); });
+      el.addEventListener('focusin', function () { labelHover = el; fitLabel(el); kickLabelLoop(); });
+      el.addEventListener('mouseleave', function () { if (labelHover === el) labelHover = null; });
       el.style.setProperty('--d', (-(Object.keys(nodeCache).length * 0.37) % 3).toFixed(2) + 's');
       nodeCache[e.id] = el;
     }
@@ -611,6 +614,35 @@
     var precision=window.OAResearch?window.OAResearch.precision(e):{label:'Location precision not recorded',exact:false};el.classList.toggle('oa-node-uncertain',!precision.exact);el.querySelector('.node').setAttribute('aria-label',e.title+' · '+precision.label);el.querySelector('.node').title=precision.label;
     el.classList.toggle('active', state.event === e.id);
     return el;
+  }
+  // Keep a marker's popup label fully on screen and inside the map area (never under the header,
+  // the story panel or off the edge), shifting it sideways or flipping it below the marker (Joshua, Dec 18).
+  var labelHover = null, labelLoop = 0;
+  function fitLabel(a) {
+    var l = a && a.querySelector('.node-label'); if (!l) return;
+    var bar = document.querySelector('.oa-mapbar') || document.querySelector('.topbar');
+    var top = bar ? bar.getBoundingClientRect().bottom + 6 : 6, left = 8, right = window.innerWidth - 8, bottom = window.innerHeight - 8;
+    var st = $('story');
+    if (st && !st.hidden && window.innerWidth > 700) { var sr = st.getBoundingClientRect(); if (sr.width && sr.left > window.innerWidth / 2) right = Math.min(right, sr.left - 8); }
+    var nb = a.querySelector('.node').getBoundingClientRect();
+    var h = l.offsetHeight, w = l.offsetWidth;
+    var below = nb.top - 10 - h < top && nb.bottom + 10 + h <= bottom;
+    a.classList.toggle('label-below', below);
+    var cx = nb.left + nb.width / 2, x0 = cx - w / 2, dx = 0;
+    if (x0 + w > right) dx = right - (x0 + w);
+    if (x0 + dx < left) dx = left - x0;
+    var v = Math.round(dx) + 'px';
+    if (l.style.getPropertyValue('--oa-lx') !== v) l.style.setProperty('--oa-lx', v);
+  }
+  function kickLabelLoop() {
+    if (labelLoop) return;
+    labelLoop = requestAnimationFrame(function step() {
+      var act = state.event && nodeCache[state.event];
+      if (labelHover && !labelHover.isConnected) labelHover = null;
+      if (act && act.isConnected) fitLabel(act);
+      if (labelHover && labelHover !== act) fitLabel(labelHover);
+      labelLoop = (labelHover || act) ? requestAnimationFrame(step) : 0;
+    });
   }
   var iconCache = {}, hoverObj = null, stableClusters = new Map(), stableGeoLabels = new Map(), visibleAtlasMarkers = [];
   function glyph(e) { if(window.OAAtlas)return window.OAAtlas.markerGlyph(e);var g = window.OAIcons ? window.OAIcons.glyphs : {}; return isTheory(e) ? (g.theory || '?') : (g[e.type.primary] || '◆'); }
@@ -965,6 +997,7 @@
     state.event = id; writeHash(); if(globe) renderClustered(true); if(window.OAAtlas)window.OAAtlas.update(shown,id);
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.toggle('active', k === id); });
     if (window.OAIcons) window.OAIcons.setActive(id);
+    kickLabelLoop();
     var el = $('story');
     if (e.content_warning && !acknowledged[id]) {
       el.innerHTML = storyHead(e) + '<div class="warning"><p><b>Content note.</b> This account describes killing and abuse in factual detail.</p>' +
