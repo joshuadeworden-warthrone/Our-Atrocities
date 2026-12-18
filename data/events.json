@@ -41414,5 +41414,899 @@
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
       }
     ]
+  },
+  {
+    "id": "uap-disclosure",
+    "title": "UFOs and UAP disclosure: what the government has released, and what it has not shown",
+    "status": "published",
+    "location": {
+      "name": "The Pentagon, Arlington, Virginia (home of the All-domain Anomaly Resolution Office)",
+      "country": "United States",
+      "lat": 38.8719,
+      "lng": -77.0563,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1945",
+      "end": "",
+      "display": "1945 to today (official UAP reports since 2021)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the U.S. government, said to be hiding proof of alien visitation; not established"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Since 2021 the U.S. government has openly said that some unidentified aerial phenomena (UAP), the official term for UFOs, remain unexplained and pose a flight-safety issue [s1]. Its 2024 historical review found no evidence that any sighting was extraterrestrial technology [s3]. In May 2026 the Pentagon began releasing older UFO files [s4]. The claim that the government already holds and hides proof of alien visitation has not been shown.",
+      "who_was_affected": "Military pilots have reported near misses with unidentified objects; the 2021 assessment counted 11 [s1]. Service members have told Congress they need to report encounters without reprisal [s5].",
+      "what_the_records_show": "Official reports, released files and congressional hearings are public [s1][s3][s4][s5].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The U.S. government now admits that some UAP sightings are unexplained and is releasing old files, but no official review has found evidence of alien craft, and the claim of a hidden-proof cover-up is unproven.",
+      "background": "In June 2021 the Director of National Intelligence reviewed 144 reports from U.S. government sources, mostly from 2004 to 2021; only one was identified with high confidence, as a large deflating balloon, and the rest remained unexplained [s1]. The report sorted possible explanations into five bins: airborne clutter, natural atmospheric phenomena, U.S. developmental programs, foreign adversary systems, and 'other' [s1]. It said UAP 'clearly pose a safety of flight issue and may pose a challenge to U.S. national security' [s1].",
+      "origins": "Belief that governments hide evidence of alien visitors is older than the official reports; the related Roswell and Area 51 records cover its early cases. The modern disclosure push grew after Congress ordered the Pentagon in 2022 to begin releasing UFO files [s4]. In a July 2023 House hearing a former Air Force intelligence officer alleged a covert program to reverse-engineer alien craft [s2]. A September 2025 House task-force hearing heard calls for more transparency and whistleblower protection [s5].",
+      "documented_facts": [
+        {
+          "text": "The 2021 assessment found 80 of the 144 reports involved observation by multiple sensors.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "AARO's March 2024 report, covering claims from 1945 to October 2023, found no evidence that any government investigation or panel confirmed a UAP sighting as extraterrestrial technology, and said most sightings were ordinary objects and misidentifications.",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "text": "The first release of the May 2026 effort contained 162 files, including State Department cables, FBI documents and NASA flight transcripts; officials did not claim evidence of extraterrestrials.",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Military sensor and pilot reports of objects that remain unexplained.",
+          "reliability": "Real and officially acknowledged [s1]. 'Unexplained' means the data were insufficient to identify them, not that they were shown to be alien.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Testimony by former officials and service members to Congress.",
+          "reliability": "Sworn testimony is evidence of what witnesses say; AARO's review found the specific claims it examined to be inaccurate or based on misidentified real programs [s3][s6].",
+          "sources_for": [
+            "s3",
+            "s6"
+          ]
+        },
+        {
+          "evidence": "A NASA Apollo 17 photo caption in the 2026 release noting 'no consensus about the nature of the anomaly.'",
+          "reliability": "An open question about one image; a preliminary analysis suggested a physical object, not an alien craft [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "AARO found 'no empirical evidence' for claims of government reverse-engineering of alien technology [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "The government itself has published reports admitting it cannot explain many cases, which does not fit a policy of hiding UAP altogether [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Clutter such as balloons and drones, atmospheric effects, secret U.S. programs and foreign systems explain the cases that have been resolved [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "Experts warn that UAP videos are often misread by people unfamiliar with advanced military technology [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Most of the 2021 cases were never explained, mainly for lack of data [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "What the rest of the 2026 releases will contain; lawmakers expect 46 more videos [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "assessment": "Unproven. The existence of unexplained sightings, official secrecy about some programs, and the 2026 releases are documented [s1][s4]. No official review has confirmed alien technology, and the claim that the government holds and hides proof of alien visitation has no verified evidence [s3].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The U.S. government has unexplained UAP reports.",
+        "believers_say": "The military has seen things it cannot explain.",
+        "evidence": "True: 143 of 144 cases in the 2021 review were unresolved [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "UAP are a flight-safety and security concern.",
+        "believers_say": "Pilots are put at risk.",
+        "evidence": "The 2021 assessment says so and counts 11 near misses [s1].",
+        "label": "well-documented",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The government holds proof of alien visitation and is hiding it.",
+        "believers_say": "Whistleblowers say crashed craft and bodies are stored in secret.",
+        "evidence": "AARO reviewed claims from 1945 to 2023 and found no verifiable evidence; the 2026 releases have not produced any [s3][s4].",
+        "label": "unproven",
+        "sources_for": [
+          "s3",
+          "s4"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2021-06-25",
+        "event": "ODNI publishes its preliminary UAP assessment.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2022",
+        "event": "Congress orders the Pentagon to begin releasing UFO files.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2023-07",
+        "event": "A former Air Force intelligence officer tells a House hearing of a reverse-engineering program.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2024-03-08",
+        "event": "AARO's historical report finds no evidence of alien technology.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2025-09-09",
+        "event": "A House task-force hearing presses for UAP transparency.",
+        "source_id": "s5"
+      },
+      {
+        "date": "2026-05-08",
+        "event": "The Pentagon releases a first batch of 162 UFO files.",
+        "source_id": "s4"
+      }
+    ],
+    "questions_to_consider": [
+      "What is the difference between 'unidentified' and 'extraterrestrial'?",
+      "Why would a government keep some sightings secret even if they are not alien?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Preliminary Assessment: Unidentified Aerial Phenomena (June 25, 2021)",
+        "publisher": "Office of the Director of National Intelligence",
+        "url": "https://www.intelligence.gov/assets/documents/702 Documents/declassified/Prelimary-Assessment-UAP-20210625.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"Pentagon finds 'no evidence' of alien technology in new UFO report\" (Mar. 8, 2024)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2024/03/08/1237100622/pentagon-ufo-report-no-evidence-alien-technology",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "\"Read the Pentagon UFO report\" (Mar. 8, 2024)",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/pentagon-ufo-uap-report-full-text-march-2024",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Binkley, C. and Kim, S. M., \"Pentagon begins releasing new files on UFOs and says the public can draw its own conclusions\" (May 8, 2026)",
+        "publisher": "Associated Press (via OPB)",
+        "url": "https://opb.org/article/2026/05/08/pentagon-ufo-files",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "\"Hearing Wrap Up: Government Must Be More Transparent About UAPs\" (Sept. 9, 2025)",
+        "publisher": "U.S. House Committee on Oversight and Government Reform",
+        "url": "https://oversight.house.gov/release/hearing-wrap-up-government-must-be-more-transparent-about-uaps/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "UAP Records Research (KONA BLUE)",
+        "publisher": "All-domain Anomaly Resolution Office, U.S. Department of Defense",
+        "url": "https://www.aaro.mil/UAP-Records-Research/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "roswell-incident",
+      "area-51",
+      "alien-technology-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "alien-technology-claims",
+    "title": "Alleged alien technology and crash-retrieval programs",
+    "status": "published",
+    "location": {
+      "name": "The Pentagon, Arlington, Virginia (AARO)",
+      "country": "United States",
+      "lat": 38.8719,
+      "lng": -77.0563,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1947",
+      "end": "",
+      "display": "1947 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the U.S. government and defense contractors, said to hold and reverse-engineer alien craft; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "A long-running claim holds that the U.S. government and private contractors have recovered crashed alien craft and are reverse-engineering them in secret. In a July 2023 House hearing a former Air Force intelligence officer made this allegation [s2]. The Pentagon's All-domain Anomaly Resolution Office (AARO) reviewed such claims and reported in March 2024 that it found no empirical evidence for them [s3].",
+      "who_was_affected": "No victims are involved; the claim concerns hidden technology.",
+      "what_the_records_show": "AARO's 2024 historical report and its research pages are the main official records [s1][s3].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Claims that the U.S. secretly holds and reverse-engineers alien craft have been investigated by the Pentagon, which found no empirical evidence and traced several stories to real but unrelated programs.",
+      "background": "AARO was asked by Congress to review the government's historical record on UAP; its first volume covered claims from 1945 through October 2023 [s2].",
+      "origins": "Stories of crashed saucers date from the Roswell case of 1947 (see related record). They were renewed by the 2023 hearing testimony and by interviewees who described a program called KONA BLUE as a Homeland Security compartment for retrieving 'non-human biologics' [s2][s1].",
+      "documented_facts": [
+        {
+          "text": "KONA BLUE was a proposed Prospective Special Access Program that was never approved or established; it received no materials or funding.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "AARO says claims about specific people, locations, tests and documents relating to reverse-engineering 'are inaccurate.'",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Testimony of former officials about crash-retrieval programs.",
+          "reliability": "Second-hand in the cases AARO examined; AARO found the claims inaccurate or based on misidentified real programs [s3][s1].",
+          "sources_for": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "evidence": "The KONA BLUE proposal.",
+          "reliability": "Real as a proposal, but never approved, funded or supplied with any material [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "AARO: 'no empirical evidence' that the government or private companies have reverse-engineered extraterrestrial technology [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "No official investigation, academic research or review panel has confirmed any sighting as extraterrestrial technology [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Real secret programs, such as unapproved proposals like KONA BLUE, can be misread as proof of alien technology by people who learn of them second-hand [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "AARO's review depends on the records and witnesses it could reach; Congress continues to press for more files [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "assessment": "Unproven. The specific claims examined by the Pentagon were found inaccurate, and the program most cited as proof was never approved or funded [s1][s3]. No verified physical evidence of alien technology has been produced.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "A former official testified to Congress about a reverse-engineering program.",
+        "believers_say": "Insiders have gone on the record.",
+        "evidence": "True: a former Air Force intelligence officer did so in July 2023 [s2].",
+        "label": "established",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "The U.S. runs a secret program reverse-engineering alien craft.",
+        "believers_say": "Recovered craft are studied by contractors.",
+        "evidence": "AARO found no empirical evidence and called the specific claims inaccurate [s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "KONA BLUE was a program to recover alien bodies.",
+        "believers_say": "Documents prove a 'non-human biologics' program.",
+        "evidence": "It was only a proposal, never approved, funded or given any material [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023-07",
+        "event": "Reverse-engineering allegation at a House hearing.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2024-03-08",
+        "event": "AARO reports no empirical evidence for the claims.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2026-05-08",
+        "event": "The Pentagon begins releasing UFO files.",
+        "source_id": "s4"
+      }
+    ],
+    "questions_to_consider": [
+      "If a secret program existed, what kind of evidence could prove it to the public?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "UAP Records Research (KONA BLUE)",
+        "publisher": "All-domain Anomaly Resolution Office, U.S. Department of Defense",
+        "url": "https://www.aaro.mil/UAP-Records-Research/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"Pentagon finds 'no evidence' of alien technology in new UFO report\" (Mar. 8, 2024)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2024/03/08/1237100622/pentagon-ufo-report-no-evidence-alien-technology",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "\"Read the Pentagon UFO report\" (Mar. 8, 2024)",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/pentagon-ufo-uap-report-full-text-march-2024",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Binkley, C. and Kim, S. M., \"Pentagon begins releasing new files on UFOs and says the public can draw its own conclusions\" (May 8, 2026)",
+        "publisher": "Associated Press (via OPB)",
+        "url": "https://opb.org/article/2026/05/08/pentagon-ufo-files",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "uap-disclosure",
+      "roswell-incident",
+      "area-51"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "philadelphia-experiment",
+    "title": "The Philadelphia Experiment: the 'invisible ship' that never was",
+    "status": "published",
+    "location": {
+      "name": "Philadelphia Naval Shipyard, Pennsylvania",
+      "country": "United States",
+      "lat": 39.889,
+      "lng": -75.1757,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1943",
+      "end": "",
+      "display": "Alleged 1943; story from 1955-56"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the U.S. Navy, said to have made a destroyer escort invisible or teleported it in 1943; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Philadelphia Experiment is a story that in October 1943 the U.S. Navy made the destroyer escort USS Eldridge invisible, or teleported it, in a secret test at Philadelphia. The Office of Naval Research says it 'has never conducted any investigations on invisibility, either in 1943 or at any other time' [s1]. The story began with letters sent in 1955-56 to the UFO writer Morris Jessup [s1].",
+      "who_was_affected": "No one is documented as harmed by the alleged experiment.",
+      "what_the_records_show": "The ONR information sheet and the Eldridge's official ship history are the primary records [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Philadelphia Experiment is a 1950s tale that the Navy made a warship invisible in 1943; the Navy says no such research ever happened, and the story traces to letters from one correspondent.",
+      "background": "USS Eldridge was launched at Newark, New Jersey, on 25 July 1943 and commissioned on 27 August 1943; from January 1944 she escorted convoys to the Mediterranean, and in 1951 she was transferred to Greece and renamed Lion [s2].",
+      "origins": "In 1955 Morris Jessup published 'The Case for the UFO'; he then received letters from a 'Carlos Miguel Allende,' and in 1956 an annotated copy of Jessup's book was mailed anonymously to the Office of Naval Research [s1]. The story later fed the Montauk Project legend, whose tellers claimed to have been aboard the Eldridge [s3].",
+      "documented_facts": [
+        {
+          "text": "ONR states it never researched invisibility in 1943 or at any other time.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The Navy did conduct degaussing experiments, which make a ship 'undetectable or invisible' to magnetic mines, and ONR names these as a likely source of the story.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Allende letters and the annotated copy of Jessup's book.",
+          "reliability": "Very low: unverified letters and anonymous notes from one correspondent, with no corroboration [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Later testimony by men claiming to have been aboard, such as Al Bielek.",
+          "reliability": "None: these claims arose decades later and are tied to the Montauk story; Skeptoid notes the real Eldridge had nothing to do with the legend [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The Navy's research office denies any invisibility research [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The Eldridge's official history records an ordinary career of convoy escort duty [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Degaussing, which made ships 'invisible' to magnetic mines, was likely misunderstood as optical invisibility [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Who 'Carlos Miguel Allende' really was is not settled in the records reviewed here [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Disproven. The Navy's research office directly denies the experiment, the ship's record shows ordinary service, and the story traces to unverified 1950s letters [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The Navy made the USS Eldridge invisible or teleported it in 1943.",
+        "believers_say": "A secret test at Philadelphia used force fields to make a ship vanish.",
+        "evidence": "ONR says it never researched invisibility, in 1943 or ever [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The Navy ran real experiments to make ships 'invisible.'",
+        "believers_say": "There must be something behind the story.",
+        "evidence": "Yes, in a narrow sense: degaussing made ships undetectable to magnetic mines [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1943-08-27",
+        "event": "USS Eldridge is commissioned.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1951-01-15",
+        "event": "Eldridge is transferred to Greece and renamed Lion.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1955",
+        "event": "Morris Jessup publishes 'The Case for the UFO' and receives the Allende letters.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1956",
+        "event": "An annotated copy of Jessup's book is mailed anonymously to ONR.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1992",
+        "event": "The Montauk Project book links itself to the Philadelphia Experiment.",
+        "source_id": "s3"
+      }
+    ],
+    "questions_to_consider": [
+      "How could a real but technical idea like degaussing turn into a story about invisibility?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Philadelphia Experiment (Office of Naval Research information sheet)",
+        "publisher": "Office of Naval Research, U.S. Navy (DoD FOIA reading room)",
+        "url": "https://www.esd.whs.mil/Portals/54/Documents/FOID/Reading%20Room/UFOsandUAPs/onr_ph1.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Eldridge (DE-173)",
+        "publisher": "Dictionary of American Naval Fighting Ships, Naval History and Heritage Command",
+        "url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/e/eldridge.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Dunning, B., \"The Montauk Project\" (Skeptoid #757, Dec. 8, 2020)",
+        "publisher": "Skeptoid",
+        "url": "https://skeptoid.com/episodes/757",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "montauk-project",
+      "uap-disclosure"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "montauk-project",
+    "title": "The Montauk Project: time-travel tales about a real radar base",
+    "status": "published",
+    "location": {
+      "name": "Camp Hero State Park, Montauk, New York",
+      "country": "United States",
+      "lat": 41.064,
+      "lng": -71.8711,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1992",
+      "end": "",
+      "display": "Story from 1992; base 1941-1980"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the U.S. government and military, said to have run time-travel and mind-control experiments at Camp Hero; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Montauk Project is a story, first told in a 1992 book by Preston Nichols with Peter Moon, that a secret program at Camp Hero on Long Island carried out time travel, mind control and contact with aliens [s2]. Camp Hero was a real military site: it opened in 1941, became an Air Force radar and air-defense station in 1957 and closed in 1980 [s1]. It is now a state park open to the public [s2].",
+      "who_was_affected": "No victims of the alleged experiments have been identified in any record.",
+      "what_the_records_show": "State military records describe the base's real history [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Montauk Project is a 1992 book's tale of time travel and mind control at Camp Hero, a real Cold War radar station that is now a public state park; no evidence supports the tale.",
+      "background": "The site began as Camp Hero in 1941, was transferred to the Air Force in 1957 as a radar and air-defense station, closed in 1980 and was placed in caretaker status; in 1984 most of the property was auctioned off except parcels kept for a state park [s1]. Its radar watched for Soviet bombers, and the site reopened as Camp Hero State Park in 2002 [s2].",
+      "origins": "'The Montauk Project: Experiments in Time' (1992) by Preston Nichols, with Peter Moon, described time travel, interdimensional portals and giant alien monsters run from an underground base [s2]. Nichols built its backstory on the Philadelphia Experiment legend, and Al Bielek and Duncan Cameron claimed to have been aboard the USS Eldridge [s2].",
+      "documented_facts": [
+        {
+          "text": "Camp Hero was a real military installation from 1941 to 1980.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "'Project Rainbow,' a name used in the story, refers to real Air Force tests declassified in 1957 to reduce the U-2 spy plane's radar signature.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Personal accounts by Nichols, Bielek and Cameron.",
+          "reliability": "None corroborated by records; they are the only source of the story [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "The base's abandoned buildings and large radar tower.",
+          "reliability": "Real, and explained by the station's documented Cold War air-defense role [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Long Island's glacial soil and sea-level water table make a vast secret underground base implausible, Skeptoid notes [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The site has been a public state park since 2002 [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A mysterious-looking closed base and the older Philadelphia Experiment legend gave the authors raw material for a story [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Sources differ on whether the station closed in 1980 or 1981 [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "assessment": "Unproven. The base's real history is on record [s1]. The time-travel and mind-control story rests only on personal accounts with no records or physical evidence, and the site is now open to the public [s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Camp Hero was a secret military base.",
+        "believers_say": "It was hidden from the public.",
+        "evidence": "It was a military site from 1941 to 1980, including a radar station; its existence was not secret [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Time-travel and mind-control experiments were run at Montauk.",
+        "believers_say": "Survivors remember the experiments.",
+        "evidence": "The only sources are the book's authors and claimants; no records or physical evidence exist [s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1941",
+        "event": "Camp Hero is established.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1957",
+        "event": "The site becomes an Air Force radar and air-defense station.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1980",
+        "event": "The station closes and is placed in caretaker status.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1984",
+        "event": "Most of the property is auctioned, except state-park parcels.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1992",
+        "event": "'The Montauk Project: Experiments in Time' is published.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2002",
+        "event": "Camp Hero State Park opens.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Why do abandoned military sites attract legends?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Camp Hero / Montauk Air Force Station (Forts of New York)",
+        "publisher": "New York State Division of Military and Naval Affairs, Military History Museum",
+        "url": "https://museum.dmna.ny.gov/forts/montauk",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Dunning, B., \"The Montauk Project\" (Skeptoid #757, Dec. 8, 2020)",
+        "publisher": "Skeptoid",
+        "url": "https://skeptoid.com/episodes/757",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "philadelphia-experiment",
+      "mkultra"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
   }
 ]
