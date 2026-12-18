@@ -510,9 +510,13 @@
               hovered = d || null;
               globe.polygonCapColor(globe.polygonCapColor());
             })
-            .onPolygonClick(function (d) {
-              // States sit on top of the U.S. outline: a click inside a state opens that state, not the whole country.
-              if (d && d.properties.kind === 'country' && d.properties.name === 'United States of America' && hovered && hovered.properties.kind === 'state') d = hovered;
+            .onPolygonClick(function (d, ev, at) {
+              // States sit on top of the U.S. outline: a click or tap inside a state opens that state, not the whole country.
+              if (d && d.properties.kind === 'country' && d.properties.name === 'United States of America') {
+                var st = at && typeof at.lat === 'number' && states.find(function (f) { return featureContains(f, at.lng, at.lat); });
+                if (st) d = st;
+                else if (hovered && hovered.properties.kind === 'state') d = hovered;
+              }
               openPlace(d);
             })
             .polygonsTransitionDuration(0);
@@ -1462,15 +1466,15 @@
     var here = eventsIn(f).filter(visible), by = eventsBy(f).filter(visible);
     var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
     h += '<h2>' + esc(name) + '</h2><p class="meta">' + esc(info && info.kind ? info.kind : (isState ? 'U.S. state' : 'Country')) + '</p>';
+    if (isState) {
+      h += '<p class="place-links"><button type="button" id="place-us-history">U.S. general history</button> <a href="history/united-states.html">Full U.S. history page</a></p>';
+    }
     if (info) {
       h += '<dl class="place-facts">';
       if (info.capital) h += '<dt>Capital</dt><dd>' + esc(info.capital) + '</dd>';
       if (info.statehood) h += '<dt>Statehood</dt><dd>' + esc(info.statehood) + '</dd>';
       h += '</dl>';
       if (info.summary) h += '<p>' + esc(info.summary) + '</p>';
-    }
-    if (isState && countryHistory['United States']) {
-      h += '<p class="place-links"><button type="button" id="place-us-history">U.S. general history</button> <a href="history/united-states.html">Full U.S. history page</a></p>';
     }
     var hist = !isState && countryHistory[name];
     if (hist && hist.turning_points && hist.turning_points.length) {
