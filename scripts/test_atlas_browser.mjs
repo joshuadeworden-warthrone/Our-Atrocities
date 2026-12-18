@@ -28,6 +28,7 @@ try{
  await page.locator('#topics-open').click();await visible('.topic-card .teaser');
  assert.ok(await page.locator('.topic-card .teaser').first().evaluate(el=>el.textContent.endsWith('.')&&getComputedStyle(el).whiteSpace==='nowrap'),'history teaser is one line');
  await page.locator('#topics-close').click();
+ console.log('Passed single-search atlas, document summaries, proportional More chevron and On This Day share layout.');
  // A visible cluster must win against the underlying polygon/3D object, without any second click.
  const candidates=page.locator('.oa-cluster-anchor:not(.behind) .oa-cluster-button');
  let marker=null;
@@ -133,7 +134,7 @@ try{
  await page.locator('#mobile-filters').click();await visible('#library-filters');
  assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'),'true');
  await page.keyboard.press('Escape');await page.locator('#library-filters').waitFor({state:'hidden'});
- assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'),'false');
+ await page.waitForFunction(()=>document.querySelector('#mobile-filters').getAttribute('aria-expanded')==='false');
  assert.ok(await page.locator('.record-media').count()>0,'record cards include media or explicit fallback');
  assert.ok(await page.locator('.record-media-missing').count()>0,'uncatalogued media is labelled');
  await page.locator('#library-query').fill('Civil Rights Act of 1964');
@@ -168,7 +169,7 @@ try{
  await page.locator('.collection').first().click();await visible('#collection-detail');
  await visible('#exhibition-timeline');
  await visible('#exhibition-context');
- await visible('#exhibition-records');await checkCollectionEye();
+ await visible('#exhibition-records');await checkCollectionEye();console.log('Passed Theia eye placement on the Collections overview and exhibition.');
  await visible('#exhibition-sources');
  await page.locator('#collection-detail [data-oa-save=collection]').click();
  assert.equal(await page.locator('#collection-detail [data-oa-save=collection]').getAttribute('aria-pressed'),'true');

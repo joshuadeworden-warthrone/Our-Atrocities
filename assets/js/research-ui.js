@@ -122,7 +122,8 @@ function library(){
  var filterTrigger=$('mobile-filters'),panel=$('library-filters');
  if(panel&&panel.tagName==='DIALOG'){
   filterTrigger.addEventListener('click',function(){if(!panel.open){panel.showModal();filterTrigger.setAttribute('aria-expanded','true');$('library-filter-close').focus();}});
-  function closeFilters(){if(panel.open)panel.close();}
+  function closeFilters(){if(panel.open){filterTrigger.setAttribute('aria-expanded','false');panel.close();}}
+  panel.addEventListener('cancel',function(e){e.preventDefault();closeFilters();});
   $('library-filter-close').addEventListener('click',closeFilters);
   $('library-filter-done').addEventListener('click',closeFilters);
   panel.addEventListener('close',function(){filterTrigger.setAttribute('aria-expanded','false');filterTrigger.focus({preventScroll:true});});
