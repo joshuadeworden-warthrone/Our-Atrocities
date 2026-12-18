@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+const base='http://127.0.0.1:8765/';
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1440,height:960},reducedMotion:'reduce'});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const open=async(path)=>{await page.goto(base+path,{waitUntil:'domcontentloaded'});};
+const visible=async(s)=>page.locator(s).waitFor({state:'visible',timeout:45000});
+try{
+ await open('index.html');
+ await visible('#oa-atlas-status-text');
+ await page.waitForFunction(()=>document.querySelectorAll('.oa-cluster-anchor:not(.behind) .oa-cluster-button').length>0,{},{timeout:45000});
+ await page.locator('#oa-atlas-loading').waitFor({state:'hidden',timeout:45000});
+ // A visible cluster must win against the underlying polygon/3D object, without any second click.
+ const candidates=page.locator('.oa-cluster-anchor:not(.behind) .oa-cluster-button');
+ let marker=null;
+ for(let i=0;i<await candidates.count();i++){
+  const el=candidates.nth(i);
+  if(await el.evaluate(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})){marker=el;break;}
+ }
+ assert.ok(marker,'a cluster is physically clickable on the 3D globe');
+ await marker.click({timeout:10000});await visible('#oa-cluster-tray');
+ assert.ok(await page.locator('#story').isHidden(),'a cluster must not open geography or a record behind it');
+ assert.ok(await page.locator('#oa-cluster-body .oa-record-row').count()>1);
+ await page.locator('#oa-cluster-query').fill('zzzzzz-no-record');
+ assert.equal(await page.locator('#oa-cluster-body .oa-record-row').count(),0);
+ await page.locator('#oa-cluster-query').fill('');
+ await page.locator('#oa-cluster-zoom').click();
+ await page.locator('#oa-close-cluster').click();
+ await page.locator('[data-view=map]').click();await visible('#oa-flat-map');
+ await page.locator('[data-map-action=borders]').click();
+ assert.equal(await page.locator('#oa-flat-world').evaluate(e=>e.classList.contains('oa-hide-borders')),true);
+ await page.locator('[data-view=list]').click();await visible('#oa-atlas-list');
+ assert.ok(await page.locator('#oa-atlas-list .oa-record-row').count()>0);
+ await open('library.html');
+ await visible('.record-card');
+ await page.locator('#library-query').fill('Canadian Indigenous');
+ await page.waitForFunction(()=>document.querySelector('#library-count')?.textContent?.includes('record')&&document.querySelector('.record-card h3')?.textContent?.toLowerCase().includes('canadian indigenous'));
+ await page.locator('#filter-source').selectOption('primary');
+ await visible('.record-card');
+ await page.locator('.record-card button[data-save]').first().click();
+ assert.equal(await page.locator('.record-card button[data-save]').first().getAttribute('aria-pressed'),'true');
+ await page.locator('#library-table').click();
+ assert.equal(await page.locator('#library-results').evaluate(x=>x.classList.contains('table-view')),true);
+ await open('collections.html');await visible('.collection');
+ await page.locator('.collection').first().click();await visible('#collection-detail');
+ await open('people/index.html');await visible('.person');
+ assert.equal(await page.locator('.person-portrait img').count(),3);
+ await page.locator('#people-filter').selectOption('portrait');
+ assert.equal(await page.locator('.person').count(),3);
+ // Profile must contain the cited real portrait (network availability of the external image is independent).
+ await open('people/fred-korematsu.html?view=text');
+ await visible('#story h2');
+ const warning=page.locator('#ack');if(await warning.isVisible())await warning.click();
+ await visible('.oa-person-portrait');
+ assert.ok((await page.locator('.oa-person-portrait img').getAttribute('src')).includes('Fred_Korematsu.jpg'));
+ await open('now.html');await visible('.record-card');
+ assert.equal(await page.locator('#filter-category').inputValue(),'now');
+ await open('progress.html');await visible('.record-card');
+ assert.equal(await page.locator('#filter-category').inputValue(),'good');
+ await page.setViewportSize({width:390,height:844});
+ for (const route of ['library.html','collections.html','people/index.html','now.html','progress.html']){
+  await open(route);await page.waitForFunction(()=>document.querySelector('main')&&document.querySelector('main').innerText.length>30);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' has horizontal overflow');
+ }
+ await open('index.html');await visible('#oa-atlas-status-text');
+ await page.locator('[data-view=list]').click();await visible('#oa-atlas-list');
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile atlas overflow');
+ assert.deepEqual(errors,[],'no uncaught page errors');
+ console.log('Passed desktop 3D cluster click, 2D and list fallback, research filtering, saving, collections, portraits, dedicated views and mobile width checks.');
+} finally {await browser.close();}

@@ -1,9 +1,10 @@
 // Initialize the research interface before expensive graphics. The atlas's list and
 // library remain available when WebGL, textures, or the 3D library fail.
-const VERSION = '?v=20261218-institution-1';
+const VERSION = '?v=20261218-institution-2';
 const css = document.createElement('link');
 css.rel = 'stylesheet'; css.href = 'assets/css/institution.css' + VERSION;
-if (!document.querySelector('link[href^="assets/css/institution.css"]')) document.head.appendChild(css);
+const olderCss = document.querySelector('link[href^="assets/css/institution.css"]');
+if (olderCss) olderCss.href = css.href; else document.head.appendChild(css);
 const load = (src) => new Promise(resolve => {
   const s = document.createElement('script'); s.src = src + VERSION;
   s.onload = () => resolve(true); s.onerror = () => resolve(false);

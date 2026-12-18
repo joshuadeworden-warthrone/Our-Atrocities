@@ -1,0 +1,28 @@
+name: Atlas browser regression
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static and data tests
+        run: |
+          node scripts/test_institution.mjs
+          for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
+          python -m py_compile scripts/build_pages.py
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Exercise atlas and research pages
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server.log 2>&1 &
+          node scripts/test_atlas_browser.mjs
