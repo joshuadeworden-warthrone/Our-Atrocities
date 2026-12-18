@@ -1,0 +1,107 @@
+/* Country and U.S. state history pages (history/*.html), built by scripts/build_pages.py.
+   Loaded after research.css, so it uses the same colours, fonts, header and buttons. */
+.history-page .container{max-width:1080px}
+.hist-crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 12px;font-size:13px;color:#9fabb9}
+.hist-crumbs a{text-decoration:none}
+.hist-crumbs [aria-current]{color:#e7e1d6}
+.hist-hero{padding:clamp(18px,3vw,32px);background:linear-gradient(135deg,#192533,#101721 65%);border-radius:12px;margin-bottom:10px}
+.hist-hero h1{font:500 clamp(36px,5vw,60px)/1.04 var(--serif);letter-spacing:-.03em;margin:6px 0 10px}
+.hist-summary{font-size:16px;line-height:1.7;color:#c8d0db;max-width:780px;margin:0}
+.hist-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 22px;margin-top:20px;padding-top:16px;border-top:1px solid #3e4a59}
+.hist-stats{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0}
+.hist-stats>div{display:flex;flex-direction:row-reverse;align-items:baseline;gap:6px}
+.hist-stats dd{margin:0;font:600 24px/1 var(--serif);color:#f0e8dc}
+.hist-stats dd.hist-span{font-size:18px}
+.hist-stats dt{font-size:12px;color:#abb7c5}
+.hist-actions{display:flex;flex-wrap:wrap;gap:8px}
+.hist-actions .btn{min-height:38px;padding:8px 14px;font-size:13px}
+.hist-jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;padding-top:12px;border-top:1px solid #3e4a59;font-size:13px}
+.hist-jump a{color:#e2c99f;text-decoration:none;font-weight:600}
+.hist-section{padding:34px 0 6px;scroll-margin-top:90px}
+.hist-section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #2f3a48}
+.hist-section-head h2{font:500 clamp(24px,3vw,32px)/1.15 var(--serif);margin:0}
+.hist-section-head p{margin:0;font-size:13px}
+
+/* Timeline: a gold rail with the year on the left and the card on the right. */
+.hist-timeline{list-style:none;margin:0;padding:0;position:relative}
+.hist-timeline::before{content:"";position:absolute;left:150px;top:8px;bottom:8px;width:2px;background:linear-gradient(#d1ae75,#d1ae7533)}
+.hist-timeline li{display:grid;grid-template-columns:136px minmax(0,1fr);gap:30px;position:relative;padding:0 0 16px}
+.hist-timeline li::before{content:"";position:absolute;left:145px;top:16px;width:12px;height:12px;border-radius:50%;background:#101721;border:2px solid #d1ae75;box-shadow:0 0 0 4px #05070d}
+.hist-year{font:600 15px/1.3 var(--serif);color:#e8cf9f;text-align:right;padding-top:11px;overflow-wrap:anywhere}
+.hist-card{background:#0f1721;border:1px solid #33404f;border-radius:10px;padding:14px 18px;transition:border-color .15s}
+.hist-card:hover{border-color:#776549}
+.hist-card h3{font:500 21px/1.25 var(--serif);margin:0 0 6px;color:#f3eee4}
+.hist-card p{margin:0;color:#c8d0db;line-height:1.7;font-size:15px}
+.hist-cite{font-size:12px;text-decoration:none;vertical-align:2px;margin-left:2px}
+.hist-entry{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;text-decoration:none}
+
+/* Events by era */
+.hist-era{margin-bottom:18px}
+.hist-era h3{font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#d1ae75;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.hist-era h3 span{color:#8f9bab;font-weight:500}
+.hist-events{list-style:none;margin:0;padding:0;border:1px solid #2f3a48;border-radius:10px;overflow:hidden}
+.hist-events li+li{border-top:1px solid #253040}
+.hist-events a{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 14px;text-decoration:none;color:#e8e4dc;background:#0d141e}
+.hist-events a:hover{background:#152030}
+.hist-events a:hover .hist-ev-title{color:#f4d8aa}
+.hist-ev-date{font-size:12px;color:#9fabb9}
+.hist-ev-title{font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.hist-ev-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hist-ev-meta .chip{font-size:11px;white-space:nowrap}
+
+/* Sources */
+.hist-sources{margin:0;padding-left:22px;display:grid;gap:10px}
+.hist-sources li{padding-left:6px;scroll-margin-top:100px;line-height:1.5}
+.hist-sources li:target{background:#d1ae7518;border-radius:6px}
+.hist-sources li>a{font-weight:600;overflow-wrap:anywhere}
+.hist-sources li>span{display:block;font-size:13px;color:#b2bdc9}
+.hist-src-meta{display:flex!important;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px!important;color:#8f9bab!important;margin-top:3px}
+.hist-src-meta .chip{font-size:11px}
+
+.hist-pager{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:34px 0 10px;padding-top:18px;border-top:1px solid #2f3a48}
+.hist-pager a{text-decoration:none;font:500 18px/1.3 var(--serif)}
+.hist-pager a small{display:block;font:600 11px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#8f9bab}
+.hist-pager .next{text-align:right}
+.hist-pager .hist-all{font:600 13px var(--sans);border:1px solid #445161;border-radius:999px;padding:7px 14px}
+.hist-note{font-size:13px;margin:8px 0 40px}
+
+/* Index */
+.hist-index-hero{padding-bottom:20px;margin-bottom:6px}
+.hist-search{margin:0 0 8px}
+#hist-count{min-height:1.4em;font-size:13px;margin:0 0 6px}
+.hist-group{margin:18px 0 26px}
+.hist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hist-grid-states{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hist-tile{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid #33404f;border-radius:10px;background:linear-gradient(140deg,#151d29,#101721);text-decoration:none;color:inherit;min-width:0;transition:border-color .15s,transform .15s}
+.hist-tile:hover,.hist-tile:focus-visible{border-color:#b99b68;transform:translateY(-2px)}
+.hist-tile h3{font:500 22px/1.2 var(--serif);color:#f3eee4;margin:0}
+.hist-tile p{margin:0;font-size:13px;line-height:1.55;color:#b9c3cf;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hist-grid-states .hist-tile h3{font-size:18px}
+.hist-grid-states .hist-tile p{-webkit-line-clamp:2}
+.hist-tile-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:auto;padding-top:6px;font-size:11px;color:#d1ae75}
+
+@media(max-width:900px){.hist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hist-grid-states{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ .hist-crumbs{margin-top:16px}
+ .hist-hero{padding:16px}
+ .hist-actions{width:100%}.hist-actions .btn{flex:1 1 auto;text-align:center}
+ .hist-stats{gap:4px 14px}.hist-stats dd{font-size:19px}
+ .hist-timeline::before{left:7px}
+ .hist-timeline li{grid-template-columns:1fr;gap:4px;padding-left:28px}
+ .hist-timeline li::before{left:2px;top:4px}
+ .hist-year{text-align:left;padding-top:0}
+ .hist-card{padding:12px 14px}
+ .hist-card h3{font-size:19px}
+ .hist-events a{grid-template-columns:1fr;gap:4px}
+ .hist-ev-meta{justify-content:flex-start}
+ .hist-grid,.hist-grid-states{grid-template-columns:1fr 1fr}
+ .hist-tile{padding:13px}.hist-tile h3{font-size:18px}
+ .hist-pager{grid-template-columns:1fr 1fr}.hist-pager .hist-all{display:none}
+}
+@media(max-width:380px){.hist-grid,.hist-grid-states{grid-template-columns:1fr}}
+.hist-era summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.hist-era summary::-webkit-details-marker{display:none}
+.hist-era summary::before{content:"";width:7px;height:7px;border-right:2px solid #d1ae75;border-bottom:2px solid #d1ae75;transform:rotate(-45deg);transition:transform .15s;flex:none}
+.hist-era[open] summary::before{transform:rotate(45deg)}
+.hist-era summary h3{margin:0}
+.hist-era:not([open]) summary h3::after{content:"Show";font-weight:500;color:#8f9bab;letter-spacing:.04em;margin-left:4px}

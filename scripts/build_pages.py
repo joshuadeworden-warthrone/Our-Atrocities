@@ -4,6 +4,7 @@ These pages let search engines and readers without JavaScript see every event.
 Run from the repository root:  python3 scripts/build_pages.py
 """
 import html, json, pathlib, re
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "events"
@@ -19,6 +20,7 @@ TYPE_LABELS = {
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
     "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
+ASSET_V = "20261218m"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -51,7 +53,7 @@ def page(title, desc, body, canonical):
 <title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
 <link rel="canonical" href="{e_(canonical if canonical.startswith("http") else site_url() + canonical)}">
 <style>body{{max-width:760px;margin:40px auto;padding:0 18px;font:17px/1.6 system-ui,sans-serif;background:#05070d;color:#e8ebf2}}a{{color:#e0a458}}h2{{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#e0a458;margin-top:28px}}blockquote{{border-left:3px solid #e0a458;margin:12px 0;padding:6px 12px;background:#121a2b}}.meta,.note{{color:#9aa3b5;font-size:15px}}.banner{{background:#3a2a10;border:1px solid #7a5a20;padding:8px 12px;border-radius:8px}}</style>
-<link rel="icon" href="../assets/img/favicon.svg"><link rel="stylesheet" href="../assets/css/site-header.css?v=20261218k">
+<link rel="icon" href="../assets/img/favicon.svg"><link rel="stylesheet" href="../assets/css/site-header.css?v={ASSET_V}">
 </head><body>
 {site_header("../")}
 <p><a href="../index.html">&larr; Back to the map</a></p>
@@ -226,27 +228,153 @@ def state_of(e):
             return st
     return ""
 
-def history_body(name, h, events, state=False):
-    """A country's (or U.S. state's) general history: sourced turning points, then the events on the map tied to it."""
-    srcs = {s["id"]: (i + 1, s) for i, s in enumerate(h.get("sources", []))}
-    b = [f"<h1>{e_(name)}: general history</h1>", f"<p class='meta'>{e_(h.get('summary', ''))}</p>", "<h2>Turning points</h2><ul>"]
-    for t in h.get("turning_points", []):
-        n = srcs.get(t.get("source"))
-        link = f" <a href='../events/{e_(t['event'])}.html'>Read the entry</a>" if t.get("event") else ""
-        b.append(f"<li><b>{e_(t['year'])}: {e_(t['title'])}.</b> {e_(t['text'])}" + (f" <sup>[{n[0]}]</sup>" if n else "") + link + "</li>")
-    b.append("</ul>")
+def tp_year(t):
+    """Sort key for a turning point: the first year in its 'year' text (BCE counts as negative)."""
+    s = str(t.get("year", ""))
+    nums = re.findall(r"\d{1,4}", s)
+    if not nums: return 99999
+    y = int(next((n for n in nums if len(n) >= 3), nums[0]))  # skip day numbers such as "October 10, 1911"
+    head = re.split(r" to |–|-", s)[0]
+    bce = "BCE" in head or ("BCE" in s and not re.search(r"(?<!B)CE\b", s))
+    return -y if bce else y
+
+def tp_span(tps):
+    """'1600 BCE–1976' style range from the first and last turning points."""
+    if len(tps) < 2: return ""
+    def end(t, first):
+        parts = re.split(r" to |–| and ", str(t["year"]))
+        seg = (parts[0] if first else parts[-1]).strip()
+        m = re.fullmatch(r"(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|Winter|Spring|Summer|Autumn|Fall) )?(?:\d{1,2}(?: and \d{1,2})?, )?(\d{3,4})", seg)  # "October 10, 1911" -> 1911
+        if m: seg = m.group(1)
+        seg = re.sub(r"^(About|about|By|Before|After|c\.) ", lambda x: "c. " if x.group(1).lower() in ("about", "c.") else x.group(0), seg)
+        if first and tp_year(t) < 0 and "BCE" not in seg: seg += " BCE"
+        return seg
+    a, b = end(tps[0], True), end(tps[-1], False)
+    return "" if a == b else f"{a}–{b}"
+
+def hist_page(title, desc, body, canonical, root="../", script=""):
+    """A history page in the site's research design (same header, fonts and colours as the Library and Collections)."""
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
+<link rel="canonical" href="{e_(site_url() + canonical)}">
+<meta property="og:title" content="{e_(title)}"><meta property="og:description" content="{e_(desc)}"><meta property="og:type" content="article">
+<link rel="icon" href="{root}assets/img/favicon.svg"><link rel="stylesheet" href="{root}assets/css/research.css?v={ASSET_V}"><link rel="stylesheet" href="{root}assets/css/history.css?v={ASSET_V}">
+</head><body class="history-page">
+<a class="skip" href="#main">Skip to content</a>
+{site_header(root)}
+<main class="container" id="main">
+{body}
+</main>
+<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="{root}methodology.html">Methodology</a><a href="{root}transparency.html">Transparency</a><a href="{root}research.html">Research sources</a><a href="{root}about.html#support">Support</a><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml">Report an error</a></nav></footer>
+<script defer src="{root}assets/js/shared-navigation.js?v={ASSET_V}"></script>{script}
+</body></html>
+"""
+
+def hist_events(name, events, state=False):
     if state:
-        b.insert(1, "<p class='meta'>A U.S. state. <a href='united-states.html'>U.S. general history</a> &middot; <a href='index.html'>All states and countries</a></p>")
-        here = [e for e in events if state_of(e) == name]
-        resp = []
-    else:
-        here = [e for e in events if name in [c.strip() for c in str(e["location"].get("country", "")).split(";")]]
-        resp = [e for e in events if any(r.get("party") == name for r in e.get("responsible", [])) and e not in here]
-    row = lambda e: f"<li><a href='../events/{e_(e['id'])}.html'>{e_(e['title'])}</a> <span class='note'>{e_(e['date']['display'])}</span></li>"
-    if here: b.append(f"<h2>Events on the map in {e_(name)} ({len(here)})</h2><ul>" + "".join(row(e) for e in sorted(here, key=year)) + "</ul>")
-    if resp: b.append(f"<h2>Events elsewhere where {e_(name)} was responsible ({len(resp)})</h2><ul>" + "".join(row(e) for e in sorted(resp, key=year)) + "</ul>")
-    b.append("<h2>Sources</h2><ol>" + "".join(f"<li><a href='{e_(s['url'])}'>{e_(s['title'])}</a>, {e_(s['publisher'])}" + ("" if s.get("checked") else " <span class='note'>(not yet checked)</span>") + "</li>" for _, (_, s) in sorted(srcs.items(), key=lambda x: x[1][0])) + "</ol>")
+        return [e for e in events if state_of(e) == name], []
+    here = [e for e in events if name in [c.strip() for c in str(e["location"].get("country", "")).split(";")]]
+    resp = [e for e in events if any(r.get("party") == name for r in e.get("responsible", [])) and e not in here]
+    return here, resp
+
+def era_of(e):
+    y = year(e)
+    for lo, hi, label in ERAS:
+        if lo <= y <= hi: return label
+    return "Undated"
+
+def event_rows(evs):
+    """Events grouped by era, as compact linked rows with type and review status."""
+    out, by = [], {}
+    for e in sorted(evs, key=year):
+        by.setdefault(era_of(e), []).append(e)
+    for era, group in by.items():
+        opened = " open" if len(group) <= 12 or len(by) == 1 else ""
+        out.append(f"<details class='hist-era'{opened}><summary><h3>{e_(era)} <span>{len(group)}</span></h3></summary><ul class='hist-events'>")
+        for e in group:
+            ty = e.get("type") or {}
+            ty = ty.get("primary", "") if isinstance(ty, dict) else str(ty)
+            t = TYPE_LABELS.get(ty, ty.replace("-", " ").capitalize())
+            st = "" if e.get("status", "published") == "published" else "<span class='chip review'>Under review</span>"
+            out.append(f"<li><a href='../events/{e_(e['id'])}.html'><span class='hist-ev-date'>{e_(e['date'].get('display',''))}</span>"
+                       f"<span class='hist-ev-title'>{e_(e['title'])}</span><span class='hist-ev-meta'><span class='chip'>{e_(t)}</span>{st}</span></a></li>")
+        out.append("</ul></details>")
+    return "".join(out)
+
+def history_body(name, h, events, state=False, prev=None, nxt=None):
+    """A country's (or U.S. state's) general history: sourced timeline, the events on the map tied to it, and its sources."""
+    sources = h.get("sources", [])
+    num = {s["id"]: i + 1 for i, s in enumerate(sources)}
+    tps = sorted(h.get("turning_points", []), key=tp_year)
+    here, resp = hist_events(name, events, state)
+    span = tp_span(tps)
+    globe = f"../index.html#state={quote(name)}&from=all" if state else f"../index.html#country={quote(name)}&from=all"
+    kind = "U.S. state history" if state else "General history"
+    stats = [(len(tps), "turning points"), (len(here), "events on the map"), (len(sources), "sources")]
+    if resp: stats.insert(2, (len(resp), "events abroad"))
+    b = [f"<nav class='hist-crumbs' aria-label='Breadcrumb'><a href='index.html'>Country histories</a><span aria-hidden='true'>/</span>"
+         + (f"<a href='united-states.html'>United States</a><span aria-hidden='true'>/</span>" if state else "") + f"<span aria-current='page'>{e_(name)}</span></nav>",
+         f"<header class='hist-hero panel'><span class='eyebrow'>{kind}</span><h1>{e_(name)}</h1><p class='hist-summary'>{e_(h.get('summary', ''))}</p>",
+         f"<div class='hist-bar'><dl class='hist-stats'>" + "".join(f"<div><dt>{e_(l)}</dt><dd>{n}</dd></div>" for n, l in stats)
+         + (f"<div><dt>years covered</dt><dd class='hist-span'>{e_(span)}</dd></div>" if span else "") + "</dl>"
+         f"<div class='hist-actions'><a class='btn primary' href='{globe}'>See {e_(name)} on the globe</a>"
+         + (f"<a class='btn' href='#events'>Events on the map</a>" if here else "") + "</div></div>",
+         "<nav class='hist-jump' aria-label='Page sections'><a href='#timeline'>Timeline</a>" + ("<a href='#events'>Events on the map</a>" if here else "")
+         + ("<a href='#abroad'>Responsible abroad</a>" if resp else "") + "<a href='#sources'>Sources</a></nav></header>"]
+    b.append("<section class='hist-section' id='timeline'><div class='hist-section-head'><h2>Timeline</h2><p class='muted'>Turning points in order. Each cites a source listed at the bottom of the page.</p></div><ol class='hist-timeline'>")
+    for t in tps:
+        n = num.get(t.get("source"))
+        cite = f"<a class='hist-cite' href='#src-{n}' aria-label='Source {n}'>[{n}]</a>" if n else ""
+        link = f"<a class='hist-entry' href='../events/{e_(t['event'])}.html'>Read the full entry →</a>" if t.get("event") else ""
+        b.append(f"<li><span class='hist-year'>{e_(t['year'])}</span><div class='hist-card'><h3>{e_(t['title'])}</h3><p>{e_(t['text'])} {cite}</p>{link}</div></li>")
+    b.append("</ol></section>")
+    if here:
+        b.append(f"<section class='hist-section' id='events'><div class='hist-section-head'><h2>Events on the map in {e_(name)}</h2><p class='muted'>{len(here)} documented {'entry' if len(here)==1 else 'entries'}, by era.</p></div>{event_rows(here)}</section>")
+    if resp:
+        b.append(f"<section class='hist-section' id='abroad'><div class='hist-section-head'><h2>Events elsewhere where {e_(name)} was responsible</h2><p class='muted'>{len(resp)} {'entry' if len(resp)==1 else 'entries'} outside its borders.</p></div>{event_rows(resp)}</section>")
+    b.append("<section class='hist-section' id='sources'><div class='hist-section-head'><h2>Sources</h2><p class='muted'>Read the originals. Tiers follow our <a href='../methodology.html'>evidence standard</a>.</p></div><ol class='hist-sources'>")
+    for s in sources:
+        chk = f"Checked {e_(s['checked'])}" if s.get("checked") else "Not yet checked"
+        b.append(f"<li id='src-{num[s['id']]}'><a href='{e_(s['url'])}' rel='noopener'>{e_(s['title'])}</a><span>{e_(s.get('publisher',''))}</span>"
+                 f"<span class='hist-src-meta'><span class='chip'>{e_(TIERS.get(s.get('tier'), 'Source'))}</span>{chk}</span></li>")
+    b.append("</ol></section>")
+    if prev or nxt:
+        pre = "us-" if state else ""
+        b.append("<nav class='hist-pager' aria-label='More histories'>"
+                 + (f"<a href='{pre}{slug(prev)}.html'><small>Previous</small>{e_(prev)}</a>" if prev else "<span></span>")
+                 + "<a href='index.html' class='hist-all'>All histories</a>"
+                 + (f"<a href='{pre}{slug(nxt)}.html' class='next'><small>Next</small>{e_(nxt)}</a>" if nxt else "<span></span>") + "</nav>")
+    b.append("<p class='hist-note muted'>Spotted an error or a missing turning point? <a href='https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml'>Tell us</a>.</p>")
     return "\n".join(b)
+
+def history_index(hist, states, events):
+    """history/index.html: a filterable directory of every country and U.S. state history."""
+    def card(n, h, pre, state=False):
+        tps = sorted(h.get("turning_points", []), key=tp_year)
+        here, _ = hist_events(n, events, state)
+        span = tp_span(tps)
+        terms = " ".join([n, h.get("summary", "")] + [t.get("title", "") for t in tps]).lower()
+        return (f"<a class='hist-tile' href='{pre}{slug(n)}.html' data-terms='{e_(terms)}'><h3>{e_(n)}</h3><p>{e_(h.get('summary',''))}</p>"
+                f"<span class='hist-tile-meta'><span>{len(tps)} turning {'point' if len(tps) == 1 else 'points'}</span><span>{len(here)} {'event' if len(here) == 1 else 'events'}</span>{f'<span>{e_(span)}</span>' if span else ''}</span></a>")
+    body = ["<section class='hero hist-index-hero'><span class='eyebrow'>General history</span><h1>Country histories</h1>"
+            "<p>Sourced turning points for each country and U.S. state, next to the documented events on the map. Every point links to the record it comes from.</p></section>",
+            "<div class='searchbar hist-search'><label class='theia-field'><span class='theia-identity'><span class='theia-wordmark'>Theia</span><span>Find a history</span></span>"
+            "<span class='theia-input-wrap'><span class='theia-eye' aria-hidden='true'></span><input type='search' id='hist-query' autocomplete='off' placeholder='Find a country, state or turning point…'></span></label></div>",
+            "<p id='hist-count' class='muted' role='status'></p>",
+            f"<section class='hist-group' data-group><div class='hist-section-head'><h2>Countries</h2><p class='muted'>{len(hist)} histories</p></div><div class='hist-grid'>"
+            + "".join(card(n, hist[n], "") for n in sorted(hist)) + "</div></section>"]
+    if states:
+        body.append(f"<section class='hist-group' data-group><div class='hist-section-head'><h2>U.S. states</h2><p class='muted'>{len(states)} histories</p></div><div class='hist-grid hist-grid-states'>"
+                    + "".join(card(n, states[n], "us-", True) for n in sorted(states)) + "</div></section>")
+    body.append("<p class='hist-empty muted' hidden>No history matches. Try another name or event.</p>")
+    script = """<script>
+(function(){var q=document.getElementById('hist-query'),tiles=[].slice.call(document.querySelectorAll('.hist-tile')),count=document.getElementById('hist-count');
+function run(){var v=q.value.trim().toLowerCase(),words=v.split(/\\s+/).filter(Boolean),shown=0;tiles.forEach(function(t){var ok=words.every(function(w){return t.dataset.terms.indexOf(w)>-1;});t.hidden=!ok;if(ok)shown++;});
+document.querySelectorAll('[data-group]').forEach(function(g){g.hidden=!g.querySelector('.hist-tile:not([hidden])');});document.querySelector('.hist-empty').hidden=shown>0;count.textContent=v?shown+(shown===1?' history matches':' histories match'):'';}
+q.addEventListener('input',run);if(location.hash.length>1){q.value=decodeURIComponent(location.hash.slice(1));run();}})();
+</script>"""
+    return "\n".join(body), script
 
 def main():
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
@@ -290,14 +418,16 @@ def main():
     hist, states = hdata.get("countries", {}), hdata.get("us_states", {})
     US_STATES[:] = list(states)
     hdir = ROOT / "history"; hdir.mkdir(exist_ok=True)
-    for name, h in hist.items():
-        (hdir / f"{slug(name)}.html").write_text(page(f"{name}: general history", h.get("summary", ""), history_body(name, h, events), f"history/{slug(name)}.html"), encoding="utf-8")
-    for name, h in states.items():
-        (hdir / f"us-{slug(name)}.html").write_text(page(f"{name}: state history", h.get("summary", ""), history_body(name, h, events, state=True), f"history/us-{slug(name)}.html"), encoding="utf-8")
-    (hdir / "index.html").write_text(page("General history by country and U.S. state", "Sourced turning points in each country's and U.S. state's history, with the events on the map tied to it.",
-        "<h1>General history by country</h1><p class='meta'>Click a country or U.S. state on the globe to see its history beside the events there.</p><ul>" +
-        "".join(f"<li><a href='{slug(n)}.html'>{e_(n)}</a></li>" for n in sorted(hist)) + "</ul>" +
-        ("<h2>U.S. states</h2><ul>" + "".join(f"<li><a href='us-{slug(n)}.html'>{e_(n)}</a></li>" for n in sorted(states)) + "</ul>" if states else ""), "history/index.html"), encoding="utf-8")
+    names = sorted(hist)
+    for i, name in enumerate(names):
+        h = hist[name]
+        (hdir / f"{slug(name)}.html").write_text(hist_page(f"{name}: general history", h.get("summary", ""), history_body(name, h, events, prev=names[i-1] if i else None, nxt=names[i+1] if i+1 < len(names) else None), f"history/{slug(name)}.html"), encoding="utf-8")
+    snames = sorted(states)
+    for i, name in enumerate(snames):
+        h = states[name]
+        (hdir / f"us-{slug(name)}.html").write_text(hist_page(f"{name}: state history", h.get("summary", ""), history_body(name, h, events, state=True, prev=snames[i-1] if i else None, nxt=snames[i+1] if i+1 < len(snames) else None), f"history/us-{slug(name)}.html"), encoding="utf-8")
+    ibody, iscript = history_index(hist, states, events)
+    (hdir / "index.html").write_text(hist_page("Country histories", "Sourced turning points in each country's and U.S. state's history, with the events on the map tied to it.", ibody, "history/index.html", script=iscript), encoding="utf-8")
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../library.html'>Open the searchable research library →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
     urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html", f"{base}research.html", f"{base}about.html", f"{base}history/index.html", f"{base}library.html", f"{base}collections.html", f"{base}people/index.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

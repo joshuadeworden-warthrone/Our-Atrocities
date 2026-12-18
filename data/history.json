@@ -2,8 +2,15 @@
   "_note": "General history shown when a reader clicks a country on the globe, and on history/<country>.html. Each turning point cites a source in that country's 'sources'. Names must match the country names used in events.json. 'us_states' holds the same shape for each U.S. state (shown when a reader clicks a state, and on history/us-<state>.html); names must match the state names in data/places.json.",
   "countries": {
     "France": {
-      "summary": "Turning points in French history that shaped the modern world.",
+      "summary": "From Caesar's conquest of Gaul through the Revolution to empire in Algeria, and France's part in the postwar human rights order.",
       "turning_points": [
+        {
+          "year": "58 to 50 BCE",
+          "title": "Caesar conquers Gaul",
+          "text": "Julius Caesar's campaigns brought Gaul, most of modern France and Belgium, under Roman rule. His own account survives.",
+          "source": "s3",
+          "event": "gallic-wars"
+        },
         {
           "year": "1789 to 1799",
           "title": "The French Revolution",
@@ -11,11 +18,37 @@
           "source": "s1"
         },
         {
+          "year": "May 1789",
+          "title": "The Estates-General meets",
+          "text": "The Estates-General convened at Versailles for the first time in 175 years, setting the Revolution in motion.",
+          "source": "s4"
+        },
+        {
+          "year": "September 21, 1792",
+          "title": "The monarchy is abolished",
+          "text": "The National Convention abolished the French monarchy. King Louis XVI was executed by guillotine on January 21, 1793.",
+          "source": "s4"
+        },
+        {
           "year": "1793 to 1794",
           "title": "The Reign of Terror",
           "text": "The Revolution's radical phase, in which 16,594 people were formally executed.",
           "source": "s2",
           "event": "reign-of-terror"
+        },
+        {
+          "year": "December 10, 1948",
+          "title": "The Universal Declaration of Human Rights",
+          "text": "The UN General Assembly, meeting in Paris, adopted the Universal Declaration of Human Rights.",
+          "source": "s6",
+          "event": "universal-declaration-of-human-rights"
+        },
+        {
+          "year": "1954 to 1962",
+          "title": "The Algerian War",
+          "text": "In 2018 President Macron acknowledged that the French state had put in place a system of arrest and detention in Algeria that allowed torture, in a statement on the death of Maurice Audin.",
+          "source": "s5",
+          "event": "algerian-war-torture"
         }
       ],
       "sources": [
@@ -34,6 +67,42 @@
           "title": "Reign of Terror",
           "publisher": "World History Encyclopedia",
           "url": "https://www.worldhistory.org/Reign_of_Terror",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Caesar, The Gallic War (Loeb translation), Book 4",
+          "publisher": "LacusCurtius (University of Chicago)",
+          "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Gallic_War/4*.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s4",
+          "tier": 3,
+          "title": "Timeline: French Revolution",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/timeline/French_Revolution/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "Déclaration du Président de la République sur la mort de Maurice Audin (September 13, 2018)",
+          "publisher": "Élysée (Presidency of France)",
+          "url": "https://www.elysee.fr/emmanuel-macron/2018/09/13/declaration-du-president-de-la-republique-sur-la-mort-de-maurice-audin",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Universal Declaration of Human Rights",
+          "publisher": "United Nations",
+          "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
           "checked": "2026-12-17",
           "link_status": "opened and read; claims checked 2026-12-17"
         }
@@ -94,18 +163,18 @@
           "source": "s9"
         },
         {
-          "year": "1896",
-          "title": "Segregation upheld",
-          "text": "On May 18, 1896, in Plessy v. Ferguson, the Supreme Court upheld a Louisiana law requiring separate railway cars by race. Segregation under state law lasted until Brown v. Board of Education and the civil rights acts of the 1950s and 1960s.",
-          "source": "s10",
-          "event": "jim-crow-segregation"
-        },
-        {
           "year": "1893 to 1898",
           "title": "Hawaii and overseas expansion",
           "text": "U.S.-backed planters overthrew Queen Liliuokalani on January 17, 1893, helped by Marines from the USS Boston. During the war with Spain, Congress annexed Hawaii by joint resolution on July 7, 1898.",
           "source": "s11",
           "event": "overthrow-of-hawaii"
+        },
+        {
+          "year": "1896",
+          "title": "Segregation upheld",
+          "text": "On May 18, 1896, in Plessy v. Ferguson, the Supreme Court upheld a Louisiana law requiring separate railway cars by race. Segregation under state law lasted until Brown v. Board of Education and the civil rights acts of the 1950s and 1960s.",
+          "source": "s10",
+          "event": "jim-crow-segregation"
         },
         {
           "year": "1917",
@@ -157,17 +226,17 @@
           "source": "s19"
         },
         {
+          "year": "1964 to 1973",
+          "title": "The Vietnam War",
+          "text": "Congress passed the Tonkin Gulf Resolution on August 7, 1964, which Presidents Johnson and Nixon used as the legal basis for an undeclared war in Vietnam. Congress repealed it in January 1971.",
+          "source": "s20"
+        },
+        {
           "year": "1965",
           "title": "The Voting Rights Act",
           "text": "After state troopers attacked peaceful marchers in Selma, Alabama, President Johnson signed the Voting Rights Act on August 6, 1965. It outlawed literacy tests and required some states to get federal approval before changing voting rules.",
           "source": "s21",
           "event": "march-on-washington-and-selma"
-        },
-        {
-          "year": "1964 to 1973",
-          "title": "The Vietnam War",
-          "text": "Congress passed the Tonkin Gulf Resolution on August 7, 1964, which Presidents Johnson and Nixon used as the legal basis for an undeclared war in Vietnam. Congress repealed it in January 1971.",
-          "source": "s20"
         },
         {
           "year": "2001",
@@ -370,7 +439,7 @@
       ]
     },
     "Haiti": {
-      "summary": "Turning points in Haitian history.",
+      "summary": "The only successful revolution of enslaved people, independence in 1804, U.S. occupation, and today's crisis of gang violence.",
       "turning_points": [
         {
           "year": "1791 to 1804",
@@ -379,11 +448,31 @@
           "source": "s1"
         },
         {
+          "year": "August 1791",
+          "title": "Bois Caïman and the uprising",
+          "text": "The vodou priest Dutty Boukman held a ceremony at Bois Caïman to rally enslaved people to revolt; the uprising that began the revolution followed on August 21.",
+          "source": "s2"
+        },
+        {
           "year": "1804",
           "title": "The massacre of the French",
           "text": "Months after independence, Dessalines ordered the killing of remaining French residents.",
           "source": "s1",
           "event": "haiti-massacre-1804"
+        },
+        {
+          "year": "1915 to 1934",
+          "title": "U.S. occupation",
+          "text": "U.S. Marines landed in 1915 and the United States occupied Haiti for nineteen years.",
+          "source": "s3",
+          "event": "us-occupation-of-haiti"
+        },
+        {
+          "year": "2024 to today",
+          "title": "Gang violence",
+          "text": "UN reporting records thousands killed each year as armed gangs control much of Port-au-Prince and nearby areas.",
+          "source": "s4",
+          "event": "haiti-gang-violence"
         }
       ],
       "sources": [
@@ -395,12 +484,46 @@
           "url": "https://www.brown.edu/Facilities/John_Carter_Brown_Library/exhibitions/remember_haiti/revolution.php",
           "checked": "2026-12-17",
           "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s2",
+          "tier": 3,
+          "title": "Timeline: Haitian Revolution",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/timeline/Haitian_Revolution/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "U.S. Invasion and Occupation of Haiti, 1915-34",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1914-1920/haiti",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Haiti: violence figures April-June 2026 (BINUH quarterly report)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2026/08/1168203",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ]
     },
     "Germany": {
-      "summary": "Turning points in the history of the German lands.",
+      "summary": "From medieval pogroms and the Reformation through unification, two world wars and the Holocaust, to the Nuremberg trials and the Berlin Airlift.",
       "turning_points": [
+        {
+          "year": "1096 and 1348 to 1351",
+          "title": "Crusade massacres and the Black Death pogroms",
+          "text": "Crusaders massacred Jewish communities in the Rhineland in 1096, and during the Black Death mobs destroyed Jewish communities across the German lands.",
+          "source": "s3",
+          "event": "rhineland-and-black-death-pogroms"
+        },
         {
           "year": "1517",
           "title": "The Protestant Reformation",
@@ -413,6 +536,40 @@
           "text": "On October 24, 1648, the treaties of Osnabrück and Münster formally ended the Thirty Years' War. Some scholars see them as the start of a sovereignty-based international system, though that view has critics.",
           "source": "s2",
           "event": "thirty-years-war"
+        },
+        {
+          "year": "1871",
+          "title": "Unification",
+          "text": "After Prussia's victory over France in 1870 to 1871, the German states were unified into one state. Otto von Bismarck was its first chancellor, from 1871 to 1890.",
+          "source": "s4"
+        },
+        {
+          "year": "July to August 1914",
+          "title": "Into the First World War",
+          "text": "On July 6, 1914 the Kaiser gave Austria-Hungary a 'blank cheque' of support against Serbia. Germany declared war on Russia on August 1.",
+          "source": "s4",
+          "event": "world-war-i"
+        },
+        {
+          "year": "1939 to 1945",
+          "title": "Nazi Germany's war and the Holocaust",
+          "text": "The Nuremberg tribunal found that Nazi Germany waged aggressive war and carried out war crimes and crimes against humanity on a vast scale, including the murder of Europe's Jews.",
+          "source": "s5",
+          "event": "world-war-ii"
+        },
+        {
+          "year": "1945 to 1949",
+          "title": "The Nuremberg trials",
+          "text": "The International Military Tribunal tried leading Nazis, followed by twelve further U.S. trials at Nuremberg.",
+          "source": "s6",
+          "event": "nuremberg-trials"
+        },
+        {
+          "year": "June 1948 to September 1949",
+          "title": "The Berlin Airlift",
+          "text": "When the Soviet Union blockaded West Berlin, the United States and Britain supplied the city by air.",
+          "source": "s7",
+          "event": "berlin-airlift"
         }
       ],
       "sources": [
@@ -433,12 +590,88 @@
           "url": "https://blogs.loc.gov/law/2017/10/the-peace-of-westphalia/",
           "checked": "2026-12-17",
           "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "10. bis 14. Jahrhundert: Bedrohte Blütezeit (Jüdisches Leben in Deutschland)",
+          "publisher": "Bundeszentrale für politische Bildung (German Federal Agency for Civic Education)",
+          "url": "https://www.bpb.de/izpb/7653/10-bis-14-jahrhundert-bedrohte-bluetezeit",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s4",
+          "tier": 3,
+          "title": "The Causes of WWI",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/article/2723/the-causes-of-wwi/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "Judgment of the International Military Tribunal: The Law Relating to War Crimes and Crimes Against Humanity",
+          "publisher": "Avalon Project, Yale Law School",
+          "url": "https://avalon.law.yale.edu/imt/judwarcr.asp",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "The Nuremberg Trials",
+          "publisher": "United States Holocaust Memorial Museum",
+          "url": "https://encyclopedia.ushmm.org/content/en/article/the-nuremberg-trials",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s7",
+          "tier": 1,
+          "title": "The Berlin Airlift, 1948–1949",
+          "publisher": "Office of the Historian, U.S. Department of State",
+          "url": "https://history.state.gov/milestones/1945-1952/berlin-airlift",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
         }
       ]
     },
     "Japan": {
-      "summary": "Turning points in Japanese history.",
+      "summary": "From the first shogunate to the Meiji Restoration, Japan's empire and war in Asia, defeat in 1945 and the Tokyo war crimes trial.",
       "turning_points": [
+        {
+          "year": "1192 to 1333",
+          "title": "The first shogunate",
+          "text": "Minamoto no Yoritomo became the first shogun in 1192, founding the Kamakura shogunate, named for its capital.",
+          "source": "s2"
+        },
+        {
+          "year": "1274 and 1281",
+          "title": "The Mongol invasions",
+          "text": "Kublai Khan, ruler of the Mongol empire, sent two large fleets from Korea and China against Japan.",
+          "source": "s3"
+        },
+        {
+          "year": "1338 to 1573",
+          "title": "The Ashikaga (Muromachi) shogunate",
+          "text": "Ashikaga Takauji became shogun in 1338. The shogunate lasted until Oda Nobunaga exiled the last Ashikaga shogun, Yoshiaki, in 1573.",
+          "source": "s2"
+        },
+        {
+          "year": "1592 to 1598",
+          "title": "The invasions of Korea",
+          "text": "Toyotomi Hideyoshi, who had unified Japan, invaded Korea twice before the Tokugawa era.",
+          "source": "s1",
+          "event": "imjin-war"
+        },
+        {
+          "year": "1600",
+          "title": "The Battle of Sekigahara",
+          "text": "Tokugawa Ieyasu defeated the generals who backed Toyotomi Hideyoshi's son, clearing the way for the Tokugawa shogunate.",
+          "source": "s2"
+        },
         {
           "year": "1603 to 1868",
           "title": "The Tokugawa (Edo) period",
@@ -446,11 +679,31 @@
           "source": "s1"
         },
         {
-          "year": "1592 to 1598",
-          "title": "The invasions of Korea",
-          "text": "Before the Tokugawa era, Toyotomi Hideyoshi invaded Korea twice.",
-          "source": "s1",
-          "event": "imjin-war"
+          "year": "1868",
+          "title": "The Meiji Restoration",
+          "text": "The office of shogun was abolished, Edo was renamed Tokyo and Edo Castle became the Imperial Palace. The Meiji period lasted until 1912.",
+          "source": "s4"
+        },
+        {
+          "year": "1937 to 1945",
+          "title": "War in China and the Pacific",
+          "text": "The Tokyo tribunal found that Japanese troops killed over 200,000 civilians and prisoners in and around Nanjing in the first six weeks after its fall in December 1937, part of a wider pattern of atrocities across Asia.",
+          "source": "s5",
+          "event": "japan-war-crimes-asia"
+        },
+        {
+          "year": "August 6 and 9, 1945",
+          "title": "Hiroshima and Nagasaki",
+          "text": "The United States dropped atomic bombs on Hiroshima and Nagasaki. Japan announced its surrender on August 15. Survivors are still studied by the Radiation Effects Research Foundation.",
+          "source": "s6",
+          "event": "hiroshima-nagasaki"
+        },
+        {
+          "year": "1946 to 1948",
+          "title": "The Tokyo war crimes trial",
+          "text": "The International Military Tribunal for the Far East tried Japan's wartime leaders and delivered its judgment in November 1948.",
+          "source": "s7",
+          "event": "tokyo-war-crimes-tribunal"
         }
       ],
       "sources": [
@@ -462,17 +715,129 @@
           "url": "https://japanpitt.pitt.edu/node/391",
           "checked": "2026-12-17",
           "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s2",
+          "tier": 3,
+          "title": "Timeline: Shogun",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/timeline/Shogun/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s3",
+          "tier": 3,
+          "title": "Japan (overview)",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/japan/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s4",
+          "tier": 3,
+          "title": "Timeline: Meiji Restoration",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/timeline/Meiji_Restoration/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "Judgment of the International Military Tribunal for the Far East, Part B, Chapter VIII: Conventional War Crimes (Atrocities) (1948)",
+          "publisher": "HyperWar / ibiblio (transcription of the IMTFE judgment)",
+          "url": "https://ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-8.html",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Frequently Asked Questions",
+          "publisher": "Radiation Effects Research Foundation",
+          "url": "https://www.rerf.or.jp/en/faq/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Pacific War Crimes Trials archive",
+          "publisher": "UVA Law Library",
+          "url": "https://pwct.law.virginia.edu/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
         }
       ]
     },
     "United Kingdom": {
-      "summary": "Turning points in British history.",
+      "summary": "From the Norman Conquest to the union of England and Scotland, empire, reform at home, and reckonings with Amritsar and Bloody Sunday.",
       "turning_points": [
+        {
+          "year": "October 14, 1066",
+          "title": "The Norman Conquest",
+          "text": "William the Conqueror defeated King Harold Godwinson at Hastings, beginning the Norman Conquest of England.",
+          "source": "s2"
+        },
+        {
+          "year": "August 22, 1485",
+          "title": "Bosworth and the end of the Wars of the Roses",
+          "text": "Richard III of York was killed at Bosworth Field in the war between the houses of Lancaster and York.",
+          "source": "s2"
+        },
+        {
+          "year": "1531 onward",
+          "title": "Henry VIII breaks with Rome",
+          "text": "When Pope Clement VII refused Henry VIII's divorce, Henry defied him, setting off the Protestant Reformation in England.",
+          "source": "s2"
+        },
         {
           "year": "1687",
           "title": "Newton's Principia and the Scientific Revolution",
           "text": "The English scientist Isaac Newton published his laws of motion and universal gravitation in the Principia in 1687, a high point of the Scientific Revolution (about 1500 to 1700), alongside the founding of the Royal Society.",
           "source": "s1"
+        },
+        {
+          "year": "1689",
+          "title": "William and Mary",
+          "text": "After King James II was deposed, William III and Mary II were crowned joint monarchs on April 11, 1689.",
+          "source": "s2"
+        },
+        {
+          "year": "May 1, 1707",
+          "title": "The Acts of Union",
+          "text": "England and Scotland were united as the Kingdom of Great Britain.",
+          "source": "s2"
+        },
+        {
+          "year": "1838 to 1848",
+          "title": "The Chartists",
+          "text": "A mass working-class movement petitioned Parliament for the vote for all men and secret ballots; most of its demands later became law.",
+          "source": "s3",
+          "event": "chartist-movement"
+        },
+        {
+          "year": "April 13, 1919",
+          "title": "The Amritsar massacre",
+          "text": "British troops fired on a crowd at Jallianwala Bagh. Winston Churchill told the Commons in 1920 that 379 people were killed.",
+          "source": "s4",
+          "event": "amritsar-massacre-1919"
+        },
+        {
+          "year": "1952 to 1963",
+          "title": "The Kenya Emergency",
+          "text": "In 2013 the government told Parliament that Kenyans had been tortured and ill-treated by the colonial administration, and settled claims by over 5,000 victims.",
+          "source": "s5",
+          "event": "mau-mau-emergency"
+        },
+        {
+          "year": "January 30, 1972",
+          "title": "Bloody Sunday",
+          "text": "British soldiers killed 13 civilians in Derry. In 2010, after the Saville Inquiry, the Prime Minister said the killings were 'unjustified and unjustifiable'.",
+          "source": "s6",
+          "event": "bloody-sunday-1972"
         }
       ],
       "sources": [
@@ -484,17 +849,87 @@
           "url": "https://www.worldhistory.org/Scientific_Revolution/",
           "checked": "2026-12-17",
           "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s2",
+          "tier": 3,
+          "title": "Timeline: England",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/timeline/england/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Chartism",
+          "publisher": "UK Parliament",
+          "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/chartists/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Army Council and General Dyer, HC Deb 8 July 1920 vol 131 cc1705-819",
+          "publisher": "UK Parliament, Hansard",
+          "url": "https://api.parliament.uk/historic-hansard/commons/1920/jul/08/army-council-and-general-dyer",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "Statement to Parliament on settlement of Mau Mau claims (June 6, 2013)",
+          "publisher": "UK Foreign and Commonwealth Office (GOV.UK)",
+          "url": "https://www.gov.uk/government/news/statement-to-parliament-on-settlement-of-mau-mau-claims",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "PM statement on Saville Inquiry (June 15, 2010)",
+          "publisher": "UK Prime Minister's Office (GOV.UK)",
+          "url": "https://www.gov.uk/government/news/pm-statement-on-saville-inquiry",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
         }
       ]
     },
     "Italy": {
-      "summary": "Turning points in Italian history.",
+      "summary": "From the founding of Rome and the Republic to the Spartacus revolt, Galileo and the unified Kingdom of Italy.",
       "turning_points": [
+        {
+          "year": "753 BCE",
+          "title": "The legendary founding of Rome",
+          "text": "By tradition Romulus founded Rome on April 21, 753 BCE, after killing his twin, Remus.",
+          "source": "s2"
+        },
+        {
+          "year": "509 BCE",
+          "title": "The Roman Republic",
+          "text": "Rome became a republic.",
+          "source": "s2"
+        },
+        {
+          "year": "73 to 71 BCE",
+          "title": "The Spartacus revolt",
+          "text": "Enslaved gladiators led by Spartacus rose against Rome. Appian records that 6,000 captured rebels were crucified along the road from Capua to Rome.",
+          "source": "s3",
+          "event": "third-servile-war"
+        },
         {
           "year": "1564 to 1642",
           "title": "Galileo and the Scientific Revolution",
           "text": "The Italian Galileo Galilei was one of the leading figures of the Scientific Revolution of about 1500 to 1700.",
           "source": "s1"
+        },
+        {
+          "year": "1860 to 1861",
+          "title": "Unification",
+          "text": "Garibaldi's Expedition of the Thousand in 1860 made possible the proclamation of the unified Kingdom of Italy in 1861.",
+          "source": "s2"
         }
       ],
       "sources": [
@@ -506,18 +941,73 @@
           "url": "https://www.worldhistory.org/Scientific_Revolution/",
           "checked": "2026-12-17",
           "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s2",
+          "tier": 3,
+          "title": "Timeline: Italy",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/timeline/italy/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Appian, The Civil Wars, Book 1 (Loeb translation)",
+          "publisher": "LacusCurtius (University of Chicago)",
+          "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Appian/Civil_Wars/1*.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
         }
       ]
     },
     "Peru": {
-      "summary": "Turning points in Andean history.",
+      "summary": "The rise of the Inca from the Cuzco Valley to the largest empire in the Americas, and its conquest by Spain.",
       "turning_points": [
+        {
+          "year": "About 1100",
+          "title": "The Inca reach Cuzco",
+          "text": "Manco Capac led the Inca to the Cuzco Valley, where they set up their capital.",
+          "source": "s2"
+        },
+        {
+          "year": "1438 to 1471",
+          "title": "Pachacuti builds an empire",
+          "text": "Pachacuti Inca Yupanqui defeated the Chancas in 1438, rebuilt Cuzco and founded Machu Picchu around 1450.",
+          "source": "s2"
+        },
+        {
+          "year": "1471 to 1493",
+          "title": "Tupac Yupanqui doubles the empire",
+          "text": "Under Tupac Yupanqui the empire roughly doubled in size; by 1530 it reached its greatest extent.",
+          "source": "s2"
+        },
+        {
+          "year": "1526 to 1532",
+          "title": "Civil war",
+          "text": "Two sons of Huayna Capac, Waskar and Atahualpa, fought a civil war that Atahualpa won.",
+          "source": "s2"
+        },
+        {
+          "year": "November 16, 1532",
+          "title": "Cajamarca",
+          "text": "Spanish forces under Francisco Pizarro captured Atahualpa at Cajamarca and held him for ransom. He was executed on July 26, 1533.",
+          "source": "s2",
+          "event": "spanish-conquest-of-the-inca"
+        },
         {
           "year": "1532 to 1572",
           "title": "The fall of the Inca Empire",
           "text": "Spanish conquest, a civil war and smallpox brought down the largest empire in the Americas; by 1570 about half the Andean population had died.",
           "source": "s1",
           "event": "spanish-conquest-of-the-inca"
+        },
+        {
+          "year": "1533 to 1535",
+          "title": "Cuzco falls and Lima is founded",
+          "text": "Pizarro took the Inca capital, Cuzco, on November 15, 1533 and founded Lima as the capital of Spanish Peru on January 18, 1535.",
+          "source": "s2"
         }
       ],
       "sources": [
@@ -529,18 +1019,111 @@
           "url": "https://www.worldhistory.org/article/915/pizarro--the-fall-of-the-inca-empire/",
           "checked": "2026-12-17",
           "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s2",
+          "tier": 3,
+          "title": "Timeline: Inca Civilization",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/timeline/Inca_Civilization/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
         }
       ]
     },
     "China": {
-      "summary": "Turning points in Chinese history.",
+      "summary": "Dynasties from the Shang to the Qing, the Opium Wars and the 1911 revolution, then war with Japan, the Great Leap famine and the Cultural Revolution.",
       "turning_points": [
+        {
+          "year": "1600 to 1046 BCE",
+          "title": "The Shang dynasty",
+          "text": "The Shang is the dynasty in which the earliest Chinese writing appears, notably under Wu Ding (1250 to 1192 BCE).",
+          "source": "s2"
+        },
+        {
+          "year": "1046 to 256 BCE",
+          "title": "The Zhou dynasty",
+          "text": "The Western Zhou ruled until 771 BCE and the Eastern Zhou until 256 BCE, when the last Zhou ruler died and the Zhou state was absorbed by Qin.",
+          "source": "s2"
+        },
+        {
+          "year": "221 BCE",
+          "title": "The first unified empire",
+          "text": "After the Warring States period, Qin defeated the last rival states and Shi Huangdi became the first emperor of a united China.",
+          "source": "s2"
+        },
+        {
+          "year": "202 BCE to 220 CE",
+          "title": "The Han dynasty",
+          "text": "The Han ruled, with a short break under the Xin (9 to 23 CE), until 220 CE.",
+          "source": "s2",
+          "event": "three-kingdoms-wars"
+        },
+        {
+          "year": "618 to 907",
+          "title": "The Tang dynasty",
+          "text": "The Tang ruled for nearly three centuries; the An Lushan rebellion of 755 to 763 shook it badly.",
+          "source": "s2",
+          "event": "an-lushan-rebellion"
+        },
+        {
+          "year": "960 to 1279",
+          "title": "The Song dynasty",
+          "text": "The Song ruled the north until 1125 and the south until 1279, when the Mongols completed their conquest.",
+          "source": "s2"
+        },
+        {
+          "year": "1271 to 1368",
+          "title": "Mongol rule: the Yuan dynasty",
+          "text": "The Mongol Yuan dynasty ruled China until the founding of the Ming in 1368.",
+          "source": "s2"
+        },
+        {
+          "year": "1368 to 1644",
+          "title": "The Ming dynasty",
+          "text": "The Ming ruled for nearly three centuries before rebels took Beijing in 1644.",
+          "source": "s2"
+        },
         {
           "year": "1644",
           "title": "From the Ming to the Qing dynasty",
           "text": "After rebels took Beijing in 1644 and the last Ming emperor killed himself, the Manchu Qing dynasty conquered China.",
           "source": "s1",
           "event": "qing-conquest-of-ming"
+        },
+        {
+          "year": "1839 to 1842",
+          "title": "The First Opium War",
+          "text": "Britain defeated China in a war over the opium trade and forced it to open more ports to foreign trade.",
+          "source": "s3",
+          "event": "opium-wars"
+        },
+        {
+          "year": "October 10, 1911",
+          "title": "The 1911 Revolution",
+          "text": "The Wuchang Uprising began the revolution that toppled the Qing dynasty, ending more than two thousand years of imperial rule.",
+          "source": "s2"
+        },
+        {
+          "year": "1937 to 1945",
+          "title": "Japanese invasion and the Nanjing Massacre",
+          "text": "The Tokyo tribunal found that over 200,000 civilians and prisoners were killed in and around Nanjing in the six weeks after it fell in December 1937.",
+          "source": "s4",
+          "event": "nanjing-massacre"
+        },
+        {
+          "year": "1959 to 1961",
+          "title": "The Great Leap Forward famine",
+          "text": "Mao Zedong's Great Leap Forward led to one of the deadliest famines in history; scholarly estimates of excess deaths run into the tens of millions.",
+          "source": "s5",
+          "event": "great-leap-forward-famine"
+        },
+        {
+          "year": "1966 to 1976",
+          "title": "The Cultural Revolution",
+          "text": "In its own 1981 resolution, the Communist Party of China said the Cultural Revolution was responsible for 'the most severe setback and the heaviest losses' since 1949.",
+          "source": "s6",
+          "event": "cultural-revolution"
         }
       ],
       "sources": [
@@ -552,6 +1135,51 @@
           "url": "https://www.britannica.com/topic/Qing-dynasty",
           "checked": "",
           "link_status": "not yet opened"
+        },
+        {
+          "id": "s2",
+          "tier": 3,
+          "title": "Timeline: China",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/timeline/china/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "The Opening to China Part I: the First Opium War, the United States, and the Treaty of Wangxia, 1839–1844",
+          "publisher": "US Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1830-1860/china-1",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Judgment of the International Military Tribunal for the Far East, Part B, Chapter VIII: Conventional War Crimes (Atrocities) (1948)",
+          "publisher": "HyperWar / ibiblio (transcription of the IMTFE judgment)",
+          "url": "https://ibiblio.org/hyperwar/PTO/IMTFE/IMTFE-8.html",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Great Leap into Famine (Cormac Ó Gráda, UCD Working Paper WP11/03, 2011)",
+          "publisher": "University College Dublin, Centre for Economic Research",
+          "url": "https://www.ucd.ie/economics/t4media/WP11_03.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Resolution on Certain Questions in the History of Our Party since the Founding of the People's Republic of China (1981)",
+          "publisher": "Communist Party of China, Central Committee (copy on Marxists Internet Archive)",
+          "url": "https://www.marxists.org/subject/china/documents/cpc/history/01.htm",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
         }
       ]
     }
