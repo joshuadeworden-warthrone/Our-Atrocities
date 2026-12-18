@@ -98,3 +98,35 @@ The paragraph follows the same rules as the rest of the entry: every claim needs
 - Quote the person or their family in their own words, dated and sourced. Never invent dialogue or inner thoughts.
 - Follow the family's stated wishes (the `family_wishes` field), such as how the person is named, what is left out, or not embedding audio.
 - No portraits unless published by the family or an archive with context, as in section 6.
+
+## 10. Claims archive records (Joshua, Dec 18 2026)
+
+The Claims section is a research archive of conspiracy theories, historical allegations, disputed narratives and unexplained phenomena. Every Claims entry carries a `record` object plus the usual fields, so each record contains:
+
+| Required part | Where it lives |
+|---|---|
+| Title | `title` |
+| One-sentence description | `record.description` |
+| Historical background | `record.background` |
+| Origins of the theory | `record.origins` |
+| Chronological development | `timeline` |
+| Central allegations, each with its own label | `claims[]` with `label` |
+| Documented facts | `record.documented_facts` |
+| Evidence cited by proponents, and its reliability | `record.proponent_evidence[]` (`evidence`, `reliability`) |
+| Contradictory evidence | `record.contradictory_evidence` |
+| Alternative explanations | `record.alternative_explanations` |
+| Unanswered questions | `record.unanswered_questions` |
+| Current evidence assessment | `record.assessment` (and the entry's `evidence_strength`) |
+| Related historical records | `related` |
+| Credible primary and secondary sources | `sources` (tiers in section 2) |
+| Authentic, appropriately licensed imagery where available | `data/media.json` |
+| Date of last editorial review | `record.last_reviewed` |
+
+Rules:
+- **Five labels.** Each allegation in `claims[]` gets one `label`: `established` (strong, independently corroborated evidence), `well-documented` (substantial reliable documentation), `contested` (credible evidence exists, but significant interpretations remain disputed), `unproven` (insufficient reliable evidence) or `disproven` (reliable evidence contradicts the specific allegation). Assess allegations separately when a subject mixes documented facts with unsupported claims.
+- The entry's own `evidence_strength` is the label of its **central allegation**. Claims entries are `unproven` or `disproven` at entry level; a subject whose central claim is established belongs in History or Covert instead.
+- **Confirmed covert operations go in Covert**, not Claims (for example MKUltra, COINTELPRO, Northwoods). A Claims record may link to them under `related`.
+- Popularity, secrecy, coincidence and the absence of evidence are never treated as proof. "Disproven" needs reliable evidence against the specific allegation, not just a lack of evidence for it.
+- Never fabricate sources, quotations, evidence, images or details. Cite sentence by sentence with `[sN]`. A source read only in abstract says so in `link_status`, and only the abstract's claims are used.
+- Where a theory targets a people or religion (for example antisemitic myths), say so plainly and keep the documented history of any real person or family separate from the myth.
+- `scripts/check_claims_records.py` lists any Claims entry missing a required part. Run it before opening a pull request.

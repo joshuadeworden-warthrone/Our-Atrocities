@@ -14262,7 +14262,7 @@
     "evidence_strength": "disproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Rothschilds are a real and once enormously powerful banking family, and their history is well documented. Mayer Amschel Rothschild (1744-1812) grew up in the Judengasse, the walled Jewish ghetto of Frankfurt, and became a court financial agent for the rulers of Hesse. His five sons set up linked banks in Frankfurt, London (Nathan, 1810), Paris (James, 1812), Vienna (Salomon) and Naples (Carl, 1821). In the 1800s the Rothschild houses were major lenders to European governments, issuing many government bonds and advising ministers and kings. Their real power produced a myth: that the family, and through it 'the Jews,' secretly control governments, central banks, the media and wars. This entry sets out the documented history and each major claim of the myth, with the evidence on it.",
+      "what_happened": "The Rothschilds are a real and once enormously powerful banking family, and their history is well documented [s2]. Their real, public power produced a myth: that the family, and through it 'the Jews,' secretly control governments, central banks, the media and wars [s3]. This record separates the documented history from each allegation of the myth and labels each one.",
       "who_was_affected": "Jewish people worldwide. The myth became a core part of modern antisemitism; the Nazis used it in propaganda, and it still circulates as shorthand for claims that Jews secretly run the world. The family itself was targeted: in 1938 the Nazis seized the Vienna bank and held Louis von Rothschild prisoner for a year.",
       "what_the_records_show": "Documented, real influence: the Rothschilds supplied gold to pay Wellington's army in 1814-15; Nathan pioneered the modern international government bond with a Prussian loan in 1818; the London house supplied gold to the Bank of England during an 1825 bank run; the family raised an Irish famine relief fund in 1846 and a loan in 1847, and lent the British government about £4 million in 1875 to buy the Suez Canal shares. They won rights for Jews in public life: Lionel, first elected in 1847, became the first practising Jewish member of Parliament in 1858, once the oath law changed. Edmond de Rothschild began buying land for Jewish settlement in Ottoman Palestine in 1882, and the 1917 Balfour Declaration, Britain's promise of a Jewish 'national home,' was written as a letter to Walter, 2nd Lord Rothschild. Today Rothschild & Co is a family-controlled advisory bank; in 2023 the family's holding company, which already held about 39% of the shares, offered €48 a share to take it private.",
       "what_those_responsible_said": [],
@@ -14310,8 +14310,8 @@
         "publisher": "U.S. Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/protocols-of-the-elders-of-zion",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s4",
@@ -14350,14 +14350,14 @@
         "publisher": "TIME",
         "url": "https://time.com/6311698/antisemitism-conspiracy-theories-rothschild",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "related": [
       "israel-us-policy-influence"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14366,45 +14366,12 @@
       {
         "date": "2026-12-17",
         "change": "Verified: opened all 7 sources. Softened 'biggest lenders' and 'historians agree most important' to what the archive says; cut the unsourced €3 billion revenue and €3.7 billion deal value; corrected Edmond (land from 1882), Irish famine fund/loan dates, Fed ownership wording, and the 1913 origin of the market-trick detail."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Expanded into a full Claims archive record (research standard of Dec 18): background, origins, documented facts, proponent evidence with reliability, contradictory evidence, alternative explanations, unanswered questions, assessment, and a five-level label on each allegation. Added USHMM details on Ford and the 1935 Swiss ruling, and TIME's 1846 pamphlet and Soros details; all re-opened 2026-12-18."
       }
     ],
-    "theory": {
-      "claim": "The Rothschild family secretly controls world banking, governments and wars.",
-      "what_is_supported": [
-        {
-          "text": "The Rothschilds were major private bankers in 19th-century Europe and lent to many governments, openly.",
-          "sources_for": [
-            "s2"
-          ]
-        },
-        {
-          "text": "The family played a real, public role in early Zionism and the Balfour Declaration.",
-          "sources_for": [
-            "s2"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "The Waterloo market-trick story. Research shows it was invented in 1846 and embellished later.",
-          "sources_for": [
-            "s1"
-          ]
-        },
-        {
-          "text": "The famous 'control a nation's money' quote. A similar unattributed line appears in 1908, and it is first pinned on Mayer Amschel in 1934.",
-          "sources_for": [
-            "s4"
-          ]
-        },
-        {
-          "text": "That the family, or Jews generally, secretly control governments, central banks or wars. This is an antisemitic myth with no evidence.",
-          "sources_for": [
-            "s3"
-          ]
-        }
-      ]
-    },
     "timeline": [
       {
         "date": "1744",
@@ -14491,7 +14458,8 @@
         "verdict": "False",
         "sources_for": [
           "s1"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "Mayer Amschel said: 'Let me issue and control a nation's money, and I care not who makes its laws.'",
@@ -14500,7 +14468,8 @@
         "verdict": "Fabricated",
         "sources_for": [
           "s4"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The Rothschilds own the U.S. Federal Reserve.",
@@ -14509,7 +14478,8 @@
         "verdict": "False",
         "sources_for": [
           "s5"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The Rothschilds own most of the world's central banks.",
@@ -14518,16 +14488,18 @@
         "verdict": "False",
         "sources_for": [
           "s5"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The Rothschilds fund both sides of every war and start wars for profit.",
         "believers_say": "Wars create debt, and the family profits from lending to all sides.",
-        "evidence": "In the 1800s the Rothschilds lent to many governments, as major banks did. War also cost them: in 1938 the Nazis seized their Vienna bank and held Louis von Rothschild for about a year. No document shows the family starting a war.",
+        "evidence": "In the 1800s the Rothschilds lent to many governments, openly and commercially, as major banks did [s2]. War also cost them: in 1938 the Nazis seized their Vienna bank and held Louis von Rothschild for about a year [s2]. No document shows the family starting a war, so the 'start wars' allegation has no evidence behind it.",
         "verdict": "Not supported",
         "sources_for": [
           "s2"
-        ]
+        ],
+        "label": "unproven"
       },
       {
         "claim": "The Rothschilds are worth hundreds of trillions of dollars.",
@@ -14536,7 +14508,8 @@
         "verdict": "False",
         "sources_for": [
           "s6"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The Rothschilds created Israel.",
@@ -14545,7 +14518,8 @@
         "verdict": "Partly true, overstated",
         "sources_for": [
           "s2"
-        ]
+        ],
+        "label": "contested"
       },
       {
         "claim": "The Rothschilds are part of a secret Jewish plan to rule the world.",
@@ -14554,13 +14528,120 @@
         "verdict": "Fabricated",
         "sources_for": [
           "s3"
-        ]
+        ],
+        "label": "disproven"
       }
     ],
     "additions": [
       "Add an independent history (e.g. Niall Ferguson, The House of Rothschild, 1998) alongside the family archive."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "record": {
+      "description": "The Rothschilds are a real banking family whose open, documented power in 19th-century Europe became the seed of a lasting antisemitic myth that they, and Jews generally, secretly rule the world.",
+      "background": "Mayer Amschel Rothschild (1744-1812) grew up in the Judengasse, Frankfurt's walled Jewish ghetto, and became a financial agent for the rulers of Hesse [s2]. His five sons founded linked banks in Frankfurt, London (1810), Paris, Vienna and Naples, and in the 1800s the houses issued many government bonds and advised ministers [s2]. Their power was public and commercial: they moved gold to pay Wellington's army in 1814-15, pioneered the international government bond with an 1818 Prussian loan, and lent Britain about £4 million in 1875 to buy Suez Canal shares [s2].",
+      "origins": "The decisive early text is an 1846 Paris pamphlet signed 'Satan' that attacked James de Rothschild and invented the story that Nathan profited by knowing the outcome of Waterloo in advance [s1][s7]. It sold tens of thousands of copies and started an industry of Rothschild conspiracy writing [s7]. In 1903 a Russian newspaper serialized the forged 'Protocols of the Elders of Zion,' a fake record of Jewish leaders plotting world rule, which tied the family myth to a wider antisemitic one [s3]. Henry Ford's 'The International Jew,' drawn heavily from the Protocols, sold more than 500,000 copies, and the Nazis used both in propaganda, including the 1940 film 'Die Rothschilds' [s3][s1].",
+      "documented_facts": [
+        {
+          "text": "The Rothschild houses were major private lenders to 19th-century European governments, and James became 'the trusted adviser of ministers and kings.'",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Lionel de Rothschild became the first practising Jewish member of the British Parliament in 1858, after the oath law changed.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Edmond de Rothschild began buying land for Jewish settlement in Ottoman Palestine in 1882, and the 1917 Balfour Declaration was addressed to Walter, 2nd Lord Rothschild.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "In March 1938 the Nazis seized the Vienna bank and imprisoned Louis von Rothschild.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "In 2023 the family's holding company, which already held about 39% of Rothschild & Co, offered €48 a share to take the advisory bank private.",
+          "sources_for": [
+            "s6"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Waterloo story: Nathan supposedly spread false news of defeat, bought bonds cheaply and seized Britain's finances.",
+          "reliability": "Very low. It first appears in an anonymous 1846 polemic; the market-trick details were added in 1913, and the family's archive research finds a modest profit [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "The quote 'Let me issue and control a nation's money, and I care not who makes its laws.'",
+          "reliability": "None. No source from Mayer Amschel's lifetime contains it; it was first pinned on him in 1934, 122 years after his death [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "evidence": "The 'Protocols of the Elders of Zion' as proof of a Jewish plan.",
+          "reliability": "None. The Times of London showed in 1921 that it was plagiarized from Maurice Joly's 1864 satire, which does not mention Jews, and a Swiss court in 1935 called it 'ridiculous nonsense' [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "evidence": "Real loans to governments and the Balfour Declaration letter.",
+          "reliability": "The facts are true and public [s2]. They show a wealthy, influential bank, not secret control of governments, central banks or wars.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The U.S. Federal Reserve, the central bank most often named in the myth, is owned by no one; member banks' stock is not like private shares, and Reserve Banks send net earnings to the Treasury [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "The family's business today is measured in billions of euros, not the trillions the myth claims [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "The family was itself a target of the regime that most used the myth: the Nazis seized its Vienna bank in 1938 [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A highly visible Jewish family with real wealth gave antisemitic writers a ready target; over the 20th century propaganda cast the Rothschilds as 'the string pullers of the string pullers' [s7].",
+          "sources_for": [
+            "s7"
+          ]
+        },
+        {
+          "text": "The same template has been moved onto new figures: TIME's 2023 history notes that George Soros 'has become the Rothschild of the 21st century' in such theories [s7].",
+          "sources_for": [
+            "s7"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Historians still debate how large a share of 19th-century government lending the Rothschild houses handled at their peak; the family archive gives no single total [s2]. This is a question of degree about public business, not evidence of secret control."
+      ],
+      "assessment": "Disproven. The family's banking history, wealth and political access are well documented and were open at the time [s2]. The central allegation, that the Rothschilds, or Jews generally, secretly control governments, central banks or wars, rests on a fabricated quote, an invented Waterloo legend and a proven forgery, and reliable records contradict its specific claims [s1][s3][s4][s5]. It is an antisemitic myth, and this record names it as one.",
+      "last_reviewed": "2026-12-18"
+    }
   },
   {
     "id": "jeffrey-epstein-case",
@@ -38966,5 +39047,4262 @@
       "The report landing page (s2) was not opened; name the four religious congregations that ran the laundries with a source, then publish."
     ],
     "verified_on": "2026-12-18"
+  },
+  {
+    "id": "bermuda-triangle",
+    "title": "The Bermuda Triangle: a legend, not a danger zone",
+    "status": "published",
+    "location": {
+      "name": "Western North Atlantic between Miami, Bermuda and Puerto Rico (marker at a representative point)",
+      "country": "International waters",
+      "lat": 25.0,
+      "lng": -71.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1918",
+      "end": "",
+      "display": "1918 to today (name coined 1964)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "No one is accused of a crime; the legend blames an unexplained natural or supernatural force for losses at sea"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "No one keeps statistics on losses inside the loosely defined area [s6]."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The 'Bermuda Triangle' is a loosely defined stretch of the western North Atlantic where, according to a legend popularized in the 1960s and 1970s, ships and planes vanish at an unusual rate for unexplained reasons [s5]. Real losses happened there, including the Navy collier USS Cyclops in 1918 and the five Navy bombers of Flight 19 in 1945 [s4][s3]. The U.S. agencies that patrol and chart the area say there is no evidence that disappearances happen there more often than in any other large, busy stretch of ocean [s1].",
+      "who_was_affected": "Everyone aboard USS Cyclops was lost; the Navy's museum record says she vanished 'with all hands' [s4]. The 14 men of Flight 19 and 13 men of the search plane Training 49 were lost on 5 December 1945 [s3]. Their families were left without wreckage or full answers, and the legend has turned their deaths into entertainment.",
+      "what_the_records_show": "Navy and Coast Guard records treat each loss as an ordinary accident or an unknown cause, not as part of a pattern [s2][s3][s4].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Bermuda Triangle is a 1960s name for a busy, storm-prone patch of the Atlantic where a legend claims ships and planes vanish unusually often, a claim the U.S. Navy, Coast Guard and NOAA reject.",
+      "background": "The area between Florida, Bermuda and Puerto Rico is a large, heavily traveled stretch of ocean, and most Atlantic tropical storms and hurricanes pass through it [s1]. Shallow water around the Caribbean islands is hazardous to navigation, and the Gulf Stream can bring rapid, sometimes violent, changes in weather [s1]. There are no official boundaries, and the U.S. Board on Geographic Names does not recognize 'Bermuda Triangle' as a place name [s1].",
+      "origins": "A 1950 Associated Press article grouped disappearances off the southeastern U.S. coast [s5]. Vincent Gaddis coined the term in an August 1964 Argosy cover story, 'The Deadly Bermuda Triangle,' built around Flight 19 [s5][s6]. Charles Berlitz's best-selling 1974 book 'The Bermuda Triangle' turned the idea into a mass-market mystery, relying on a list of lost ships that Smithsonian calls 'largely unreliable' [s5]. Books by Gaddis (1965), Berlitz (1974), Richard Winer (1974) and others sit in the Navy Department Library alongside critical studies such as Lawrence David Kusche's 'The Bermuda Triangle Mystery—Solved' and 'The Disappearance of Flight 19' [s2].",
+      "documented_facts": [
+        {
+          "text": "USS Cyclops vanished with all hands in early March 1918 while returning from Brazil; she was searched for as a possible German submarine victim, her wreck has never been found and the cause of loss remains unknown.",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "On 5 December 1945 five Navy TBM Avengers (Flight 19) on a training flight from Fort Lauderdale were lost with 14 men; the leader radioed that both his compasses were out.",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "A PBM Mariner sent to search for them (Training 49) was lost the same evening with 13 men; the tanker SS Gaines Mills reported a burst of flames 'apparently an explosion' at 1950.",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "The Coast Guard 'does not recognize the existence of the so-called Bermuda Triangle as a geographic area of specific hazard.'",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Long lists of ships and aircraft said to have vanished without trace in the area.",
+          "reliability": "Low. Smithsonian describes the list Berlitz built on as 'largely unreliable,' and no one keeps statistics for the undefined area [s5][s6].",
+          "sources_for": [
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "evidence": "Flight 19's radio traffic about failed compasses, presented as proof of a strange force.",
+          "reliability": "Real transcript content, but it fits disorientation in bad weather; the Navy historian concludes the planes likely ran out of fuel and ditched, and that it 'most certainly wasn't due to aliens or the Bermuda Triangle' [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "evidence": "Reports that compasses behave oddly in the area.",
+          "reliability": "Partly grounded: NOAA notes 'some evidence' that a magnetic compass there sometimes points to true north rather than magnetic north [s1]. Navigators correct for that kind of variation; it does not show a cause of losses.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "NOAA: there is 'no evidence' that disappearances occur more often in the Bermuda Triangle than in any other large, well-traveled area of the ocean.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The Navy and Coast Guard contend there are no supernatural explanations for disasters at sea there.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The best-known 'unexplained' case, the Mariner search plane, has a likely explanation in the record: a ship saw an explosion where it was lost [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Hurricanes, Gulf Stream weather and sudden high waves; NOAA's Dave Feit notes the right conditions can produce 'quite unexpectedly high waves' [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "Human error, poor design or construction, and bad luck, combined with heavy traffic, which raises the raw number of accidents [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "Deep water: most of the floor is about 19,000 feet down and the Puerto Rico Trench reaches 27,500 feet, so wreckage is often never found [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "Sudden methane releases from the seabed have been suggested by some, but the sources reviewed here do not endorse that idea [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Why USS Cyclops sank remains unknown, and her wreck has not been found [s4].",
+        "The exact fate of Flight 19's aircraft is not known; the Navy's final finding was that 'the cause of the accident remains unknown' [s3]."
+      ],
+      "assessment": "Disproven. The individual losses are real, and a few remain unexplained in detail [s3][s4]. The central allegation, that this area destroys ships and planes at an unusual rate through some unexplained force, is rejected by the agencies that patrol it, and the case lists behind the legend are unreliable [s1][s2][s5].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Ships and planes disappear in the Bermuda Triangle more often than elsewhere.",
+        "believers_say": "The number of losses in this one area is far too high to be chance.",
+        "evidence": "NOAA says there is no evidence of a higher rate than in any other large, busy ocean area, and the Coast Guard does not treat it as an area of specific hazard [s1][s2]. No official body even defines its boundaries [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "An unknown or supernatural force (aliens, a lost civilization, a time warp) causes the losses.",
+        "believers_say": "Ordinary causes cannot explain so many vanishings without wreckage.",
+        "evidence": "The Navy and Coast Guard say there are no supernatural explanations, and documented natural hazards, heavy traffic and deep water explain why wreckage is often lost [s1][s6].",
+        "label": "disproven",
+        "sources_for": [
+          "s1",
+          "s6"
+        ]
+      },
+      {
+        "claim": "Flight 19 was taken by the Triangle.",
+        "believers_say": "Five planes and a rescue plane vanished in one afternoon after the compasses failed.",
+        "evidence": "The loss is real. The record points to a disoriented flight leader, worsening weather and fuel exhaustion, and a ship saw the search plane explode; the Navy's formal finding is 'cause unknown,' but no evidence points to anything beyond ordinary causes [s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "USS Cyclops was a victim of the Triangle.",
+        "believers_say": "A huge Navy ship vanished without a distress call.",
+        "evidence": "She vanished with all hands in March 1918, during a war, and was searched for as a possible submarine victim; the cause remains unknown and the wreck unfound [s4]. Nothing in the record ties the loss to an unusual force.",
+        "label": "unproven",
+        "sources_for": [
+          "s4"
+        ]
+      },
+      {
+        "claim": "Compasses behave strangely in the Triangle.",
+        "believers_say": "Magnetic anomalies throw navigation off.",
+        "evidence": "NOAA reports 'some evidence' that compasses there sometimes point to true rather than magnetic north [s1]. That is a known kind of variation, not a demonstrated cause of losses.",
+        "label": "contested",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1918-03",
+        "event": "USS Cyclops disappears with all hands returning from Brazil.",
+        "source_id": "s4"
+      },
+      {
+        "date": "1945-12-05",
+        "event": "Flight 19 and the search plane Training 49 are lost; 27 men die.",
+        "source_id": "s3"
+      },
+      {
+        "date": "1950",
+        "event": "An Associated Press article groups disappearances off the southeastern U.S.",
+        "source_id": "s5"
+      },
+      {
+        "date": "1964-08",
+        "event": "Vincent Gaddis's Argosy story coins 'The Deadly Bermuda Triangle.'",
+        "source_id": "s6"
+      },
+      {
+        "date": "1974",
+        "event": "Charles Berlitz's best-seller 'The Bermuda Triangle' spreads the legend worldwide.",
+        "source_id": "s5"
+      },
+      {
+        "date": "2025-12-05",
+        "event": "On the 80th anniversary, Smithsonian reviews how Flight 19 fueled the legend.",
+        "source_id": "s5"
+      }
+    ],
+    "questions_to_consider": [
+      "If an area has more ships passing through it, should we expect more accidents there? How would you test whether its rate is unusual?",
+      "Why might a book's list of 'mysteries' leave out the ordinary explanations that are on record?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "What is the Bermuda Triangle?",
+        "publisher": "NOAA National Ocean Service",
+        "url": "https://oceanservice.noaa.gov/facts/bermudatri.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Bermuda Triangle: A Selective Bibliography (includes the U.S. Coast Guard's Bermuda Triangle statement)",
+        "publisher": "Navy Department Library, Naval History and Heritage Command",
+        "url": "https://history.navy.mil/research/library/bibliographies/bermuda-triangle-selective-bibliography.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "H-057-4: The Disappearance of \"Flight 19\" and \"Training 49\", 5 December 1945",
+        "publisher": "Naval History and Heritage Command (Director's H-Gram)",
+        "url": "https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-057/h-057-4.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "USS Cyclops Mystery, 1918",
+        "publisher": "National Museum of the U.S. Navy, Naval History and Heritage Command",
+        "url": "https://www.history.navy.mil/content/history/museums/nmusn/explore/photography/wwi/wwi-convoys/uss-cyclops-mystery-1918.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Uenuma, F., \"How the Disappearance of Flight 19, a Navy Squadron Lost in 1945, Fueled the Legend of the Bermuda Triangle\" (Dec. 5, 2025)",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/history/how-the-disappearance-of-flight-19-a-navy-squadron-lost-in-1945-fueled-the-legend-of-the-bermuda-triangle-180987759/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Mayell, H., \"The mystery behind the Bermuda Triangle\" (2003, updated 2025)",
+        "publisher": "National Geographic",
+        "url": "https://www.nationalgeographic.com/history/article/bermuda-triangle-mystery-disappearance",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "roswell-incident",
+      "area-51"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All six sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "antarctica-claims",
+    "title": "Antarctica: the treaty, Operation Highjump and the hidden-continent theories",
+    "status": "published",
+    "location": {
+      "name": "Antarctica (marker at the Bay of Whales, site of Operation Highjump's Little America IV base)",
+      "country": "Antarctica (Antarctic Treaty area)",
+      "lat": -78.5,
+      "lng": -164.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1938",
+      "end": "",
+      "display": "1938 to today (treaty signed 1959)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theories: Antarctic Treaty governments and the U.S. Navy, of hiding bases, lands or battles; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "Three U.S. Navy airmen died in Operation Highjump's one fatal crash [s7]."
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Antarctica is governed by the 1959 Antarctic Treaty, which reserves it for peaceful science, bans military bases and nuclear explosions, and lets any party's observers inspect any area at any time [s1]. Some areas do need permits, under a 1991 environmental protocol [s3]. Online theories claim the treaty hides a secret: a Nazi base, a battle the U.S. Navy lost in 1946-47 during Operation Highjump, or lands the public is forbidden to see. This record sets out what the treaty, the Navy's records and polar historians show, and labels each allegation.",
+      "who_was_affected": "No one was harmed by the theories directly. Three Navy airmen, Ensign Max Lopez, Wendell Hendersin and Fred Williams, died when the plane George 1 crashed during Highjump on 30 December 1946; their bodies remain in the ice [s7].",
+      "what_the_records_show": "The treaty text, inspection records, tourism numbers and the Highjump record all point the same way: Antarctica is unusually open to inspection, and the 1946-47 expedition's purposes and losses are on file [s1][s4][s5][s10].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Antarctica is the most openly inspected place on Earth under a 1959 treaty, yet theories claim it hides a Nazi base, a lost naval battle or forbidden lands; the records contradict each of these.",
+      "background": "The Antarctic Treaty was signed in Washington on 1 December 1959 by 12 governments, including the United States and the Soviet Union, and covers everything south of 60° South [s1][s2]. It bans military bases, manoeuvres and weapons tests, bans nuclear explosions and radioactive waste, freezes territorial claims, and guarantees freedom of scientific research and sharing of results [s1]. Under Article VII each party's observers have 'complete freedom of access at any time to any or all areas,' including stations, ships and aircraft, and may fly over any area [s1]. The 1991 Madrid Protocol, in force since 1998, makes Antarctica a 'natural reserve, devoted to peace and science,' bans mining, and requires environmental impact assessment for all activities [s3]. The treaty has 29 voting Consultative Parties [s2].",
+      "origins": "The theories grow from real events. In 1938-39 a German expedition on the ship Schwabenland surveyed part of Dronning Maud Land, looking at whaling options and making a land claim [s9]. In 1946-47 the U.S. Navy sent Operation Highjump, the largest naval expedition ever to Antarctica: 13 ships, 23 aircraft and 4,700 men [s6]. Later writers, among them Ernst Zündel, cited a 1947 Chilean newspaper article in which Admiral Richard Byrd allegedly warned of aircraft attacks over the poles, and recast it as proof of Nazi flying saucers [s9]. 'Secret diaries' attributed to Byrd were later sold by Timothy Green Beckley and Geoff Douglas, with no first-hand source behind them [s9].",
+      "documented_facts": [
+        {
+          "text": "Operation Highjump, officially the U.S. Navy Antarctic Developments Program 1946-1947, was organized by Rear Admiral Richard E. Byrd and commanded by Rear Admiral Richard H. Cruzen; its main goal was to set up the base Little America IV and to train personnel and test equipment.",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Historian Dian Olson Belanger says the Navy was also ordered, in secret at the time, to 'do all it could to establish a basis for a [land] claim in Antarctica.'",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "The expedition's only fatal accident was the crash of the PBM Mariner George 1 on 30 December 1946, which killed three men; six survivors waited 13 days for rescue.",
+          "sources_for": [
+            "s7"
+          ]
+        },
+        {
+          "text": "Specially protected and managed areas exist under Annex V of the Madrid Protocol, and permits are needed to take or harmfully interfere with Antarctic wildlife.",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "Australian teams alone have carried out treaty inspections on 12 occasions since 1963, including at the U.S. Amundsen-Scott South Pole Station.",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "A 1947 interview in which Byrd supposedly warned of craft that could fly from pole to pole at great speed.",
+          "reliability": "Low. A fact-check traced the claim to a Chilean article that was mistranslated; Byrd's concern was possible Soviet aircraft attacks over the poles, not Nazi or alien craft [s9].",
+          "sources_for": [
+            "s9"
+          ]
+        },
+        {
+          "evidence": "Byrd's 'secret diary' describing a hidden land or inner world.",
+          "reliability": "None established. The diaries have no first-hand provenance, and the Byrd Polar and Climate Research Center says it has 'no records to support these claims' [s9].",
+          "sources_for": [
+            "s9"
+          ]
+        },
+        {
+          "evidence": "The size of Highjump, said to be far too big for science.",
+          "reliability": "The size is real [s6]. Its purposes are on record: building a base, training for cold-weather operations and, secretly, supporting a possible U.S. land claim [s5][s6].",
+          "sources_for": [
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "evidence": "The 1938-39 German expedition as the start of a Nazi base.",
+          "reliability": "The expedition is real but brief. Polar historians find no secret wartime German base in Dronning Maud Land, and U-boats could not have reached it [s8].",
+          "sources_for": [
+            "s8"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Article VII gives every party's observers access to any area at any time, plus aerial inspection, which makes a hidden base hard to keep secret from rival states, including the Soviet Union and later Russia [s1][s4].",
+          "sources_for": [
+            "s1",
+            "s4"
+          ]
+        },
+        {
+          "text": "Tourism: IAATO recorded 118,491 visitors in the 2024-25 season [s10].",
+          "sources_for": [
+            "s10"
+          ]
+        },
+        {
+          "text": "Highjump's recorded losses were one aircraft and three men, not a defeated fleet [s7].",
+          "sources_for": [
+            "s7"
+          ]
+        },
+        {
+          "text": "Polar Record's 2007 study concludes the Nazi base story is a myth built from misunderstood real events, and that Highjump was designed to train the U.S. Navy for possible Arctic war with the Soviet Union [s8].",
+          "sources_for": [
+            "s8"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Real secrecy of a different kind: Highjump's land-claim orders were classified at the time, which can make a later reader suspect something larger [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "Remoteness and permit rules: protected areas and environmental assessments limit where people go, which can look like concealment to those unfamiliar with the protocol [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "The George 1 crew's remains have never been recovered; the Navy decided against recovery in 2005, citing an estimated $32 million cost [s7]."
+      ],
+      "assessment": "Disproven for the main allegations: that a Nazi base existed, that Highjump fought and lost a battle, and that the treaty forbids people to see the continent [s1][s7][s8][s10]. Established: restricted areas and permit rules exist, for environmental reasons [s3]. Well documented: Highjump had a secret land-claim aim alongside its public purposes [s6].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The Antarctic Treaty forbids ordinary people from going to Antarctica.",
+        "believers_say": "Governments signed the treaty to keep the public out and hide what is there.",
+        "evidence": "The treaty contains no such ban; it guarantees inspection of any area by any party's observers [s1]. More than 118,000 tourists visited in 2024-25 [s10].",
+        "label": "disproven",
+        "sources_for": [
+          "s1",
+          "s10"
+        ]
+      },
+      {
+        "claim": "Parts of Antarctica are restricted and need permits.",
+        "believers_say": "Restricted zones prove something is being hidden.",
+        "evidence": "True. The Madrid Protocol creates specially protected and managed areas, requires permits to interfere with wildlife and requires environmental assessment for every activity [s3]. These rules are published and protect the environment.",
+        "label": "established",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "Nazi Germany built a secret base in Antarctica.",
+        "believers_say": "The 1938-39 expedition founded a base where Nazis fled at the war's end.",
+        "evidence": "A 1938-39 expedition surveyed the coast and made a land claim [s9]. Polar historians found no secret wartime base, and the U-boats said to have reached it could not have [s8].",
+        "label": "disproven",
+        "sources_for": [
+          "s8",
+          "s9"
+        ]
+      },
+      {
+        "claim": "Operation Highjump was sent to destroy a Nazi or alien base, and was driven off.",
+        "believers_say": "The fleet left early after losing a battle.",
+        "evidence": "The Navy's stated purposes were a base, training and equipment tests, and a land-claim aim kept secret [s5][s6]. Its only fatal loss was the George 1 crash, which killed three men [s7].",
+        "label": "disproven",
+        "sources_for": [
+          "s5",
+          "s6",
+          "s7"
+        ]
+      },
+      {
+        "claim": "Highjump had a purpose that was kept secret.",
+        "believers_say": "The official story is not the whole story.",
+        "evidence": "Yes, in a limited way: historian Dian Olson Belanger says its orders to support a U.S. land claim were classified at the time [s6].",
+        "label": "well-documented",
+        "sources_for": [
+          "s6"
+        ]
+      },
+      {
+        "claim": "Admiral Byrd revealed hidden lands or an inner world in a secret diary.",
+        "believers_say": "Byrd's diary describes flying beyond the pole into an unknown land.",
+        "evidence": "The diary has no traceable origin, and the Byrd Polar archive has no record supporting it [s9].",
+        "label": "unproven",
+        "sources_for": [
+          "s9"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1938-1939",
+        "event": "A German expedition on the Schwabenland surveys part of Dronning Maud Land.",
+        "source_id": "s9"
+      },
+      {
+        "date": "1946-12-02",
+        "event": "Highjump flagship USS Mount Olympus sails from Norfolk.",
+        "source_id": "s5"
+      },
+      {
+        "date": "1946-12-30",
+        "event": "PBM Mariner George 1 crashes; three men die.",
+        "source_id": "s7"
+      },
+      {
+        "date": "1959-12-01",
+        "event": "Twelve nations sign the Antarctic Treaty in Washington.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1991-10-04",
+        "event": "The Madrid Protocol is adopted; it bans mining and enters into force in 1998.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2007",
+        "event": "Polar Record publishes 'Hitler's Antarctic base: the myth and the reality.'",
+        "source_id": "s8"
+      },
+      {
+        "date": "2024-2025",
+        "event": "IAATO counts 118,491 visitors to Antarctica in one season.",
+        "source_id": "s10"
+      }
+    ],
+    "questions_to_consider": [
+      "Highjump really did have a secret aim. Why does a small, real secret make a much bigger invented one feel believable?",
+      "What would a hidden base have to survive, given that rival governments may inspect any station at any time?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Antarctic Treaty (1959), full text",
+        "publisher": "NOAA Global Monitoring Laboratory, South Pole Observatory",
+        "url": "https://gml.noaa.gov/obop/spo/treaty.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Antarctic Treaty",
+        "publisher": "U.S. Antarctic Program, National Science Foundation",
+        "url": "https://www.usap.gov/theAntarcticTreaty/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Madrid Protocol",
+        "publisher": "Australian Antarctic Division, Australian Government",
+        "url": "https://www.antarctica.gov.au/about-antarctica/law-and-treaty/the-madrid-protocol/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Treaty inspections",
+        "publisher": "Australian Antarctic Division, Australian Government",
+        "url": "https://www.antarctica.gov.au/law-and-treaty/the-madrid-protocol/treaty-inspections/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Operation Hi-jump: Exploring Antarctica with the U.S. Navy (Sept. 27, 2017)",
+        "publisher": "The Unwritten Record, U.S. National Archives",
+        "url": "https://unwritten-record.blogs.archives.gov/2017/09/27/operation-hi-jump-exploring-antarctica-with-the-u-s-navy",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Hoversten, P., \"Operation Highjump\" (interview with historian Dian Olson Belanger, 2007)",
+        "publisher": "Air & Space Magazine, Smithsonian",
+        "url": "https://www.smithsonianmag.com/air-space-magazine/operation-highjump-18223476/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Hoffman, C., \"Buried at the Bottom of the World\" (2007)",
+        "publisher": "Air & Space Magazine, Smithsonian",
+        "url": "https://www.smithsonianmag.com/history-of-flight/buried-at-the-bottom-of-the-world-18753650/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Summerhayes, C. and Beeching, P., \"Hitler's Antarctic base: the myth and the reality,\" Polar Record 43(1), 2007, pp. 1-21 (abstract)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/product/56465FFEA98E416F559C7F02AB20CE19",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "abstract opened and read (full text paywalled); claims limited to the abstract, 2026-12-18"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Haag, C., \"Double Check: Operation Highjump\" (Apr. 26, 2023)",
+        "publisher": "Logically Facts",
+        "url": "https://www.logicallyfacts.com/en/analysis/double-check-operation-highjump",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "\"Another Antarctica season of over 100,000 visitors, according to IAATO\" (May 3, 2026)",
+        "publisher": "MercoPress",
+        "url": "https://en.mercopress.com/2026/05/03/another-antarctica-season-of-over-100.000-visitors-according-to-iaato",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "roswell-incident",
+      "area-51"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All ten sources opened (Polar Record: abstract only) and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "illuminati",
+    "title": "The Illuminati: a real 18th-century society and the myth of secret world rule",
+    "status": "review",
+    "location": {
+      "name": "Ingolstadt, Bavaria, Germany (where the order was founded)",
+      "country": "Germany",
+      "lat": 48.7665,
+      "lng": 11.4258,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1776",
+      "end": "",
+      "display": "1776 to today (order banned 1784-1787)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: a secret 'Illuminati' said to control governments and world events; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Bavarian Illuminati were a real secret society founded on 1 May 1776 by Adam Weishaupt, a law professor at the University of Ingolstadt [s1]. Bavaria banned the order in 1784 and 1785, and by 1787 membership was punishable by death [s1]. Within a decade, writers blamed the vanished order for the French Revolution, and the idea of a hidden 'Illuminati' running world events has been retold ever since [s2][s1].",
+      "who_was_affected": "No group was harmed directly. The theory has been used to attack Freemasons, revolutionaries and, in later versions, Jews [s2][s3].",
+      "what_the_records_show": "The order's founding, growth and suppression are well documented; no reliable record shows it surviving the bans or controlling later events [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Illuminati were a real Bavarian secret society suppressed in the 1780s; the claim that they survived and secretly steer world events has no reliable evidence behind it.",
+      "background": "Weishaupt's order met for the first time on the night of 1 May 1776 in a forest near Ingolstadt, with five men [s1]. It aimed to spread Enlightenment 'illumination' and work toward 'a state of liberty and moral equality' [s1]. Baron Adolph von Knigge, a former Freemason, helped give it Masonic-style rites and a 13-degree structure, and it may have had 2,000 to 3,000 members by the end of 1784 [s1]. A June 1784 edict banned unauthorized societies, a March 1785 edict banned the Illuminati by name, and an August 1787 edict made membership punishable by death; Weishaupt lost his post and went into exile [s1].",
+      "origins": "In the late 1790s the French priest Augustin Barruel and the Scottish scientist John Robison wrote the two most influential books casting the Illuminati as the hidden force behind the French Revolution [s2]. They relied heavily on German counter-revolutionary propaganda [s2]. Their ideas still appear in modern talk of the Illuminati and the 'New World Order' [s2]. In the 1990s Pat Robertson's best-selling 'The New World Order' traced a secret plot back to Weishaupt's order in 1776 [s3].",
+      "documented_facts": [
+        {
+          "text": "The Bavarian Illuminati existed from 1776 and were banned by a series of Bavarian edicts in 1784, 1785 and 1787.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The order borrowed Masonic-style rites through Adolph von Knigge.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Barruel and Robison published the first major Illuminati conspiracy books in the 1790s.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Barruel's and Robison's accounts of an Illuminati plot behind the French Revolution.",
+          "reliability": "Low. A 2020 Leiden study finds they leaned heavily on German propaganda; National Geographic calls the charge that Weishaupt helped plot the Revolution false [s2][s1].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "evidence": "The order's real secrecy and Masonic-style rituals.",
+          "reliability": "Real but historical: they show a secret society existed in the 1770s and 1780s, not that it survived its suppression [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Symbols said to reveal the order today, such as the eye on the U.S. dollar or celebrities' hand signs.",
+          "reliability": "None. Symbols and gestures do not show that an organization exists, and the sources reviewed for this record document no membership, records or actions of a surviving order.",
+          "sources_for": []
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Bavaria suppressed the order by law between 1784 and 1787, and its founder was driven into exile [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The best-known modern version of the story rests on books whose sources were antisemitic and far-right tracts, according to Michael Lind's 1995 review [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "After the shock of the French Revolution, a defeated secret society offered a simple villain for a complex upheaval; Barruel and Robison supplied that story [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The name stayed in popular culture through novels such as Dan Brown's 'Angels & Demons' and Umberto Eco's 'Foucault's Pendulum' [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Historians still estimate, rather than know, the order's peak size; National Geographic gives about 2,000 to 3,000 members by late 1784 [s1]."
+      ],
+      "assessment": "Unproven. The 18th-century order is well documented, and so is its suppression [s1]. The claim that it caused the French Revolution is contradicted by historians [s1][s2], and no reliable evidence shows that any 'Illuminati' has secretly controlled events since.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The Bavarian Illuminati existed.",
+        "believers_say": "The secret order is real history.",
+        "evidence": "Yes. Weishaupt founded it in 1776, and Bavarian edicts suppressed it from 1784 to 1787 [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The Illuminati plotted the French Revolution.",
+        "believers_say": "Barruel and Robison exposed the order's hand in 1789.",
+        "evidence": "Their books relied on propaganda, and National Geographic describes the charge against Weishaupt as false [s2][s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "The Illuminati survived and secretly rule the world today.",
+        "believers_say": "The order went underground and now controls governments, banks and entertainment.",
+        "evidence": "The sources reviewed here document no membership lists, records or actions of a surviving order; the order's suppression is on record [s1]. Popularity of the idea and secrecy are not evidence.",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1776-05-01",
+        "event": "Adam Weishaupt and four others found the order near Ingolstadt.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1784-06",
+        "event": "Bavaria bans unauthorized secret societies.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1785-03",
+        "event": "A Bavarian edict bans the Illuminati by name.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1787-08",
+        "event": "Membership is made punishable by death.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1797",
+        "event": "Barruel and Robison blame the Illuminati for the French Revolution.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1991",
+        "event": "Pat Robertson's best-seller 'The New World Order' traces a plot to 1776.",
+        "source_id": "s3"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might a society that really was secret make a good villain for later stories?",
+      "What kind of evidence would show that an organization still exists today?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Hernández, I., \"Adam Weishaupt and the Illuminati\" (2016)",
+        "publisher": "National Geographic History",
+        "url": "https://www.nationalgeographic.com/history/history-magazine/article/profile-adam-weishaupt-illuminati-secret-society",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Fink, A. H., \"The importance of conspiracy theory in extremist ideology and propaganda\" (PhD thesis, 2020)",
+        "publisher": "Leiden University",
+        "url": "https://scholarlypublications.universiteitleiden.nl/access/item:2965639/view",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Lind, M., \"Rev. Robertson's Grand International Conspiracy Theory\" (Feb. 2, 1995)",
+        "publisher": "The New York Review of Books",
+        "url": "https://www.nybooks.com/articles/1995/02/02/rev-robertsons-grand-international-conspiracy-theo/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "freemasonry-claims",
+      "new-world-order",
+      "rothschild-conspiracy-myth"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "freemasonry-claims",
+    "title": "Freemasonry: a public fraternity and the claims of hidden control",
+    "status": "review",
+    "location": {
+      "name": "Goose and Gridiron tavern site, St Paul's Churchyard, London (first Grand Lodge, 1717)",
+      "country": "United Kingdom",
+      "lat": 51.5138,
+      "lng": -0.0984,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1717",
+      "end": "",
+      "display": "1717 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: Freemasons, said to secretly control governments and courts; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Freemasonry is a fraternal order whose first Grand Lodge was formed in London on 24 June 1717 [s2]. It has long been accused of secretly controlling politics. The best-documented case of real Masonic wrongdoing is the 1826 abduction of William Morgan in New York, which set off a national anti-Masonic movement [s1].",
+      "who_was_affected": "William Morgan, a former Mason from Batavia, New York, was abducted in 1826 and never seen again [s1]. In the backlash, Masonic membership fell by nearly half [s1].",
+      "what_the_records_show": "Court records of the 1827 kidnapping convictions and the society's own records are the main documents [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Freemasonry is a real, centuries-old fraternity with private rituals; the claim that Masons secretly run governments is not supported, though Masons did abduct an ex-member in 1826.",
+      "background": "On 24 June 1717 four London lodges met at the Goose and Gridiron tavern in St Paul's Churchyard, declared themselves a Grand Lodge and elected Anthony Sayer as Grand Master [s2]. The two English Grand Lodges united in December 1813 to form the United Grand Lodge of England, which reports around 170,000 members in England and Wales [s2].",
+      "origins": "Suspicion of Masons grew with their private rites. In the 1790s writers blamed Freemasons and the Illuminati for the French Revolution [s3]. In the United States, the 1826 disappearance of William Morgan, who planned to publish Masonic secrets, turned suspicion into a mass movement and the Anti-Masonic Party [s1].",
+      "documented_facts": [
+        {
+          "text": "Morgan and publisher David Miller planned an exposé of Masonic rituals; Batavia Masons harassed Miller with lawsuits, had Morgan jailed on false charges, and arsonists tried to burn Miller's print shop in September 1826.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Morgan was taken from jail in Canandaigua, forced into a carriage and never seen alive again; in 1827 Loton Lawson, Nicholas Chesebro and Edward Sawyer were convicted of kidnapping him.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The Anti-Masonic Party, America's first sustained third party, ran William Wirt for president in 1832; he won about 8 percent of the popular vote.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Morgan affair.",
+          "reliability": "Strong for what it shows: a group of local Masons committed a real crime to protect their secrets [s1]. It does not show national or global control.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Lists of prominent Masons in government.",
+          "reliability": "Membership of prominent people in a large fraternity shows social ties, not coordinated secret rule; the sources reviewed here show no lodge directing policy.",
+          "sources_for": []
+        },
+        {
+          "evidence": "Barruel's and Robison's 1790s claims that Masons caused the French Revolution.",
+          "reliability": "Low: they drew on counter-revolutionary propaganda [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Freemasonry's governing bodies and histories are public; the United Grand Lodge of England publishes its history and membership size [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "After the Morgan affair, Masonry lost political power rather than gaining it: membership fell by nearly half and being a Mason became a liability [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Private rituals and oaths invite suspicion; a real crime by a few members in 1826 fed the belief that the whole order was dangerous [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "What happened to William Morgan after his abduction is unknown; his body was never found and no one was tried for murder [s1]."
+      ],
+      "assessment": "Unproven. Freemasonry's history is public and well documented, and the 1826 Morgan kidnapping is a proven crime by Masons [s1][s2]. The broader claim that Masons secretly control governments, courts or world events has no reliable evidence.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Masons abducted William Morgan in 1826 to stop his exposé.",
+        "believers_say": "The Masons silenced a man who threatened their secrets.",
+        "evidence": "Three men were convicted of kidnapping him in 1827 [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Masons murdered William Morgan.",
+        "believers_say": "He was murdered to keep him quiet.",
+        "evidence": "He was likely killed, Smithsonian reports, but his body was never found and no murder was ever proved in court [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Freemasons secretly control governments.",
+        "believers_say": "Powerful members coordinate in lodges to run countries.",
+        "evidence": "No record shows lodges directing government policy, and Masonry lost influence after the Morgan affair [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1717-06-24",
+        "event": "The first Grand Lodge forms in London.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1797",
+        "event": "Barruel and Robison blame Freemasons and the Illuminati for the French Revolution.",
+        "source_id": "s3"
+      },
+      {
+        "date": "1813-12-27",
+        "event": "The United Grand Lodge of England forms.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1826-09",
+        "event": "William Morgan is abducted in Canandaigua, New York.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1827",
+        "event": "Three men are convicted of kidnapping Morgan.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1832",
+        "event": "The Anti-Masonic Party's William Wirt wins about 8% of the presidential vote.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "A few Masons committed a real crime in 1826. Is it fair to judge a whole organization by it? What would you need to know?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Dickey, C., \"The Masonic Murder That Inspired the First Third Party in American Politics\" (July 11, 2023)",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/history/the-masonic-murder-that-inspired-the-us-first-third-party-180982495/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "History of Freemasonry",
+        "publisher": "United Grand Lodge of England",
+        "url": "https://www.ugle.org.uk/about-freemasonry/history-of-freemasonry",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Fink, A. H., \"The importance of conspiracy theory in extremist ideology and propaganda\" (PhD thesis, 2020)",
+        "publisher": "Leiden University",
+        "url": "https://scholarlypublications.universiteitleiden.nl/access/item:2965639/view",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "illuminati",
+      "new-world-order",
+      "skull-and-bones"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "new-world-order",
+    "title": "\"New World Order\": a president's phrase and a world-government myth",
+    "status": "published",
+    "location": {
+      "name": "U.S. Capitol, Washington, D.C. (Bush's 1990 speech)",
+      "country": "United States",
+      "lat": 38.8899,
+      "lng": -77.0091,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1797",
+      "end": "",
+      "display": "1790s roots; phrase popular from 1990"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: a secret elite of bankers, Illuminati or the UN, said to be building a totalitarian world government; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On 11 September 1990, during the Gulf crisis, President George H. W. Bush told Congress that 'a new world order can emerge' from cooperation against Iraq's invasion of Kuwait [s1]. Conspiracy writers read the phrase as a confession of a secret plan for world government, drawing on theories about the Illuminati that date to the 1790s [s2]. Pat Robertson's 1991 best-seller 'The New World Order' spread that reading widely [s3].",
+      "who_was_affected": "The theory has been used to target Jewish financiers and international institutions; Robertson's book named the Rothschilds, Paul Warburg and Jacob Schiff as links in the plot [s3].",
+      "what_the_records_show": "The speech is public; there is no document of a secret world-government plan [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "'New world order' was a phrase President Bush used in 1990 for post-Cold War cooperation; the theory that it names a secret plot for a totalitarian world government is not supported.",
+      "background": "Bush listed a 'new world order' as the fifth objective of the U.S. response to Iraq's invasion of Kuwait, and spoke of serving 'in defense of principle and the dream of a new world order' [s1].",
+      "origins": "Theories of a secret plan to rule the world go back to the 1790s claims of Barruel and Robison about the Illuminati, which live on in modern 'New World Order' talk [s2]. Robertson's 1991 book traced a secret plot from Weishaupt's Illuminati in 1776 through Freemasonry, the Russian Revolution and the Federal Reserve, and tied the Council on Foreign Relations to a 'behind-the-scenes Establishment' [s3]. Michael Lind showed that the book's bibliography included tracts the Anti-Defamation League called antisemitic, such as works by Eustace Mullins and Nesta Webster [s3].",
+      "documented_facts": [
+        {
+          "text": "President Bush used the phrase 'new world order' twice in his September 11, 1990 address to Congress.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Pat Robertson's 'The New World Order' was a New York Times best-seller.",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Leaders using the phrase 'new world order' in public.",
+          "reliability": "The quotes are real [s1], but in context they describe international cooperation after the Cold War, not a secret government.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Books such as Robertson's 'The New World Order'.",
+          "reliability": "Low: Lind found they rest on older antisemitic and far-right literature [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "A secret plan would hardly be announced in an address to Congress; Bush's speech set out public war aims in the Gulf crisis [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A phrase about a changing world after the Cold War was fitted into a much older conspiracy story about the Illuminati and bankers [s2][s3].",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How many people believe some version of the theory today is not measured in the sources reviewed for this record; reliable survey data would help show its reach."
+      ],
+      "assessment": "Unproven. The phrase and its public use are documented [s1]. No reliable evidence shows a secret plan for a totalitarian world government, and the main texts promoting the idea draw on antisemitic sources [s3].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "President Bush spoke of a 'new world order.'",
+        "believers_say": "He admitted the plan.",
+        "evidence": "He used the phrase in a public 1990 address about the Gulf crisis [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "A secret elite is building a totalitarian world government.",
+        "believers_say": "Bankers, Illuminati and the UN coordinate to end national sovereignty.",
+        "evidence": "No documents, defectors or actions show such a plan; the key books promoting it draw on antisemitic tracts [s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "The theory blames Jewish bankers.",
+        "believers_say": "International bankers are the plot's paymasters.",
+        "evidence": "In Robertson's book, Jewish financiers such as the Rothschilds, Warburg and Schiff are key links in the plot, a pattern Lind traces to antisemitic sources [s3].",
+        "label": "well-documented",
+        "sources_for": [
+          "s3"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1797",
+        "event": "Barruel and Robison publish Illuminati conspiracy books.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1990-09-11",
+        "event": "Bush speaks of a 'new world order' to Congress.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1991",
+        "event": "Pat Robertson publishes 'The New World Order.'",
+        "source_id": "s3"
+      },
+      {
+        "date": "1995-02-02",
+        "event": "Michael Lind exposes the book's antisemitic sources.",
+        "source_id": "s3"
+      }
+    ],
+    "questions_to_consider": [
+      "How does reading a quote in its full context change its meaning?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "George H. W. Bush, Address Before a Joint Session of Congress (Sept. 11, 1990), transcript",
+        "publisher": "Miller Center, University of Virginia",
+        "url": "https://millercenter.org/the-presidency/presidential-speeches/september-11-1990-address-joint-session-congress",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Fink, A. H., \"The importance of conspiracy theory in extremist ideology and propaganda\" (PhD thesis, 2020)",
+        "publisher": "Leiden University",
+        "url": "https://scholarlypublications.universiteitleiden.nl/access/item:2965639/view",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Lind, M., \"Rev. Robertson's Grand International Conspiracy Theory\" (Feb. 2, 1995)",
+        "publisher": "The New York Review of Books",
+        "url": "https://www.nybooks.com/articles/1995/02/02/rev-robertsons-grand-international-conspiracy-theo/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "illuminati",
+      "rothschild-conspiracy-myth",
+      "great-reset-claims",
+      "agenda-2030-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "bilderberg-meetings",
+    "title": "Bilderberg Meetings: a private forum and the 'shadow government' claim",
+    "status": "review",
+    "location": {
+      "name": "Hotel de Bilderberg, Oosterbeek, Netherlands (first meeting, 1954)",
+      "country": "Netherlands",
+      "lat": 51.9869,
+      "lng": 5.8461,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1954",
+      "end": "",
+      "display": "1954 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: Bilderberg participants, said to act as a shadow world government; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Bilderberg Meeting is a private annual conference of about 130 political leaders and experts from Europe and North America, first held at the Hotel de Bilderberg in Oosterbeek in May 1954 [s2][s1]. It meets under the Chatham House Rule, with no resolutions, votes or policy statements [s1]. Its privacy has made it a focus of claims that it is a shadow world government that can start wars [s3].",
+      "who_was_affected": "No one has been shown to be harmed by the meetings.",
+      "what_the_records_show": "The organizers publish the meeting's existence, place, topics and, for recent meetings, participants [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Bilderberg is a real, private yearly conference of Western leaders that takes no votes or decisions; claims that it secretly governs the world are not supported.",
+      "background": "The first meeting took place at the Hotel de Bilderberg in Oosterbeek, the Netherlands, from 29 to 31 May 1954, as a forum for informal discussion between Europe and North America [s2]. It began during the Cold War as a discussion club meant to counter Communist ideology [s3]. About 130 people from politics, industry, finance, labour, academia and the media are invited each year [s1]. The 72nd meeting was held in Washington, D.C., from 9 to 12 April 2026 [s1].",
+      "origins": "Because participants meet privately and speak off the record, critics and conspiracy theorists have described the group as a shadow world government able to start wars [s3].",
+      "documented_facts": [
+        {
+          "text": "Meetings are held under the Chatham House Rule: what is said may be used, but speakers may not be identified.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "'No resolutions are proposed, no votes are taken, and no policy statements are issued.'",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Participants pay their own way, attend alone and stay at the hotel during discussions.",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The meetings' secrecy and the power of those who attend.",
+          "reliability": "Real, but secrecy and powerful attendees are not evidence that decisions are made there; the meetings take no votes or resolutions [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Claims that attendees later rise to high office.",
+          "reliability": "Anecdotal; no study cited by proponents shows the conference chooses leaders, and the sources reviewed here do not support it.",
+          "sources_for": []
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The organizers publicly announce each meeting's dates, place and topics, and have published participant lists for recent meetings [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The forum has no mechanism for decisions: no resolutions, votes or statements [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Organizers say privacy lets participants speak more freely, a common reason for off-the-record policy forums [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "What individual participants do with what they hear is, by design, not recorded; that limits outside study of the meetings' influence [s1]."
+      ],
+      "assessment": "Unproven. The meetings, their rules and their elite membership are documented [s1][s2]. The claim that Bilderberg acts as a shadow world government or starts wars has no reliable evidence behind it.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Bilderberg is a real, private meeting of powerful people.",
+        "believers_say": "The world's elite meet in secret.",
+        "evidence": "True: about 130 invited leaders meet yearly under the Chatham House Rule [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Bilderberg is a shadow world government that can start wars.",
+        "believers_say": "Decisions made there are carried out by governments.",
+        "evidence": "The meeting takes no votes, passes no resolutions and issues no statements, and no record links it to a decision to go to war [s1][s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s1",
+          "s3"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1954-05-29",
+        "event": "First meeting at the Hotel de Bilderberg, Oosterbeek.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2019-05",
+        "event": "Meeting in Montreux, Switzerland, draws press scrutiny.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2026-04-09",
+        "event": "The 72nd meeting opens in Washington, D.C.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Can a meeting be both private and harmless? What would make you change your mind?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Bilderberg Meetings (home page)",
+        "publisher": "Bilderberg Meetings",
+        "url": "https://bilderbergmeetings.org",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Brief history",
+        "publisher": "Bilderberg Meetings",
+        "url": "https://bilderbergmeetings.org/background/brief-history",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Miserez, M.-A., \"Secretive Montreux meeting: what and who is Bilderberg?\" (May 29, 2019)",
+        "publisher": "SWI swissinfo.ch",
+        "url": "https://www.swissinfo.ch/eng/politics/secretive-montreux-meeting_what-and-who-is-bilderberg/44997466",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "new-world-order",
+      "great-reset-claims",
+      "deep-state-theory"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "bohemian-grove",
+    "title": "Bohemian Grove: an elite summer camp, a mock ritual and the sacrifice rumor",
+    "status": "review",
+    "location": {
+      "name": "Bohemian Grove, near Monte Rio, California",
+      "country": "United States",
+      "lat": 38.47,
+      "lng": -123.01,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1872",
+      "end": "",
+      "display": "1872 to today (ceremony since 1880)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: Bohemian Club members, said to hold occult sacrifices and make secret policy; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Bohemian Club was founded in San Francisco in 1872 and holds a two-week encampment each July at the Bohemian Grove, a 2,700-acre redwood grove about 75 miles north of the city [s1]. Its opening 'Cremation of Care' ceremony, performed since 1880, burns an effigy in front of a large owl statue [s1][s2]. Footage filmed by Alex Jones around 2000 was promoted as evidence of human sacrifice; the journalist who went in with him says the effigy was papier mâché [s2].",
+      "who_was_affected": "No victims of the alleged sacrifices have ever been identified.",
+      "what_the_records_show": "Sociologist G. William Domhoff studied the club from membership lists, archives and informants [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Bohemian Grove is a private summer retreat for wealthy and powerful men whose theatrical opening ceremony has been misread as a human sacrifice.",
+      "background": "Journalists, writers, actors and lawyers founded the Bohemian Club in 1872, and it admitted well-to-do businessmen from the start [s1]. Its encampment fills the last two weeks of July [s1]. Domhoff's 1974 study used the club to show social cohesion among the American upper class [s1].",
+      "origins": "Alex Jones entered the Grove with the journalist Jon Ronson and filmed the ceremony; Jones became convinced he had seen satanic worship and possibly a human sacrifice, and spread that claim [s2].",
+      "documented_facts": [
+        {
+          "text": "The ceremony has a speaker, robed figures, a 'high priest' answering the voice of 'dull care,' and an effigy brought by gondola and burned, before about 1,000 older men.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "A member once asked to use the grounds for a meeting in an off-season month with no other members present; Domhoff says this is the basis of claims that the atomic bomb was planned there.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Alex Jones's footage of the Cremation of Care.",
+          "reliability": "The footage is real; the interpretation is not. Ronson, who was there, says the effigy was clearly papier mâché [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "The Manhattan Project meeting story.",
+          "reliability": "Partly real: a meeting was held on the grounds, but off-season and without club members, according to Domhoff [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Domhoff, who studied the club for decades, concludes the Grove 'is not a place of power': major decisions are made in boardrooms, the White House and Congress [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Ronson, an eyewitness, describes a mock ritual [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The ceremony is a lighthearted theatrical spoof dating from 1880, in Domhoff's account [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Members' informal conversations at the Grove are private, so their influence on later decisions cannot be measured directly [s1]."
+      ],
+      "assessment": "Unproven for the claim that policy is secretly made there, and disproven for the human-sacrifice claim [s1][s2]. The club's elite membership and theatrical ceremony are documented.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Powerful men gather privately at Bohemian Grove.",
+        "believers_say": "The elite have a secret camp.",
+        "evidence": "True: the club's encampment is documented, and Domhoff studied its membership [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The Cremation of Care is a human sacrifice.",
+        "believers_say": "Footage shows a body burned before an owl idol.",
+        "evidence": "An eyewitness who filmed it says the effigy was papier mâché, and the ceremony has been performed openly since 1880 [s2][s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "The atomic bomb was planned at the Grove.",
+        "believers_say": "The Manhattan Project began at a Grove meeting.",
+        "evidence": "A meeting was held on the grounds in an off-season month without club members; Domhoff calls the larger claim a misreading [s1].",
+        "label": "contested",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Policy for the country is decided at the Grove.",
+        "believers_say": "Presidents and executives make deals there.",
+        "evidence": "Domhoff concludes decisions are made elsewhere; no record shows a policy decided at the Grove [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1872",
+        "event": "The Bohemian Club is founded in San Francisco.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1880",
+        "event": "The Cremation of Care ceremony is first performed.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1974",
+        "event": "G. William Domhoff publishes his study of the club.",
+        "source_id": "s1"
+      },
+      {
+        "date": "c. 2000",
+        "event": "Alex Jones and Jon Ronson enter the Grove; Jones claims a sacrifice.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "When two people watch the same event and describe it differently, how do you decide whom to believe?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Domhoff, G. W., \"The Bohemian Grove and Other Retreats\" (Who Rules America?)",
+        "publisher": "University of California, Santa Cruz",
+        "url": "https://whorulesamerica.ucsc.edu/power/bohemian_grove.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Interview with Jon Ronson",
+        "publisher": "FRONTLINE, PBS",
+        "url": "https://www.pbs.org/wgbh/frontline/interview/jon-ronson/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "skull-and-bones",
+      "bilderberg-meetings"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "skull-and-bones",
+    "title": "Skull and Bones: Yale's senior society and the claims of hidden power",
+    "status": "review",
+    "location": {
+      "name": "The 'tomb,' High Street, Yale University, New Haven, Connecticut",
+      "country": "United States",
+      "lat": 41.3086,
+      "lng": -72.9302,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1832",
+      "end": "",
+      "display": "1832 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: Skull and Bones members, said to secretly steer U.S. government and business; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Skull and Bones is a Yale senior society founded in 1832, whose members have met since 1856 in a windowless building known as the tomb [s1]. Each year it taps 15 seniors [s2]. Because many members reached high office, including both major candidates in the 2004 presidential election, it is often described as a secret network that runs the country [s2].",
+      "who_was_affected": "No one has been shown to be harmed by the society's activities.",
+      "what_the_records_show": "The society's founding and building are documented from public records [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Skull and Bones is a real, secretive Yale student society with many powerful alumni; the claim that it secretly controls U.S. government is not supported.",
+      "background": "William Huntington Russell is credited with conceiving the society in 1832, and Alphonso Taft was among the founders [s1]. Members moved into the 'Egypto-Doric' tomb on 13 March 1856, and the society incorporated in Connecticut as the Russell Trust Association so a corporation could hold title to the building [s1].",
+      "origins": "Suspicion is as old as the society: in 1876 a rival group broke in and published a pamphlet, which concluded it was 'nothing more than a convivial club' [s1]. In 2004 both George W. Bush and John Kerry were members and both refused to discuss it on 'Meet the Press,' which renewed public interest [s2].",
+      "documented_facts": [
+        {
+          "text": "The society taps 15 Yale seniors each year and meets in the tomb on High Street.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Both 2004 presidential nominees, George W. Bush and John Kerry, were members.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The number of powerful alumni.",
+          "reliability": "Real, but a society that selects ambitious Yale students would be expected to produce powerful alumni; this shows a network, not control.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "Writer Alexandra Robbins's account that the society aims to place members in power and that they hire one another.",
+          "reliability": "A journalist's reporting from member interviews; it describes alumni networking, not a hidden government [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "An 1876 break-in found evidence only of a 'convivial club' [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The two members who ran against each other in 2004 competed for the presidency, which does not fit a single hidden agenda [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Elite schools and their clubs create lasting social ties among people who go on to power; secrecy makes those ties look sinister [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Because members keep the society's proceedings secret, how much alumni help each other's careers is known mainly from journalists' accounts [s2]."
+      ],
+      "assessment": "Unproven. The society, its secrecy and its powerful alumni are documented [s1][s2]. Networking among alumni is plausible and partly reported; no reliable evidence shows the society directing government.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Skull and Bones is a real secret society with powerful members.",
+        "believers_say": "Bonesmen run the country.",
+        "evidence": "The society is real and many alumni reached high office, including both 2004 nominees [s1][s2].",
+        "label": "established",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "Members help each other into positions of power.",
+        "believers_say": "Bones is a career network.",
+        "evidence": "Journalist Alexandra Robbins says that is part of the society's purpose; this rests on her reporting rather than records [s2].",
+        "label": "contested",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "Skull and Bones secretly controls the U.S. government.",
+        "believers_say": "Policy is set by Bonesmen behind closed doors.",
+        "evidence": "No record shows the society directing policy; its own members ran against each other for president [s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1832",
+        "event": "Skull and Bones is founded at Yale.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1856-03-13",
+        "event": "Members move into the tomb.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1876",
+        "event": "A rival group breaks in and finds 'a convivial club.'",
+        "source_id": "s1"
+      },
+      {
+        "date": "2004",
+        "event": "Bonesmen Bush and Kerry face each other for president.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Is a network of friends from school the same thing as a conspiracy? Where would you draw the line?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Richards, D. A., \"The origins of the tomb\" (May/June 2015)",
+        "publisher": "Yale Alumni Magazine",
+        "url": "https://yalealumnimagazine.com/articles/4072-the-origins-of-the-tomb",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"'Bonesmen' for president\" (2004)",
+        "publisher": "NBC News / MSNBC Countdown",
+        "url": "https://www.nbcnews.com/news/amp/wbna4500423",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "bohemian-grove",
+      "freemasonry-claims",
+      "illuminati"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "great-reset-claims",
+    "title": "The Great Reset: a WEF initiative and the 'planned pandemic' theory",
+    "status": "published",
+    "location": {
+      "name": "World Economic Forum headquarters, Cologny, Geneva, Switzerland",
+      "country": "Switzerland",
+      "lat": 46.2196,
+      "lng": 6.1797,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2020",
+      "end": "",
+      "display": "2020 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the World Economic Forum and Klaus Schwab, said to have planned COVID-19 lockdowns to seize control; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On 3 June 2020 the Prince of Wales and WEF founder Klaus Schwab launched 'The Great Reset,' a WEF initiative calling for a fairer, more sustainable economy after the pandemic [s1]. A conspiracy theory with the same name claims the WEF planned or exploited COVID-19 lockdowns for sinister ends, and that it wants people to 'own nothing' [s2]. Fact-checkers have found that many specific claims about the plan are false [s3].",
+      "who_was_affected": "Extremists have used the theory to target named people; in October 2021 the neo-fascist group Forza Nuova, citing the Great Reset, targeted a hospital emergency room during anti-vaccination protests in Rome [s2].",
+      "what_the_records_show": "The WEF's own announcement and published aims are public [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Great Reset is a real 2020 World Economic Forum initiative for post-pandemic economic reform; the theory that it is a secret plan to engineer the pandemic and strip people of property is not supported.",
+      "background": "The WEF described the Great Reset as a 'commitment to jointly and urgently build the foundations of our economic and social system' for a fairer and more resilient future, and made it the theme of its January 2021 meeting [s1]. Its stated aims included a new social contract, a shift from shareholder capitalism to stakeholder responsibility, and putting nature at the heart of the economy [s1].",
+      "origins": "Within four days of the launch, a Bitchute video called it a 'New World Order power grab' [s2]. More than 260,000 Facebook posts mentioned it between June 2020 and January 2023, and TikTok videos tagged #GreatReset drew 245 million views [s2]. A 2019 pandemic exercise, Event 201, and a 2016 WEF-linked essay by Danish politician Ida Auken imagining a world where you 'own nothing' were recirculated as proof [s2].",
+      "documented_facts": [
+        {
+          "text": "The WEF and the Prince of Wales launched the Great Reset on 3 June 2020.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Ida Auken said her 2016 essay was a scenario, not a utopia she was advocating.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Some white-supremacist communities use antisemitic code against the WEF and Schwab in Great Reset content.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Event 201, a 2019 pandemic exercise.",
+          "reliability": "Real, but a preparedness exercise is not evidence that the pandemic was planned [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "'You'll own nothing and you'll be happy.'",
+          "reliability": "Traced to Auken's 2016 essay, which she described as a scenario rather than a goal [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "A claimed quote calling people 'useless eaters' in Schwab's book.",
+          "reliability": "False: Full Fact traced the phrase to a 1992 essay by John Coleman, not the book [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The WEF's published aims are economic reform proposals; the WEF is a forum with no power to impose laws [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Full Fact concluded that 'many claims about the plan are false and amount to a conspiracy theory' [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A real initiative with a dramatic name, launched during lockdowns, fit easily into older 'New World Order' fears [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How far governments have taken up any WEF proposal is a normal policy question that can be studied in each country's records."
+      ],
+      "assessment": "Unproven. The initiative is real and documented [s1]. Claims that the WEF planned the pandemic or lockdowns have no evidence, and specific viral quotes have been traced to other sources [s2][s3].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The WEF launched an initiative called the Great Reset.",
+        "believers_say": "They told us the plan openly.",
+        "evidence": "True: launched 3 June 2020 with stated economic-reform aims [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The WEF planned or engineered the COVID-19 pandemic and lockdowns.",
+        "believers_say": "Event 201 rehearsed the pandemic months before it began.",
+        "evidence": "No evidence links the WEF to causing the pandemic or ordering lockdowns; a preparedness exercise is not a plan [s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "The WEF's goal is that 'you'll own nothing and be happy.'",
+        "believers_say": "The WEF said it in its own video.",
+        "evidence": "The line comes from a 2016 essay by Ida Auken, who said it described a scenario, not a goal [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "Schwab's book calls people 'useless eaters.'",
+        "believers_say": "Schwab wants to get rid of ordinary people.",
+        "evidence": "The phrase is not in the book; it comes from a 1992 essay by John Coleman [s3].",
+        "label": "disproven",
+        "sources_for": [
+          "s3"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2016",
+        "event": "Ida Auken's essay imagines a world where people 'own nothing.'",
+        "source_id": "s2"
+      },
+      {
+        "date": "2019",
+        "event": "Event 201 pandemic exercise.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2020-06-03",
+        "event": "The WEF and the Prince of Wales launch the Great Reset.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2020-06-07",
+        "event": "A Bitchute video calls it a 'New World Order power grab.'",
+        "source_id": "s2"
+      },
+      {
+        "date": "2021-10",
+        "event": "Forza Nuova cites the Great Reset during violent protests in Rome.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2022-04-14",
+        "event": "Full Fact concludes many claims about it are false.",
+        "source_id": "s3"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might a real plan with a dramatic name be easier to turn into a conspiracy theory?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "\"The Great Reset: A Unique Twin Summit to Begin 2021\" (press release, June 3, 2020)",
+        "publisher": "World Economic Forum",
+        "url": "https://www.weforum.org/media/the-great-reset-a-unique-twin-summit-to-begin-2021/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Gallagher, A. and O'Connor, C., \"The 'Great Reset'\" (explainer, 2023)",
+        "publisher": "Institute for Strategic Dialogue",
+        "url": "https://www.isdglobal.org/explainers/the-great-reset/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "\"The Great Reset: What is it?\" (Apr. 14, 2022)",
+        "publisher": "Full Fact",
+        "url": "https://fullfact.org/online/great-reset-conspiracy-theory/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "new-world-order",
+      "agenda-2030-claims",
+      "bilderberg-meetings"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "agenda-2030-claims",
+    "title": "UN Agenda 2030: non-binding goals and the 'global takeover' claims",
+    "status": "published",
+    "location": {
+      "name": "United Nations Headquarters, New York",
+      "country": "United States",
+      "lat": 40.7489,
+      "lng": -73.968,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2015",
+      "end": "",
+      "display": "2015 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the United Nations, said to be using the 2030 Agenda to impose a global dictatorship; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On 25 September 2015 the UN General Assembly adopted 'Transforming our world: the 2030 Agenda for Sustainable Development' without a vote [s1]. It sets 17 goals, such as ending hunger and reducing inequality, which countries implement through their own national plans [s2]. Viral posts claim it will force people to eat insects, ban cars and meat, abolish borders and create a UN dictatorship; Full Fact found none of this in the text [s2].",
+      "who_was_affected": "No one has been shown to be harmed by the agenda's targets; the false claims circulate widely online [s2].",
+      "what_the_records_show": "The resolution's text is public [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Agenda 2030 is a non-binding UN plan of 17 development goals agreed in 2015; claims that it mandates insect-eating, car bans or a world dictatorship are contradicted by its text.",
+      "background": "Resolution A/RES/70/1 was adopted without a vote at the General Assembly's 4th plenary meeting [s1]. The 193 member states agreed to 17 goals, including reducing inequality, ending hunger and ensuring access to clean energy [s2]. It is not legally binding: each country sets its own framework to implement it [s2].",
+      "origins": "Agenda 2030 is often bundled with 'New World Order' and Great Reset theories [s3]. Cartoons and lists of fake 'UN goals' spread on Facebook, claiming bans on fossil fuels, petrol cars and meat [s2].",
+      "documented_facts": [
+        {
+          "text": "The resolution was adopted without a vote on 25 September 2015.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The UN says 'implementation and success will rely on countries' own sustainable development policies, plans and programmes.'",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Viral cartoons and lists of 'Agenda 2030 goals.'",
+          "reliability": "None: the document does not mention 'carbon,' 'borders,' 'insects' or 'blackouts,' and does not ban petrol cars or meat [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "The agenda's global scope.",
+          "reliability": "Real, but the goals are non-binding targets for national governments [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The text emphasizes democracy and the rule of law, and does not mention global sovereignty [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Full Fact rated the cartoon's claims false [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A long international document few people read is easy to misdescribe; fake lists fill the gap [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Whether countries will meet the 17 goals by 2030 is an open policy question, separate from the conspiracy claims."
+      ],
+      "assessment": "Disproven for the specific claims (insects, car and meat bans, open borders, a UN dictatorship), which the resolution's text contradicts [s2]. The agenda itself is a documented, non-binding set of goals [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The UN adopted a 2030 Agenda with 17 goals.",
+        "believers_say": "The plan is real.",
+        "evidence": "True: A/RES/70/1, adopted 25 September 2015 [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Agenda 2030 bans cars and meat and forces people to eat insects.",
+        "believers_say": "It is a blueprint to control daily life.",
+        "evidence": "The text does not mention insects and does not ban petrol cars or meat [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "Agenda 2030 creates a UN world dictatorship and abolishes borders.",
+        "believers_say": "Nations will lose sovereignty.",
+        "evidence": "The goals are non-binding, carried out by national governments, and the text emphasizes democracy and the rule of law [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2015-09-25",
+        "event": "The General Assembly adopts the 2030 Agenda without a vote.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2020-06",
+        "event": "The Great Reset theory links Agenda 2030 to a 'power grab.'",
+        "source_id": "s3"
+      },
+      {
+        "date": "2023-03-08",
+        "event": "Full Fact rates viral Agenda 2030 claims false.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Before sharing a claim about a long document, how could you check what it actually says?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Transforming our world: the 2030 Agenda for Sustainable Development, General Assembly resolution A/RES/70/1 (catalogue record)",
+        "publisher": "United Nations Digital Library",
+        "url": "https://digitallibrary.un.org/record/3923923?ln=en",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Townend, E., \"Agenda 2030 will not enforce eating insects, banning cars or a global dictatorship\" (Mar. 8, 2023)",
+        "publisher": "Full Fact",
+        "url": "https://fullfact.org/online/Agenda2030-cartoon-UN/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Gallagher, A. and O'Connor, C., \"The 'Great Reset'\" (explainer, 2023)",
+        "publisher": "Institute for Strategic Dialogue",
+        "url": "https://www.isdglobal.org/explainers/the-great-reset/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "great-reset-claims",
+      "new-world-order"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "uap-disclosure",
+    "title": "UFOs and UAP disclosure: what the government has released, and what it has not shown",
+    "status": "published",
+    "location": {
+      "name": "The Pentagon, Arlington, Virginia (home of the All-domain Anomaly Resolution Office)",
+      "country": "United States",
+      "lat": 38.8719,
+      "lng": -77.0563,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1945",
+      "end": "",
+      "display": "1945 to today (official UAP reports since 2021)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the U.S. government, said to be hiding proof of alien visitation; not established"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Since 2021 the U.S. government has openly said that some unidentified aerial phenomena (UAP), the official term for UFOs, remain unexplained and pose a flight-safety issue [s1]. Its 2024 historical review found no evidence that any sighting was extraterrestrial technology [s3]. In May 2026 the Pentagon began releasing older UFO files [s4]. The claim that the government already holds and hides proof of alien visitation has not been shown.",
+      "who_was_affected": "Military pilots have reported near misses with unidentified objects; the 2021 assessment counted 11 [s1]. Service members have told Congress they need to report encounters without reprisal [s5].",
+      "what_the_records_show": "Official reports, released files and congressional hearings are public [s1][s3][s4][s5].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The U.S. government now admits that some UAP sightings are unexplained and is releasing old files, but no official review has found evidence of alien craft, and the claim of a hidden-proof cover-up is unproven.",
+      "background": "In June 2021 the Director of National Intelligence reviewed 144 reports from U.S. government sources, mostly from 2004 to 2021; only one was identified with high confidence, as a large deflating balloon, and the rest remained unexplained [s1]. The report sorted possible explanations into five bins: airborne clutter, natural atmospheric phenomena, U.S. developmental programs, foreign adversary systems, and 'other' [s1]. It said UAP 'clearly pose a safety of flight issue and may pose a challenge to U.S. national security' [s1].",
+      "origins": "Belief that governments hide evidence of alien visitors is older than the official reports; the related Roswell and Area 51 records cover its early cases. The modern disclosure push grew after Congress ordered the Pentagon in 2022 to begin releasing UFO files [s4]. In a July 2023 House hearing a former Air Force intelligence officer alleged a covert program to reverse-engineer alien craft [s2]. A September 2025 House task-force hearing heard calls for more transparency and whistleblower protection [s5].",
+      "documented_facts": [
+        {
+          "text": "The 2021 assessment found 80 of the 144 reports involved observation by multiple sensors.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "AARO's March 2024 report, covering claims from 1945 to October 2023, found no evidence that any government investigation or panel confirmed a UAP sighting as extraterrestrial technology, and said most sightings were ordinary objects and misidentifications.",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "text": "The first release of the May 2026 effort contained 162 files, including State Department cables, FBI documents and NASA flight transcripts; officials did not claim evidence of extraterrestrials.",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Military sensor and pilot reports of objects that remain unexplained.",
+          "reliability": "Real and officially acknowledged [s1]. 'Unexplained' means the data were insufficient to identify them, not that they were shown to be alien.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Testimony by former officials and service members to Congress.",
+          "reliability": "Sworn testimony is evidence of what witnesses say; AARO's review found the specific claims it examined to be inaccurate or based on misidentified real programs [s3][s6].",
+          "sources_for": [
+            "s3",
+            "s6"
+          ]
+        },
+        {
+          "evidence": "A NASA Apollo 17 photo caption in the 2026 release noting 'no consensus about the nature of the anomaly.'",
+          "reliability": "An open question about one image; a preliminary analysis suggested a physical object, not an alien craft [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "AARO found 'no empirical evidence' for claims of government reverse-engineering of alien technology [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "The government itself has published reports admitting it cannot explain many cases, which does not fit a policy of hiding UAP altogether [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Clutter such as balloons and drones, atmospheric effects, secret U.S. programs and foreign systems explain the cases that have been resolved [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "Experts warn that UAP videos are often misread by people unfamiliar with advanced military technology [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Most of the 2021 cases were never explained, mainly for lack of data [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "What the rest of the 2026 releases will contain; lawmakers expect 46 more videos [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "assessment": "Unproven. The existence of unexplained sightings, official secrecy about some programs, and the 2026 releases are documented [s1][s4]. No official review has confirmed alien technology, and the claim that the government holds and hides proof of alien visitation has no verified evidence [s3].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The U.S. government has unexplained UAP reports.",
+        "believers_say": "The military has seen things it cannot explain.",
+        "evidence": "True: 143 of 144 cases in the 2021 review were unresolved [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "UAP are a flight-safety and security concern.",
+        "believers_say": "Pilots are put at risk.",
+        "evidence": "The 2021 assessment says so and counts 11 near misses [s1].",
+        "label": "well-documented",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The government holds proof of alien visitation and is hiding it.",
+        "believers_say": "Whistleblowers say crashed craft and bodies are stored in secret.",
+        "evidence": "AARO reviewed claims from 1945 to 2023 and found no verifiable evidence; the 2026 releases have not produced any [s3][s4].",
+        "label": "unproven",
+        "sources_for": [
+          "s3",
+          "s4"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2021-06-25",
+        "event": "ODNI publishes its preliminary UAP assessment.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2022",
+        "event": "Congress orders the Pentagon to begin releasing UFO files.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2023-07",
+        "event": "A former Air Force intelligence officer tells a House hearing of a reverse-engineering program.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2024-03-08",
+        "event": "AARO's historical report finds no evidence of alien technology.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2025-09-09",
+        "event": "A House task-force hearing presses for UAP transparency.",
+        "source_id": "s5"
+      },
+      {
+        "date": "2026-05-08",
+        "event": "The Pentagon releases a first batch of 162 UFO files.",
+        "source_id": "s4"
+      }
+    ],
+    "questions_to_consider": [
+      "What is the difference between 'unidentified' and 'extraterrestrial'?",
+      "Why would a government keep some sightings secret even if they are not alien?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Preliminary Assessment: Unidentified Aerial Phenomena (June 25, 2021)",
+        "publisher": "Office of the Director of National Intelligence",
+        "url": "https://www.intelligence.gov/assets/documents/702 Documents/declassified/Prelimary-Assessment-UAP-20210625.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"Pentagon finds 'no evidence' of alien technology in new UFO report\" (Mar. 8, 2024)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2024/03/08/1237100622/pentagon-ufo-report-no-evidence-alien-technology",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "\"Read the Pentagon UFO report\" (Mar. 8, 2024)",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/pentagon-ufo-uap-report-full-text-march-2024",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Binkley, C. and Kim, S. M., \"Pentagon begins releasing new files on UFOs and says the public can draw its own conclusions\" (May 8, 2026)",
+        "publisher": "Associated Press (via OPB)",
+        "url": "https://opb.org/article/2026/05/08/pentagon-ufo-files",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "\"Hearing Wrap Up: Government Must Be More Transparent About UAPs\" (Sept. 9, 2025)",
+        "publisher": "U.S. House Committee on Oversight and Government Reform",
+        "url": "https://oversight.house.gov/release/hearing-wrap-up-government-must-be-more-transparent-about-uaps/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "UAP Records Research (KONA BLUE)",
+        "publisher": "All-domain Anomaly Resolution Office, U.S. Department of Defense",
+        "url": "https://www.aaro.mil/UAP-Records-Research/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "roswell-incident",
+      "area-51",
+      "alien-technology-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "alien-technology-claims",
+    "title": "Alleged alien technology and crash-retrieval programs",
+    "status": "published",
+    "location": {
+      "name": "The Pentagon, Arlington, Virginia (AARO)",
+      "country": "United States",
+      "lat": 38.8719,
+      "lng": -77.0563,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1947",
+      "end": "",
+      "display": "1947 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the U.S. government and defense contractors, said to hold and reverse-engineer alien craft; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "A long-running claim holds that the U.S. government and private contractors have recovered crashed alien craft and are reverse-engineering them in secret. In a July 2023 House hearing a former Air Force intelligence officer made this allegation [s2]. The Pentagon's All-domain Anomaly Resolution Office (AARO) reviewed such claims and reported in March 2024 that it found no empirical evidence for them [s3].",
+      "who_was_affected": "No victims are involved; the claim concerns hidden technology.",
+      "what_the_records_show": "AARO's 2024 historical report and its research pages are the main official records [s1][s3].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Claims that the U.S. secretly holds and reverse-engineers alien craft have been investigated by the Pentagon, which found no empirical evidence and traced several stories to real but unrelated programs.",
+      "background": "AARO was asked by Congress to review the government's historical record on UAP; its first volume covered claims from 1945 through October 2023 [s2].",
+      "origins": "Stories of crashed saucers date from the Roswell case of 1947 (see related record). They were renewed by the 2023 hearing testimony and by interviewees who described a program called KONA BLUE as a Homeland Security compartment for retrieving 'non-human biologics' [s2][s1].",
+      "documented_facts": [
+        {
+          "text": "KONA BLUE was a proposed Prospective Special Access Program that was never approved or established; it received no materials or funding.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "AARO says claims about specific people, locations, tests and documents relating to reverse-engineering 'are inaccurate.'",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Testimony of former officials about crash-retrieval programs.",
+          "reliability": "Second-hand in the cases AARO examined; AARO found the claims inaccurate or based on misidentified real programs [s3][s1].",
+          "sources_for": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "evidence": "The KONA BLUE proposal.",
+          "reliability": "Real as a proposal, but never approved, funded or supplied with any material [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "AARO: 'no empirical evidence' that the government or private companies have reverse-engineered extraterrestrial technology [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "No official investigation, academic research or review panel has confirmed any sighting as extraterrestrial technology [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Real secret programs, such as unapproved proposals like KONA BLUE, can be misread as proof of alien technology by people who learn of them second-hand [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "AARO's review depends on the records and witnesses it could reach; Congress continues to press for more files [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "assessment": "Unproven. The specific claims examined by the Pentagon were found inaccurate, and the program most cited as proof was never approved or funded [s1][s3]. No verified physical evidence of alien technology has been produced.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "A former official testified to Congress about a reverse-engineering program.",
+        "believers_say": "Insiders have gone on the record.",
+        "evidence": "True: a former Air Force intelligence officer did so in July 2023 [s2].",
+        "label": "established",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "The U.S. runs a secret program reverse-engineering alien craft.",
+        "believers_say": "Recovered craft are studied by contractors.",
+        "evidence": "AARO found no empirical evidence and called the specific claims inaccurate [s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "KONA BLUE was a program to recover alien bodies.",
+        "believers_say": "Documents prove a 'non-human biologics' program.",
+        "evidence": "It was only a proposal, never approved, funded or given any material [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023-07",
+        "event": "Reverse-engineering allegation at a House hearing.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2024-03-08",
+        "event": "AARO reports no empirical evidence for the claims.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2026-05-08",
+        "event": "The Pentagon begins releasing UFO files.",
+        "source_id": "s4"
+      }
+    ],
+    "questions_to_consider": [
+      "If a secret program existed, what kind of evidence could prove it to the public?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "UAP Records Research (KONA BLUE)",
+        "publisher": "All-domain Anomaly Resolution Office, U.S. Department of Defense",
+        "url": "https://www.aaro.mil/UAP-Records-Research/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"Pentagon finds 'no evidence' of alien technology in new UFO report\" (Mar. 8, 2024)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2024/03/08/1237100622/pentagon-ufo-report-no-evidence-alien-technology",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "\"Read the Pentagon UFO report\" (Mar. 8, 2024)",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/pentagon-ufo-uap-report-full-text-march-2024",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Binkley, C. and Kim, S. M., \"Pentagon begins releasing new files on UFOs and says the public can draw its own conclusions\" (May 8, 2026)",
+        "publisher": "Associated Press (via OPB)",
+        "url": "https://opb.org/article/2026/05/08/pentagon-ufo-files",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "uap-disclosure",
+      "roswell-incident",
+      "area-51"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "philadelphia-experiment",
+    "title": "The Philadelphia Experiment: the 'invisible ship' that never was",
+    "status": "published",
+    "location": {
+      "name": "Philadelphia Naval Shipyard, Pennsylvania",
+      "country": "United States",
+      "lat": 39.889,
+      "lng": -75.1757,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1943",
+      "end": "",
+      "display": "Alleged 1943; story from 1955-56"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the U.S. Navy, said to have made a destroyer escort invisible or teleported it in 1943; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Philadelphia Experiment is a story that in October 1943 the U.S. Navy made the destroyer escort USS Eldridge invisible, or teleported it, in a secret test at Philadelphia. The Office of Naval Research says it 'has never conducted any investigations on invisibility, either in 1943 or at any other time' [s1]. The story began with letters sent in 1955-56 to the UFO writer Morris Jessup [s1].",
+      "who_was_affected": "No one is documented as harmed by the alleged experiment.",
+      "what_the_records_show": "The ONR information sheet and the Eldridge's official ship history are the primary records [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Philadelphia Experiment is a 1950s tale that the Navy made a warship invisible in 1943; the Navy says no such research ever happened, and the story traces to letters from one correspondent.",
+      "background": "USS Eldridge was launched at Newark, New Jersey, on 25 July 1943 and commissioned on 27 August 1943; from January 1944 she escorted convoys to the Mediterranean, and in 1951 she was transferred to Greece and renamed Lion [s2].",
+      "origins": "In 1955 Morris Jessup published 'The Case for the UFO'; he then received letters from a 'Carlos Miguel Allende,' and in 1956 an annotated copy of Jessup's book was mailed anonymously to the Office of Naval Research [s1]. The story later fed the Montauk Project legend, whose tellers claimed to have been aboard the Eldridge [s3].",
+      "documented_facts": [
+        {
+          "text": "ONR states it never researched invisibility in 1943 or at any other time.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The Navy did conduct degaussing experiments, which make a ship 'undetectable or invisible' to magnetic mines, and ONR names these as a likely source of the story.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Allende letters and the annotated copy of Jessup's book.",
+          "reliability": "Very low: unverified letters and anonymous notes from one correspondent, with no corroboration [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Later testimony by men claiming to have been aboard, such as Al Bielek.",
+          "reliability": "None: these claims arose decades later and are tied to the Montauk story; Skeptoid notes the real Eldridge had nothing to do with the legend [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The Navy's research office denies any invisibility research [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The Eldridge's official history records an ordinary career of convoy escort duty [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Degaussing, which made ships 'invisible' to magnetic mines, was likely misunderstood as optical invisibility [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Who 'Carlos Miguel Allende' really was is not settled in the records reviewed here [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Disproven. The Navy's research office directly denies the experiment, the ship's record shows ordinary service, and the story traces to unverified 1950s letters [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The Navy made the USS Eldridge invisible or teleported it in 1943.",
+        "believers_say": "A secret test at Philadelphia used force fields to make a ship vanish.",
+        "evidence": "ONR says it never researched invisibility, in 1943 or ever [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The Navy ran real experiments to make ships 'invisible.'",
+        "believers_say": "There must be something behind the story.",
+        "evidence": "Yes, in a narrow sense: degaussing made ships undetectable to magnetic mines [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1943-08-27",
+        "event": "USS Eldridge is commissioned.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1951-01-15",
+        "event": "Eldridge is transferred to Greece and renamed Lion.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1955",
+        "event": "Morris Jessup publishes 'The Case for the UFO' and receives the Allende letters.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1956",
+        "event": "An annotated copy of Jessup's book is mailed anonymously to ONR.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1992",
+        "event": "The Montauk Project book links itself to the Philadelphia Experiment.",
+        "source_id": "s3"
+      }
+    ],
+    "questions_to_consider": [
+      "How could a real but technical idea like degaussing turn into a story about invisibility?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Philadelphia Experiment (Office of Naval Research information sheet)",
+        "publisher": "Office of Naval Research, U.S. Navy (DoD FOIA reading room)",
+        "url": "https://www.esd.whs.mil/Portals/54/Documents/FOID/Reading%20Room/UFOsandUAPs/onr_ph1.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Eldridge (DE-173)",
+        "publisher": "Dictionary of American Naval Fighting Ships, Naval History and Heritage Command",
+        "url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/e/eldridge.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Dunning, B., \"The Montauk Project\" (Skeptoid #757, Dec. 8, 2020)",
+        "publisher": "Skeptoid",
+        "url": "https://skeptoid.com/episodes/757",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "montauk-project",
+      "uap-disclosure"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "montauk-project",
+    "title": "The Montauk Project: time-travel tales about a real radar base",
+    "status": "published",
+    "location": {
+      "name": "Camp Hero State Park, Montauk, New York",
+      "country": "United States",
+      "lat": 41.064,
+      "lng": -71.8711,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1992",
+      "end": "",
+      "display": "Story from 1992; base 1941-1980"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the U.S. government and military, said to have run time-travel and mind-control experiments at Camp Hero; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Montauk Project is a story, first told in a 1992 book by Preston Nichols with Peter Moon, that a secret program at Camp Hero on Long Island carried out time travel, mind control and contact with aliens [s2]. Camp Hero was a real military site: it opened in 1941, became an Air Force radar and air-defense station in 1957 and closed in 1980 [s1]. It is now a state park open to the public [s2].",
+      "who_was_affected": "No victims of the alleged experiments have been identified in any record.",
+      "what_the_records_show": "State military records describe the base's real history [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Montauk Project is a 1992 book's tale of time travel and mind control at Camp Hero, a real Cold War radar station that is now a public state park; no evidence supports the tale.",
+      "background": "The site began as Camp Hero in 1941, was transferred to the Air Force in 1957 as a radar and air-defense station, closed in 1980 and was placed in caretaker status; in 1984 most of the property was auctioned off except parcels kept for a state park [s1]. Its radar watched for Soviet bombers, and the site reopened as Camp Hero State Park in 2002 [s2].",
+      "origins": "'The Montauk Project: Experiments in Time' (1992) by Preston Nichols, with Peter Moon, described time travel, interdimensional portals and giant alien monsters run from an underground base [s2]. Nichols built its backstory on the Philadelphia Experiment legend, and Al Bielek and Duncan Cameron claimed to have been aboard the USS Eldridge [s2].",
+      "documented_facts": [
+        {
+          "text": "Camp Hero was a real military installation from 1941 to 1980.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "'Project Rainbow,' a name used in the story, refers to real Air Force tests declassified in 1957 to reduce the U-2 spy plane's radar signature.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Personal accounts by Nichols, Bielek and Cameron.",
+          "reliability": "None corroborated by records; they are the only source of the story [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "The base's abandoned buildings and large radar tower.",
+          "reliability": "Real, and explained by the station's documented Cold War air-defense role [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Long Island's glacial soil and sea-level water table make a vast secret underground base implausible, Skeptoid notes [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The site has been a public state park since 2002 [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A mysterious-looking closed base and the older Philadelphia Experiment legend gave the authors raw material for a story [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Sources differ on whether the station closed in 1980 or 1981 [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "assessment": "Unproven. The base's real history is on record [s1]. The time-travel and mind-control story rests only on personal accounts with no records or physical evidence, and the site is now open to the public [s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Camp Hero was a secret military base.",
+        "believers_say": "It was hidden from the public.",
+        "evidence": "It was a military site from 1941 to 1980, including a radar station; its existence was not secret [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Time-travel and mind-control experiments were run at Montauk.",
+        "believers_say": "Survivors remember the experiments.",
+        "evidence": "The only sources are the book's authors and claimants; no records or physical evidence exist [s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1941",
+        "event": "Camp Hero is established.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1957",
+        "event": "The site becomes an Air Force radar and air-defense station.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1980",
+        "event": "The station closes and is placed in caretaker status.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1984",
+        "event": "Most of the property is auctioned, except state-park parcels.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1992",
+        "event": "'The Montauk Project: Experiments in Time' is published.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2002",
+        "event": "Camp Hero State Park opens.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Why do abandoned military sites attract legends?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Camp Hero / Montauk Air Force Station (Forts of New York)",
+        "publisher": "New York State Division of Military and Naval Affairs, Military History Museum",
+        "url": "https://museum.dmna.ny.gov/forts/montauk",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Dunning, B., \"The Montauk Project\" (Skeptoid #757, Dec. 8, 2020)",
+        "publisher": "Skeptoid",
+        "url": "https://skeptoid.com/episodes/757",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "philadelphia-experiment",
+      "mkultra"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "flat-earth",
+    "title": "Flat Earth: a 19th-century revival and its YouTube comeback",
+    "status": "published",
+    "location": {
+      "name": "Old Bedford River, Cambridgeshire, England (site of the Bedford Level experiment)",
+      "country": "United Kingdom",
+      "lat": 52.52,
+      "lng": 0.25,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1865",
+      "end": "",
+      "display": "1865 to today (online revival from 2014)"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: space agencies, scientists and governments, said to hide that the Earth is flat; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Flat Earth belief holds that the Earth is a flat disc, usually ringed by an ice wall, and that governments and scientists hide this. Its modern form traces to Samuel Rowbotham, who wrote as 'Parallax' and published 'Zetetic Astronomy' in 1865 [s2]. The idea revived online after the first flat-Earth YouTube videos appeared in 2014 [s3]. Measurements and images of the planet show it is round, slightly wider at the equator [s1].",
+      "who_was_affected": "No direct victims; researchers link the belief to low trust in institutions and science denial [s3].",
+      "what_the_records_show": "Geodesy, the science of measuring Earth's size and shape, is carried out by agencies such as NOAA's National Geodetic Survey [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Flat Earth is the belief that the planet is a disc and that its roundness is a cover-up; it began as a Victorian lecture campaign, revived on YouTube, and is contradicted by every measurement of the Earth.",
+      "background": "Samuel Birley Rowbotham, born in 1816, published 'Zetetic Astronomy' in London in 1865 under the name 'Parallax,' and toured Britain debating local figures [s2]. His key evidence was the Bedford Level experiment: a boat with a flag three feet above the water sailed six miles along the Old Bedford canal and, he said, stayed visible throughout [s2].",
+      "origins": "Rowbotham's 'zetetic' method claimed to trust only direct observation [s2]. The modern movement grew on YouTube, where the first flat-Earth videos were posted in 2014; Texas Tech researchers found believers are persuaded more by 'scientific-sounding arguments in videos' than by religious ones, and share low trust in authority [s3].",
+      "documented_facts": [
+        {
+          "text": "The Earth looks round from space and is close to an ellipsoid that bulges at the equator because of its rotation.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The Antarctic Treaty guarantees inspection of any area of Antarctica, and more than 118,000 tourists visited in 2024-25 [s4][s5].",
+          "sources_for": [
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Bedford Level experiment (a distant boat stayed visible).",
+          "reliability": "Low: a single observer's report, with the eye about eight inches above the water [s2]. One uncontrolled sighting cannot outweigh direct measurement of the planet's shape [s1].",
+          "sources_for": [
+            "s2",
+            "s1"
+          ]
+        },
+        {
+          "evidence": "'The horizon looks flat.'",
+          "reliability": "Eyesight from the ground is not a measurement; geodesy measures the Earth's size and shape directly [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Claims that an ice wall surrounds a flat Earth and that the Antarctic Treaty keeps people from seeing it.",
+          "reliability": "Contradicted: the treaty opens all of Antarctica to inspection and the continent receives over 100,000 visitors a year [s4][s5].",
+          "sources_for": [
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Satellite images and geodetic measurement of the planet's shape and gravity field [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Antarctica is visited, inspected and crossed; no 'ice wall' boundary is hidden [s4][s5].",
+          "sources_for": [
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Distrust of institutions, together with persuasive videos promoted by recommendation algorithms, explains much of the modern revival [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "How many people truly hold the belief, rather than enjoying it as a contrarian community, is not measured in the sources reviewed here [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "assessment": "Disproven. The Earth's shape is measured directly and continuously by geodesy and imaged from space [s1]. The specific Antarctic 'ice wall' and treaty claims are contradicted by the treaty text and by tourism records [s4][s5].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The Earth is flat.",
+        "believers_say": "Water always finds its level, and the horizon looks flat.",
+        "evidence": "Geodetic measurement and satellite images show a round Earth that bulges slightly at the equator [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "An ice wall around the edge is guarded and the Antarctic Treaty forbids exploring it.",
+        "believers_say": "No one is allowed to go past the ice wall.",
+        "evidence": "The treaty opens all areas to inspection, and over 118,000 people visited Antarctica in 2024-25 [s4][s5].",
+        "label": "disproven",
+        "sources_for": [
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "claim": "YouTube helped spread modern Flat Earth belief.",
+        "believers_say": "Videos reveal what schools will not teach.",
+        "evidence": "Texas Tech researchers say the first videos appeared in 2014 and algorithms made the arguments easier to spread [s3].",
+        "label": "well-documented",
+        "sources_for": [
+          "s3"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1865",
+        "event": "Rowbotham publishes 'Zetetic Astronomy' as 'Parallax.'",
+        "source_id": "s2"
+      },
+      {
+        "date": "1959-12-01",
+        "event": "The Antarctic Treaty opens the continent to inspection by any party.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2014",
+        "event": "The first flat-Earth YouTube videos are posted.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2019-06-05",
+        "event": "Texas Tech researchers publish findings on flat-Earth persuasion.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2024-2025",
+        "event": "IAATO counts 118,491 visitors to Antarctica.",
+        "source_id": "s5"
+      }
+    ],
+    "questions_to_consider": [
+      "What could you measure yourself to test the shape of the Earth?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Is the Earth round?",
+        "publisher": "NOAA National Ocean Service",
+        "url": "https://oceanservice.noaa.gov/facts/earth-round.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"'Earth Not a Globe': Parallax's Zetetic Astronomy (1865)\"",
+        "publisher": "The Public Domain Review",
+        "url": "https://publicdomainreview.org/collection/zetetic-astronomy/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Krafsur, A., \"Olshansky, Landrum research science denial\" (June 5, 2019)",
+        "publisher": "Texas Tech University College of Media & Communication",
+        "url": "https://www.depts.ttu.edu/comc/about/news/posts/2019/06/olshansky-landrum-research-science-denial.php",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "The Antarctic Treaty (1959), full text",
+        "publisher": "NOAA Global Monitoring Laboratory",
+        "url": "https://gml.noaa.gov/obop/spo/treaty.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "\"Another Antarctica season of over 100,000 visitors, according to IAATO\" (May 3, 2026)",
+        "publisher": "MercoPress",
+        "url": "https://en.mercopress.com/2026/05/03/another-antarctica-season-of-over-100.000-visitors-according-to-iaato",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "antarctica-claims",
+      "hollow-earth",
+      "moon-landing-hoax"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "hollow-earth",
+    "title": "Hollow Earth: from Halley's scientific guess to polar-opening myths",
+    "status": "published",
+    "location": {
+      "name": "North Pole (site of the alleged 'Symmes hole')",
+      "country": "Arctic Ocean",
+      "lat": 89.9,
+      "lng": 0.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1692",
+      "end": "",
+      "display": "1690s to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: governments and scientists, said to hide openings at the poles and an inner world; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Hollow Earth idea holds that the planet is hollow, with an inner world reached through openings at the poles. It began as a serious scientific proposal by the astronomer Edmond Halley, who suggested concentric inner shells to explain shifting compass readings [s2][s3]. In 1818 John Cleves Symmes Jr. claimed there were polar openings and asked to lead an expedition [s2][s3]. Seismology has since mapped the Earth's interior as solid and liquid layers, with no void [s1].",
+      "who_was_affected": "No victims; the theory has been attached to claims about escaped Nazis and alien bases [s2].",
+      "what_the_records_show": "Seismic records of how earthquake waves pass through the planet are the main evidence on its interior [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Hollow Earth is the idea that the planet is hollow with polar openings; it began as a 17th-century scientific guess and was disproven by seismology.",
+      "background": "Halley proposed an outer shell with two inner concentric shells and an inner core, possibly inhabited, to explain anomalous compass readings [s3]. Sources differ on the date: Discover gives 1686, while the Strange Maps account cites a 1692 paper [s2][s3]. Symmes's 1818 'Circular No. 1' pledged his life to the truth of polar openings, later called 'Symmes holes' [s2].",
+      "origins": "In 1962 a book titled 'The Hollow Earth' linked the idea to flying saucers, and later versions populated the interior with Vikings, dinosaurs, escaped Nazi scientists or the Lost Tribes of Israel [s2]. A 1947 remark by Admiral Byrd about 'the Great Unknown' beyond the pole is often cited, though Byrd never mentioned an opening [s2].",
+      "documented_facts": [
+        {
+          "text": "Newton calculated that Earth's average density is about twice that of surface rocks, so the interior must be much denser, not empty.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The outer core is liquid because it does not transmit seismic S waves, and the inner core is solid, based on how P and S waves pass through it.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Halley's hypothesis.",
+          "reliability": "A reasonable guess for its time to explain magnetism, later replaced by better data [s2][s3].",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "evidence": "Byrd's 1947 'Great Unknown' remark.",
+          "reliability": "Misused: Byrd never mentioned an opening [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "Claimed photos of polar 'holes.'",
+          "reliability": "The sources reviewed here do not document any such opening; the poles are visited and studied.",
+          "sources_for": []
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Seismic waves reveal crust, mantle, a liquid outer core and a solid inner core [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The planet's high average density rules out a large hollow interior [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Geologist Duane Griffin: 'There is no empirical evidence for an intraplanetary void' [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Halley's guess answered a real puzzle of his time, anomalous compass readings, before the data that later ruled it out existed [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "What is the fine structure of the inner core? Seismologists are still studying it; this is a question about a solid and liquid interior, not about a hollow one."
+      ],
+      "assessment": "Disproven. Seismology and Earth's measured density show a layered, dense interior with no hollow space or polar openings [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The Earth is hollow with an inner world.",
+        "believers_say": "An advanced civilization lives inside.",
+        "evidence": "Seismic waves and density measurements show a solid and liquid interior with no void [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "There are openings at the poles.",
+        "believers_say": "Symmes holes lead inside.",
+        "evidence": "No opening has been found, and Byrd, often cited, never described one [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "A famous scientist once proposed a hollow Earth.",
+        "believers_say": "Even Halley believed it.",
+        "evidence": "True: Halley proposed inner shells to explain compass readings [s3].",
+        "label": "established",
+        "sources_for": [
+          "s3"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1692",
+        "event": "Halley's hollow-Earth paper (Discover dates the idea to 1686).",
+        "source_id": "s3"
+      },
+      {
+        "date": "1818",
+        "event": "Symmes issues 'Circular No. 1' claiming polar openings.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1947",
+        "event": "Byrd's 'Great Unknown' remark, later misread.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1962",
+        "event": "'The Hollow Earth' links the idea to flying saucers.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2023-08-17",
+        "event": "Discover reviews three centuries of the theory.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Halley was wrong but not foolish. What separates a scientific guess from a conspiracy theory?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Interior of the Earth",
+        "publisher": "U.S. Geological Survey",
+        "url": "https://pubs.usgs.gov/gip/interior/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Cottier, C., \"Hollow Earth: A Journey Through 3 Centuries of Conspiracy Theory\" (Aug. 17, 2023)",
+        "publisher": "Discover Magazine",
+        "url": "https://www.discovermagazine.com/hollow-earth-a-journey-through-3-centuries-of-conspiracy-theory-45291",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Jacobs, F., \"Hollow Earth, with Holes at the Poles\" (Strange Maps, 2007)",
+        "publisher": "UC Santa Barbara Department of Geography (reposted)",
+        "url": "https://legacy.geog.ucsb.edu/hollow-earth-with-holes-at-the-poles/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "flat-earth",
+      "antarctica-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "haarp-weather-claims",
+    "title": "HAARP: an ionosphere research station and the weather-control claims",
+    "status": "published",
+    "location": {
+      "name": "HAARP research station, Gakona, Alaska",
+      "country": "United States",
+      "lat": 62.39,
+      "lng": -145.15,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1990",
+      "end": "",
+      "display": "1990s to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the U.S. military and HAARP, said to control weather, cause disasters or manipulate minds; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "HAARP is a high-power radio transmitter in Gakona, Alaska, built to study the ionosphere, the electrically charged upper atmosphere that starts about 60 to 80 km up [s1]. The U.S. Air Force and Navy ran it from 1990 to 2014, and the University of Alaska Fairbanks has operated it since 2015 [s1]. Conspiracy theories claim it controls the weather and minds; its operators explain why it cannot [s1][s2].",
+      "who_was_affected": "No victims; the theory has been used to blame HAARP for natural disasters.",
+      "what_the_records_show": "The station's specifications and research are public [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "HAARP is a university-run radio research station that heats small patches of the upper atmosphere for seconds to minutes; claims that it controls weather or minds are physically impossible by its own specifications.",
+      "background": "HAARP's main array delivers about 3.6 megawatts at selectable frequencies from 2.7 to 10 MHz [s1]. Equipment passed to the University of Alaska Fairbanks in August 2015 and the land in February 2025 [s1]. The university periodically holds open houses [s1].",
+      "origins": "HAARP's military funding, remote location and unfamiliar purpose made it a target of claims that it controls the weather or manipulates brains [s2].",
+      "documented_facts": [
+        {
+          "text": "HAARP's effects occur in the ionosphere and are no longer detectable from less than a second to 10 minutes after transmission stops.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Its radio waves are about 100 times weaker than those from mobile phones in the region physicists study, more than 60 miles up.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Its military origin and powerful transmitter.",
+          "reliability": "Real [s1], but power aimed at the ionosphere does not reach the lower atmosphere where weather forms [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Coincidences between HAARP operation and storms or earthquakes.",
+          "reliability": "Timing coincidences are not evidence of cause; no mechanism or record links the station to any disaster.",
+          "sources_for": []
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "'There is no way to control the weather': HAARP's frequencies are not absorbed in the troposphere or stratosphere, where weather occurs [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "On mind control, the operators answer 'No'; neuroscience is not part of HAARP research [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Most real information about HAARP sits in academic literature that web searches rarely surface, leaving room for speculation [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "How the ionosphere responds to heating is still an active research question, which is why the station operates [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Disproven. HAARP's published power, frequencies and the short life of its effects make weather control and mind control impossible [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "HAARP is a powerful military-funded transmitter.",
+        "believers_say": "It is a secret weapon.",
+        "evidence": "It is real and was run by the Air Force and Navy until 2014; it is now a university facility with open houses [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "HAARP controls the weather or causes disasters.",
+        "believers_say": "Storms and quakes follow HAARP tests.",
+        "evidence": "Its signals are not absorbed where weather forms, and its effects fade within minutes [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "HAARP manipulates human minds.",
+        "believers_say": "Radio waves can control behaviour.",
+        "evidence": "The operators say no; its signals in the upper atmosphere are about 100 times weaker than a phone's [s1][s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1990",
+        "event": "The Air Force and Navy begin managing the HAARP program.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2015-08",
+        "event": "Equipment is transferred to the University of Alaska Fairbanks.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2017-05-24",
+        "event": "UAF publishes an explainer on HAARP conspiracy claims.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2025-02-18",
+        "event": "The land is transferred to the university.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "What would you need to show to prove that a machine caused a storm?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "HAARP Frequently Asked Questions",
+        "publisher": "HAARP, University of Alaska Fairbanks Geophysical Institute",
+        "url": "https://haarp.gi.alaska.edu/faq",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Fournier, E., \"HAARP research attracts conspiracies, misunderstandings\" (May 24, 2017)",
+        "publisher": "University of Alaska Fairbanks",
+        "url": "https://uaf.edu/news/archives/news-archives-2010-2021/haarp-research-attracts-conspiracies-misunderstandings.php",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "chemtrails",
+      "cern-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "cern-claims",
+    "title": "CERN and the Large Hadron Collider: the doomsday claims",
+    "status": "published",
+    "location": {
+      "name": "CERN, Meyrin, near Geneva, Switzerland",
+      "country": "Switzerland",
+      "lat": 46.2338,
+      "lng": 6.0532,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2008",
+      "end": "",
+      "display": "2008 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: CERN scientists, said to risk destroying the Earth; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "CERN's Large Hadron Collider (LHC), near Geneva, smashes particles together at high energy. Before and after it started, claims spread that it could create black holes, strange matter or a vacuum bubble that would destroy the Earth. CERN's safety assessment, reviewed by outside scientists, concluded the collisions present no danger [s1].",
+      "who_was_affected": "No one has been harmed by the collider's experiments; the fear claims caused public alarm.",
+      "what_the_records_show": "CERN's safety assessment group and its Scientific Policy Committee reviewed the risks [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Claims that CERN's collider could destroy the Earth were examined by CERN's safety group and outside scientists, who found no danger because nature already runs far more powerful collisions.",
+      "background": "The LHC Safety Assessment Group updated a 2003 safety review, reaffirmed and extended its conclusions, and CERN's Scientific Policy Committee, made up of external scientists, reviewed and endorsed the report [s1].",
+      "origins": "Fears centered on microscopic black holes, 'strangelets,' vacuum bubbles and magnetic monopoles, which some speculative theories suggested [s1].",
+      "documented_facts": [
+        {
+          "text": "Cosmic rays reach energies beyond the LHC's; nature has produced about a million LHC-equivalent collisions on Earth, and the planet still exists.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Speculative theories that predict microscopic black holes also predict they would decay immediately.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Speculative physics papers about black holes or strangelets.",
+          "reliability": "The scenarios were real topics of discussion, but CERN's assessment shows that the conditions already occur in nature without harm [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "If the LHC could make a dangerous vacuum bubble, cosmic rays would already have done so; none is seen anywhere in the visible universe [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Neutron stars and white dwarfs that would trap such objects still exist [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Unfamiliar physics and dramatic terms like 'black hole' make speculative risks sound real [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "What new physics the LHC will find remains open; that is the purpose of the experiments [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Disproven. The safety case rests on observed nature: far more energetic cosmic-ray collisions have happened for billions of years without harm [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The LHC could create a black hole that swallows the Earth.",
+        "believers_say": "Scientists are gambling with the planet.",
+        "evidence": "Under established gravity it cannot make them, speculative versions would decay at once, and cosmic rays already do the same collisions [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The LHC could create strangelets or a vacuum bubble.",
+        "believers_say": "Exotic matter could convert the planet.",
+        "evidence": "Strangelets would decay in a billionth of a second, and cosmic rays would already have caused any vacuum bubble [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2003",
+        "event": "First LHC safety review.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2008",
+        "event": "The updated safety assessment is endorsed by CERN's Scientific Policy Committee.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2011",
+        "event": "An addendum to the safety assessment.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why does it matter that nature already performs the same experiment?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The safety of the LHC",
+        "publisher": "CERN",
+        "url": "https://public-archive.web.cern.ch/en/LHC/Safety-en.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "haarp-weather-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "denver-airport-claims",
+    "title": "Denver International Airport: murals, tunnels and a cursed horse",
+    "status": "review",
+    "location": {
+      "name": "Denver International Airport, Colorado",
+      "country": "United States",
+      "lat": 39.8561,
+      "lng": -104.6737,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1995",
+      "end": "",
+      "display": "1995 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: airport and government officials, said to hide bunkers or a New World Order base; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Denver International Airport (DIA) opened in February 1995, 16 months late and $2 billion over budget [s1]. A failed automated baggage system left empty tunnels, and a dedication marker naming the 'New World Airport Commission,' unusual murals and a giant blue horse statue fed claims that the airport hides bunkers or a New World Order headquarters [s1].",
+      "who_was_affected": "Sculptor Luis Jiménez was killed in 2006 when a section of his Blue Mustang statue fell on him [s1].",
+      "what_the_records_show": "The airport's construction problems are documented; its officials have answered the claims publicly [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Denver's airport is the subject of claims that it hides bunkers or a secret-society base, built on its real cost overruns, empty baggage tunnels and strange art.",
+      "background": "DIA opened in February 1995 after long delays; its automated baggage system 'failed from the first try and was never fixed,' leaving tunnels under the airport [s1].",
+      "origins": "A time-capsule marker crediting the 'New World Airport Commission,' Leo Tanguma's murals 'Children of the World Dream of Peace' and 'In Peace and Harmony with Nature,' including a gas-masked soldier, and the 32-foot Blue Mustang ('Blucifer'), installed in 2008, became the core 'evidence' [s1].",
+      "documented_facts": [
+        {
+          "text": "The airport says the New World Airport Commission was a planning group of local business and political leaders with 'absolutely no association with the New World Order.'",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "A passenger train runs through working tunnels beneath the airport.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The 'New World Airport Commission' marker.",
+          "reliability": "The group was a local planning body, the airport says [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "The murals' dark imagery.",
+          "reliability": "Real art with unsettling scenes; it shows the artist's subject matter, not a hidden plan [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Tunnels under the airport.",
+          "reliability": "Real, from the failed baggage system and the train; officials note it would be hard to hide covert activity with so many workers underground [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Airport officials say the many workers underground make covert activity hard to hide [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Cost overruns, a failed baggage system and striking public art gave a remote new airport a strange reputation [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Whether the full cost of the failed baggage system and its tunnels was ever accounted for publicly is not covered in the sources reviewed here."
+      ],
+      "assessment": "Unproven. The overruns, tunnels, art and marker are documented, and each has a public explanation [s1]. No evidence supports bunkers or a secret-society base.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The airport was far over budget and has empty tunnels.",
+        "believers_say": "Money and space went to something secret.",
+        "evidence": "True: it opened 16 months late and $2 billion over budget, and the failed baggage system left tunnels [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The airport hides bunkers or a New World Order base.",
+        "believers_say": "The marker and murals give it away.",
+        "evidence": "The commission was a local planning body, and officials say covert activity would be hard to hide [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1995-02",
+        "event": "DIA opens 16 months late.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2006",
+        "event": "Sculptor Luis Jiménez is killed by part of the Blue Mustang.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2008",
+        "event": "The Blue Mustang is installed.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "When a project goes badly over budget, what explanations are more likely than a secret plan?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Mood, A., \"How Denver Airport Became the International Hub of Conspiracy Theories\" (Oct. 19, 2015)",
+        "publisher": "Atlas Obscura",
+        "url": "https://www.atlasobscura.com/articles/4171",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "new-world-order",
+      "illuminati"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
   }
 ]
