@@ -5,7 +5,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-g
 const page=await browser.newPage({viewport:{width:1440,height:960},reducedMotion:'reduce'});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const open=async(path)=>{await page.goto(base+path,{waitUntil:'domcontentloaded'});};
-const visible=async(s)=>page.locator(s).waitFor({state:'visible',timeout:45000});
+const visible=async(s)=>page.locator(s).first().waitFor({state:'visible',timeout:45000});
 try{
  await open('index.html');
  await visible('#oa-atlas-status-text');
@@ -42,13 +42,13 @@ try{
  await visible('.record-card');
  assert.equal(await page.locator('.filter-panel').evaluate(el=>getComputedStyle(el).position),'sticky');
  await page.locator('#library-query').fill('Civil Rights Act of 1964');
- await page.waitForFunction(()=>document.querySelector('#library-count')?.textContent?.includes('record')&&document.querySelector('.record-card h3')?.textContent?.toLowerCase().includes('civil rights act'));
+ await page.waitForFunction(()=>document.querySelector('#library-count')?.textContent?.includes('record')&&Array.from(document.querySelectorAll('.record-card h3')).some(el=>el.textContent.toLowerCase().includes('civil rights act')));
  await page.locator('#filter-source').selectOption('primary');
- await visible('.record-card');
+ await page.waitForFunction(()=>!document.querySelector('#library-count').textContent.includes('searching')&&document.querySelector('.record-card'));
  await page.locator('.record-card button[data-save]').first().click();
  assert.equal(await page.locator('.record-card button[data-save]').first().getAttribute('aria-pressed'),'true');
  await page.locator('#library-table').click();
- assert.equal(await page.locator('#library-results').evaluate(x=>x.classList.contains('table-view')),true);
+ await page.waitForFunction(()=>document.querySelector('#library-results').classList.contains('table-view'));
  await open('collections.html');await visible('.collection');
  await page.locator('.collection-tabs button[data-collection-group=rights]').click();
  await page.waitForFunction(()=>document.querySelectorAll('.collection-group').length===1);

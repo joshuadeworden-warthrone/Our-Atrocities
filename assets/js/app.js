@@ -247,7 +247,7 @@
     if(!state.q)return null;
     if(filterSearchCache.q===state.q)return filterSearchCache.ids;
     var q=state.q;filterSearchCache={q:q,ids:null};
-    if(window.Theia&&window.Theia.searchScoped)window.Theia.searchScoped(q,events.map(function(e){return e.id;})).then(function(ids){if(filterSearchCache.q!==q||state.q!==q)return;filterSearchCache.ids=new Set(ids);update();renderSuggest();}).catch(function(){});
+    if(window.Theia&&window.Theia.searchScoped)window.Theia.searchScoped(q,events.map(function(e){return e.id;})).then(function(ids){if(filterSearchCache.q!==q)return;filterSearchCache.ids=new Set(ids);if(state.q===q){update();renderSuggest();}}).catch(function(){});
     return null;
   }
   function matches(e) {
@@ -615,7 +615,7 @@
     el.classList.toggle('active', state.event === e.id);
     return el;
   }
-  var iconCache = {}, hoverObj = null, stableClusters = new Map(), stableGeoLabels = new Map();
+  var iconCache = {}, hoverObj = null, stableClusters = new Map(), stableGeoLabels = new Map(), visibleAtlasMarkers = [];
   function glyph(e) { if(window.OAAtlas)return window.OAAtlas.markerGlyph(e);var g = window.OAIcons ? window.OAIcons.glyphs : {}; return isTheory(e) ? (g.theory || '?') : (g[e.type.primary] || '◆'); }
   function iconKey(e) { return e.id + '|' + markerColor(e); }
   function iconObject(e) {
@@ -650,12 +650,15 @@
   function updateAtlasLabels() {
     if(!globe||!atlasLabels.length)return;
     var p=globe.pointOfView(),alt=p.altitude,lim=alt>1.4?24:alt>.65?48:85,rad=Math.PI/180,chosen=[];
+    var canProject=typeof globe.getScreenCoords==='function',markerScreens=canProject?visibleAtlasMarkers.map(function(e){return globe.getScreenCoords(plat(e),plng(e),.01);}):[];
+
     if(labelsVisible)atlasLabels.forEach(function(l){
       if(chosen.length>=lim||l.kind!=='country'&&alt>=.58)return;
       var dot=Math.sin(p.lat*rad)*Math.sin(l.lat*rad)+Math.cos(p.lat*rad)*Math.cos(l.lat*rad)*Math.cos((l.lng-p.lng)*rad);
       if(dot<1/(1+alt)-.07)return;
-      var point=typeof globe.getScreenCoords==='function'?globe.getScreenCoords(l.lat,l.lng,.01):null;
+      var point=canProject?globe.getScreenCoords(l.lat,l.lng,.01):null;
       if(point&&(!Number.isFinite(point.x)||!Number.isFinite(point.y)||point.x<24||point.x>innerWidth-24||point.y<135||point.y>innerHeight-130))return;
+      if(point&&markerScreens.some(function(m){return m&&Math.abs(m.x-point.x)<l.name.length*3.4+14&&Math.abs(m.y-point.y)<19;}))return;
       if(point&&chosen.some(function(a){return a.point&&Math.abs(a.point.x-point.x)<(l.name.length+a.name.length)*3.1+18&&Math.abs(a.point.y-point.y)<23;}))return;
       chosen.push({id:'geo:'+l.kind+':'+l.name,geoLabel:true,name:l.name,kind:l.kind,location:{lat:l.lat,lng:l.lng},point:point});
     });
@@ -663,12 +666,12 @@
     scheduleCrowding();
   }
   function setNodes(list) {
-    markerList = list.slice(); renderClustered(true);
+    markerList = list.slice(); renderClustered(true);updateAtlasLabels();
   }
   function renderClustered(force) {
     if(!globe)return;
     var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event) : {singles:markerList,clusters:[]};
-    var nextClusters=new Map();data.clusters=data.clusters.map(function(g){var old=stableClusters.get(g.id)||g;nextClusters.set(g.id,old);return old;});stableClusters=nextClusters;
+    var nextClusters=new Map();data.clusters=data.clusters.map(function(g){var old=stableClusters.get(g.id)||g;nextClusters.set(g.id,old);return old;});stableClusters=nextClusters;visibleAtlasMarkers=data.clusters.concat(data.singles);
     var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',')+';'+atlasLabelRecords.map(function(e){return e.id;}).join(',')+';'+use3DIcons;
     if(!force && key===lastClusterSignature)return;lastClusterSignature=key;
     if(window.OAIcons && use3DIcons) {
