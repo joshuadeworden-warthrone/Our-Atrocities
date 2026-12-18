@@ -1,0 +1,251 @@
+{
+  "_note": "General history shown when a reader clicks a country on the globe, and on history/<country>.html. Each turning point cites a source in that country's 'sources'. Names must match the country names used in events.json.",
+  "countries": {
+    "France": {
+      "summary": "Turning points in French history that shaped the modern world.",
+      "turning_points": [
+        {
+          "year": "1789 to 1799",
+          "title": "The French Revolution",
+          "text": "The storming of the Bastille on July 14, 1789 began a decade of upheaval; on August 26, 1789 the National Assembly approved the Declaration of the Rights of Man and of the Citizen, ideas rooted in the Enlightenment. Napoleon Bonaparte took power in the coup of 18 Brumaire on November 9, 1799.",
+          "source": "s1"
+        },
+        {
+          "year": "1793 to 1794",
+          "title": "The Reign of Terror",
+          "text": "The Revolution's radical phase, in which 16,594 people were formally executed.",
+          "source": "s2",
+          "event": "reign-of-terror"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "French Revolution",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/French_Revolution/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s2",
+          "tier": 3,
+          "title": "Reign of Terror",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/Reign_of_Terror",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        }
+      ]
+    },
+    "United States": {
+      "summary": "Turning points in the founding of the United States.",
+      "turning_points": [
+        {
+          "year": "1775 to 1783",
+          "title": "The American Revolution",
+          "text": "Fighting began at Lexington and Concord on April 19, 1775. Congress adopted the Declaration of Independence on July 4, 1776, and the Treaty of Paris of September 1783 recognized U.S. independence. The Revolution was rooted in the ideas of the Enlightenment.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "American Revolution",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/American_Revolution/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        }
+      ]
+    },
+    "Haiti": {
+      "summary": "Turning points in Haitian history.",
+      "turning_points": [
+        {
+          "year": "1791 to 1804",
+          "title": "The Haitian Revolution",
+          "text": "Beginning with an uprising of enslaved people in 1791, the revolution was the first successful slave uprising and won independence in 1804, creating the first African-led nation in the Americas.",
+          "source": "s1"
+        },
+        {
+          "year": "1804",
+          "title": "The massacre of the French",
+          "text": "Months after independence, Dessalines ordered the killing of remaining French residents.",
+          "source": "s1",
+          "event": "haiti-massacre-1804"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Remember Haiti: Revolution",
+          "publisher": "John Carter Brown Library, Brown University",
+          "url": "https://www.brown.edu/Facilities/John_Carter_Brown_Library/exhibitions/remember_haiti/revolution.php",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        }
+      ]
+    },
+    "Germany": {
+      "summary": "Turning points in the history of the German lands.",
+      "turning_points": [
+        {
+          "year": "1517",
+          "title": "The Protestant Reformation",
+          "text": "Martin Luther's Ninety-five Theses, dated October 31, 1517, opened a great rift in Western Christianity. At the Diet of Worms in April 1521 he refused to recant. Western Europe split into a largely Catholic south and a Protestant north.",
+          "source": "s1"
+        },
+        {
+          "year": "1618 to 1648",
+          "title": "The Thirty Years' War and the Peace of Westphalia",
+          "text": "On October 24, 1648, the treaties of Osnabrück and Münster formally ended the Thirty Years' War. Some scholars see them as the start of a sovereignty-based international system, though that view has critics.",
+          "source": "s2",
+          "event": "thirty-years-war"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "How Martin Luther Started a Religious Revolution",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/history/history-magazine/article/history-martin-luther-religious-revolution",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "The Peace of Westphalia (Jenny Gesley, 2017)",
+          "publisher": "Library of Congress, In Custodia Legis",
+          "url": "https://blogs.loc.gov/law/2017/10/the-peace-of-westphalia/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        }
+      ]
+    },
+    "Japan": {
+      "summary": "Turning points in Japanese history.",
+      "turning_points": [
+        {
+          "year": "1603 to 1868",
+          "title": "The Tokugawa (Edo) period",
+          "text": "After his victory at Sekigahara in 1600, Tokugawa Ieyasu was named shogun in 1603. His dynasty ruled during the most stable and peaceful period in Japan's premodern history, with a near-complete withdrawal from foreign trade and relations and the suppression of Christianity, until Commodore Perry's arrival in 1854.",
+          "source": "s1"
+        },
+        {
+          "year": "1592 to 1598",
+          "title": "The invasions of Korea",
+          "text": "Before the Tokugawa era, Toyotomi Hideyoshi invaded Korea twice.",
+          "source": "s1",
+          "event": "imjin-war"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Tokugawa Period (1603-1868)",
+          "publisher": "JapanPitt, University of Pittsburgh",
+          "url": "https://japanpitt.pitt.edu/node/391",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        }
+      ]
+    },
+    "United Kingdom": {
+      "summary": "Turning points in British history.",
+      "turning_points": [
+        {
+          "year": "1687",
+          "title": "Newton's Principia and the Scientific Revolution",
+          "text": "The English scientist Isaac Newton published his laws of motion and universal gravitation in the Principia in 1687, a high point of the Scientific Revolution (about 1500 to 1700), alongside the founding of the Royal Society.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "Scientific Revolution",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/Scientific_Revolution/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        }
+      ]
+    },
+    "Italy": {
+      "summary": "Turning points in Italian history.",
+      "turning_points": [
+        {
+          "year": "1564 to 1642",
+          "title": "Galileo and the Scientific Revolution",
+          "text": "The Italian Galileo Galilei was one of the leading figures of the Scientific Revolution of about 1500 to 1700.",
+          "source": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "Scientific Revolution",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/Scientific_Revolution/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        }
+      ]
+    },
+    "Peru": {
+      "summary": "Turning points in Andean history.",
+      "turning_points": [
+        {
+          "year": "1532 to 1572",
+          "title": "The fall of the Inca Empire",
+          "text": "Spanish conquest, a civil war and smallpox brought down the largest empire in the Americas; by 1570 about half the Andean population had died.",
+          "source": "s1",
+          "event": "spanish-conquest-of-the-inca"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "Pizarro & the Fall of the Inca Empire",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/article/915/pizarro--the-fall-of-the-inca-empire/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        }
+      ]
+    },
+    "China": {
+      "summary": "Turning points in Chinese history.",
+      "turning_points": [
+        {
+          "year": "1644",
+          "title": "From the Ming to the Qing dynasty",
+          "text": "After rebels took Beijing in 1644 and the last Ming emperor killed himself, the Manchu Qing dynasty conquered China.",
+          "source": "s1",
+          "event": "qing-conquest-of-ming"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "Qing dynasty",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Qing-dynasty",
+          "checked": "",
+          "link_status": "not yet opened"
+        }
+      ]
+    }
+  }
+}

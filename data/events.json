@@ -35475,5 +35475,181 @@
       "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
       "Add Philippe Girard's work and a source on the French atrocities of 1802-1803 (drownings, dogs) for context; the genocide-label debate needs its own source."
     ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "war-in-the-vendee"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (from Joshua's early modern list, once sourced)"
+      }
+    ],
+    "id": "reign-of-terror",
+    "title": "Reign of Terror",
+    "location": {
+      "name": "Paris (and across France)",
+      "country": "France",
+      "lat": 48.8566,
+      "lng": 2.3522,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1793-09-05",
+      "end": "1794-07-28",
+      "display": "September 1793 to July 1794"
+    },
+    "responsible": [
+      {
+        "party": "French First Republic",
+        "unit": "Committee of Public Safety and the Revolutionary Tribunal"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 30000,
+        "high": 50000,
+        "note": "Total estimate including deaths in prison and summary killings; 16,594 were formally executed after a trial (World History Encyclopedia)"
+      },
+      "affected": {
+        "low": 300000,
+        "high": 500000,
+        "note": "People arrestable under the Law of Suspects"
+      },
+      "notes": "16,594 formal executions after trial; around 10,000 died in prison."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "During the radical phase of the French Revolution, the twelve-man Committee of Public Safety, set up on April 6, 1793, organized a campaign of terror against suspected enemies of the Revolution from September 1793. The Law of Suspects of September 17, 1793 allowed the arrest of between 300,000 and half a million citizens. The Terror ended when Maximilien Robespierre was arrested on 9 Thermidor (July 27, 1794) and guillotined the next day with 21 supporters. [s1]",
+      "who_was_affected": "People accused of opposing the Revolution: nobles, clergy, rival revolutionaries and many ordinary citizens.",
+      "what_the_records_show": "16,594 people were formally executed after a trial, and around 10,000 died in prison. Estimates of the total toll range from 30,000 to 50,000. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "16,594 formal executions are documented; totals of 30,000 to 50,000 include deaths in prison and summary killings.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Reign of Terror (Harrison W. Mark, 2022)",
+        "publisher": "World History Encyclopedia",
+        "url": "https://www.worldhistory.org/Reign_of_Terror",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Needs a Tier 2 source (e.g. Donald Greer's 1935 statistical study of the Terror)."
+    ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "colonization-of-the-americas",
+      "conquest-of-mexico"
+    ],
+    "last_checked": "2026-12-17",
+    "changelog": [
+      {
+        "date": "2026-12-17",
+        "change": "Created (from Joshua's early modern list, once sourced)"
+      }
+    ],
+    "id": "spanish-conquest-of-the-inca",
+    "title": "Spanish conquest of the Inca Empire",
+    "location": {
+      "name": "Cajamarca and Cuzco",
+      "country": "Peru",
+      "lat": -7.16,
+      "lng": -78.51,
+      "precision": "regional"
+    },
+    "date": {
+      "start": "1532-11-16",
+      "end": "1572",
+      "display": "November 1532 to 1572"
+    },
+    "responsible": [
+      {
+        "party": "Spain",
+        "unit": "Francisco Pizarro's expedition, then viceregal forces under Francisco de Toledo"
+      }
+    ],
+    "type": {
+      "primary": "conquest-occupation",
+      "secondary": [
+        "massacre",
+        "famine"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "About 7,000 Inca were killed in the ambush at Cajamarca with no Spanish losses. Smallpox killed 65 to 90% of people in some places, and by 1570 about half of the Andean population had died."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Pizarro's small force arrived as the Inca Empire was weakened by a six-year civil war between Waskar and Atahualpa. On November 16, 1532 the Spaniards ambushed Atahualpa's men in the main square of Cajamarca, killing about 7,000 Inca with no Spanish losses. Atahualpa's ransom filled a room with gold and twice with silver, yet he was executed on July 26, 1533. Cuzco fell on November 15, 1533. Manco Inca rebelled and set up an enclave at Vilcabamba, which fell in 1572, when Viceroy Toledo had the last Inca ruler, Thupa Amaru, executed. [s1]",
+      "who_was_affected": "The peoples of the Inca Empire across the Andes.",
+      "what_the_records_show": "Smallpox killed 65 to 90% of the population in some places, and by 1570 about 50% of the pre-Columbian Andean population had died. [s1]",
+      "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "About 7,000 at Cajamarca per Spanish accounts; most later deaths came from disease, war and forced labor, and totals are uncertain.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Pizarro & the Fall of the Inca Empire (Mark Cartwright, 2016)",
+        "publisher": "World History Encyclopedia",
+        "url": "https://www.worldhistory.org/article/915/pizarro--the-fall-of-the-inca-empire/",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
+      }
+    ],
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened long before the United States existed."
+    },
+    "review_notes": [
+      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
+      "Needs primary accounts (e.g. Xerez, Guaman Poma) and a Tier 2 history (Hemming, The Conquest of the Incas); add the mita forced labor at Potosí with its own source."
+    ]
   }
 ]

@@ -195,6 +195,26 @@ def index_body(events):
         b.append(f"<h2 id='good'>The good ({len(good)})</h2><ul>" + "".join(row(e) for e in sorted(good, key=year)) + "</ul>")
     return "\n".join(b)
 
+def slug(n):
+    return re.sub(r"[^a-z0-9]+", "-", str(n).lower()).strip("-")
+
+def history_body(name, h, events):
+    """A country's general history: sourced turning points, then the events on the map tied to it."""
+    srcs = {s["id"]: (i + 1, s) for i, s in enumerate(h.get("sources", []))}
+    b = [f"<h1>{e_(name)}: general history</h1>", f"<p class='meta'>{e_(h.get('summary', ''))}</p>", "<h2>Turning points</h2><ul>"]
+    for t in h.get("turning_points", []):
+        n = srcs.get(t.get("source"))
+        link = f" <a href='../events/{e_(t['event'])}.html'>Read the entry</a>" if t.get("event") else ""
+        b.append(f"<li><b>{e_(t['year'])}: {e_(t['title'])}.</b> {e_(t['text'])}" + (f" <sup>[{n[0]}]</sup>" if n else "") + link + "</li>")
+    b.append("</ul>")
+    here = [e for e in events if name in [c.strip() for c in str(e["location"].get("country", "")).split(";")]]
+    resp = [e for e in events if any(r.get("party") == name for r in e.get("responsible", [])) and e not in here]
+    row = lambda e: f"<li><a href='../events/{e_(e['id'])}.html'>{e_(e['title'])}</a> <span class='note'>{e_(e['date']['display'])}</span></li>"
+    if here: b.append(f"<h2>Events on the map in {e_(name)} ({len(here)})</h2><ul>" + "".join(row(e) for e in sorted(here, key=year)) + "</ul>")
+    if resp: b.append(f"<h2>Events elsewhere where {e_(name)} was responsible ({len(resp)})</h2><ul>" + "".join(row(e) for e in sorted(resp, key=year)) + "</ul>")
+    b.append("<h2>Sources</h2><ol>" + "".join(f"<li><a href='{e_(s['url'])}'>{e_(s['title'])}</a>, {e_(s['publisher'])}" + ("" if s.get("checked") else " <span class='note'>(not yet checked)</span>") + "</li>" for _, (_, s) in sorted(srcs.items(), key=lambda x: x[1][0])) + "</ol>")
+    return "\n".join(b)
+
 def main():
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
     good_path = ROOT / "data" / "good.json"
@@ -228,8 +248,16 @@ def main():
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["name"], "description": desc, "about": {"@type": "Person", "name": p["name"]}, "image": og_image(base, p["id"])}
         (pdir / f"{p['id']}.html").write_text(clone(template, base, p["name"] + " — personal story", desc, f"people/{p['id']}.html", og_image(base, p["id"]),
                                                    {"person": p["id"]}, person_body(p, by_id), ld), encoding="utf-8")
+    hist_path = ROOT / "data" / "history.json"
+    hist = json.loads(hist_path.read_text(encoding="utf-8")).get("countries", {}) if hist_path.exists() else {}
+    hdir = ROOT / "history"; hdir.mkdir(exist_ok=True)
+    for name, h in hist.items():
+        (hdir / f"{slug(name)}.html").write_text(page(f"{name}: general history", h.get("summary", ""), history_body(name, h, events), f"history/{slug(name)}.html"), encoding="utf-8")
+    (hdir / "index.html").write_text(page("General history by country", "Sourced turning points in each country's history, with the events on the map tied to it.",
+        "<h1>General history by country</h1><p class='meta'>Click a country on the globe to see its history beside the events there.</p><ul>" +
+        "".join(f"<li><a href='{slug(n)}.html'>{e_(n)}</a></li>" for n in sorted(hist)) + "</ul>", "history/index.html"), encoding="utf-8")
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html", f"{base}research.html"]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html", f"{base}research.html", f"{base}history/index.html"] + [f"{base}history/{slug(n)}.html" for n in hist]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")

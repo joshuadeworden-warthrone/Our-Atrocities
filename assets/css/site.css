@@ -638,3 +638,10 @@ body.story-open .legend, body.story-open .timeline { display: none; }
   .topics-pill { font-size: 13px; padding: 6px 12px; }
   .story { border-radius: 16px 16px 0 0; }
 }
+/* General history on country panels */
+.place-history { list-style: none; padding: 0; margin: 6px 0 10px; border-left: 2px solid rgba(224,164,88,.35); }
+.place-history li { position: relative; padding: 0 0 12px 16px; }
+.place-history li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.place-history .ph-year { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.place-history p { margin: 2px 0 6px; font-size: 15px; }
+.place-history button { font-size: 13px; padding: 3px 10px; }
