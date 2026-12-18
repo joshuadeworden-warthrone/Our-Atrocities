@@ -198,8 +198,21 @@ def index_body(events):
 def slug(n):
     return re.sub(r"[^a-z0-9]+", "-", str(n).lower()).strip("-")
 
-def history_body(name, h, events):
-    """A country's general history: sourced turning points, then the events on the map tied to it."""
+US_STATES = []
+
+def state_of(e):
+    """Best guess at the U.S. state an event's marker sits in, from its location name (the globe uses the map shapes)."""
+    loc = e.get("location", {})
+    if "United States" not in str(loc.get("country", "")) and "U.S." not in str(loc.get("country", "")):
+        return ""
+    text = re.sub(r"Washington,? D\.?C\.?", "", str(loc.get("name", ""))).replace("New York City", "New York")
+    for st in sorted(US_STATES, key=len, reverse=True):
+        if re.search(r"\b" + re.escape(st) + r"\b", text):
+            return st
+    return ""
+
+def history_body(name, h, events, state=False):
+    """A country's (or U.S. state's) general history: sourced turning points, then the events on the map tied to it."""
     srcs = {s["id"]: (i + 1, s) for i, s in enumerate(h.get("sources", []))}
     b = [f"<h1>{e_(name)}: general history</h1>", f"<p class='meta'>{e_(h.get('summary', ''))}</p>", "<h2>Turning points</h2><ul>"]
     for t in h.get("turning_points", []):
@@ -207,8 +220,13 @@ def history_body(name, h, events):
         link = f" <a href='../events/{e_(t['event'])}.html'>Read the entry</a>" if t.get("event") else ""
         b.append(f"<li><b>{e_(t['year'])}: {e_(t['title'])}.</b> {e_(t['text'])}" + (f" <sup>[{n[0]}]</sup>" if n else "") + link + "</li>")
     b.append("</ul>")
-    here = [e for e in events if name in [c.strip() for c in str(e["location"].get("country", "")).split(";")]]
-    resp = [e for e in events if any(r.get("party") == name for r in e.get("responsible", [])) and e not in here]
+    if state:
+        b.insert(1, "<p class='meta'>A U.S. state. <a href='united-states.html'>U.S. general history</a> &middot; <a href='index.html'>All states and countries</a></p>")
+        here = [e for e in events if state_of(e) == name]
+        resp = []
+    else:
+        here = [e for e in events if name in [c.strip() for c in str(e["location"].get("country", "")).split(";")]]
+        resp = [e for e in events if any(r.get("party") == name for r in e.get("responsible", [])) and e not in here]
     row = lambda e: f"<li><a href='../events/{e_(e['id'])}.html'>{e_(e['title'])}</a> <span class='note'>{e_(e['date']['display'])}</span></li>"
     if here: b.append(f"<h2>Events on the map in {e_(name)} ({len(here)})</h2><ul>" + "".join(row(e) for e in sorted(here, key=year)) + "</ul>")
     if resp: b.append(f"<h2>Events elsewhere where {e_(name)} was responsible ({len(resp)})</h2><ul>" + "".join(row(e) for e in sorted(resp, key=year)) + "</ul>")
@@ -249,15 +267,20 @@ def main():
         (pdir / f"{p['id']}.html").write_text(clone(template, base, p["name"] + " — personal story", desc, f"people/{p['id']}.html", og_image(base, p["id"]),
                                                    {"person": p["id"]}, person_body(p, by_id), ld), encoding="utf-8")
     hist_path = ROOT / "data" / "history.json"
-    hist = json.loads(hist_path.read_text(encoding="utf-8")).get("countries", {}) if hist_path.exists() else {}
+    hdata = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else {}
+    hist, states = hdata.get("countries", {}), hdata.get("us_states", {})
+    US_STATES[:] = list(states)
     hdir = ROOT / "history"; hdir.mkdir(exist_ok=True)
     for name, h in hist.items():
         (hdir / f"{slug(name)}.html").write_text(page(f"{name}: general history", h.get("summary", ""), history_body(name, h, events), f"history/{slug(name)}.html"), encoding="utf-8")
-    (hdir / "index.html").write_text(page("General history by country", "Sourced turning points in each country's history, with the events on the map tied to it.",
-        "<h1>General history by country</h1><p class='meta'>Click a country on the globe to see its history beside the events there.</p><ul>" +
-        "".join(f"<li><a href='{slug(n)}.html'>{e_(n)}</a></li>" for n in sorted(hist)) + "</ul>", "history/index.html"), encoding="utf-8")
+    for name, h in states.items():
+        (hdir / f"us-{slug(name)}.html").write_text(page(f"{name}: state history", h.get("summary", ""), history_body(name, h, events, state=True), f"history/us-{slug(name)}.html"), encoding="utf-8")
+    (hdir / "index.html").write_text(page("General history by country and U.S. state", "Sourced turning points in each country's and U.S. state's history, with the events on the map tied to it.",
+        "<h1>General history by country</h1><p class='meta'>Click a country or U.S. state on the globe to see its history beside the events there.</p><ul>" +
+        "".join(f"<li><a href='{slug(n)}.html'>{e_(n)}</a></li>" for n in sorted(hist)) + "</ul>" +
+        ("<h2>U.S. states</h2><ul>" + "".join(f"<li><a href='us-{slug(n)}.html'>{e_(n)}</a></li>" for n in sorted(states)) + "</ul>" if states else ""), "history/index.html"), encoding="utf-8")
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html", f"{base}research.html", f"{base}history/index.html"] + [f"{base}history/{slug(n)}.html" for n in hist]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html", f"{base}research.html", f"{base}history/index.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
