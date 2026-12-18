@@ -7,7 +7,7 @@ Run locally:  python3 scripts/check_links.py
 import json, pathlib, urllib.request, urllib.error, concurrent.futures as cf, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FILES = ["events.json", "good.json", "people.json"]
+FILES = ["events.json", "expansion.json", "good.json", "people.json"]
 UA = "Mozilla/5.0 (compatible; OurAtrocitiesLinkCheck/1.0)"
 
 def entries():
@@ -19,6 +19,13 @@ def entries():
         for e in items:
             for s in e.get("sources", []):
                 if s.get("url"): yield e["id"], s.get("id", ""), s["url"], s.get("archived_url", "")
+    # Lesson steps can carry their own primary sources.
+    p = ROOT / "data" / "tours.json"
+    if p.exists():
+        for key, t in json.loads(p.read_text(encoding="utf-8")).items():
+            for i, st in enumerate(t.get("steps", [])):
+                for s in st.get("sources", []):
+                    if s.get("url"): yield f"lesson:{key}", f"step {i + 1}", s["url"], ""
 
 def status(url):
     if " " in url: return "has spaces"

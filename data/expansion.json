@@ -1,0 +1,153 @@
+[
+  {
+    "id": "eritrea-forced-labour-rights-inquiry",
+    "title": "Eritrean national service and human rights inquiry",
+    "status": "review",
+    "location": {
+      "name": "Eritrea (country-level marker)",
+      "country": "Eritrea",
+      "lat": 15.2,
+      "lng": 39,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2015",
+      "end": "2015",
+      "display": "Documented in the 2015 UN inquiry; wider historical period under review"
+    },
+    "responsible": [
+      {
+        "party": "Government of Eritrea"
+      }
+    ],
+    "type": {
+      "primary": "enslavement-forced-labor",
+      "secondary": [
+        "repression",
+        "torture-detention"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "No estimate entered at this stage of research."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The UN Commission of Inquiry reported in 2015 that systems of national service and compulsory labor had been used to exploit people for indefinite periods. The commission also documented broad restrictions on freedom and human rights. [s1]",
+      "who_was_affected": "The inquiry gathered testimony from people affected by national service and other practices. It could not enter Eritrea and conducted interviews outside the country; that methodological limitation should accompany its findings. [s1]",
+      "what_the_records_show": "The Commission's detailed findings were issued as A/HRC/29/CRP.1. This record concerns what the 2015 inquiry found; it does not assert a current situation without separately dated sources. [s1]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Report of the detailed findings of the Commission of Inquiry on Human Rights in Eritrea, A/HRC/29/CRP.1",
+        "publisher": "UN Human Rights Council",
+        "url": "https://www.ohchr.org/Documents/HRBodies/HRCouncil/CoIEritrea/A_HRC_29_CRP-1.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "pages": "Summary"
+      }
+    ],
+    "related": [
+      "north-korea-prison-camps"
+    ],
+    "context": [],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Check subsequent reports and government responses without assuming current conditions.",
+      "Add independent corroboration and precise paragraph references.",
+      "Review legal terminology and U.S. relationship.",
+      "Archive the report."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Initial sourced research draft; not yet cleared for publication."
+      }
+    ]
+  },
+  {
+    "id": "chagos-decolonization-displacement",
+    "title": "Chagos Archipelago: separation, displacement and decolonization",
+    "status": "review",
+    "location": {
+      "name": "Chagos Archipelago (regional marker)",
+      "country": "Mauritius; United Kingdom",
+      "lat": -6.3,
+      "lng": 72.4,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1965",
+      "end": "2019",
+      "display": "1965 separation; 2019 advisory opinion"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom"
+      }
+    ],
+    "type": {
+      "primary": "forced-removal",
+      "secondary": [
+        "conquest-occupation"
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "No estimate entered at this stage of research."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In 2019, the International Court of Justice issued an advisory opinion about the separation of the Chagos Archipelago from Mauritius. The Court found that the process of decolonization was not completed lawfully when Mauritius became independent. [s1]",
+      "who_was_affected": "This preliminary record concerns Chagossian communities and the historical and legal questions surrounding the archipelago. A fuller account of displacement, community experiences and subsequent proceedings is still being researched.",
+      "what_the_records_show": "The ICJ's advisory opinion addressed the legal consequences of the separation and the United Kingdom's continued administration. It is an advisory opinion, not a criminal conviction. [s1]",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Legal Consequences of the Separation of the Chagos Archipelago from Mauritius in 1965, Advisory Opinion",
+        "publisher": "International Court of Justice",
+        "url": "https://api.icj-cij.org/sites/default/files/case-related/169/169-20190225-ADV-01-00-BI.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Press release: Legal Consequences of the Separation of the Chagos Archipelago from Mauritius",
+        "publisher": "International Court of Justice",
+        "url": "https://api.icj-cij.org/sites/default/files/case-related/169/169-20190225-PRE-01-00-EN.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "pages": "1"
+      }
+    ],
+    "related": [
+      "overthrow-of-hawaii"
+    ],
+    "context": [],
+    "last_checked": "2026-12-18",
+    "review_notes": [
+      "Verify and document displacement with testimony and the relevant paragraphs of the advisory opinion.",
+      "Add sourced UK, Mauritian, Chagossian and U.S. perspectives without implying that the 2019 opinion resolves subsequent developments.",
+      "Verify date scope, geographical naming, legal status and archival links."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Initial sourced research draft; not yet cleared for publication."
+      }
+    ]
+  }
+]

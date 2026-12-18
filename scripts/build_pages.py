@@ -182,7 +182,7 @@ def index_body(events):
     good = [e for e in events if e.get("kind") in ("good", "positive")]
     rest = sorted([e for e in events if e not in good], key=year)
     counts = {k: sum(1 for e in rest if (e.get("us_role") or {}).get("bucket") == k) for k in US_ROLES}
-    b = ["<h1>All events</h1>", "<p class='note'>" + " · ".join(f"{e_(v)}: {counts[k]}" for k, v in US_ROLES.items()) + "</p>",
+    b = ["<h1>All events</h1><p><a href='../library.html'>Open the interactive research library</a></p>", "<p class='note'>" + " · ".join(f"{e_(v)}: {counts[k]}" for k, v in US_ROLES.items()) + "</p>",
          "<p>" + " · ".join(f"<a href='#era-{i}'>{e_(n)}</a>" for i, (_, _, n) in enumerate(ERAS)) + " · <a href='#good'>The good</a></p>"]
     for i, (lo, hi, name) in enumerate(ERAS):
         evs = [e for e in rest if lo <= year(e) <= hi]
@@ -235,6 +235,10 @@ def history_body(name, h, events, state=False):
 
 def main():
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
+    expansion_path = ROOT / "data" / "expansion.json"
+    if expansion_path.exists():
+        ids = {e["id"] for e in events}
+        events += [e for e in json.loads(expansion_path.read_text(encoding="utf-8")) if e["id"] not in ids]
     good_path = ROOT / "data" / "good.json"
     if good_path.exists():
         g = json.loads(good_path.read_text(encoding="utf-8"))
@@ -279,8 +283,8 @@ def main():
         "<h1>General history by country</h1><p class='meta'>Click a country or U.S. state on the globe to see its history beside the events there.</p><ul>" +
         "".join(f"<li><a href='{slug(n)}.html'>{e_(n)}</a></li>" for n in sorted(hist)) + "</ul>" +
         ("<h2>U.S. states</h2><ul>" + "".join(f"<li><a href='us-{slug(n)}.html'>{e_(n)}</a></li>" for n in sorted(states)) + "</ul>" if states else ""), "history/index.html"), encoding="utf-8")
-    (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html", f"{base}research.html", f"{base}about.html", f"{base}history/index.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
+    (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../library.html'>Open the searchable research library →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html", f"{base}research.html", f"{base}about.html", f"{base}history/index.html", f"{base}library.html", f"{base}collections.html", f"{base}people/index.html", f"{base}transparency.html", f"{base}methodology.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
