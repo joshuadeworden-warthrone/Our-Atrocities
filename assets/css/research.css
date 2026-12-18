@@ -243,11 +243,11 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 @media(max-width:650px){.library-immersive .theia-input-wrap input{padding-inline-start:44px}.library-immersive .theia-input-wrap .theia-eye{left:13px;width:21px;height:12px}.library-immersive .library-top-tools>.library-language-control{flex:0 0 auto}.library-immersive .library-top-tools>.btn{margin:0;min-height:36px}.library-immersive .library-categories{padding-bottom:4px}}
 
 /* One consistent eye identity and compact navigation controls. */
-.collection-search .theia-wordmark::before{display:none}
-.collection-search .theia-input-wrap{display:block;position:relative;width:100%;min-width:0}
-.collection-search .theia-input-wrap .theia-eye{position:absolute;z-index:1;left:17px;top:50%;width:22px;height:13px;transform:translateY(-50%) rotate(45deg) scale(.82);border-radius:75% 0;background:radial-gradient(circle at 50% 50%,#120d02 0 22%,#f7d77a 24% 40%,#c98b2b 42% 58%,rgba(0,0,0,0) 60%),#f3ead2;box-shadow:0 0 8px rgba(247,215,122,.55);pointer-events:none}
-.collection-search .theia-input-wrap input{display:block;width:100%;padding-inline-start:49px}
-.collection-search .theia-input-wrap:focus-within .theia-eye{box-shadow:0 0 13px 2px rgba(247,215,122,.75)}
+.collection-search .theia-wordmark::before,.people-search .theia-wordmark::before{display:none}
+.collection-search .theia-input-wrap,.people-search .theia-input-wrap{display:block;position:relative;width:100%;min-width:0}
+.collection-search .theia-input-wrap .theia-eye,.people-search .theia-input-wrap .theia-eye{position:absolute;z-index:1;left:17px;top:50%;width:22px;height:13px;transform:translateY(-50%) rotate(45deg) scale(.82);border-radius:75% 0;background:radial-gradient(circle at 50% 50%,#120d02 0 22%,#f7d77a 24% 40%,#c98b2b 42% 58%,rgba(0,0,0,0) 60%),#f3ead2;box-shadow:0 0 8px rgba(247,215,122,.55);pointer-events:none}
+.collection-search .theia-input-wrap input,.people-search .theia-input-wrap input{display:block;width:100%;padding-inline-start:49px}
+.collection-search .theia-input-wrap:focus-within .theia-eye,.people-search .theia-input-wrap:focus-within .theia-eye{box-shadow:0 0 13px 2px rgba(247,215,122,.75)}
 .site-nav .nav-more summary{display:inline-flex;align-items:center;gap:.52em;list-style:none;line-height:1.3}
 .site-nav .nav-more summary::-webkit-details-marker{display:none}
 .site-nav .nav-more summary::marker{content:""}
@@ -255,7 +255,7 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .site-nav .nav-more[open] summary::after{transform:rotate(225deg);margin-bottom:-.15em}
 .record-card>div:has(.record-summary){min-width:0}
 .record-card .record-summary{display:block;max-width:100%;min-width:0;font:400 13px/1.45 var(--sans);color:#cad3dc;margin:3px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:650px){.collection-search .theia-input-wrap input{padding-inline-start:44px}.collection-search .theia-input-wrap .theia-eye{left:13px;width:21px;height:12px}}
+@media(max-width:650px){.collection-search .theia-input-wrap input,.people-search .theia-input-wrap input{padding-inline-start:44px}.collection-search .theia-input-wrap .theia-eye,.people-search .theia-input-wrap .theia-eye{left:13px;width:21px;height:12px}}
 
 :root{--bg:var(--oa-background);--panel:var(--oa-surface);--surface:var(--oa-surface);--raised:var(--oa-raised);--line:var(--oa-border);--border:var(--oa-border);--accent:var(--oa-gold);--text:var(--oa-ink);--muted:var(--oa-muted);--radius:var(--oa-radius);--sans:var(--oa-sans);--serif:var(--oa-serif)}
 
@@ -308,3 +308,75 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 @keyframes oa-logo-turn{to{background-position:calc(var(--logo)*-48) 0}}
 @media(max-width:650px){.brand-symbol.oa-logo,.wordmark .brand-symbol.oa-logo{--logo:24px}}
 @media(prefers-reduced-motion:reduce){.brand-symbol.oa-logo,.wordmark .brand-symbol.oa-logo{animation:none;background-position:calc(var(--logo)*-8) 0}}
+
+/* ---- Research exhibitions, compact layout (Dec 18) ----
+   Header, counts and actions take one short block so the records start near the top.
+   Scope, the primary-source reading room and people sit after the results. */
+.collection-symbol svg{display:block;width:56%;height:56%;margin:auto}
+.collection-symbol{line-height:0}
+.exhibition-open .hero{display:none}
+.exhibition-open .collection-detail{margin:22px 0 16px;padding:clamp(16px,2.4vw,26px)}
+.exhibition-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.exhibition-top .collection-language{flex-direction:row;align-items:center;gap:8px;margin:0;max-width:none;font-size:12px}
+.exhibition-top .collection-language select{padding:5px 8px}
+.exhibition-head{display:flex;justify-content:flex-start;align-items:center;gap:18px;padding:4px 0 0}
+.exhibition-head>div{min-width:0}
+.exhibition-head h1{font:500 clamp(30px,4vw,46px)/1.05 var(--serif);letter-spacing:-.03em;margin:4px 0 6px}
+.exhibition-head p{font-size:15px;max-width:760px;color:#c5cedb;margin:0}
+.exhibition-head .collection-symbol{width:62px;height:62px;border-radius:12px}
+.exhibition-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:18px;padding-top:14px;border-top:1px solid #3e4a59}
+.exhibition-stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}
+.exhibition-stats>div{display:flex;flex-direction:row-reverse;align-items:baseline;gap:6px}
+.exhibition-stats dd{margin:0;font:600 22px/1 var(--serif);color:#f0e8dc}
+.exhibition-stats dt{font-size:12px;color:#abb7c5}
+.exhibition-actions{display:flex;flex-wrap:wrap;gap:8px}
+.exhibition-actions .btn,.exhibition-actions button{min-height:36px;padding:7px 13px;font-size:13px}
+.exhibition-jump{margin-top:14px;padding:10px 0 0;border-bottom:0}
+.exhibition-record-controls{padding:18px 20px;margin-bottom:16px;scroll-margin-top:90px}
+.exhibition-records-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.exhibition-records-head h2{font-size:26px;margin:0}
+.exhibition-records-head p{margin:0;font-size:13px}
+.exhibition-record-controls .collection-search{margin:0 0 12px}
+.exhibition-timeline{display:flex;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.exhibition-timeline button{flex:1 0 auto;min-height:0;flex-direction:row;align-items:center;gap:8px;padding:7px 11px 9px;border-radius:999px;background:#0e1721}
+.exhibition-timeline button span{font-size:12px;white-space:nowrap}
+.exhibition-timeline button strong{font:600 14px/1 var(--sans);color:#f0e4cf}
+.exhibition-timeline button i{position:absolute;left:12px;right:12px;bottom:3px;width:auto;height:2px;background:transparent}
+.exhibition-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.exhibition-filters select{padding:7px 9px}
+.exhibition-results.result-list:not(.table-view){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.exhibition-results .record-card{overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:16px}
+.exhibition-results .record-media{margin:-16px -16px 2px;min-width:0;background:#111a25;border-bottom:1px solid #35404d}
+.exhibition-results .record-card h3{font-size:21px;margin:0}
+.exhibition-results .record-actions{margin-top:auto}
+.exhibition-more{margin:26px 0 10px;padding:clamp(16px,2.4vw,26px)}
+.exhibition-more h2{font:500 24px/1.2 var(--serif);margin:0 0 10px;color:#f3eee4}
+.exhibition-more .exhibition-intro{padding:0 0 22px}
+.exhibition-more .exhibition-intro:not(:has(aside)){grid-template-columns:1fr}
+.exhibition-more .exhibition-section{padding:22px 0}
+.exhibition-more .exhibition-section-head{flex-wrap:wrap}
+.exhibition-more .exhibition-section-head .btn{flex:none}
+.exhibition-source-more summary{cursor:pointer;color:#e1c89f;font-weight:600;font-size:13px}
+.source-doc-icon svg{width:18px;height:18px}
+@media(max-width:1050px){.exhibition-results.result-list:not(.table-view){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .exhibition-open .collection-detail{padding:15px;margin-top:14px}
+ .exhibition-head{gap:12px;align-items:flex-start}
+ .exhibition-head .collection-symbol{width:44px;height:44px}
+ .exhibition-head h1{font-size:28px}
+ .exhibition-head p{font-size:14px}
+ .exhibition-stats{gap:4px 14px}.exhibition-stats dd{font-size:18px}
+ .exhibition-actions{width:100%}.exhibition-actions>*{flex:1 1 auto;text-align:center}
+ .exhibition-jump{gap:6px 14px;font-size:12px}
+ .exhibition-record-controls{padding:14px}
+ .exhibition-filters{grid-template-columns:1fr 1fr}.exhibition-filters label:last-child{grid-column:1/-1}
+ .exhibition-results.result-list:not(.table-view){grid-template-columns:1fr}
+ .exhibition-more .exhibition-intro,.exhibition-more .exhibition-source-list,.exhibition-more .exhibition-people{grid-template-columns:1fr}
+}
+
+/* Theia's eye in every Theia search bar on the research pages, not only the library. */
+.theia-input-wrap{display:block;position:relative;width:100%;min-width:0}
+.theia-input-wrap .theia-eye{position:absolute;z-index:1;left:17px;top:50%;width:22px;height:13px;transform:translateY(-50%) rotate(45deg) scale(.82);border-radius:75% 0;background:radial-gradient(circle at 50% 50%,#120d02 0 22%,#f7d77a 24% 40%,#c98b2b 42% 58%,rgba(0,0,0,0) 60%),#f3ead2;box-shadow:0 0 8px rgba(247,215,122,.55);pointer-events:none}
+.theia-input-wrap input{display:block;width:100%;padding-inline-start:49px!important}
+.theia-input-wrap:focus-within .theia-eye{box-shadow:0 0 13px 2px rgba(247,215,122,.75)}
+@media(max-width:650px){.theia-input-wrap input{padding-inline-start:44px!important}.theia-input-wrap .theia-eye{left:13px;width:21px;height:12px}}

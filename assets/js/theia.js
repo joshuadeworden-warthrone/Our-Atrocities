@@ -687,14 +687,14 @@
   function introHtml() {
     var r = recent();
     return '<p class="theia-lead">Search the historical record.</p>' +
-      '<p class="theia-note">Theia searches only this archive, not the entire internet. It includes clearly labeled drafts unless published-only search is selected. I show evidence and editorial status and link the records. Add “verified only” to a question to search published records.</p>' +
+      '<p class="theia-note">Theia searches only this archive, not the entire internet. It searches every record, drafts included. Each result shows its evidence label and editorial status, with a link to the full record.</p>' +
       (r.length ? '<p class="theia-note">Your recent searches <button type="button" class="link theia-clear" data-clear-recent>Clear</button></p><div class="theia-examples theia-recent">' +
         r.map(function (x) { return '<button type="button" data-ask="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '') +
-      examplesHtml('For example') + '<div class="theia-actions"><button type="button" data-ask="verified only">Browse published records only</button><a href="library.html">Open research library</a></div>';
+      examplesHtml('For example') + '<div class="theia-actions"><a href="library.html">Open research library</a></div>';
   }
 
   /* ---------- Interface ---------- */
-  var box, input, panel, live, timer, scrim, publishedToggle, asked = '';
+  var box, input, panel, live, timer, scrim, asked = '';
   function openPanel() {
     panel.hidden = false; if (scrim) scrim.hidden = false;
     document.body.classList.add('theia-open'); box.classList.add('open'); input.setAttribute('aria-expanded', 'true');
@@ -716,7 +716,7 @@
     clearTimeout(timer); asked = q;
     if (!q) { live.innerHTML = introHtml(); return; }
     remember(q);
-    var effective=publishedToggle&&publishedToggle.checked&&!/\b(?:verified|published)(?: records)? only\b/i.test(q)?q+' published only':q;
+    var effective=q;
     live.innerHTML = '<p class="theia-note">Looking\u2026</p>';
     load().then(function () {
       var a = answer(effective);
@@ -738,10 +738,10 @@
     if (!q) { asked = ''; live.innerHTML = introHtml(); return; }
     if (q === asked) return;
     load().then(function () {
-      var p = parse(q);if(publishedToggle&&publishedToggle.checked)p.verified=true;var r = search(p, true).slice(0, 8).map(function (x) { return x.e; });
+      var p = parse(q);var r = search(p, true).slice(0, 8).map(function (x) { return x.e; });
       // Skip if the reader kept typing or already pressed Enter on this question.
       if (input.value.trim() !== q || q === asked) return;
-      var queryLink='library.html?q='+encodeURIComponent(q)+(publishedToggle&&publishedToggle.checked?'&status=published':'');
+      var queryLink='library.html?q='+encodeURIComponent(q);
       var correction=p.fixedPairs&&p.fixedPairs.length&&r.length?'<p class="theia-fixed">Suggested spelling: <button type="button" class="link" data-ask="'+esc(correctedQuery(p))+'">'+esc(correctedQuery(p))+'</button></p>':'';
       live.innerHTML = correction+(r.length?'<p class="theia-note">Matching records · choose a result or press Enter to search.</p>'+groupedHtml(r,8):'<p class="theia-note">No matching titles yet. Try a broader subject, place, era or source publisher, or press Enter for the full archive search.</p>')+'<div class="theia-actions"><button type="button" data-ask="'+esc(q)+'">Search archive</button><a href="'+esc(queryLink)+'">Open in research library ↗</a></div>';
     });
@@ -766,8 +766,7 @@
   function setup() {
     box = $('theia'); input = $('theia-q'); panel = $('theia-panel'); live = $('theia-answer');
     if (!box || !input) return;
-    var scope=document.createElement('div');scope.className='theia-research-scope';scope.innerHTML='<label><input type="checkbox" id="theia-published"> Published records only</label><a href="library.html">Research library ↗</a>';live.before(scope);publishedToggle=scope.querySelector('input');
-    publishedToggle.addEventListener('change',function(){if(input.value.trim())ask(input.value);else live.innerHTML=introHtml();});
+    var scope=document.createElement('div');scope.className='theia-research-scope';scope.innerHTML='<a href="library.html">Research library ↗</a>';live.before(scope);
     input.placeholder='Search the historical record…';
     // A soft scrim behind the open panel, like a command palette. Clicking it closes Theia.
     scrim = document.createElement('div'); scrim.className = 'theia-scrim'; scrim.hidden = true; scrim.setAttribute('aria-hidden', 'true');

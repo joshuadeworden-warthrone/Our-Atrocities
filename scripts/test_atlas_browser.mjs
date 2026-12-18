@@ -180,10 +180,10 @@ try{
  await visible('#exhibition-sources');
  await page.locator('#collection-detail [data-oa-save=collection]').click();
  assert.equal(await page.locator('#collection-detail [data-oa-save=collection]').getAttribute('aria-pressed'),'true');
- let period=page.locator('#exhibition-timeline button[data-period]:not([disabled])').first();
+ let period=page.locator('#exhibition-timeline button[data-period]:not([data-period=""]):not([disabled])').first();
  await period.click();
  assert.equal(await period.getAttribute('aria-pressed'),'true');
- await page.locator('#exhibition-period').selectOption('');
+ await page.locator('#exhibition-timeline button[data-period=""]').click();assert.equal(await period.getAttribute('aria-pressed'),'false');
  await page.locator('#exhibition-status').selectOption('');
  await visible('#collection-grid .record-card');
  await page.locator('#exhibition-sources a[href^="source.html?"]').first().click();
