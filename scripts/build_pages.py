@@ -51,7 +51,7 @@ def page(title, desc, body, canonical):
 <title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
 <link rel="canonical" href="{e_(canonical if canonical.startswith("http") else site_url() + canonical)}">
 <style>body{{max-width:760px;margin:40px auto;padding:0 18px;font:17px/1.6 system-ui,sans-serif;background:#05070d;color:#e8ebf2}}a{{color:#e0a458}}h2{{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#e0a458;margin-top:28px}}blockquote{{border-left:3px solid #e0a458;margin:12px 0;padding:6px 12px;background:#121a2b}}.meta,.note{{color:#9aa3b5;font-size:15px}}.banner{{background:#3a2a10;border:1px solid #7a5a20;padding:8px 12px;border-radius:8px}}</style>
-<link rel="icon" href="../assets/img/favicon.svg"><link rel="stylesheet" href="../assets/css/site-header.css?v=20261218j">
+<link rel="icon" href="../assets/img/favicon.svg"><link rel="stylesheet" href="../assets/css/site-header.css?v=20261218k">
 </head><body>
 {site_header("../")}
 <p><a href="../index.html">&larr; Back to the map</a></p>
