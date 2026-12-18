@@ -59,11 +59,13 @@ try{
  await page.waitForFunction(old=>document.querySelector('#globe').style.getPropertyValue('--zoom')!==old,afterSide);
  assert.ok(await wheelOn(marker,120),'wheel on a cluster is captured');
  // Reset the globe and reacquire the visible cluster after zoom changes its grouping.
- await page.locator('[data-map-action=home]').click();await page.waitForTimeout(800);
+ await page.locator('[data-map-action=home]').click();await page.waitForTimeout(1500);
  marker=null;
  for(let i=0;i<await candidates.count();i++){const el=candidates.nth(i);if(await el.evaluate(b=>{const r=b.getBoundingClientRect();return r.width&&r.height&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})){marker=el;break;}}
  assert.ok(marker);
- await marker.click({timeout:10000});await visible('#oa-cluster-tray');
+ const markerId=await marker.evaluate(el=>el.parentElement.dataset.markerId);
+ marker=page.locator('.oa-cluster-anchor[data-marker-id='+JSON.stringify(markerId)+'] .oa-cluster-button');
+ await marker.click({timeout:30000});await visible('#oa-cluster-tray');
  assert.ok(await page.locator('#story').isHidden(),'a cluster must not open geography or a record behind it');
  await page.waitForFunction(()=>document.querySelectorAll('#oa-cluster-body .oa-record-row').length>1);
  assert.ok(await page.evaluate(()=>{var r=document.querySelector('#oa-cluster-tray').getBoundingClientRect();return r.right<=innerWidth&&r.left>innerWidth/2;}),'cluster inspector is docked at right');

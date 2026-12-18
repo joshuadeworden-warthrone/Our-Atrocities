@@ -72,11 +72,11 @@
     var sorted=points.slice().sort(function(a,b){return (b.priority||0)-(a.priority||0)||String(a.id).localeCompare(String(b.id));});
     sorted.forEach(function(p){
       if(!Number.isFinite(p.x)||!Number.isFinite(p.y)){result.set(p.id,{dx:0,dy:0});return;}
-      var best=null,bestCost=Infinity;
+      var best=null,bestCost=Infinity,near=assigned.filter(function(q){var limit=maxOffset+p.r+q.r+gap;return Math.abs(p.x-q.x)<=limit&&Math.abs(p.y-q.y)<=limit;});
       function consider(dx,dy){
         var x=p.x+dx,y=p.y+dy,r=p.r,overlap=0;
         if(bounds&&(x-r<bounds.left||x+r>bounds.right||y-r<bounds.top||y+r>bounds.bottom))return;
-        for(var q of assigned){var d=Math.hypot(x-q.x,y-q.y),need=r+q.r+gap;if(d<need)overlap+=(need-d)*(need-d);}
+        for(var q of near){var sx=x-q.x,sy=y-q.y,need=r+q.r+gap,dist=sx*sx+sy*sy;if(dist<need*need){var d=need-Math.sqrt(dist);overlap+=d*d;}}
         var cost=overlap*1000+dx*dx+dy*dy;if(cost<bestCost){bestCost=cost;best={x:x,y:y,r:r,dx:dx,dy:dy};}
       }
       consider(0,0);
@@ -98,7 +98,7 @@
       nodes.set(id,el);points.push({id:id,x:r.x,y:r.y,r:button.offsetWidth/2+2,priority:el.classList.contains('active')?3:el.classList.contains('oa-cluster-anchor')?2:1});
     });
     var offsets=separateMarkers(points,{left:4,top:76,right:innerWidth-4,bottom:innerHeight-4});
-    nodes.forEach(function(el,id){var p=offsets.get(id),length=Math.hypot(p.dx,p.dy);el.style.setProperty('--oa-dx',p.dx+'px');el.style.setProperty('--oa-dy',p.dy+'px');el.style.setProperty('--oa-leader-length',length+'px');el.style.setProperty('--oa-leader-angle',Math.atan2(p.dy,p.dx)+'rad');el.classList.toggle('oa-marker-displaced',length>0);});
+    nodes.forEach(function(el,id){var p=offsets.get(id),length=Math.hypot(p.dx,p.dy),key=p.dx+','+p.dy;if(el.dataset.markerOffset===key)return;el.dataset.markerOffset=key;el.style.setProperty('--oa-dx',p.dx+'px');el.style.setProperty('--oa-dy',p.dy+'px');el.style.setProperty('--oa-leader-length',length+'px');el.style.setProperty('--oa-leader-angle',Math.atan2(p.dy,p.dx)+'rad');el.classList.toggle('oa-marker-displaced',length>0);});
   }
   // Labels follow present-day geographic features, not inferred historical boundaries.
   function geographicLabels(features) {
