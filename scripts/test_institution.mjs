@@ -21,13 +21,31 @@ for(const name of ['pointerdown','pointerup','mousedown','mouseup','touchstart',
 }
 
 const record=(id,lat,lng)=>({id,location:{lat,lng}});
-const items=[record('a',0,179),record('b',0,-179),record('c',30,20)];
+const items=[record('a',0,179.6),record('b',0,-179.6),record('c',30,20)];
 let result=cluster(items,2,'');
 assert.equal(result.clusters.length,1,'dateline cluster');
 assert.equal(result.clusters[0].members.length,2);
 assert.equal(result.singles.length,1);
 assert.equal(cluster(items,.13,'').singles.length,3,'zoom reveal');
 assert.equal(cluster(items,2,'a').singles.length,3,'selected marker separated');
+// Administrative boundaries are hard constraints even for immediately adjacent points.
+const regional=(id,lat,lng,country,state)=>({id,location:{lat,lng,country},_state:state});
+const boundary=[regional('a',40,-74,'United States','New York'),regional('b',40,-74.01,'United States','New Jersey'),regional('c',40,-74.02,'United States','New York')];
+let bounded=cluster(boundary,4,'','compact');
+assert.equal(bounded.clusters.length,1);assert.equal(bounded.clusters[0].members.length,2);assert.equal(bounded.singles[0].id,'b');
+assert.equal(cluster([regional('a',45,0,'Example A',''),regional('b',45,0.001,'Example B','')],4,'','compact').clusters.length,0,'country boundaries');
+assert.equal(cluster([regional('a',40,-74,'United States',''),regional('b',40,-74.01,'United States','')],4,'','compact').clusters.length,0,'unassigned states conservatively remain separate');
+const chain=Array.from({length:8},(_,i)=>regional('chain'+i,0,i*.8,'Example',''));
+for(const group of cluster(chain,4,'','compact').clusters){let lons=group.members.map(x=>x.location.lng);assert.ok(Math.max(...lons)-Math.min(...lons)<=2,'complete-link diameter limit');}
+const dense=Array.from({length:24},(_,i)=>regional('dense'+i,40,-74+i*.005,'United States','New York'));
+const capped=cluster(dense,4,'','compact');
+assert.equal(capped.singles.length+capped.clusters.reduce((n,g)=>n+g.members.length,0),24);
+assert.ok(capped.clusters.every(g=>g.members.length<=10),'local cluster cap');
+const site=Array.from({length:18},(_,i)=>regional('site'+i,40,-74,'United States','New York'));
+let colocated=cluster(site.concat(regional('neighbor',40,-74.05,'United States','New York')),4,'','compact');
+assert.equal(colocated.clusters.length,1);assert.equal(colocated.clusters[0].members.length,18);assert.ok(colocated.clusters[0].colocated);assert.equal(colocated.singles[0].id,'neighbor');
+assert.equal(clusterSummary(site).title,'New York');
+console.log('Passed state and country borders, distance diameter, record cap and co-located exceptions.');
 assert.equal(geographicLabels([{properties:{name:'Test'},geometry:{type:'Polygon',coordinates:[[[0,0],[2,0],[2,2],[0,2],[0,0]]]}}])[0].lat,1);
 const events=data('events'),goodRaw=data('good'),good=Array.isArray(goodRaw)?goodRaw:goodRaw.events,extra=data('expansion'),all=[...events,...good,...extra];
 assert.equal(new Set(all.map(e=>e.id)).size,all.length,'unique record identifiers');
@@ -79,6 +97,12 @@ vm.runInContext(read('assets/js/research-tools.js'),researchContext);
 const R=researchContext.OAResearch;
 assert.equal(R.precision({location:{precision:'exact'}}).exact,true);
 assert.equal(R.precision({location:{precision:'representative'}}).exact,false);
+assert.ok(all.every(e=>typeof R.describeRecord(e)==='string'&&R.describeRecord(e).trim().length>15&&!/[\r\n]/.test(R.describeRecord(e))&&R.describeRecord(e).endsWith('.')),'every record has a single-sentence catalogue scope');
+assert.match(R.describeRecord({evidence_strength:'unproven',type:{primary:'war-crime'}}),/unproven historical claim/);
+assert.match(R.describeRecord({evidence_strength:'disproven',type:{primary:'war-crime'}}),/not supported/);
+assert.match(R.describeRecord({evidence_strength:'contested',type:{primary:'war-crime'}}),/disputed/);
+assert.match(R.describeRecord({id:'civil-rights-act-1964',evidence_strength:'established',type:{primary:'rights-law'}}),/discrimination/);
+console.log('Passed short record scopes and claim qualifications.');
 assert.equal(R.toggle('collection','test'),true);assert.equal(R.saved('collection','test'),true);
 assert.equal(R.toggle('collection','test'),false);
 assert.equal(R.setNote('record:test','Research note'),true);assert.equal(R.notes()['record:test'],'Research note');
@@ -89,3 +113,22 @@ assert.match(R.cite([example],'bibtex'),/@misc/);assert.match(R.cite([example],'
 assert.ok(data('collections').every(c=>data('collection-guides')[c.id]?.questions?.length>=3));
 assert.ok(data('glossary').every(t=>t.term&&t.definition&&t.definition_es&&t.source));
 console.log('Passed historical overlay validation, geographic precision, citation formats, local workspace and exhibition guide coverage.');
+
+// Screen-space separation never edits the supplied map coordinates.
+const overlapPoints=[{id:'cluster',x:200,y:200,r:22,priority:2},{id:'node',x:200,y:200,r:16,priority:1},{id:'other',x:205,y:200,r:16,priority:1}];
+const offsets=sandbox.OAAtlas.separateMarkers(overlapPoints,{left:0,top:0,right:500,bottom:500});
+assert.equal(offsets.get('cluster').dx,0);
+assert.ok(Math.hypot(offsets.get('node').dx,offsets.get('node').dy)>=42,'overlapping marker separated');
+assert.ok(Math.hypot(offsets.get('other').dx,offsets.get('other').dy)<=100);
+assert.equal(overlapPoints[1].x,200);
+const dated={type:'FeatureCollection',features:[
+ {...fixture.features[0],properties:{startdate:'1900-01-01',enddate:'1949-12-31'}},
+ {...fixture.features[0],properties:{startdate:'1950-01-01',enddate:'2000-12-31'}}
+]};
+assert.equal(sandbox.OAAtlas.selectHistoricalDate(dated,'1940-01-01').features.length,1);
+assert.equal(sandbox.OAAtlas.selectHistoricalDate(dated,'1950-01-01').features[0].properties.startdate,'1950-01-01');
+assert.throws(()=>sandbox.OAAtlas.selectHistoricalDate(dated,'1950'));
+assert.throws(()=>sandbox.OAAtlas.selectHistoricalDate(dated,'1850-01-01'));
+assert.ok(all.filter(R.hasSpecificDescription).length>=100,'expanded individually written catalogue scopes');
+assert.ok(Object.keys(data('media').events).length>=106,'expanded real source media catalogue');
+console.log('Passed collision separation, date-filtered historical geometry, expanded record descriptions and image catalogue.');

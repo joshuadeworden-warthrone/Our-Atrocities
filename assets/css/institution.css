@@ -1,3 +1,4 @@
+@import url("design-system.css?v=20261218-mission-1");
 /* Our Atrocities | evidence-led identity. Loaded after the existing atlas styles. */
 :root{--bg:#080b11;--panel:#111722;--line:#293241;--text:#f0eee8;--muted:#a8b0bd;--accent:#c9a46a;--red:#b94a4a;--green:#739a83;--radius:7px;--oa-sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--oa-serif:"Source Serif 4",Georgia,"Times New Roman",serif;--oa-mono:"IBM Plex Mono",ui-monospace,monospace;font-family:var(--oa-sans)}
 *{box-sizing:border-box}
@@ -147,7 +148,8 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution body.filters-open .oa-canvas-tools{right:360px}
 .oa-institution body.story-open .oa-atlas-list{right:550px}
 .oa-institution body.story-open .oa-atlas-status a{display:none}
-.oa-institution .theia-panel{border-radius:8px;border:1px solid var(--line);background:#111722;top:calc(100% + 11px)}
+/* The panel is position:fixed (theia.css), so top is measured from the viewport, not the header: 100% would be the full screen height. */
+.oa-institution .theia-panel{border-radius:8px;border:1px solid var(--line);background:#111722;top:86px;max-height:min(76vh,calc(100vh - 110px))}
 .oa-institution .theia-body{font-family:var(--oa-sans)}
 .oa-institution .theia-scrim{z-index:54}
 .oa-institution .text-view .story,.oa-institution.text-view .story{width:min(900px,calc(100vw - 48px));margin:105px auto 65px;border:none;background:transparent;box-shadow:none;padding:20px 25px}
@@ -158,7 +160,7 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution.text-view .foot{position:static;height:auto;min-height:40px}
 @media(max-width:1200px){.oa-institution .topbar{gap:18px;padding:0 19px}.oa-institution-nav{gap:15px}.oa-institution .brand p{display:none}.oa-institution .theia{flex-basis:235px}.oa-institution .timeline{width:min(700px,calc(100% - 420px))}}
 @media(max-width:900px){.oa-institution .topbar{height:64px;gap:12px;padding:0 15px}.oa-institution .brand h1{font-size:15px}.oa-institution-nav{gap:12px}.oa-institution-nav>a:nth-of-type(3),.oa-institution-nav>a:nth-of-type(4){display:none}.oa-institution-nav a[aria-current]:after{bottom:-20px}.oa-mapbar{top:64px;height:54px;padding:0 13px}.oa-atlas-status{top:134px;left:14px}.oa-canvas-tools{top:132px;right:14px}.oa-institution .first-hint{display:none}.oa-institution .topics-pill{top:166px;left:14px}.oa-institution .filters,.oa-institution .story,.oa-institution .topics{top:125px}.oa-institution .timeline{width:calc(100% - 50px);bottom:83px}.oa-institution .otd-btn,.oa-institution .legend{bottom:44px}.oa-institution .foot{height:33px;font-size:10px;gap:5px}.oa-institution .foot>span{display:none}.oa-flat-map{inset:118px 0 0;padding:90px 15px 165px}}
-@media(max-width:650px){.oa-institution .topbar{height:63px;gap:7px;padding:0 12px}.oa-institution .brand h1{font-size:13px;letter-spacing:.02em}.oa-institution .brand{gap:5px}.oa-institution .brand-mark.logo-3d,.oa-institution .brand-mark.logo-3d canvas{width:20px!important;height:20px!important}.oa-institution .theia{flex:1 0 38px;min-width:38px;max-width:100px}.oa-institution-nav{gap:10px}.oa-institution-nav>a{display:none}.oa-institution #open-settings{width:34px;min-width:34px;height:34px;padding:5px}.oa-mapbar{top:63px;height:49px;padding:0 8px}.oa-institution .oa-mapbar .views{gap:7px;overflow:visible}.oa-institution .oa-mapbar .tabs{overflow-x:auto;scrollbar-width:none;flex:1 1 auto;gap:2px;min-width:0}.oa-institution .oa-mapbar .tabs .section-btn{padding:8px 10px;font-size:12px}.oa-institution .oa-mapbar .more-btn{display:inline-flex;width:34px;justify-content:center;font-size:19px}.oa-institution .oa-mapbar .more-menu{display:none;position:absolute;right:0;top:100%;padding:8px;background:#111722;border:1px solid var(--line);flex-direction:column;z-index:60}.oa-institution .oa-mapbar .more-open .more-menu{display:flex}.oa-institution .oa-mapbar button:not(.section-btn){padding:5px 9px;font-size:12px}.oa-atlas-status{top:123px;left:12px;font-size:11px;gap:6px}.oa-atlas-status a{display:none}.oa-canvas-tools{top:153px;right:12px}.oa-map-control button{height:38px;min-width:38px}.oa-institution .topics-pill{top:153px;left:12px;font-size:12px;padding:9px}.oa-institution .story{left:0;right:0;width:100%;top:auto;bottom:0;max-height:78dvh;padding:20px 18px;border-radius:12px 12px 0 0;z-index:45}.oa-institution .story h2{font-size:28px}.oa-institution .filters,.oa-institution .topics{left:7px;right:7px;top:120px;bottom:145px;width:auto;z-index:35}.oa-institution .timeline{bottom:77px;width:calc(100% - 24px);padding:10px;z-index:17}.oa-institution .otd-btn{left:12px;bottom:39px}.oa-institution .legend{right:12px;bottom:39px}.oa-institution .foot{display:none}.oa-institution .timeline .t-eras button{font-size:9px}.oa-cluster-tray{top:220px;left:12px;width:calc(100% - 75px);max-height:calc(100dvh - 370px)}.oa-institution body.story-open .oa-canvas-tools,.oa-institution body.filters-open .oa-canvas-tools{display:none}.oa-atlas-list{inset:204px 12px 180px}.oa-institution body.story-open .oa-atlas-list{right:12px}.oa-flat-map{inset:112px 0 0;padding:120px 5px 165px}.oa-institution .theia-panel{position:fixed;left:9px;right:9px;top:65px;width:auto;max-width:none}.oa-institution.text-view .story{margin:77px auto 40px;padding:10px 3px;width:calc(100% - 30px);max-height:none}.oa-institution.text-view .story p:not(.meta):not(.notes),.oa-institution.text-view .story li{font-size:17px}.oa-evidence-grid{gap:3px}.oa-evidence-grid>div{padding:7px}.oa-story-contents>div{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.oa-institution .topbar{height:63px;gap:7px;padding:0 12px}.oa-institution .brand h1{font-size:13px;letter-spacing:.02em}.oa-institution .brand{gap:5px}.oa-institution .brand-mark.logo-3d,.oa-institution .brand-mark.logo-3d canvas{width:20px!important;height:20px!important}.oa-institution .theia{flex:1 0 38px;min-width:38px;max-width:100px}.oa-institution-nav{gap:10px}.oa-institution-nav>a{display:none}.oa-institution #open-settings{width:34px;min-width:34px;height:34px;padding:5px}.oa-mapbar{top:63px;height:49px;padding:0 8px}.oa-institution .oa-mapbar .views{gap:7px;overflow:visible}.oa-institution .oa-mapbar .tabs{overflow-x:auto;scrollbar-width:none;flex:1 1 auto;gap:2px;min-width:0}.oa-institution .oa-mapbar .tabs .section-btn{padding:8px 10px;font-size:12px}.oa-institution .oa-mapbar .more-btn{display:inline-flex;width:34px;justify-content:center;font-size:19px}.oa-institution .oa-mapbar .more-menu{display:none;position:absolute;right:0;top:100%;padding:8px;background:#111722;border:1px solid var(--line);flex-direction:column;z-index:60}.oa-institution .oa-mapbar .more-open .more-menu{display:flex}.oa-institution .oa-mapbar button:not(.section-btn){padding:5px 9px;font-size:12px}.oa-atlas-status{top:123px;left:12px;font-size:11px;gap:6px}.oa-atlas-status a{display:none}.oa-canvas-tools{top:153px;right:12px}.oa-map-control button{height:38px;min-width:38px}.oa-institution .topics-pill{top:153px;left:12px;font-size:12px;padding:9px}.oa-institution .story{left:0;right:0;width:100%;top:auto;bottom:0;max-height:78dvh;padding:20px 18px;border-radius:12px 12px 0 0;z-index:45}.oa-institution .story h2{font-size:28px}.oa-institution .filters,.oa-institution .topics{left:7px;right:7px;top:120px;bottom:145px;width:auto;z-index:35}.oa-institution .timeline{bottom:77px;width:calc(100% - 24px);padding:10px;z-index:17}.oa-institution .otd-btn{left:12px;bottom:39px}.oa-institution .legend{right:12px;bottom:39px}.oa-institution .foot{display:none}.oa-institution .timeline .t-eras button{font-size:9px}.oa-cluster-tray{top:220px;left:12px;width:calc(100% - 75px);max-height:calc(100dvh - 370px)}.oa-institution body.story-open .oa-canvas-tools,.oa-institution body.filters-open .oa-canvas-tools{display:none}.oa-atlas-list{inset:204px 12px 180px}.oa-institution body.story-open .oa-atlas-list{right:12px}.oa-flat-map{inset:112px 0 0;padding:120px 5px 165px}.oa-institution .theia-panel{position:fixed;left:9px;right:9px;top:65px;width:auto;max-width:none;transform:none}.oa-institution.text-view .story{margin:77px auto 40px;padding:10px 3px;width:calc(100% - 30px);max-height:none}.oa-institution.text-view .story p:not(.meta):not(.notes),.oa-institution.text-view .story li{font-size:17px}.oa-evidence-grid{gap:3px}.oa-evidence-grid>div{padding:7px}.oa-story-contents>div{grid-template-columns:1fr 1fr}}
 /* Preserve accessibility preferences over the new palette. */
 .oa-contrast{--text:#fff;--muted:#edf0f2;--line:#8994a3;--accent:#ffda94}
 .oa-reduce-motion *, .oa-reduce-motion *::before,.oa-reduce-motion *::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
@@ -312,3 +314,67 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 @media(max-width:700px){.oa-layer-content{top:143px;right:9px;max-height:calc(100dvh - 157px)}}
 .oa-layer-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid #405062}.oa-layer-heading h3{font-size:17px;margin:0}.oa-layer-heading button{display:grid;place-items:center;min-width:32px;min-height:32px;border:1px solid #526375;border-radius:6px;background:#0b121c;color:#f4e6cf;font-size:20px;cursor:pointer}
 @media(min-width:701px){.oa-layer-content{right:105px}}
+
+/* The unoccupied atlas surface always owns its pan and zoom gestures. */
+.oa-institution:not(.text-view) #globe,.oa-institution:not(.text-view) #globe canvas,.oa-institution:not(.text-view) .node,.oa-institution:not(.text-view) .oa-cluster-button{touch-action:none}
+.oa-flat-map{touch-action:none;overscroll-behavior:contain;cursor:grab;overflow:hidden}
+.oa-map-frame{width:min(100%,calc(max(160px,100dvh - 280px)*2));max-width:1600px}
+#oa-map-svg{width:100%;aspect-ratio:2/1;height:auto;max-height:none;cursor:grab;touch-action:none}
+.oa-flat-map.is-dragging,.oa-flat-map.is-dragging #oa-map-svg,.oa-flat-map.is-dragging #oa-map-svg *{cursor:grabbing!important;user-select:none}
+#oa-map-svg:focus-visible{outline:2px solid #d1ae75;outline-offset:4px}
+@media(max-width:650px){.oa-flat-map{padding:20px 12px 135px}.oa-map-frame{width:100%}}
+
+/* Quiet, consistent atlas navigation and proportional history actions. */
+.oa-institution-nav .oa-nav-more summary{display:inline-flex;align-items:center;gap:.5em;list-style:none;line-height:1.3}
+.oa-institution-nav .oa-nav-more summary::-webkit-details-marker{display:none}
+.oa-institution-nav .oa-nav-more summary::marker{content:""}
+.oa-institution-nav .oa-nav-more summary::after{content:"";display:inline-block;flex:none;width:.43em;height:.43em;margin:0 .12em .21em 0;border-right:.12em solid currentColor;border-bottom:.12em solid currentColor;transform:rotate(45deg);box-sizing:content-box}
+.oa-institution-nav .oa-nav-more[open] summary::after{transform:rotate(225deg);margin-bottom:-.15em}
+.oa-institution .oa-map-scope{display:none}
+.oa-institution .otd-footer{display:flex;justify-content:flex-end;align-items:center;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.oa-institution .otd .otd-share{display:inline-flex;align-items:center;justify-content:center;min-height:38px;max-width:100%;width:auto;margin:0;padding:7px 12px;font:600 13px/1.35 var(--oa-sans);border-radius:6px;text-align:center;white-space:normal}
+.oa-institution .topic-card,.oa-institution .topic-card>*{min-width:0;max-width:100%}
+.oa-institution .topic-card .teaser,.oa-institution .file-card .lesson-info .record-teaser,.oa-row-copy .oa-row-description{display:block;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.4;color:#c3cbd5}
+.oa-institution .oa-theia-name::before{content:"";display:block;flex:none;width:19px;height:11px;border:0;border-radius:75% 0;transform:rotate(45deg) scale(.85);background:radial-gradient(circle at 50% 50%,#120d02 0 22%,#f7d77a 24% 40%,#c98b2b 42% 58%,rgba(0,0,0,0) 60%),#f3ead2;box-shadow:0 0 7px rgba(247,215,122,.55)}
+
+:root{--bg:var(--oa-background);--panel:var(--oa-surface);--surface:var(--oa-surface);--raised:var(--oa-raised);--line:var(--oa-border);--border:var(--oa-border);--accent:var(--oa-gold);--text:var(--oa-ink);--muted:var(--oa-muted);--radius:var(--oa-radius);--sans:var(--oa-sans);--serif:var(--oa-serif)}
+
+/* Research reading position and the existing claim-to-source references. */
+.oa-reading-progress{position:sticky;top:-23px;z-index:3;height:22px;margin:-13px 0 13px;background:var(--oa-surface);display:flex;align-items:center;justify-content:flex-end;isolation:isolate;border-bottom:1px solid var(--oa-border)}
+.oa-reading-progress>span{position:absolute;left:0;bottom:0;height:2px;min-width:0;background:var(--oa-gold);transition:width .1s linear;z-index:-1}
+.oa-reading-progress>small{font:11px var(--oa-sans);color:var(--oa-muted);padding:0 3px}
+.oa-institution.text-view .oa-reading-progress{top:75px;background:var(--oa-background)}
+.oa-story-contents a{display:flex;flex-direction:column;gap:3px;padding:5px;border-radius:4px}
+.oa-story-contents a[aria-current=location]{background:#d1ae7514;color:var(--oa-ink)}
+.oa-section-source-count{font:10px/1.4 var(--oa-sans);color:var(--oa-muted)}
+.oa-citation-coverage{margin:12px 0 0;border-top:1px solid var(--oa-border);padding-top:10px;font:12px/1.5 var(--oa-sans)}
+.oa-citation-coverage summary{color:var(--oa-gold);cursor:pointer}
+.oa-institution .story .oa-citation-coverage p{font:12px/1.6 var(--oa-sans)!important;color:var(--oa-muted);margin:8px 0 0}
+.oa-institution .story a.ref{padding:1px 3px;border-radius:3px;text-decoration:none;color:var(--oa-gold);background:#d1ae7515}
+.oa-institution .story a.ref:hover,.oa-institution .story a.ref:focus-visible{background:#d1ae753b;color:var(--oa-ink)}
+@media(max-width:650px){.oa-institution.text-view .oa-reading-progress{top:63px}.oa-reading-progress{top:-16px}}
+/* Displaced symbols are linked to their true map anchors. No record coordinates change. */
+.oa-cluster-anchor .oa-cluster-button,.oa-institution .node-anchor .node{left:var(--oa-dx,0px);top:var(--oa-dy,0px)}
+.oa-institution .node-anchor .node-label{left:var(--oa-dx,0px);bottom:calc(23px - var(--oa-dy,0px))}
+.oa-marker-displaced::after{content:"";position:absolute;left:0;top:0;width:var(--oa-leader-length,0px);height:1px;transform-origin:0 50%;transform:rotate(var(--oa-leader-angle,0rad));background:#d1ae75a8;pointer-events:none;z-index:-1}
+.oa-flat-marker-leader{stroke:#d1ae75a8;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
+
+/* Layout regression fixes (Dec 18): keep Theia and Filters on screen on phones. scripts/test_layout_browser.mjs checks these. */
+/* Closed Filters drawer: the shorter mobile drawer no longer clears the screen with translateY(110%), so hide it outright. */
+.oa-institution .filters{transition:transform .2s ease,visibility 0s linear .2s}
+.oa-institution .filters.open{transition:transform .2s ease,visibility 0s}
+.oa-institution .filters:not(.open){visibility:hidden}
+@media(max-width:900px){.oa-institution .filters:not(.open){transform:translateY(calc(100% + 100vh))}}
+/* Mobile header: brand, Ask Theia, More menu, settings. Primary links fold into More (shared-navigation.js moves hidden links there). */
+@media(max-width:650px){
+ .oa-institution .oa-institution-nav>a{display:none}
+ .oa-institution .oa-institution-nav{margin-left:0}
+ .oa-institution .theia{order:0;margin-left:auto;flex:none;min-width:0;max-width:none}
+ .oa-institution .theia-toggle{white-space:nowrap}
+}
+@media(max-width:380px){
+ .oa-institution .theia-toggle{padding:5px;width:38px;height:38px;justify-content:center}
+ .oa-institution .theia-toggle-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+/* Globe labels: the 3D renderer writes an inline depth z-index on every marker, so a nearer neighbour could cover the selected label. */
+.oa-institution .node-anchor.active,.oa-institution .node-anchor:hover,.oa-institution .node-anchor:focus-within{z-index:2147483000!important}

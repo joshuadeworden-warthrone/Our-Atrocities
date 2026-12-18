@@ -1818,6 +1818,60 @@
         "credit": "Edwin R. L. Stocqueler via Wikimedia Commons, public domain",
         "link": "https://commons.wikimedia.org/wiki/File:Zanzibar_Slave_Market%2C_1860_-_Stocqueler.JPG"
       }
+    ],
+    "bill-of-rights": [
+      {
+        "src": "https://www.archives.gov/files/founding-docs/bill-of-rights.jpg",
+        "alt": "Original congressional resolution proposing amendments to the Constitution",
+        "caption": "Engrossed Bill of Rights, 1789.",
+        "credit": "U.S. National Archives, public domain (U.S. government document)",
+        "link": "https://www.archives.gov/founding-docs/bill-of-rights"
+      }
+    ],
+    "reconstruction-amendments": [
+      {
+        "src": "https://www.archives.gov/files/milestone-documents/images/doc-040-big.jpg",
+        "alt": "Historical document proposing the Thirteenth Amendment",
+        "caption": "House joint resolution proposing the Thirteenth Amendment, one of the Reconstruction Amendments.",
+        "credit": "U.S. National Archives, public domain (U.S. government document)",
+        "link": "https://www.archives.gov/milestone-documents/13th-amendment"
+      }
+    ],
+    "nineteenth-amendment": [
+      {
+        "src": "https://www.archives.gov/files/milestone-documents/images/doc-063-big.jpg",
+        "alt": "Original joint resolution proposing the Nineteenth Amendment",
+        "caption": "Congressional resolution proposing the Nineteenth Amendment.",
+        "credit": "U.S. National Archives, public domain (U.S. government document)",
+        "link": "https://www.archives.gov/milestone-documents/19th-amendment"
+      }
+    ],
+    "civil-rights-act-1964": [
+      {
+        "src": "https://www.archives.gov/files/milestone-documents/images/doc-097-big.jpg",
+        "alt": "Digitized page of the Civil Rights Act",
+        "caption": "Civil Rights Act of 1964, enrolled act.",
+        "credit": "U.S. National Archives, public domain (U.S. government document)",
+        "link": "https://www.archives.gov/milestone-documents/civil-rights-act"
+      }
+    ],
+    "voting-rights-act-1965": [
+      {
+        "src": "https://www.archives.gov/files/milestone-documents/images/doc-100-big.jpg",
+        "alt": "Digitized page of the Voting Rights Act",
+        "caption": "Voting Rights Act of 1965, enrolled act.",
+        "credit": "U.S. National Archives, public domain (U.S. government document)",
+        "link": "https://www.archives.gov/milestone-documents/voting-rights-act"
+      }
+    ],
+    "emancipation-proclamation": [
+      {
+        "src": "https://www.archives.gov/files/milestone-documents/images/doc-034-big.jpg",
+        "alt": "Digitized page of the Emancipation Proclamation",
+        "caption": "Emancipation Proclamation, 1863.",
+        "credit": "U.S. National Archives, public domain (U.S. government document)",
+        "link": "https://www.archives.gov/milestone-documents/emancipation-proclamation"
+      }
     ]
   }
 }
