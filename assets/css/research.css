@@ -144,3 +144,28 @@
 .collection-related a{border:1px solid #445161;border-radius:20px;padding:6px 10px;text-decoration:none}
 @media(max-width:650px){.library-layout{display:block}.filter-panel{position:static;max-height:none;overflow:visible;overscroll-behavior:auto}.filter-panel label{margin-bottom:5px}.filter-panel:not(.mobile-open){display:none}.filter-panel.mobile-open{display:grid;grid-template-columns:1fr 1fr;gap:10px}.filter-panel h2,.filter-panel #filters-reset{grid-column:1/-1}.searchbar .theia-field input{height:49px;font-size:13px;padding:10px}.searchbar>.btn{min-height:49px;padding-inline:12px}.collection{min-height:195px;padding:18px}.collection-tabs{flex-wrap:nowrap;max-width:100%;overflow-x:auto;padding-bottom:5px}.collection-tabs button{white-space:nowrap}.collection-detail-metrics>div{padding:12px 9px}.collection-detail-metrics strong{font-size:26px}.collection-detail-metrics span{font-size:10px}.collection-detail-heading{gap:12px}.collection-detail-heading .collection-symbol{width:45px;height:45px;font-size:22px}}
 @media(prefers-reduced-motion:reduce){.collection:hover,.collection:focus-visible{transform:none}}
+
+/* Narrow viewports: let every result control and card shrink, rather than
+   clipping controls or causing document-level horizontal scrolling. */
+.library-layout>*,.result-list>*,.section-grid>*,.people-grid>*{min-width:0}
+.record-header,.record-bottom,.record-actions,.collection-footer{min-width:0;max-width:100%}
+.record-kind,.record-date,.record-card h3,.collection h3,.collection p,.person-heading{overflow-wrap:anywhere}
+@media(max-width:650px){
+ .header-inner{min-width:0;flex-wrap:wrap;row-gap:4px;column-gap:7px}
+ .wordmark{max-width:100%;flex:0 1 auto;white-space:normal}
+ .site-nav{max-width:100%;min-width:0;flex-wrap:wrap}
+ .nav-more>div{max-width:calc(100vw - 24px);min-width:0}
+ .container,.library-layout,.library-workspace,.result-bar,.searchbar,.library-top-tools,.library-categories,.collection-toolbar{max-width:100%;min-width:0}
+ .result-bar>div{max-width:100%;min-width:0;flex-wrap:wrap}
+ .result-bar select{min-width:0;max-width:100%;flex:1 1 130px}
+ .result-bar .btn{padding:7px 10px}
+ .searchbar{max-width:100%;min-width:0;flex-wrap:wrap}
+ .searchbar .theia-field{flex:1 1 195px;min-width:0;max-width:100%}
+ .searchbar .theia-field input{width:100%;max-width:100%;min-width:0}
+ .theia-identity{flex-wrap:wrap;gap:6px 10px}
+ .library-categories{width:100%;overflow-x:auto}
+ .filter-panel select{max-width:100%;min-width:0}
+ .collection-tabs{width:100%;min-width:0;overflow-x:auto}
+ .footer>*,.footer nav{max-width:100%;min-width:0}
+ .pagination{flex-wrap:wrap;max-width:100%}
+}
