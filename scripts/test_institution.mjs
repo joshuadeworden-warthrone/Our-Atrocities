@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const base=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=p=>fs.readFileSync(path.join(base,p),'utf8');
+const data=p=>JSON.parse(read('data/'+p+'.json'));
+const sandbox=vm.createContext({});
+vm.runInContext(read('assets/js/atlas-ux.js'),sandbox);
+const {cluster,geographicLabels}=sandbox.OAAtlas;
+const record=(id,lat,lng)=>({id,location:{lat,lng}});
+const items=[record('a',0,179),record('b',0,-179),record('c',30,20)];
+let result=cluster(items,2,'');
+assert.equal(result.clusters.length,1,'dateline cluster');
+assert.equal(result.clusters[0].members.length,2);
+assert.equal(result.singles.length,1);
+assert.equal(cluster(items,.13,'').singles.length,3,'zoom reveal');
+assert.equal(cluster(items,2,'a').singles.length,3,'selected marker separated');
+assert.equal(geographicLabels([{properties:{name:'Test'},geometry:{type:'Polygon',coordinates:[[[0,0],[2,0],[2,2],[0,2],[0,0]]]}}])[0].lat,1);
+const events=data('events'),goodRaw=data('good'),good=Array.isArray(goodRaw)?goodRaw:goodRaw.events,extra=data('expansion'),all=[...events,...good,...extra];
+assert.equal(new Set(all.map(e=>e.id)).size,all.length,'unique record identifiers');
+for(const e of extra){
+ assert.equal(e.status,'review');
+ assert.ok(e.review_notes?.length && e.sources?.length && e.location && e.date);
+ assert.ok(fs.existsSync(path.join(base,'events',e.id+'.html')));
+ assert.ok(e.sources.every(s=>s.url.startsWith('https://')));
+}
+const valid=all.filter(e=>Number.isFinite(e.location?.lat)&&Number.isFinite(e.location?.lng));
+const groups=cluster(valid,2,'');
+assert.equal(groups.singles.length+groups.clusters.reduce((n,g)=>n+g.members.length,0),valid.length);
+assert.ok(data('collections').length>=10);
+assert.ok(data('research-queue').length>=20);
+console.log('Passed spatial clustering, zoom and selection, geographic labels, unique records, draft provenance and catalog coverage.');
+console.log(all.length+' events, '+extra.length+' research drafts; '+data('collections').length+' collections.');

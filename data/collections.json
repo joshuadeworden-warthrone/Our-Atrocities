@@ -1,0 +1,218 @@
+[
+  {
+    "id": "rights",
+    "title": "Civil rights & resistance",
+    "description": "Movements against discriminatory systems and struggles for equality.",
+    "types": [
+      "protest-resistance",
+      "rights-law"
+    ],
+    "keywords": [
+      "jim-crow",
+      "segregation",
+      "apartheid",
+      "civil-rights",
+      "suffrage",
+      "stonewall"
+    ]
+  },
+  {
+    "id": "colonialism",
+    "title": "Colonialism & Indigenous history",
+    "description": "Conquest, dispossession and the lives of Indigenous communities.",
+    "types": [
+      "conquest-occupation"
+    ],
+    "keywords": [
+      "indigenous",
+      "native",
+      "indian",
+      "colonial",
+      "boarding-school",
+      "residential-school",
+      "aboriginal",
+      "chagos"
+    ]
+  },
+  {
+    "id": "labor",
+    "title": "Enslavement & labor exploitation",
+    "description": "Systems of coerced labor and the movements that challenged them.",
+    "types": [
+      "enslavement-forced-labor"
+    ],
+    "keywords": [
+      "labor",
+      "slave",
+      "slavery",
+      "convict-leasing"
+    ]
+  },
+  {
+    "id": "displacement",
+    "title": "Forced displacement",
+    "description": "Forced removal, internment and exile across historical periods.",
+    "types": [
+      "forced-removal"
+    ],
+    "keywords": []
+  },
+  {
+    "id": "medical",
+    "title": "Medical ethics",
+    "description": "Nonconsensual experimentation and institutional accountability.",
+    "types": [
+      "human-experimentation"
+    ],
+    "keywords": [
+      "sterilization",
+      "thalidomide",
+      "medical"
+    ]
+  },
+  {
+    "id": "repression",
+    "title": "Political repression",
+    "description": "Imprisonment, persecution, surveillance and constraints on civil rights.",
+    "types": [
+      "repression",
+      "torture-detention"
+    ],
+    "keywords": []
+  },
+  {
+    "id": "documents",
+    "title": "Covert operations & cover-ups",
+    "description": "Investigations of documented covert activity and concealment.",
+    "types": [
+      "covert-program",
+      "covert-intervention"
+    ],
+    "keywords": [
+      "watergate",
+      "corporate",
+      "cover-up"
+    ]
+  },
+  {
+    "id": "claims",
+    "title": "Claims & fact-checks",
+    "description": "Unproven and disproven claims separated from the established record.",
+    "types": [],
+    "keywords": []
+  },
+  {
+    "id": "justice",
+    "title": "Justice, reparations & reform",
+    "description": "Judicial accountability, acknowledgments and institutional reforms.",
+    "types": [
+      "justice-accountability",
+      "redress-apology"
+    ],
+    "keywords": [
+      "truth-commission",
+      "tribunal",
+      "reparations",
+      "inquiry"
+    ]
+  },
+  {
+    "id": "environment",
+    "title": "Environmental justice & public health",
+    "description": "Research-supported examples of institutional wrongdoing and public health reforms.",
+    "types": [
+      "environment-health"
+    ],
+    "keywords": [
+      "water",
+      "pfoa",
+      "tobacco",
+      "agent-orange",
+      "radiation"
+    ]
+  },
+  {
+    "id": "prevention",
+    "title": "Prevention & human progress",
+    "description": "Human rights, humanitarian aid, reforms and initiatives that protect people.",
+    "types": [
+      "humanitarian-aid",
+      "rights-law",
+      "welfare-opportunity",
+      "justice-accountability"
+    ],
+    "keywords": [
+      "human-rights",
+      "united-nations",
+      "peace",
+      "nonproliferation"
+    ]
+  },
+  {
+    "id": "press",
+    "title": "Press freedom & transparency",
+    "description": "Whistleblowing, access to records and public accountability.",
+    "types": [],
+    "keywords": [
+      "pentagon-papers",
+      "freedom-of-information",
+      "whistleblower",
+      "media-pennsylvania",
+      "watergate",
+      "declassification"
+    ]
+  },
+  {
+    "id": "mass-violence",
+    "title": "Mass violence & its consequences",
+    "description": "Historical research examining discrimination, conflict and the aftermath of atrocity.",
+    "types": [
+      "genocide",
+      "massacre",
+      "war-crime"
+    ],
+    "keywords": []
+  },
+  {
+    "id": "famine",
+    "title": "Famine & food policy",
+    "description": "Starvation, humanitarian response and policies affecting access to food.",
+    "types": [
+      "famine"
+    ],
+    "keywords": [
+      "food-for-peace"
+    ]
+  },
+  {
+    "id": "gender",
+    "title": "Gender, sexuality & equality",
+    "description": "Discriminatory policies, resistance, equal rights and gendered harms.",
+    "types": [],
+    "keywords": [
+      "women",
+      "womens",
+      "gender",
+      "stonewall",
+      "lavender",
+      "comfort-women",
+      "me-too",
+      "metoo",
+      "title-ix",
+      "nineteenth-amendment"
+    ]
+  },
+  {
+    "id": "disability",
+    "title": "Disability rights & institutional ethics",
+    "description": "Institutional discrimination, accessibility and disability rights reform.",
+    "types": [],
+    "keywords": [
+      "disabilities",
+      "disability",
+      "capitol-crawl",
+      "section-504",
+      "eugenic"
+    ]
+  }
+]

@@ -206,6 +206,7 @@
   }
   function setHover(obj, on) { if (obj) obj.userData.hoverTarget = on ? 1 : 0; }
   function setActive(id) { live.forEach(function (o) { o.userData.active = o.userData.event && o.userData.event.id === id; }); }
+  function track(o) { if(live.indexOf(o)===-1)live.push(o); }
   function prune(keep) { live = live.filter(function (o) { return keep(o); }); }
   var last = performance.now();
   function tick(now) {
@@ -266,7 +267,7 @@
   mountLogo(document.querySelector('.brand-mark'));
 
   window.OAIcons = {
-    make: make, setHover: setHover, setActive: setActive, prune: prune, glyphs: GLYPHS,
+    make: make, setHover: setHover, setActive: setActive, prune: prune, track: track, glyphs: GLYPHS,
     setScale: function (s) { globalScale = s; },
     setCrowd: function (obj, f) { if (obj) obj.userData.crowdT = f; }
   };

@@ -10,7 +10,7 @@ GitHub Action, since some build machines cannot reach web.archive.org.
 """
 import json, sys, time, urllib.parse, urllib.request
 
-FILES = ["data/events.json", "data/good.json", "data/people.json"]
+FILES = ["data/events.json", "data/expansion.json", "data/good.json", "data/people.json"]
 UA = "OurAtrocitiesArchiver/1.0 (+https://github.com/joshuadeworden-warthrone/Our-Atrocities)"
 
 
