@@ -153,3 +153,5 @@ body.theia-open .theia { z-index: 92; }
 .ask-chip .ask-clear { border-radius: 999px; padding: 3px 10px; font-size: 12px; border-color: #6b5a28; }
 body.theia-open .ask-chip { display: none; }
 @media (max-width: 700px) { .ask-chip { bottom: auto; top: 98px; } .ask-chip .ask-q { max-width: 44vw; } }
+/* Gold border glow on every Theia bar (Joshua, Dec 18). */
+.theia-form, .theia-toggle { border-color: #d1ae75; box-shadow: 0 0 0 1px #d1ae7533, 0 0 14px 1px rgba(240, 200, 90, .32); }

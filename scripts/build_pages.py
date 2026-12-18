@@ -33,13 +33,27 @@ def cited(ev, text):
     """Escape text and turn inline markers like [s3] into numbered source references."""
     return re.sub(r"\s*\[(s\d+)\]", lambda m: ref(ev, m.group(1)), e_(text))
 
+NAV_LINKS = [("index.html", "Atlas"), ("library.html", "Library"), ("collections.html", "Collections"), ("people/index.html", "People")]
+MORE_LINKS = [("now.html", "Now · updates"), ("progress.html", "The Good · progress &amp; repair"), ("history/index.html", "Country histories"),
+              ("transparency.html", "Transparency"), ("methodology.html", "Evidence standard"), ("research.html", "Research sources"), ("about.html", "About our mission")]
+
+def site_header(root):
+    """The same Our Atrocities header (logo, wordmark, nav) used on the research pages. root is the path to the site root."""
+    nav = "".join(f'<a href="{root}{h}">{t}</a>' for h, t in NAV_LINKS)
+    more = "".join(f'<a href="{root}{h}">{t}</a>' for h, t in MORE_LINKS)
+    return (f'<header class="site-header"><div class="header-inner"><a class="wordmark" href="{root}index.html">'
+            f'<img class="brand-symbol" src="{root}assets/img/favicon.svg" alt="" width="25" height="25"><span>Our <strong>Atrocities</strong></span></a>'
+            f'<nav class="site-nav" aria-label="Main navigation">{nav}<details class="nav-more"><summary>More</summary><div>{more}</div></details></nav></div></header>')
+
 def page(title, desc, body, canonical):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
 <link rel="canonical" href="{e_(canonical if canonical.startswith("http") else site_url() + canonical)}">
 <style>body{{max-width:760px;margin:40px auto;padding:0 18px;font:17px/1.6 system-ui,sans-serif;background:#05070d;color:#e8ebf2}}a{{color:#e0a458}}h2{{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#e0a458;margin-top:28px}}blockquote{{border-left:3px solid #e0a458;margin:12px 0;padding:6px 12px;background:#121a2b}}.meta,.note{{color:#9aa3b5;font-size:15px}}.banner{{background:#3a2a10;border:1px solid #7a5a20;padding:8px 12px;border-radius:8px}}</style>
+<link rel="icon" href="../assets/img/favicon.svg"><link rel="stylesheet" href="../assets/css/site-header.css?v=20261218h">
 </head><body>
+{site_header("../")}
 <p><a href="../index.html">&larr; Back to the map</a></p>
 {body}
 </body></html>
