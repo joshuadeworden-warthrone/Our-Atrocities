@@ -11,6 +11,24 @@ try{
  await visible('#oa-atlas-status-text');
  await page.waitForFunction(()=>document.querySelectorAll('.oa-cluster-anchor:not(.behind) .oa-cluster-button').length>0,{},{timeout:45000});
  await page.locator('#oa-atlas-loading').waitFor({state:'hidden',timeout:45000});
+ assert.equal(await page.locator('.oa-map-scope').count(),0,'ornamental Explore label removed');
+ await page.locator('#toggle-filters').click();await visible('#filters');
+ assert.equal(await page.locator('#filters input[type=search]').count(),0,'no duplicate atlas search input');
+ await visible('#theia-q');await page.locator('#close-filters').click();
+ await visible('#otd-btn');await page.locator('#otd-btn').click();await visible('#otd');
+ if(await page.locator('#otd [data-share-day]').count()){
+ await visible('#otd [data-share-day]');
+ assert.ok(await page.evaluate(()=>{const panel=document.querySelector('#otd').getBoundingClientRect(),button=document.querySelector('#otd [data-share-day]').getBoundingClientRect();return button.width<panel.width&&button.right<=panel.right&&button.left>=panel.left&&button.height>=36;}),'On This Day share action is compact and fully contained');
+ }else assert.ok(await page.locator('#otd .notes').isVisible(),'no dated record: no share action');
+ assert.equal(await page.locator('#otd-btn').getAttribute('aria-expanded'),'true');
+ await page.locator('#otd [data-close]').click();
+ assert.equal(await page.locator('#otd-btn').getAttribute('aria-expanded'),'false');
+ assert.ok(await page.locator('.oa-nav-more summary').evaluate(el=>parseFloat(getComputedStyle(el,'::after').width)<parseFloat(getComputedStyle(el).fontSize)*.65),'atlas More chevron proportional');
+ // History document cards expose a single-line summary.
+ await page.locator('#topics-open').click();await visible('.topic-card .teaser');
+ assert.ok(await page.locator('.topic-card .teaser').first().evaluate(el=>el.textContent.endsWith('.')&&getComputedStyle(el).whiteSpace==='nowrap'),'history teaser is one line');
+ await page.locator('#topics-close').click();
+ console.log('Passed single-search atlas, document summaries, proportional More chevron and On This Day share layout.');
  // A visible cluster must win against the underlying polygon/3D object, without any second click.
  const candidates=page.locator('.oa-cluster-anchor:not(.behind) .oa-cluster-button');
  let marker=null;
@@ -109,11 +127,14 @@ try{
   assert.ok(result.eye,'Theia eye is inside the search input');assert.ok(result.arrow,'language chevron remains inset and visible');
  }
  await checkLibraryControls();
+ await visible('.record-card .record-summary');
+ assert.ok(await page.locator('.record-card .record-summary').first().evaluate(el=>el.textContent.endsWith('.')&&getComputedStyle(el).whiteSpace==='nowrap'),'single-line catalogue description');
+ assert.ok(await page.locator('.site-nav .nav-more summary').evaluate(el=>parseFloat(getComputedStyle(el,'::after').width)<parseFloat(getComputedStyle(el).fontSize)*.65),'research More chevron proportional');
  assert.ok(await page.locator('#library-filters').isHidden(),'filter dialog starts closed');
  await page.locator('#mobile-filters').click();await visible('#library-filters');
  assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'),'true');
  await page.keyboard.press('Escape');await page.locator('#library-filters').waitFor({state:'hidden'});
- assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'),'false');
+ await page.waitForFunction(()=>document.querySelector('#mobile-filters').getAttribute('aria-expanded')==='false');
  assert.ok(await page.locator('.record-media').count()>0,'record cards include media or explicit fallback');
  assert.ok(await page.locator('.record-media-missing').count()>0,'uncatalogued media is labelled');
  await page.locator('#library-query').fill('Civil Rights Act of 1964');
@@ -139,12 +160,16 @@ try{
  assert.ok(await page.locator('.record-media figcaption a').first().getAttribute('href'),'image attribution visible');
  console.log('Library query, filter dialog, image attribution and save passed.');
  await open('collections.html');await visible('.collection');
+ async function checkCollectionEye(){
+  await visible('.collection-search .theia-eye');assert.ok(await page.evaluate(()=>{const input=document.querySelector('#collection-query').getBoundingClientRect(),eye=document.querySelector('.collection-search .theia-eye').getBoundingClientRect();return eye.width>0&&eye.left>=input.left&&eye.right<=input.right&&eye.top>=input.top&&eye.bottom<=input.bottom;}),'golden Theia eye inside collection input');
+ }
+ await checkCollectionEye();
  await page.locator('.collection-tabs button[data-collection-group=rights]').click();
  await page.waitForFunction(()=>document.querySelectorAll('.collection-group').length===1);
  await page.locator('.collection').first().click();await visible('#collection-detail');
  await visible('#exhibition-timeline');
  await visible('#exhibition-context');
- await visible('#exhibition-records');
+ await visible('#exhibition-records');await checkCollectionEye();console.log('Passed Theia eye placement on the Collections overview and exhibition.');
  await visible('#exhibition-sources');
  await page.locator('#collection-detail [data-oa-save=collection]').click();
  assert.equal(await page.locator('#collection-detail [data-oa-save=collection]').getAttribute('aria-pressed'),'true');
@@ -198,6 +223,9 @@ try{
  await open('index.html');await visible('#oa-atlas-status-text');
  await page.locator('[data-view=list]').click();await visible('#oa-atlas-list');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile atlas overflow');
+ await page.evaluate(()=>{location.hash='q=Civil%20Rights%20Act&from=all';});
+ await page.waitForFunction(()=>document.querySelector('#ask-chip .ask-q')?.textContent.includes('Civil Rights Act'));
+ assert.equal(await page.locator('#filters input[type=search]').count(),0);
  assert.deepEqual(errors,[],'no uncaught page errors');
  console.log('Passed desktop 3D cluster click, 2D and list fallback, research filtering, saving, collections, portraits, dedicated views and mobile width checks.');
 } catch(error){ console.error('Browser smoke test failed at '+page.url()+': '+error.message);console.error('Uncaught page errors:',errors);throw error; } finally {await browser.close();}

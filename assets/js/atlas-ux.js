@@ -145,7 +145,8 @@
     $('toggle-facts').textContent=lang('History','Historia');
     $('toggle-facts').title=lang('Documented historical records','Registros históricos documentados');
     var good=$('toggle-good');if(good)good.title='The Good · progress, prevention and repair';
-    var scope=document.createElement('span');scope.className='oa-map-scope';scope.textContent=lang('Explore','Explorar');tabs.prepend(scope);
+    // History, Covert and Claims are self-explanatory. No decorative tab label.
+    var legacyQuery=$('f-q');if(legacyQuery){var oldField=legacyQuery.closest('label');if(oldField)oldField.remove();else legacyQuery.remove();}var oldSuggest=$('f-suggest');if(oldSuggest)oldSuggest.remove();
 
     var oldAbout=$('open-about');if(oldAbout){oldAbout.textContent=lang('About','Acerca de');oldAbout.title='About the atlas';}
     var settings=$('open-settings');if(settings)header.appendChild(settings);
@@ -285,7 +286,8 @@
   function recordRow(e){
     var status=e.status==='published'?'Published':'Under review', evidence=String(e.evidence_strength||'Not assessed').replace(/-/g,' '),type=String((e.type||{}).primary||'Historical record').replace(/-/g,' ');
     var precision=window.OAResearch?window.OAResearch.precision(e):{label:'Location precision not recorded',exact:false};
-    return '<a class="oa-record-row" data-record="'+esc(e.id)+'" href="events/'+esc(e.id)+'.html?view=text"><span class="oa-row-symbol" aria-hidden="true">'+esc(markerGlyph(e))+'</span><div class="oa-row-copy"><span class="oa-row-type">'+esc(type)+'</span><b>'+esc(e.title)+'</b><span>'+esc((e.date||{}).display)+' · '+esc((e.location||{}).country)+'</span><span class="oa-row-evidence"><i class="'+(e.status==='published'?'published':'review')+'">'+esc(status)+'</i> · '+esc(evidence)+'</span><span class="oa-row-precision '+(precision.exact?'exact':'uncertain')+'">'+esc(precision.label)+'</span></div><span class="oa-row-arrow" aria-hidden="true">›</span></a>';
+    var description=window.OAResearch&&window.OAResearch.describeRecord?window.OAResearch.describeRecord(e):'Explore the historical context and supporting evidence.';
+    return '<a class="oa-record-row" data-record="'+esc(e.id)+'" href="events/'+esc(e.id)+'.html?view=text"><span class="oa-row-symbol" aria-hidden="true">'+esc(markerGlyph(e))+'</span><div class="oa-row-copy"><span class="oa-row-type">'+esc(type)+'</span><b>'+esc(e.title)+'</b><span class="oa-row-description" title="'+esc(description)+'">'+esc(description)+'</span><span>'+esc((e.date||{}).display)+' · '+esc((e.location||{}).country)+'</span><span class="oa-row-evidence"><i class="'+(e.status==='published'?'published':'review')+'">'+esc(status)+'</i> · '+esc(evidence)+'</span><span class="oa-row-precision '+(precision.exact?'exact':'uncertain')+'">'+esc(precision.label)+'</span></div><span class="oa-row-arrow" aria-hidden="true">›</span></a>';
   }
   function byDate(a,b){return (parseInt((a.date||{}).start,10)||0)-(parseInt((b.date||{}).start,10)||0)||a.title.localeCompare(b.title);}
   function scoped(q,records){
