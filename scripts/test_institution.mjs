@@ -132,3 +132,25 @@ assert.throws(()=>sandbox.OAAtlas.selectHistoricalDate(dated,'1850-01-01'));
 assert.ok(all.filter(R.hasSpecificDescription).length>=100,'expanded individually written catalogue scopes');
 assert.ok(Object.keys(data('media').events).length>=106,'expanded real source media catalogue');
 console.log('Passed collision separation, date-filtered historical geometry, expanded record descriptions and image catalogue.');
+
+// Claims must remain explicit research drafts, not verified incidents.
+const addedClaims=extra.filter(e=>e.claim_theme);
+assert.equal(addedClaims.length,19);
+assert.equal(all.filter(e=>['unproven','disproven'].includes(e.evidence_strength)).length,34);
+for(const e of addedClaims){
+ assert.equal(e.status,'review');assert.equal(e.responsible.length,0);assert.equal(e.scale.killed,null);
+ assert.equal(e.location.precision,'representative');assert.ok(e.summary.endsWith('.'));
+ assert.ok(e.sources.length>=2);assert.ok(e.theory.what_is_supported.length&&e.theory.what_is_not_supported.length);
+ const sourceIds=new Set(e.sources.map(s=>s.id));for(const source of e.sources)assert.match(source.url,/^https:\/\//);
+ for(const claim of e.claims)for(const source of claim.sources_for)assert.ok(sourceIds.has(source));
+ for(const m of JSON.stringify(e.sections).matchAll(/\[(s\d+)\]/g))assert.ok(sourceIds.has(m[1]));
+ assert.ok(read('events/'+e.id+'.html').includes('"@type":"Thing"')||read('events/'+e.id+'.html').includes('"@type": "Thing"'));
+}
+const claimIndex=data('theia-index'),claimAliases=data('theia-aliases');
+const claimVM=vm.createContext({window:{},document:fakeDoc,fetch:async p=>({ok:true,json:async()=>p.includes('theia-index')?claimIndex:p.includes('theia-aliases')?claimAliases:p.includes('expansion')?extra:[]})});
+vm.runInContext(read('assets/js/theia.js'),claimVM);
+for(const [q,id] of [['Rothschilds','rothschild-conspiracy-myth'],['Bermuda Triangle','bermuda-triangle'],['Antarctica','antarctica-claims'],['Illuminati','illuminati-world-control'],['New World Order','new-world-order-claim'],['HAARP','haarp-weather-control']]){
+ const matches=Array.from(await claimVM.window.Theia.searchScoped(q,all.filter(x=>['unproven','disproven'].includes(x.evidence_strength)).map(x=>x.id)));
+ assert.ok(matches.slice(0,5).includes(id),q+' finds '+id);
+}
+console.log('Claim review status, source references, text pages and Theia discovery passed.');

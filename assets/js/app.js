@@ -184,6 +184,7 @@
     s.region = REGIONS[p.get('region')] ? p.get('region') : '';
     s.has = (p.get('has') || '').split(',').filter(function (k) { return ['t1', 'dc', 'ps', 'sub'].indexOf(k) !== -1; });
     s.section = SECTIONS[p.get('section')] ? p.get('section') : '';
+    if(s.section==='claims'&&!p.has('from'))s.from=null;
     s.covert = s.section === 'covert';
     return s;
   }
@@ -782,13 +783,14 @@
   function storyHead(e) {
     var good = isGood(e);
     var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
-    h += '<h2><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
+    var claim=isTheory(e);
+    h += '<h2><span class="eyebrow">' + esc(claim?'Claim check':((typeInfo[e.type.primary] || {}).label || '')) + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
     var par = e.parent && events.find(function (x) { return x.id === e.parent; });
     if (par) h += '<p class="part-of">Part of <button type="button" class="link" data-go="' + esc(par.id) + '">' + esc(par.title) + '</button></p>';
     h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
     if(window.OAResearch){var prec=window.OAResearch.precision(e);h+='<p class="oa-location-precision"><span class="'+(prec.exact?'exact':'uncertain')+'">'+esc(prec.label)+'</span> · <a href="glossary.html">What location precision means</a></p>';}
-    h += '<p class="meta">' + (good ? 'Done by: ' : 'Responsible: ') + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
-    h += [e.type.primary].concat(e.type.secondary || []).map(function (t) {
+    if(!claim) h += '<p class="meta">' + (good ? 'Done by: ' : 'Responsible: ') + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
+    if(!claim) h += [e.type.primary].concat(e.type.secondary || []).map(function (t) {
       var ti = typeInfo[t] || { label: t, color: '#888' };
       return '<span class="tag" style="border-color:' + ti.color + '">' + esc(ti.label) + '</span>';
     }).join('');
@@ -801,18 +803,18 @@
 
     h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="library.html">Research library</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
     if (good) { var helped = amountText(e.scale && e.scale.affected); if (helped) h += '<span class="tag good">Helped: ' + esc(helped) + '</span>'; }
-    else h += '<span class="tag">Killed: ' + esc(killedText(e)) + '</span>';
+    else if(!claim) h += '<span class="tag">Killed: ' + esc(killedText(e)) + '</span>';
     return h;
   }
   function storyHtml(e) {
     var s = e.sections || {};
-    var good = isGood(e);
-    var T = good ? { who_was_affected: 'Who benefited', what_those_responsible_said: 'What officials said', what_is_disputed: 'Limits and debates' } : {};
+    var good = isGood(e), claim = isTheory(e);
+    var T = claim ? {what_happened:'Background and origin',who_was_affected:'Why this matters',what_the_records_show:'What the records show'} : good ? { who_was_affected: 'Who benefited', what_those_responsible_said: 'What officials said', what_is_disputed: 'Limits and debates' } : {};
     var title = function (k) { return T[k] || SECTION_TITLES[k]; };
     var h = storyHead(e);
     h += figureHtml(e, false);
-    if (e.evidence_strength === 'disproven') h += '<div class="banner theory disproven"><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim. It is listed so readers can see what the evidence shows.</div>';
-    else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
+    if (e.evidence_strength === 'disproven') h += '<div class="banner theory disproven"><b>Disproven theory.</b> Available evidence contradicts the specific claim examined here. This is not a documented atrocity.</div>';
+    else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The available record does not establish the specific claim. Below is what is and is not supported.</div>';
     if (e.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
 
     h += usRoleHtml(e);
@@ -1376,7 +1378,18 @@
     var u = ((e.current && e.current.updates) || []).map(function (x) { return x.date || ''; }).sort();
     return u[u.length - 1] || (e.current && e.current.as_of) || '';
   }
+  var CLAIM_THEMES={'rothschild-conspiracy-myth':'power','deep-state-theory':'power','israel-us-policy-influence':'power','federal-reserve-american-dream-claims':'power','roswell-incident':'government','area-51':'government','mlk-assassination-conspiracy':'government','jfk-assassination-conspiracy':'government','nine-eleven-inside-job':'government','nine-eleven-unresolved-questions':'government','moon-landing-hoax':'government','chemtrails':'science','vaccines-autism-claim':'health','operation-infektion':'health','havana-syndrome':'health'};
+  function claimTheme(e){return e.claim_theme||CLAIM_THEMES[e.id]||'other';}
+  function claimFeatured(pool){return ['rothschild-conspiracy-myth','bermuda-triangle','antarctica-claims'].map(function(id){return pool.find(function(e){return e.id===id;});}).filter(Boolean);}
   function topicGroups() {
+    if(state.section==='claims')return [
+      ['Power, finance and secret societies',function(e){return claimTheme(e)==='power';}],
+      ['Government secrecy and contested events',function(e){return claimTheme(e)==='government';}],
+      ['Geographic mysteries and folklore',function(e){return claimTheme(e)==='mysteries';}],
+      ['Science, technology and archaeology',function(e){return claimTheme(e)==='science';}],
+      ['Health and medical misinformation',function(e){return claimTheme(e)==='health';}],
+      ['Other claims',function(){return true;}]
+    ];
     if (state.section === 'good') {
       return [['Justice, redress & accountability', function(e){return ['redress-apology','justice-accountability'].indexOf(e.type.primary)!==-1;}],
         ['Civil rights & reform',function(e){return e.type.primary==='rights-law';}],
@@ -1392,7 +1405,7 @@
   function cardBadge(e) {
     if (state.section === 'now') return '<span class="badge now">' + esc(NOW_STATUS[e.current.status] || e.current.status) + (lastUpdate(e) ? ' · ' + esc(lastUpdate(e)) : '') + '</span>';
     if (state.section === 'good') return '';
-    return '<span class="badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span>';
+    return '<span class="badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span>'+(state.section==='claims'&&e.status!=='published'?'<span class="badge">Under review</span>':'');
   }
   function compactCard(e) {
     var rv = revealedYear(e);
@@ -1414,7 +1427,7 @@
       groups = TYPES.filter(function (t) { return GOOD_TYPES.indexOf(t[0]) === -1; }).map(function (t) { return [t[1], function (e) { return e.type.primary === t[0]; }]; })
         .concat([['Other', function () { return true; }]]);
     }
-    var feat = state.section === 'covert' ? featuredList(pool.filter(function(e){return !isTheory(e);})) : [];
+    var feat = state.section==='claims'?claimFeatured(pool):state.section === 'covert' ? featuredList(pool.filter(function(e){return !isTheory(e);})) : [];
     feat.forEach(function (e) { used[e.id] = 1; });
     var byDate = state.section === 'now';
     var html = groups.map(function (g) {
@@ -1425,7 +1438,7 @@
       else list.sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
       return groupHtml(g[0], list);
     }).join('');
-    if (feat.length) html = groupHtml('Featured Files', feat, true) + html;
+    if (feat.length) html = groupHtml(state.section==='claims'?'Featured Claims':'Featured Files', feat, true) + html;
     $('topics-body').innerHTML = html || '<p class="notes">No topics match the current filters.</p>';
   }
   // A link straight to one story opens the tab that story belongs to.
@@ -1439,7 +1452,7 @@
   function setSection(sec) {
     if (!$('story').hidden) { $('story').hidden = true; state.event = ''; if (window.OAIcons) window.OAIcons.setActive(null); }
     // A new section starts clean: Theia's question and any filters from the last section are dropped.
-    var color = state.color; state = defaultState(); state.color = color; state.section = sec; state.covert = sec === 'covert';
+    var color = state.color; state = defaultState(); state.color = color; state.section = sec; state.covert = sec === 'covert'; if(sec==='claims')state.from=null;
     var tq = $('theia-q'); if (tq) tq.value = '';
     if (tour.active) endTour();
     refreshFilterOptions();

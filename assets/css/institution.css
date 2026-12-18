@@ -357,3 +357,6 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution .node-anchor .node-label{left:var(--oa-dx,0px);bottom:calc(23px - var(--oa-dy,0px))}
 .oa-marker-displaced::after{content:"";position:absolute;left:0;top:0;width:var(--oa-leader-length,0px);height:1px;transform-origin:0 50%;transform:rotate(var(--oa-leader-angle,0rad));background:#d1ae75a8;pointer-events:none;z-index:-1}
 .oa-flat-marker-leader{stroke:#d1ae75a8;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
+
+/* Allow evidence and editorial-status badges to wrap in narrow atlas panels. */
+#topics[data-section="claims"] .topic-card .card-top{flex-wrap:wrap;gap:5px}
