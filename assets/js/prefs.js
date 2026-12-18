@@ -84,7 +84,7 @@
       'Cada afirmación enlaza a su fuente. Primero van los registros primarios, como expedientes judiciales, archivos gubernamentales e investigaciones oficiales. Nunca se cita Wikipedia.',
     'This is a pre-release. Every event is still being checked, and you can report errors from any event.':
       'Esta es una versión preliminar. Todos los eventos se siguen revisando y puedes informar de errores desde cualquier evento.',
-    'Browse the lessons': 'Ver las lecciones', 'Explore on my own': 'Explorar por mi cuenta', 'Read the evidence standard': 'Leer el criterio de pruebas',
+    'Browse the lessons': 'Ver las lecciones', 'Explore on my own': 'Explorar por mi cuenta', 'Read the evidence standard': 'Leer el criterio de pruebas', 'Our mission': 'Nuestra misión', 'Support the research': 'Apoyar la investigación', 'Donate': 'Donar', 'Our mission is to make the documented record of what people have done to one another easy to find and impossible to quietly forget, and to honor those who exposed it.': 'Nuestra misión es que el registro documentado de lo que las personas se han hecho unas a otras sea fácil de encontrar e imposible de olvidar en silencio, y honrar a quienes lo sacaron a la luz.',
     'Evidence standard': 'Criterio de pruebas', 'Report an error': 'Informar de un error', 'Suggest an event': 'Sugerir un evento', 'Share today\'s story': 'Compartir la historia de hoy', 'Story of the day': 'Historia del día',
     'Pre-release: entries marked draft are still being checked against their sources.': 'Versión preliminar: las entradas marcadas como borrador aún se están verificando con sus fuentes.',
     'This week in history': 'Esta semana en la historia', 'On this day': 'Tal día como hoy',
