@@ -43304,5 +43304,3302 @@
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
       }
     ]
+  },
+  {
+    "id": "ancient-astronauts",
+    "title": "Ancient astronauts: did aliens build the pyramids?",
+    "status": "review",
+    "location": {
+      "name": "Giza pyramids, Egypt",
+      "country": "Egypt",
+      "lat": 29.9792,
+      "lng": 31.1342,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1968",
+      "end": "",
+      "display": "1968 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: archaeologists and institutions, said to hide evidence that aliens built ancient monuments; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The ancient-astronaut theory holds that extraterrestrial visitors helped ancient peoples build monuments such as the pyramids. Erich von Däniken's 1968 best-seller 'Chariots of the Gods' popularized it, and television series such as 'Ancient Aliens' still repeat it [s1]. Archaeology has found the workers' towns, bakeries and supply systems that show how people built Giza [s1].",
+      "who_was_affected": "No direct victims. The theory credits outsiders with work that excavations attribute to the ancient peoples themselves [s1].",
+      "what_the_records_show": "Excavated settlements and building evidence at sites such as Giza, Göbekli Tepe and Troy document human construction [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The ancient-astronaut theory claims aliens helped build ancient wonders; excavations show the human workforces, tools and supply systems behind them, and no alien evidence has been found.",
+      "background": "Ancient monuments such as the Giza pyramids took huge planning and labour, and their scale has long impressed visitors [s1].",
+      "origins": "Von Däniken's 'Chariots of the Gods' (1968) proposed that aliens helped build monuments such as the pyramids; he later said his book contained 238 question marks and that he had 'asked' rather than claimed [s1]. He died in January 2026 [s1].",
+      "documented_facts": [
+        {
+          "text": "At Giza, archaeologists have found planned worker settlements, bakeries and food-supply systems.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Göbekli Tepe's great pillars were raised by hunter-gatherers without writing.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Troy's successive settlement layers show gradual human rebuilding.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The size and precision of ancient monuments.",
+          "reliability": "Impressive, but excavations show the human labour and organization behind them [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Von Däniken's questions about how ancient people could have done it.",
+          "reliability": "Questions are not evidence; the author himself described his book as asking, not claiming [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Worker towns, bakeries and supply systems at Giza document a human workforce [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Skilled ancient societies organized labour and food over long periods; archaeology traces this step by step [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Exact building techniques at some ancient sites are still debated by archaeologists; these are questions about how people built them, not whether people did."
+      ],
+      "assessment": "Unproven. No artefact, record or remains of extraterrestrial visitors has been found, and excavations document the human builders of the monuments cited [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Aliens helped build the pyramids.",
+        "believers_say": "Ancient people lacked the technology.",
+        "evidence": "Excavated worker settlements, bakeries and supply systems at Giza show a human workforce [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Von Däniken claimed proof of alien visits.",
+        "believers_say": "His book proved it.",
+        "evidence": "He said his book posed 238 questions and only 'asked' [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1968",
+        "event": "'Chariots of the Gods' is published.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2026-01",
+        "event": "Erich von Däniken dies.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might people find it easier to credit aliens than ancient workers?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Blum, S., \"Why do some people still believe that aliens shaped ancient civilizations?\" (2026, from The Conversation)",
+        "publisher": "Live Science",
+        "url": "https://www.livescience.com/archaeology/why-do-some-people-still-believe-that-aliens-shaped-ancient-civilizations",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "atlantis-lost-civilizations",
+      "uap-disclosure"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "atlantis-lost-civilizations",
+    "title": "Atlantis and lost civilizations: Plato's story and the search for it",
+    "status": "review",
+    "location": {
+      "name": "Atlantic Ocean beyond the Strait of Gibraltar (where Plato placed Atlantis)",
+      "country": "International waters",
+      "lat": 36.0,
+      "lng": -7.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "-360",
+      "end": "",
+      "display": "Plato's account c. 360 BCE; searches to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: archaeologists and historians, said to ignore or hide a lost advanced civilization; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Atlantis appears in two dialogues by the Greek philosopher Plato, 'Timaeus' and 'Critias,' written around 360 BCE [s1]. He described a powerful island civilization near what is now the Strait of Gibraltar that sank about 9,000 years before his time [s1]. 'Few, if any, scientists think Atlantis existed'; many classicists read it as Plato's illustration of his ideas about ideal societies and moral decline [s1].",
+      "who_was_affected": "No victims; the theory is a claim about lost history.",
+      "what_the_records_show": "Plato's dialogues are the only ancient source for Atlantis [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Atlantis is a sunken civilization in Plato's philosophical dialogues; no archaeological trace of it has been found, and most scholars treat it as a teaching story.",
+      "background": "Plato said the story had been passed down by poets and priests, and described concentric islands in the Atlantic [s1].",
+      "origins": "The account comes only from Plato [s1]. Later searchers have proposed many real places; oceanographer Robert Ballard notes the eruption of Santorini about 3,600 years ago coincided with the collapse of Minoan civilization, but he does not think Santorini was Atlantis because the timing does not match Plato's date [s1].",
+      "documented_facts": [
+        {
+          "text": "Plato's 'Timaeus' and 'Critias' are the earliest and only ancient accounts of Atlantis.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Classicist James Romm argues Plato used the story to express his philosophical ideas.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Plato's detailed description.",
+          "reliability": "A single literary source, written by a philosopher who used invented stories to make arguments; it is not corroborated [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Real ancient disasters such as the Santorini eruption.",
+          "reliability": "Real, but they do not match Plato's time or place [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "No archaeological remains of Plato's Atlantis have been found, and few if any scientists think it existed [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A moral tale by Plato about pride and decline, perhaps colored by memories of real floods and eruptions [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Whether real disasters, such as the Santorini eruption, shaped the story Plato told is still discussed [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Unproven. The only source is Plato's dialogues, scholars read it largely as philosophy, and no physical evidence of the civilization has been found [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Atlantis was a real civilization that sank.",
+        "believers_say": "Plato recorded true history passed down by priests.",
+        "evidence": "Plato is the only source, and no remains have been found; few if any scientists think it existed [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Plato wrote about Atlantis.",
+        "believers_say": "The story is ancient.",
+        "evidence": "True: in 'Timaeus' and 'Critias,' around 360 BCE [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "c. 1600 BCE",
+        "event": "Santorini erupts; the Minoan civilization later collapses (about 3,600 years ago).",
+        "source_id": "s1"
+      },
+      {
+        "date": "c. 360 BCE",
+        "event": "Plato writes 'Timaeus' and 'Critias.'",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might a philosopher invent a story, and how can we tell myth from history?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Drye, W., \"Atlantis\" (2017, updated 2025)",
+        "publisher": "National Geographic",
+        "url": "https://www.nationalgeographic.com/history/article/atlantis",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "ancient-astronauts",
+      "tartaria-mud-flood"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "tartaria-mud-flood",
+    "title": "Tartaria and the 'mud flood': an empire that never was",
+    "status": "review",
+    "location": {
+      "name": "Central Asia and Siberia (the region old European maps labeled 'Tartary')",
+      "country": "Russia; Mongolia; Central Asia",
+      "lat": 50.0,
+      "lng": 80.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2010s",
+      "end": "",
+      "display": "Online theory, 2010s to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: historians and elites, said to have erased a global empire and its buildings from history; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Tartaria theory claims that a vast, advanced empire once spanned the world, built landmarks such as the U.S. Capitol and Notre-Dame, and was wiped out by 'mud floods,' with its history erased [s1][s2]. 'Tartary' was a real name Europeans and Russians used for a large region of Asia, not an empire with global reach [s1]. A fact-check found 'no historical or scientific evidence' for the theory [s2].",
+      "who_was_affected": "No victims; scholars are concerned by the claim that an elite civilization was systematically erased [s1].",
+      "what_the_records_show": "Historical maps and building records explain the features cited [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Tartaria is an online theory of a lost global empire buried by 'mud floods'; it misreads old maps that used 'Tartary' for a region of Asia and ordinary features like basement windows.",
+      "background": "Western Europeans and Russians used 'Tartary' for a large region of Asia; the word 'tartar' meant 'barbarian,' and Martino Martini's mid-1600s book helped spread the vague label [s1].",
+      "origins": "The theory is 'relatively new'; interest has grown over the last decade, mainly on social media [s1]. Believers claim landmarks such as the U.S. Capitol, Notre-Dame, the Taj Mahal and the Tower of Jewels at San Francisco's 1915 fair as Tartarian [s1].",
+      "documented_facts": [
+        {
+          "text": "'Tartary' was a European and Russian name for a large region of Asia, and today the related term mainly refers to the Crimean Tatars.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Ground-level windows are often used to light basements, and road levels have been built up over time, covering lower parts of buildings.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Old maps labelled 'Tartaria.'",
+          "reliability": "Misread: they name a region, not a global empire [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "evidence": "Windows 'going into the ground' as signs of a mud flood.",
+          "reliability": "Explained by basements and built-up road levels [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The buildings claimed as Tartarian have documented, separate histories; the fact-check found no historical or scientific evidence for the empire or a global mud flood [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Sharing misinformation online helps believers bond and feel they belong, communication scholars find [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Why the theory has spread so widely since the 2010s is a subject for communication research; the sources reviewed here point to belonging and online community [s1]."
+      ],
+      "assessment": "Unproven. No historical record or geological layer supports a lost global empire or a worldwide mud flood, and its main exhibits have ordinary explanations [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "A global Tartarian empire built the world's great buildings.",
+        "believers_say": "Its architecture was taken over and its history erased.",
+        "evidence": "'Tartary' was a European label for part of Asia; the fact-check found no evidence of such an empire [s1][s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "A worldwide 'mud flood' buried cities in the 1800s.",
+        "believers_say": "Ground floors were buried, so windows sit below street level.",
+        "evidence": "Basement windows and raised road levels explain the photos; no geological evidence shows a global mud flood [s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "mid-1600s",
+        "event": "Martino Martini's book spreads the label 'Tartary.'",
+        "source_id": "s1"
+      },
+      {
+        "date": "2023-05-11",
+        "event": "Lead Stories finds no evidence for Tartaria or a mud flood.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2025-05-30",
+        "event": "Discover reviews the theory's spread online.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "What would a real lost empire leave behind for archaeologists to find?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Lucchesi, E. L. B., \"What Is the Lost Empire of Tartaria?\" (updated May 30, 2025)",
+        "publisher": "Discover Magazine",
+        "url": "https://www.discovermagazine.com/what-is-the-lost-empire-of-tartaria-45702",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Payne, E., \"Fact Check: NO Evidence Of Old 'Tartarian Empire' Or Of 'Mud Flood' Resetting Society\" (May 11, 2023)",
+        "publisher": "Lead Stories",
+        "url": "https://leadstories.com/hoax-alert/2023/05/fact-check-no-evidence-of-old-tartarian-empire-or-of-mud-flood-resetting-society.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "atlantis-lost-civilizations",
+      "flat-earth"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "mandela-effect",
+    "title": "The Mandela Effect: shared false memories, not parallel worlds",
+    "status": "review",
+    "location": {
+      "name": "University of Chicago, Illinois (where the Visual Mandela Effect was studied)",
+      "country": "United States",
+      "lat": 41.7886,
+      "lng": -87.5987,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2009",
+      "end": "",
+      "display": "2009 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "No one is accused; some believers explain shared false memories as evidence of parallel realities, which is not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The Mandela Effect is the name for shared false memories, coined in 2009 by paranormal researcher Fiona Broome after finding that many people 'remembered' Nelson Mandela dying in prison in the 1980s; he died in 2013 [s2]. A 2022 University of Chicago study found 'consistent, confident, and widespread false memories' of famous images, such as a monocle on the Monopoly man, who never wore one [s1].",
+      "who_was_affected": "No victims; researchers warn that repeated misinformation, including AI images, could create false memories [s2].",
+      "what_the_records_show": "Psychology experiments document the effect and test its causes [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Mandela Effect is a real, measurable pattern of shared false memories; claims that it proves history was changed or that we slip between parallel worlds are not supported.",
+      "background": "Memory recall is reconstruction, not playback: people fill gaps with expectations and imagination, and forget a memory's source faster than its content [s2].",
+      "origins": "Fiona Broome coined the term in 2009 [s2]. Wilma Bainbridge and Deepasri Prasad's 2022 study in 'Psychological Science' named a 'Visual Mandela Effect' [s1].",
+      "documented_facts": [
+        {
+          "text": "People widely and confidently misremember the same details: a monocle on the Monopoly mascot, a black tail tip on Pikachu, a cornucopia in the Fruit of the Loom logo.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Bainbridge and Prasad found such memories can form even against what stereotypes would predict.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Many people sharing the same 'wrong' memory.",
+          "reliability": "Real and measured [s1]. Shared errors show how memory works, not that the past changed.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Mandela died in 2013 of a lung infection, not in prison in the 1980s [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The researchers found people tend to remember and forget the same things, a pattern in human memory [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Imagination and memory use the same brain area, the hippocampus; repeated imagining can feel like experience [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Source confusion: we forget where we saw something faster than what we saw [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Researchers have not pinpointed a single cause of the Visual Mandela Effect [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Unproven for the parallel-universe explanation. The effect itself is well documented as shared false memory [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Many people share the same false memories.",
+        "believers_say": "Too many people remember it for it to be wrong.",
+        "evidence": "True: the 2022 study found consistent, confident false memories of famous images [s1].",
+        "label": "well-documented",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Shared false memories prove we moved between parallel universes or history was changed.",
+        "believers_say": "Reality shifted.",
+        "evidence": "The records did not change, and psychology explains how shared errors form [s1][s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2009",
+        "event": "Fiona Broome coins the term.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2013",
+        "event": "Nelson Mandela dies.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2022-07-15",
+        "event": "UChicago researchers report the Visual Mandela Effect.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2025-07-30",
+        "event": "Researchers warn AI images may deepen false memories.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "How could you check a memory you are sure of?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Steimer, S., \"Can you pick out the correct version of these famous pop culture icons?\" (July 15, 2022)",
+        "publisher": "University of Chicago News",
+        "url": "https://news.uchicago.edu/story/visual-mandela-effect-false-memories-psychology-neuroscience-pikachu-mr-monopoly-waldo",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Wells, S., \"The Mandela effect tricks our brains with false memories. Is AI making it worse?\" (July 30, 2025)",
+        "publisher": "National Geographic",
+        "url": "https://www.nationalgeographic.com/culture/article/what-is-mandela-effect-ai",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "simulation-hypothesis"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "simulation-hypothesis",
+    "title": "The simulation hypothesis: a philosophical argument, not a cover-up",
+    "status": "published",
+    "location": {
+      "name": "University of Oxford, England (where Bostrom published the argument)",
+      "country": "United Kingdom",
+      "lat": 51.7548,
+      "lng": -1.2544,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2003",
+      "end": "",
+      "display": "2003 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "No one is accused; this is a philosophical hypothesis that reality is a computer simulation"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In 2003 Oxford philosopher Nick Bostrom argued that at least one of three things is true: civilizations almost always die out before they can run detailed simulations of their ancestors, or they almost never choose to, or we are almost certainly living in a simulation [s1]. Bostrom did not claim we are simulated [s1]. It is a philosophical argument, often confused online with conspiracy claims, and scientists say it is arguably not testable [s2].",
+      "who_was_affected": "No victims.",
+      "what_the_records_show": "The original paper and later analyses are public [s1][s2][s3].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The simulation hypothesis is a 2003 philosophical argument that we might live in a computer simulation; it has no direct evidence for or against it and may not be testable.",
+      "background": "Bostrom's paper first circulated in 2001 and appeared in 'Philosophical Quarterly' in 2003 [s1]. He suggested spreading belief 'roughly evenly' across his three options [s1].",
+      "origins": "The idea became popular in tech culture; Elon Musk said in 2016 that 'The odds that we are in base reality is one in billions' [s2]. Astronomer David Kipping's Bayesian analysis instead found the odds 'pretty much even,' tilting slightly toward base reality [s2].",
+      "documented_facts": [
+        {
+          "text": "Bostrom's argument is a trilemma, not a claim that we are simulated.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "A 2022 preprint concluded that 'No direct observations provide evidence in favor or against the simulation hypothesis.'",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Bostrom's probability argument.",
+          "reliability": "A valid philosophical argument whose conclusion is conditional; it does not show which option is true [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Proposed physics signatures, such as discrete spacetime in cosmic rays.",
+          "reliability": "Conjectures only; physicist Zohreh Davoudi notes base reality could produce the same effect [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Kipping argues the hypothesis is too elaborate to be favored over the simpler natural explanation [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Neukart and colleagues argue a simulation of the universe from within cannot be exact, given quantum limits on prediction [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Reality is what it appears to be; Occam's razor favors this simpler view [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Whether any experiment could ever test the hypothesis is itself unresolved [s2][s3].",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "assessment": "Unproven. There is no direct evidence either way, and leading analysts say it may not be testable [s2][s3]. It is a philosophical hypothesis, not a documented conspiracy.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "We are almost certainly living in a computer simulation.",
+        "believers_say": "Technology will make simulated worlds common, so we are probably in one.",
+        "evidence": "Bostrom's own argument only says one of three options holds; Kipping's analysis gives roughly even odds, and no observation decides it [s1][s2][s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "claim": "Bostrom proved we live in a simulation.",
+        "believers_say": "An Oxford philosopher proved it.",
+        "evidence": "He did not; he split his belief roughly evenly among three options [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2001",
+        "event": "First version of Bostrom's paper.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2003",
+        "event": "Published in 'Philosophical Quarterly.'",
+        "source_id": "s1"
+      },
+      {
+        "date": "2016",
+        "event": "Elon Musk says the odds of base reality are 'one in billions.'",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Can a claim be meaningful if no experiment could ever test it?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Bostrom, N., \"Are You Living in a Computer Simulation?\" Philosophical Quarterly 53 (211), 2003, pp. 243-255",
+        "publisher": "simulation-argument.com (author's copy)",
+        "url": "https://www.simulation-argument.com/simulation",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Ananthaswamy, A., \"Do We Live in a Simulation? Chances Are about 50-50\"",
+        "publisher": "Scientific American",
+        "url": "https://www.scientificamerican.com/article/do-we-live-in-a-simulation-chances-are-about-50-50/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Neukart, F. et al., \"Do we live in a (quantum) simulation? Constraints, observations, and experiments on the simulation hypothesis\" (preprint)",
+        "publisher": "arXiv",
+        "url": "https://arxiv.org/pdf/2212.04921",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "mandela-effect"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "qanon",
+    "title": "QAnon: the 'Q' prophecy of a secret war on a cabal",
+    "status": "published",
+    "location": {
+      "name": "United States (began on the 4chan message board)",
+      "country": "United States",
+      "lat": 38.9,
+      "lng": -77.03,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2017-10",
+      "end": "",
+      "display": "October 2017 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: Democratic politicians, celebrities and officials, said to be a Satan-worshipping cabal of child abusers; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "QAnon began in October 2017 when an anonymous poster called 'Q' on 4chan predicted the 'imminent arrest of Hillary Clinton' [s2]. Followers came to believe that a cabal of Satan-worshipping pedophiles controls governments and that Donald Trump was secretly fighting it, ending in 'the Storm,' mass arrests and detention at Guantanamo [s2]. The predicted arrests never came, and the FBI judged that conspiracy theories like QAnon 'very likely motivate some domestic extremists' to commit crimes [s1][s2].",
+      "who_was_affected": "People targeted by the theory, families divided by it, and the victims of violent incidents linked to it; CSIS counted at least 22 QAnon-linked violent incidents since 2018 [s2].",
+      "what_the_records_show": "FBI intelligence and CSIS research document the movement's growth and the crimes linked to it [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "QAnon is a movement built on anonymous 'Q' posts predicting mass arrests of a supposed satanic cabal; none of the predictions came true, and the FBI links the theory to extremist crimes.",
+      "background": "Q claimed to post classified information about a covert effort by President Trump against his enemies [s1].",
+      "origins": "Q's first posts appeared on 4chan in October 2017, moved to 8chan in late 2017 and to 8kun in 2019 [s2]. Meta estimated about 4.5 million QAnon-linked Facebook and Instagram accounts in 2020, and QAnon communities appeared in more than 25 countries [s2].",
+      "documented_facts": [
+        {
+          "text": "An FBI field office bulletin of 2019 described QAnon and listed criminal incidents linked to it, including an armed standoff near the Hoover Dam in June 2018 and armed searches of a supposed 'camp' near Tucson in May 2018.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Major platforms began restricting QAnon content in summer 2020, and no new Q posts appeared after December 2020.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "QAnon supporters played a prominent role in the attack on the U.S. Capitol on January 6, 2021, where a QAnon supporter was shot and killed.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Q's 'drops,' presented as leaked classified information.",
+          "reliability": "Anonymous posts with no verified source; their central predictions, such as Clinton's imminent arrest and 'the Storm,' did not happen [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The arrests and Guantanamo detentions Q predicted never took place; researcher Travis View told CSIS that for believers 'failed predictions are irrelevant' [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "CSIS describes QAnon as an adaptable, participatory belief system that absorbs older conspiracy theories, which helps it survive failed predictions [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Who wrote the Q posts has not been established in any official record used here."
+      ],
+      "assessment": "Disproven as prophecy: its central predictions failed. The crimes and violence linked to the movement are documented by the FBI and researchers [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "A satanic cabal of pedophile elites secretly runs the government.",
+        "believers_say": "Q, an insider, revealed it.",
+        "evidence": "No evidence supports it; Q's anonymous posts are the only basis [s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "'The Storm' would bring mass arrests of the cabal.",
+        "believers_say": "Q gave the timeline.",
+        "evidence": "Predicted for years from 2017; the arrests never happened [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "QAnon belief has motivated crimes.",
+        "believers_say": "Critics exaggerate.",
+        "evidence": "The FBI judged this with high confidence and listed incidents; CSIS counted at least 22 violent incidents [s1][s2].",
+        "label": "well-documented",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2017-10",
+        "event": "'Q' begins posting on 4chan.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2018-05",
+        "event": "Armed searches of a supposed camp near Tucson.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2018-06",
+        "event": "Armed standoff near the Hoover Dam.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2019-01-31",
+        "event": "FBI Phoenix bulletin names QAnon as a possible extremist driver.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2020",
+        "event": "Platforms restrict QAnon content; last Q post in December.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2021-01-06",
+        "event": "QAnon supporters prominent in the Capitol attack.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might a failed prediction strengthen rather than end a belief?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "FBI Phoenix Field Office, \"Anti-Government, Identity Based, and Fringe Political Conspiracy Theories Very Likely Motivate Some Domestic Extremists to Commit Criminal, Sometimes Violent Activity\" (intelligence bulletin, current as of Jan 31, 2019; published by Just Security)",
+        "publisher": "Federal Bureau of Investigation",
+        "url": "https://www.justsecurity.org/wp-content/uploads/2021/06/FBI-Intelligence-Bulletin-on-Conspiracy-Theories-and-Domestic-Violent-Extremism.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Suber, D. and Ware, J., \"Examining Extremism: QAnon\" (June 10, 2021)",
+        "publisher": "Center for Strategic and International Studies",
+        "url": "https://www.csis.org/blogs/examining-extremism/examining-extremism-qanon",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "pizzagate",
+      "deep-state-theory",
+      "new-world-order"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "pizzagate",
+    "title": "Pizzagate: the false child-trafficking claim against a pizzeria",
+    "status": "published",
+    "location": {
+      "name": "Comet Ping Pong, Washington, D.C.",
+      "country": "United States",
+      "lat": 38.9568,
+      "lng": -77.0697,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2016",
+      "end": "",
+      "display": "2016 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: Democratic Party figures and a Washington pizzeria, said to run a child sex ring; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Pizzagate was a false claim, spread online during the 2016 U.S. election, that Democratic figures were running a child sex-trafficking ring from Comet Ping Pong, a Washington pizzeria [s1][s2]. On December 4, 2016, a North Carolina man named Welch drove to the restaurant with an AR-15 rifle and a revolver to 'investigate' and fired shots inside; no one was hurt and no ring was found [s1][s2]. He was sentenced to four years in prison [s2].",
+      "who_was_affected": "Restaurant staff and customers, who were put in danger; the judge said the gunman's actions 'literally left psychological wreckage' [s2].",
+      "what_the_records_show": "Court records and an FBI bulletin document the shooting and the claim behind it [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Pizzagate falsely claimed a D.C. pizzeria hid a child-trafficking ring; an armed believer who searched it found nothing and went to prison.",
+      "background": "The rumor spread online in late 2016, claiming Democrats were harboring child sex slaves at the restaurant [s2].",
+      "origins": "The FBI described Pizzagate as a theory that a Washington pizzeria was a front for a child-trafficking ring tied to political figures [s1].",
+      "documented_facts": [
+        {
+          "text": "On December 4, 2016, the gunman fired at a locked closet door at Comet Ping Pong; no one was injured.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "He pleaded guilty in March 2017 and was sentenced to four years in prison on June 22, 2017.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "In December 2018 a California man arrested with bomb-making materials cited Pizzagate, according to the FBI.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Online posts reading hidden meanings into emails and the restaurant.",
+          "reliability": "Speculation with no physical evidence; the gunman's own search found no ring [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The armed search found nothing; the gunman apologized, saying he 'cannot undo or change what already happened' [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The FBI lists Pizzagate among conspiracy theories that spread online and motivate some people to violence [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Who first created the rumor and how it spread so fast is not established in the records used here."
+      ],
+      "assessment": "Disproven. No ring existed at the restaurant, the believer who searched it armed found nothing, and the theory led to criminal violence [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "A child sex ring operated from Comet Ping Pong.",
+        "believers_say": "Hidden codes in emails proved it.",
+        "evidence": "An armed believer searched the restaurant and found no ring [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "A believer opened fire at the restaurant.",
+        "believers_say": "",
+        "evidence": "Documented: he fired shots on December 4, 2016 and was sentenced to four years [s1][s2].",
+        "label": "established",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2016-12-04",
+        "event": "Armed believer fires shots inside Comet Ping Pong.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2017-03",
+        "event": "He pleads guilty.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2017-06-22",
+        "event": "He is sentenced to four years in prison.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2018-12",
+        "event": "A California arrest cites Pizzagate.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "How can a claim online put real people in danger offline?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "FBI Phoenix Field Office, \"Anti-Government, Identity Based, and Fringe Political Conspiracy Theories Very Likely Motivate Some Domestic Extremists to Commit Criminal, Sometimes Violent Activity\" (intelligence bulletin, current as of Jan 31, 2019; published by Just Security)",
+        "publisher": "Federal Bureau of Investigation",
+        "url": "https://www.justsecurity.org/wp-content/uploads/2021/06/FBI-Intelligence-Bulletin-on-Conspiracy-Theories-and-Domestic-Violent-Extremism.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Gresko, J. (Associated Press), \"'Pizzagate' gunman in D.C. sentenced to four years in prison\" (June 22, 2017)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/pizzagate-gunman-d-c-sentenced-four-years-prison",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "qanon"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "5g-covid-claims",
+    "title": "5G and COVID-19: the claim that mobile networks spread the virus",
+    "status": "published",
+    "location": {
+      "name": "United Kingdom (one of the countries where the myth peaked)",
+      "country": "United Kingdom",
+      "lat": 51.5074,
+      "lng": -0.1278,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2020",
+      "end": "",
+      "display": "2020 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: telecom companies and governments, said to spread or cause COVID-19 with 5G networks; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In early 2020 a claim spread that 5G mobile networks caused or spread COVID-19 [s2]. The UK government stated: 'There is no evidence of a link between 5G and coronavirus' and 'Viruses cannot travel on radio waves or mobile networks' [s1]. A study found the 5G myth spread fastest of the COVID-19 myths examined [s2].",
+      "who_was_affected": "Public trust in health guidance during the pandemic.",
+      "what_the_records_show": "Government guidance and research on the spread of the myth [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The 5G theory claimed mobile networks caused or spread COVID-19; viruses cannot travel on radio waves, and health authorities found no link.",
+      "background": "5G is a new generation of mobile network; a researcher described it as 'an evolution of communication technology rather than a revolution' [s2].",
+      "origins": "Searches for the myth spiked in April 2020 in all eight countries studied, then fell after the World Health Organization debunked it [s2].",
+      "documented_facts": [
+        {
+          "text": "The UK government says 5G uses non-ionising radio waves and that there is no evidence of a link to coronavirus.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Boston University researchers found the 5G myth spread faster than the other COVID-19 myths they studied.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Timing: 5G rollouts and the pandemic happened in the same period.",
+          "reliability": "Coincidence in time is not evidence of cause; the virus spread in places without 5G [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Viruses cannot travel on radio waves or mobile networks [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "COVID-19 is caused by a virus that spreads between people; fear of new technology and pandemic anxiety helped the myth spread [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Why the 5G myth spread faster than other COVID-19 myths is still studied; the BU researchers point to search and social-media patterns [s2]."
+      ],
+      "assessment": "Disproven. Viruses cannot travel on radio waves, and health authorities found no link between 5G and COVID-19 [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "5G networks spread or cause COVID-19.",
+        "believers_say": "Outbreaks followed 5G rollouts.",
+        "evidence": "'Viruses cannot travel on radio waves or mobile networks' [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "5G radiation weakens the immune system.",
+        "believers_say": "5G radiation is harmful.",
+        "evidence": "The UK government says there is no evidence of a link; 5G uses non-ionising radio waves [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2020-04",
+        "event": "Searches for the 5G myth spike in eight countries.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2020-05-06",
+        "event": "UK government publishes its 5G and coronavirus guidance.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2021-01-13",
+        "event": "BU study on how the myth spread is reported.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Why do new technologies so often become the target of health fears?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "UK Government, \"5G and coronavirus (COVID-19)\" (May 6, 2020)",
+        "publisher": "GOV.UK",
+        "url": "https://www.gov.uk/guidance/5g-and-coronavirus-covid-19",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Mantica, G., \"5G Doesn't Cause COVID-19, but the Myth Went Viral\" (Jan 13, 2021)",
+        "publisher": "Boston University School of Public Health",
+        "url": "https://www.bu.edu/sph/news/articles/2021/5g-doesnt-cause-covid-19-but-myth-went-viral",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "covid-vaccine-claims",
+      "haarp-weather-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "covid-vaccine-claims",
+    "title": "COVID-19 vaccine claims: microchips, magnets and DNA",
+    "status": "published",
+    "location": {
+      "name": "United States (claims spread worldwide)",
+      "country": "United States",
+      "lat": 33.749,
+      "lng": -84.388,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2020",
+      "end": "",
+      "display": "2020 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: vaccine makers, governments and health agencies, said to use COVID-19 vaccines to track, alter or harm people; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "During the COVID-19 pandemic, claims spread that the vaccines contained tracking microchips, made people magnetic, changed their DNA or caused infertility [s1]. The CDC states that the vaccines are 'not administered to track your movement,' contain no microelectronics or metals, and 'do not change or interact with your DNA in any way' [s1].",
+      "who_was_affected": "People who avoided vaccination because of the claims.",
+      "what_the_records_show": "CDC guidance on vaccine ingredients and how the vaccines work [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Viral claims said COVID-19 vaccines carried microchips, magnetized people or rewrote DNA; their ingredients and mechanism rule these out.",
+      "background": "The COVID-19 vaccines used in the U.S. are mRNA and protein subunit vaccines [s1].",
+      "origins": "The claims spread online alongside the vaccine rollout; the CDC answered each one on its myths-and-facts page [s1].",
+      "documented_facts": [
+        {
+          "text": "The vaccines contain no microelectronics, metals or ingredients that can produce an electromagnetic field.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The vaccines contain no live virus, so vaccinated people cannot 'shed' vaccine virus.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Videos of magnets sticking to arms.",
+          "reliability": "The vaccines contain no ingredients that can produce an electromagnetic field [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "mRNA vaccines 'do not change or interact with your DNA in any way' [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Fear of a new type of vaccine, spread quickly online, is a better explanation than a hidden plot; the CDC published answers to each claim [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "This record relies on the CDC's archived page of August 2024 and should be rechecked against current federal guidance."
+      ],
+      "assessment": "Disproven for microchips, magnetism, DNA change and shedding, which the vaccines' ingredients and design rule out. The fertility claim is unproven: the CDC says no evidence shows any vaccine causes fertility problems [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The vaccines contain tracking microchips.",
+        "believers_say": "Governments want to track people.",
+        "evidence": "No microelectronics are in the vaccines, and they are not used to track movement [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The vaccines make people magnetic.",
+        "believers_say": "Magnets stick to the injection site.",
+        "evidence": "No ingredient can produce an electromagnetic field [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "mRNA vaccines change your DNA.",
+        "believers_say": "mRNA is genetic material.",
+        "evidence": "They 'do not change or interact with your DNA in any way' [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Vaccinated people shed the vaccine.",
+        "believers_say": "",
+        "evidence": "The vaccines contain no live virus [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The vaccines cause infertility.",
+        "believers_say": "",
+        "evidence": "'No evidence shows that any vaccines ... cause fertility problems' [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2024-08-30",
+        "event": "CDC myths-and-facts page last updated.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "What makes a claim about something you cannot see, like an injection's ingredients, easy to believe?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "U.S. Centers for Disease Control and Prevention, \"Myths and Facts about COVID-19 Vaccines\" (archived page, updated Aug 30, 2024)",
+        "publisher": "CDC",
+        "url": "https://archive.cdc.gov/www_cdc_gov/covid/vaccines/myths-facts.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "vaccines-autism-claim",
+      "5g-covid-claims",
+      "population-control-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "population-control-claims",
+    "title": "Depopulation claims: a secret plan to cut the world's population",
+    "status": "published",
+    "location": {
+      "name": "Georgia Guidestones, Elbert County, Georgia",
+      "country": "United States",
+      "lat": 34.232,
+      "lng": -82.894,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1980",
+      "end": "",
+      "display": "1980s to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: global elites, philanthropists and the UN, said to plan mass depopulation; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Depopulation theories claim that elites plan to reduce the world's population drastically, through vaccines or other means. Believers often point to the Georgia Guidestones, a roadside monument whose inscription read 'Keep the population below 500,000,000 in perpetual balance with nature,' and which was bombed on July 6, 2022 [s2], and to a 2010 Bill Gates talk that fact-checkers say was misquoted [s3]. UN figures show the world's population still growing, to a projected peak of about 10.3 billion in the mid-2080s [s1].",
+      "who_was_affected": "No proven victims of a depopulation plot; the monument was destroyed and some people refused vaccines out of fear.",
+      "what_the_records_show": "UN population data, reporting on the Guidestones and fact-checks of the Gates quote [s1][s2][s3].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Depopulation theories claim elites secretly plan to shrink humanity; world population is still growing, and the 'evidence' cited is a monument's inscription and a misquoted talk.",
+      "background": "Birth rates are falling worldwide: women have about one child fewer on average than around 1990, and more than half of countries are below replacement level [s1].",
+      "origins": "The Guidestones stood for more than four decades as a roadside attraction; some linked them to Satan, and people spray-painted 'NWO' on them [s2].",
+      "documented_facts": [
+        {
+          "text": "The world population was nearly 8.2 billion in mid-2024 and is projected to peak at about 10.3 billion in the mid-2080s.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Someone placed an explosive at the Georgia Guidestones around 4 a.m. on July 6, 2022; the rest of the monument was later brought down for safety; the GBI had made no arrest when NPR reported.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "In a 2010 TED talk on cutting CO2, Gates said better vaccines and health care could lower projected population growth by perhaps 10 or 15 percent.",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Guidestones' 500 million inscription.",
+          "reliability": "A monument's message is not a plan, and no record links it to any policy [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "Gates' 2010 'vaccines' remark.",
+          "reliability": "Misread: he meant that when more children survive, families choose to have fewer; PolitiFact rated the claim False [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The world's population keeps growing and is projected to peak in the 2080s, the opposite of a mass cull [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Falling birth rates follow lower child mortality and access to reproductive health care, as Gates described [s1][s3].",
+          "sources_for": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Who bombed the Georgia Guidestones was still unknown when NPR reported [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "assessment": "Unproven. No record shows a plan to reduce the world's population, which is still growing, and the main exhibits are misread [s1][s2][s3]. Real 20th-century coercive sterilization programs are recorded separately as historical events.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Elites are secretly carrying out mass depopulation.",
+        "believers_say": "Leaders talk about population openly.",
+        "evidence": "No record shows such a plan; the population is still growing [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Bill Gates said vaccines would reduce the population.",
+        "believers_say": "He said it in a TED talk.",
+        "evidence": "Rated False: he meant better health lowers birth rates [s3].",
+        "label": "disproven",
+        "sources_for": [
+          "s3"
+        ]
+      },
+      {
+        "claim": "The Georgia Guidestones urged a population under 500 million.",
+        "believers_say": "",
+        "evidence": "True: that was the inscription [s2].",
+        "label": "established",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "God destroyed the Guidestones with lightning.",
+        "believers_say": "",
+        "evidence": "Surveillance video shows a person placing a device [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2010",
+        "event": "Gates' TED talk on CO2 and population growth.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2022-07-06",
+        "event": "Georgia Guidestones bombed, then demolished.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2024-07-11",
+        "event": "UN projects a population peak of about 10.3 billion in the mid-2080s.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "How does a misquoted sentence become 'proof' of a plot?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "UN News, \"World population to peak at 10.3 billion in mid-2080s\" (World Population Prospects 2024, July 11, 2024)",
+        "publisher": "United Nations",
+        "url": "https://news.un.org/en/story/2024/07/1151971",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"A Georgia monument was destroyed. Locals blame conspiracy theories\" (July 28, 2022)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2022/07/28/1113855150/a-georgia-monument-was-destroyed-locals-blame-conspiracy-theories",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Settles, G., \"Bill Gates didn't say he wanted to use vaccines to reduce the population\" (Oct 11, 2021)",
+        "publisher": "PolitiFact",
+        "url": "https://politifact.com/factchecks/2021/oct/11/blog-posting/bill-gates-didnt-say-he-wanted-use-vaccines-reduce/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "covid-vaccine-claims",
+      "new-world-order",
+      "agenda-2030-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "climate-hoax-claims",
+    "title": "Climate change hoax claims and 'Climategate'",
+    "status": "published",
+    "location": {
+      "name": "Climatic Research Unit, University of East Anglia, Norwich",
+      "country": "United Kingdom",
+      "lat": 52.6219,
+      "lng": 1.2392,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2009",
+      "end": "",
+      "display": "2009 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: climate scientists, agencies and the UN, said to fake evidence of human-caused warming; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The hoax claim says human-caused climate change is invented or exaggerated by scientists. Its best-known exhibit is 'Climategate': in November 2009 more than 1,000 emails were stolen from the University of East Anglia's Climatic Research Unit and posted online, and skeptics said they showed data had been manipulated [s2]. Investigations, including the U.S. Commerce Department's inspector general, found no evidence of manipulation [s2]. NASA says the scientific evidence shows human activities have warmed the planet [s1].",
+      "who_was_affected": "No direct victims; the dispute affects public trust in science and climate policy.",
+      "what_the_records_show": "NASA's summary of scientific statements and reports on the email investigations [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The climate hoax claim says scientists faked human-caused warming; investigations into the 2009 stolen emails found no manipulation, and major scientific bodies agree warming is human-caused.",
+      "background": "NASA states that human activities, mainly burning fossil fuels, have warmed Earth's surface and oceans, and quotes statements from many scientific bodies [s1].",
+      "origins": "The emails were posted just before the 2009 Copenhagen climate summit [s2].",
+      "documented_facts": [
+        {
+          "text": "The IPCC says it is unequivocal that human activity raised atmospheric CO2, methane and nitrous oxide since the industrial era.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The AAAS says about 97 percent of climate scientists have concluded human-caused climate change is happening.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The Commerce inspector general found no evidence NOAA inappropriately manipulated data; UK parliamentary, Muir Russell, Royal Society panel and Penn State reviews also cleared the scientists.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Quotes from the stolen emails.",
+          "reliability": "Taken out of context according to the reviews, which found no data manipulation; the IG did flag funding and records-request handling issues [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Statements from 18 scientific associations, national academies and the U.S. Global Change Research Program agree human activity is warming the climate [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Critics called the investigations incomplete or biased; that criticism concerns the reviews, not the measurements [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Who stole and leaked the CRU emails is not established in the sources used here."
+      ],
+      "assessment": "Disproven. The evidence for human-caused warming is affirmed by major scientific bodies, and the investigations into the leaked emails found no manipulation [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Human-caused climate change is a hoax.",
+        "believers_say": "Scientists exaggerate for funding.",
+        "evidence": "Major scientific bodies and the IPCC agree human activity is warming the climate [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Climategate emails proved data was faked.",
+        "believers_say": "The emails show manipulation.",
+        "evidence": "Several investigations found no evidence of manipulation [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "The emails were stolen and leaked.",
+        "believers_say": "",
+        "evidence": "Yes: more than 1,000, in November 2009 [s2].",
+        "label": "established",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2009-11",
+        "event": "CRU emails stolen and posted online.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2010-05",
+        "event": "Senator Inhofe requests the Commerce IG review.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2022-06-15",
+        "event": "NASA publishes its consensus page (updated 2026).",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might stolen private emails feel more convincing than published data?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "NASA, \"Scientific Consensus\" (published June 15, 2022; updated Oct 23, 2026)",
+        "publisher": "NASA Science",
+        "url": "https://science.nasa.gov/climate-change/scientific-consensus/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"U.S. scientists cleared in 'climategate'\"",
+        "publisher": "CBC News",
+        "url": "https://www.cbc.ca/news/science/u-s-scientists-cleared-in-climategate-1.1031242",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "agenda-2030-claims",
+      "great-reset-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "social-credit-claims",
+    "title": "Social credit: the claim of a single score ruling every citizen",
+    "status": "published",
+    "location": {
+      "name": "Beijing, China",
+      "country": "China",
+      "lat": 39.9042,
+      "lng": 116.4074,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2014",
+      "end": "",
+      "display": "2014 to today"
+    },
+    "responsible": [
+      {
+        "party": "China",
+        "unit": "Accused by the theory: the Chinese state (and, in Western versions, other governments), said to rank every citizen with one score that controls their life; partly documented, partly myth"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "China's State Council launched a 'social credit system' in 2014 to build trust in government, business, society and the courts [s1]. A popular picture holds that it gives every citizen one algorithmic score that decides their life; a MERICS analyst says the real system is 'lowly digitalized, highly fragmented, and primarily focuses on businesses' and that such a score 'simply does not exist' [s2]. Local pilots did penalize behaviour, and China's wider surveillance is real [s2].",
+      "who_was_affected": "Businesses and people placed under its rules, and residents of cities that ran pilot scores [s2].",
+      "what_the_records_show": "The 2014 State Council plan and policy analysis of how it has been carried out [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "China's social credit system is real but mostly a fragmented set of business and court records; the single nationwide citizen score is a myth, though local pilots and surveillance are real.",
+      "background": "The idea emerged in the early 2000s, inspired by financial credit scoring such as FICO and Schufa [s2].",
+      "origins": "The 2014 plan aimed to make 'keeping trust glorious and breaking trust disgraceful' so that 'those breaking trust meet with difficulty at every step' [s1].",
+      "documented_facts": [
+        {
+          "text": "The 2014 outline covers government affairs, commercial and social trust, and judicial credibility, with credit ratings and rankings.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Local pilots penalized behaviour: Suining reportedly deducted points for petitions and online comments; Rongcheng penalized littering and jaywalking before making its scheme voluntary and rewards-only in 2021.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Central clarifications in 2019 said scores could not be used to penalize citizens.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Reports of city scoring pilots.",
+          "reliability": "Real but local, and several were scaled back; they are not one national score [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "No single algorithmic score for every citizen exists; company ratings set the intensity of supervision [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The analyst argues that China's broader surveillance apparatus, which is real, is the bigger concern [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How the system will develop after 2020, and whether similar tools appear elsewhere, needs continued monitoring."
+      ],
+      "assessment": "The system exists and is well documented; the single all-powerful citizen score is not supported by evidence (unproven to false as of 2022) [s1][s2]. Documented Western mass surveillance is recorded in the Covert section.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Every Chinese citizen has a single score that controls their life.",
+        "believers_say": "An algorithm ranks everyone.",
+        "evidence": "'Such a score simply does not exist' [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "China has a state social credit system.",
+        "believers_say": "",
+        "evidence": "Yes: the 2014 State Council plan [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Local pilots punished everyday behaviour.",
+        "believers_say": "",
+        "evidence": "Suining, Suzhou and Rongcheng pilots planned or used penalties [s2].",
+        "label": "well-documented",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2014-06-14",
+        "event": "State Council issues the social credit planning outline.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2019",
+        "event": "Central clarifications bar scores from penalizing citizens.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2021",
+        "event": "Rongcheng makes its scheme voluntary and rewards-only.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2022-02-11",
+        "event": "MERICS analysis: no single citizen score.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might a misleading picture of a real system spread more than the facts?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "State Council of the PRC, \"Planning Outline for the Construction of a Social Credit System (2014-2020)\" (GF No. (2014)21, June 14, 2014; trans. R. Creemers)",
+        "publisher": "DigiChina, Stanford University",
+        "url": "https://digichina.stanford.edu/work/planning-outline-for-the-construction-of-a-social-credit-system-2014-2020",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Brussee, V., \"China's social credit score: untangling myth from reality\" (Feb 11, 2022)",
+        "publisher": "MERICS",
+        "url": "https://merics.org/en/short-analysis/chinas-social-credit-score-untangling-myth-reality",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "nsa-mass-surveillance-2013",
+      "prism-section-702",
+      "ai-global-control-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "ai-global-control-claims",
+    "title": "AI global control: the claim that AI already rules, or will rule, the world",
+    "status": "published",
+    "location": {
+      "name": "Worldwide",
+      "country": "International",
+      "lat": 20.0,
+      "lng": 0.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2023",
+      "end": "",
+      "display": "2023 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: AI companies and governments, said to use AI to take control, or AI systems said to be taking control themselves; not supported for today, debated for the future"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Claims range from the belief that AI already secretly controls governments and people to warnings that future AI could escape human control. In 2023 more than 350 researchers and executives signed a statement that 'Mitigating the risk of extinction from AI should be a global priority alongside pandemics and nuclear war' [s2]. The International AI Safety Report 2026, chaired by Yoshua Bengio, says 'Current systems lack the capabilities to pose such risks' of loss of control, while models are improving in areas such as autonomous operation [s1].",
+      "who_was_affected": "No proven victims of AI control; documented AI harms such as misuse are separate issues [s1].",
+      "what_the_records_show": "Expert reports and statements on AI risk [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Claims that AI secretly rules the world have no support; whether future AI could escape human control is a real, unresolved expert debate.",
+      "background": "The International AI Safety Report was written by over 100 experts with an advisory panel from over 30 countries and organisations [s1].",
+      "origins": "Public alarm grew after the 2023 Center for AI Safety statement, signed by leaders including the heads of Anthropic and OpenAI [s2].",
+      "documented_facts": [
+        {
+          "text": "The 2026 report says current systems lack the capabilities to pose loss-of-control risks but are improving in relevant areas.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The 2026 report calls the likelihood, nature and timing of the risk 'unusually ambiguous,' and there is 'no consensus' on how likely such scenarios are.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Warnings from AI leaders and researchers.",
+          "reliability": "Real and serious, but they concern future risks, not proof that AI controls anything today [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The expert report finds current systems lack the capabilities for loss of control [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Present-day concerns are misuse, malfunction and systemic risks from systems people control [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Experts disagree about whether rapid increases in AI capability will continue [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Unproven that AI controls the world today; the expert report finds current systems lack that capability [s1]. Future loss of control is contested and actively studied [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "AI already secretly controls governments and people.",
+        "believers_say": "AI is everywhere.",
+        "evidence": "Current systems lack the capabilities to pose loss-of-control risks [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Future AI could escape human control.",
+        "believers_say": "Experts warn about it.",
+        "evidence": "Taken seriously by many experts; likelihood and timing are 'unusually ambiguous' [s1][s2].",
+        "label": "contested",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023",
+        "event": "Center for AI Safety extinction-risk statement.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2026-02",
+        "event": "International AI Safety Report 2026 published.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2026-09-14",
+        "event": "AP reports renewed warnings and debate.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "How can you tell a warning about a possible future from a claim about the present?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Bengio, Y. (Chair) et al., \"International AI Safety Report 2026\" (February 2026)",
+        "publisher": "International AI Safety Report (Expert Advisory Panel from over 30 countries and international organisations)",
+        "url": "https://arxiv.org/pdf/2602.21012",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Veiga, A. (Associated Press), \"New warnings about the risks of AI to humanity revive a long-running debate\" (Sept 14, 2026)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/science/what-to-know-about-recent-dire-ai-predictions-and-calls-for-safeguards",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "social-credit-claims",
+      "simulation-hypothesis"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "covid-lab-leak",
+    "title": "COVID-19 origins: the lab-leak question",
+    "status": "published",
+    "location": {
+      "name": "Wuhan, China (first known cluster of cases)",
+      "country": "China",
+      "lat": 30.5928,
+      "lng": 114.3055,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2019-11",
+      "end": "",
+      "display": "2019 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: Chinese laboratories and authorities, said to have caused the pandemic through a lab incident (or, in stronger versions, a bioweapon); unresolved"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "How SARS-CoV-2 first reached humans is still unresolved. The U.S. intelligence community's declassified assessment says the virus probably first infected people 'no later than November 2019,' with the first known cluster in Wuhan in December 2019, and that 'All agencies assess that two hypotheses are plausible': natural exposure to an infected animal or a laboratory-associated incident [s1]. In January 2025 the CIA said it assessed 'with low confidence' that a research-related origin is more likely [s2].",
+      "who_was_affected": "The question concerns the origin of a pandemic that affected the whole world.",
+      "what_the_records_show": "Intelligence assessments, all at low or moderate confidence, are split [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Whether COVID-19 came from an animal spillover or a lab incident is unresolved; U.S. agencies are split at low to moderate confidence, and none found that it was a bioweapon.",
+      "background": "The first known cluster of COVID-19 cases appeared in Wuhan, China in December 2019; the intelligence community 'lacks insight' into where the first infection occurred [s1].",
+      "origins": "Researchers at the Wuhan Institute of Virology published work on bat coronaviruses, and academic publications suggest they did not always use adequate biosafety precautions [s1]. That proximity is the root of the lab-leak hypothesis.",
+      "documented_facts": [
+        {
+          "text": "In the 2021 assessment, four intelligence elements and the National Intelligence Council leaned toward natural origin with low confidence; one element favored a lab-associated incident with moderate confidence; three could not decide.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The intelligence community assessed that China did not develop SARS-CoV-2 as a biological weapon.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Later, the Energy Department (low confidence) and the FBI concluded a lab leak was most likely; in January 2025 the CIA said the same with low confidence, based on existing data rather than new intelligence.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Wuhan Institute of Virology studied bat coronaviruses near where the first cluster appeared.",
+          "reliability": "Relevant circumstantial evidence; the 2021 assessment found 'no indications that WIV research involved SARS-CoV-2 or a close progenitor virus' [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "FBI, Energy Department and CIA lab-leaning assessments.",
+          "reliability": "Official judgments, but the Energy Department and CIA hold them with low confidence [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Most agencies in 2021 leaned toward natural origin, also with low confidence [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Natural exposure to an infected animal remains plausible according to all agencies [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "A definitive answer needs either the specific natural pathway or proof that a Wuhan lab was handling the virus or a close progenitor before the outbreak; Beijing continues to hinder the investigation [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Contested and unresolved. Both a natural spillover and a lab incident remain plausible; agencies disagree at low to moderate confidence. The bioweapon version is unsupported: the intelligence community assessed China did not develop the virus as a weapon [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "COVID-19 came from a laboratory incident in Wuhan.",
+        "believers_say": "The outbreak began near a lab studying bat coronaviruses.",
+        "evidence": "Plausible per all agencies; some favor it (moderate or low confidence), most leaned natural in 2021 [s1][s2].",
+        "label": "contested",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "SARS-CoV-2 was developed as a bioweapon.",
+        "believers_say": "China built it on purpose.",
+        "evidence": "The intelligence community assessed China did not develop it as a biological weapon [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The virus was genetically engineered.",
+        "believers_say": "",
+        "evidence": "Most analysts assessed with low confidence it was not; two agencies said evidence is insufficient either way [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019-11",
+        "event": "Initial human exposure, no later than November 2019.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2019-12",
+        "event": "First known cluster in Wuhan.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2021-08",
+        "event": "U.S. intelligence assessment (declassified) finds agencies split.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2025-01-25",
+        "event": "CIA shifts to a low-confidence lab assessment.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "How should we talk about a question that official investigators themselves cannot settle?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Office of the Director of National Intelligence, \"Updated Assessment on COVID-19 Origins\" (declassified; information through August 2021)",
+        "publisher": "ODNI",
+        "url": "https://www.intel.gov/assets/documents/702-documents/declassified/Declassified-Assessment-on-COVID-19-Origins.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "CBS News / Associated Press, \"CIA now says COVID most likely originated from a lab leak but has 'low confidence' in its assessment\" (Jan 27, 2025)",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/cia-covid-likely-originated-lab-low-confidence-assessment",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "covid-vaccine-claims",
+      "5g-covid-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "great-replacement",
+    "title": "The 'Great Replacement': a racist plot theory behind mass killings",
+    "status": "published",
+    "location": {
+      "name": "Tops Friendly Market, Buffalo, New York (one of the attacks)",
+      "country": "United States",
+      "lat": 42.9095,
+      "lng": -78.8496,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2011",
+      "end": "",
+      "display": "2011 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: 'elites', and in its antisemitic form Jews, said to be deliberately replacing white populations with immigrants; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The 'Great Replacement' is a far-right conspiracy theory that Western elites, Jews in particular in many versions, are deliberately bringing in immigrants to replace white people [s3]. French writer Renaud Camus popularized the phrase with a 2011 book [s2][s3]. The idea has been cited by perpetrators of mass killings in Christchurch, El Paso and Buffalo; in Buffalo, the Justice Department alleged the gunman's rifle bore the words 'The Great Replacement' and that his motive was 'to prevent Black people from replacing white people' [s1][s3].",
+      "who_was_affected": "Victims of attacks inspired by the theory: 51 people at two Christchurch mosques (2019), 23 at an El Paso Walmart (2019), 11 at Pittsburgh's Tree of Life synagogue (2018) and 10 Black people at a Buffalo supermarket (2022) [s1][s2][s3].",
+      "what_the_records_show": "Court records and extremism research document the theory and the attacks that cite it [s1][s2][s3][s4].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Great Replacement claims elites are deliberately replacing white people with immigrants; no such plan has been shown, and the theory has inspired racist and antisemitic mass murders.",
+      "background": "The idea holds that 'native white Europeans' are being replaced by non-white immigrants, ending in 'the extinction of the white race' [s2].",
+      "origins": "Camus says he first used the expression in the 1990s and self-published a book with that title in 2011 [s3]. The ADL says the theory was not originally antisemitic but became associated with antisemitism because many U.S. white supremacists blame Jews for non-white immigration [s2].",
+      "documented_facts": [
+        {
+          "text": "At Charlottesville in August 2017, marchers chanted 'Jews will not replace us' and 'You will not replace us.'",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The Christchurch killer released a manifesto titled 'The Great Replacement'; the El Paso killer's manifesto referred to it.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The Buffalo gunman killed 10 Black people on May 14, 2022; he pleaded guilty to state charges including domestic terrorism and was sentenced to life without parole.",
+          "sources_for": [
+            "s1",
+            "s4"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Demographic change through immigration.",
+          "reliability": "Change in a population is not evidence of a coordinated plot; no record shows a plan to 'replace' any group [s2][s3].",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Researchers describe the theory as a white-nationalist and antisemitic narrative, not a finding; an SPLC researcher calls it a 'substantial influence' on such attacks [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Immigration and population change come from many separate policies and personal decisions; the 'replacement' framing turns these into a single villain [s2][s3].",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How online spaces spread the theory from one attacker to the next is still studied by extremism researchers."
+      ],
+      "assessment": "Unproven. No evidence shows a coordinated plan to replace any population; the theory's real-world record is the violence committed in its name [s1][s2][s3]. Only the convicted Buffalo gunman is named here.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Elites (or Jews) are deliberately replacing white people.",
+        "believers_say": "Immigration is a planned replacement.",
+        "evidence": "No record shows any such plan; experts describe it as a racist, antisemitic conspiracy theory [s2][s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "claim": "The theory has motivated mass killings.",
+        "believers_say": "",
+        "evidence": "Cited by the Christchurch, El Paso and Buffalo killers; in Buffalo, by federal charging documents [s1][s2][s3].",
+        "label": "well-documented",
+        "sources_for": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2011",
+        "event": "Camus self-publishes 'Le Grand Remplacement.'",
+        "source_id": "s3"
+      },
+      {
+        "date": "2017-08",
+        "event": "'You will not replace us' chants at Charlottesville.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2018-10",
+        "event": "Tree of Life synagogue attack, Pittsburgh.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2019-03",
+        "event": "Christchurch mosque attacks.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2019-08",
+        "event": "El Paso Walmart attack.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2022-05-14",
+        "event": "Buffalo supermarket attack.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2023-02-15",
+        "event": "Buffalo gunman sentenced to life without parole.",
+        "source_id": "s4"
+      }
+    ],
+    "questions_to_consider": [
+      "How does a conspiracy theory turn neighbours into imagined enemies?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "U.S. Department of Justice, \"Accused Tops Shooter Charged with Federal Hate Crimes and Use of a Firearm to Commit Murder\" (June 15, 2022)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/opa/pr/accused-tops-shooter-charged-federal-hate-crimes-and-using-firearm-commit-murder",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"The Great Replacement: An Explainer\" (Apr 19, 2021)",
+        "publisher": "Anti-Defamation League",
+        "url": "https://www.adl.org/resources/backgrounders/the-great-replacement-an-explainer",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Farivar, M., \"What Is the Great Replacement Theory?\" (May 18, 2022)",
+        "publisher": "Voice of America",
+        "url": "https://www.voanews.com/a/what-is-the-great-replacement-theory-/6578349.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "\"The Buffalo Tops shooter has been sentenced to life in prison without parole\" (Feb 15, 2023)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2023/02/15/1156996712/buffalo-tops-shooting-new-york-sentencing",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "population-control-claims",
+      "rothschild-conspiracy-myth",
+      "new-world-order"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "princess-diana-death-claims",
+    "title": "Princess Diana's death: the murder-plot claims",
+    "status": "review",
+    "location": {
+      "name": "Paris, France",
+      "country": "France",
+      "lat": 48.8644,
+      "lng": 2.3017,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1997",
+      "end": "",
+      "display": "1997 crash; theories to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: British intelligence, the royal family or the SAS, said to have murdered Diana; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Diana, Princess of Wales, died in a car crash in a Paris tunnel in 1997 [s1]. Mohamed al Fayed, whose son Dodi also died, claimed British intelligence murdered them [s1]. A three-year inquiry led by former police chief John Stevens concluded in 2006: 'On the evidence available now, there was no conspiracy to murder any of the occupants of that car' [s1]. In 2013 police found 'no credible evidence' for a later claim of SAS involvement [s2].",
+      "who_was_affected": "Diana, Dodi al Fayed and the driver died; their families were left with the speculation.",
+      "what_the_records_show": "The police inquiry's findings as reported by Reuters, and the 2013 police statement [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Claims that Diana was murdered by British intelligence or the SAS were investigated and found baseless; police concluded it was a crash caused by a drunk, speeding driver.",
+      "background": "The car hit a pillar at about 97.6 to 100.8 kph, roughly twice the limit [s1].",
+      "origins": "Al Fayed alleged a plot by the British secret services and the Duke of Edinburgh; he called the 2006 findings 'outrageous' [s1].",
+      "documented_facts": [
+        {
+          "text": "Driver Henri Paul was drunk, about twice the British drink-drive limit, and speeding; DNA tests confirmed the blood samples were his.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Investigators believed there was 'glancing contact' with a white Fiat Uno whose driver was never traced.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The inquiry found Diana was not pregnant and 'was not engaged and was not about to get engaged.'",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Claims that Diana was pregnant or about to marry, giving a motive.",
+          "reliability": "The inquiry found she was neither [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "A claim that an SAS soldier was involved.",
+          "reliability": "Police found 'no credible evidence' and no basis for a criminal investigation [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "No evidence linked the Duke of Edinburgh to MI6 as alleged [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A crash caused by a drunk driver at high speed [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "The driver of the white Fiat Uno was never traced [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Disproven. The police inquiry found no conspiracy, explained the crash, and rejected the claimed motives; a later SAS claim had no credible evidence [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "British intelligence murdered Diana.",
+        "believers_say": "She was a threat to the establishment.",
+        "evidence": "The inquiry found 'no conspiracy to murder' [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "She was pregnant or about to be engaged.",
+        "believers_say": "That gave a motive.",
+        "evidence": "The inquiry found she was neither [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "An SAS soldier was involved.",
+        "believers_say": "An ex-soldier's in-laws said so.",
+        "evidence": "Police found 'no credible evidence' [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1997",
+        "event": "Crash in Paris kills Diana, Dodi al Fayed and the driver.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2006-12-14",
+        "event": "Stevens inquiry finds no conspiracy.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2013-12",
+        "event": "Police find no credible evidence for the SAS claim.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Why do sudden deaths of famous people so often attract murder theories?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Reuters, \"Report says Diana died in accident\" (Dec 15, 2006)",
+        "publisher": "Dawn (Reuters)",
+        "url": "https://www.dawn.com/news/223389",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"No credible evidence Diana murdered: police\" (Dec 17, 2013)",
+        "publisher": "The Express Tribune",
+        "url": "https://tribune.com.pk/story/646661/no-credible-evidence-diana-murdered-police",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "paul-is-dead",
+      "reptilian-elite"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "paul-is-dead",
+    "title": "'Paul is dead': the Beatles rumor and its invented clues",
+    "status": "review",
+    "location": {
+      "name": "Ann Arbor, Michigan (Michigan Daily)",
+      "country": "United States",
+      "lat": 42.2808,
+      "lng": -83.743,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1969",
+      "end": "",
+      "display": "1969 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the Beatles and their management, said to have replaced a dead Paul McCartney with a look-alike; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In October 1969 a rumor spread that Paul McCartney had died and been replaced [s1]. On October 12 a listener called Detroit DJ Russ Gibb on WKNR about it, and on October 14 the Michigan Daily ran a full-page piece by student Fred LaBour headlined 'McCartney dead; new evidence brought to light,' listing more than two dozen clues [s1]. LaBour later said he made most of them up as a joke: 'I'd made the whole thing up' [s1].",
+      "who_was_affected": "No victims; McCartney was alive and went on performing.",
+      "what_the_records_show": "LaBour's own account of inventing the clues [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The 'Paul is dead' rumor claimed McCartney died in 1966 and was replaced; most of its famous clues were invented as a joke by a student reviewer.",
+      "background": "LaBour was assigned to review 'Abbey Road' and turned the review into a mock investigation [s1].",
+      "origins": "His article opened: 'Paul McCartney was killed in an automobile accident in early November, 1966' [s1].",
+      "documented_facts": [
+        {
+          "text": "LaBour's clues included an 'OPD' arm patch, a barefoot Paul on the 'Abbey Road' cover and a replacement named William Campbell.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "LaBour's claim that 'walrus' means 'corpse' in Greek was false.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "He told lawyer F. Lee Bailey before a 1969 TV taping that he had made it up.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Album-cover and lyric 'clues.'",
+          "reliability": "Most were invented by LaBour; others are ordinary details read as signs [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The author of the main clues admitted inventing them [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A campus joke amplified by radio and national magazines such as Life and Time [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Who started the rumor before the October 12, 1969 radio call is not established in the source used here."
+      ],
+      "assessment": "Disproven. The key clues were invented, and McCartney is alive [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Paul McCartney died in 1966 and was replaced.",
+        "believers_say": "Clues hidden on album covers.",
+        "evidence": "The author of most clues admitted they were invented [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "'Walrus' means 'corpse' in Greek.",
+        "believers_say": "A hidden death message.",
+        "evidence": "It does not [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1969-10-12",
+        "event": "Listener raises the rumor on WKNR, Detroit.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1969-10-14",
+        "event": "Michigan Daily publishes LaBour's piece.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why did a joke spread faster than the correction?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Glenn, A., \"'Paul is Dead!' (said Fred)\" (Nov 11, 2009)",
+        "publisher": "Michigan Today, University of Michigan",
+        "url": "https://michigantoday.umich.edu/2009/11/11/a7565",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "mandela-effect",
+      "princess-diana-death-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "reptilian-elite",
+    "title": "Reptilian elite: the 'lizard people' theory",
+    "status": "review",
+    "location": {
+      "name": "Worldwide",
+      "country": "International",
+      "lat": 20.0,
+      "lng": 0.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1999",
+      "end": "",
+      "display": "1990s to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: world leaders and banking families, said to be human-reptile hybrids; not supported, and rooted in antisemitic tropes"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The reptilian theory, spread above all by David Icke, holds that a race of reptilian beings and their human-reptile hybrid bloodlines control world events [s1][s2]. Icke's 1999 book 'The Biggest Secret' claims reptilian 'Anunnaki' created humanity as a slave race and that a 'Brotherhood' of hybrids, from Sumerian kings to U.S. presidents, carries out their plan [s2]. Researchers document that Icke's work recycles antisemitic material, including attempts to rehabilitate the forged 'Protocols of the Elders of Zion' [s1][s2].",
+      "who_was_affected": "Jewish people and others targeted by the antisemitic tropes inside the theory [s1][s2].",
+      "what_the_records_show": "Analyses of Icke's books and public statements [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The reptilian theory claims shape-shifting lizard hybrids rule the world; there is no evidence for reptilian beings, and the theory recycles antisemitic conspiracy myths.",
+      "background": "Icke's books blend alien mythology with older conspiracy theories about secret rulers [s2].",
+      "origins": "In 'The Robots' Rebellion' (1994) Icke used the Protocols, swapping 'Jews' for 'Illuminati'; 'The Biggest Secret' (1999) set out the reptilian claims [s2].",
+      "documented_facts": [
+        {
+          "text": "'The Biggest Secret' names the Warburg and Rothschild families and calls Jews 'sun cultists.'",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Icke has tried to rehabilitate the Protocols and has long demonized George Soros, the Rothschild family and other Jewish individuals and organizations.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Icke's reach has been limited by bans from several mainstream platforms; his X account was reinstated in early 2023.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Icke's books and lectures.",
+          "reliability": "Assertions without physical evidence; the core 'secret' is unfalsifiable [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "No physical or biological evidence of reptilian beings exists; the theory's structure mirrors the antisemitic Protocols forgery [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "An old secret-rulers myth, recast with aliens [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Why such an extreme claim attracts a lasting audience is a question for researchers of belief, not of evidence."
+      ],
+      "assessment": "Disproven. There is no evidence of reptilian beings or hybrids, and the theory recycles antisemitic conspiracy material [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Reptilian hybrids secretly rule the world.",
+        "believers_say": "Icke has revealed it.",
+        "evidence": "No evidence of reptilian beings exists [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "Icke's theory draws on antisemitic sources.",
+        "believers_say": "",
+        "evidence": "He used the Protocols and targets Jewish families and individuals [s1][s2].",
+        "label": "well-documented",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1994",
+        "event": "'The Robots' Rebellion' adapts the Protocols.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1999",
+        "event": "'The Biggest Secret' published.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2023",
+        "event": "Icke's X account reinstated.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why do old antisemitic myths keep returning in new costumes?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "\"Case files: David Icke\" (updated Feb 18, 2026)",
+        "publisher": "HOPE not hate",
+        "url": "https://hopenothate.org.uk/case-files-david-icke/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Rothschild, M., \"Conspiracy Theory Book of the Month #2: The Biggest Secret\" (Feb 19, 2024)",
+        "publisher": "Conspiracy Watch",
+        "url": "https://www.conspiracywatch.info/en/conspiracy-theory-book-of-the-month-2-the-biggest-secret/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "rothschild-conspiracy-myth",
+      "illuminati",
+      "new-world-order"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
   }
 ]

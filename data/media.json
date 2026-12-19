@@ -1962,6 +1962,69 @@
         "credit": "Julian Herzog via Wikimedia Commons, CC BY-SA 3.0",
         "link": "https://commons.wikimedia.org/wiki/File:CERN_LHC_Tunnel1.jpg"
       }
+    ],
+    "ancient-astronauts": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kheops-Pyramid.jpg?width=1200",
+        "alt": "The Great Pyramid of Khufu at Giza under a blue sky",
+        "caption": "The Great Pyramid of Khufu (Kheops) at Giza, 2005.",
+        "credit": "Nina via Wikimedia Commons, CC BY 2.5",
+        "link": "https://commons.wikimedia.org/wiki/File:Kheops-Pyramid.jpg"
+      }
+    ],
+    "atlantis-lost-civilizations": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Atlantis_Kircher_Mundus_subterraneus_1678.jpg?width=1200",
+        "alt": "Old engraved map showing a large island labelled Atlantis between Africa and America, drawn with south at the top",
+        "caption": "Athanasius Kircher's imagined map of Atlantis, from Mundus subterraneus (1664 edition). The map is a 17th-century illustration of Plato's story, not a record of a real place.",
+        "credit": "Athanasius Kircher via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Atlantis_Kircher_Mundus_subterraneus_1678.jpg"
+      }
+    ],
+    "population-control-claims": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Georgia_Guidestones,_Elbert_County,_GA,_US_(07).jpg?width=1200",
+        "alt": "The Georgia Guidestones, a granite monument of tall slabs in a field",
+        "caption": "The Georgia Guidestones in Elbert County, Georgia, in November 2020, before the 2022 bombing.",
+        "credit": "Bubba73 via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Georgia_Guidestones,_Elbert_County,_GA,_US_(07).jpg"
+      }
+    ],
+    "5g-covid-claims": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/5G_mast_near_Headingley_-_geograph.org.uk_-_7557170.jpg?width=1200",
+        "alt": "A 5G mobile phone mast beside a road",
+        "caption": "A 5G mast near Headingley, Leeds, England, July 2023.",
+        "credit": "Stephen Craven via Wikimedia Commons, CC BY-SA 2.0",
+        "link": "https://commons.wikimedia.org/wiki/File:5G_mast_near_Headingley_-_geograph.org.uk_-_7557170.jpg"
+      }
+    ],
+    "covid-vaccine-claims": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pfizer-BioNTech_COVID-19_vaccine_(2020)_B.jpg?width=1200",
+        "alt": "A soldier holds a small vial of COVID-19 vaccine",
+        "caption": "A vial of COVID-19 vaccine at Walter Reed National Military Medical Center, Bethesda, Maryland, December 14, 2020 (DoD photo by Lisa Ferdinando).",
+        "credit": "U.S. Department of Defense via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Pfizer-BioNTech_COVID-19_vaccine_(2020)_B.jpg"
+      }
+    ],
+    "climate-hoax-claims": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Global_Temperature_Anomaly.svg?width=1200",
+        "alt": "Line chart of global average temperature rising from 1880 to the present",
+        "caption": "NASA GISS land-ocean temperature index from 1880, compared with the 1951-1980 average.",
+        "credit": "NASA Goddard Institute for Space Studies via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Global_Temperature_Anomaly.svg"
+      }
+    ],
+    "paul-is-dead": [
+      {
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Paul_McCartney_1964.jpg?width=1200",
+        "alt": "Paul McCartney in 1964",
+        "caption": "Paul McCartney in Jacksonville, Florida, September 1964, two years before the rumor said he died (Florida Memory, State Archives of Florida).",
+        "credit": "Vern Barchard via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Paul_McCartney_1964.jpg"
+      }
     ]
   }
 }
