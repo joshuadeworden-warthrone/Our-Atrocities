@@ -26,3 +26,15 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server.log 2>&1 &
           node scripts/test_atlas_browser.mjs
+      - name: Exercise sentence-level evidence
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-2.log 2>&1 &
+          sleep 1
+          OA_SHOTS=claim-evidence-screens node scripts/test_claim_evidence_browser.mjs
+      - name: Keep evidence screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: claim-evidence-screens
+          path: claim-evidence-screens
+          if-no-files-found: ignore
