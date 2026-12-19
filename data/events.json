@@ -45657,5 +45657,949 @@
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
       }
     ]
+  },
+  {
+    "id": "covid-lab-leak",
+    "title": "COVID-19 origins: the lab-leak question",
+    "status": "published",
+    "location": {
+      "name": "Wuhan, China (first known cluster of cases)",
+      "country": "China",
+      "lat": 30.5928,
+      "lng": 114.3055,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2019-11",
+      "end": "",
+      "display": "2019 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: Chinese laboratories and authorities, said to have caused the pandemic through a lab incident (or, in stronger versions, a bioweapon); unresolved"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "How SARS-CoV-2 first reached humans is still unresolved. The U.S. intelligence community's declassified assessment says the virus probably first infected people 'no later than November 2019,' with the first known cluster in Wuhan in December 2019, and that 'All agencies assess that two hypotheses are plausible': natural exposure to an infected animal or a laboratory-associated incident [s1]. In January 2025 the CIA said it assessed 'with low confidence' that a research-related origin is more likely [s2].",
+      "who_was_affected": "The question concerns the origin of a pandemic that affected the whole world.",
+      "what_the_records_show": "Intelligence assessments, all at low or moderate confidence, are split [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Whether COVID-19 came from an animal spillover or a lab incident is unresolved; U.S. agencies are split at low to moderate confidence, and none found that it was a bioweapon.",
+      "background": "The first known cluster of COVID-19 cases appeared in Wuhan, China in December 2019; the intelligence community 'lacks insight' into where the first infection occurred [s1].",
+      "origins": "Researchers at the Wuhan Institute of Virology published work on bat coronaviruses, and academic publications suggest they did not always use adequate biosafety precautions [s1]. That proximity is the root of the lab-leak hypothesis.",
+      "documented_facts": [
+        {
+          "text": "In the 2021 assessment, four intelligence elements and the National Intelligence Council leaned toward natural origin with low confidence; one element favored a lab-associated incident with moderate confidence; three could not decide.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The intelligence community assessed that China did not develop SARS-CoV-2 as a biological weapon.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Later, the Energy Department (low confidence) and the FBI concluded a lab leak was most likely; in January 2025 the CIA said the same with low confidence, based on existing data rather than new intelligence.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Wuhan Institute of Virology studied bat coronaviruses near where the first cluster appeared.",
+          "reliability": "Relevant circumstantial evidence; the 2021 assessment found 'no indications that WIV research involved SARS-CoV-2 or a close progenitor virus' [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "FBI, Energy Department and CIA lab-leaning assessments.",
+          "reliability": "Official judgments, but the Energy Department and CIA hold them with low confidence [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Most agencies in 2021 leaned toward natural origin, also with low confidence [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Natural exposure to an infected animal remains plausible according to all agencies [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "A definitive answer needs either the specific natural pathway or proof that a Wuhan lab was handling the virus or a close progenitor before the outbreak; Beijing continues to hinder the investigation [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Contested and unresolved. Both a natural spillover and a lab incident remain plausible; agencies disagree at low to moderate confidence. The bioweapon version is unsupported: the intelligence community assessed China did not develop the virus as a weapon [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "COVID-19 came from a laboratory incident in Wuhan.",
+        "believers_say": "The outbreak began near a lab studying bat coronaviruses.",
+        "evidence": "Plausible per all agencies; some favor it (moderate or low confidence), most leaned natural in 2021 [s1][s2].",
+        "label": "contested",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "SARS-CoV-2 was developed as a bioweapon.",
+        "believers_say": "China built it on purpose.",
+        "evidence": "The intelligence community assessed China did not develop it as a biological weapon [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The virus was genetically engineered.",
+        "believers_say": "",
+        "evidence": "Most analysts assessed with low confidence it was not; two agencies said evidence is insufficient either way [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2019-11",
+        "event": "Initial human exposure, no later than November 2019.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2019-12",
+        "event": "First known cluster in Wuhan.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2021-08",
+        "event": "U.S. intelligence assessment (declassified) finds agencies split.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2025-01-25",
+        "event": "CIA shifts to a low-confidence lab assessment.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "How should we talk about a question that official investigators themselves cannot settle?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Office of the Director of National Intelligence, \"Updated Assessment on COVID-19 Origins\" (declassified; information through August 2021)",
+        "publisher": "ODNI",
+        "url": "https://www.intel.gov/assets/documents/702-documents/declassified/Declassified-Assessment-on-COVID-19-Origins.pdf",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "CBS News / Associated Press, \"CIA now says COVID most likely originated from a lab leak but has 'low confidence' in its assessment\" (Jan 27, 2025)",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/cia-covid-likely-originated-lab-low-confidence-assessment",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "covid-vaccine-claims",
+      "5g-covid-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "great-replacement",
+    "title": "The 'Great Replacement': a racist plot theory behind mass killings",
+    "status": "published",
+    "location": {
+      "name": "Tops Friendly Market, Buffalo, New York (one of the attacks)",
+      "country": "United States",
+      "lat": 42.9095,
+      "lng": -78.8496,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2011",
+      "end": "",
+      "display": "2011 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: 'elites', and in its antisemitic form Jews, said to be deliberately replacing white populations with immigrants; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The 'Great Replacement' is a far-right conspiracy theory that Western elites, Jews in particular in many versions, are deliberately bringing in immigrants to replace white people [s3]. French writer Renaud Camus popularized the phrase with a 2011 book [s2][s3]. The idea has been cited by perpetrators of mass killings in Christchurch, El Paso and Buffalo; in Buffalo, the Justice Department alleged the gunman's rifle bore the words 'The Great Replacement' and that his motive was 'to prevent Black people from replacing white people' [s1][s3].",
+      "who_was_affected": "Victims of attacks inspired by the theory: 51 people at two Christchurch mosques (2019), 23 at an El Paso Walmart (2019), 11 at Pittsburgh's Tree of Life synagogue (2018) and 10 Black people at a Buffalo supermarket (2022) [s1][s2][s3].",
+      "what_the_records_show": "Court records and extremism research document the theory and the attacks that cite it [s1][s2][s3][s4].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The Great Replacement claims elites are deliberately replacing white people with immigrants; no such plan has been shown, and the theory has inspired racist and antisemitic mass murders.",
+      "background": "The idea holds that 'native white Europeans' are being replaced by non-white immigrants, ending in 'the extinction of the white race' [s2].",
+      "origins": "Camus says he first used the expression in the 1990s and self-published a book with that title in 2011 [s3]. The ADL says the theory was not originally antisemitic but became associated with antisemitism because many U.S. white supremacists blame Jews for non-white immigration [s2].",
+      "documented_facts": [
+        {
+          "text": "At Charlottesville in August 2017, marchers chanted 'Jews will not replace us' and 'You will not replace us.'",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The Christchurch killer released a manifesto titled 'The Great Replacement'; the El Paso killer's manifesto referred to it.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The Buffalo gunman killed 10 Black people on May 14, 2022; he pleaded guilty to state charges including domestic terrorism and was sentenced to life without parole.",
+          "sources_for": [
+            "s1",
+            "s4"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Demographic change through immigration.",
+          "reliability": "Change in a population is not evidence of a coordinated plot; no record shows a plan to 'replace' any group [s2][s3].",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Researchers describe the theory as a white-nationalist and antisemitic narrative, not a finding; an SPLC researcher calls it a 'substantial influence' on such attacks [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Immigration and population change come from many separate policies and personal decisions; the 'replacement' framing turns these into a single villain [s2][s3].",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How online spaces spread the theory from one attacker to the next is still studied by extremism researchers."
+      ],
+      "assessment": "Unproven. No evidence shows a coordinated plan to replace any population; the theory's real-world record is the violence committed in its name [s1][s2][s3]. Only the convicted Buffalo gunman is named here.",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Elites (or Jews) are deliberately replacing white people.",
+        "believers_say": "Immigration is a planned replacement.",
+        "evidence": "No record shows any such plan; experts describe it as a racist, antisemitic conspiracy theory [s2][s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "claim": "The theory has motivated mass killings.",
+        "believers_say": "",
+        "evidence": "Cited by the Christchurch, El Paso and Buffalo killers; in Buffalo, by federal charging documents [s1][s2][s3].",
+        "label": "well-documented",
+        "sources_for": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2011",
+        "event": "Camus self-publishes 'Le Grand Remplacement.'",
+        "source_id": "s3"
+      },
+      {
+        "date": "2017-08",
+        "event": "'You will not replace us' chants at Charlottesville.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2018-10",
+        "event": "Tree of Life synagogue attack, Pittsburgh.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2019-03",
+        "event": "Christchurch mosque attacks.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2019-08",
+        "event": "El Paso Walmart attack.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2022-05-14",
+        "event": "Buffalo supermarket attack.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2023-02-15",
+        "event": "Buffalo gunman sentenced to life without parole.",
+        "source_id": "s4"
+      }
+    ],
+    "questions_to_consider": [
+      "How does a conspiracy theory turn neighbours into imagined enemies?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "U.S. Department of Justice, \"Accused Tops Shooter Charged with Federal Hate Crimes and Use of a Firearm to Commit Murder\" (June 15, 2022)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/opa/pr/accused-tops-shooter-charged-federal-hate-crimes-and-using-firearm-commit-murder",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"The Great Replacement: An Explainer\" (Apr 19, 2021)",
+        "publisher": "Anti-Defamation League",
+        "url": "https://www.adl.org/resources/backgrounders/the-great-replacement-an-explainer",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Farivar, M., \"What Is the Great Replacement Theory?\" (May 18, 2022)",
+        "publisher": "Voice of America",
+        "url": "https://www.voanews.com/a/what-is-the-great-replacement-theory-/6578349.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "\"The Buffalo Tops shooter has been sentenced to life in prison without parole\" (Feb 15, 2023)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2023/02/15/1156996712/buffalo-tops-shooting-new-york-sentencing",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "population-control-claims",
+      "rothschild-conspiracy-myth",
+      "new-world-order"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "princess-diana-death-claims",
+    "title": "Princess Diana's death: the murder-plot claims",
+    "status": "review",
+    "location": {
+      "name": "Paris, France",
+      "country": "France",
+      "lat": 48.8644,
+      "lng": 2.3017,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1997",
+      "end": "",
+      "display": "1997 crash; theories to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: British intelligence, the royal family or the SAS, said to have murdered Diana; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Diana, Princess of Wales, died in a car crash in a Paris tunnel in 1997 [s1]. Mohamed al Fayed, whose son Dodi also died, claimed British intelligence murdered them [s1]. A three-year inquiry led by former police chief John Stevens concluded in 2006: 'On the evidence available now, there was no conspiracy to murder any of the occupants of that car' [s1]. In 2013 police found 'no credible evidence' for a later claim of SAS involvement [s2].",
+      "who_was_affected": "Diana, Dodi al Fayed and the driver died; their families were left with the speculation.",
+      "what_the_records_show": "The police inquiry's findings as reported by Reuters, and the 2013 police statement [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Claims that Diana was murdered by British intelligence or the SAS were investigated and found baseless; police concluded it was a crash caused by a drunk, speeding driver.",
+      "background": "The car hit a pillar at about 97.6 to 100.8 kph, roughly twice the limit [s1].",
+      "origins": "Al Fayed alleged a plot by the British secret services and the Duke of Edinburgh; he called the 2006 findings 'outrageous' [s1].",
+      "documented_facts": [
+        {
+          "text": "Driver Henri Paul was drunk, about twice the British drink-drive limit, and speeding; DNA tests confirmed the blood samples were his.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Investigators believed there was 'glancing contact' with a white Fiat Uno whose driver was never traced.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The inquiry found Diana was not pregnant and 'was not engaged and was not about to get engaged.'",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Claims that Diana was pregnant or about to marry, giving a motive.",
+          "reliability": "The inquiry found she was neither [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "A claim that an SAS soldier was involved.",
+          "reliability": "Police found 'no credible evidence' and no basis for a criminal investigation [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "No evidence linked the Duke of Edinburgh to MI6 as alleged [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A crash caused by a drunk driver at high speed [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "The driver of the white Fiat Uno was never traced [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "assessment": "Disproven. The police inquiry found no conspiracy, explained the crash, and rejected the claimed motives; a later SAS claim had no credible evidence [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "British intelligence murdered Diana.",
+        "believers_say": "She was a threat to the establishment.",
+        "evidence": "The inquiry found 'no conspiracy to murder' [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "She was pregnant or about to be engaged.",
+        "believers_say": "That gave a motive.",
+        "evidence": "The inquiry found she was neither [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "An SAS soldier was involved.",
+        "believers_say": "An ex-soldier's in-laws said so.",
+        "evidence": "Police found 'no credible evidence' [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1997",
+        "event": "Crash in Paris kills Diana, Dodi al Fayed and the driver.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2006-12-14",
+        "event": "Stevens inquiry finds no conspiracy.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2013-12",
+        "event": "Police find no credible evidence for the SAS claim.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "Why do sudden deaths of famous people so often attract murder theories?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Reuters, \"Report says Diana died in accident\" (Dec 15, 2006)",
+        "publisher": "Dawn (Reuters)",
+        "url": "https://www.dawn.com/news/223389",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"No credible evidence Diana murdered: police\" (Dec 17, 2013)",
+        "publisher": "The Express Tribune",
+        "url": "https://tribune.com.pk/story/646661/no-credible-evidence-diana-murdered-police",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "paul-is-dead",
+      "reptilian-elite"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "paul-is-dead",
+    "title": "'Paul is dead': the Beatles rumor and its invented clues",
+    "status": "review",
+    "location": {
+      "name": "Ann Arbor, Michigan (Michigan Daily)",
+      "country": "United States",
+      "lat": 42.2808,
+      "lng": -83.743,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1969",
+      "end": "",
+      "display": "1969 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: the Beatles and their management, said to have replaced a dead Paul McCartney with a look-alike; not supported"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In October 1969 a rumor spread that Paul McCartney had died and been replaced [s1]. On October 12 a listener called Detroit DJ Russ Gibb on WKNR about it, and on October 14 the Michigan Daily ran a full-page piece by student Fred LaBour headlined 'McCartney dead; new evidence brought to light,' listing more than two dozen clues [s1]. LaBour later said he made most of them up as a joke: 'I'd made the whole thing up' [s1].",
+      "who_was_affected": "No victims; McCartney was alive and went on performing.",
+      "what_the_records_show": "LaBour's own account of inventing the clues [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The 'Paul is dead' rumor claimed McCartney died in 1966 and was replaced; most of its famous clues were invented as a joke by a student reviewer.",
+      "background": "LaBour was assigned to review 'Abbey Road' and turned the review into a mock investigation [s1].",
+      "origins": "His article opened: 'Paul McCartney was killed in an automobile accident in early November, 1966' [s1].",
+      "documented_facts": [
+        {
+          "text": "LaBour's clues included an 'OPD' arm patch, a barefoot Paul on the 'Abbey Road' cover and a replacement named William Campbell.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "LaBour's claim that 'walrus' means 'corpse' in Greek was false.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "He told lawyer F. Lee Bailey before a 1969 TV taping that he had made it up.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Album-cover and lyric 'clues.'",
+          "reliability": "Most were invented by LaBour; others are ordinary details read as signs [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The author of the main clues admitted inventing them [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A campus joke amplified by radio and national magazines such as Life and Time [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Who started the rumor before the October 12, 1969 radio call is not established in the source used here."
+      ],
+      "assessment": "Disproven. The key clues were invented, and McCartney is alive [s1].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Paul McCartney died in 1966 and was replaced.",
+        "believers_say": "Clues hidden on album covers.",
+        "evidence": "The author of most clues admitted they were invented [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "'Walrus' means 'corpse' in Greek.",
+        "believers_say": "A hidden death message.",
+        "evidence": "It does not [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1969-10-12",
+        "event": "Listener raises the rumor on WKNR, Detroit.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1969-10-14",
+        "event": "Michigan Daily publishes LaBour's piece.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why did a joke spread faster than the correction?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Glenn, A., \"'Paul is Dead!' (said Fred)\" (Nov 11, 2009)",
+        "publisher": "Michigan Today, University of Michigan",
+        "url": "https://michigantoday.umich.edu/2009/11/11/a7565",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "mandela-effect",
+      "princess-diana-death-claims"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "reptilian-elite",
+    "title": "Reptilian elite: the 'lizard people' theory",
+    "status": "review",
+    "location": {
+      "name": "Worldwide",
+      "country": "International",
+      "lat": 20.0,
+      "lng": 0.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1999",
+      "end": "",
+      "display": "1990s to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: world leaders and banking families, said to be human-reptile hybrids; not supported, and rooted in antisemitic tropes"
+      }
+    ],
+    "type": {
+      "primary": "covert-program",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "disproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The reptilian theory, spread above all by David Icke, holds that a race of reptilian beings and their human-reptile hybrid bloodlines control world events [s1][s2]. Icke's 1999 book 'The Biggest Secret' claims reptilian 'Anunnaki' created humanity as a slave race and that a 'Brotherhood' of hybrids, from Sumerian kings to U.S. presidents, carries out their plan [s2]. Researchers document that Icke's work recycles antisemitic material, including attempts to rehabilitate the forged 'Protocols of the Elders of Zion' [s1][s2].",
+      "who_was_affected": "Jewish people and others targeted by the antisemitic tropes inside the theory [s1][s2].",
+      "what_the_records_show": "Analyses of Icke's books and public statements [s1][s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The reptilian theory claims shape-shifting lizard hybrids rule the world; there is no evidence for reptilian beings, and the theory recycles antisemitic conspiracy myths.",
+      "background": "Icke's books blend alien mythology with older conspiracy theories about secret rulers [s2].",
+      "origins": "In 'The Robots' Rebellion' (1994) Icke used the Protocols, swapping 'Jews' for 'Illuminati'; 'The Biggest Secret' (1999) set out the reptilian claims [s2].",
+      "documented_facts": [
+        {
+          "text": "'The Biggest Secret' names the Warburg and Rothschild families and calls Jews 'sun cultists.'",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Icke has tried to rehabilitate the Protocols and has long demonized George Soros, the Rothschild family and other Jewish individuals and organizations.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Icke's reach has been limited by bans from several mainstream platforms; his X account was reinstated in early 2023.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Icke's books and lectures.",
+          "reliability": "Assertions without physical evidence; the core 'secret' is unfalsifiable [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "No physical or biological evidence of reptilian beings exists; the theory's structure mirrors the antisemitic Protocols forgery [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "An old secret-rulers myth, recast with aliens [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Why such an extreme claim attracts a lasting audience is a question for researchers of belief, not of evidence."
+      ],
+      "assessment": "Disproven. There is no evidence of reptilian beings or hybrids, and the theory recycles antisemitic conspiracy material [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Reptilian hybrids secretly rule the world.",
+        "believers_say": "Icke has revealed it.",
+        "evidence": "No evidence of reptilian beings exists [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "Icke's theory draws on antisemitic sources.",
+        "believers_say": "",
+        "evidence": "He used the Protocols and targets Jewish families and individuals [s1][s2].",
+        "label": "well-documented",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1994",
+        "event": "'The Robots' Rebellion' adapts the Protocols.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1999",
+        "event": "'The Biggest Secret' published.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2023",
+        "event": "Icke's X account reinstated.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why do old antisemitic myths keep returning in new costumes?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "\"Case files: David Icke\" (updated Feb 18, 2026)",
+        "publisher": "HOPE not hate",
+        "url": "https://hopenothate.org.uk/case-files-david-icke/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Rothschild, M., \"Conspiracy Theory Book of the Month #2: The Biggest Secret\" (Feb 19, 2024)",
+        "publisher": "Conspiracy Watch",
+        "url": "https://www.conspiracywatch.info/en/conspiracy-theory-book-of-the-month-2-the-biggest-secret/",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      }
+    ],
+    "related": [
+      "rothschild-conspiracy-myth",
+      "illuminati",
+      "new-world-order"
+    ],
+    "last_checked": "2026-12-18",
+    "verified_on": "2026-12-18",
+    "review_notes": [
+      "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-18",
+        "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      }
+    ]
   }
 ]
