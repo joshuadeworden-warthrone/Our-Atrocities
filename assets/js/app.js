@@ -856,7 +856,7 @@
     h += usRoleHtml(e);
     h += nowHtml(e);
     ['what_happened', 'who_was_affected', 'what_the_records_show'].forEach(function (k) {
-      if (s[k]) h += '<h3>' + title(k) + '</h3><p>' + cited(e, s[k]) + '</p>';
+      if (s[k]) h += '<h3>' + title(k) + '</h3><p data-claim-section="' + k + '">' + cited(e, s[k]) + '</p>';
     });
     // Optional extra sections: [{title, text}] with inline [sN] citations (e.g. the Holocaust's "Why it can feel unknown").
     (e.context || []).filter(function (c) { return c.title && c.text; }).forEach(function (c) {
@@ -867,7 +867,8 @@
       h += '<h3>' + title('what_those_responsible_said') + '</h3>';
       said.forEach(function (q) {
         var cite = '<cite>' + esc(q.speaker) + (q.date ? ', ' + esc(q.date) : '') + sourceRef(e, q.source_id) + '</cite>';
-        h += q.quote ? '<blockquote>“' + esc(q.quote) + '”' + cite + '</blockquote>' : '<blockquote class="summary">' + cited(e, q.summary) + cite + '</blockquote>';
+        // data-claim-said holds the statement's place in the full list, for claim-level evidence.
+        h += q.quote ? '<blockquote data-claim-said="' + s.what_those_responsible_said.indexOf(q) + '">“' + esc(q.quote) + '”' + cite + '</blockquote>' : '<blockquote class="summary">' + cited(e, q.summary) + cite + '</blockquote>';
       });
     }
     var disp = (s.what_is_disputed || []).filter(function (d) { return d.question; });
@@ -1032,6 +1033,7 @@
     } else {
       el.innerHTML = storyHtml(e) + navHtml(e);
     }
+    el.setAttribute('data-story', e.id);
     if (window.innerWidth <= 700) { $('filters').classList.remove('open'); $('toggle-filters').setAttribute('aria-expanded', 'false'); }
     if (tour.active && window.innerWidth <= 700) $('tour').hidden = true;
     el.hidden = false;
@@ -1049,6 +1051,8 @@
     var cb = el.querySelector('[data-card]');
     if (cb) cb.addEventListener('click', function () { openShareCard(eventCardData(e)); });
     bindPeople(el);
+    // Sentence-level evidence loads after the story shows; the text reads the same without it.
+    if (window.OAClaims && e.claim_evidence) window.OAClaims.enhance(e, el, { cited: cited, sourceRef: sourceRef });
     if (!opts || !opts.noFly) flyTo(e);
   }
 
@@ -1109,6 +1113,7 @@
     if (p.content_warning && !acknowledged['p:' + id]) {
       el.innerHTML = '<button type="button" class="icon close" aria-label="Close">&times;</button><div class="warning"><h2>' + esc(p.name) + '</h2><p>This story describes violence and loss.</p><button type="button" id="ack">Continue reading</button></div>';
     } else el.innerHTML = personHtml(p);
+    el.setAttribute('data-story', 'person:' + id);
     if (window.innerWidth <= 700) { $('filters').classList.remove('open'); }
     el.hidden = false; el.scrollTop = 0; el.focus();
     var ack = $('ack');
