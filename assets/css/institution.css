@@ -397,35 +397,22 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution .node-anchor.label-below .node-label{bottom:auto;top:calc(23px + var(--oa-dy,0px))}
 /* Claim-level evidence: each checked statement opens the passage that supports it (evidence standard section 11).
    The evidence opens as a museum label set into the text: the passage first, then its caption. */
-/* How a linked statement is marked while reading. Three styles, chosen on <html data-claim-mark>:
-   "seal" (default): no underline; a small evidence seal after the statement, filled when supported,
-   half filled when only partly supported. "margin": a quiet rule beside the paragraph, the statement
-   tints on hover or focus. "fade": a faint dotted underline that warms on hover. Every style tints the
-   statement on hover, focus and while its evidence is open. */
+/* A linked statement carries no underline: a small evidence seal follows it, filled when supported,
+   half filled when only partly supported, empty when not found. The statement tints on hover (on
+   devices that hover), on keyboard focus and while its evidence is open. */
 .oa-claim{color:inherit;text-decoration:none;border-radius:3px;cursor:pointer;transition:background-color .2s ease,text-decoration-color .2s ease,box-shadow .2s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-tap-highlight-color:#d1ae7526}
 .oa-institution .story a.oa-claim,.oa-contrast .story a.oa-claim{color:inherit;text-decoration:none}
 @media(hover:hover){.oa-claim:hover{background:#d1ae7512}}
 .oa-claim:focus{outline:none}
 .oa-claim:focus-visible{outline:2px solid var(--oa-gold);outline-offset:3px;background:#d1ae7514}
 .oa-claim.is-open{background:#d1ae7524;box-shadow:0 0 0 2px #d1ae7524}
-.oa-claim-glyph{display:none}
-/* Seal */
-[data-claim-mark=seal] .oa-claim-glyph{display:inline-block;position:relative;width:.62em;height:.62em;margin:0 .05em 0 .32em;vertical-align:.32em;border:1.5px solid #d1ae75b3;border-radius:50%;box-sizing:border-box;transition:transform .2s ease,border-color .2s ease}
-[data-claim-mark=seal] .oa-claim-glyph::after{content:"";position:absolute;inset:1.5px;border-radius:50%;background:#d1ae75cc}
-[data-claim-mark=seal] .oa-claim.v-partly-supported .oa-claim-glyph,[data-claim-mark=seal] .oa-claim.v-not-found .oa-claim-glyph,[data-claim-mark=seal] .oa-claim-glyph.is-partly{border-color:#e3a876b3}
-[data-claim-mark=seal] .oa-claim.v-partly-supported .oa-claim-glyph::after,[data-claim-mark=seal] .oa-claim-glyph.is-partly::after{background:linear-gradient(90deg,#e3a876 50%,transparent 50%)}
-[data-claim-mark=seal] .oa-claim.v-not-found .oa-claim-glyph::after{background:none}
-@media(hover:hover){[data-claim-mark=seal] .oa-claim:hover .oa-claim-glyph{border-color:var(--oa-gold);transform:scale(1.15)}}
-[data-claim-mark=seal] .oa-claim:focus-visible .oa-claim-glyph,[data-claim-mark=seal] .oa-claim.is-open .oa-claim-glyph{border-color:var(--oa-gold);transform:scale(1.15)}
-/* Margin rule */
-[data-claim-mark=margin] .story p.oa-claim-para{padding-left:14px;border-left:2px solid #d1ae7559}
-[data-claim-mark=margin] .story blockquote.oa-claim-para{border-left-color:#d1ae75}
-@media(hover:hover){[data-claim-mark=margin] .oa-claim:hover{background:#d1ae7518}}
-/* Faint underline */
-[data-claim-mark=fade] .story a.oa-claim{text-decoration:underline dotted;text-decoration-color:#d1ae7540;text-decoration-thickness:1px;text-underline-offset:.34em}
-@media(hover:hover){[data-claim-mark=fade] .story a.oa-claim:hover{text-decoration-color:#d1ae75cc}}
-[data-claim-mark=fade] .story a.oa-claim:focus-visible,[data-claim-mark=fade] .story a.oa-claim.is-open{text-decoration-color:#d1ae75cc}
-[data-claim-mark=fade] .story a.oa-claim.v-partly-supported,[data-claim-mark=fade] .story a.oa-claim.v-not-found{text-decoration-style:dashed;text-decoration-color:#e3a87650}
+.oa-claim-glyph{display:inline-block;position:relative;width:.62em;height:.62em;margin:0 .05em 0 .32em;vertical-align:.32em;border:1.5px solid #d1ae75b3;border-radius:50%;box-sizing:border-box;transition:transform .2s ease,border-color .2s ease}
+.oa-claim-glyph::after{content:"";position:absolute;inset:1.5px;border-radius:50%;background:#d1ae75cc}
+.oa-claim.v-partly-supported .oa-claim-glyph,.oa-claim.v-not-found .oa-claim-glyph,.oa-claim-glyph.is-partly{border-color:#e3a876b3}
+.oa-claim.v-partly-supported .oa-claim-glyph::after,.oa-claim-glyph.is-partly::after{background:linear-gradient(90deg,#e3a876 50%,transparent 50%)}
+.oa-claim.v-not-found .oa-claim-glyph::after{background:none}
+@media(hover:hover){.oa-claim:hover .oa-claim-glyph{border-color:var(--oa-gold);transform:scale(1.15)}}
+.oa-claim:focus-visible .oa-claim-glyph,.oa-claim.is-open .oa-claim-glyph{border-color:var(--oa-gold);transform:scale(1.15)}
 .oa-institution .story blockquote .oa-claim{font-style:inherit}
 
 .oa-claim-intro{margin:20px 0 4px;padding:13px 16px 12px;border:1px solid #d1ae7533;border-radius:6px;background:linear-gradient(180deg,#d1ae750d,#d1ae7505)}
@@ -495,8 +482,7 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-proof-foot{flex-direction:column;align-items:flex-start}
 .oa-institution.text-view .oa-proof{scroll-margin-top:96px;padding:16px 14px 12px}
 }
-.oa-contrast [data-claim-mark] .oa-claim-glyph,.oa-contrast .oa-claim-glyph{border-color:#ffda94}.oa-contrast .oa-claim-glyph::after{background:#ffda94}.oa-contrast .oa-claim.is-open{background:#ffda9433}@media(hover:hover){.oa-contrast .oa-claim:hover{background:#ffda9433}}
-.oa-contrast[data-claim-mark=fade] .story a.oa-claim{text-decoration-color:#ffda94;text-decoration-style:solid}.oa-contrast[data-claim-mark=margin] .story p.oa-claim-para{border-left-color:#ffda94}
+.oa-contrast .oa-claim-glyph{border-color:#ffda94}.oa-contrast .oa-claim-glyph::after{background:#ffda94}.oa-contrast .oa-claim.is-open{background:#ffda9433}@media(hover:hover){.oa-contrast .oa-claim:hover{background:#ffda9433}}
 .oa-contrast .oa-proof{background:#000;border-color:#8994a3;border-top-color:#ffda94}
 .oa-contrast .oa-proof-links a{border-color:#8994a3}
 @media(forced-colors:active){.story a.oa-claim{text-decoration:underline!important;text-decoration-color:LinkText!important}.oa-claim-glyph{forced-color-adjust:none;border-color:LinkText!important}.oa-proof{border:2px solid CanvasText}.oa-proof-dot{forced-color-adjust:none}}

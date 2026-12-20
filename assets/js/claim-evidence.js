@@ -21,14 +21,6 @@
   };
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var MARK = /\s*\[(s\d+)\]/g;
-  // How linked statements are marked: "seal" (default), "margin" or "fade". A preview can pick one
-  // with ?claimmark=margin in the address; the choice is remembered on this device.
-  var MARKS = ['seal', 'margin', 'fade'];
-  (function () {
-    var m = (String(location.search).match(/[?&]claimmark=(\w+)/) || [])[1], saved = '';
-    try { if (m && MARKS.indexOf(m) !== -1) localStorage.setItem('oa-claim-mark', m); saved = localStorage.getItem('oa-claim-mark') || ''; } catch (e) {}
-    document.documentElement.setAttribute('data-claim-mark', MARKS.indexOf(m) !== -1 ? m : MARKS.indexOf(saved) !== -1 ? saved : MARKS[0]);
-  })();
   // A shared link to one sentence's evidence: read once, before the app rewrites the address.
   var wanted = (String(location.hash).match(/[#&]claim=([\w-]+)/) || [])[1] || '';
 

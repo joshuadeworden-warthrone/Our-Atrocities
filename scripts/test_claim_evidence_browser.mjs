@@ -30,8 +30,8 @@ const {ctx,p}=await open('desktop',1280,800,'index.html#event=federal-indian-boa
 check((await p.$$('.oa-claim')).length===7,'desktop: 7 statements linked');
 const sameLine=await p.$eval('.oa-claim[data-claim="c1"]',a=>{const r=a.getClientRects();const last=r[r.length-1];const ref=a.nextElementSibling.getBoundingClientRect();return Math.abs(ref.top-last.top)<8;});
 check(sameLine,'desktop: citation numbers stay on the sentence line');
-check(await p.$eval('.oa-claim[data-claim="c2"] .oa-claim-glyph',g=>getComputedStyle(g).display!=='none'&&document.documentElement.dataset.claimMark==='seal'),'marking: evidence seal shows by default');
-check(await p.$eval('.oa-claim[data-claim="c2"]',a=>getComputedStyle(a).textDecorationLine==='none'),'marking: no underline in the default style');
+check(await p.$eval('.oa-claim[data-claim="c2"] .oa-claim-glyph',g=>getComputedStyle(g).display!=='none'),'marking: evidence seal shows after the statement');
+check(await p.$eval('.oa-claim[data-claim="c2"]',a=>getComputedStyle(a).textDecorationLine==='none'),'marking: no underline under the statement');
 await (await p.$('.oa-claim-intro')).scrollIntoViewIfNeeded();await p.waitForTimeout(300);
 if(out)await p.screenshot({path:out+'desktop-intro.png',timeout:15000}).catch(()=>console.log('     (screenshot skipped)'));
 await p.click('.oa-claim[data-claim="c4"]');await p.waitForTimeout(700);
