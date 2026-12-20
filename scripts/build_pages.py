@@ -20,7 +20,7 @@ TYPE_LABELS = {
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
     "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
-ASSET_V = "20261218m"
+ASSET_V = "20261219a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -158,6 +158,7 @@ def event_page(ev):
     rel = [r for r in ev.get("related", []) if r != ev["id"] and r in ALL_IDS]
     if rel:
         b.append("<h2>Related events</h2><ul>" + "".join(f"<li><a href='events/{e_(r)}.html'>{e_(ALL_IDS[r])}</a></li>" for r in rel) + "</ul>")
+    b.extend(claim_evidence_html(ev))
     b.append("<h2>Check for yourself</h2><ol>")
     for src in ev.get("sources", []):
         arch = f" · <a href='{e_(src['archived_url'])}'>archived copy</a>" if src.get("archived_url") else ""
@@ -170,6 +171,25 @@ def event_page(ev):
     return "\n".join(b), describe(ev.get("summary") or rec.get("description") or s.get("what_happened") or ev["title"])
 
 ALL_IDS = {}
+VERDICTS = {"supported": "Supported by the source", "partly-supported": "Partly supported", "not-found": "Not found in the source"}
+
+def claim_evidence_html(ev):
+    """Sentence-level evidence (data/evidence/<id>.json) as a plain list, for readers without JavaScript."""
+    path = ROOT / "data" / "evidence" / f"{ev['id']}.json"
+    if not ev.get("claim_evidence") or not path.exists(): return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    srcs = {s["id"]: (i + 1, s) for i, s in enumerate(ev.get("sources", []))}
+    out = ["<h2>Sentence by sentence evidence</h2>", f"<p class='note'>Each statement above with the passage of the source that supports it, checked {e_(data.get('checked'))}. Excerpts are copied word for word.</p><ol>"]
+    for c in data.get("claims", []):
+        text = re.sub(r"\s*\[s\d+\]", "", c["text"]).strip()
+        items = []
+        for x in c.get("evidence", []):
+            n, s = srcs.get(x["source"], (None, {}))
+            items.append(f"<blockquote>“{e_(x['excerpt'])}”<br><span class='note'>Source {n}: {e_(s.get('title'))}, {e_(x.get('locator'))}</span></blockquote>")
+        note = f"<br><span class='note'>{e_(c['note'])}</span>" if c.get("note") else ""
+        out.append(f"<li><p><b>{e_(text)}</b><br><span class='note'>{e_(VERDICTS.get(c.get('verdict'), ''))}</span>{note}</p>{''.join(items)}</li>")
+    out.append("</ol>")
+    return out
 
 def describe(text, n=158):
     """Search description: whole sentences that fit, never a sentence cut off mid-way when avoidable."""

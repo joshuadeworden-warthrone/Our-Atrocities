@@ -130,3 +130,42 @@ Rules:
 - Never fabricate sources, quotations, evidence, images or details. Cite sentence by sentence with `[sN]`. A source read only in abstract says so in `link_status`, and only the abstract's claims are used.
 - Where a theory targets a people or religion (for example antisemitic myths), say so plainly and keep the documented history of any real person or family separate from the myth.
 - `scripts/check_claims_records.py` lists any Claims entry missing a required part. Run it before opening a pull request.
+
+## 11. Sentence-level evidence (claim records)
+
+Citing sentence by sentence (section 2) says which source backs a sentence. A claim record goes one step further and stores where in that source the support is, so a reader can select the sentence and see the passage itself.
+
+**Where it lives.** One file per event at `data/evidence/<event id>.json`, kept beside `data/events.json` so the globe does not load every excerpt at start. The event gets `"claim_evidence": true`. Sources stay in the event's `sources` list; claim records point at them by id.
+
+**Shape of a claim record.**
+
+```json
+{
+  "id": "c4",
+  "section": "who_was_affected",
+  "text": "The exact sentence as it appears in that section, including its [s3] markers.",
+  "verdict": "supported",
+  "note": "Optional: limits, wording differences, or which part the source does not back.",
+  "evidence": [
+    {
+      "source": "s3",
+      "locator": "Paragraph 5",
+      "excerpt": "The supporting words, copied exactly from the source.",
+      "find": "A short run of words from the excerpt with no line breaks, used to link straight to the passage.",
+      "shows": "In plain words, what this passage establishes."
+    }
+  ]
+}
+```
+
+- A statement in "What those responsible said" uses `"section": "what_those_responsible_said"`, `"item"` (its position in that list, from 0) and the quote as `text`.
+- **Verdicts.** `supported` (the passage states it), `partly-supported` (most of it is backed; the `note` says which part is not) or `not-found` (the cited source does not say it; fix the sentence or the source before publishing).
+- **Locator.** A page number for a PDF or book, a paragraph number for a web page or transcript, or a section heading. Say how paragraphs are counted when it is not obvious.
+- **Reliability.** Each source may carry a one-line `reliability` note in the event's `sources` list: what the source is reliable for and its limits. The panel shows it with the tier rule from section 2.
+- **How statements are marked.** A small evidence seal follows each linked statement: filled when supported, half filled when partly supported, empty when not found.
+- **Sharing.** A link ending `#event=<event id>&claim=<claim id>` opens the story with that statement's evidence showing; the panel's "Copy link to this evidence" button makes one.
+- Never paraphrase in `excerpt`, and never add a source the event does not cite. If a sentence needs a source it does not cite, add the source and its marker to the event first, then the claim.
+- Every sentence of a converted section must belong to a claim. `scripts/check_claim_evidence.py` checks this, checks that each claim's text matches the event word for word, and that the `[sN]` markers in a sentence match the sources its evidence cites. Run it before opening a pull request; editing a converted sentence means updating its claim in the same change.
+
+**Rolling it out.** Convert published, Tier 1 sourced events first. For each event: open every cited source, copy the passage behind each sentence, write the claim records, run the checker and `python3 scripts/build_pages.py`, and log the change in the event's `changelog`.
+

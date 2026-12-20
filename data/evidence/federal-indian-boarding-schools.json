@@ -1,0 +1,153 @@
+{
+  "event": "federal-indian-boarding-schools",
+  "format": 1,
+  "checked": "2026-12-19",
+  "method": "Each sentence was compared with the source it cites. Excerpts are copied word for word from the source as opened on the checked date, including the source's own punctuation and transcription marks.",
+  "claims": [
+    {
+      "id": "c1",
+      "section": "what_happened",
+      "text": "From the early 1800s until 1969 the federal government ran or funded hundreds of boarding schools that took Native American, Alaska Native and Native Hawaiian children from their families to assimilate them [s2][s3].",
+      "verdict": "partly-supported",
+      "note": "Every part of this sentence is in the sources except the closing year. The Interior Department gives 1871 to 1969 as the span of its funding figure, and the President's remarks say the era ran 'to 1970'. Neither source names 1969 as the year the last school closed.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Remarks, paragraph 19",
+          "excerpt": "At first, in the nineteen—1800s, the effort was voluntary, asking Tribes to sell their children—to send their children away to vocational schools. But then—then the Federal Government mandated—mandated the removal of children from their families and Tribes, launching what's called the Federal Indian Boarding School era. Over a 150-year span—150 years—from the early 1800s to 1870—to 1970.",
+          "find": "launching what's called the Federal Indian Boarding School era",
+          "shows": "The policy began in the early 1800s, and the federal government ordered children removed from their families."
+        },
+        {
+          "source": "s2",
+          "locator": "Remarks, paragraph 28",
+          "excerpt": "All told, hundreds and hundreds of Federal Indian Boarding Schools across the country.",
+          "find": "hundreds and hundreds of Federal Indian Boarding Schools",
+          "shows": "There were hundreds of schools."
+        },
+        {
+          "source": "s3",
+          "locator": "Paragraph 4, statement of Assistant Secretary Bryan Newland",
+          "excerpt": "For the first time in the history of the United States, the federal government is accounting for its role in operating historical Indian boarding schools that forcibly confined and attempted to assimilate Indigenous children.",
+          "find": "forcibly confined and attempted to assimilate Indigenous children",
+          "shows": "The federal government ran the schools, and their aim was assimilation."
+        },
+        {
+          "source": "s3",
+          "locator": "Paragraph 5",
+          "excerpt": "confirms that at least 973 American Indian, Alaska Native, and Native Hawaiian children died while attending federal operated or supported schools. It also identifies at least 74 marked and unmarked burial sites at 65 different school sites, and estimates that the U.S. government made appropriations available of more than $23.3 billion in Fiscal Year 2023 inflation-adjusted dollars between 1871 and 1969",
+          "find": "American Indian, Alaska Native, and Native Hawaiian children",
+          "shows": "The schools were federally operated or supported, they held American Indian, Alaska Native and Native Hawaiian children, and federal funding is counted through 1969."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "section": "what_happened",
+      "text": "The Interior Department says the policy aimed to 'isolate children from their families, deny them their identities, and steal from them the languages, cultures and connections' [s3].",
+      "verdict": "supported",
+      "note": "The words are Secretary Deb Haaland's, quoted in the department's own release.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Paragraph 3, statement of Secretary Deb Haaland",
+          "excerpt": "The federal government – facilitated by the Department I lead – took deliberate and strategic actions through federal Indian boarding school policies to isolate children from their families, deny them their identities, and steal from them the languages, cultures and connections that are foundational to Native people.",
+          "find": "isolate children from their families, deny them their identities",
+          "shows": "The quotation matches the source word for word."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "section": "who_was_affected",
+      "text": "Native American, Alaska Native and Native Hawaiian children; tens of thousands entered the system [s2].",
+      "verdict": "supported",
+      "note": "'Tens of thousands' is the President's round figure; the Interior Department's report does not give one total in the release cited here.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Remarks, paragraph 29",
+          "excerpt": "Tens of thousands of Native children entered the system.",
+          "find": "Tens of thousands of Native children entered the system",
+          "shows": "Tens of thousands of Native children entered the system."
+        },
+        {
+          "source": "s2",
+          "locator": "Remarks, paragraph 36",
+          "excerpt": "I have a solemn responsibility to be the first President to formally apologize to the Native peoples—Native Americans, Native Hawaiians, Native Alaskans—and [at; White House correction] Federal Indian Boarding Schools.",
+          "find": "I have a solemn responsibility to be the first President",
+          "shows": "The apology names Native Americans, Native Hawaiians and Native Alaskans as the peoples affected."
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "section": "who_was_affected",
+      "text": "The Interior Department's 2024 report identified 417 federal schools in 37 states or then-territories, at least 973 children who died in them, and at least 74 marked and unmarked burial sites at 65 school sites [s3].",
+      "verdict": "supported",
+      "note": "The release says the children 'died while attending' the schools; the figures are the minimums the department confirmed, not totals.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Paragraph 5",
+          "excerpt": "Volume 2 updates the official list of federal Indian boarding schools and maps to include 417 institutions across 37 states or then-territories. It provides detailed profiles of each school and confirms that at least 973 American Indian, Alaska Native, and Native Hawaiian children died while attending federal operated or supported schools. It also identifies at least 74 marked and unmarked burial sites at 65 different school sites",
+          "find": "417 institutions across 37 states or then-territories",
+          "shows": "All four figures: 417 schools, 37 states or then-territories, at least 973 deaths, and at least 74 burial sites at 65 school sites."
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "section": "what_the_records_show",
+      "text": "The Federal Indian Boarding School Initiative, announced by Secretary of the Interior Deb Haaland in June 2021, published investigative reports in May 2022 and July 2024 [s1].",
+      "verdict": "supported",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Opening paragraph",
+          "excerpt": "In June 2021, Secretary of the Interior Deb Haaland announced the Federal Indian Boarding School Initiative",
+          "find": "In June 2021, Secretary of the Interior Deb Haaland",
+          "shows": "Who announced the initiative, and when."
+        },
+        {
+          "source": "s1",
+          "locator": "Second and third paragraphs",
+          "excerpt": "to prepare an investigative report, the first volume of which was released in May 2022 … The Department released the second and final volume of the investigative report, in July 2024.",
+          "find": "the first volume of which was released in May 2022",
+          "shows": "The two report volumes came out in May 2022 and July 2024."
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "section": "what_the_records_show",
+      "text": "On October 25, 2024 President Biden formally apologized: 'I formally apologize, as President of the United States of America, for what we did' [s2].",
+      "verdict": "supported",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Remarks, paragraph 34 (dated October 25, 2024 in the document heading)",
+          "excerpt": "I formally apologize, as President of the United States of America, for what we did. I formally apologize. And it's long overdue.",
+          "find": "I formally apologize, as President of the United States of America",
+          "shows": "The date and the quotation, word for word."
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "section": "what_those_responsible_said",
+      "item": 0,
+      "text": "I formally apologize, as President of the United States of America, for what we did.",
+      "verdict": "supported",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Remarks, paragraph 34",
+          "excerpt": "I formally apologize, as President of the United States of America, for what we did. I formally apologize. And it's long overdue.",
+          "find": "I formally apologize, as President of the United States of America",
+          "shows": "The quotation matches the official transcript word for word."
+        }
+      ]
+    }
+  ]
+}
