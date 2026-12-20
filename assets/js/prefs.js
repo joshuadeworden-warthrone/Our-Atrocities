@@ -35,7 +35,7 @@
   /* ---------- Spanish interface ---------- */
   var ES = {
     // Sentence-level evidence (assets/js/claim-evidence.js).
-    'Sentence-level evidence': 'Pruebas frase por frase', 'Every underlined statement opens the passage in the source that supports it.': 'Cada afirmación subrayada abre el pasaje de la fuente que la respalda.',
+    'Sentence-level evidence': 'Pruebas frase por frase', 'Select a linked statement to read the passage in the source that supports it.': 'Selecciona una afirmación enlazada para leer el pasaje de la fuente que la respalda.',
     'statements linked to their sources': 'afirmaciones enlazadas a sus fuentes', 'partly supported': 'respaldada en parte', 'Evidence for this statement': 'Pruebas de esta afirmación',
     'Supported by the source': 'Respaldada por la fuente', 'Partly supported': 'Respaldada en parte', 'Not found in the source': 'No figura en la fuente',
     'What it shows': 'Qué muestra', 'Reliability': 'Fiabilidad', 'Read it in the source': 'Leerlo en la fuente', 'Archived copy': 'Copia archivada',

@@ -21,6 +21,14 @@
   };
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var MARK = /\s*\[(s\d+)\]/g;
+  // How linked statements are marked: "seal" (default), "margin" or "fade". A preview can pick one
+  // with ?claimmark=margin in the address; the choice is remembered on this device.
+  var MARKS = ['seal', 'margin', 'fade'];
+  (function () {
+    var m = (String(location.search).match(/[?&]claimmark=(\w+)/) || [])[1], saved = '';
+    try { if (m && MARKS.indexOf(m) !== -1) localStorage.setItem('oa-claim-mark', m); saved = localStorage.getItem('oa-claim-mark') || ''; } catch (e) {}
+    document.documentElement.setAttribute('data-claim-mark', MARKS.indexOf(m) !== -1 ? m : MARKS.indexOf(saved) !== -1 ? saved : MARKS[0]);
+  })();
   // A shared link to one sentence's evidence: read once, before the app rewrites the address.
   var wanted = (String(location.hash).match(/[#&]claim=([\w-]+)/) || [])[1] || '';
 
@@ -124,7 +132,7 @@
     var pid = 'proof-' + e.id + '-' + c.id;
     var v = VERDICT[c.verdict] ? c.verdict : 'supported';
     return '<a href="#' + esc(pid) + '" role="button" class="oa-claim v-' + esc(v) + '" data-claim="' + esc(c.id) +
-      '" aria-expanded="false" aria-controls="' + esc(pid) + '" aria-describedby="' + esc(hintId) + '">' + inner + '</a>';
+      '" aria-expanded="false" aria-controls="' + esc(pid) + '" aria-describedby="' + esc(hintId) + '">' + inner + '<span class="oa-claim-glyph" aria-hidden="true"></span></a>';
   }
 
   // The element that scrolls the story: the panel on the atlas, the window on the text page.
@@ -245,9 +253,9 @@
       var intro = document.createElement('div');
       intro.className = 'oa-claim-intro';
       intro.innerHTML = '<p class="oa-claim-intro-title">Sentence-level evidence</p>' +
-        '<p><span>Every underlined statement opens the passage in the source that supports it.</span></p>' +
-        '<p class="oa-claim-intro-count"><span>' + esc(linked) + '</span> <span>statements linked to their sources</span>' +
-        (partly ? '<span aria-hidden="true"> · </span><span class="oa-claim-intro-partly"><span>' + esc(partly) + '</span> <span>' + 'partly supported' + '</span></span>' : '') + '</p>' +
+        '<p><span>Select a linked statement to read the passage in the source that supports it.</span></p>' +
+        '<p class="oa-claim-intro-count"><span class="oa-claim-glyph" aria-hidden="true"></span><span>' + esc(linked) + '</span> <span>statements linked to their sources</span>' +
+        (partly ? '<span aria-hidden="true"> · </span><span class="oa-claim-intro-partly"><span class="oa-claim-glyph is-partly" aria-hidden="true"></span><span>' + esc(partly) + '</span> <span>partly supported</span></span>' : '') + '</p>' +
         '<span class="oa-visually-hidden" id="' + esc(hintId) + '">Shows the passage from the source that supports this statement.</span>';
       var head = first.previousElementSibling;
       first.parentNode.insertBefore(intro, head && head.tagName === 'H3' ? head : first);
