@@ -76,6 +76,10 @@
   // "Permanent page" link opened the same globe view, so it looked like a refresh).
   var TEXT_VIEW = /[?&]view=text\b/.test(location.search);
   if (TEXT_VIEW) document.documentElement.classList.add('text-view');
+  // Full article page design (Joshua, Dec 20). ?look=exhibit|plate|split previews the candidate layouts.
+  var EV_LOOKS = ['exhibit', 'plate', 'split'];
+  var EV_LOOK = (location.search.match(/[?&]look=([a-z]+)/) || [])[1];
+  if (TEXT_VIEW) document.documentElement.setAttribute('data-ev-look', EV_LOOKS.indexOf(EV_LOOK) !== -1 ? EV_LOOK : 'exhibit');
   // A browser refresh always starts fresh: no story open, camera over the U.S. On an event page
   // (events/<id>.html) the address returns to the home page, so the reload doesn't reopen that story.
   var NAV = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
@@ -788,8 +792,11 @@
     return a.note || a.text || '';
   }
   function linkList(ids) {
-    return '<ul class="place-events">' + ids.map(function (id) {
+    return '<ul class="place-events' + (TEXT_VIEW ? ' oa-ev-tiles' : '') + '">' + ids.map(function (id) {
       var x = events.find(function (y) { return y.id === id; }); if (!x) return '';
+      var pic = (media[x.id] || [])[0];
+      if (TEXT_VIEW) return '<li><button type="button" data-go="' + esc(x.id) + '"><span class="oa-ev-tile-img">' + (pic ? '<img src="' + esc(pic.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+        '<span class="oa-ev-tile-glyph" style="color:' + markerColor(x) + '" aria-hidden="true">' + esc(glyph(x)) + '</span></span><span class="oa-ev-tile-text"><small>' + esc((typeInfo[x.type.primary] || {}).label || '') + '</small><b>' + esc(x.title) + '</b><small>' + esc(x.date.display) + '</small></span></button></li>';
       return '<li><button type="button" data-go="' + esc(x.id) + '"><span style="color:' + markerColor(x) + '">' + esc(glyph(x)) + '</span> ' + esc(x.title) + ' <small>' + esc(x.date.display) + '</small></button></li>';
     }).join('') + '</ul>';
   }
@@ -814,6 +821,7 @@
   }
   // Title, date, place, responsible party and tags: shown on the story and above a content note.
   function storyHead(e) {
+    if (TEXT_VIEW) return articleHead(e).top;
     var good = isGood(e);
     var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
     h += '<h2><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
@@ -840,13 +848,66 @@
     h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="library.html">Research library</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
     return h;
   }
+  /* ---------- Full article page (events/<id>.html?view=text) ---------- */
+  // The hero (archival picture, title, dates, place), a strip of key facts, and a record rail
+  // (evidence, review, sources, actions) that sits beside the text on wide screens.
+  function coords(e) {
+    var la = Number(e.location && e.location.lat), ln = Number(e.location && e.location.lng);
+    if (!isFinite(la) || !isFinite(ln)) return '';
+    return Math.abs(la).toFixed(2) + '° ' + (la >= 0 ? 'N' : 'S') + ' · ' + Math.abs(ln).toFixed(2) + '° ' + (ln >= 0 ? 'E' : 'W');
+  }
+  // "1915-07-10" reads as "July 10, 1915" and "2021-06" as "June 2021" on the article page; other dates stay as written.
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function longDate(d) {
+    var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(String(d || '').trim());
+    if (!m || +m[2] < 1 || +m[2] > 12) return String(d || '');
+    return MONTHS[+m[2] - 1] + (m[3] ? ' ' + (+m[3]) + ',' : '') + ' ' + m[1];
+  }
+  function articleHead(e) {
+    var good = isGood(e), m = (media[e.id] || [])[0];
+    var kinds = [e.type.primary].concat(e.type.secondary || []).map(function (t) { return esc((typeInfo[t] || {}).label || t); }).join('<span aria-hidden="true"> · </span>');
+    var par = e.parent && events.find(function (x) { return x.id === e.parent; });
+    var top = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
+    top += '<header class="oa-ev-hero' + (m ? ' has-image' : ' no-image') + '">';
+    if (m) top += '<figure class="oa-ev-hero-media"><img src="' + esc(m.src) + '" alt="' + esc(m.alt || '') + '" referrerpolicy="no-referrer" fetchpriority="high" ' +
+      'onerror="var h=this.closest(\'.oa-ev-hero\');h.classList.remove(\'has-image\');h.classList.add(\'no-image\');this.closest(\'figure\').remove();var c=h.parentNode.querySelector(\'.oa-ev-credit\');if(c)c.remove()"></figure>';
+    top += '<div class="oa-ev-hero-text"><p class="oa-ev-kicker">' + kinds + '</p>' +
+      (par ? '<p class="oa-ev-partof">Part of <button type="button" class="link" data-go="' + esc(par.id) + '">' + esc(par.title) + '</button></p>' : '') +
+      '<h2>' + esc(e.title) + '</h2><p class="oa-ev-dek"><span class="oa-ev-dek-date">' + esc(e.date.display) + '</span> ' + esc(e.location.name) + '</p>' +
+      (coords(e) ? '<p class="oa-ev-coords">' + coords(e) + '</p>' : '') + '</div></header>';
+    if (m) top += '<p class="oa-ev-credit">' + esc(m.caption || '') + ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.credit || 'Source') + '</a></p>';
+    var srcs = e.sources || [], prim = srcs.filter(function (x) { return x.tier === 1; }).length;
+    var tally = good ? amountText(e.scale && e.scale.affected) : killedText(e);
+    var who = parties(e).join(', ') || ((e.responsible || [])[0] || {}).party || 'Not recorded';
+    var fact = function (cls, label, value, note) { return '<div class="' + cls + '"><dt>' + label + '</dt><dd>' + value + (note ? '<small>' + note + '</small>' : '') + '</dd></div>'; };
+    top += '<dl class="oa-ev-facts">' +
+      (good ? (tally ? fact('oa-ev-fact-toll good', 'Helped', esc(tally)) : '') : fact('oa-ev-fact-toll' + (tally === 'Not estimated' ? ' none' : / to |^At least|^Up to/.test(tally) ? ' range' : ''), 'Killed', esc(tally), tally !== 'Not estimated' && /at least|minimum/i.test((e.scale.killed || {}).note || '') && !/^At least/.test(tally) ? 'at least, documented' : '')) +
+      fact('oa-ev-fact-when', 'Period', esc(e.date.display)) +
+      fact('oa-ev-fact-who', good ? 'Done by' : 'Responsible', esc(who)) +
+      fact('oa-ev-fact-evidence ev-' + esc(e.evidence_strength || 'none'), 'Evidence', '<span class="oa-ev-seal" aria-hidden="true"></span>' + esc(evidenceLabel[e.evidence_strength] || 'Not assessed')) +
+      fact('oa-ev-fact-sources', 'Sources', srcs.length + '<small>' + prim + ' primary ' + (prim === 1 ? 'record' : 'records') + '</small>') + '</dl>';
+    var rail = '<section class="oa-ev-record" aria-label="About this record"><h4 class="oa-ev-rail-title">About this record</h4>';
+    if (window.OAResearch) { var prec = window.OAResearch.precision(e); rail += '<p class="oa-location-precision"><span class="' + (prec.exact ? 'exact' : 'uncertain') + '">' + esc(prec.label) + '</span> · <a href="glossary.html">What location precision means</a></p>'; }
+    rail += '<p class="meta">' + (good ? 'Done by: ' : 'Responsible: ') + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
+    rail += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>' + esc(evidenceLabel[e.evidence_strength] || 'Not assessed') + '</b></div>' +
+      '<div><small>Editorial review</small><b>' + (e.status === 'published' ? 'Published' : 'Under review') + '</b></div>' +
+      '<div><small>Legal record</small><b>' + ((e.court || []).length ? 'See court record below' : 'Not separately classified') + '</b></div></div>' +
+      '<details class="oa-evidence-explainer"><summary>Understand these classifications</summary><p>Evidence strength describes the support for the claim. Editorial status describes the archive’s own review process. Legal record indicates whether separate court material is present; it does not determine guilt or innocence.</p><a href="methodology.html">Read the full evidence standard ↗</a></details>';
+    var arch = srcs.filter(function (x) { return !!x.archived_url; }).length;
+    rail += '<div class="oa-provenance"><div><strong>' + srcs.length + '</strong><span>Source citations</span></div><div><strong>' + prim + '</strong><span>Primary records</span></div><div><strong>' + arch + '</strong><span>Archived links</span></div></div><p class="oa-provenance-note">' + (e.last_checked ? 'Recorded review date: ' + esc(e.last_checked) + '. ' : 'No recorded review date. ') + 'Source counts are not a measure of certainty.</p>';
+    rail += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html">View on globe</a><a href="library.html">Research library</a>' + (window.OAResearch ? window.OAResearch.saveButton('record', e.id) : '') + '</div></section>';
+    return { top: top, rail: rail };
+  }
   function storyHtml(e) {
     var s = e.sections || {};
     var good = isGood(e);
     var T = good ? { who_was_affected: 'Who benefited', what_those_responsible_said: 'What officials said', what_is_disputed: 'Limits and debates' } : {};
     var title = function (k) { return T[k] || SECTION_TITLES[k]; };
-    var h = storyHead(e);
-    h += figureHtml(e, false);
+    var art = TEXT_VIEW ? articleHead(e) : null;
+    var h = art ? art.top + '<div class="oa-ev-body"><aside class="oa-ev-rail">' + art.rail + '</aside><div class="oa-ev-main">' : storyHead(e);
+    if (!art) h += figureHtml(e, false);
+    // On the article page the first picture is the hero; any further pictures sit inside the story.
+    var inline = art ? (media[e.id] || []).slice(1) : [], nSec = 0;
     if (e.evidence_strength === 'disproven') h += '<div class="banner theory disproven"><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim. It is listed so readers can see what the evidence shows.</div>';
     else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
     var rec = e.record || null;
@@ -857,6 +918,7 @@
     h += nowHtml(e);
     ['what_happened', 'who_was_affected', 'what_the_records_show'].forEach(function (k) {
       if (s[k]) h += '<h3>' + title(k) + '</h3><p data-claim-section="' + k + '">' + cited(e, s[k]) + '</p>';
+      if (s[k] && ++nSec % 2 === 1 && inline.length) h += figureHtml(e, false, inline.shift()).replace('class="photo"', 'class="photo oa-ev-inline"');
     });
     // Optional extra sections: [{title, text}] with inline [sN] citations (e.g. the Holocaust's "Why it can feel unknown").
     (e.context || []).filter(function (c) { return c.title && c.text; }).forEach(function (c) {
@@ -927,13 +989,13 @@
     var dc = (e.declassified || []).filter(function (d) { return d.what; });
     if (dc.length) {
       h += '<h3>How it came to light</h3><ol class="key-dates">' + dc.map(function (d) {
-        return '<li><b>' + esc(d.date) + '</b> ' + esc(d.what) + sourceRef(e, d.source_id) + '</li>';
+        return '<li><b>' + esc(TEXT_VIEW ? longDate(d.date) : d.date) + '</b> ' + (TEXT_VIEW ? '<span>' + esc(d.what) + sourceRef(e, d.source_id) + '</span>' : esc(d.what) + sourceRef(e, d.source_id)) + '</li>';
       }).join('') + '</ol>';
     }
     var tl = (e.timeline || []).filter(function (t) { return t.event; });
     if (tl.length) {
       h += '<h3>' + (rec ? 'Chronological development' : 'Key dates') + '</h3><ol class="key-dates">' + tl.map(function (t) {
-        return '<li><b>' + esc(t.date) + '</b> ' + cited(e, t.event) + sourceRef(e, t.source_id) + '</li>';
+        return '<li><b>' + esc(TEXT_VIEW ? longDate(t.date) : t.date) + '</b> ' + (TEXT_VIEW ? '<span>' + cited(e, t.event) + sourceRef(e, t.source_id) + '</span>' : cited(e, t.event) + sourceRef(e, t.source_id)) + '</li>';
       }).join('') + '</ol>';
     }
     if (rec && rec.assessment) h += '<div class="oa-assessment"><h3>Current evidence assessment</h3><p>' + cited(e, rec.assessment) + '</p></div>';
@@ -962,6 +1024,7 @@
     h += '<p class="notes">' + (rec && rec.last_reviewed ? 'Last editorial review ' + esc(rec.last_reviewed) + '. ' : '') + 'Last checked ' + esc(e.last_checked) + '. ' +
       (TEXT_VIEW ? '<a href="events/' + esc(e.id) + '.html">View on the globe</a>' : '<a href="events/' + esc(e.id) + '.html?view=text" target="_blank" rel="noopener">Text-only page</a>') + ' · ' +
       '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
+    if (art) h += inline.map(function (m) { return figureHtml(e, false, m).replace('class="photo"', 'class="photo oa-ev-inline"'); }).join('') + '</div></div>';
     return h;
   }
   function ordered() {
@@ -971,8 +1034,8 @@
     var list = ordered(), i = list.findIndex(function (x) { return x.id === e.id; });
     var prev = i > 0 ? list[i - 1] : null, next = i !== -1 && i < list.length - 1 ? list[i + 1] : null;
     return '<div class="story-nav">' +
-      (prev ? '<button type="button" data-go="' + esc(prev.id) + '" title="' + esc(prev.title) + '">&larr; Earlier</button>' : '') +
-      (next ? '<button type="button" data-go="' + esc(next.id) + '" title="' + esc(next.title) + '">Later &rarr;</button>' : '') +
+      (prev ? '<button type="button" class="oa-ev-prev" data-go="' + esc(prev.id) + '" title="' + esc(prev.title) + '">' + (TEXT_VIEW ? '<small>&larr; Earlier</small><span>' + esc(prev.title) + '</span>' : '&larr; Earlier') + '</button>' : '') +
+      (next ? '<button type="button" class="oa-ev-next" data-go="' + esc(next.id) + '" title="' + esc(next.title) + '">' + (TEXT_VIEW ? '<small>Later &rarr;</small><span>' + esc(next.title) + '</span>' : 'Later &rarr;') + '</button>' : '') +
       '<button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button></div>';
   }
   function share(e, btn) {
@@ -1027,6 +1090,8 @@
     if (window.OAIcons) window.OAIcons.setActive(id);
     kickLabelLoop();
     var el = $('story');
+    // The pre-rendered copy is skipped by the Spanish interface; the app's own story is not.
+    el.classList.remove('static-story');
     if (e.content_warning && !acknowledged[id]) {
       el.innerHTML = storyHead(e) + '<div class="warning"><p><b>Content note.</b> This account describes killing and abuse in factual detail.</p>' +
         '<button type="button" id="ack">Continue reading</button></div>';
@@ -1034,11 +1099,13 @@
       el.innerHTML = storyHtml(e) + navHtml(e);
     }
     el.setAttribute('data-story', e.id);
+    el.classList.toggle('oa-ev', TEXT_VIEW);
     if (window.innerWidth <= 700) { $('filters').classList.remove('open'); $('toggle-filters').setAttribute('aria-expanded', 'false'); }
     if (tour.active && window.innerWidth <= 700) $('tour').hidden = true;
     el.hidden = false;
     el.scrollTop = 0;
-    el.focus();
+    // On the article page the window scrolls, so focusing the story must not jump past the hero.
+    if (TEXT_VIEW) { el.focus({ preventScroll: true }); window.scrollTo(0, 0); } else el.focus();
     var ack = $('ack');
     if (ack) ack.addEventListener('click', function () { acknowledged[id] = true; openStory(id, { noFly: true }); });
     el.querySelector('.close').addEventListener('click', closeStory);
@@ -1110,6 +1177,7 @@
     state.person = id; state.event = ''; writeHash();
     if (window.OAIcons) window.OAIcons.setActive(ev ? ev.id : null);
     var el = $('story');
+    el.classList.remove('oa-ev', 'static-story');
     if (p.content_warning && !acknowledged['p:' + id]) {
       el.innerHTML = '<button type="button" class="icon close" aria-label="Close">&times;</button><div class="warning"><h2>' + esc(p.name) + '</h2><p>This story describes violence and loss.</p><button type="button" id="ack">Continue reading</button></div>';
     } else el.innerHTML = personHtml(p);

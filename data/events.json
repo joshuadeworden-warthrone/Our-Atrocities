@@ -23962,6 +23962,10 @@
       {
         "date": "2026-12-19",
         "change": "Claim-level evidence added: every sentence now opens the passage that supports it (data/evidence/federal-indian-boarding-schools.json). The closing year 1969 is marked partly supported: the sources give 1969 as the end of the funding count and 1970 in the President's remarks."
+      },
+      {
+        "date": "2026-12-20",
+        "change": "Key dates added from the existing sourced text (initiative, both report volumes, the apology) for the new article page design."
       }
     ],
     "id": "federal-indian-boarding-schools",
@@ -24015,6 +24019,28 @@
       ],
       "what_is_disputed": []
     },
+    "timeline": [
+      {
+        "date": "2021-06",
+        "event": "Secretary of the Interior Deb Haaland announces the Federal Indian Boarding School Initiative.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2022-05",
+        "event": "The initiative publishes the first volume of its investigative report.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2024-07-30",
+        "event": "The second volume identifies 417 federal schools in 37 states or then-territories, at least 973 children who died in them, and at least 74 burial sites at 65 school sites.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2024-10-25",
+        "event": "President Biden formally apologizes at the Gila River Indian Community in Arizona.",
+        "source_id": "s2"
+      }
+    ],
     "sources": [
       {
         "id": "s1",
