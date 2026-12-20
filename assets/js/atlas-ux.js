@@ -485,7 +485,7 @@
     });
     var coverage=document.createElement('details');coverage.className='oa-citation-coverage';var summary=document.createElement('summary');summary.textContent='Citation coverage in this record';coverage.appendChild(summary);
     var note=document.createElement('p');note.textContent=totalRefs.size+' distinct source references appear in the article sections. '+linked+' narrative paragraphs contain an inline reference; '+unlinked+' do not. These counts measure placement of existing links only, not accuracy, corroboration or completeness. A paragraph without a link may need editorial review.';coverage.appendChild(note);nav.appendChild(coverage);
-    headings[0].before(nav);
+    var rail=el.querySelector('.oa-ev-rail');if(rail)rail.prepend(nav);else headings[0].before(nav);
     var meter=document.createElement('div');meter.className='oa-reading-progress';meter.setAttribute('role','progressbar');meter.setAttribute('aria-label','Reading position in this record');meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax','100');meter.setAttribute('aria-valuenow','0');meter.innerHTML='<span></span><small>0% through article</small>';el.prepend(meter);
     var full=document.documentElement.classList.contains('text-view'),target=full?window:el;
     function update(){

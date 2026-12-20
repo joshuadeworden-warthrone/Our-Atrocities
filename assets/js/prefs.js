@@ -42,6 +42,9 @@
     'Copy link to this evidence': 'Copiar enlace a esta prueba', 'Link copied': 'Enlace copiado', 'How statements are checked': 'Cómo se comprueban las afirmaciones',
     'Close evidence': 'Cerrar pruebas', '(opens in a new tab)': '(se abre en una pestaña nueva)',
     'Shows the passage from the source that supports this statement.': 'Muestra el pasaje de la fuente que respalda esta afirmación.',
+    // Full article page (event-page.css).
+    'Killed': 'Muertos', 'Helped': 'Ayudados', 'Period': 'Periodo', 'Evidence': 'Pruebas', 'About this record': 'Sobre este registro', 'In this record': 'En este registro',
+    'at least, documented': 'como mínimo, documentados', '← Earlier': '← Anterior', 'Later →': 'Posterior →', 'View on globe': 'Ver en el globo', 'Research library': 'Biblioteca de investigación',
     'Our': 'Nuestras', 'Atrocities': 'Atrocidades',
     'Documented history, with the evidence attached.': 'Historia documentada, con las pruebas adjuntas.',
     'Ask Theia': 'Pregunta a Theia', 'sees the record': 've el registro',
@@ -139,7 +142,8 @@
     [/^Personal story · (.+)$/, 'Historia personal · $1'],
     [/^(.+) · click to open$/, '$1 · clic para abrir'],
     [/^Stop (\d+) of (\d+)$/, 'Parada $1 de $2'],
-    [/^Responsible: (.+)$/, 'Responsable: $1']
+    [/^Responsible: (.+)$/, 'Responsable: $1'],
+    [/^(\d+) primary records$/, '$1 registros primarios'], [/^1 primary record$/, '1 registro primario']
   ];
   function tr(s) {
     if (!s) return s;
