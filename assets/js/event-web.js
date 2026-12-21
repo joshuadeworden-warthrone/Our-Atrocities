@@ -23,4 +23,5 @@
     load().then(function (data) { if (box.isConnected) fill(box, data); }).catch(function (e) { console.warn('Event web unavailable', e); });
   }
   window.OAEventWeb = { draw: draw };
+  draw(document);   // a story that opened before this file arrived
 })();

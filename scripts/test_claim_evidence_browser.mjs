@@ -16,7 +16,8 @@ async function open(name,vw,vh,path,opt={}){
   const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))p.errs.push(m.text())});
   await p.goto(B+path,{waitUntil:'domcontentloaded'});
   await p.waitForSelector('#story:not([hidden])',{timeout:40000});
-  const ack=await p.waitForSelector('#ack',{timeout:4000}).catch(()=>null); if(ack){await ack.click();}
+  // The static story shows before the app starts, so wait for the app: a content note or the linked statements.
+  await p.waitForSelector('#ack, .oa-claim',{timeout:40000});if(await p.$('#ack'))await p.click('#ack');
   await p.waitForSelector('.oa-claim',{timeout:15000});
   await p.waitForTimeout(700);
   return {ctx,p};
