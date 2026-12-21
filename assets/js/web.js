@@ -297,7 +297,8 @@
   }
   function setReview(on) { showReview = on; legend(); index(); relayout(true); renderPanel(); record(false); }
   function readAddress(first) {
-    var q = new URLSearchParams(location.hash.slice(1)), id = q.get('node'); showReview = q.get('review') === '1'; trail = byId[q.get('from')] && byId[q.get('to')] ? [q.get('from'), q.get('to')] : null;
+    var q = new URLSearchParams(location.hash.slice(1)); if (q.get('web')) return; // a topic web is open: assets/js/topic-webs.js
+    var id = q.get('node'); showReview = q.get('review') === '1'; trail = byId[q.get('from')] && byId[q.get('to')] ? [q.get('from'), q.get('to')] : null;
     focusId = byId[id] ? id : null; if (focusId && !linksOf(focusId).length) showReview = true;
     legend(); index(); relayout(!first); renderPanel();
     if (trail) { $('web-from').value = byId[trail[0]].name; $('web-to').value = byId[trail[1]].name; trace(); }
