@@ -299,6 +299,19 @@
         "explain": "Reagan's 1981 proclamation mentioned 'the genocide of the Armenians', but formal recognition came with H.Res. 296 and S.Res. 150 in 2019 and President Biden's statement on April 24, 2021."
       },
       "reflect": "US diplomats reported the killings as they happened in 1915. Why might a government wait a century to name what its own records showed?"
+    },
+    "jeffrey-epstein-case": {
+      "question": {
+        "prompt": "What did the Justice Department's own review find about the 2007 deal?",
+        "options": [
+          "Prosecutors told every victim before signing",
+          "Victims were not told before it was signed",
+          "There was no written agreement"
+        ],
+        "answer": 1,
+        "explain": "The 2020 review found that victims were not informed or consulted before the agreement was signed, and that the U.S. attorney used 'poor judgment'."
+      },
+      "reflect": "What would it take for you to trust that an investigation into powerful people was complete?"
     }
   }
 }
