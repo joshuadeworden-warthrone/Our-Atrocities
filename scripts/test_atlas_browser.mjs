@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const base='http://127.0.0.1:8765/';
@@ -208,9 +209,10 @@ try{
  console.log('Exhibitions, primary-source viewer, timeline, saved workspace, citation download and bilingual glossary passed.');
  await open('people/index.html');await visible('.person');
  assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav');const primary=Array.from(n.children).filter(e=>e.tagName==='A'&&getComputedStyle(e).display!=='none').map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>primary.includes(e.href)).length;}),0,'More has no visible primary-link duplicates');
- assert.equal(await page.locator('.person-portrait img').count(),3);
+ const portraitCount=Object.keys(JSON.parse(fs.readFileSync('data/portraits.json','utf8'))).length;
+ assert.equal(await page.locator('.person-portrait img').count(),portraitCount);
  await page.locator('#people-filter').selectOption('portrait');
- assert.equal(await page.locator('.person').count(),3);
+ assert.equal(await page.locator('.person').count(),portraitCount);
  // Profile must contain the cited real portrait (network availability of the external image is independent).
  await open('people/fred-korematsu.html?view=text');
  await visible('#story h2');
