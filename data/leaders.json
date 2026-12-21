@@ -6970,7 +6970,7 @@
   {
    "id": "thurgood-marshall",
    "name": "Thurgood Marshall",
-   "kind": "figure",
+   "kind": "justice",
    "office": "NAACP lawyer and first Black Supreme Court justice",
    "life": "1908–1993",
    "summary": "Marshall led the NAACP Legal Defense Fund and won Brown v. Board of Education, which struck down school segregation. In 1967 he became the first Black justice of the Supreme Court.",
@@ -7386,7 +7386,7 @@
   {
    "id": "j-edgar-hoover",
    "name": "J. Edgar Hoover",
-   "kind": "figure",
+   "kind": "cabinet",
    "office": "First director of the FBI",
    "life": "1895–1972",
    "summary": "Hoover ran the Bureau of Investigation and the FBI for 48 years. He built a modern crime lab and fingerprint system, and used the bureau to spy on and disrupt civil rights leaders, activists and gay federal workers.",
@@ -7631,7 +7631,7 @@
   {
    "id": "henry-kissinger",
    "name": "Henry Kissinger",
-   "kind": "figure",
+   "kind": "cabinet",
    "office": "National security adviser and secretary of state",
    "life": "1923–2023",
    "summary": "Kissinger shaped U.S. foreign policy under Nixon and Ford. He opened relations with China and negotiated the Paris Peace Accords, and backed the bombing of Cambodia, the Chile coup and Indonesia's invasion of East Timor.",
@@ -7763,7 +7763,7 @@
   {
    "id": "robert-mcnamara",
    "name": "Robert McNamara",
-   "kind": "figure",
+   "kind": "cabinet",
    "office": "Secretary of Defense under Kennedy and Johnson",
    "life": "1916–2009",
    "summary": "McNamara ran the Pentagon from 1961 to 1968 and was a main architect of the Vietnam War, which he privately doubted. Decades later he wrote that U.S. policy had been 'wrong, terribly wrong'.",
@@ -7878,6 +7878,640 @@
      }
     }
    ]
+  },
+  {
+   "id": "winston-churchill",
+   "name": "Winston Churchill",
+   "kind": "world",
+   "office": "Prime Minister of the United Kingdom, 1940–1945 and 1951–1955",
+   "life": "1874–1965",
+   "summary": "Churchill led Britain through the Second World War and won the 1953 Nobel Prize in Literature. He also created the disastrous Gallipoli campaign of 1915, opposed Indian independence, and was prime minister during the 1943 Bengal famine.",
+   "country": "United Kingdom",
+   "good": [
+    {
+     "text": "Led Britain to victory in the Second World War as prime minister from 1940; his speeches are credited with keeping up British morale.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "led Britain to victory in the Second World War",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "As Secretary of State for War in 1920, told the House of Commons that the Amritsar shooting was 'a monstrous event' and that 379 people had been killed.",
+     "sources": [],
+     "records": [
+      "amritsar-massacre-1919"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "a monstrous event",
+      "date": "2026-12-21",
+      "record": "amritsar-massacre-1919"
+     }
+    },
+    {
+     "text": "His wartime government passed the Education Act 1944, which raised the school-leaving age to 14.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "raised the school leavers age to 14",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "Won the 1953 Nobel Prize in Literature for his published works.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "Nobel Prize in Literature in 1953",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    }
+   ],
+   "bad": [
+    {
+     "text": "As First Lord of the Admiralty he created the disastrous 1915 Gallipoli campaign, and resigned after heavy criticism.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "disastrous Gallipoli campaign, which he created",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "During the 1943 Bengal famine his War Cabinet offered only a token wheat shipment, and India Secretary Leo Amery recorded Churchill meeting a plea for help with talk of 'Indians breeding like rabbits'.",
+     "sources": [],
+     "records": [
+      "bengal-famine-1943"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "token 50,000-ton wheat shipment",
+      "date": "2026-12-21",
+      "record": "bengal-famine-1943"
+     }
+    },
+    {
+     "text": "Firmly opposed Indian independence.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "firm opposition to Indian Independence",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    }
+   ],
+   "disputed": [
+    {
+     "text": "As Chancellor of the Exchequer from 1924 he controversially returned Britain to the gold standard.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "controversially opted for Britain to re-join the Gold Standard",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 1,
+     "title": "Past Prime Ministers: Winston Churchill",
+     "publisher": "GOV.UK (UK Government)",
+     "url": "https://www.gov.uk/government/history/past-prime-ministers/winston-churchill",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    }
+   ],
+   "status": "published",
+   "last_checked": "2026-12-21",
+   "review_notes": [],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    }
+   ],
+   "records": [
+    "amritsar-massacre-1919",
+    "bengal-famine-1943",
+    "world-war-ii"
+   ],
+   "verified_on": "2026-12-21"
+  },
+  {
+   "id": "joseph-stalin",
+   "name": "Joseph Stalin",
+   "kind": "world",
+   "office": "General Secretary of the Communist Party of the Soviet Union, 1922–1953",
+   "life": "1879–1953",
+   "summary": "Stalin ruled the Soviet Union from the 1920s until his death in 1953. He industrialized the country and helped defeat Nazi Germany, but ruled through police terror: forced collectivization, mass executions in the Great Terror and the Katyn massacre.",
+   "country": "Soviet Union",
+   "good": [
+    {
+     "text": "Led the Soviet Union in the war that helped defeat Nazi Germany in 1941–45.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "world-war-ii"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "helped to defeat Germany in 1941",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "Industrialized the Soviet Union.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "industrialized",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    }
+   ],
+   "bad": [
+    {
+     "text": "Forcibly collectivized Soviet agriculture and held power through intensive police terror.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "forcibly collectivized its agriculture",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "In the Great Terror of 1937–38 around 700,000 people were shot; Stalin personally signed lists approving death sentences.",
+     "sources": [],
+     "records": [
+      "great-terror"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Stalin personally signed lists approving death sentences",
+      "date": "2026-12-21",
+      "record": "great-terror"
+     }
+    },
+    {
+     "text": "Russia's State Duma acknowledged in 2010 that Stalin and Soviet leaders ordered the 1940 Katyn massacre of more than 20,000 Polish officers.",
+     "sources": [],
+     "records": [
+      "world-war-ii"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Stalin and Soviet leaders ordered the Katyn massacre",
+      "date": "2026-12-21",
+      "record": "world-war-ii"
+     }
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Joseph Stalin (Britannica biography entry, reproduced in Columbia University's UDHR biographies)",
+     "publisher": "Columbia University",
+     "url": "https://ccnmtl.columbia.edu/projects/mmt/udhr/biographies/387.html",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    }
+   ],
+   "status": "published",
+   "last_checked": "2026-12-21",
+   "review_notes": [],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    }
+   ],
+   "records": [
+    "great-terror",
+    "world-war-ii"
+   ],
+   "verified_on": "2026-12-21"
+  },
+  {
+   "id": "mao-zedong",
+   "name": "Mao Zedong",
+   "kind": "world",
+   "office": "Chairman of the Chinese Communist Party; founder of the People's Republic of China",
+   "life": "1893–1976",
+   "summary": "Mao proclaimed the People's Republic of China on October 1, 1949, and led it until his death in 1976. His Great Leap Forward caused a famine that killed tens of millions, and his Cultural Revolution brought terror and violence.",
+   "country": "China",
+   "good": [],
+   "bad": [
+    {
+     "text": "His Great Leap Forward (1958–62) caused a famine across rural China from 1959 to 1961; demographers' estimates of the deaths run from 18 million to 45 million.",
+     "sources": [],
+     "records": [
+      "great-leap-forward-famine"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Famine spread across the countryside from 1959 to 1961",
+      "date": "2026-12-21",
+      "record": "great-leap-forward-famine"
+     }
+    },
+    {
+     "text": "When Defence Minister Peng Dehuai raised concerns in 1959, Mao attacked him and his allies as an 'anti-party clique', and dissenters were purged.",
+     "sources": [],
+     "records": [
+      "great-leap-forward-famine"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "anti-party clique",
+      "date": "2026-12-21",
+      "record": "great-leap-forward-famine"
+     }
+    },
+    {
+     "text": "After inviting open criticism in the Hundred Flowers campaign, his government arrested critics in 1957 and imprisoned them or sent them to labor camps.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "were arrested and either imprisoned or sent to labor camps",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "His Cultural Revolution threw China into political disorder, terror and violence.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "political disorder, terror, and violence",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Mao Zedong (1893-1976)",
+     "publisher": "ExEAS, Weatherhead East Asian Institute, Columbia University",
+     "url": "https://exeas.weai.columbia.edu/mao-zedong-1893-1976",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    }
+   ],
+   "status": "published",
+   "last_checked": "2026-12-21",
+   "review_notes": [],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    }
+   ],
+   "records": [
+    "great-leap-forward-famine"
+   ],
+   "verified_on": "2026-12-21"
+  },
+  {
+   "id": "earl-warren",
+   "name": "Earl Warren",
+   "kind": "justice",
+   "office": "Chief Justice of the United States, 1953–1969",
+   "life": "1891–1974",
+   "summary": "Warren led the Supreme Court that ended legal school segregation in Brown v. Board of Education and struck down bans on interracial marriage. Earlier, as California's attorney general, he pushed for the mass removal of Japanese Americans in 1942.",
+   "good": [
+    {
+     "text": "Wrote the Court's unanimous 1954 Brown v. Board of Education decision: 'Separate educational facilities are inherently unequal.'",
+     "sources": [],
+     "records": [
+      "brown-v-board-and-little-rock"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Separate educational facilities are inherently unequal",
+      "date": "2026-12-21",
+      "record": "brown-v-board-and-little-rock"
+     }
+    },
+    {
+     "text": "Wrote the 1967 Loving v. Virginia opinion striking down state bans on interracial marriage.",
+     "sources": [],
+     "records": [
+      "loving-v-virginia"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the freedom to marry",
+      "date": "2026-12-21",
+      "record": "loving-v-virginia"
+     }
+    }
+   ],
+   "bad": [
+    {
+     "text": "As California attorney general in 1942 he was one of the leading western politicians pushing for the mass removal of Japanese Americans; his memoirs later said he 'deeply regretted' it.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "japanese-american-incarceration"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "one of the leading western political figures advocating the mass removal",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "Told a congressional committee that the pattern of Japanese American landholding 'appears to manifest something more than coincidence'.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "appears to manifest something more than coincidence",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Earl Warren",
+     "publisher": "Densho Encyclopedia",
+     "url": "https://encyclopedia.densho.org/Earl%20Warren/",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    }
+   ],
+   "status": "published",
+   "last_checked": "2026-12-21",
+   "review_notes": [],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    }
+   ],
+   "records": [
+    "brown-v-board-and-little-rock",
+    "loving-v-virginia",
+    "japanese-american-incarceration"
+   ],
+   "verified_on": "2026-12-21"
+  },
+  {
+   "id": "roger-taney",
+   "name": "Roger B. Taney",
+   "kind": "justice",
+   "office": "Chief Justice of the United States, 1836–1864",
+   "life": "1777–1864",
+   "summary": "Taney was Attorney General and Treasury Secretary before serving 28 years as Chief Justice. His 1857 Dred Scott opinion denied Black Americans' rights and voided Congress's ban on slavery in the territories.",
+   "good": [
+    {
+     "text": "Freed at least eight people he had enslaved, between 1818 and 1821 (the last freedom took effect only in 1846).",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "manumitted between 1818 and 1821",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    }
+   ],
+   "bad": [
+    {
+     "text": "Wrote the 1857 Dred Scott opinion, which said Black people had been 'regarded as beings of an inferior order' with 'no rights which the white man was bound to respect.'",
+     "sources": [
+      "s2"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "beings of an inferior order",
+      "date": "2026-12-21",
+      "source": "s2"
+     }
+    },
+    {
+     "text": "The same opinion held that Congress could not bar slavery from federal territories, voiding the Missouri Compromise ban.",
+     "sources": [
+      "s2"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "which prohibited a citizen from holding and owning property of this kind",
+      "date": "2026-12-21",
+      "source": "s2"
+     }
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 1,
+     "title": "Roger Brooke Taney (1777-1864), biographical series",
+     "publisher": "Archives of Maryland, Maryland State Archives",
+     "url": "https://msa.maryland.gov/megafile/msa/speccol/sc3500/sc3520/001500/001500/html/1500bio.html",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s2",
+     "tier": 1,
+     "title": "Dred Scott v. Sandford (1857), opinion of Chief Justice Taney",
+     "publisher": "Teaching American History (Ashland University)",
+     "url": "https://teachingamericanhistory.org/document/dred-scott-v-sandford/",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    }
+   ],
+   "status": "published",
+   "last_checked": "2026-12-21",
+   "review_notes": [],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    }
+   ],
+   "records": [],
+   "verified_on": "2026-12-21"
+  },
+  {
+   "id": "colin-powell",
+   "name": "Colin Powell",
+   "kind": "cabinet",
+   "office": "Secretary of State, 2001–2005; Chairman of the Joint Chiefs of Staff",
+   "life": "1937–2021",
+   "summary": "Powell chaired the Joint Chiefs during the 1991 Gulf War and became the first Black secretary of state. In 2003 he presented the UN with intelligence on Iraqi weapons of mass destruction, some of it later found wrong.",
+   "good": [
+    {
+     "text": "Became America's first Black secretary of state in 2001, after chairing the Joint Chiefs of Staff under President George H.W. Bush.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "America's first Black secretary of state",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "Told the Senate in September 2004 that genocide had been committed in Darfur.",
+     "sources": [],
+     "records": [
+      "darfur-genocide"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "genocide had been committed in Darfur",
+      "date": "2026-12-21",
+      "record": "darfur-genocide"
+     }
+    }
+   ],
+   "bad": [
+    {
+     "text": "In February 2003 presented intelligence to the UN backing the claim that Iraq had weapons of mass destruction; some of it was found to be wrong in 2004. He later called the speech an enduring 'blot' on his record.",
+     "sources": [
+      "s2",
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "presented intelligence to the UN that supported the claim",
+      "date": "2026-12-21",
+      "source": "s2"
+     }
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "A Look at Colin Powell's Legacy, Following His Death at 84 (October 18, 2021)",
+     "publisher": "PBS FRONTLINE",
+     "url": "https://www.pbs.org/wgbh/frontline/article/colin-powell-legacy-gulf-iraq-war",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s2",
+     "tier": 1,
+     "title": "Biographies of the Secretaries of State: Colin Luther Powell (1937-2021)",
+     "publisher": "Office of the Historian, U.S. Department of State",
+     "url": "https://history.state.gov/departmenthistory/people/powell-colin-luther",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    }
+   ],
+   "status": "published",
+   "last_checked": "2026-12-21",
+   "review_notes": [],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    }
+   ],
+   "records": [
+    "darfur-genocide"
+   ],
+   "verified_on": "2026-12-21"
   }
  ]
 }

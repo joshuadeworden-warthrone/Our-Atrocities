@@ -525,5 +525,23 @@
     "license": "No known restrictions on publication",
     "license_url": "",
     "title": "[Official presidential portrait of President Donald J. Trump]"
+  },
+  "roger-taney": {
+    "src": "assets/portraits/roger-taney.jpg",
+    "alt": "Engraved portrait of Chief Justice Roger B. Taney, standing, between 1850 and 1864",
+    "link": "https://www.loc.gov/item/93503631/",
+    "title": "Chief Justice Roger B. Taney",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "license": "No known restrictions on publication",
+    "license_url": ""
+  },
+  "earl-warren": {
+    "src": "assets/portraits/earl-warren.jpg",
+    "alt": "Photograph of Earl Warren, seated and smiling",
+    "link": "https://www.loc.gov/item/2004672767/",
+    "title": "Earl Warren, 1891-",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "license": "No known restrictions on publication",
+    "license_url": ""
   }
 }
