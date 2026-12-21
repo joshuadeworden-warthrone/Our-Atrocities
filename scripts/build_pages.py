@@ -20,7 +20,7 @@ TYPE_LABELS = {
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
     "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
-ASSET_V = "20261219a"
+ASSET_V = "20261221b"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -455,6 +455,15 @@ def in_office_events(l, by_id):
             out.append((y, e, 'protest' if prim == 'protest-resistance' else 'justice' if prim == 'justice-accountability' else 'harm'))
     return sorted(out, key=lambda t: (t[0], t[1]['title']))
 
+_PORTRAITS = None
+
+def portrait_of(pid):
+    global _PORTRAITS
+    if _PORTRAITS is None:
+        f = ROOT / "data" / "portraits.json"
+        _PORTRAITS = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    return _PORTRAITS.get(pid)
+
 def leader_body(l, by_id, prev=None, nxt=None):
     """people/<id>.html for a president or political figure: the good, the bad and what is disputed, each line cited."""
     num = {s["id"]: i + 1 for i, s in enumerate(l.get("sources", []))}
@@ -483,8 +492,15 @@ def leader_body(l, by_id, prev=None, nxt=None):
         meta = [l.get("office", ""), l.get("life", "")]
     st = "Published" if l.get("status") == "published" else "Under review"
     g, b, d = l.get("good", []), l.get("bad", []), l.get("disputed", [])
+    pm = portrait_of(l["id"])
+    fig = ""
+    if pm:
+        src = pm["src"] if pm["src"].startswith("http") else "../" + pm["src"]
+        lic = f"<a href='{e_(pm['license_url'])}'>{e_(pm['license'])}</a>" if pm.get("license_url") else e_(pm.get("license", ""))
+        fig = (f"<figure class='leader-portrait'><img src='{e_(src)}' alt='{e_(pm.get('alt', ''))}' width='280' loading='eager' referrerpolicy='no-referrer'>"
+               f"<figcaption><a href='{e_(pm.get('link', ''))}' rel='noopener'>{e_(pm.get('credit', ''))}</a> · {lic}</figcaption></figure>")
     out = [f"<nav class='hist-crumbs' aria-label='Breadcrumb'><a href='index.html'>People</a><span aria-hidden='true'>›</span><a href='index.html#{'presidents' if pres else 'figures'}'>{'Presidents' if pres else 'Political figures'}</a><span aria-hidden='true'>›</span><span aria-current='page'>{e_(l['name'])}</span></nav>",
-           f"<section class='hist-hero leader-hero'><span class='eyebrow'>{e_(eyebrow)}</span><h1>{e_(l['name'])}</h1>"
+           f"<section class='hist-hero leader-hero{' has-portrait' if pm else ''}'>{fig}<span class='eyebrow'>{e_(eyebrow)}</span><h1>{e_(l['name'])}</h1>"
            f"<p class='leader-meta'>{' · '.join(e_(m) for m in meta if m)}</p><p class='hist-summary'>{e_(l.get('summary', ''))}</p>"
            f"<div class='hist-bar'><dl class='hist-stats'><div><dt>good</dt><dd>{len(g)}</dd></div><div><dt>bad</dt><dd>{len(b)}</dd></div><div><dt>disputed</dt><dd>{len(d)}</dd></div></dl>"
            f"<span class='chip {'published' if st == 'Published' else 'review'}'>{st}</span></div></section>",

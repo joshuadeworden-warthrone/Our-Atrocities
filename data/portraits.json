@@ -21,5 +21,509 @@
     "credit": "Unknown photographer, Smithsonian archival collection, 1890; Wikimedia Commons (cropped source image)",
     "link": "https://commons.wikimedia.org/wiki/File:Portrait_of_General_L._W._Colby_of_Nebraska_State_Troops_Holding_Baby_Girl,_Zintkala_Nuni_(Little_Lost_Bird),_Found_On_Wounded_Knee_Battlefield,_South_Dakota,_1890_n.d.jpg",
     "license": "Public domain (United States)"
+  },
+  "george-washington": {
+    "src": "assets/portraits/george-washington.jpg",
+    "alt": "Portrait of George Washington, about 1900",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2016816333/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "George Washington, Carroll portrait"
+  },
+  "thomas-jefferson": {
+    "src": "assets/portraits/thomas-jefferson.jpg",
+    "alt": "Portrait of Thomas Jefferson, about 1900",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2016817257/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Thomas Jefferson, half-length portrait]"
+  },
+  "james-madison": {
+    "src": "assets/portraits/james-madison.jpg",
+    "alt": "Portrait of James Madison, about 1830",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2003655322/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "James Madison / on stone by A. Newsam."
+  },
+  "james-monroe": {
+    "src": "assets/portraits/james-monroe.jpg",
+    "alt": "Portrait of James Monroe, about 1900",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2016816284/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "James Monroe"
+  },
+  "john-quincy-adams": {
+    "src": "assets/portraits/john-quincy-adams.jpg",
+    "alt": "Portrait of John Quincy Adams, about 1898",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96523419/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "J.Q. Adams"
+  },
+  "andrew-jackson": {
+    "src": "assets/portraits/andrew-jackson.jpg",
+    "alt": "Portrait of Andrew Jackson, about 1896",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/99404956/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Andrew Jackson"
+  },
+  "martin-van-buren": {
+    "src": "assets/portraits/martin-van-buren.jpg",
+    "alt": "Portrait of Martin Van Buren, about 1900",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2016816314/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Martin Van Buren"
+  },
+  "william-henry-harrison": {
+    "src": "assets/portraits/william-henry-harrison.jpg",
+    "alt": "Portrait of William Henry Harrison, about 1841",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522278/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Wm. H. Harrison, President of the United States / drawn on stone by Chas. Fenderich ; from a painting by Mr. Franquinet."
+  },
+  "john-tyler": {
+    "src": "assets/portraits/john-tyler.jpg",
+    "alt": "Portrait of John Tyler, about 1860",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522383/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[President John Tyler, half-length portrait, facing right]"
+  },
+  "james-k-polk": {
+    "src": "assets/portraits/james-k-polk.jpg",
+    "alt": "Portrait of James K. Polk, about 1855",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522397/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[President James K. Polk, half-length portrait, seated, facing right]"
+  },
+  "zachary-taylor": {
+    "src": "assets/portraits/zachary-taylor.jpg",
+    "alt": "Portrait of Zachary Taylor, about 1847",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2006678333/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Zachary Taylor, major genl. of the U.S. Army / F. Michelin Lith. 111 Nassau St., N.Y. ; drawn by Edwd. Clay."
+  },
+  "millard-fillmore": {
+    "src": "assets/portraits/millard-fillmore.jpg",
+    "alt": "Portrait of Millard Fillmore, about 1873",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2016711927/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Millard Fillmore]"
+  },
+  "franklin-pierce": {
+    "src": "assets/portraits/franklin-pierce.jpg",
+    "alt": "Portrait of Franklin Pierce, about 1855",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522460/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[President Franklin Pierce, three-quarter length portrait, seated, facing right, with left hand inside vest]"
+  },
+  "james-buchanan": {
+    "src": "assets/portraits/james-buchanan.jpg",
+    "alt": "Portrait of James Buchanan, about 1850",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2014648288/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[James Buchanan, bust portrait, facing right]"
+  },
+  "abraham-lincoln": {
+    "src": "assets/portraits/abraham-lincoln.jpg",
+    "alt": "Portrait of Abraham Lincoln, about 1865",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2006677686/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Abraham Lincoln / Baker."
+  },
+  "andrew-johnson": {
+    "src": "assets/portraits/andrew-johnson.jpg",
+    "alt": "Portrait of Andrew Johnson, about 1855",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522530/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Hon. Andrew Johnson, half-length portrait, facing left]"
+  },
+  "ulysses-s-grant": {
+    "src": "assets/portraits/ulysses-s-grant.jpg",
+    "alt": "Portrait of Ulysses S. Grant, about 1870",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2002712113/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Ulysses S. Grant, half-length portrait, facing front]"
+  },
+  "rutherford-b-hayes": {
+    "src": "assets/portraits/rutherford-b-hayes.jpg",
+    "alt": "Portrait of Rutherford B. Hayes, about 1870",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2017893107/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Pres. Rutherford B. Hayes"
+  },
+  "james-a-garfield": {
+    "src": "assets/portraits/james-a-garfield.jpg",
+    "alt": "Portrait of James A. Garfield, about 1870",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522558/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[President James A. Garfield, half-length portrait, facing right]"
+  },
+  "chester-a-arthur": {
+    "src": "assets/portraits/chester-a-arthur.jpg",
+    "alt": "Portrait of Chester A. Arthur, about 1882",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96524270/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Chester A. Arthur, President of the United States"
+  },
+  "grover-cleveland": {
+    "src": "assets/portraits/grover-cleveland.jpg",
+    "alt": "Portrait of Grover Cleveland, about 1903",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/00651299/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Grover Cleveland, head-and-shoulders portrait, facing right] / F. Gutekunst, Philadelphia."
+  },
+  "benjamin-harrison": {
+    "src": "assets/portraits/benjamin-harrison.jpg",
+    "alt": "Portrait of Benjamin Harrison, about 1896",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2014648290/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Benjamin Harrison, half-length portrait, seated, facing slightly left]"
+  },
+  "william-mckinley": {
+    "src": "assets/portraits/william-mckinley.jpg",
+    "alt": "Portrait of William McKinley, about 1900",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522569/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[William McKinley, head-and-shoulders portrait, facing right]"
+  },
+  "theodore-roosevelt": {
+    "src": "assets/portraits/theodore-roosevelt.jpg",
+    "alt": "Portrait of Theodore Roosevelt, about 1916",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2018709676/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Roosevelt, Theodore, portrait photograph"
+  },
+  "william-howard-taft": {
+    "src": "assets/portraits/william-howard-taft.jpg",
+    "alt": "Portrait of William Howard Taft, about 1907",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/89706852/",
+    "license": "Public domain (published 1907)",
+    "license_url": "",
+    "title": "[William Howard Taft, head-and-shoulders portrait, facing left]"
+  },
+  "woodrow-wilson": {
+    "src": "assets/portraits/woodrow-wilson.jpg",
+    "alt": "Portrait of Woodrow Wilson, about 1916",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2018709637/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Wilson, Woodrow, President, portrait photograph"
+  },
+  "warren-g-harding": {
+    "src": "assets/portraits/warren-g-harding.jpg",
+    "alt": "Portrait of Warren G. Harding, about 1920",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522644/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Senator Warren G. Harding, head-and-shoulders portrait, facing front]"
+  },
+  "calvin-coolidge": {
+    "src": "assets/portraits/calvin-coolidge.jpg",
+    "alt": "Portrait of Calvin Coolidge, about 1924",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/89709523/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Calvin Coolidge, half-length portrait, facing left]"
+  },
+  "herbert-hoover": {
+    "src": "assets/portraits/herbert-hoover.jpg",
+    "alt": "Portrait of Herbert Hoover, about 1928",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522651/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Herbert Hoover, head-and-shoulders portrait, facing slightly right] / Underwood & Underwood, Washington."
+  },
+  "franklin-d-roosevelt": {
+    "src": "assets/portraits/franklin-d-roosevelt.jpg",
+    "alt": "Portrait of Franklin D. Roosevelt, about 1933",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96523441/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Franklin Delano Roosevelt, head-and-shoulders portrait, facing slightly left]"
+  },
+  "harry-s-truman": {
+    "src": "assets/portraits/harry-s-truman.jpg",
+    "alt": "Portrait of Harry S. Truman, about 1945",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96523444/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Harry Truman, half-length portrait, facing front]"
+  },
+  "dwight-d-eisenhower": {
+    "src": "assets/portraits/dwight-d-eisenhower.jpg",
+    "alt": "Portrait of Dwight D. Eisenhower, about 1952",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96523445/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Dwight D. Eisenhower, head-and-shoulders portrait, facing slightly left]"
+  },
+  "john-f-kennedy": {
+    "src": "assets/portraits/john-f-kennedy.jpg",
+    "alt": "Portrait of John F. Kennedy, about 1961",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96523447/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[President John F. Kennedy, head-and-shoulders portrait, facing front]"
+  },
+  "lyndon-b-johnson": {
+    "src": "assets/portraits/lyndon-b-johnson.jpg",
+    "alt": "Portrait of Lyndon B. Johnson, about 1964",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522661/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Lyndon B. Johnson, head-and-shoulders portrait, facing left]"
+  },
+  "richard-nixon": {
+    "src": "assets/portraits/richard-nixon.jpg",
+    "alt": "Portrait of Richard Nixon, about 1969",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522669/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Richard M. Nixon, head-and-shoulders portrait, facing front]"
+  },
+  "gerald-ford": {
+    "src": "assets/portraits/gerald-ford.jpg",
+    "alt": "Portrait of Gerald Ford, about 1974",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522670/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Gerald R. Ford, half-length portrait, facing front, with arms crossed]"
+  },
+  "jimmy-carter": {
+    "src": "assets/portraits/jimmy-carter.jpg",
+    "alt": "Portrait of Jimmy Carter, about 1977",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522672/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Jimmy Carter, head-and-shoulders portrait, facing front, next to an American flag]"
+  },
+  "ronald-reagan": {
+    "src": "assets/portraits/ronald-reagan.jpg",
+    "alt": "Portrait of Ronald Reagan, about 1981",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/96522678/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Ronald Reagan, head-and-shoulders portrait, facing front]"
+  },
+  "george-h-w-bush": {
+    "src": "assets/portraits/george-h-w-bush.jpg",
+    "alt": "Portrait of George H. W. Bush, about 1989",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/89715763/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[George Bush, half-length portrait, facing front] / David Valdez."
+  },
+  "george-w-bush": {
+    "src": "assets/portraits/george-w-bush.jpg",
+    "alt": "Portrait of George W. Bush, about 2003",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2011645073/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "President Bush poses for his official portrait in the Roosevelt Room (blue tie) / Official portrait of President George W. Bush."
+  },
+  "barack-obama": {
+    "src": "assets/portraits/barack-obama.jpg",
+    "alt": "Portrait of Barack Obama, about 2009",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2010647151/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Official portrait of President-elect Barack Obama / Pete Souza."
+  },
+  "joe-biden": {
+    "src": "assets/portraits/joe-biden.jpg",
+    "alt": "Portrait of Joe Biden, about 2021",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2021630112/",
+    "license": "Public domain (U.S. government work)",
+    "license_url": "",
+    "title": "Official portrait of President Joe Biden, taken in the Library room at the White House"
+  },
+  "martin-luther-king-jr": {
+    "src": "assets/portraits/martin-luther-king-jr.jpg",
+    "alt": "Portrait of Martin Luther King Jr., about 1964",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/00651714/",
+    "license": "No known restrictions (NYWT&S staff photo)",
+    "license_url": "",
+    "title": "[Dr. Martin Luther King, Jr., half-length portrait, facing front] / World Telegram & Sun photo by Dick DeMarsico."
+  },
+  "malcolm-x": {
+    "src": "assets/portraits/malcolm-x.jpg",
+    "alt": "Portrait of Malcolm X, about 1964",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/94512297/",
+    "license": "No known restrictions (NYWT&S staff photo)",
+    "license_url": "",
+    "title": "[Malcolm X, head-and-shoulders portrait, facing slightly right, at microphones] / World Telegram & Sun photo by Ed Ford."
+  },
+  "frederick-douglass": {
+    "src": "assets/portraits/frederick-douglass.jpg",
+    "alt": "Portrait of Frederick Douglass, about 1884",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2018651422/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Frederick Douglass] / C.F. Conly, Photographer, 465 Washington St., Boston."
+  },
+  "harriet-tubman": {
+    "src": "assets/portraits/harriet-tubman.jpg",
+    "alt": "Portrait of Harriet Tubman, about 1895",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2018645051/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Portrait of Harriet Tubman]"
+  },
+  "susan-b-anthony": {
+    "src": "assets/portraits/susan-b-anthony.jpg",
+    "alt": "Portrait of Susan B. Anthony, about 1870",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2012646556/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Susan B. Anthony / Napoleon Sarony ; Alfred S. Campbell."
+  },
+  "fannie-lou-hamer": {
+    "src": "assets/portraits/fannie-lou-hamer.jpg",
+    "alt": "Portrait of Fannie Lou Hamer, about 1964",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2003688126/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Fannie Lou Hamer, Mississippi Freedom Democratic Party delegate, at the Democratic National Convention, Atlantic City, New Jersey, August 1964] / [WKL]."
+  },
+  "thurgood-marshall": {
+    "src": "assets/portraits/thurgood-marshall.jpg",
+    "alt": "Portrait of Thurgood Marshall, about 1976",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2002721282/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Official portraits of the 1976 U.S. Supreme Court: Justice Thurgood Marshall]"
+  },
+  "cesar-chavez": {
+    "src": "assets/portraits/cesar-chavez.jpg",
+    "alt": "Portrait of César Chávez, about 1979",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2016646412/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Interview with Cesar Chavez. 4/20/1979. [Bust portrait of Chavez]"
+  },
+  "eleanor-roosevelt": {
+    "src": "assets/portraits/eleanor-roosevelt.jpg",
+    "alt": "Portrait of Eleanor Roosevelt, about 1933",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/93508122/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[First Lady Eleanor Roosevelt, head-and-shoulders portrait, facing slightly right]"
+  },
+  "j-edgar-hoover": {
+    "src": "assets/portraits/j-edgar-hoover.jpg",
+    "alt": "Portrait of J. Edgar Hoover, about 1905",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2016862100/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "HOOVER, JOHN EDGAR"
+  },
+  "henry-kissinger": {
+    "src": "assets/portraits/henry-kissinger.jpg",
+    "alt": "Portrait of Henry Kissinger, about 1982",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2006689920/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Henry Kissinger, half-length portrait, seated]"
+  },
+  "robert-mcnamara": {
+    "src": "assets/portraits/robert-mcnamara.jpg",
+    "alt": "Portrait of Robert McNamara, about 1967",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2024639787/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Secretary of Defense Robert McNamara, in front of microphones at a press conference, Washington, D.C.] / WKL."
+  },
+  "john-adams": {
+    "src": "assets/portraits/john-adams.jpg",
+    "alt": "Portrait of John Adams, about 1828",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2017660715/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "John Adams, second president of the United States"
+  },
+  "donald-trump": {
+    "src": "assets/portraits/donald-trump.jpg",
+    "alt": "Portrait of Donald Trump, about 2025",
+    "credit": "Library of Congress, Prints and Photographs Division",
+    "link": "https://www.loc.gov/item/2025163294/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Official presidential portrait of President Donald J. Trump]"
   }
 }

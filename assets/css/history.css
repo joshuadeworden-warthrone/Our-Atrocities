@@ -133,3 +133,9 @@
 .leader-timeline .lt-kind{font-size:11px;color:#9fabb9}
 .leader-timeline li.good .lt-kind{color:#a6d4b4}
 .leader-timeline li.protest::before,.leader-timeline li.justice::before{background:#d1ae75}
+.leader-hero.has-portrait{display:flow-root}
+.leader-portrait{float:right;width:min(220px,34%);margin:0 0 12px 22px}
+.leader-portrait img{display:block;width:100%;height:auto;border-radius:8px;background:#0b1119;border:1px solid #35404d}
+.leader-portrait figcaption{font-size:11px;line-height:1.4;color:#a8b0bd;margin-top:6px}
+.leader-portrait figcaption a{color:#d1ba95}
+@media(max-width:600px){.leader-portrait{float:none;width:150px;margin:0 0 14px}}
