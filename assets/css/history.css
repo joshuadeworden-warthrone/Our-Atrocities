@@ -139,3 +139,10 @@
 .leader-portrait figcaption{font-size:11px;line-height:1.4;color:#a8b0bd;margin-top:6px}
 .leader-portrait figcaption a{color:#d1ba95}
 @media(max-width:600px){.leader-portrait{float:none;width:150px;margin:0 0 14px}}
+.leader-quotes{margin:0 0 18px}
+.leader-quotes h2{font:500 26px/1.2 var(--serif);margin:0 0 10px}
+.leader-quote{margin:0 0 12px;padding:16px 20px;border-left:3px solid #d1ba95;background:#121a24;border-radius:0 10px 10px 0}
+.leader-quote blockquote{margin:0}
+.leader-quote blockquote p{margin:0;font:400 19px/1.5 var(--serif);color:#efe7da}
+.leader-quote figcaption{margin-top:8px;font-size:13px;color:#a8b0bd}
+.leader-quote figcaption a{color:#d1ba95}

@@ -456,6 +456,14 @@ def in_office_events(l, by_id):
     return sorted(out, key=lambda t: (t[0], t[1]['title']))
 
 _PORTRAITS = None
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+def fmt_date(d):
+    try:
+        y, m, dd = d.split("-")
+        return f"{_MONTHS[int(m) - 1]} {int(dd)}, {y}"
+    except Exception:
+        return d
 
 def portrait_of(pid):
     global _PORTRAITS
@@ -505,6 +513,7 @@ def leader_body(l, by_id, prev=None, nxt=None):
            f"<div class='hist-bar'><dl class='hist-stats'><div><dt>good</dt><dd>{len(g)}</dd></div><div><dt>bad</dt><dd>{len(b)}</dd></div><div><dt>disputed</dt><dd>{len(d)}</dd></div></dl>"
            f"<span class='chip {'published' if st == 'Published' else 'review'}'>{st}</span></div></section>",
            "<p class='leader-method muted'>Good and bad sort documented actions by their effect on people's lives and rights, under our <a href='../methodology.html'>evidence standard</a>. They are not a party verdict, and a long list on either side does not make someone a hero or a villain. Every line cites its source; lines linked to the map open the full record.</p>",
+           *([f"<section class='leader-quotes' aria-labelledby='h-words'><h2 id='h-words'>In their own words</h2>" + "".join(f"<figure class='leader-quote'><blockquote><p>{e_(q['text'])}</p></blockquote><figcaption>{e_(q.get('occasion', ''))}, {e_(fmt_date(q.get('date', '')))}{cite(q.get('sources', []))}</figcaption></figure>" for q in l.get('quotes', [])) + "</section>"] if l.get("quotes") else []),
            "<div class='ledger'>",
            f"<section class='ledger-col ledger-good' id='good' aria-labelledby='h-good'><h2 id='h-good'>The good</h2>{ledger(g, 'Nothing recorded yet.')}</section>",
            f"<section class='ledger-col ledger-bad' id='bad' aria-labelledby='h-bad'><h2 id='h-bad'>The bad</h2>{ledger(b, 'No serious harm found in our sources so far.')}</section>",

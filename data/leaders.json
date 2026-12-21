@@ -151,6 +151,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s7",
+     "tier": 1,
+     "title": "First inaugural address (1789)",
+     "publisher": "Avalon Project, Yale Law School",
+     "url": "https://avalon.law.yale.edu/18th_century/wash1.asp",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -166,7 +176,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "The preservation of the sacred fire of liberty and the destiny of the republican model of government are justly considered, perhaps, as deeply, as finally, staked on the experiment entrusted to the hands of the American people.",
+     "occasion": "First inaugural address",
+     "date": "1789-04-30",
+     "sources": [
+      "s7"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "john-adams",
@@ -241,6 +265,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s5",
+     "tier": 1,
+     "title": "Inaugural address (1797)",
+     "publisher": "Avalon Project, Yale Law School",
+     "url": "https://avalon.law.yale.edu/18th_century/adams.asp",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -256,7 +290,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "The existence of such a government as ours for any length of time is a full proof of a general dissemination of knowledge and virtue throughout the whole body of the people.",
+     "occasion": "Inaugural address",
+     "date": "1797-03-04",
+     "sources": [
+      "s5"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "thomas-jefferson",
@@ -789,6 +837,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 1,
+     "title": "First inaugural address (1829)",
+     "publisher": "Avalon Project, Yale Law School",
+     "url": "https://avalon.law.yale.edu/19th_century/jackson1.asp",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -804,7 +862,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "It will be my sincere and constant desire to observe toward the Indian tribes within our limits a just and liberal policy, and to give that humane and considerate attention to their rights and their wants which is consistent with the habits of our Government and the feelings of our people.",
+     "occasion": "First inaugural address",
+     "date": "1829-03-04",
+     "sources": [
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "martin-van-buren",
@@ -1393,6 +1465,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 1,
+     "title": "Inaugural address (1853)",
+     "publisher": "Avalon Project, Yale Law School",
+     "url": "https://avalon.law.yale.edu/19th_century/pierce.asp",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -1408,7 +1490,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "I believe that involuntary servitude, as it exists in different States of this Confederacy, is recognized by the Constitution.",
+     "occasion": "Inaugural address",
+     "date": "1853-03-04",
+     "sources": [
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "james-buchanan",
@@ -1659,6 +1755,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s5",
+     "tier": 1,
+     "title": "Second inaugural address (1865)",
+     "publisher": "Avalon Project, Yale Law School",
+     "url": "https://avalon.law.yale.edu/19th_century/lincoln2.asp",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -1674,7 +1780,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "With malice toward none, with charity for all, with firmness in the right as God gives us to see the right, let us strive on to finish the work we are in, to bind up the nation's wounds, to care for him who shall have borne the battle and for his widow and his orphan, to do all which may achieve and cherish a just and lasting peace among ourselves and with all nations.",
+     "occasion": "Second inaugural address",
+     "date": "1865-03-04",
+     "sources": [
+      "s5"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "andrew-johnson",
@@ -1845,6 +1965,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 1,
+     "title": "Second inaugural address (1873)",
+     "publisher": "Avalon Project, Yale Law School",
+     "url": "https://avalon.law.yale.edu/19th_century/grant2.asp",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -1860,7 +1990,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "Wars of extermination, engaged in by people pursuing commerce and all industrial pursuits, are expensive even against the weakest people, and are demoralizing and wicked.",
+     "occasion": "Second inaugural address",
+     "date": "1873-03-04",
+     "sources": [
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "rutherford-b-hayes",
@@ -2390,6 +2534,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 1,
+     "title": "First inaugural address (1897)",
+     "publisher": "Avalon Project, Yale Law School",
+     "url": "https://avalon.law.yale.edu/19th_century/mckin1.asp",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -2405,7 +2559,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "Lynchings must not be tolerated in a great and civilized country like the United States; courts, not mobs, must execute the penalties of the law.",
+     "occasion": "First inaugural address",
+     "date": "1897-03-04",
+     "sources": [
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "theodore-roosevelt",
@@ -3254,6 +3422,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 1,
+     "title": "Inaugural address (1949)",
+     "publisher": "Avalon Project, Yale Law School",
+     "url": "https://avalon.law.yale.edu/20th_century/truman.asp",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -3269,7 +3447,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "Communism is based on the belief that man is so weak and inadequate that he is unable to govern himself, and therefore requires the rule of strong masters.",
+     "occasion": "Inaugural address",
+     "date": "1949-01-20",
+     "sources": [
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "dwight-d-eisenhower",
@@ -4098,6 +4290,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s5",
+     "tier": 1,
+     "title": "First inaugural address (1981)",
+     "publisher": "Avalon Project, Yale Law School",
+     "url": "https://avalon.law.yale.edu/20th_century/reagan1.asp",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -4113,7 +4315,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "In this present crisis, government is not the solution to our problem; government is the problem.",
+     "occasion": "First inaugural address",
+     "date": "1981-01-20",
+     "sources": [
+      "s5"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "george-h-w-bush",
