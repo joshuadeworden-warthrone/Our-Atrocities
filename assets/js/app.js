@@ -955,6 +955,7 @@
     if (responses.length) h += '<h3>What was done about it</h3>' + linkList(responses);
     var rel = (e.related || []).filter(function (id) { return id !== e.id && events.some(function (x) { return x.id === id; }); });
     if (rel.length) h += '<h3>Related events</h3>' + linkList(rel);
+    if (!isTheory(e)) h += '<p class="notes"><a href="web.html#node=' + encodeURIComponent(e.id) + '">See who and what this record connects to in the Historical Web</a></p>';
     h += learningHtml(e);
     h += '<h3>Check for yourself</h3><p class="notes">Source citations are listed in their original reference order. Source type is distinct from evidence strength. Open the original or its archived copy to inspect the record.</p><ol class="oa-source-cards">' + (e.sources || []).map(function (src) {
       var arch = src.archived_url ? ' · <a href="' + esc(src.archived_url) + '" rel="noopener" target="_blank">archived copy</a>' : '';

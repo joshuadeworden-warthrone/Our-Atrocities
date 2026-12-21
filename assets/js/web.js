@@ -1,0 +1,374 @@
+/* Historical Web: draws data/web.json (built by scripts/build_web.py).
+   Every thread carries its own evidence. The panel and lists repeat the whole drawing as text. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var fold = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+  var safeUrl = function (u) { return /^https?:\/\//i.test(u || '') ? u : ''; };
+  var KINDS = {
+    event: ['Events', 'Event', '#d9776a'], person: ['People', 'Person', '#f0e4cc'], government: ['Governments and powers', 'Government or power', '#d1ae75'],
+    military: ['Military', 'Military', '#a7936b'], organization: ['Organizations', 'Organization', '#83a9c9'], corporation: ['Corporations', 'Corporation', '#b394c4'],
+    movement: ['Movements and armed groups', 'Movement or armed group', '#d99a5b'], law: ['Laws and policies', 'Law or policy', '#8fb89d'],
+    investigation: ['Investigations and courts', 'Investigation or court', '#7fc4bd'], outcome: ['Apology and redress', 'Apology or redress', '#c3d58c']
+  };
+  var ORDER = Object.keys(KINDS);
+  var LEVELS = {
+    statement: 'Quoted from the archive record', checked: 'Checked statement from the People page',
+    record: 'From the record’s own entry; its sources are listed together', archive: 'Editorial grouping, not a historical claim'
+  };
+  var STARTS = [['church-committee-and-fisa', 'One Senate inquiry and the secret programs it documented'], ['srebrenica-genocide', 'A genocide, two international courts and the men convicted'],
+    ['my-lai-massacre', 'The massacre, the cover-up inquiry and who was held to account'], ['holocaust', 'From the crime to the Nuremberg courtroom'],
+    ['stolen-generations', 'Child removal, a national inquiry and an apology'], ['us-supreme-court', 'Rulings that upheld injustice, and rulings that ended it']];
+  var MAX_RING = 56, PANEL_CAP = 30;
+  var stage = $('web-stage'), canvas = $('web-canvas'), ctx = canvas.getContext('2d'), panel = $('web-panel'), tip = $('web-tip');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var graph, byId = {}, touching = {}, off = {}, showReview = false, focusId = null, trail = null, hover = null;
+  var shown = [], shownLinks = [], cam = { x: 0, y: 0, k: 1 }, home = { x: 0, y: 0, k: 1 }, W = 0, H = 0, ratio = 1, frame = 0, tween = null, hidden = 0;
+
+  function linkOn(l) { return (showReview || !l.review) && !off[byId[l.a].kind] && !off[byId[l.b].kind]; }
+  function linksOf(id) { return (touching[id] || []).filter(linkOn); }
+  function other(l, id) { return byId[l.a === id ? l.b : l.a]; }
+  function plural(n, one, many) { return n.toLocaleString() + ' ' + (n === 1 ? one : many); }
+
+  /* ---------- shapes: each kind has a shape as well as a colour ---------- */
+  function shapePath(c, kind, x, y, r) {
+    c.beginPath();
+    var poly = function (n, turn, k) { for (var i = 0; i < n; i++) { var a = turn + i * 2 * Math.PI / n; c[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * r * k, y + Math.sin(a) * r * k); } c.closePath(); };
+    if (kind === 'government') c.rect(x - r * .88, y - r * .88, r * 1.76, r * 1.76);
+    else if (kind === 'organization') poly(4, 0, 1.2);
+    else if (kind === 'corporation') poly(6, 0, 1.1);
+    else if (kind === 'movement') poly(3, -Math.PI / 2, 1.3);
+    else if (kind === 'military') poly(3, Math.PI / 2, 1.3);
+    else if (kind === 'law') c.rect(x - r * 1.25, y - r * .62, r * 2.5, r * 1.24);
+    else if (kind === 'investigation') { for (var i = 0; i < 10; i++) { var q = i % 2 ? .55 : 1.3, a = -Math.PI / 2 + i * Math.PI / 5; c[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * r * q, y + Math.sin(a) * r * q); } c.closePath(); }
+    else if (kind === 'outcome') { var t = r * .42, o = r * 1.12; [[-t, -o], [t, -o], [t, -t], [o, -t], [o, t], [t, t], [t, o], [-t, o], [-t, t], [-o, t], [-o, -t], [-t, -t]].forEach(function (p, i) { c[i ? 'lineTo' : 'moveTo'](x + p[0], y + p[1]); }); c.closePath(); }
+    else c.arc(x, y, r, 0, Math.PI * 2);
+  }
+  function icon(kind) {
+    var col = KINDS[kind][2], s = {
+      government: '<rect x="2" y="2" width="10" height="10"/>', organization: '<path d="M7 0l7 7-7 7-7-7z"/>', corporation: '<path d="M0 7l3.5-6h7L14 7l-3.5 6h-7z"/>',
+      movement: '<path d="M7 1l7 12H0z"/>', military: '<path d="M7 13L0 1h14z"/>', law: '<rect x="0" y="3.5" width="14" height="7"/>',
+      investigation: '<path d="M7 0l1.9 4.6 5 .4-3.8 3.2 1.2 4.9L7 10.4l-4.3 2.7 1.2-4.9L.1 5l5-.4z"/>', outcome: '<path d="M5 0h4v5h5v4H9v5H5V9H0V5h5z"/>',
+      person: '<circle cx="7" cy="7" r="4.8" fill="none" stroke="' + col + '" stroke-width="2.6"/>', event: '<circle cx="7" cy="7" r="6"/>'
+    }[kind];
+    return '<svg viewBox="0 0 14 14" fill="' + col + '" aria-hidden="true">' + s + '</svg>';
+  }
+
+  /* ---------- layout ---------- */
+  function seeded(n) { return function () { n = (n * 16807) % 2147483647; return n / 2147483647; }; }
+  function layoutWhole() {
+    var rnd = seeded(41), deg = {}, i, j;
+    shownLinks = graph.links.filter(linkOn);
+    shownLinks.forEach(function (l) { deg[l.a] = (deg[l.a] || 0) + 1; deg[l.b] = (deg[l.b] || 0) + 1; });
+    shown = graph.nodes.filter(function (n) { return deg[n.id]; });
+    var pts = shown.map(function (n, k) { var a = k * 2.39996, r = 24 * Math.sqrt(k + 1); return { n: n, x: Math.cos(a) * r + rnd(), y: Math.sin(a) * r + rnd(), vx: 0, vy: 0, d: deg[n.id] }; });
+    var at = {}; pts.forEach(function (p) { at[p.n.id] = p; });
+    var springs = shownLinks.map(function (l) { return [at[l.a], at[l.b]]; });
+    for (var step = 0, heat = 1; step < 170; step++, heat *= .977) {
+      for (i = 0; i < pts.length; i++) for (j = i + 1; j < pts.length; j++) {
+        var p = pts[i], q = pts[j], dx = q.x - p.x, dy = q.y - p.y, d2 = dx * dx + dy * dy + 30;
+        if (d2 > 90000) continue;
+        var f = heat * 620 / d2; p.vx -= dx * f * .1; p.vy -= dy * f * .1; q.vx += dx * f * .1; q.vy += dy * f * .1;
+      }
+      springs.forEach(function (s) {
+        var ax = s[1].x - s[0].x, ay = s[1].y - s[0].y, len = Math.sqrt(ax * ax + ay * ay) || 1, big = Math.max(s[0].d, s[1].d);
+        var want = 34 + Math.min(150, big * 1.5), pull = heat * (len - want) / len / Math.min(s[0].d, s[1].d) * .5, share = s[0].d / (s[0].d + s[1].d);
+        s[0].vx += ax * pull * (1 - share); s[0].vy += ay * pull * (1 - share); s[1].vx -= ax * pull * share; s[1].vy -= ay * pull * share;
+      });
+      pts.forEach(function (p) { p.vx -= p.x * .012 * heat; p.vy -= p.y * .019 * heat; p.x += p.vx; p.y += p.vy; p.vx *= .62; p.vy *= .62; });
+    }
+    pts.forEach(function (p) { p.n.tx = p.x; p.n.ty = p.y; p.n.r = 3.2 + Math.min(11, Math.sqrt(p.d) * 1.25); p.n.d = p.d; });
+    hidden = 0;
+  }
+  function layoutFocus() {
+    var centre = byId[focusId], seen = {}, list = [];
+    linksOf(focusId).forEach(function (l) { var o = other(l, focusId); if (!seen[o.id]) { seen[o.id] = l.level === 'record' ? 1 : 3; list.push(o); } else seen[o.id] = Math.max(seen[o.id], l.level === 'record' ? 1 : 3); });
+    list.sort(function (a, b) { return seen[b.id] - seen[a.id] || (touching[b.id].length - touching[a.id].length) || a.name.localeCompare(b.name); });
+    var room = Math.min(MAX_RING, Math.max(12, Math.floor((H - 70) / 19) * 2)), keep = list.slice(0, room);
+    hidden = list.length - keep.length;
+    keep.sort(function (a, b) { return ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.name.localeCompare(b.name); });
+    var right = keep.slice(0, Math.ceil(keep.length / 2)), left = keep.slice(right.length);
+    var rx = Math.min(W * (W < 600 ? .17 : .22), 270), half = Math.max(60, H / 2 - 38);
+    var place = function (side, sign) {
+      var span = Math.min(half, side.length * 27);
+      side.forEach(function (n, i) { var y = side.length === 1 ? 0 : -span + 2 * span * i / (side.length - 1); n.tx = sign * rx * (.62 + .38 * Math.sqrt(Math.max(0, 1 - Math.pow(y / (half * 1.08), 2)))); n.ty = y; n.side = sign; n.r = 5.5; });
+    };
+    if (keep.length > 2 && keep.length <= 12 && W >= 600) { // few enough to spread around the whole circle
+      keep.forEach(function (n, i) { var a = -Math.PI / 2 + (i + .5) * 2 * Math.PI / keep.length, c = Math.cos(a), v = Math.sin(a); n.tx = c * Math.min(W * .27, 330); n.ty = v * half * .82; n.r = 7; n.side = Math.abs(c) < .3 ? 0 : c > 0 ? 1 : -1; n.up = v < 0; });
+    } else { place(right, 1); place(left, -1); }
+    centre.tx = 0; centre.ty = 0; centre.r = 15; centre.side = 0;
+    shown = keep.concat([centre]);
+    var on = {}; shown.forEach(function (n) { on[n.id] = 1; });
+    shownLinks = graph.links.filter(function (l) { return on[l.a] && on[l.b] && linkOn(l); });
+  }
+  function fitCamera() {
+    if (focusId) { home = { x: 0, y: 0, k: 1 }; return; }
+    var xs = shown.map(function (n) { return n.tx; }).sort(function (a, b) { return a - b; }), ys = shown.map(function (n) { return n.ty; }).sort(function (a, b) { return a - b; });
+    if (!xs.length) return;
+    var w = xs[xs.length - 1] - xs[0] + 70, h = ys[ys.length - 1] - ys[0] + 60;
+    home = { x: (xs[0] + xs[xs.length - 1]) / 2, y: (ys[0] + ys[ys.length - 1]) / 2, k: Math.min(W / w, H / h) };
+  }
+  function relayout(animate) {
+    var before = {}; shown.forEach(function (n) { before[n.id] = [n.x, n.y, cam.k]; });
+    var from = cam;
+    if (focusId) layoutFocus(); else layoutWhole();
+    fitCamera();
+    var go = animate && !calm.matches && Object.keys(before).length;
+    shown.forEach(function (n) {
+      var b = before[n.id];
+      n.fx = b ? (b[0] - from.x) * from.k / home.k + home.x : (focusId ? 0 : n.tx); n.fy = b ? (b[1] - from.y) * from.k / home.k + home.y : (focusId ? 0 : n.ty);
+      n.x = go ? n.fx : n.tx; n.y = go ? n.fy : n.ty;
+    });
+    cam = { x: home.x, y: home.y, k: home.k };
+    tween = go ? performance.now() : null; hover = null; tip.hidden = true;
+    draw(); heading();
+  }
+
+  /* ---------- drawing ---------- */
+  function sx(x) { return (x - cam.x) * cam.k + W / 2; }
+  function sy(y) { return (y - cam.y) * cam.k + H / 2; }
+  function radius(n) { return focusId ? n.r * Math.min(1.4, cam.k) : Math.max(1.7, n.r * Math.min(1.5, Math.max(.6, cam.k))); }
+  function draw() { if (!frame) frame = requestAnimationFrame(paint); }
+  function clip(text, width) { if (ctx.measureText(text).width <= width) return text; while (text.length > 3 && ctx.measureText(text + '…').width > width) text = text.slice(0, -1); return text.trim() + '…'; }
+  function paint(now) {
+    frame = 0; var e = 1;
+    if (tween !== null) { var t = Math.max(0, Math.min(1, (now - tween) / 620)); e = 1 - Math.pow(1 - t, 3); shown.forEach(function (n) { n.x = n.fx + (n.tx - n.fx) * e; n.y = n.fy + (n.ty - n.fy) * e; }); if (t < 1) draw(); else tween = null; }
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, W, H);
+    var near = {}, lit = hover || (focusId && byId[focusId]);
+    if (hover) { near[hover.id] = 1; shownLinks.forEach(function (l) { if (l.a === hover.id) near[l.b] = 1; if (l.b === hover.id) near[l.a] = 1; }); }
+    shownLinks.forEach(function (l) {
+      var a = byId[l.a], b = byId[l.b], x1 = sx(a.x), y1 = sy(a.y), x2 = sx(b.x), y2 = sy(b.y), own = lit && (l.a === lit.id || l.b === lit.id);
+      var spoke = focusId && (l.a === focusId || l.b === focusId);
+      ctx.globalAlpha = own ? .95 : hover ? .1 : focusId ? (spoke ? .6 : .2) : .5;
+      ctx.strokeStyle = own ? '#ecc987' : '#b0905c'; ctx.lineWidth = own ? 1.5 : (l.level === 'statement' || l.level === 'checked') ? 1 : .65;
+      ctx.setLineDash(l.review ? [4, 4] : l.level === 'archive' ? [1, 4] : []);
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, bend = .11;
+      ctx.beginPath(); ctx.moveTo(x1, y1);
+      if (focusId && !spoke) ctx.quadraticCurveTo(mx + (sx(0) - mx) * .55, my + (sy(0) - my) * .25, x2, y2);
+      else if (focusId) ctx.quadraticCurveTo(mx, my + (y2 - y1) * .16, x2, y2);
+      else ctx.quadraticCurveTo(mx - (y2 - y1) * bend, my + (x2 - x1) * bend, x2, y2);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    shown.forEach(function (n) {
+      var x = sx(n.x), y = sy(n.y), r = radius(n), col = KINDS[n.kind][2], dim = hover && !near[n.id];
+      if (x < -40 || y < -40 || x > W + 40 || y > H + 40) return;
+      if (!dim && (r > 6 || n === hover)) { ctx.globalAlpha = n === hover || n.id === focusId ? .3 : .13; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r * 2.1, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = dim ? .22 : 1; shapePath(ctx, n.kind, x, y, r);
+      if (n.kind === 'person') { ctx.fillStyle = '#0a0e15'; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.2, r * .36); ctx.stroke(); }
+      else { ctx.fillStyle = col; ctx.fill(); }
+    });
+    labels(near); ctx.globalAlpha = 1;
+  }
+  function labels(near) {
+    ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#070a10';
+    var write = function (text, x, y, align, alpha) { ctx.textAlign = align; ctx.globalAlpha = alpha * .9; ctx.lineWidth = 4; ctx.strokeText(text, x, y); ctx.globalAlpha = alpha; ctx.fillStyle = '#f3f0e9'; ctx.fillText(text, x, y); };
+    if (focusId) {
+      shown.forEach(function (n) {
+        if (n.id === focusId) return;
+        var x = sx(n.x) + n.side * (radius(n) + 9), space = (n.side > 0 ? W - x : x) - 8;
+        ctx.font = (n === hover ? '600 ' : '') + (W < 600 ? 12 : 13) + 'px Inter,system-ui,sans-serif';
+        if (!n.side) write(clip(n.name, W * .25), Math.max(W * .13, Math.min(W * .87, x - 9)), sy(n.y) + (n.up ? -1 : 1) * (radius(n) + 14), 'center', hover && !near[n.id] ? .35 : 1);
+        else if (space > 26) write(clip(n.name, space), x, sy(n.y), n.side > 0 ? 'left' : 'right', hover && !near[n.id] ? .35 : 1);
+      });
+      var c = byId[focusId]; ctx.font = '500 ' + (W < 600 ? 16 : 20) + 'px "Source Serif 4",Georgia,serif';
+      var name = clip(c.name, Math.min(W * .42, 340)), wide = ctx.measureText(name).width, cy = sy(c.y) + radius(c) + 24;
+      ctx.globalAlpha = .82; ctx.fillStyle = '#0a0e15'; ctx.fillRect(sx(c.x) - wide / 2 - 9, cy - 15, wide + 18, 30);
+      write(name, sx(c.x), cy, 'center', 1); return;
+    }
+    var used = [], pick = shown.slice().sort(function (a, b) { return (b === hover) - (a === hover) || !!near[b.id] - !!near[a.id] || b.d - a.d; });
+    var limit = hover ? 40 : Math.round(20 * Math.min(6, cam.k / home.k) * Math.min(1, W / 800));
+    for (var i = 0, count = 0; i < pick.length && count < limit; i++) {
+      var n = pick[i]; if (hover && !near[n.id]) break;
+      var x = sx(n.x), y = sy(n.y), size = Math.min(16, 11.5 + n.r * .3); if (x < 0 || x > W || y < 0 || y > H) continue;
+      ctx.font = '500 ' + size + 'px "Source Serif 4",Georgia,serif';
+      var text = clip(n.name, 210), w = ctx.measureText(text).width, r = radius(n), flip = x + r + 6 + w > W - 4, left = flip ? x - r - 6 - w : x + r + 6;
+      if (left < 2) continue;
+      var box = [left - 4, y - size * .75, left + w + 4, y + size * .75];
+      if (used.some(function (u) { return u[0] < box[2] && u[2] > box[0] && u[1] < box[3] && u[3] > box[1]; })) continue;
+      used.push(box); count++; write(text, left, y, 'left', 1);
+    }
+  }
+  function resize() {
+    var r = canvas.getBoundingClientRect(); if (!r.width || !r.height || (Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1)) return;
+    W = r.width; H = r.height; ratio = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
+    if (!graph) return;
+    if (focusId) relayout(false); else { fitCamera(); cam = { x: home.x, y: home.y, k: home.k }; draw(); }
+  }
+
+  /* ---------- pointer ---------- */
+  function hit(x, y) {
+    var best = null, dist = 1e9;
+    shown.forEach(function (n) {
+      var dx = Math.abs(sx(n.x) - x), dy = Math.abs(sy(n.y) - y), d = Math.sqrt(dx * dx + dy * dy), reach = radius(n) + 9;
+      if (focusId && n.side && dy < 10 && (x - sx(n.x)) * n.side > 0) { ctx.font = '13px Inter,system-ui,sans-serif'; if (dx < Math.min(ctx.measureText(n.name).width + 22, W)) d = Math.min(d, dy); }
+      if (d < reach && d < dist) { best = n; dist = d; }
+    });
+    return best;
+  }
+  var touches = {}, drag = null, pinch = 0;
+  function local(e) { var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function zoomAt(f, x, y) { var k = Math.max(home.k * .6, Math.min(home.k * 9, cam.k * f)), wx = (x - W / 2) / cam.k + cam.x, wy = (y - H / 2) / cam.k + cam.y; cam.k = k; cam.x = wx - (x - W / 2) / k; cam.y = wy - (y - H / 2) / k; draw(); }
+  canvas.addEventListener('pointerdown', function (e) { touches[e.pointerId] = local(e); canvas.setPointerCapture(e.pointerId); var p = local(e); drag = Object.keys(touches).length === 1 ? { x: p[0], y: p[1], cx: cam.x, cy: cam.y, moved: false } : null; pinch = 0; });
+  canvas.addEventListener('pointermove', function (e) {
+    var p = local(e);
+    if (touches[e.pointerId]) touches[e.pointerId] = p;
+    var ids = Object.keys(touches);
+    if (ids.length === 2) { var a = touches[ids[0]], b = touches[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; return; }
+    if (drag) { if (Math.hypot(p[0] - drag.x, p[1] - drag.y) > 5) drag.moved = true; if (drag.moved) { cam.x = drag.cx - (p[0] - drag.x) / cam.k; cam.y = drag.cy - (p[1] - drag.y) / cam.k; canvas.classList.add('is-drag'); tip.hidden = true; draw(); } return; }
+    var n = hit(p[0], p[1]); canvas.classList.toggle('is-over', !!n);
+    if (n !== hover) { hover = n; draw(); }
+    if (!n || n.id === focusId) { tip.hidden = true; return; }
+    var rel = focusId ? linksOf(focusId).filter(function (l) { return other(l, focusId) === n; }) : [];
+    tip.innerHTML = '<b>' + esc(n.name) + '</b><span>' + (rel.length ? esc(phrase(rel[0])) : esc(KINDS[n.kind][1]) + ' · ' + plural(linksOf(n.id).length, 'connection', 'connections')) + '</span>';
+    tip.hidden = false; var top = canvas.offsetTop;
+    tip.style.left = Math.max(6, Math.min(W - tip.offsetWidth - 6, p[0] + 16)) + 'px'; tip.style.top = Math.max(top + 4, Math.min(top + H - tip.offsetHeight - 6, top + p[1] + 16)) + 'px';
+  });
+  function release(e) { var d = drag, one = Object.keys(touches).length === 1; delete touches[e.pointerId]; canvas.classList.remove('is-drag'); drag = null; pinch = 0; if (e.type === 'pointerup' && d && one && !d.moved) { var n = hit(d.x, d.y); if (n && n.id !== focusId) open(n.id, true); } }
+  canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('pointerleave', function () { if (!drag && hover) { hover = null; draw(); } tip.hidden = true; });
+  // Plain scrolling moves the page; Ctrl or Command with the wheel (and trackpad pinch) zooms.
+  canvas.addEventListener('wheel', function (e) { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); var p = local(e); zoomAt(Math.exp(-e.deltaY * .004), p[0], p[1]); }, { passive: false });
+  $('web-in').addEventListener('click', function () { zoomAt(1.45, W / 2, H / 2); });
+  $('web-out').addEventListener('click', function () { zoomAt(1 / 1.45, W / 2, H / 2); });
+  $('web-fit').addEventListener('click', function () { cam = { x: home.x, y: home.y, k: home.k }; draw(); });
+  $('web-back').addEventListener('click', function () { open(null); });
+
+  /* ---------- evidence panel ---------- */
+  function phrase(l) { return l.level === 'checked' ? l.ev[0].q : byId[l.a].name + ' ' + l.rel + ' ' + byId[l.b].name; }
+  function sentence(l, id) { // the entry being read is plain; the entry it leads to is bold
+    if (l.level === 'checked') { var t = l.ev[0].q, o = l.a === id ? l.b : l.a; return '<b>' + esc(byId[o].name) + '</b>' + (id ? '' : ' <span>and</span> <b>' + esc(byId[l.a].name) + '</b>') + '<span>: ' + esc(t.length > 130 ? t.slice(0, 126).replace(/\s+\S*$/, '') + '…' : t) + '</span>'; }
+    var name = function (x) { return x === id ? '<span>' + esc(byId[x].name) + '</span>' : '<b>' + esc(byId[x].name) + '</b>'; };
+    return name(l.a) + ' <span>' + esc(l.rel) + '</span> ' + name(l.b);
+  }
+  function sourceItem(i) {
+    var s = graph.sources[i], url = safeUrl(s.u), old = safeUrl(s.a);
+    return '<li>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s.t) + '</a>' : esc(s.t)) + '<small>' + esc(s.p || '') + (s.r ? ' · ' + ['', 'Primary record', 'Investigation or scholarship', 'Reference'][s.r] : '') + (old ? ' · <a href="' + esc(old) + '" target="_blank" rel="noopener">archived copy</a>' : '') + '</small></li>';
+  }
+  function evidence(l) {
+    return l.ev.map(function (v) {
+      var h = v.s.length > 4 ? '<details><summary>' + v.s.length + ' sources listed on this record</summary><ul>' + v.s.map(sourceItem).join('') + '</ul></details>' : v.s.length ? '<ul>' + v.s.map(sourceItem).join('') + '</ul>' : '';
+      return '<blockquote>' + esc(v.q) + '</blockquote><p>' + esc(LEVELS[l.level]) + (v.whole && l.level !== 'record' ? '. The record lists its sources together; this sentence does not yet have its own citation.' : '.') + '</p>' + h;
+    }).join('');
+  }
+  function linkRow(l, id) {
+    var o = id && other(l, id), rec = l.ev[0].rec;
+    return '<details class="web-link"><summary>' + sentence(l, id) + (l.stage || l.review ? '<br>' : '') + (l.stage ? '<span class="web-chip is-stage">' + esc(l.stage) + '</span>' : '') + (l.review ? '<span class="web-chip is-review">Record under review</span>' : '') + '</summary><div class="web-ev">' + evidence(l) +
+      '<div class="web-go">' + (o ? '<button type="button" class="web-linkbtn" data-open="' + esc(o.id) + '">Follow to ' + esc(o.name) + '</button>' : '') + (rec && rec !== id ? '<a href="events/' + esc(rec) + '.html?view=text">Read the record</a>' : '') + '</div></div></details>';
+  }
+  function group(list, id) {
+    var by = {}; list.forEach(function (l) { var k = other(l, id).kind; (by[k] = by[k] || []).push(l); });
+    return ORDER.filter(function (k) { return by[k]; }).map(function (k) {
+      var rows = by[k].sort(function (a, b) { return (a.level === 'record') - (b.level === 'record') || other(a, id).name.localeCompare(other(b, id).name); });
+      return '<h3>' + KINDS[k][0] + ' <small>' + rows.length + '</small></h3><div>' + rows.slice(0, PANEL_CAP).map(function (l) { return linkRow(l, id); }).join('') + '</div>' + (rows.length > PANEL_CAP ? '<button type="button" class="btn web-more" data-more="' + k + '">Show all ' + rows.length + '</button>' : '');
+    }).join('');
+  }
+  function renderPanel() {
+    if (!focusId) {
+      panel.innerHTML = '<h2>Start with a story</h2><p class="web-about">Or select any point in the web. Threads from records still under review stay off until you turn them on, and are drawn dashed.</p><ul class="web-starts">' + STARTS.filter(function (s) { return byId[s[0]]; }).map(function (s) { return '<li><button type="button" data-open="' + s[0] + '"><b>' + esc(byId[s[0]].name) + '</b><span>' + esc(s[1]) + '</span></button></li>'; }).join('') + '</ul>'; return;
+    }
+    var n = byId[focusId], list = linksOf(n.id), held = touching[n.id].filter(function (l) { return l.review; }).length;
+    panel.innerHTML = '<p class="web-kind">' + icon(n.kind) + esc(KINDS[n.kind][1]) + (n.status === 'review' ? ' · Record under review' : '') + '</p><h2>' + esc(n.name) + '</h2><p class="web-about">' + esc(n.about || '') + '</p><div class="web-actions">' +
+      (n.url ? '<a class="btn primary" href="' + esc(n.url) + '">Read the full record</a>' : '') + '<button type="button" class="btn" data-trace="' + esc(n.id) + '">Trace from here</button></div>' +
+      (list.length ? group(list, n.id) : '<p class="muted">No connections match the current settings.</p>') +
+      (!showReview && held ? '<p class="web-about" style="margin-top:18px">' + plural(held, 'more connection comes', 'more connections come') + ' from records under review. <button type="button" class="web-linkbtn" data-review>Show them</button></p>' : '');
+    panel.scrollTop = 0;
+  }
+  function heading() {
+    $('web-back').hidden = !focusId;
+    $('web-heading').textContent = focusId ? (hidden ? 'Showing ' + (shown.length - 1) + ' of ' + (shown.length - 1 + hidden) + ' connected entries. The panel lists all.' : plural(shown.length - 1, 'connected entry', 'connected entries')) : plural(shown.length, 'entry', 'entries') + ', ' + plural(shownLinks.length, 'sourced connection', 'sourced connections');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-open],[data-trace],[data-more],[data-review]'); if (!b) return;
+    if (b.dataset.open) { open(b.dataset.open, true); if (!b.closest('.web-layout')) stage.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); panel.focus({ preventScroll: true }); }
+    else if (b.dataset.trace) { $('web-from').value = byId[b.dataset.trace].name; $('web-trace').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); $('web-to').focus({ preventScroll: true }); }
+    else if (b.dataset.more) { var k = b.dataset.more, box = b.previousElementSibling, rows = linksOf(focusId).filter(function (l) { return other(l, focusId).kind === k; }).sort(function (a, c) { return other(a, focusId).name.localeCompare(other(c, focusId).name); }); box.innerHTML = rows.map(function (l) { return linkRow(l, focusId); }).join(''); b.remove(); var first = box.querySelector('summary'); if (first) first.focus(); }
+    else setReview(true);
+  });
+
+  /* ---------- state in the address ---------- */
+  function address() { var q = []; if (focusId) q.push('node=' + encodeURIComponent(focusId)); if (trail) q.push('from=' + encodeURIComponent(trail[0]), 'to=' + encodeURIComponent(trail[1])); if (showReview) q.push('review=1'); return '#' + q.join('&'); }
+  function record(push) { var url = location.pathname + location.search + (address() === '#' ? '' : address()); history[push ? 'pushState' : 'replaceState'](null, '', url); }
+  function open(id, push) {
+    if (id && !byId[id]) id = null;
+    if (id && !linksOf(id).length && !showReview && touching[id].some(function (l) { return l.review; })) { showReview = true; legend(); index(); }
+    focusId = id; relayout(true); renderPanel(); document.title = (id ? byId[id].name + ' | ' : '') + 'Historical Web | Our Atrocities'; record(push !== undefined || id === null);
+  }
+  function setReview(on) { showReview = on; legend(); index(); relayout(true); renderPanel(); record(false); }
+  function readAddress(first) {
+    var q = new URLSearchParams(location.hash.slice(1)), id = q.get('node'); showReview = q.get('review') === '1'; trail = byId[q.get('from')] && byId[q.get('to')] ? [q.get('from'), q.get('to')] : null;
+    focusId = byId[id] ? id : null; if (focusId && !linksOf(focusId).length) showReview = true;
+    legend(); index(); relayout(!first); renderPanel();
+    if (trail) { $('web-from').value = byId[trail[0]].name; $('web-to').value = byId[trail[1]].name; trace(); }
+  }
+  window.addEventListener('popstate', function () { readAddress(false); });
+
+  /* ---------- filters, search, list ---------- */
+  function legend() {
+    $('web-legend').innerHTML = ORDER.map(function (k) { return '<button type="button" data-kind="' + k + '" aria-pressed="' + !off[k] + '">' + icon(k) + KINDS[k][0] + '</button>'; }).join('') + '<button type="button" class="web-review" aria-pressed="' + showReview + '">Include records under review</button>';
+  }
+  $('web-legend').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var k = b.dataset.kind;
+    if (k) { off[k] = !off[k]; legend(); index(); relayout(true); renderPanel(); $('web-legend').querySelector('[data-kind="' + k + '"]').focus(); } else { setReview(!showReview); $('web-legend').querySelector('.web-review').focus(); }
+  });
+  function match(text) {
+    var words = fold(text).split(/[^a-z0-9]+/).filter(Boolean); if (!words.length) return [];
+    return graph.nodes.map(function (n) { var name = fold(n.name), all = name + ' ' + fold(n.about); if (!words.every(function (w) { return all.indexOf(w) !== -1; })) return null; var s = (name === fold(text) ? 90 : 0) + (name.indexOf(words.join(' ')) === 0 ? 40 : 0) + words.filter(function (w) { return name.indexOf(w) !== -1; }).length * 12 + Math.min(10, touching[n.id].length); return [s, n]; })
+      .filter(Boolean).sort(function (a, b) { return b[0] - a[0] || a[1].name.localeCompare(b[1].name); }).map(function (x) { return x[1]; });
+  }
+  var query = $('web-query'), box = $('web-suggest'), cursor = -1;
+  function suggest() {
+    var list = match(query.value).slice(0, 9); cursor = -1; query.removeAttribute('aria-activedescendant');
+    box.innerHTML = list.map(function (n, i) { return '<li role="option" id="web-s' + i + '" aria-selected="false" data-id="' + esc(n.id) + '"><span>' + esc(n.name) + '</span><small>' + KINDS[n.kind][1] + '</small></li>'; }).join('') || (query.value.trim() ? '<li role="option" aria-disabled="true" aria-selected="false">Nothing in the web matches. Try the Library for every record.</li>' : '');
+    box.hidden = !box.innerHTML; query.setAttribute('aria-expanded', String(!box.hidden));
+  }
+  function closeBox() { box.hidden = true; query.setAttribute('aria-expanded', 'false'); }
+  function choose(id) { closeBox(); query.value = ''; open(id, true); }
+  query.addEventListener('input', suggest); query.addEventListener('blur', function () { setTimeout(closeBox, 150); });
+  query.addEventListener('keydown', function (e) {
+    var items = box.querySelectorAll('[data-id]');
+    if (e.key === 'Escape') closeBox();
+    else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && items.length) { e.preventDefault(); if (cursor >= 0) items[cursor].setAttribute('aria-selected', 'false'); cursor = (cursor + (e.key === 'ArrowDown' ? 1 : items.length - (cursor < 0 ? 0 : 1))) % items.length; items[cursor].setAttribute('aria-selected', 'true'); items[cursor].scrollIntoView({ block: 'nearest' }); query.setAttribute('aria-activedescendant', items[cursor].id); }
+    else if (e.key === 'Enter' && items.length) { e.preventDefault(); choose(items[Math.max(0, cursor)].dataset.id); panel.focus({ preventScroll: true }); }
+  });
+  box.addEventListener('pointerdown', function (e) { var li = e.target.closest('[data-id]'); if (li) { e.preventDefault(); choose(li.dataset.id); } });
+  function index() {
+    var list = graph.nodes.filter(function (n) { return linksOf(n.id).length; });
+    $('web-index').innerHTML = ORDER.map(function (k) { var set = list.filter(function (n) { return n.kind === k; }).sort(function (a, b) { return a.name.localeCompare(b.name); }); return set.length ? '<h3>' + KINDS[k][0] + '</h3><ul>' + set.map(function (n) { return '<li><button type="button" class="web-linkbtn" data-open="' + esc(n.id) + '">' + esc(n.name) + '</button> <span class="muted">' + linksOf(n.id).length + '</span></li>'; }).join('') + '</ul>' : ''; }).join('');
+  }
+
+  /* ---------- trace: cheapest route, where very connected entries cost more to pass through ---------- */
+  function route(from, to) {
+    var cost = {}, via = {}, done = {}, open_ = [from]; cost[from] = 0;
+    while (open_.length) {
+      open_.sort(function (a, b) { return cost[a] - cost[b]; }); var id = open_.shift(); if (done[id]) continue; done[id] = 1; if (id === to) break;
+      var toll = id === from ? 0 : touching[id].length > 60 ? 7 : byId[id].kind === 'government' ? 2 : 0;
+      linksOf(id).forEach(function (l) { var o = other(l, id).id, c = cost[id] + 1 + toll; if (cost[o] === undefined || c < cost[o]) { cost[o] = c; via[o] = l; open_.push(o); } });
+    }
+    if (cost[to] === undefined) return null;
+    var steps = [], at = to; while (at !== from) { steps.unshift([via[at], at]); at = other(via[at], at).id; } return steps;
+  }
+  function trace() {
+    var from = trail[0], to = trail[1], out = $('web-trace-result'), steps = route(from, to);
+    if (!steps) { out.innerHTML = '<p>No documented route joins these two in the published records' + (showReview ? '' : '. <button type="button" class="web-linkbtn" data-review>Include records under review</button> and trace again') + '. That can mean the archive has a gap; it is not evidence that no connection exists.</p>'; return; }
+    out.innerHTML = '<ol class="web-chain"><li><button type="button" class="web-linkbtn" data-open="' + esc(from) + '">' + esc(byId[from].name) + '</button>' + steps.map(function (s) { return linkRow(s[0], null) + '</li><li><button type="button" class="web-linkbtn" data-open="' + esc(s[1]) + '">' + esc(byId[s[1]].name) + '</button>'; }).join('') + '</li></ol><p class="muted">' + plural(steps.length, 'documented step', 'documented steps') + '. Each step stands on its own. A chain of steps does not show that the two ends knew of, helped or caused each other.</p>';
+  }
+  $('web-trace-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pick = function (input) { var exact = graph.nodes.find(function (n) { return fold(n.name) === fold(input.value.trim()); }) || match(input.value)[0]; if (exact) input.value = exact.name; return exact; };
+    var a = pick($('web-from')), b = pick($('web-to')), out = $('web-trace-result');
+    if (!a || !b) { out.innerHTML = '<p>No entry matches “' + esc((a ? $('web-to') : $('web-from')).value) + '”. Choose a name from the suggestions.</p>'; return; }
+    if (a === b) { out.innerHTML = '<p>Choose two different entries.</p>'; return; }
+    trail = [a.id, b.id]; trace(); record(false);
+  });
+
+  fetch('data/web.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (g) {
+    graph = g; g.nodes.forEach(function (n) { byId[n.id] = n; touching[n.id] = []; });
+    g.links.forEach(function (l) { touching[l.a].push(l); touching[l.b].push(l); });
+    $('web-names').innerHTML = g.nodes.map(function (n) { return '<option value="' + esc(n.name) + '">'; }).join('');
+    legend(); resize(); readAddress(true); stage.dataset.ready = 'true';
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas); else window.addEventListener('resize', resize);
+    window.OAWeb = { route: route, graph: g, at: function (id) { var n = byId[id], r = canvas.getBoundingClientRect(); return [r.left + sx(n.tx), r.top + sy(n.ty)]; } };
+  }).catch(function (e) { console.error(e); $('web-heading').textContent = 'The web could not load.'; panel.innerHTML = '<h2>The web could not load</h2><p class="web-about">Check your connection and reload the page. Every record is still in the <a href="library.html">Library</a>.</p>'; });
+})();
