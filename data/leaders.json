@@ -1599,6 +1599,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 1,
+     "title": "Second Annual Message (1851)",
+     "publisher": "The American Presidency Project, UC Santa Barbara",
+     "url": "https://www.presidency.ucsb.edu/documents/second-annual-message-7",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -1614,7 +1624,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "I shall continue to do so wherever and whenever their execution may be resisted.",
+     "occasion": "Second annual message, on using federal power to enforce the Fugitive Slave Act",
+     "date": "1851-12-02",
+     "sources": [
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "franklin-pierce",
@@ -2082,6 +2106,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 1,
+     "title": "Third Annual Message (1867)",
+     "publisher": "The American Presidency Project, UC Santa Barbara",
+     "url": "https://www.presidency.ucsb.edu/documents/third-annual-message-10",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -2097,7 +2131,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "… Negroes have shown less capacity for government than any other race of people.",
+     "occasion": "Third annual message to Congress",
+     "date": "1867-12-03",
+     "sources": [
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "ulysses-s-grant",
@@ -2486,6 +2534,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 1,
+     "title": "Veto Message (Chinese immigration bill)",
+     "publisher": "The American Presidency Project, UC Santa Barbara",
+     "url": "https://www.presidency.ucsb.edu/documents/veto-message-335",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -2501,7 +2559,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "I regard this provision of the act as a breach of our national faith.",
+     "occasion": "Veto of a bill restricting Chinese immigration",
+     "date": "1882-04-04",
+     "sources": [
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "grover-cleveland",
@@ -6660,6 +6732,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 1,
+     "title": "Beyond the Bus (Rosa Parks Papers)",
+     "publisher": "Library of Congress",
+     "url": "https://www.loc.gov/collections/rosa-parks-papers/articles-and-essays/beyond-the-bus/",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -6675,7 +6757,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "… no intelligent right thinking person is satisfied with less than human rights that are enjoyed by all people.",
+     "occasion": "Notes for a speech to an NAACP chapter about the bus boycott",
+     "date": "1956-11-12",
+     "sources": [
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "john-lewis",
@@ -7053,6 +7149,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Address to the Commonwealth Club, November 9, 1984",
+     "publisher": "California Department of Education, Cesar E. Chavez Model Curriculum",
+     "url": "https://chavez.cde.ca.gov/modelcurriculum/Teachers/Lessons/Resources/Documents/Commonwealth_Club_SanFrancisco_11-9-84.pdf",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -7068,7 +7174,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "Once social change begins, it cannot be reversed.",
+     "occasion": "Address to the Commonwealth Club of California, San Francisco",
+     "date": "1984-11-09",
+     "sources": [
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "eleanor-roosevelt",
@@ -7222,6 +7342,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Harvey Milk, “You’ve Got to Have Hope” (speech text)",
+     "publisher": "Voices of Democracy, University of Maryland",
+     "url": "https://voicesofdemocracy.umd.edu/milk-youve-got-to-have-hope-speech-text/",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -7237,7 +7367,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "… you and you and you and yes you got to give them hope.",
+     "occasion": "Speech \"You’ve Got to Have Hope\"",
+     "date": "1977-06-24",
+     "sources": [
+      "s2"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "j-edgar-hoover",
@@ -7443,6 +7587,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s3",
+     "tier": 1,
+     "title": "Communists in Government Service",
+     "publisher": "U.S. Senate Historical Office",
+     "url": "https://www.senate.gov/about/powers-procedures/investigations/mccarthy-hearings/communists-in-government-service.htm",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
    "status": "published",
@@ -7458,7 +7612,21 @@
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
    ],
-   "verified_on": "2026-12-21"
+   "verified_on": "2026-12-21",
+   "quotes": [
+    {
+     "text": "Today we are engaged in a final, all-out battle between communistic atheism and Christianity.",
+     "occasion": "Speech to the Women’s Republican Club, Wheeling, West Virginia",
+     "date": "1950-02-09",
+     "sources": [
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "date": "2026-12-21"
+     }
+    }
+   ]
   },
   {
    "id": "henry-kissinger",
