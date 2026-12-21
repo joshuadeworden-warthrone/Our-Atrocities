@@ -380,3 +380,9 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .theia-input-wrap input{display:block;width:100%;padding-inline-start:49px!important}
 .theia-input-wrap:focus-within .theia-eye{box-shadow:0 0 13px 2px rgba(247,215,122,.75)}
 @media(max-width:650px){.theia-input-wrap input{padding-inline-start:44px!important}.theia-input-wrap .theia-eye{left:13px;width:21px;height:12px}}
+/* People page groups: presidents, political figures, personal stories. */
+.people-jump{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:13px;font-weight:600}.people-jump a{text-decoration:none}
+.people-group{margin:8px 0 40px;scroll-margin-top:90px}.people-group-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:16px}.people-group-head p{margin:0;max-width:560px}
+.leader-card{padding-top:17px}.leader-number{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.leader-card .person-summary{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.chip.ledger-chip.good{color:#a6d4b4;border-color:#476a55}.chip.ledger-chip.bad{color:#eba79c;border-color:#7a4a44}

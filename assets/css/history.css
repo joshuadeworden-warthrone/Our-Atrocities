@@ -105,3 +105,21 @@
 .hist-era[open] summary::before{transform:rotate(45deg)}
 .hist-era summary h3{margin:0}
 .hist-era:not([open]) summary h3::after{content:"Show";font-weight:500;color:#8f9bab;letter-spacing:.04em;margin-left:4px}
+
+/* Presidents and political figures (people/<id>.html): the good and the bad side by side. */
+.leader-meta{margin:0 0 12px;font-size:14px;color:#d6c3a1}
+.leader-method{font-size:13px;line-height:1.6;max-width:820px;margin:16px 0 4px}
+.ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.ledger-col{border:1px solid #2f3a48;border-radius:10px;padding:18px 20px;background:#101721;border-top-width:3px}
+.ledger-good{border-top-color:#6fa784}
+.ledger-bad{border-top-color:#c0675a}
+.ledger-col h2{font:500 26px/1.15 var(--serif);margin:0 0 10px}
+.ledger-good h2{color:#a6d4b4}
+.ledger-bad h2{color:#eba79c}
+.ledger-list{list-style:none;margin:0;padding:0}
+.ledger-list li{padding:11px 0;border-top:1px solid #253040;line-height:1.6;font-size:15px}
+.ledger-list li:first-child{border-top:0}
+.ledger-list sup a{text-decoration:none;font-size:11px;margin-left:2px}
+.ledger-records{display:block;margin-top:5px;font-size:12px;color:#9fabb9}
+.ledger-empty{margin:4px 0;font-size:14px}
+@media(max-width:760px){.ledger{grid-template-columns:1fr}}

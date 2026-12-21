@@ -424,6 +424,60 @@ q.addEventListener('input',run);if(location.hash.length>1){q.value=decodeURIComp
 </script>"""
     return "\n".join(body), script
 
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+def leader_body(l, by_id, prev=None, nxt=None):
+    """people/<id>.html for a president or political figure: the good, the bad and what is disputed, each line cited."""
+    num = {s["id"]: i + 1 for i, s in enumerate(l.get("sources", []))}
+    def cite(ids):
+        return "".join(f"<sup><a href='#src-{num[i]}' aria-label='Source {num[i]}'>[{num[i]}]</a></sup>" for i in ids if i in num)
+    def recs(ids):
+        links = [f"<a href='../events/{e_(r)}.html?view=text'>{e_(by_id[r]['title'])}</a>" for r in ids or [] if r in by_id]
+        return f"<span class='ledger-records'>On the map: {', '.join(links)}</span>" if links else ""
+    def ledger(items, empty):
+        if not items:
+            return f"<p class='muted ledger-empty'>{empty}</p>"
+        return "<ul class='ledger-list'>" + "".join(f"<li><span>{e_(it['text'])}{cite(it.get('sources', []))}</span>{recs(it.get('records'))}</li>" for it in items) + "</ul>"
+    pres = l.get("kind") == "president"
+    if pres:
+        eyebrow = " and ".join(ordinal(n) for n in l.get("number", [])) + " President of the United States"
+        meta = [l.get("term", ""), l.get("party", ""), l.get("life", "")]
+    else:
+        eyebrow = "Political figure"
+        meta = [l.get("office", ""), l.get("life", "")]
+    st = "Published" if l.get("status") == "published" else "Under review"
+    g, b, d = l.get("good", []), l.get("bad", []), l.get("disputed", [])
+    out = [f"<nav class='hist-crumbs' aria-label='Breadcrumb'><a href='index.html'>People</a><span aria-hidden='true'>›</span><a href='index.html#{'presidents' if pres else 'figures'}'>{'Presidents' if pres else 'Political figures'}</a><span aria-hidden='true'>›</span><span aria-current='page'>{e_(l['name'])}</span></nav>",
+           f"<section class='hist-hero leader-hero'><span class='eyebrow'>{e_(eyebrow)}</span><h1>{e_(l['name'])}</h1>"
+           f"<p class='leader-meta'>{' · '.join(e_(m) for m in meta if m)}</p><p class='hist-summary'>{e_(l.get('summary', ''))}</p>"
+           f"<div class='hist-bar'><dl class='hist-stats'><div><dt>good</dt><dd>{len(g)}</dd></div><div><dt>bad</dt><dd>{len(b)}</dd></div><div><dt>disputed</dt><dd>{len(d)}</dd></div></dl>"
+           f"<span class='chip {'published' if st == 'Published' else 'review'}'>{st}</span></div></section>",
+           "<p class='leader-method muted'>Good and bad sort documented actions by their effect on people's lives and rights, under our <a href='../methodology.html'>evidence standard</a>. They are not a party verdict, and a long list on either side does not make someone a hero or a villain. Every line cites its source; lines linked to the map open the full record.</p>",
+           "<div class='ledger'>",
+           f"<section class='ledger-col ledger-good' id='good' aria-labelledby='h-good'><h2 id='h-good'>The good</h2>{ledger(g, 'Nothing recorded yet.')}</section>",
+           f"<section class='ledger-col ledger-bad' id='bad' aria-labelledby='h-bad'><h2 id='h-bad'>The bad</h2>{ledger(b, 'No serious harm found in our sources so far.')}</section>",
+           "</div>"]
+    if d:
+        out.append(f"<section class='hist-section' id='disputed'><div class='hist-section-head'><h2>Disputed or unresolved</h2><p class='muted'>Where the record is contested.</p></div>{ledger(d, '')}</section>")
+    rel = [r for r in l.get("records", []) if r in by_id]
+    if rel:
+        out.append("<section class='hist-section' id='records'><div class='hist-section-head'><h2>Related records on the map</h2></div><ul class='ledger-list'>"
+                   + "".join(f"<li><a href='../events/{e_(r)}.html?view=text'>{e_(by_id[r]['title'])}</a></li>" for r in rel) + "</ul></section>")
+    out.append("<section class='hist-section' id='sources'><div class='hist-section-head'><h2>Sources</h2><p class='muted'>Read the originals. Tiers follow our <a href='../methodology.html'>evidence standard</a>.</p></div><ol class='hist-sources'>")
+    for s in l.get("sources", []):
+        chk = f"Checked {e_(s['checked'])}" if s.get("checked") else "Not yet checked"
+        out.append(f"<li id='src-{num[s['id']]}'><a href='{e_(s['url'])}' rel='noopener'>{e_(s['title'])}</a><span>{e_(s.get('publisher', ''))}</span>"
+                   f"<span class='hist-src-meta'><span class='chip'>{e_(TIERS.get(s.get('tier'), 'Source'))}</span>{chk}</span></li>")
+    out.append("</ol></section>")
+    if prev or nxt:
+        out.append("<nav class='hist-pager' aria-label='More people'>"
+                   + (f"<a href='{e_(prev['id'])}.html'><small>Previous</small>{e_(prev['name'])}</a>" if prev else "<span></span>")
+                   + "<a href='index.html' class='hist-all'>All people</a>"
+                   + (f"<a href='{e_(nxt['id'])}.html' class='next'><small>Next</small>{e_(nxt['name'])}</a>" if nxt else "<span></span>") + "</nav>")
+    out.append("<p class='hist-note muted'>Spotted an error or something missing? <a href='https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml'>Tell us</a>.</p>")
+    return "\n".join(out)
+
 def main():
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
     expansion_path = ROOT / "data" / "expansion.json"
@@ -461,6 +515,14 @@ def main():
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["name"], "description": desc, "about": {"@type": "Person", "name": p["name"]}, "image": og_image(base, p["id"])}
         (pdir / f"{p['id']}.html").write_text(clone(template, base, p["name"] + " — personal story", desc, f"people/{p['id']}.html", og_image(base, p["id"]),
                                                    {"person": p["id"]}, person_body(p, by_id), ld), encoding="utf-8")
+    leaders_path = ROOT / "data" / "leaders.json"
+    leaders = json.loads(leaders_path.read_text(encoding="utf-8")).get("leaders", []) if leaders_path.exists() else []
+    for kind in ("president", "figure"):
+        group = [l for l in leaders if l.get("kind") == kind]
+        group.sort(key=(lambda l: l["number"][0]) if kind == "president" else (lambda l: l["name"].split()[-1]))
+        for i, l in enumerate(group):
+            title = l["name"] + (": the good and the bad of a presidency" if kind == "president" else ": the good and the bad")
+            (pdir / f"{l['id']}.html").write_text(hist_page(title, describe(l.get("summary", l["name"])), leader_body(l, by_id, group[i-1] if i else None, group[i+1] if i + 1 < len(group) else None), f"people/{l['id']}.html"), encoding="utf-8")
     hist_path = ROOT / "data" / "history.json"
     hdata = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else {}
     hist, states = hdata.get("countries", {}), hdata.get("us_states", {})
@@ -477,11 +539,11 @@ def main():
     ibody, iscript = history_index(hist, states, events)
     (hdir / "index.html").write_text(hist_page("Country histories", "Sourced turning points in each country's and U.S. state's history, with the events on the map tied to it.", ibody, "history/index.html", script=iscript), encoding="utf-8")
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../library.html'>Open the searchable research library →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people] + [f"{base}events/index.html", f"{base}research.html", f"{base}about.html", f"{base}history/index.html", f"{base}library.html", f"{base}collections.html", f"{base}people/index.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}about.html", f"{base}history/index.html", f"{base}library.html", f"{base}collections.html", f"{base}people/index.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
-    print(f"Wrote {len(events)} event pages, {len(people)} people pages and sitemap.xml")
+    print(f"Wrote {len(events)} event pages, {len(people)} people pages, {len(leaders)} leader pages and sitemap.xml")
     import build_theia_index
     n, m, size = build_theia_index.build()
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")

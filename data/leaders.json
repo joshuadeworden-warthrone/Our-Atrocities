@@ -1,0 +1,5748 @@
+{
+ "_note": "Presidents and political figures for the People page. Each line in good, bad and disputed cites source ids from this record's sources list and may link map records by id (records). 'Good' and 'bad' sort documented actions by their effect on people's lives and rights under the evidence standard; they are not party verdicts. Status 'review' until each line is checked against its source.",
+ "leaders": [
+  {
+   "id": "george-washington",
+   "name": "George Washington",
+   "kind": "president",
+   "number": [
+    1
+   ],
+   "office": "President of the United States",
+   "term": "1789–1797",
+   "party": "None (Federalist-leaning)",
+   "life": "1732–1799",
+   "summary": "Commander of the Continental Army and first president, Washington set the precedents of the office, including leaving after two terms. He also enslaved more than 300 people at Mount Vernon and signed laws that protected slavery.",
+   "good": [
+    {
+     "text": "Set the two-term tradition by retiring in 1797, a peaceful handover of power that later became the Twenty-second Amendment.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Signed the Judiciary Act of 1789 and oversaw the first federal government under the new Constitution.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Kept the young country out of the war between Britain and France with the 1793 Neutrality Proclamation.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Freed the people he personally enslaved in his will, effective after Martha Washington's death; the only slaveholding founding president to do so.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Enslaved hundreds of people at Mount Vernon and pursued those who escaped, including Ona Judge.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Signed the Fugitive Slave Act of 1793, letting enslavers seize people who had fled to free states.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Ordered campaigns against Native nations in the Northwest Territory and, during the Revolution, the 1779 Sullivan expedition that burned dozens of Haudenosaunee towns.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "american-revolutionary-war"
+     ]
+    },
+    {
+     "text": "Led about 13,000 militia to put down the Whiskey Rebellion in 1794.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "George Washington: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/washington/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "George Washington: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/washington/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "john-adams",
+   "name": "John Adams",
+   "kind": "president",
+   "number": [
+    2
+   ],
+   "office": "President of the United States",
+   "term": "1797–1801",
+   "party": "Federalist",
+   "life": "1735–1826",
+   "summary": "Adams avoided full war with France and handed power peacefully to his rival, but signed the Alien and Sedition Acts, used to jail critics of his government.",
+   "good": [
+    {
+     "text": "Avoided a full war with France during the Quasi-War and reached the Convention of 1800 peace settlement.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Handed power peacefully to his political opponent Thomas Jefferson in 1801, the first transfer between parties.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Never owned enslaved people and opposed slavery in private writings.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Signed the Alien and Sedition Acts of 1798; the Sedition Act was used to prosecute newspaper editors and a congressman for criticizing the government.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Filled the courts with last-minute 'midnight judges' before leaving office.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "John Adams: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/adams/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "John Adams: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/adams/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "thomas-jefferson",
+   "name": "Thomas Jefferson",
+   "kind": "president",
+   "number": [
+    3
+   ],
+   "office": "President of the United States",
+   "term": "1801–1809",
+   "party": "Democratic-Republican",
+   "life": "1743–1826",
+   "summary": "Author of the Declaration of Independence, Jefferson doubled the country's size with the Louisiana Purchase and signed the ban on importing enslaved people. He enslaved more than 600 people over his life and pushed Native nations off their land.",
+   "good": [
+    {
+     "text": "Wrote the Declaration of Independence, whose claim that 'all men are created equal' became a rallying text for later freedom movements.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Signed the 1807 Act Prohibiting the Importation of Slaves, which took effect in 1808.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slave-trade-ban-1807"
+     ]
+    },
+    {
+     "text": "Made the Louisiana Purchase in 1803 and sent the Lewis and Clark expedition.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Pardoned people convicted under the Sedition Act.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Enslaved more than 600 people over his lifetime and freed only a few.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Fathered children with Sally Hemings, a woman he enslaved; historians at Monticello accept the DNA and documentary evidence.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Pressed Native nations to cede land and first proposed moving them west of the Mississippi.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "trail-of-tears"
+     ]
+    },
+    {
+     "text": "The 1807 Embargo Act wrecked American trade and was widely evaded and resented.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Thomas Jefferson: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/jefferson/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Thomas Jefferson: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/jefferson/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "james-madison",
+   "name": "James Madison",
+   "kind": "president",
+   "number": [
+    4
+   ],
+   "office": "President of the United States",
+   "term": "1809–1817",
+   "party": "Democratic-Republican",
+   "life": "1751–1836",
+   "summary": "Madison drafted much of the Constitution and the Bill of Rights before becoming president. As president he led the country into the War of 1812, and he enslaved people all his life.",
+   "good": [
+    {
+     "text": "Drafted the Bill of Rights as a congressman in 1789.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "bill-of-rights"
+     ]
+    },
+    {
+     "text": "Played the leading role in designing the Constitution at the 1787 convention.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Wrote the 1798 Virginia Resolution against the Alien and Sedition Acts.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Led an unprepared country into the War of 1812, during which British troops burned Washington.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "war-of-1812"
+     ]
+    },
+    {
+     "text": "Enslaved more than 100 people and freed none in his will.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "James Madison: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/madison/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "James Madison: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/madison/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "james-monroe",
+   "name": "James Monroe",
+   "kind": "president",
+   "number": [
+    5
+   ],
+   "office": "President of the United States",
+   "term": "1817–1825",
+   "party": "Democratic-Republican",
+   "life": "1758–1831",
+   "summary": "Monroe led the 'Era of Good Feelings', signed the Missouri Compromise and issued the Monroe Doctrine, later used to justify U.S. interventions in Latin America.",
+   "good": [
+    {
+     "text": "Issued the Monroe Doctrine in 1823, warning European empires against new colonies in the Americas.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Signed the Adams–Onís Treaty, gaining Florida from Spain by negotiation.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Enslaved people throughout his life.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Signed the Missouri Compromise of 1820, which let slavery expand into Missouri.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Backed Andrew Jackson's 1818 invasion of Spanish Florida, which included destroying Seminole towns.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "The Monroe Doctrine was later cited to justify many U.S. interventions in Latin America.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "us-occupation-of-haiti",
+      "us-occupation-nicaragua"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "James Monroe: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/monroe/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "James Monroe: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/monroe/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "john-quincy-adams",
+   "name": "John Quincy Adams",
+   "kind": "president",
+   "number": [
+    6
+   ],
+   "office": "President of the United States",
+   "term": "1825–1829",
+   "party": "Democratic-Republican / National Republican",
+   "life": "1767–1848",
+   "summary": "A weak president but a strong diplomat and congressman, Adams later spent years in the House fighting the 'gag rule' on anti-slavery petitions and defended the Amistad captives.",
+   "good": [
+    {
+     "text": "Never enslaved anyone; after his presidency, fought the House 'gag rule' on anti-slavery petitions until it was repealed in 1844.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Argued for the freedom of the Africans of the Amistad before the Supreme Court in 1841, and won.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "atlantic-slave-trade-ouidah"
+     ]
+    },
+    {
+     "text": "Pushed for national roads, canals, science and education.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Took office after the 'corrupt bargain' charge: he won the House vote and named Henry Clay secretary of state.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Upheld the Treaty of Indian Springs at first, signed by a minority of Creek leaders, before renegotiating it.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "John Quincy Adams: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/jqadams/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "John Quincy Adams: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/jqadams/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "andrew-jackson",
+   "name": "Andrew Jackson",
+   "kind": "president",
+   "number": [
+    7
+   ],
+   "office": "President of the United States",
+   "term": "1829–1837",
+   "party": "Democratic",
+   "life": "1767–1845",
+   "summary": "Jackson widened the vote for white men and fought the national bank, but he signed the Indian Removal Act and ignored the Supreme Court's ruling for the Cherokee, leading to forced removals in which thousands died.",
+   "good": [
+    {
+     "text": "Faced down South Carolina's attempt to nullify federal law in 1832–33 and defended the Union.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "His era widened voting and office-holding for white men without property.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Paid off the national debt in 1835, the only time it has been fully paid.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Signed the Indian Removal Act of 1830, under which Cherokee, Muscogee, Seminole, Chickasaw and Choctaw people were forced west and thousands died.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "trail-of-tears"
+     ]
+    },
+    {
+     "text": "Refused to enforce Worcester v. Georgia (1832), the Supreme Court ruling that protected Cherokee sovereignty.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "trail-of-tears"
+     ]
+    },
+    {
+     "text": "Enslaved about 150 people at the Hermitage and traded in enslaved people.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Let anti-slavery mail be blocked in the South and replaced civil servants with loyalists (the 'spoils system').",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Andrew Jackson: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/jackson/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Andrew Jackson: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/jackson/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "martin-van-buren",
+   "name": "Martin Van Buren",
+   "kind": "president",
+   "number": [
+    8
+   ],
+   "office": "President of the United States",
+   "term": "1837–1841",
+   "party": "Democratic",
+   "life": "1782–1862",
+   "summary": "Van Buren carried out the Cherokee removal known as the Trail of Tears and faced the Panic of 1837. Later he ran as the anti-slavery-expansion Free Soil candidate.",
+   "good": [
+    {
+     "text": "Created an independent treasury to keep federal money out of private banks.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Ran in 1848 on the Free Soil ticket against the spread of slavery into the West.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Oversaw the forced removal of the Cherokee in 1838, the Trail of Tears, in which an estimated 4,000 died.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "trail-of-tears"
+     ]
+    },
+    {
+     "text": "Continued the Second Seminole War.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Did little to ease the Panic of 1837, a long depression.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Martin Van Buren: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/vanburen/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Martin Van Buren: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/vanburen/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "william-henry-harrison",
+   "name": "William Henry Harrison",
+   "kind": "president",
+   "number": [
+    9
+   ],
+   "office": "President of the United States",
+   "term": "1841",
+   "party": "Whig",
+   "life": "1773–1841",
+   "summary": "Harrison died 31 days after taking office. His record before the presidency was as a territorial governor and general who took Native land through treaties and war.",
+   "good": [
+    {
+     "text": "His death settled that the vice president takes over as full president (the 'Tyler precedent').",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "As governor of Indiana Territory, pressed Native nations into the 1809 Treaty of Fort Wayne and other cessions of millions of acres.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Led the 1811 attack at Tippecanoe against Tecumseh's confederacy.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "William Henry Harrison: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/harrison/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "William Henry Harrison: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/harrison/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "john-tyler",
+   "name": "John Tyler",
+   "kind": "president",
+   "number": [
+    10
+   ],
+   "office": "President of the United States",
+   "term": "1841–1845",
+   "party": "Whig (expelled)",
+   "life": "1790–1862",
+   "summary": "Tyler established that a vice president becomes full president, annexed Texas as a slave state and later joined the Confederate Congress.",
+   "good": [
+    {
+     "text": "Insisted the vice president becomes full president, settling the succession question.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Ended the Second Seminole War in 1842 and signed the Webster–Ashburton Treaty with Britain.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Annexed Texas in 1845 as a slave state.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states",
+      "mexican-american-war"
+     ]
+    },
+    {
+     "text": "Enslaved people throughout his life.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Joined the Confederacy and was elected to its congress in 1861.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "american-civil-war"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "John Tyler: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/tyler/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "John Tyler: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/tyler/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "james-k-polk",
+   "name": "James K. Polk",
+   "kind": "president",
+   "number": [
+    11
+   ],
+   "office": "President of the United States",
+   "term": "1845–1849",
+   "party": "Democratic",
+   "life": "1795–1849",
+   "summary": "Polk expanded the country to the Pacific through the Oregon settlement and the Mexican–American War, which he provoked; Mexico lost about half its territory.",
+   "good": [
+    {
+     "text": "Settled the Oregon boundary with Britain peacefully in 1846.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Created an independent treasury and lowered tariffs, as he promised.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Sent troops into disputed land to provoke war with Mexico in 1846; the war took about half of Mexico's territory.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "mexican-american-war"
+     ]
+    },
+    {
+     "text": "Enslaved people and secretly bought enslaved people while president.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "James K. Polk: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/polk/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "James K. Polk: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/polk/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "zachary-taylor",
+   "name": "Zachary Taylor",
+   "kind": "president",
+   "number": [
+    12
+   ],
+   "office": "President of the United States",
+   "term": "1849–1850",
+   "party": "Whig",
+   "life": "1784–1850",
+   "summary": "A Mexican–American War general who died 16 months into office. Though an enslaver, he threatened force against secession.",
+   "good": [
+    {
+     "text": "Opposed the spread of slavery to new territories by the South's demands and threatened to hang secessionists.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Enslaved more than 100 people.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Led U.S. forces in the Mexican–American War and the Second Seminole War.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "mexican-american-war"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Zachary Taylor: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/taylor/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Zachary Taylor: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/taylor/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "millard-fillmore",
+   "name": "Millard Fillmore",
+   "kind": "president",
+   "number": [
+    13
+   ],
+   "office": "President of the United States",
+   "term": "1850–1853",
+   "party": "Whig",
+   "life": "1800–1874",
+   "summary": "Fillmore signed the Compromise of 1850, including the Fugitive Slave Act, which forced free states to help capture people who escaped slavery.",
+   "good": [
+    {
+     "text": "Sent Commodore Perry's mission that opened trade with Japan.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "The Compromise of 1850 admitted California as a free state and ended the slave trade in Washington, D.C.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Signed the Fugitive Slave Act of 1850, which denied accused people a jury trial and forced free states to help return them to slavery.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Later ran as the candidate of the anti-immigrant, anti-Catholic Know-Nothing party in 1856.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Millard Fillmore: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/fillmore/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Millard Fillmore: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/fillmore/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "franklin-pierce",
+   "name": "Franklin Pierce",
+   "kind": "president",
+   "number": [
+    14
+   ],
+   "office": "President of the United States",
+   "term": "1853–1857",
+   "party": "Democratic",
+   "life": "1804–1869",
+   "summary": "Pierce signed the Kansas–Nebraska Act, which reopened the West to slavery and led to the violence of 'Bleeding Kansas'.",
+   "good": [
+    {
+     "text": "Completed the Gadsden Purchase from Mexico by treaty in 1853.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Signed the Kansas–Nebraska Act of 1854, repealing the Missouri Compromise line and setting off 'Bleeding Kansas'.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Enforced the Fugitive Slave Act, sending federal troops to return Anthony Burns to slavery in 1854.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Franklin Pierce: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/pierce/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Franklin Pierce: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/pierce/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "james-buchanan",
+   "name": "James Buchanan",
+   "kind": "president",
+   "number": [
+    15
+   ],
+   "office": "President of the United States",
+   "term": "1857–1861",
+   "party": "Democratic",
+   "life": "1791–1868",
+   "summary": "Historians regularly rank Buchanan among the worst presidents. He backed the Dred Scott decision and a pro-slavery constitution for Kansas, and did nothing as Southern states seceded.",
+   "good": [
+    {
+     "text": "Opposed secession as illegal in principle.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Pressured the Supreme Court and endorsed the Dred Scott decision (1857), which held Black Americans could not be citizens.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Backed the fraudulent pro-slavery Lecompton Constitution for Kansas.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Took no action as seven states seceded, saying he lacked the power to stop them.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "american-civil-war"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "James Buchanan: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/buchanan/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "James Buchanan: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/buchanan/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "abraham-lincoln",
+   "name": "Abraham Lincoln",
+   "kind": "president",
+   "number": [
+    16
+   ],
+   "office": "President of the United States",
+   "term": "1861–1865",
+   "party": "Republican",
+   "life": "1809–1865",
+   "summary": "Lincoln led the Union through the Civil War, issued the Emancipation Proclamation and pushed the Thirteenth Amendment ending slavery. His administration also approved the largest mass execution in U.S. history, of 38 Dakota men.",
+   "good": [
+    {
+     "text": "Issued the Emancipation Proclamation in 1863 and pushed the Thirteenth Amendment through Congress.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "emancipation-proclamation",
+      "reconstruction-amendments"
+     ]
+    },
+    {
+     "text": "Preserved the Union in the Civil War.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "american-civil-war"
+     ]
+    },
+    {
+     "text": "Signed the Homestead Act and the Morrill Land-Grant Act, which founded public universities.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "homestead-act",
+      "morrill-land-grant-act"
+     ]
+    },
+    {
+     "text": "Signed the act creating the Freedmen's Bureau in March 1865.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "freedmens-bureau"
+     ]
+    },
+    {
+     "text": "Reduced the death sentences of most of the 303 Dakota men condemned in 1862.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "dakota-1862-execution-expulsion"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Approved the hanging of 38 Dakota men at Mankato in December 1862, the largest mass execution in U.S. history, after trials lasting minutes.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "dakota-1862-execution-expulsion"
+     ]
+    },
+    {
+     "text": "Suspended habeas corpus and allowed the arrest of thousands of civilians without trial.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "His administration carried out the Navajo Long Walk and the Homestead and railroad acts gave away Native land.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "navajo-long-walk",
+      "homestead-act"
+     ]
+    },
+    {
+     "text": "Supported sending freed Black Americans abroad ('colonization') for much of his career.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Abraham Lincoln: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/lincoln/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Abraham Lincoln: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/lincoln/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "andrew-johnson",
+   "name": "Andrew Johnson",
+   "kind": "president",
+   "number": [
+    17
+   ],
+   "office": "President of the United States",
+   "term": "1865–1869",
+   "party": "National Union / Democratic",
+   "life": "1808–1875",
+   "summary": "Johnson took over after Lincoln's murder and fought Congress to keep Reconstruction weak, pardoning Confederate leaders and vetoing civil-rights laws. He was the first president impeached.",
+   "good": [
+    {
+     "text": "Completed the purchase of Alaska from Russia in 1867.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Vetoed the Civil Rights Act of 1866 and the Freedmen's Bureau extension; Congress overrode both.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "freedmens-bureau",
+      "reconstruction-amendments"
+     ]
+    },
+    {
+     "text": "Pardoned many Confederate leaders and returned land to former enslavers, evicting freed people.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "freedmens-bureau",
+      "jim-crow-segregation"
+     ]
+    },
+    {
+     "text": "Opposed the Fourteenth Amendment.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "reconstruction-amendments"
+     ]
+    },
+    {
+     "text": "Impeached by the House in 1868; the Senate acquitted him by one vote.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Andrew Johnson: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/johnson/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Andrew Johnson: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/johnson/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "ulysses-s-grant",
+   "name": "Ulysses S. Grant",
+   "kind": "president",
+   "number": [
+    18
+   ],
+   "office": "President of the United States",
+   "term": "1869–1877",
+   "party": "Republican",
+   "life": "1822–1885",
+   "summary": "Grant used federal power to crush the first Ku Klux Klan and protect Black voting, but his administration was riddled with corruption and waged war on the Plains nations.",
+   "good": [
+    {
+     "text": "Used the Enforcement Acts to break up the Ku Klux Klan in the early 1870s.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "reconstruction-amendments"
+     ]
+    },
+    {
+     "text": "Oversaw ratification of the Fifteenth Amendment (1870).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "reconstruction-amendments"
+     ]
+    },
+    {
+     "text": "Created the Department of Justice and signed the law creating Yellowstone, the first national park.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "yellowstone-national-park"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Scandals including the Whiskey Ring and Crédit Mobilier tainted his administration.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "His 'Peace Policy' gave way to war on the Lakota and others after gold was found in the Black Hills.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Did not send troops to stop the 1873 Colfax massacre or the 1876 attacks that ended Reconstruction in some states.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "colfax-massacre"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Ulysses S. Grant: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/grant/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Ulysses S. Grant: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/grant/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "rutherford-b-hayes",
+   "name": "Rutherford B. Hayes",
+   "kind": "president",
+   "number": [
+    19
+   ],
+   "office": "President of the United States",
+   "term": "1877–1881",
+   "party": "Republican",
+   "life": "1822–1893",
+   "summary": "Hayes won a disputed election through a deal that removed the last federal troops from the South, ending Reconstruction and opening the way for Jim Crow.",
+   "good": [
+    {
+     "text": "Pushed civil-service reform against the spoils system.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "pendleton-act"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Withdrew federal troops from the South in 1877 as part of the Compromise that made him president, ending Reconstruction.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "jim-crow-segregation"
+     ]
+    },
+    {
+     "text": "Sent federal troops against strikers in the Great Railroad Strike of 1877.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Rutherford B. Hayes: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/hayes/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Rutherford B. Hayes: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/hayes/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "james-a-garfield",
+   "name": "James A. Garfield",
+   "kind": "president",
+   "number": [
+    20
+   ],
+   "office": "President of the United States",
+   "term": "1881",
+   "party": "Republican",
+   "life": "1831–1881",
+   "summary": "Garfield was shot four months into his term and died that September. He had championed Black civil rights and education.",
+   "good": [
+    {
+     "text": "Spoke out for Black voting rights and federal funding for education.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "His murder by a disappointed office-seeker spurred civil-service reform.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "pendleton-act"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "His short term left few lasting actions; he had defended the 1877 deal that ended Reconstruction.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "James A. Garfield: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/garfield/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "James A. Garfield: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/garfield/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "chester-a-arthur",
+   "name": "Chester A. Arthur",
+   "kind": "president",
+   "number": [
+    21
+   ],
+   "office": "President of the United States",
+   "term": "1881–1885",
+   "party": "Republican",
+   "life": "1829–1886",
+   "summary": "Arthur surprised critics by signing civil-service reform, but also signed the Chinese Exclusion Act, the first U.S. law barring a group by nationality.",
+   "good": [
+    {
+     "text": "Signed the Pendleton Civil Service Reform Act of 1883, hiring by merit exams.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "pendleton-act"
+     ]
+    },
+    {
+     "text": "Began rebuilding the U.S. Navy.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Signed the Chinese Exclusion Act of 1882, barring Chinese laborers for ten years (later made permanent until 1943).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "chinese-exclusion-act"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Chester A. Arthur: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/arthur/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Chester A. Arthur: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/arthur/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "grover-cleveland",
+   "name": "Grover Cleveland",
+   "kind": "president",
+   "number": [
+    22,
+    24
+   ],
+   "office": "President of the United States",
+   "term": "1885–1889, 1893–1897",
+   "party": "Democratic",
+   "life": "1837–1908",
+   "summary": "The only president to serve two non-consecutive terms. Cleveland refused to annex Hawaii after the U.S.-backed coup, but signed the Dawes Act that broke up tribal land and used troops to crush the Pullman Strike.",
+   "good": [
+    {
+     "text": "Withdrew the Hawaii annexation treaty and called the 1893 overthrow of Queen Liliʻuokalani an illegal act of war.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "overthrow-of-hawaii"
+     ]
+    },
+    {
+     "text": "Vetoed many private pension and spending bills he saw as corrupt.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Signed the Dawes Act of 1887, which broke up communal tribal land; Native land holdings fell by about two-thirds.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "dawes-act-allotment"
+     ]
+    },
+    {
+     "text": "Sent federal troops to break the 1894 Pullman Strike over the governor's objection; dozens of workers were killed.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Did little to ease the depression after the Panic of 1893.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Grover Cleveland: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/cleveland/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Grover Cleveland: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/cleveland/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "benjamin-harrison",
+   "name": "Benjamin Harrison",
+   "kind": "president",
+   "number": [
+    23
+   ],
+   "office": "President of the United States",
+   "term": "1889–1893",
+   "party": "Republican",
+   "life": "1833–1901",
+   "summary": "Harrison signed the Sherman Antitrust Act and pushed for Black voting rights. The Wounded Knee massacre and the start of the Hawaii coup happened under his administration.",
+   "good": [
+    {
+     "text": "Signed the Sherman Antitrust Act (1890), the first federal law against monopolies.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Backed the Lodge bill to protect Black voters in federal elections (blocked in the Senate).",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Created the first forest reserves, forerunners of national forests.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "The U.S. Army's massacre of Lakota people at Wounded Knee in December 1890 happened under his command.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "wounded-knee-massacre"
+     ]
+    },
+    {
+     "text": "U.S. Minister John Stevens and Marines backed the January 1893 overthrow of the Hawaiian Kingdom; Harrison sent an annexation treaty to the Senate.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "overthrow-of-hawaii"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Benjamin Harrison: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/bharrison/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Benjamin Harrison: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/bharrison/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "william-mckinley",
+   "name": "William McKinley",
+   "kind": "president",
+   "number": [
+    25
+   ],
+   "office": "President of the United States",
+   "term": "1897–1901",
+   "party": "Republican",
+   "life": "1843–1901",
+   "summary": "McKinley led the war with Spain and took the Philippines, Puerto Rico, Guam and Hawaii, then waged the war against Filipino independence. He was assassinated in 1901.",
+   "good": [
+    {
+     "text": "Led a short, successful war in 1898 that ended Spanish rule in Cuba.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "spanish-american-war"
+     ]
+    },
+    {
+     "text": "Presided over economic recovery after the 1890s depression.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Annexed the Philippines and began the Philippine–American War, in which at least 200,000 Filipino civilians died.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "philippine-american-war"
+     ]
+    },
+    {
+     "text": "Annexed Hawaii in 1898 by joint resolution, without a treaty or Hawaiian vote.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "overthrow-of-hawaii"
+     ]
+    },
+    {
+     "text": "Did not condemn the 1898 Wilmington coup, in which a white mob overthrew an elected biracial government.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "wilmington-coup-1898"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "William McKinley: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/mckinley/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "William McKinley: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/mckinley/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "theodore-roosevelt",
+   "name": "Theodore Roosevelt",
+   "kind": "president",
+   "number": [
+    26
+   ],
+   "office": "President of the United States",
+   "term": "1901–1909",
+   "party": "Republican",
+   "life": "1858–1919",
+   "summary": "Roosevelt broke up monopolies, passed food and drug safety laws and protected 230 million acres of public land. He also oversaw atrocities in the Philippines and dishonorably discharged 167 Black soldiers without trial.",
+   "good": [
+    {
+     "text": "Signed the Pure Food and Drug Act and Meat Inspection Act (1906).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "pure-food-and-drug-act"
+     ]
+    },
+    {
+     "text": "Protected about 230 million acres, including national parks, forests and monuments.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "yellowstone-national-park"
+     ]
+    },
+    {
+     "text": "Brokered the end of the Russo-Japanese War and won the Nobel Peace Prize (1906).",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Used antitrust law against monopolies such as Northern Securities.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Commanded the U.S. Philippine war, including the Samar campaign and the 1906 Bud Dajo massacre, which he publicly praised.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "philippine-american-war",
+      "samar-campaign-1901",
+      "bud-dajo-massacre"
+     ]
+    },
+    {
+     "text": "Discharged 167 Black soldiers without honor or trial after the 1906 Brownsville affair (reversed in 1972).",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Backed Panama's secession from Colombia to secure the canal zone.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Expressed racist views and supported eugenic ideas.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "eugenic-forced-sterilization"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Theodore Roosevelt: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/roosevelt/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Theodore Roosevelt: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/roosevelt/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "william-howard-taft",
+   "name": "William Howard Taft",
+   "kind": "president",
+   "number": [
+    27
+   ],
+   "office": "President of the United States",
+   "term": "1909–1913",
+   "party": "Republican",
+   "life": "1857–1930",
+   "summary": "Taft brought more antitrust cases than Roosevelt and backed income-tax and direct-election amendments, but sent Marines into Nicaragua under 'dollar diplomacy'.",
+   "good": [
+    {
+     "text": "Brought about 80 antitrust suits, including the break-up of Standard Oil.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Backed the Sixteenth (income tax) and Seventeenth (direct election of senators) Amendments.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "seventeenth-amendment"
+     ]
+    },
+    {
+     "text": "Later served as Chief Justice of the United States.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Sent Marines into Nicaragua in 1912, beginning an occupation that lasted until 1933.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "us-occupation-nicaragua"
+     ]
+    },
+    {
+     "text": "As governor of the Philippines (1901–1904) ran the colonial government during the war.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "philippine-american-war"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "William Howard Taft: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/taft/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "William Howard Taft: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/taft/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "woodrow-wilson",
+   "name": "Woodrow Wilson",
+   "kind": "president",
+   "number": [
+    28
+   ],
+   "office": "President of the United States",
+   "term": "1913–1921",
+   "party": "Democratic",
+   "life": "1856–1924",
+   "summary": "Wilson created the Federal Reserve, led the country through World War I and proposed the League of Nations. He also segregated the federal workforce, invaded Haiti and the Dominican Republic and jailed war critics.",
+   "good": [
+    {
+     "text": "Signed the Federal Reserve Act, Clayton Antitrust Act and the first federal child-labor law.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Proposed the League of Nations and won the Nobel Peace Prize (1919).",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Came to support women's suffrage in 1918; the Nineteenth Amendment was ratified in 1920.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "nineteenth-amendment"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Allowed the segregation of federal offices and fired or demoted many Black civil servants.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "jim-crow-segregation"
+     ]
+    },
+    {
+     "text": "Sent troops to occupy Haiti (1915) and the Dominican Republic (1916).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "us-occupation-of-haiti",
+      "us-occupation-dominican-republic"
+     ]
+    },
+    {
+     "text": "Signed the Espionage and Sedition Acts; Eugene Debs and others were jailed for anti-war speech.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "His administration ran the Palmer Raids, and he said nothing as the Red Summer of 1919 killed hundreds of Black Americans.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "palmer-raids",
+      "red-summer-1919",
+      "east-st-louis-massacre-1917"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Woodrow Wilson: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/wilson/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Woodrow Wilson: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/wilson/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "warren-g-harding",
+   "name": "Warren G. Harding",
+   "kind": "president",
+   "number": [
+    29
+   ],
+   "office": "President of the United States",
+   "term": "1921–1923",
+   "party": "Republican",
+   "life": "1865–1923",
+   "summary": "Harding freed Eugene Debs and called for Black civil rights in Birmingham, but his administration is remembered for the Teapot Dome bribery scandal. He died in office.",
+   "good": [
+    {
+     "text": "Commuted the sentence of Eugene Debs and other people jailed for speech against the war.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Called publicly for Black political and economic equality in a 1921 speech in Birmingham, Alabama.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Hosted the Washington Naval Conference, which limited warship building.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Teapot Dome: his interior secretary, Albert Fall, took bribes for oil leases and went to prison.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Signed the Emergency Quota Act of 1921, the first broad numerical limits on immigration.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Warren G. Harding: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/harding/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Warren G. Harding: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/harding/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "calvin-coolidge",
+   "name": "Calvin Coolidge",
+   "kind": "president",
+   "number": [
+    30
+   ],
+   "office": "President of the United States",
+   "term": "1923–1929",
+   "party": "Republican",
+   "life": "1872–1933",
+   "summary": "Coolidge cut taxes and spending during the boom of the 1920s and signed the Indian Citizenship Act, but also the 1924 immigration law built on racial quotas.",
+   "good": [
+    {
+     "text": "Signed the Indian Citizenship Act of 1924.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "indian-citizenship-act"
+     ]
+    },
+    {
+     "text": "Cleaned up after the Harding scandals and cut the federal debt.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Signed the Kellogg–Briand Pact renouncing war.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Signed the Immigration Act of 1924, with national-origin quotas and a near-total ban on Asian immigration.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "chinese-exclusion-act"
+     ]
+    },
+    {
+     "text": "Kept Marines in Nicaragua and sent them back in 1926.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "us-occupation-nicaragua"
+     ]
+    },
+    {
+     "text": "Did little to rein in the speculation that led to the 1929 crash.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Calvin Coolidge: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/coolidge/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Calvin Coolidge: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/coolidge/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "herbert-hoover",
+   "name": "Herbert Hoover",
+   "kind": "president",
+   "number": [
+    31
+   ],
+   "office": "President of the United States",
+   "term": "1929–1933",
+   "party": "Republican",
+   "life": "1874–1964",
+   "summary": "A celebrated famine-relief organizer, Hoover was president when the Great Depression began. He opposed direct federal relief, and his administration deported or pushed out hundreds of thousands of Mexican Americans.",
+   "good": [
+    {
+     "text": "Before his presidency, led relief that fed millions in Belgium during World War I and in Soviet Russia's 1921 famine.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "russian-famine-1921"
+     ]
+    },
+    {
+     "text": "Began withdrawing Marines from Nicaragua and Haiti.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "us-occupation-nicaragua",
+      "us-occupation-of-haiti"
+     ]
+    },
+    {
+     "text": "Created the Reconstruction Finance Corporation to lend to banks and businesses.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Opposed direct federal relief for the unemployed as the Depression deepened.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Ordered the Army to clear the Bonus Army camp of veterans in 1932; troops used tear gas and burned the camp.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "His administration's 'repatriation' drives removed hundreds of thousands of Mexican Americans, many of them U.S. citizens.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "mexican-repatriation-1930s"
+     ]
+    },
+    {
+     "text": "Signed the Smoot–Hawley tariff, which deepened the global trade collapse.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Herbert Hoover: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/hoover/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Herbert Hoover: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/hoover/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "franklin-d-roosevelt",
+   "name": "Franklin D. Roosevelt",
+   "kind": "president",
+   "number": [
+    32
+   ],
+   "office": "President of the United States",
+   "term": "1933–1945",
+   "party": "Democratic",
+   "life": "1882–1945",
+   "summary": "Roosevelt led the country through the Depression and World War II with the New Deal: Social Security, bank-deposit insurance and labor rights. He also ordered the incarceration of about 120,000 Japanese Americans.",
+   "good": [
+    {
+     "text": "Signed the Social Security Act, deposit insurance (FDIC), the Wagner labor act and the Fair Labor Standards Act.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "social-security-act",
+      "fdic-deposit-insurance",
+      "national-labor-relations-act",
+      "fair-labor-standards-act"
+     ]
+    },
+    {
+     "text": "Led the Allied war against Nazi Germany and imperial Japan.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "world-war-ii",
+      "liberation-of-nazi-camps"
+     ]
+    },
+    {
+     "text": "Signed Executive Order 8802 banning racial discrimination in the defense industry, and the GI Bill.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "executive-order-8802",
+      "gi-bill"
+     ]
+    },
+    {
+     "text": "Created the War Refugee Board in 1944, which helped save tens of thousands of Jews.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "holocaust"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Signed Executive Order 9066 (1942), leading to the incarceration of about 120,000 Japanese Americans.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "japanese-american-incarceration"
+     ]
+    },
+    {
+     "text": "Turned away the MS St. Louis and kept refugee quotas tight as Jews fled Nazi Germany.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "ms-st-louis-refugees"
+     ]
+    },
+    {
+     "text": "Many New Deal programs excluded or shortchanged Black Americans, and federal housing policy drew 'redlined' maps.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "jim-crow-segregation"
+     ]
+    },
+    {
+     "text": "Did not back anti-lynching laws for fear of losing Southern Democrats.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "racial-terror-lynching"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Franklin D. Roosevelt: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/fdroosevelt/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Franklin D. Roosevelt: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/fdroosevelt/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "harry-s-truman",
+   "name": "Harry S. Truman",
+   "kind": "president",
+   "number": [
+    33
+   ],
+   "office": "President of the United States",
+   "term": "1945–1953",
+   "party": "Democratic",
+   "life": "1884–1972",
+   "summary": "Truman ordered the atomic bombings of Hiroshima and Nagasaki, then built the postwar order: the United Nations, the Marshall Plan and NATO. He desegregated the armed forces and took the country into Korea.",
+   "good": [
+    {
+     "text": "Desegregated the armed forces with Executive Order 9981 (1948).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "executive-order-9981"
+     ]
+    },
+    {
+     "text": "Launched the Marshall Plan and the Berlin Airlift.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "marshall-plan",
+      "berlin-airlift"
+     ]
+    },
+    {
+     "text": "Signed the UN Charter and backed the Nuremberg trials.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "united-nations-charter",
+      "nuremberg-trials"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Ordered the atomic bombings of Hiroshima and Nagasaki, killing roughly 110,000 to 210,000 people, most of them civilians.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "hiroshima-nagasaki"
+     ]
+    },
+    {
+     "text": "Led the Korean War, including the No Gun Ri killings of refugees and massive bombing of the North.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "korean-war",
+      "no-gun-ri-massacre"
+     ]
+    },
+    {
+     "text": "U.S. military government in Korea backed the forces that carried out the Jeju massacres.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "jeju-uprising"
+     ]
+    },
+    {
+     "text": "Created loyalty programs that fed the Red Scare, and began nuclear testing in the Marshall Islands.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "marshall-islands-nuclear-testing",
+      "operation-paperclip"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Harry S. Truman: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/truman/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Harry S. Truman: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/truman/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "dwight-d-eisenhower",
+   "name": "Dwight D. Eisenhower",
+   "kind": "president",
+   "number": [
+    34
+   ],
+   "office": "President of the United States",
+   "term": "1953–1961",
+   "party": "Republican",
+   "life": "1890–1969",
+   "summary": "The general who commanded D-Day, Eisenhower ended the Korean War, built the interstate highways and sent troops to integrate Little Rock's schools. His CIA also overthrew elected governments in Iran and Guatemala.",
+   "good": [
+    {
+     "text": "Ended the Korean War with the 1953 armistice.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "korean-war"
+     ]
+    },
+    {
+     "text": "Sent the 101st Airborne to enforce school integration in Little Rock in 1957 and signed the 1957 Civil Rights Act.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "brown-v-board-and-little-rock"
+     ]
+    },
+    {
+     "text": "Built the Interstate Highway System and warned of the 'military-industrial complex'.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Signed Food for Peace (1954) and backed the polio vaccine rollout.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "food-for-peace",
+      "polio-vaccine-1955"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Approved the CIA coups in Iran (1953) and Guatemala (1954).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "operation-ajax-iran-1953",
+      "operation-pbsuccess-guatemala-1954"
+     ]
+    },
+    {
+     "text": "MKUltra and other secret human experiments began under his administration.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "mkultra",
+      "us-human-radiation-experiments"
+     ]
+    },
+    {
+     "text": "Expanded nuclear testing that exposed 'downwinders' and Marshall Islanders.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "nevada-test-site-downwinders",
+      "marshall-islands-nuclear-testing"
+     ]
+    },
+    {
+     "text": "Signed the 1953 order that barred gay people from federal jobs (the Lavender Scare), and ran 'Operation Wetback' deportations.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Dwight D. Eisenhower: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/eisenhower/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Dwight D. Eisenhower: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/eisenhower/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "john-f-kennedy",
+   "name": "John F. Kennedy",
+   "kind": "president",
+   "number": [
+    35
+   ],
+   "office": "President of the United States",
+   "term": "1961–1963",
+   "party": "Democratic",
+   "life": "1917–1963",
+   "summary": "Kennedy faced down the Soviets in the Cuban Missile Crisis, signed the first nuclear test ban treaty and proposed the Civil Rights Act. He also launched the Bay of Pigs invasion and deepened U.S. involvement in Vietnam.",
+   "good": [
+    {
+     "text": "Resolved the Cuban Missile Crisis without nuclear war.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "cuban-missile-crisis-intelligence"
+     ]
+    },
+    {
+     "text": "Signed the Limited Test Ban Treaty and created the Peace Corps.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "limited-test-ban-treaty",
+      "peace-corps"
+     ]
+    },
+    {
+     "text": "Proposed the Civil Rights Act in a June 1963 national address.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "civil-rights-act-1964"
+     ]
+    },
+    {
+     "text": "Set the goal of landing on the Moon.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "apollo-11"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Approved the failed Bay of Pigs invasion and Operation Mongoose, including plots to kill Fidel Castro.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "bay-of-pigs-and-operation-mongoose",
+      "cia-assassination-plots"
+     ]
+    },
+    {
+     "text": "Raised U.S. advisers in Vietnam from about 900 to over 16,000 and approved the coup against Ngo Dinh Diem.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "vietnam-war"
+     ]
+    },
+    {
+     "text": "Approved Operation Ranch Hand, the spraying of defoliants including Agent Orange.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "agent-orange"
+     ]
+    },
+    {
+     "text": "Allowed the FBI's wiretaps of Martin Luther King Jr. (authorized by Robert Kennedy in 1963).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "cointelpro"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "John F. Kennedy: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/kennedy/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "John F. Kennedy: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/kennedy/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "lyndon-b-johnson",
+   "name": "Lyndon B. Johnson",
+   "kind": "president",
+   "number": [
+    36
+   ],
+   "office": "President of the United States",
+   "term": "1963–1969",
+   "party": "Democratic",
+   "life": "1908–1973",
+   "summary": "Johnson passed the Civil Rights Act, the Voting Rights Act, Medicare and Medicaid, and the War on Poverty. He also escalated the Vietnam War on the basis of the misleading Gulf of Tonkin reports.",
+   "good": [
+    {
+     "text": "Signed the Civil Rights Act (1964), Voting Rights Act (1965) and Fair Housing Act (1968).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "civil-rights-act-1964",
+      "voting-rights-act-1965",
+      "fair-housing-act-1968"
+     ]
+    },
+    {
+     "text": "Created Medicare, Medicaid and Head Start.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "medicare-and-medicaid",
+      "head-start"
+     ]
+    },
+    {
+     "text": "Signed the Freedom of Information Act (1966) and the 1965 immigration law that ended national-origin quotas.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "freedom-of-information-act"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Used the disputed Gulf of Tonkin incident to win war powers and escalated Vietnam to over 500,000 U.S. troops.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "gulf-of-tonkin-incident",
+      "vietnam-war"
+     ]
+    },
+    {
+     "text": "Expanded bombing of North Vietnam and Laos; the My Lai massacre took place under his command.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "my-lai-massacre",
+      "agent-orange"
+     ]
+    },
+    {
+     "text": "Backed Indonesia's army as it killed hundreds of thousands in 1965–66.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "indonesia-mass-killings-1965"
+     ]
+    },
+    {
+     "text": "Allowed COINTELPRO and CIA domestic spying (Operation CHAOS) to grow.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "cointelpro",
+      "operation-chaos-shamrock-minaret"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Lyndon B. Johnson: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/lbjohnson/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Lyndon B. Johnson: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/lbjohnson/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "richard-nixon",
+   "name": "Richard Nixon",
+   "kind": "president",
+   "number": [
+    37
+   ],
+   "office": "President of the United States",
+   "term": "1969–1974",
+   "party": "Republican",
+   "life": "1913–1994",
+   "summary": "Nixon opened relations with China, signed major environmental laws and ended the draft. He secretly bombed Cambodia, backed the 1973 Chile coup and resigned over the Watergate cover-up.",
+   "good": [
+    {
+     "text": "Signed the Clean Air Act amendments (1970), the Endangered Species Act and created the EPA.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "clean-air-act",
+      "endangered-species-act"
+     ]
+    },
+    {
+     "text": "Opened relations with China and signed arms-control treaties with the Soviet Union (SALT I, ABM).",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Signed Title IX (1972), supported the 26th Amendment lowering the voting age to 18, and ended the draft.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "title-ix",
+      "twenty-sixth-amendment"
+     ]
+    },
+    {
+     "text": "Ended the policy of terminating tribes and backed Native self-determination.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Secretly bombed Cambodia and expanded the war into Laos.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "bombing-of-cambodia",
+      "vietnam-war"
+     ]
+    },
+    {
+     "text": "Backed the 1973 coup in Chile and supported Pakistan's army during its 1971 killings in Bangladesh.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "chile-coup-1973",
+      "bangladesh-1971"
+     ]
+    },
+    {
+     "text": "Led the Watergate cover-up and resigned in 1974 to avoid impeachment.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "watergate-cover-up"
+     ]
+    },
+    {
+     "text": "Launched the 'war on drugs' and tried to block publication of the Pentagon Papers.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "pentagon-papers",
+      "new-york-times-v-united-states"
+     ]
+    },
+    {
+     "text": "Vetoed the Clean Water Act (Congress overrode him in 1972).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "clean-water-act"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Richard Nixon: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/nixon/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Richard Nixon: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/nixon/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "gerald-ford",
+   "name": "Gerald Ford",
+   "kind": "president",
+   "number": [
+    38
+   ],
+   "office": "President of the United States",
+   "term": "1974–1977",
+   "party": "Republican",
+   "life": "1913–2006",
+   "summary": "Ford took over after Nixon resigned, pardoned him, and apologized to Frank Olson's family. His administration gave the green light to Indonesia's invasion of East Timor.",
+   "good": [
+    {
+     "text": "Signed the Helsinki Accords on human rights (1975) and the Education for All Handicapped Children Act.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Formally rescinded Executive Order 9066 in 1976 and apologized to Frank Olson's family for the CIA drugging.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "japanese-american-incarceration",
+      "mkultra"
+     ]
+    },
+    {
+     "text": "Banned political assassination by U.S. agencies by executive order (1976).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "cia-assassination-plots",
+      "church-committee-and-fisa"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Pardoned Richard Nixon for any crimes in office.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "watergate-cover-up"
+     ]
+    },
+    {
+     "text": "Met Suharto the day before Indonesia invaded East Timor in 1975 and did not object; U.S. weapons were used.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "east-timor-occupation"
+     ]
+    },
+    {
+     "text": "His administration supported the military juntas of Operation Condor.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "operation-condor",
+      "argentina-dirty-war"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Gerald Ford: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/ford/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Gerald Ford: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/ford/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "jimmy-carter",
+   "name": "Jimmy Carter",
+   "kind": "president",
+   "number": [
+    39
+   ],
+   "office": "President of the United States",
+   "term": "1977–1981",
+   "party": "Democratic",
+   "life": "1924–2024",
+   "summary": "Carter made human rights a stated aim of foreign policy and brokered the Camp David Accords. He also kept backing allied dictatorships such as Indonesia and the Shah of Iran.",
+   "good": [
+    {
+     "text": "Brokered the Camp David Accords between Egypt and Israel (1978).",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Signed the Foreign Intelligence Surveillance Act and the Inspector General Act.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "church-committee-and-fisa",
+      "inspector-general-and-whistleblower-acts"
+     ]
+    },
+    {
+     "text": "Pardoned Vietnam draft evaders and protected over 100 million acres in Alaska.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Won the 2002 Nobel Peace Prize; the Carter Center helped nearly wipe out Guinea worm disease.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Kept arming Indonesia during the East Timor occupation.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "east-timor-occupation"
+     ]
+    },
+    {
+     "text": "Backed the Shah of Iran and, late in his term, resumed aid to El Salvador's military.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "el-salvador-civil-war"
+     ]
+    },
+    {
+     "text": "Began secret aid to Afghan mujahideen in 1979.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "soviet-afghan-war"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Jimmy Carter: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/carter/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Jimmy Carter: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/carter/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "ronald-reagan",
+   "name": "Ronald Reagan",
+   "kind": "president",
+   "number": [
+    40
+   ],
+   "office": "President of the United States",
+   "term": "1981–1989",
+   "party": "Republican",
+   "life": "1911–2004",
+   "summary": "Reagan cut taxes, built up the military and signed the INF treaty with the Soviet Union. His administration secretly sold arms to Iran to fund the Contras and backed armies that massacred civilians in Central America.",
+   "good": [
+    {
+     "text": "Signed the INF Treaty (1987), eliminating a whole class of nuclear missiles.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Signed the Civil Liberties Act of 1988: an apology and $20,000 to each surviving Japanese American incarcerated in WWII.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "civil-liberties-act-1988"
+     ]
+    },
+    {
+     "text": "Backed the Montreal Protocol on the ozone layer and announced free civilian GPS access.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "montreal-protocol",
+      "gps-opened-to-civilians"
+     ]
+    },
+    {
+     "text": "Signed the 1986 immigration law that legalized about 2.7 million people.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Iran–Contra: secret arms sales to Iran funded the Nicaraguan Contras in defiance of Congress.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "iran-contra-affair",
+      "cia-contras-crack"
+     ]
+    },
+    {
+     "text": "Backed Salvadoran and Guatemalan forces that committed massacres, including El Mozote.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "el-mozote-massacre",
+      "el-salvador-civil-war",
+      "guatemala-maya-genocide"
+     ]
+    },
+    {
+     "text": "Slow federal response to the AIDS epidemic; he did not give a major speech on it until 1987.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Fired 11,000 striking air traffic controllers, and backed apartheid South Africa ('constructive engagement'), vetoing sanctions.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "anti-apartheid-protests"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Ronald Reagan: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/reagan/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Ronald Reagan: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/reagan/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "george-h-w-bush",
+   "name": "George H. W. Bush",
+   "kind": "president",
+   "number": [
+    41
+   ],
+   "office": "President of the United States",
+   "term": "1989–1993",
+   "party": "Republican",
+   "life": "1924–2018",
+   "summary": "Bush oversaw the end of the Cold War and German reunification, signed the Americans with Disabilities Act and led the Gulf War coalition. He invaded Panama and pardoned Iran–Contra figures.",
+   "good": [
+    {
+     "text": "Signed the Americans with Disabilities Act (1990) and the Clean Air Act Amendments of 1990.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "americans-with-disabilities-act",
+      "clean-air-act"
+     ]
+    },
+    {
+     "text": "Managed the peaceful end of the Cold War and German reunification; began Nunn–Lugar nuclear cleanup.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "nunn-lugar-threat-reduction"
+     ]
+    },
+    {
+     "text": "Signed NAGPRA and the Radiation Exposure Compensation Act (1990).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "nagpra",
+      "radiation-exposure-compensation-act"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Invaded Panama in 1989; hundreds of Panamanian civilians were killed.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "panama-invasion-1989"
+     ]
+    },
+    {
+     "text": "The Gulf War bombing destroyed Iraq's power and water systems, and sanctions followed.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "gulf-war",
+      "iraq-sanctions-1990s",
+      "nayirah-testimony"
+     ]
+    },
+    {
+     "text": "Encouraged Iraqis to rise up in 1991, then let Saddam Hussein crush the revolts.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Pardoned six Iran–Contra figures, including Caspar Weinberger, in 1992.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "iran-contra-affair"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "George H. W. Bush: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/bush/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "George H. W. Bush: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/bush/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "bill-clinton",
+   "name": "Bill Clinton",
+   "kind": "president",
+   "number": [
+    42
+   ],
+   "office": "President of the United States",
+   "term": "1993–2001",
+   "party": "Democratic",
+   "life": "1946–",
+   "summary": "Clinton presided over a long boom and a budget surplus, signed the Family and Medical Leave Act and ended the Bosnian war. He also signed the 1994 crime bill, did not act during the Rwandan genocide and was impeached.",
+   "good": [
+    {
+     "text": "Signed the Family and Medical Leave Act, the Brady gun law and the children's health program (CHIP).",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Brokered the Dayton Accords ending the Bosnian war, and led NATO in Kosovo.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "bosnian-ethnic-cleansing",
+      "kosovo-war"
+     ]
+    },
+    {
+     "text": "Signed the 1993 apology to Native Hawaiians and apologized for the Tuskegee study (1997).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "hawaii-apology-resolution",
+      "tuskegee-settlement-and-apology"
+     ]
+    },
+    {
+     "text": "Left office with a federal budget surplus.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Did not act to stop the 1994 Rwandan genocide and blocked a stronger UN response; he later called it his greatest regret.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "rwanda-genocide-tutsi"
+     ]
+    },
+    {
+     "text": "Signed the 1994 crime bill, which expanded prison building and mandatory sentences.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Kept the Iraq sanctions in place; UN agencies reported large rises in child deaths.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "iraq-sanctions-1990s"
+     ]
+    },
+    {
+     "text": "Signed the Defense of Marriage Act and 'Don't Ask, Don't Tell'; impeached in 1998 for perjury and obstruction (acquitted).",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Bill Clinton: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/clinton/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Bill Clinton: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/clinton/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "george-w-bush",
+   "name": "George W. Bush",
+   "kind": "president",
+   "number": [
+    43
+   ],
+   "office": "President of the United States",
+   "term": "2001–2009",
+   "party": "Republican",
+   "life": "1946–",
+   "summary": "Bush led the country after the September 11 attacks, launched the wars in Afghanistan and Iraq and created PEPFAR, which has saved millions from AIDS. His administration authorized torture of detainees.",
+   "good": [
+    {
+     "text": "Created PEPFAR (2003), credited with saving more than 25 million lives from HIV/AIDS.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "pepfar"
+     ]
+    },
+    {
+     "text": "Signed the Emmett Till Unsolved Civil Rights Crime Act (2008).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "emmett-till-cold-case-act"
+     ]
+    },
+    {
+     "text": "Created the Papahānaumokuākea marine national monument.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Invaded Iraq in 2003 over weapons of mass destruction that did not exist.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "iraq-war",
+      "iraq-wmd-claims"
+     ]
+    },
+    {
+     "text": "Authorized 'enhanced interrogation' (torture), CIA black sites and Guantánamo detention without trial.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "cia-detention-interrogation",
+      "guantanamo-detention",
+      "abu-ghraib"
+     ]
+    },
+    {
+     "text": "Launched warrantless NSA surveillance of Americans.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "nsa-mass-surveillance-2013"
+     ]
+    },
+    {
+     "text": "Slow federal response to Hurricane Katrina in 2005.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "coast-guard-katrina-rescues"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "George W. Bush: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/gwbush/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "George W. Bush: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/gwbush/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "barack-obama",
+   "name": "Barack Obama",
+   "kind": "president",
+   "number": [
+    44
+   ],
+   "office": "President of the United States",
+   "term": "2009–2017",
+   "party": "Democratic",
+   "life": "1961–",
+   "summary": "The first Black president, Obama passed the Affordable Care Act, steered recovery from the 2008 crisis and banned torture by executive order. He also greatly expanded drone strikes and deported more people than any previous president.",
+   "good": [
+    {
+     "text": "Signed the Affordable Care Act (2010); about 20 million people gained coverage.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Banned torture by executive order in 2009 and ended the Iraq combat mission.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "cia-detention-interrogation",
+      "iraq-war"
+     ]
+    },
+    {
+     "text": "Signed the Paris climate agreement and the Iran nuclear deal.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Ended 'Don't Ask, Don't Tell' and supported marriage equality.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Expanded drone strikes in Pakistan, Yemen and Somalia; civilian deaths were undercounted.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "us-drone-strikes"
+     ]
+    },
+    {
+     "text": "Backed the Saudi-led war in Yemen from 2015 with refueling and arms.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "yemen-war-us-support"
+     ]
+    },
+    {
+     "text": "Expanded NSA programs revealed in 2013 and prosecuted more leakers under the Espionage Act than all predecessors combined.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "nsa-mass-surveillance-2013",
+      "prism-section-702"
+     ]
+    },
+    {
+     "text": "Deported about 3 million people; the 2011 Libya intervention left a collapsed state.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "libya-2011"
+     ]
+    },
+    {
+     "text": "Failed to close Guantánamo.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "guantanamo-detention"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Barack Obama: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/obama/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Barack Obama: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/obama/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "donald-trump",
+   "name": "Donald Trump",
+   "kind": "president",
+   "number": [
+    45,
+    47
+   ],
+   "office": "President of the United States",
+   "term": "2017–2021, 2025–",
+   "party": "Republican",
+   "life": "1946–",
+   "summary": "Trump is the second president to serve non-consecutive terms. His first term saw tax cuts, the First Step Act and Operation Warp Speed, and the border family separations; he was impeached twice. His second term has included mass deportation drives, the war with Iran and the capture of Venezuela's president.",
+   "good": [
+    {
+     "text": "Signed the First Step Act (2018), which shortened some federal prison sentences.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Launched Operation Warp Speed, which sped development of COVID-19 vaccines.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Brokered the Abraham Accords normalizing Israel's ties with several Arab states.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Ran the 2018 'zero tolerance' policy that separated thousands of children from their parents at the border.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "family-separation-2018"
+     ]
+    },
+    {
+     "text": "Impeached in 2019 and again in 2021 for incitement after the January 6 attack on the Capitol; acquitted both times.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Second term: deported men to El Salvador's CECOT prison despite a court order, and detention deaths hit a record.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "cecot-deportations-2025",
+      "ice-detention-deaths-2025",
+      "operation-metro-surge-2026"
+     ]
+    },
+    {
+     "text": "Second term: lethal strikes on alleged drug boats, the Venezuela raid and the 2026 war with Iran, all without congressional authorization.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "us-boat-strikes-2025",
+      "us-venezuela-raid-2026",
+      "iran-war-2026",
+      "minab-school-strike-2026"
+     ]
+    },
+    {
+     "text": "Sent federalized National Guard troops into cities over governors' objections.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "national-guard-deployments-2025",
+      "no-kings-protests"
+     ]
+    }
+   ],
+   "disputed": [
+    {
+     "text": "Whether the second-term military actions are lawful is contested; the administration cites the president's powers as commander in chief.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Donald Trump: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/trump/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Donald Trump: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/trump/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "joe-biden",
+   "name": "Joe Biden",
+   "kind": "president",
+   "number": [
+    46
+   ],
+   "office": "President of the United States",
+   "term": "2021–2025",
+   "party": "Democratic",
+   "life": "1942–",
+   "summary": "Biden passed large laws on infrastructure, climate and semiconductors and the first major gun-safety law in decades. He ended the Afghanistan war in a chaotic withdrawal and sent Israel billions in weapons during the Gaza war.",
+   "good": [
+    {
+     "text": "Signed the Infrastructure Investment and Jobs Act, the Inflation Reduction Act (climate) and the CHIPS Act.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Signed the Bipartisan Safer Communities Act (2022), the first major gun law in nearly 30 years.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Capped insulin at $35 a month for Medicare patients and led aid to Ukraine after Russia's invasion.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "russia-ukraine-war"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "The 2021 Afghanistan withdrawal: 13 U.S. troops and about 170 Afghans died in the Kabul airport bombing, and a U.S. drone strike killed 10 civilians.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "afghanistan-war",
+      "us-drone-strikes"
+     ]
+    },
+    {
+     "text": "Sent at least $21.7 billion in military aid to Israel during the Gaza war despite reports of mass civilian deaths.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "gaza-war-arms-and-funding",
+      "gaza-genocide-allegation"
+     ]
+    },
+    {
+     "text": "Inflation rose to a 40-year high of about 9% in 2022.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Joe Biden: Impact and Legacy",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/biden/impact-and-legacy",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Joe Biden: Key Events",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/biden/key-events",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "martin-luther-king-jr",
+   "name": "Martin Luther King Jr.",
+   "kind": "figure",
+   "office": "Baptist minister and leader of the civil rights movement",
+   "life": "1929–1968",
+   "summary": "King led the Montgomery bus boycott, the March on Washington and the Selma campaign, and won the 1964 Nobel Peace Prize for nonviolent resistance to segregation. The FBI wiretapped him and tried to drive him to suicide. He was assassinated in Memphis in 1968.",
+   "good": [
+    {
+     "text": "Led the 381-day Montgomery bus boycott (1955–56), which ended segregated seating on the city's buses.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "montgomery-bus-boycott"
+     ]
+    },
+    {
+     "text": "Co-founded the Southern Christian Leadership Conference and gave the 'I Have a Dream' speech at the 1963 March on Washington.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "march-on-washington-and-selma"
+     ]
+    },
+    {
+     "text": "Led the 1965 Selma campaign that pushed Congress to pass the Voting Rights Act.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "march-on-washington-and-selma",
+      "voting-rights-act-1965"
+     ]
+    },
+    {
+     "text": "Won the Nobel Peace Prize in 1964, and from 1967 spoke out against the Vietnam War and for a Poor People's Campaign.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "vietnam-war"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "A 1991 Boston University committee found he had plagiarized parts of his doctoral dissertation; it did not revoke the degree.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Women organizers such as Ella Baker criticized the movement's male-centred leadership, including his.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [
+    {
+     "text": "FBI claims about his private life come from surveillance the Church Committee found illegitimate; the tapes are sealed by court order until 2027.",
+     "sources": [
+      "s2",
+      "ch"
+     ],
+     "records": [
+      "cointelpro"
+     ]
+    },
+    {
+     "text": "A 1999 civil jury in Memphis found a conspiracy in his killing; the Justice Department's 2000 review rejected that finding. James Earl Ray pleaded guilty in 1969.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "mlk-assassination-conspiracy"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "King, Martin Luther, Jr. (American National Biography entry by Clayborne Carson)",
+     "publisher": "Stanford University",
+     "url": "https://web.stanford.edu/~ccarson/articles/King,%20Martin%20Luther,%20Jr.,%20in%20ANB.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Federal Bureau of Investigation (FBI)",
+     "publisher": "Martin Luther King, Jr. Research and Education Institute, Stanford University",
+     "url": "https://kinginstitute.stanford.edu/federal-bureau-investigation-fbi",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "ch",
+     "tier": 1,
+     "title": "Church Committee, Book III: Supplementary Detailed Staff Reports on Intelligence Activities and the Rights of Americans (1976)",
+     "publisher": "U.S. Senate (via AARC Public Library)",
+     "url": "https://aarclibrary.org/publib/church/reports/book3/contents.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ],
+   "records": [
+    "cointelpro",
+    "mlk-assassination-conspiracy",
+    "march-on-washington-and-selma",
+    "montgomery-bus-boycott",
+    "civil-rights-act-1964"
+   ]
+  },
+  {
+   "id": "malcolm-x",
+   "name": "Malcolm X",
+   "kind": "figure",
+   "office": "Minister, Nation of Islam spokesman and human rights advocate",
+   "life": "1925–1965",
+   "summary": "Malcolm X rose from prison to become the best-known voice of the Nation of Islam, preaching Black self-reliance and self-defense. After breaking with the Nation in 1964 and making the pilgrimage to Mecca, he rejected racial separatism and sought to bring the U.S. treatment of Black Americans before the United Nations. He was assassinated in 1965.",
+   "good": [
+    {
+     "text": "Built a following for Black pride, self-reliance and self-defense, and helped the Nation of Islam grow sharply in the 1950s.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "After his 1964 pilgrimage to Mecca, rejected the view that all white people were evil and founded the Organization of Afro-American Unity.",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "text": "Argued that the treatment of Black Americans was a human rights issue to take to the United Nations.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "universal-declaration-of-human-rights"
+     ]
+    },
+    {
+     "text": "His Autobiography (with Alex Haley) became one of the most widely read American books on race.",
+     "sources": [
+      "s3"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "As Nation of Islam spokesman, called white people 'devils' and preached racial separation.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Mocked the March on Washington and attacked King and other civil rights leaders in harsh terms.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "march-on-washington-and-selma"
+     ]
+    },
+    {
+     "text": "Said after President Kennedy's murder that it was a case of 'chickens coming home to roost', which led to his suspension by the Nation.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [
+    {
+     "text": "In 2021 two of the three men convicted of his murder, Muhammad Aziz and Khalil Islam, were exonerated after evidence emerged that the FBI and NYPD had withheld records.",
+     "sources": [
+      "s2"
+     ],
+     "records": [
+      "cointelpro"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Malcolm X",
+     "publisher": "Martin Luther King, Jr. Research and Education Institute, Stanford University",
+     "url": "https://kinginstitute.stanford.edu/malcolm-x",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Malcolm X (African American heritage research guide)",
+     "publisher": "U.S. National Archives",
+     "url": "https://www.archives.gov/research/african-americans/individuals/malcolm-x",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Learning from Malcolm X",
+     "publisher": "National Park Service",
+     "url": "https://www.nps.gov/articles/000/learning-from-malcolm-x.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ],
+   "records": [
+    "cointelpro"
+   ]
+  },
+  {
+   "id": "frederick-douglass",
+   "name": "Frederick Douglass",
+   "kind": "figure",
+   "office": "Abolitionist, writer and diplomat",
+   "life": "c. 1818–1895",
+   "summary": "Douglass escaped slavery in 1838 and became the most famous abolitionist speaker and writer in the country. He recruited Black soldiers for the Union, supported women's suffrage and later served as U.S. marshal and minister to Haiti.",
+   "good": [
+    {
+     "text": "Escaped slavery and published his Narrative (1845), one of the most powerful records of American slavery.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Published the North Star newspaper and spoke for women's suffrage at the 1848 Seneca Falls convention.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "seneca-falls-convention"
+     ]
+    },
+    {
+     "text": "Recruited Black soldiers for the Union army and pressed Lincoln on equal pay.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "american-civil-war",
+      "emancipation-proclamation"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Supported Grant's plan to annex the Dominican Republic and served on its 1871 commission.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Split with Susan B. Anthony and others by backing the Fifteenth Amendment, which left out women; the split divided the suffrage movement for decades.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "reconstruction-amendments"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Frederick Douglass",
+     "publisher": "National Park Service, Frederick Douglass National Historic Site",
+     "url": "https://www.nps.gov/frdo/learn/historyculture/frederickdouglass.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "harriet-tubman",
+   "name": "Harriet Tubman",
+   "kind": "figure",
+   "office": "Underground Railroad conductor, Union scout and suffragist",
+   "life": "c. 1822–1913",
+   "summary": "Tubman escaped slavery in Maryland in 1849 and went back about 13 times to lead roughly 70 people to freedom. In the Civil War she guided the Combahee River raid that freed more than 700 enslaved people.",
+   "good": [
+    {
+     "text": "Made about 13 trips back into Maryland and led about 70 people to freedom.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "slavery-united-states"
+     ]
+    },
+    {
+     "text": "Guided the 1863 Combahee River raid in South Carolina, which freed more than 700 people.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "american-civil-war"
+     ]
+    },
+    {
+     "text": "Worked for women's suffrage and opened a home for elderly Black Americans in Auburn, New York.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "womens-suffrage-campaigns"
+     ]
+    }
+   ],
+   "bad": [],
+   "disputed": [
+    {
+     "text": "Older accounts said she rescued 300 or more people; the National Park Service and recent biographers put the number near 70.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Harriet Tubman",
+     "publisher": "National Park Service, Harriet Tubman Underground Railroad National Historical Park",
+     "url": "https://www.nps.gov/hatu/learn/historyculture/htubman.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "susan-b-anthony",
+   "name": "Susan B. Anthony",
+   "kind": "figure",
+   "office": "Suffragist and abolitionist",
+   "life": "1820–1906",
+   "summary": "Anthony spent more than 50 years fighting for women's right to vote and was arrested for voting in 1872. In the fight over the Fifteenth Amendment, she opposed giving Black men the vote before women and used racist arguments.",
+   "good": [
+    {
+     "text": "Led the women's suffrage movement for half a century; the Nineteenth Amendment was nicknamed the 'Susan B. Anthony Amendment'.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "nineteenth-amendment",
+      "womens-suffrage-campaigns"
+     ]
+    },
+    {
+     "text": "Was arrested and fined in 1872 for voting in Rochester, New York, and refused to pay.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Collected petitions for the Thirteenth Amendment as a leader of the Women's Loyal National League.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "reconstruction-amendments"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Opposed the Fifteenth Amendment because it gave the vote to Black men and not women, and made racist arguments in that fight.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "reconstruction-amendments"
+     ]
+    },
+    {
+     "text": "Allied with the openly racist financier George Francis Train, who funded her newspaper The Revolution.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Susan B. Anthony",
+     "publisher": "National Park Service, Women's Rights National Historical Park",
+     "url": "https://www.nps.gov/wori/learn/historyculture/susan-b-anthony.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "rosa-parks",
+   "name": "Rosa Parks",
+   "kind": "figure",
+   "office": "Civil rights activist",
+   "life": "1913–2005",
+   "summary": "Parks, an NAACP secretary and investigator in Montgomery, was arrested in December 1955 for refusing to give up her bus seat, setting off the Montgomery bus boycott. She worked for civil rights the rest of her life.",
+   "good": [
+    {
+     "text": "Refused to give up her seat on December 1, 1955; her arrest launched the Montgomery bus boycott.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "montgomery-bus-boycott"
+     ]
+    },
+    {
+     "text": "As NAACP secretary, investigated sexual assaults on Black women, including the 1944 attack on Recy Taylor.",
+     "sources": [
+      "s2"
+     ],
+     "records": [
+      "jim-crow-segregation"
+     ]
+    },
+    {
+     "text": "Worked for Congressman John Conyers in Detroit for more than 20 years.",
+     "sources": [
+      "s2"
+     ]
+    }
+   ],
+   "bad": [],
+   "disputed": [
+    {
+     "text": "She was not simply 'tired': she later wrote that the only tired she was, was 'tired of giving in'.",
+     "sources": [
+      "s2"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Rosa Parks",
+     "publisher": "National Park Service",
+     "url": "https://www.nps.gov/people/rosa-parks.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Rosa Parks: In Her Own Words (exhibition)",
+     "publisher": "Library of Congress",
+     "url": "https://www.loc.gov/exhibitions/rosa-parks-in-her-own-words/about-this-exhibition/",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "john-lewis",
+   "name": "John Lewis",
+   "kind": "figure",
+   "office": "SNCC chairman and U.S. congressman from Georgia",
+   "life": "1940–2020",
+   "summary": "Lewis was a Freedom Rider, chairman of the Student Nonviolent Coordinating Committee and the youngest speaker at the March on Washington. Troopers fractured his skull on Bloody Sunday in Selma in 1965. He served in Congress from 1987 until his death.",
+   "good": [
+    {
+     "text": "Joined the 1961 Freedom Rides and was beaten in Rock Hill and Montgomery.",
+     "sources": [
+      "s2"
+     ]
+    },
+    {
+     "text": "As SNCC chairman, spoke at the 1963 March on Washington and led the 1965 Selma march; troopers fractured his skull on Bloody Sunday.",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "records": [
+      "march-on-washington-and-selma",
+      "voting-rights-act-1965"
+     ]
+    },
+    {
+     "text": "Served 17 terms in Congress and received the Presidential Medal of Freedom in 2011.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "LEWIS, John R. (biography)",
+     "publisher": "U.S. House of Representatives, History, Art & Archives",
+     "url": "https://history.house.gov/People/Listing/L/LEWIS,-John-R--(L000287)/",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Lewis, John",
+     "publisher": "Martin Luther King, Jr. Research and Education Institute, Stanford University",
+     "url": "https://kinginstitute.stanford.edu/lewis-john",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "fannie-lou-hamer",
+   "name": "Fannie Lou Hamer",
+   "kind": "figure",
+   "office": "Voting rights organizer and co-founder of the Mississippi Freedom Democratic Party",
+   "life": "1917–1977",
+   "summary": "A Mississippi sharecropper who was evicted for trying to register to vote, Hamer was beaten in a Winona jail in 1963 and gave televised testimony at the 1964 Democratic convention. She had been sterilized without her consent in 1961.",
+   "good": [
+    {
+     "text": "Organized voter registration for SNCC in Mississippi after being evicted for trying to register in 1962.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "voting-rights-act-1965"
+     ]
+    },
+    {
+     "text": "Co-founded the Mississippi Freedom Democratic Party and testified on national television at the 1964 Democratic convention.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Founded the Freedom Farm Cooperative to help poor families in the Delta.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Hamer, Fannie Lou",
+     "publisher": "Martin Luther King, Jr. Research and Education Institute, Stanford University",
+     "url": "https://kinginstitute.stanford.edu/hamer-fannie-lou",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ],
+   "records": [
+    "eugenic-forced-sterilization",
+    "jim-crow-segregation"
+   ]
+  },
+  {
+   "id": "thurgood-marshall",
+   "name": "Thurgood Marshall",
+   "kind": "figure",
+   "office": "NAACP lawyer and first Black Supreme Court justice",
+   "life": "1908–1993",
+   "summary": "Marshall led the NAACP Legal Defense Fund and won Brown v. Board of Education, which struck down school segregation. In 1967 he became the first Black justice of the Supreme Court.",
+   "good": [
+    {
+     "text": "Argued and won Brown v. Board of Education (1954) and many other civil rights cases before the Supreme Court.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "brown-v-board-and-little-rock"
+     ]
+    },
+    {
+     "text": "Served on the Supreme Court from 1967 to 1991, its first Black justice.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Clashed with student protesters and direct-action groups he thought were reckless, preferring court cases to protest.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Marshall, Thurgood",
+     "publisher": "Martin Luther King, Jr. Research and Education Institute, Stanford University",
+     "url": "https://kinginstitute.stanford.edu/marshall-thurgood",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "cesar-chavez",
+   "name": "César Chávez",
+   "kind": "figure",
+   "office": "Farmworker organizer and co-founder of the United Farm Workers",
+   "life": "1927–1993",
+   "summary": "Chávez co-founded the United Farm Workers and led the grape strike and boycott that won the first major union contracts for farmworkers. His union also campaigned against undocumented strikebreakers.",
+   "good": [
+    {
+     "text": "Co-founded the union that became the United Farm Workers with Dolores Huerta in 1962.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Led the 1965–70 Delano grape strike and national boycott, winning union contracts.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Used fasts and nonviolent protest, and his campaigns led to California's 1975 farm labor law.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "His union reported undocumented strikebreakers to immigration authorities and in 1974 ran a 'wet line' at the Arizona border.",
+     "sources": []
+    },
+    {
+     "text": "In later years purged union staff he saw as disloyal.",
+     "sources": []
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "César E. Chávez National Monument",
+     "publisher": "National Park Service",
+     "url": "https://www.nps.gov/articles/chavez.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "eleanor-roosevelt",
+   "name": "Eleanor Roosevelt",
+   "kind": "figure",
+   "office": "First Lady, diplomat and human rights advocate",
+   "life": "1884–1962",
+   "summary": "Eleanor Roosevelt used her role as First Lady to press for civil rights and later chaired the UN commission that wrote the Universal Declaration of Human Rights.",
+   "good": [
+    {
+     "text": "Chaired the UN Human Rights Commission that drafted the Universal Declaration of Human Rights (1948).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "universal-declaration-of-human-rights"
+     ]
+    },
+    {
+     "text": "Resigned from the Daughters of the American Revolution in 1939 after it barred Marian Anderson, and helped arrange her concert at the Lincoln Memorial.",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "text": "Pressed her husband's administration on lynching and on fair treatment of Black Americans in New Deal programs.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "racial-terror-lynching"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Publicly defended the War Relocation Authority in 1943 despite private doubts about the incarceration of Japanese Americans.",
+     "sources": [],
+     "records": [
+      "japanese-american-incarceration"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "A Short Biography of Eleanor Roosevelt",
+     "publisher": "Eleanor Roosevelt Papers Project, George Washington University",
+     "url": "https://erpapers.columbian.gwu.edu/node/1381",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Eleanor Roosevelt",
+     "publisher": "National Park Service",
+     "url": "https://www.nps.gov/people/eleanor-roosevelt.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "harvey-milk",
+   "name": "Harvey Milk",
+   "kind": "figure",
+   "office": "San Francisco supervisor and gay rights leader",
+   "life": "1930–1978",
+   "summary": "Milk was one of the first openly gay elected officials in the United States. He helped pass a city gay rights law and defeat the Briggs Initiative before he and Mayor George Moscone were assassinated in 1978.",
+   "good": [
+    {
+     "text": "Elected to the San Francisco Board of Supervisors in 1977, one of the first openly gay officials elected in the U.S.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "stonewall-uprising"
+     ]
+    },
+    {
+     "text": "Helped pass a city law banning discrimination based on sexual orientation, and campaigned against the 1978 Briggs Initiative to bar gay teachers.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Posthumously awarded the Presidential Medal of Freedom in 2009.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 3,
+     "title": "Harvey Milk (Hall of Fame inductee)",
+     "publisher": "California Museum",
+     "url": "https://californiamuseum.org/inductee/harvey-milk",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "j-edgar-hoover",
+   "name": "J. Edgar Hoover",
+   "kind": "figure",
+   "office": "First director of the FBI",
+   "life": "1895–1972",
+   "summary": "Hoover ran the Bureau of Investigation and the FBI for 48 years. He built a modern crime lab and fingerprint system, and used the bureau to spy on and disrupt civil rights leaders, activists and gay federal workers.",
+   "good": [
+    {
+     "text": "Built the FBI's national fingerprint file, crime laboratory and training academy.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Agents under him investigated the 1964 murders of three civil rights workers in Mississippi ('Mississippi Burning').",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "mississippi-burning-investigation"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Ran COINTELPRO (1956–71), secret operations to disrupt civil rights, anti-war and left-wing groups; the Church Committee called it abuse of power.",
+     "sources": [
+      "ch"
+     ],
+     "records": [
+      "cointelpro"
+     ]
+    },
+    {
+     "text": "Wiretapped Martin Luther King Jr. and sent him an anonymous letter urging him to kill himself.",
+     "sources": [
+      "s2",
+      "ch"
+     ],
+     "records": [
+      "cointelpro"
+     ]
+    },
+    {
+     "text": "As a young Justice Department official, organized the 1919–20 Palmer Raids.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "palmer-raids"
+     ]
+    },
+    {
+     "text": "Helped drive gay people out of federal jobs and kept secret files on public figures.",
+     "sources": [
+      "ch"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "J. Edgar Hoover, May 10, 1924 – May 2, 1972",
+     "publisher": "Federal Bureau of Investigation",
+     "url": "https://www.fbi.gov/history/directors/j-edgar-hoover",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "ch",
+     "tier": 1,
+     "title": "Church Committee, Book III: Supplementary Detailed Staff Reports on Intelligence Activities and the Rights of Americans (1976)",
+     "publisher": "U.S. Senate (via AARC Public Library)",
+     "url": "https://aarclibrary.org/publib/church/reports/book3/contents.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Federal Bureau of Investigation (FBI)",
+     "publisher": "Martin Luther King, Jr. Research and Education Institute, Stanford University",
+     "url": "https://kinginstitute.stanford.edu/federal-bureau-investigation-fbi",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "joseph-mccarthy",
+   "name": "Joseph McCarthy",
+   "kind": "figure",
+   "office": "U.S. senator from Wisconsin",
+   "life": "1908–1957",
+   "summary": "McCarthy built a career on unproven accusations that communists had infiltrated the government. The Senate censured him in 1954 after the Army–McCarthy hearings.",
+   "good": [],
+   "bad": [
+    {
+     "text": "Claimed in 1950 to have a list of communists in the State Department and never produced evidence for his charges.",
+     "sources": [
+      "s2"
+     ]
+    },
+    {
+     "text": "Used Senate hearings to accuse and ruin people's careers without proof, including during the 1954 Army–McCarthy hearings.",
+     "sources": [
+      "s2"
+     ]
+    },
+    {
+     "text": "Censured by the Senate in 1954 for conduct 'contrary to senatorial traditions'.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 1,
+     "title": "The Censure Case of Joseph McCarthy of Wisconsin (1954)",
+     "publisher": "U.S. Senate",
+     "url": "https://www.senate.gov/about/powers-procedures/censure/133Joseph_McCarthy.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "'Have You No Sense of Decency?'",
+     "publisher": "U.S. Senate",
+     "url": "https://www.senate.gov/about/powers-procedures/investigations/mccarthy-hearings/have-you-no-sense-of-decency.htm",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "henry-kissinger",
+   "name": "Henry Kissinger",
+   "kind": "figure",
+   "office": "National security adviser and secretary of state",
+   "life": "1923–2023",
+   "summary": "Kissinger shaped U.S. foreign policy under Nixon and Ford. He opened relations with China and negotiated the Paris Peace Accords, and backed the bombing of Cambodia, the Chile coup and Indonesia's invasion of East Timor.",
+   "good": [
+    {
+     "text": "Arranged the 1972 opening to China and pursued arms control with the Soviet Union.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "text": "Negotiated the 1973 Paris Peace Accords and shared the Nobel Peace Prize (Le Duc Tho declined his).",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "vietnam-war"
+     ]
+    },
+    {
+     "text": "Shuttle diplomacy after the 1973 Arab–Israeli war produced disengagement agreements.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Directed the secret bombing of Cambodia.",
+     "sources": [],
+     "records": [
+      "bombing-of-cambodia"
+     ]
+    },
+    {
+     "text": "Backed the 1973 coup in Chile and the Argentine junta's 'dirty war'.",
+     "sources": [],
+     "records": [
+      "chile-coup-1973",
+      "argentina-dirty-war",
+      "operation-condor"
+     ]
+    },
+    {
+     "text": "Supported Pakistan during its 1971 killings in Bangladesh and Indonesia's 1975 invasion of East Timor.",
+     "sources": [],
+     "records": [
+      "bangladesh-1971",
+      "east-timor-occupation"
+     ]
+    },
+    {
+     "text": "Approved wiretaps on his own staff and journalists.",
+     "sources": []
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Henry A. (Heinz Alfred) Kissinger (1923–2023)",
+     "publisher": "U.S. Department of State, Office of the Historian",
+     "url": "https://history.state.gov/departmenthistory/people/kissinger-henry-a",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  },
+  {
+   "id": "robert-mcnamara",
+   "name": "Robert McNamara",
+   "kind": "figure",
+   "office": "Secretary of Defense under Kennedy and Johnson",
+   "life": "1916–2009",
+   "summary": "McNamara ran the Pentagon from 1961 to 1968 and was a main architect of the Vietnam War, which he privately doubted. Decades later he wrote that U.S. policy had been 'wrong, terribly wrong'.",
+   "good": [
+    {
+     "text": "Advised restraint during the Cuban Missile Crisis.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "cuban-missile-crisis-intelligence"
+     ]
+    },
+    {
+     "text": "Ordered the study that became the Pentagon Papers.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "pentagon-papers"
+     ]
+    },
+    {
+     "text": "Led the World Bank (1968–81), shifting it toward fighting poverty.",
+     "sources": [
+      "s1"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "text": "Drove the escalation of the Vietnam War while privately doubting it could be won.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "vietnam-war",
+      "gulf-of-tonkin-incident"
+     ]
+    },
+    {
+     "text": "In World War II, helped plan the firebombing of Japanese cities; he later said they would have been tried as war criminals had they lost.",
+     "sources": [],
+     "records": [
+      "wwii-area-bombing"
+     ]
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Robert S. McNamara",
+     "publisher": "Office of the Secretary of Defense, Historical Office",
+     "url": "https://history.defense.gov/Multimedia/Biographies/Article-View/Article/571271/robert-s-mcnamara",
+     "archived_url": "",
+     "checked": "",
+     "link_status": "not yet opened"
+    }
+   ],
+   "status": "review",
+   "last_checked": "2026-12-21",
+   "review_notes": [
+    "Check each line against its sources; lines with no source need one before publishing."
+   ],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    }
+   ]
+  }
+ ]
+}
