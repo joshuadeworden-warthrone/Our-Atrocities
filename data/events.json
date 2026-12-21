@@ -14647,7 +14647,7 @@
   {
     "id": "jeffrey-epstein-case",
     "title": "Jeffrey Epstein: the trafficking network, the failures and the files",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Metropolitan Correctional Center, New York City (also Palm Beach, Florida, and the U.S. Virgin Islands)",
       "country": "United States",
@@ -15097,6 +15097,10 @@
       {
         "date": "2026-12-21",
         "change": "Rebuilt around the trafficking network: 23 new sources (court rulings, the House Oversight report, the released files), eight labelled claims, how the network worked, key reports and timeline. Updated for the December 17, 2026 veto override. Replaced the older 'theory' block. Corrected the U.S. relationship from 'perpetrated' to 'complicit'."
+      },
+      {
+        "date": "2026-12-21",
+        "change": "Published after Joshua approved it."
       }
     ],
     "declassified": [
@@ -15146,10 +15150,7 @@
       "The 2007 deal was kept from the victims. What should prosecutors owe victims when they make a deal?",
       "How can the public see government records without exposing the people who were harmed?"
     ],
-    "review_notes": [
-      "Awaiting Joshua's read-through before publishing, because the page concerns living people.",
-      "Active story: the second files law took effect December 17, 2026. Recheck lawsuits, new releases and the Inspector General's audit."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
       "text": "The crimes were committed by Epstein and his network, not by the government. The U.S. role was failure: federal prosecutors agreed not to charge him or his potential co-conspirators in southern Florida and did not tell the victims first [s1], and federal jail staff failed to watch him properly before he died awaiting trial [s2]."
@@ -15295,6 +15296,9 @@
         "event": "Congress overrides President Trump's veto, 415-5 in the House and 98-1 in the Senate. The new law lets survivors, state attorneys general and members of Congress sue for the files.",
         "source_id": "s15"
       }
+    ],
+    "additions": [
+      "Active story: the second files law took effect December 17, 2026. Recheck lawsuits, new releases and the Inspector General's audit."
     ]
   },
   {
@@ -17464,7 +17468,7 @@
       "ice-detention-deaths-2025",
       "no-kings-protests"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-21",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -17473,6 +17477,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (PBS timeline) and s2 (Fox 9). Fixed: the medical examiner, prosecutor departures and expert claims are not in the sources and were cut; self-defense positions attributed (Vance) and Pretti's gun described as the source does; added that no charges were filed for the two deaths."
+      },
+      {
+        "date": "2026-12-21",
+        "change": "Added the December 15, 2026 murder charges in Alex Pretti's death (MPR News) and the Homeland Security response; replaced the statement that no charges had been filed."
       }
     ],
     "id": "operation-metro-surge-2026",
@@ -17516,7 +17524,7 @@
     "sections": {
       "what_happened": "On December 1, 2025, the Department of Homeland Security began an immigration enforcement surge in the Twin Cities, home to the largest Somali community in the U.S. On January 7, 2026, an ICE officer shot and killed Renée Good, 37, a U.S. citizen and mother of three, in her car; bystanders filmed it. On January 24, a Border Patrol agent shot and killed Alex Pretti, 37, a U.S. citizen and VA intensive-care nurse, after he stepped between agents and a woman; bystander video shows him holding only a phone, agents appearing to disarm him of a holstered, licensed gun, and then several shots into his back. Border czar Tom Homan announced the end of the operation on February 12.",
       "who_was_affected": "Renée Good and Alex Pretti and their families; about 4,000 people arrested; Somali and Latino residents; protesters and journalists, some later charged.",
-      "what_the_records_show": "No charges have been filed in the deaths of Renée Good or Alex Pretti as of August 2026; Pretti's attorney says the federal government is blocking the state investigation. Two federal agents have been charged over other uses of force during the operation.",
+      "what_the_records_show": "On December 15, 2026, Hennepin County prosecutors charged a Border Patrol agent with two counts of second-degree murder in the death of Alex Pretti [s3]. A charge is not a conviction, and the case has not been tried. It was the first criminal charge against a federal agent over the killing of Renée Good or Pretti [s3]. Prosecutors had not charged a second officer who fired at Pretti, and said the federal government had refused to share that officer's statement [s3]. No one had been charged in Good's death; Minnesota's attorney general said work on that case continues [s3]. Two federal agents were charged earlier over other uses of force during the operation [s2].",
       "what_those_responsible_said": [
         {
           "date": "2026-01-07",
@@ -17529,6 +17537,12 @@
           "speaker": "Donald Trump, U.S. President, on Pretti",
           "quote": "You can't have guns. You can't walk in with guns.",
           "source_id": "s1"
+        },
+        {
+          "date": "2026-12-15",
+          "speaker": "U.S. Department of Homeland Security, on the murder charges",
+          "quote": "politically motivated retaliation",
+          "source_id": "s3"
         }
       ],
       "what_is_disputed": [
@@ -17567,11 +17581,21 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Border Patrol agent charged with murder in killing of Alex Pretti in Minneapolis",
+        "publisher": "MPR News",
+        "url": "https://www.mprnews.org/story/2026/12/15/border-patrol-agent-charged-with-murder-in-alex-pretti-killing-during-minnesota-ice-surge",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened; charge claims checked 2026-12-21"
       }
     ],
     "current": {
       "status": "recent",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-21",
       "updates": [
         {
           "date": "2026-02-12",
@@ -17582,11 +17606,16 @@
           "date": "2026-08-20",
           "text": "State criminal investigations into both killings still unresolved.",
           "source_id": "s2"
+        },
+        {
+          "date": "2026-12-15",
+          "text": "A Border Patrol agent was charged with second-degree murder in Alex Pretti's death. No one had been charged in Renée Good's death.",
+          "source_id": "s3"
         }
       ]
     },
     "review_notes": [
-      "Need Tier 1: medical examiner rulings and any charging decision.",
+      "Need Tier 1: medical examiner rulings and the December 15, 2026 criminal complaint. The agent is not named here because a charge is not a finding of responsibility.",
       "Cut until sourced: Hennepin County medical examiner's homicide ruling on Pretti, federal prosecutors leaving the U.S. Attorney's office, and use-of-force experts' views on the video (none are in s1 or s2)."
     ],
     "us_role": {
