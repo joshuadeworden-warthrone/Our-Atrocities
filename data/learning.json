@@ -936,6 +936,19 @@
         "explain": "Eleanor Roosevelt chaired the drafting committee."
       },
       "reflect": "The Declaration is not a treaty. How can a document without legal force still change things?"
+    },
+    "jeffrey-epstein-case": {
+      "question": {
+        "prompt": "What did the Justice Department's own review find about the 2007 deal?",
+        "options": [
+          "Prosecutors told every victim before signing",
+          "Victims were not told before it was signed",
+          "There was no written agreement"
+        ],
+        "answer": 1,
+        "explain": "The 2020 review found that victims were not informed or consulted before the agreement was signed, and that the U.S. attorney used 'poor judgment'."
+      },
+      "reflect": "What would it take for you to trust that an investigation into powerful people was complete?"
     }
   }
 }
