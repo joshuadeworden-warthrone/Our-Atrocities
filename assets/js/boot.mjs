@@ -1,6 +1,6 @@
 // Initialize the research interface before expensive graphics. The atlas's list and
 // library remain available when WebGL, textures, or the 3D library fail.
-const VERSION = '?v=20261219a';
+const VERSION = '?v=20261221d';
 const css = document.createElement('link');
 css.rel = 'stylesheet'; css.href = 'assets/css/institution.css' + VERSION;
 const olderCss = document.querySelector('link[href^="assets/css/institution.css"]');
@@ -18,4 +18,6 @@ try { window.THREE = await import('../vendor/three/three.module.min.js'); } catc
 await Promise.all([load('assets/vendor/globe.gl.min.js'), load('assets/vendor/topojson-client.min.js')]);
 if (window.THREE) await load('assets/js/icons.js');
 await load('assets/js/claim-evidence.js');
+await load('assets/js/share-cards.js');
+await load('assets/js/lesson-lab.js');
 await load('assets/js/app.js');

@@ -1191,6 +1191,97 @@
         "Open s3 (Forensic Architecture) and s4 (PBS on the criminal probe)."
       ],
       "verified_on": "2026-12-17"
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-21",
+      "changelog": [
+        {
+          "date": "2026-12-21",
+          "change": "Written from the appeals court opinion and her own testimony in the Congressional Record"
+        }
+      ],
+      "id": "courtney-wild",
+      "name": "Courtney Wild",
+      "event": "jeffrey-epstein-case",
+      "role": "Epstein survivor who took the government to court over its secret deal",
+      "life": "survivor and advocate",
+      "location": {
+        "name": "Palm Beach, Florida",
+        "lat": 26.7056,
+        "lng": -80.0364
+      },
+      "summary": "Courtney Wild was 14 when Jeffrey Epstein began abusing her. When federal prosecutors made a deal with him and did not tell his victims, she sued. She lost on appeal, but the case put the secrecy on the public record, and she has kept asking Congress to fix the law.",
+      "story": [
+        "Courtney Wild was 14 when Jeffrey Epstein first abused her in Florida. She has said it went on until she was 17.",
+        "In September 2007 federal prosecutors signed an agreement not to charge Epstein. In January 2008 the government wrote to Wild that the case was \"currently under investigation\" and that this could be \"a lengthy process\". The letter came months after the agreement was signed.",
+        "In July 2008 she sued under the Crime Victims' Rights Act, a law that gives victims a right to confer with prosecutors. In February 2019 a federal judge ruled that the government had violated her rights by making the deal without conferring with her.",
+        "In April 2021 the full federal appeals court in Atlanta ruled against her. The judges called the facts a \"tale of national disgrace\", but said the law did not let victims bring a case like hers when no charges had been filed.",
+        "In May 2026 her written testimony was entered into the Congressional Record. She asked Congress to write a clear definition of what prosecutors owe victims, with real penalties when they ignore it."
+      ],
+      "quotes": [
+        {
+          "date": "2026-05",
+          "speaker": "Courtney Wild, testimony in the Congressional Record",
+          "quote": "They made that deal behind closed doors.",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2007-09-24",
+          "text": "Prosecutors sign the agreement with Epstein.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2008-07",
+          "text": "Wild sues under the Crime Victims' Rights Act.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2019-02",
+          "text": "A federal judge rules that her rights were violated.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2021-04-15",
+          "text": "The full appeals court rules against her.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2026-05",
+          "text": "Her testimony enters the Congressional Record.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "In re Courtney Wild, No. 19-13843 (11th Cir. en banc, April 15, 2021)",
+          "publisher": "U.S. Court of Appeals for the Eleventh Circuit",
+          "url": "https://media.ca11.uscourts.gov/opinions/pub/files/201913843.enb.pdf",
+          "archived_url": "",
+          "checked": "2026-12-21",
+          "link_status": "opened and read; cited claims checked 2026-12-21"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Congressional Record, Extensions of Remarks, pages E489-E490 (May 26, 2026): written testimony of survivors",
+          "publisher": "U.S. Congress, via GovInfo",
+          "url": "https://www.govinfo.gov/link/crec/172/e/489",
+          "archived_url": "",
+          "checked": "2026-12-21",
+          "link_status": "opened and read; cited claims checked 2026-12-21"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [
+        "Awaiting Joshua's read-through before publishing."
+      ]
     }
   ]
 }
