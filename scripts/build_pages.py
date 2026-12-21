@@ -427,6 +427,34 @@ q.addEventListener('input',run);if(location.hash.length>1){q.value=decodeURIComp
 def ordinal(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
+def term_ranges(term):
+    out = []
+    for part in str(term).split(','):
+        ys = re.findall(r'\d{4}', part)
+        if ys:
+            out.append((int(ys[0]), int(ys[1]) if len(ys) > 1 else (2026 if part.strip().endswith('–') else int(ys[0]))))
+    return out
+
+GOOD_IDS = set()
+
+def in_office_events(l, by_id):
+    """Map records that began while this president was in office, where the U.S. acted, backed it, or it happened in the U.S."""
+    rngs = term_ranges(l.get('term', ''))
+    out = []
+    for e in by_id.values():
+        y = year(e)
+        if y is None or not any(a <= y <= b for a, b in rngs) or e.get('evidence_strength') in ('unproven', 'disproven'):
+            continue
+        us_here = 'United States' in str((e.get('location') or {}).get('country', ''))
+        bucket = (e.get('us_role') or {}).get('bucket')
+        if e['id'] in GOOD_IDS:
+            if us_here or any(r.get('party') == 'United States' for r in e.get('responsible', [])):
+                out.append((y, e, 'good'))
+        elif bucket in ('perpetrated', 'backed') or (us_here and bucket in (None, 'none')):
+            prim = e['type']['primary']
+            out.append((y, e, 'protest' if prim == 'protest-resistance' else 'justice' if prim == 'justice-accountability' else 'harm'))
+    return sorted(out, key=lambda t: (t[0], t[1]['title']))
+
 def leader_body(l, by_id, prev=None, nxt=None):
     """people/<id>.html for a president or political figure: the good, the bad and what is disputed, each line cited."""
     num = {s["id"]: i + 1 for i, s in enumerate(l.get("sources", []))}
@@ -467,6 +495,11 @@ def leader_body(l, by_id, prev=None, nxt=None):
            "</div>"]
     if d:
         out.append(f"<section class='hist-section' id='disputed'><div class='hist-section-head'><h2>Disputed or unresolved</h2><p class='muted'>Where the record is contested.</p></div>{ledger(d, '')}</section>")
+    if pres:
+        tl = in_office_events(l, by_id)
+        if tl:
+            out.append(f"<section class='hist-section' id='timeline'><div class='hist-section-head'><h2>On the map during their presidency</h2><p class='muted'>{len(tl)} records that began while they were in office, where the U.S. acted or backed it, or that happened in the U.S. Not every one was the president's decision.</p></div><ol class='leader-timeline'>"
+                       + "".join(f"<li class='{k}'><span class='lt-year'>{y}</span><a href='../events/{e_(e['id'])}.html?view=text'>{e_(e['title'])}</a><span class='lt-kind'>{ {'good': 'The Good', 'protest': 'Protest', 'justice': 'Accountability'}.get(k, 'Harm') }</span></li>" for y, e, k in tl) + "</ol></section>")
     rel = [r for r in l.get("records", []) if r in by_id]
     if rel:
         out.append("<section class='hist-section' id='records'><div class='hist-section-head'><h2>Related records on the map</h2></div><ul class='ledger-list'>"
@@ -522,6 +555,7 @@ def main():
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["name"], "description": desc, "about": {"@type": "Person", "name": p["name"]}, "image": og_image(base, p["id"])}
         (pdir / f"{p['id']}.html").write_text(clone(template, base, p["name"] + " — personal story", desc, f"people/{p['id']}.html", og_image(base, p["id"]),
                                                    {"person": p["id"]}, person_body(p, by_id), ld), encoding="utf-8")
+    GOOD_IDS.update(e["id"] for e in (g if isinstance(g, list) else g.get("events", []))) if good_path.exists() else None
     leaders_path = ROOT / "data" / "leaders.json"
     leaders = json.loads(leaders_path.read_text(encoding="utf-8")).get("leaders", []) if leaders_path.exists() else []
     for kind in ("president", "figure"):
