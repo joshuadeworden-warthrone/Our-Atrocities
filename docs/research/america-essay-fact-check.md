@@ -1,6 +1,6 @@
 # Fact-check: an essay on America
 
-Research note, December 21, 2026. Joshua shared the essay as background and agreed to a fact-check. Claims are paraphrased here; the essay itself is not reproduced. Nothing on the site was changed.
+Research note, December 21, 2026. Joshua shared the essay as background and agreed to a fact-check. Claims are paraphrased here; the essay itself is not reproduced. One site entry was corrected as a result (`operation-metro-surge-2026`).
 
 ## Result
 
@@ -45,7 +45,7 @@ The main themes hold up: U.S. health care costs the most among wealthy countries
 | The government would not follow the law or release the full Epstein files, and still protects pedophiles. | **Partly accurate** | The Republican-led House Oversight report found the release did not include every record the law required. The Justice Department released over 3 million pages, and the president said every permissible document was out. An intent to protect abusers is an inference, not a finding. | site entry `jeffrey-epstein-case` (sources s5, s12, s13, s15) |
 | Epstein's was the largest child trafficking ring in modern history. | **Unverifiable** | No official source found ranks trafficking cases this way. The Justice Department and FBI said over 1,000 victims; courts and the compensation fund give smaller counts. | site entry `jeffrey-epstein-case` (s3, s8, s17) |
 | Federal agents may break down your door and demand papers. | **Partly accurate** | A May 2025 ICE memo lets officers force entry with an administrative warrant, not signed by a judge, to arrest someone with a final removal order. Two federal district courts have ruled against such entries. It does not cover every home. Its status after February 2026 was not confirmed. | [PBS/AP](https://www.pbs.org/newshour/nation/immigration-officers-claim-sweeping-power-to-enter-homes-without-a-judges-warrant-memo-says); [Brennan Center](https://www.brennancenter.org/our-work/analysis-opinion/dhs-warrantless-home-entry-memos-fourth-amendment-problem) |
-| Agents kill Americans with zero consequences. | **Partly accurate** | Agents killed two U.S. citizens in Minneapolis in January 2026. On December 15, 2026 a county prosecutor charged Border Patrol agent Jesus Ochoa with second-degree murder over Alex Pretti's death; he has not been tried. No one is charged in Renée Good's death. | [MPR News, Dec 15, 2026](https://www.mprnews.org/story/2026/12/15/border-patrol-agent-charged-with-murder-in-alex-pretti-killing-during-minnesota-ice-surge); [Nacionale](https://www.nacionale.com/en/articles/has-anyone-been-charged-renee-good-death-ice-agent-minneapolis-pretti) |
+| Agents kill Americans with zero consequences. | **Partly accurate** | Agents killed two U.S. citizens in Minneapolis in January 2026. On December 15, 2026 a county prosecutor charged a Border Patrol agent with second-degree murder over Alex Pretti's death. The case has not been tried. No one is charged in Renée Good's death. | [MPR News, Dec 15, 2026](https://www.mprnews.org/story/2026/12/15/border-patrol-agent-charged-with-murder-in-alex-pretti-killing-during-minnesota-ice-surge); [Nacionale](https://www.nacionale.com/en/articles/has-anyone-been-charged-renee-good-death-ice-agent-minneapolis-pretti) |
 
 ## War
 
@@ -112,7 +112,7 @@ The site covers atrocities, cover-ups, repression and protest. Most of the cost-
 
 | Entry | What to do |
 |---|---|
-| `operation-metro-surge-2026` | **Out of date.** It says no charges were filed in either death as of August 2026. Add the December 15, 2026 murder charges in Alex Pretti's death, and state that they are not a conviction. |
+| `operation-metro-surge-2026` | **Updated December 21, 2026.** It had said no charges were filed in either death. It now covers the December 15 murder charges in Alex Pretti's death. |
 | `iraq-wmd-claims` | Add the 2008 Senate report directly: which claims were unsupported, and that the possession claims matched the intelligence of the time. |
 | `gaza-war-arms-and-funding` | Add SIPRI's 2021–25 figure: 42% of world arms exports. |
 | `convict-leasing` | Add a short link to prison labor today (ACLU, 2022), clearly separated from the historical practice. |
