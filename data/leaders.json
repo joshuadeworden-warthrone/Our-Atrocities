@@ -3915,76 +3915,66 @@
    "summary": "The general who commanded D-Day, Eisenhower ended the Korean War, built the interstate highways and sent troops to integrate Little Rock's schools. His CIA also overthrew elected governments in Iran and Guatemala.",
    "good": [
     {
-     "text": "Ended the Korean War with the 1953 armistice.",
+     "text": "Agreed to the 1953 armistice that ended three years of fighting in Korea.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "korean-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "agreed to an armistice that ended three years of fighting in Korea",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Sent the 101st Airborne to enforce school integration in Little Rock in 1957 and signed the 1957 Civil Rights Act.",
+     "text": "Sent 1,000 paratroopers of the 101st Airborne to enforce school integration in Little Rock in 1957, and won the first civil rights law since Reconstruction.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "brown-v-board-and-little-rock"
-     ]
-    },
-    {
-     "text": "Built the Interstate Highway System and warned of the 'military-industrial complex'.",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Signed Food for Peace (1954) and backed the polio vaccine rollout.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "food-for-peace",
-      "polio-vaccine-1955"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "he did send federal troops to Little Rock, Arkansas",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "brown-v-board-and-little-rock"
+     }
+    },
+    {
+     "text": "Launched the Interstate Highway System in 1956.",
+     "sources": [
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the Interstate Highway System in 1956",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Approved the CIA coups in Iran (1953) and Guatemala (1954).",
+     "text": "Frequently authorized CIA covert actions; the CIA helped topple the governments of Iran (1953) and Guatemala (1954).",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "operation-ajax-iran-1953",
       "operation-pbsuccess-guatemala-1954"
-     ]
-    },
-    {
-     "text": "MKUltra and other secret human experiments began under his administration.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "mkultra",
-      "us-human-radiation-experiments"
-     ]
-    },
-    {
-     "text": "Expanded nuclear testing that exposed 'downwinders' and Marshall Islanders.",
-     "sources": [
-      "s1"
-     ],
-     "records": [
-      "nevada-test-site-downwinders",
-      "marshall-islands-nuclear-testing"
-     ]
-    },
-    {
-     "text": "Signed the 1953 order that barred gay people from federal jobs (the Lavender Scare), and ran 'Operation Wetback' deportations.",
-     "sources": [
-      "s1"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "helped topple the governments of Iran in 1953 and Guatemala in 1954",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "operation-pbsuccess-guatemala-1954"
+     }
     }
    ],
    "disputed": [],
@@ -4008,19 +3998,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Dwight D. Eisenhower: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/eisenhower/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "john-f-kennedy",
@@ -4036,80 +4039,85 @@
    "summary": "Kennedy faced down the Soviets in the Cuban Missile Crisis, signed the first nuclear test ban treaty and proposed the Civil Rights Act. He also launched the Bay of Pigs invasion and deepened U.S. involvement in Vietnam.",
    "good": [
     {
-     "text": "Resolved the Cuban Missile Crisis without nuclear war.",
+     "text": "Ordered a naval quarantine of Cuba in October 1962 and reached a deal under which the Soviet missiles were removed.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "cuban-missile-crisis-intelligence"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the two sides reached a deal",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "cuban-missile-crisis-intelligence"
+     }
     },
     {
-     "text": "Signed the Limited Test Ban Treaty and created the Peace Corps.",
+     "text": "Secured the treaty with Britain and the Soviet Union limiting nuclear tests, and created the Peace Corps in 1961.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "limited-test-ban-treaty",
       "peace-corps"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "created the Peace Corps by executive order in 1961",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Proposed the Civil Rights Act in a June 1963 national address.",
+     "text": "Announced in a televised speech in June 1963 that he would send a civil rights bill to Congress.",
      "sources": [
-      "s1"
+      "s4"
      ],
      "records": [
       "civil-rights-act-1964"
-     ]
-    },
-    {
-     "text": "Set the goal of landing on the Moon.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "apollo-11"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "submitted a civil rights bill to Congress",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Approved the failed Bay of Pigs invasion and Operation Mongoose, including plots to kill Fidel Castro.",
+     "text": "Gave the green light to the failed Bay of Pigs invasion and launched Operation Mongoose to harass and destabilize Cuba's government.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "bay-of-pigs-and-operation-mongoose",
       "cia-assassination-plots"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "gave the green light",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "bay-of-pigs-and-operation-mongoose"
+     }
     },
     {
-     "text": "Raised U.S. advisers in Vietnam from about 900 to over 16,000 and approved the coup against Ngo Dinh Diem.",
+     "text": "Increased U.S. forces in Vietnam to 16,000 military advisers; South Vietnam's president Diem was killed in a November 1963 military coup.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "vietnam-war"
-     ]
-    },
-    {
-     "text": "Approved Operation Ranch Hand, the spraying of defoliants including Agent Orange.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "agent-orange"
-     ]
-    },
-    {
-     "text": "Allowed the FBI's wiretaps of Martin Luther King Jr. (authorized by Robert Kennedy in 1963).",
-     "sources": [
-      "s1"
-     ],
-     "records": [
-      "cointelpro"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "16,000 American military advisers were serving in Vietnam",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -4133,19 +4141,42 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "John F. Kennedy: Foreign Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/kennedy/foreign-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 2,
+     "title": "John F. Kennedy: Domestic Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/kennedy/domestic-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "lyndon-b-johnson",
@@ -4161,75 +4192,99 @@
    "summary": "Johnson passed the Civil Rights Act, the Voting Rights Act, Medicare and Medicaid, and the War on Poverty. He also escalated the Vietnam War on the basis of the misleading Gulf of Tonkin reports.",
    "good": [
     {
-     "text": "Signed the Civil Rights Act (1964), Voting Rights Act (1965) and Fair Housing Act (1968).",
-     "sources": [
-      "s1"
-     ],
+     "text": "Signed the Civil Rights Act (1964), the Voting Rights Act (1965) and the Fair Housing Act (1968).",
+     "sources": [],
      "records": [
       "civil-rights-act-1964",
       "voting-rights-act-1965",
       "fair-housing-act-1968"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "President Johnson signed it on July 2, 1964",
+      "date": "2026-12-21",
+      "record": "civil-rights-act-1964"
+     }
     },
     {
-     "text": "Created Medicare, Medicaid and Head Start.",
+     "text": "Engineered the passage of Medicare and Medicaid (1965).",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "medicare-and-medicaid",
       "head-start"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "engineered the passage of the Medicare and Medicaid programs",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "medicare-and-medicaid"
+     }
     },
     {
-     "text": "Signed the Freedom of Information Act (1966) and the 1965 immigration law that ended national-origin quotas.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Signed the Freedom of Information Act (1966), giving the public the right to request federal records.",
+     "sources": [],
      "records": [
       "freedom-of-information-act"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Signed by President Johnson on July 4, 1966",
+      "date": "2026-12-21",
+      "record": "freedom-of-information-act"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Used the disputed Gulf of Tonkin incident to win war powers and escalated Vietnam to over 500,000 U.S. troops.",
+     "text": "After the disputed Gulf of Tonkin reports, asked Congress for broad war powers; U.S. troops in Vietnam surpassed 500,000 within three years.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "gulf-of-tonkin-incident",
       "vietnam-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "President Johnson ordered airstrikes and asked Congress for broad war powers",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "gulf-of-tonkin-incident"
+     }
     },
     {
-     "text": "Expanded bombing of North Vietnam and Laos; the My Lai massacre took place under his command.",
+     "text": "Poured more money, firepower and troops into the Vietnam War; U.S. soldiers massacred civilians at My Lai in March 1968.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "my-lai-massacre",
       "agent-orange"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "poured more money, firepower, and personnel into the war effort",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "my-lai-massacre"
+     }
     },
     {
-     "text": "Backed Indonesia's army as it killed hundreds of thousands in 1965–66.",
-     "sources": [
-      "s1"
-     ],
-     "records": [
-      "indonesia-mass-killings-1965"
-     ]
-    },
-    {
-     "text": "Allowed COINTELPRO and CIA domestic spying (Operation CHAOS) to grow.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Under his government the NSA began keeping a watch list of U.S. citizens, including anti-war activists and civil rights leaders (MINARET, from 1967).",
+     "sources": [],
      "records": [
       "cointelpro",
       "operation-chaos-shamrock-minaret"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Under MINARET (1967 to 1973), the NSA kept a watch list of U.S. citizens",
+      "date": "2026-12-21",
+      "record": "operation-chaos-shamrock-minaret"
+     }
     }
    ],
    "disputed": [],
@@ -4253,19 +4308,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Lyndon B. Johnson: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/lbjohnson/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "richard-nixon",
@@ -4281,86 +4349,100 @@
    "summary": "Nixon opened relations with China, signed major environmental laws and ended the draft. He secretly bombed Cambodia, backed the 1973 Chile coup and resigned over the Watergate cover-up.",
    "good": [
     {
-     "text": "Signed the Clean Air Act amendments (1970), the Endangered Species Act and created the EPA.",
+     "text": "Signed the 1970 Clean Air Act amendments and the Endangered Species Act, and proposed the EPA.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "clean-air-act",
       "endangered-species-act"
-     ]
-    },
-    {
-     "text": "Opened relations with China and signed arms-control treaties with the Soviet Union (SALT I, ABM).",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Signed Title IX (1972), supported the 26th Amendment lowering the voting age to 18, and ended the draft.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "title-ix",
-      "twenty-sixth-amendment"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "signed amendments to the 1967 Clean Air Act",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "clean-air-act"
+     }
     },
     {
-     "text": "Ended the policy of terminating tribes and backed Native self-determination.",
+     "text": "Visited China in 1972 and signed the SALT and Anti-Ballistic Missile treaties with the Soviet Union.",
      "sources": [
-      "s1"
-     ]
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "a Strategic Arms Limitation Treaty and an Anti-Ballistic Missile treaty",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Secretly bombed Cambodia and expanded the war into Laos.",
+     "text": "Secretly ordered the bombing of supply lines in Cambodia.",
      "sources": [
-      "s1"
+      "s4"
      ],
      "records": [
       "bombing-of-cambodia",
       "vietnam-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "secretly ordered the bombing of Communist supply lines on the Ho Chi Minh Trail in Cambodia",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     },
     {
-     "text": "Backed the 1973 coup in Chile and supported Pakistan's army during its 1971 killings in Bangladesh.",
+     "text": "Authorized the CIA to stop Chile's elected president Salvador Allende from taking office 'by any means'; Allende died in the 1973 coup.",
      "sources": [
-      "s1"
+      "s4"
      ],
      "records": [
       "chile-coup-1973",
       "bangladesh-1971"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Nixon authorized the CIA to prevent him from taking office by any means",
+      "date": "2026-12-21",
+      "source": "s4",
+      "record": "chile-coup-1973"
+     }
     },
     {
-     "text": "Led the Watergate cover-up and resigned in 1974 to avoid impeachment.",
+     "text": "Led the Watergate cover-up and announced his resignation on August 8, 1974.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "watergate-cover-up"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "sought desperately to cover up their earlier misdeeds",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "watergate-cover-up"
+     }
     },
     {
-     "text": "Launched the 'war on drugs' and tried to block publication of the Pentagon Papers.",
+     "text": "Set up the 'Plumbers', who tried to discredit Pentagon Papers leaker Daniel Ellsberg.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "pentagon-papers",
       "new-york-times-v-united-states"
-     ]
-    },
-    {
-     "text": "Vetoed the Clean Water Act (Congress overrode him in 1972).",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "clean-water-act"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "discredit Daniel Ellsberg",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -4384,19 +4466,42 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Richard Nixon: Domestic Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/nixon/domestic-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 2,
+     "title": "Richard Nixon: Foreign Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/nixon/foreign-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "gerald-ford",
@@ -4412,60 +4517,61 @@
    "summary": "Ford took over after Nixon resigned, pardoned him, and apologized to Frank Olson's family. His administration gave the green light to Indonesia's invasion of East Timor.",
    "good": [
     {
-     "text": "Signed the Helsinki Accords on human rights (1975) and the Education for All Handicapped Children Act.",
+     "text": "Signed the 1975 Helsinki Accords with the Soviet Union and more than thirty other nations.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "signed the Helsinki Accords",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Formally rescinded Executive Order 9066 in 1976 and apologized to Frank Olson's family for the CIA drugging.",
-     "sources": [
-      "s1"
-     ],
-     "records": [
-      "japanese-american-incarceration",
-      "mkultra"
-     ]
-    },
-    {
-     "text": "Banned political assassination by U.S. agencies by executive order (1976).",
-     "sources": [
-      "s1"
-     ],
+     "text": "Issued a 1976 executive order banning political assassination by U.S. agencies.",
+     "sources": [],
      "records": [
       "cia-assassination-plots",
       "church-committee-and-fisa"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "In 1976 President Ford issued an executive order banning political assassination",
+      "date": "2026-12-21",
+      "record": "cia-assassination-plots"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Pardoned Richard Nixon for any crimes in office.",
+     "text": "Pardoned former President Nixon in September 1974.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "watergate-cover-up"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "decision... to pardon former President Nixon",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "watergate-cover-up"
+     }
     },
     {
-     "text": "Met Suharto the day before Indonesia invaded East Timor in 1975 and did not object; U.S. weapons were used.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Met Indonesia's President Suharto the day before Indonesia invaded East Timor in December 1975 and assured him the U.S. would not oppose it.",
+     "sources": [],
      "records": [
       "east-timor-occupation"
-     ]
-    },
-    {
-     "text": "His administration supported the military juntas of Operation Condor.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "operation-condor",
-      "argentina-dirty-war"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "the day after President Ford and Secretary of State Kissinger met President Suharto in Jakarta and assured him they would not oppose it",
+      "date": "2026-12-21",
+      "record": "east-timor-occupation"
+     }
     }
    ],
    "disputed": [],
@@ -4489,19 +4595,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Gerald Ford: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/ford/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "jimmy-carter",
@@ -4517,61 +4636,45 @@
    "summary": "Carter made human rights a stated aim of foreign policy and brokered the Camp David Accords. He also kept backing allied dictatorships such as Indonesia and the Shah of Iran.",
    "good": [
     {
-     "text": "Brokered the Camp David Accords between Egypt and Israel (1978).",
+     "text": "Mediated the 1978 Camp David peace agreement between Egypt and Israel.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Signed the Foreign Intelligence Surveillance Act and the Inspector General Act.",
-     "sources": [
-      "s1"
+      "s3"
      ],
-     "records": [
-      "church-committee-and-fisa",
-      "inspector-general-and-whistleblower-acts"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "where he mediated a historic peace agreement",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Pardoned Vietnam draft evaders and protected over 100 million acres in Alaska.",
+     "text": "After his presidency, his Carter Center work earned him the 2002 Nobel Peace Prize.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Won the 2002 Nobel Peace Prize; the Carter Center helped nearly wipe out Guinea worm disease.",
-     "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "earned Carter a Nobel Peace Prize in 2002",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Kept arming Indonesia during the East Timor occupation.",
+     "text": "Let the deposed Shah of Iran into the United States, which angered Iran's new government before the hostage crisis.",
      "sources": [
-      "s1"
-     ],
-     "records": [
-      "east-timor-occupation"
-     ]
-    },
-    {
-     "text": "Backed the Shah of Iran and, late in his term, resumed aid to El Salvador's military.",
-     "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "el-salvador-civil-war"
-     ]
-    },
-    {
-     "text": "Began secret aid to Afghan mujahideen in 1979.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "soviet-afghan-war"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "the United States offered sanctuary to the ailing Shah",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -4595,19 +4698,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Jimmy Carter: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/carter/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "ronald-reagan",
