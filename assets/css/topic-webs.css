@@ -123,7 +123,7 @@
  .is-later{display:none}
  .tw-foot{position:static;padding:12px 0;border-top:0;order:-1}
  .tw-panel.is-open{position:fixed;z-index:30;left:0;right:0;bottom:0;margin:0;max-height:68vh;border-radius:16px 16px 0 0;border-width:1px 0 0;box-shadow:0 -18px 50px #000c}
- .tw-stage{padding-bottom:20px}
+ .tw-stage{padding-bottom:20px}.tw-time{min-width:0;flex-wrap:nowrap}.tw-time input{min-width:0;flex:1 1 60px}.tw-time output{min-width:0}
 }
 @media(max-width:480px){.tw-cards{grid-template-columns:1fr}.tw-cards .tw-card{flex-direction:row}.tw-cards .tw-card svg{width:36%;flex:none;align-self:center}.tw-cards .tw-card-text{border-top:0;border-left:1px solid #222c39}.tw-bar .btn{padding:8px 11px}#tw-body{padding:18px}}
 @media(prefers-reduced-motion:reduce){.tw-stage *,.tw-card{animation:none!important;transition:none!important}}

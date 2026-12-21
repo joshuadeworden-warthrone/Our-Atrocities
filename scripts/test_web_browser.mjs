@@ -73,7 +73,7 @@ try{
   page=await browser.newPage();await page.goto(shared);await page.waitForSelector('#tw-body h2');await page.waitForFunction(h=>document.querySelector('#tw-body h2').textContent===h,heading);await page.close();
   for(const width of [1100,1000,768,390,320]){page=await browser.newPage({viewport:{width,height:844}});for(const id of ['americas-wars','follow-the-money']){await page.goto(base+'web.html#web='+id);await page.waitForSelector('.tw-point');await page.waitForTimeout(300);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${id} at ${width}px has no sideways scroll`);}await page.close();}
   // The small web on an event page.
-  page=await browser.newPage();await page.goto(base+'events/my-lai-massacre.html?view=text');await page.waitForSelector('.oa-mini-node',{state:'attached'});
+  page=await browser.newPage();await page.goto(base+'events/my-lai-massacre.html?view=text');await page.click('#ack');await page.waitForSelector('.oa-mini-node',{state:'attached'});
   assert.equal(await page.locator('.oa-mini-node').count(),near.near['my-lai-massacre'].p.length);assert.match(await page.locator('.oa-mini-guides a').first().getAttribute('href'),/web\.html#web=vietnam-war/);await page.close();
   console.log('Passed topic webs and event webs.');
   page=await open('',{width:1280,height:900},{reducedMotion:'reduce'});await page.click('[data-open="holocaust"]');assert.match(await page.textContent('#web-panel h2'),/Holocaust/);await page.close();

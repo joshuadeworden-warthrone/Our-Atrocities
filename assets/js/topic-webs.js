@@ -73,11 +73,11 @@
     return out;
   }
   function winding(w, W, H) { // the wars in time order, along a path that turns at each side
-    var list = w.strands[0].points, cols = W > 980 ? 5 : W > 760 ? 4 : 3, rows = Math.ceil(list.length / cols), out = { points: {}, path: [] };
+    var list = w.strands[0].points, cols = W > 980 ? 5 : W > 760 || W < 500 ? 4 : 3, rows = Math.ceil(list.length / cols), out = { points: {}, path: [] };
     list.forEach(function (p, i) {
       var r = Math.floor(i / cols), c = i % cols, k = r % 2 ? cols - 1 - c : c, inRow = Math.min(cols, list.length - r * cols);
       var x = W * (k + .5) / cols + (r % 2 ? -1 : 1) * W * .012, y = H * (r + .5) / rows - 20 + (c % 2 ? H * .032 : -H * .032) * (inRow > 1 ? 1 : 0);
-      y = Math.max(40, y); out.points[p.id] = [x, y]; out.path.push([x, y]);
+      if (H > 400) y = Math.max(40, y); out.points[p.id] = [x, y]; out.path.push([x, y]);
     });
     return out;
   }
