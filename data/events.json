@@ -14647,7 +14647,7 @@
   {
     "id": "jeffrey-epstein-case",
     "title": "Jeffrey Epstein: the trafficking network, the failures and the files",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Metropolitan Correctional Center, New York City (also Palm Beach, Florida, and the U.S. Virgin Islands)",
       "country": "United States",
@@ -15097,6 +15097,10 @@
       {
         "date": "2026-12-21",
         "change": "Rebuilt around the trafficking network: 23 new sources (court rulings, the House Oversight report, the released files), eight labelled claims, how the network worked, key reports and timeline. Updated for the December 17, 2026 veto override. Replaced the older 'theory' block. Corrected the U.S. relationship from 'perpetrated' to 'complicit'."
+      },
+      {
+        "date": "2026-12-21",
+        "change": "Published after Joshua approved it."
       }
     ],
     "declassified": [
@@ -15146,10 +15150,7 @@
       "The 2007 deal was kept from the victims. What should prosecutors owe victims when they make a deal?",
       "How can the public see government records without exposing the people who were harmed?"
     ],
-    "review_notes": [
-      "Awaiting Joshua's read-through before publishing, because the page concerns living people.",
-      "Active story: the second files law took effect December 17, 2026. Recheck lawsuits, new releases and the Inspector General's audit."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
       "text": "The crimes were committed by Epstein and his network, not by the government. The U.S. role was failure: federal prosecutors agreed not to charge him or his potential co-conspirators in southern Florida and did not tell the victims first [s1], and federal jail staff failed to watch him properly before he died awaiting trial [s2]."
@@ -15295,6 +15296,9 @@
         "event": "Congress overrides President Trump's veto, 415-5 in the House and 98-1 in the Senate. The new law lets survivors, state attorneys general and members of Congress sue for the files.",
         "source_id": "s15"
       }
+    ],
+    "additions": [
+      "Active story: the second files law took effect December 17, 2026. Recheck lawsuits, new releases and the Inspector General's audit."
     ]
   },
   {
