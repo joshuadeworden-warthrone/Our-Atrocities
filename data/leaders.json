@@ -87,9 +87,7 @@
      "sources": [
       "s3"
      ],
-     "records": [
-      "american-revolutionary-war"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "the violent seizure of extensive territory from Native American nations",
@@ -174,6 +172,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21",
@@ -1102,8 +1104,7 @@
       "s3"
      ],
      "records": [
-      "slavery-united-states",
-      "mexican-american-war"
+      "slavery-united-states"
      ],
      "check": {
       "status": "confirmed",
@@ -1152,6 +1153,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -1816,8 +1821,7 @@
       "s3"
      ],
      "records": [
-      "freedmens-bureau",
-      "reconstruction-amendments"
+      "freedmens-bureau"
      ],
      "check": {
       "status": "confirmed",
@@ -1832,8 +1836,7 @@
       "s3"
      ],
      "records": [
-      "freedmens-bureau",
-      "jim-crow-segregation"
+      "freedmens-bureau"
      ],
      "check": {
       "status": "confirmed",
@@ -1879,6 +1882,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 2 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -2024,9 +2031,7 @@
      "sources": [
       "s3"
      ],
-     "records": [
-      "pendleton-act"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "advocated a nonpartisan reformed civil service",
@@ -2041,9 +2046,7 @@
      "sources": [
       "s3"
      ],
-     "records": [
-      "jim-crow-segregation"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "to their barracks",
@@ -2076,6 +2079,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 2 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -2606,9 +2613,7 @@
      "sources": [
       "s3"
      ],
-     "records": [
-      "yellowstone-national-park"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "setting aside nearly 200 million acres for national forests",
@@ -2622,8 +2627,6 @@
      "text": "Praised the troops who carried out the 1906 Bud Dajo massacre in the Philippines as 'entitled to the heartiest admiration and praise'.",
      "sources": [],
      "records": [
-      "philippine-american-war",
-      "samar-campaign-1901",
       "bud-dajo-massacre"
      ],
      "check": {
@@ -2670,6 +2673,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 3 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -2859,9 +2866,7 @@
      "text": "His Justice Department carried out the 1919–20 Palmer Raids, mass arrests of suspected radicals.",
      "sources": [],
      "records": [
-      "palmer-raids",
-      "red-summer-1919",
-      "east-st-louis-massacre-1917"
+      "palmer-raids"
      ],
      "check": {
       "status": "confirmed",
@@ -2895,6 +2900,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 2 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -3115,9 +3124,7 @@
      "sources": [
       "s3"
      ],
-     "records": [
-      "russian-famine-1921"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "organized and administered several private relief efforts before, during, and after the war",
@@ -3213,6 +3220,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -3252,8 +3263,7 @@
       "s3"
      ],
      "records": [
-      "world-war-ii",
-      "liberation-of-nazi-camps"
+      "world-war-ii"
      ],
      "check": {
       "status": "confirmed",
@@ -3296,9 +3306,7 @@
      "sources": [
       "s3"
      ],
-     "records": [
-      "jim-crow-segregation"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "white men generally received better benefits than women, blacks, or Latinos",
@@ -3331,6 +3339,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 2 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -3365,8 +3377,7 @@
      "text": "Signed the Marshall Plan into law in 1948 to rebuild Western Europe.",
      "sources": [],
      "records": [
-      "marshall-plan",
-      "berlin-airlift"
+      "marshall-plan"
      ],
      "check": {
       "status": "confirmed",
@@ -3445,6 +3456,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21",
@@ -3635,8 +3650,7 @@
       "s3"
      ],
      "records": [
-      "bay-of-pigs-and-operation-mongoose",
-      "cia-assassination-plots"
+      "bay-of-pigs-and-operation-mongoose"
      ],
      "check": {
       "status": "confirmed",
@@ -3696,6 +3710,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -3734,8 +3752,7 @@
       "s3"
      ],
      "records": [
-      "medicare-and-medicaid",
-      "head-start"
+      "medicare-and-medicaid"
      ],
      "check": {
       "status": "confirmed",
@@ -3783,8 +3800,7 @@
       "s3"
      ],
      "records": [
-      "my-lai-massacre",
-      "agent-orange"
+      "my-lai-massacre"
      ],
      "check": {
       "status": "confirmed",
@@ -3798,7 +3814,6 @@
      "text": "Under his government the NSA began keeping a watch list of U.S. citizens, including anti-war activists and civil rights leaders (MINARET, from 1967).",
      "sources": [],
      "records": [
-      "cointelpro",
       "operation-chaos-shamrock-minaret"
      ],
      "check": {
@@ -3833,6 +3848,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 3 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -3887,8 +3906,7 @@
       "s4"
      ],
      "records": [
-      "bombing-of-cambodia",
-      "vietnam-war"
+      "bombing-of-cambodia"
      ],
      "check": {
       "status": "confirmed",
@@ -3903,8 +3921,7 @@
       "s4"
      ],
      "records": [
-      "chile-coup-1973",
-      "bangladesh-1971"
+      "chile-coup-1973"
      ],
      "check": {
       "status": "confirmed",
@@ -3936,8 +3953,7 @@
       "s3"
      ],
      "records": [
-      "pentagon-papers",
-      "new-york-times-v-united-states"
+      "pentagon-papers"
      ],
      "check": {
       "status": "confirmed",
@@ -3981,6 +3997,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 3 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -4014,8 +4034,7 @@
      "text": "Issued a 1976 executive order banning political assassination by U.S. agencies.",
      "sources": [],
      "records": [
-      "cia-assassination-plots",
-      "church-committee-and-fisa"
+      "cia-assassination-plots"
      ],
      "check": {
       "status": "confirmed",
@@ -4080,6 +4099,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -4128,9 +4151,7 @@
      "sources": [
       "s3"
      ],
-     "records": [
-      "el-salvador-civil-war"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "the United States offered sanctuary to the ailing Shah",
@@ -4163,6 +4184,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -4213,8 +4238,7 @@
       "s3"
      ],
      "records": [
-      "iran-contra-affair",
-      "cia-contras-crack"
+      "iran-contra-affair"
      ],
      "check": {
       "status": "confirmed",
@@ -4230,9 +4254,7 @@
       "s3"
      ],
      "records": [
-      "el-mozote-massacre",
-      "el-salvador-civil-war",
-      "guatemala-maya-genocide"
+      "el-salvador-civil-war"
      ],
      "check": {
       "status": "confirmed",
@@ -4258,9 +4280,7 @@
      "sources": [
       "s4"
      ],
-     "records": [
-      "anti-apartheid-protests"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "nearly 12,000",
@@ -4313,6 +4333,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 4 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21",
@@ -4348,8 +4372,7 @@
      "text": "Signed the Americans with Disabilities Act on July 26, 1990.",
      "sources": [],
      "records": [
-      "americans-with-disabilities-act",
-      "clean-air-act"
+      "americans-with-disabilities-act"
      ],
      "check": {
       "status": "confirmed",
@@ -4363,9 +4386,7 @@
      "sources": [
       "s3"
      ],
-     "records": [
-      "nunn-lugar-threat-reduction"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "helped the United States navigate the end of the Cold War",
@@ -4394,9 +4415,7 @@
       "s3"
      ],
      "records": [
-      "gulf-war",
-      "iraq-sanctions-1990s",
-      "nayirah-testimony"
+      "gulf-war"
      ],
      "check": {
       "status": "confirmed",
@@ -4443,6 +4462,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 4 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -4625,8 +4648,7 @@
      ],
      "records": [
       "cia-detention-interrogation",
-      "guantanamo-detention",
-      "abu-ghraib"
+      "guantanamo-detention"
      ],
      "check": {
       "status": "confirmed",
@@ -4641,9 +4663,7 @@
      "sources": [
       "s3"
      ],
-     "records": [
-      "nsa-mass-surveillance-2013"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "instituted the Terrorist Surveillance Program (TSP) to scour domestic communications",
@@ -4676,6 +4696,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 2 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -4849,8 +4873,7 @@
      "sources": [],
      "records": [
       "cecot-deportations-2025",
-      "ice-detention-deaths-2025",
-      "operation-metro-surge-2026"
+      "ice-detention-deaths-2025"
      ],
      "check": {
       "status": "confirmed",
@@ -4865,8 +4888,7 @@
      "records": [
       "us-boat-strikes-2025",
       "us-venezuela-raid-2026",
-      "iran-war-2026",
-      "minab-school-strike-2026"
+      "iran-war-2026"
      ],
      "check": {
       "status": "confirmed",
@@ -4879,8 +4901,7 @@
      "text": "Federalized National Guard troops and sent them into cities over the objections of governors; courts blocked several deployments.",
      "sources": [],
      "records": [
-      "national-guard-deployments-2025",
-      "no-kings-protests"
+      "national-guard-deployments-2025"
      ],
      "check": {
       "status": "confirmed",
@@ -4934,6 +4955,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 3 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -4968,9 +4993,7 @@
      "sources": [
       "s4"
      ],
-     "records": [
-      "russia-ukraine-war"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "no more than $35 for a month's supply",
@@ -4998,8 +5021,7 @@
      "text": "Sent Israel billions of dollars in military aid during the Gaza war; the U.S. total reached at least $21.7 billion in two years.",
      "sources": [],
      "records": [
-      "gaza-war-arms-and-funding",
-      "gaza-genocide-allegation"
+      "gaza-war-arms-and-funding"
      ],
      "check": {
       "status": "confirmed",
@@ -5055,6 +5077,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 2 map links that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -5333,9 +5359,7 @@
      "sources": [
       "s5"
      ],
-     "records": [
-      "cointelpro"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "authorities withheld some of what they knew",
@@ -5397,6 +5421,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "records": [
@@ -5449,8 +5477,7 @@
       "s1"
      ],
      "records": [
-      "american-civil-war",
-      "emancipation-proclamation"
+      "american-civil-war"
      ],
      "check": {
       "status": "confirmed",
@@ -5533,6 +5560,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -5581,9 +5612,7 @@
       "s1",
       "s2"
      ],
-     "records": [
-      "womens-suffrage-campaigns"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "Her hope was to establish the Tubman Home for Aged and Indigent Negroes",
@@ -5627,6 +5656,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -5751,9 +5784,7 @@
      "sources": [
       "s3"
      ],
-     "records": [
-      "jim-crow-segregation"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "sent Rosa Parks to investigate the case",
@@ -5809,6 +5840,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -5839,8 +5874,7 @@
       "s2"
      ],
      "records": [
-      "march-on-washington-and-selma",
-      "voting-rights-act-1965"
+      "march-on-washington-and-selma"
      ],
      "check": {
       "status": "confirmed",
@@ -5898,6 +5932,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -5915,9 +5953,7 @@
      "sources": [
       "s1"
      ],
-     "records": [
-      "voting-rights-act-1965"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "SNCC field secretary",
@@ -5975,6 +6011,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "records": [
@@ -6263,9 +6303,7 @@
      "sources": [
       "s1"
      ],
-     "records": [
-      "stonewall-uprising"
-     ],
+     "records": [],
      "check": {
       "status": "confirmed",
       "quote": "won election to the city Board of Supervisors in 1977",
@@ -6323,6 +6361,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"
@@ -6736,8 +6778,7 @@
       "s1"
      ],
      "records": [
-      "vietnam-war",
-      "gulf-of-tonkin-incident"
+      "vietnam-war"
      ],
      "check": {
       "status": "confirmed",
@@ -6771,6 +6812,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Removed 1 map link that the line's text does not mention."
     }
    ],
    "verified_on": "2026-12-21"

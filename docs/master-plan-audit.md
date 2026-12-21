@@ -40,7 +40,7 @@
 ## Problems found
 
 1. **Archived copies are not reaching the site.** The weekly job on December 21 saved about 150 copies on the branch `archive-sources-202612210734`, then failed at "Open pull request". The log says GitHub Actions is not permitted to create pull requests, which is a repository setting: *Settings > Actions > General > Workflow permissions.*
-2. **People pages link to records their text does not mention.** 50 pairings were left out of the Historical Web for this reason. For example, a line about insulin prices links to the Russia-Ukraine war, and one about air traffic controllers links to the anti-apartheid protests. The full list is `people_links_excluded` in `data/web-links.json`. The pages themselves still need correcting.
+2. **People pages linked to records their text did not mention (corrected December 21).** 50 pairings were left out of the Historical Web for this reason. For example, a line about insulin prices linked to the Russia-Ukraine war, and one about air traffic controllers linked to the anti-apartheid protests. On a second reading, 47 were removed from `data/leaders.json`. Three stay because the line names the record: Grant and Yellowstone, Truman and No Gun Ri, Johnson and My Lai. Those three remain under `people_links_excluded` in `data/web-links.json`, so they are on the People pages but not in the web.
 3. **Two thirds of sentences in published records lack their own citation.** Their sources are listed, but a reader cannot tell which one supports which sentence.
 4. **Location precision uses overlapping words** (`region`, `regional`, `approximate`, `representative`), which weakens the uncertainty layer.
 5. **Stray files are in the repository:** `ii_out.json` and a compiled Python file.
