@@ -691,3 +691,63 @@ body.story-open .legend, body.story-open .timeline { display: none; }
 .verdict-chip.label-contested { color: #f0c85a; background: #2a2210; }
 .verdict-chip.label-unproven { color: #c9ced8; background: #22252d; }
 .verdict-chip.label-disproven { color: #ff7b86; background: #2a1216; }
+
+/* ---------- Interactive lessons ---------- */
+/* The lesson takes the left column, so the timeline and map key step aside until it ends. */
+body.touring .timeline, body.touring .legend, body.touring #toggle-filters { display: none; }
+@media (min-width: 701px) { .tour { top: 196px; bottom: auto; max-height: calc(100vh - 250px); width: min(430px, calc(100vw - 28px)); } }
+/* Not quite opaque on purpose: some browsers stop drawing the globe above a solid scrolling panel. */
+.tour[data-phase] { padding-bottom: 0; opacity: .999; }
+.tour .tour-actions { position: sticky; bottom: 0; z-index: 2; margin: 0 -16px; padding: 10px 16px 12px; background: var(--panel); border-top: 1px solid var(--line); }
+.tour-map { font-size: 13px; color: var(--muted); }
+.tour-map[hidden] { display: none; }
+.tour-map .link { font-size: 13px; padding: 2px; }
+body.tour-finding #globe, body.tour-finding #globe canvas { cursor: crosshair !important; }
+.lab-find h4, .lab-mode legend { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.lab-find { margin: 10px 0; padding: 10px 12px; border: 1px dashed var(--accent); border-radius: 8px; }
+.lab-find p { margin: 0; }
+.lab-mode { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.lab-mode legend { padding: 0 6px; margin: 0; }
+.lab-mode label { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; font-size: 14px; cursor: pointer; }
+.lab-mode input { margin-top: 4px; flex: none; }
+.lab-mode b { display: block; }
+.quiz .opts button small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.lab-quote { margin: 0 0 10px; padding: 4px 12px; border-left: 2px solid var(--accent); font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.45; }
+.lab-quote cite { display: block; margin-top: 4px; font: normal 13px/1.4 system-ui, sans-serif; color: var(--muted); }
+.lab-order { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.lab-order li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px; background: #0d1220; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; }
+.lab-order li.right { border-color: #7bc47f; background: #13301a; }
+.lab-order li.wrong { border-color: #d7263d; background: #3a1218; }
+.lab-order li.dragging { border-color: var(--accent); box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+.lab-grip { cursor: grab; touch-action: none; user-select: none; color: var(--muted); font-size: 20px; line-height: 1; padding: 8px 4px; }
+.lab-item { flex: 1; min-width: 0; line-height: 1.3; }
+.lab-item small { display: block; color: var(--muted); }
+.lab-arrows { display: flex; gap: 4px; }
+.lab-arrows button { width: 34px; height: 34px; padding: 0; font-size: 11px; }
+.lab-arrows button[disabled] { opacity: .3; }
+.lab-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-more { border-top: 1px solid var(--line); padding: 8px 0; font-size: 14px; }
+.lab-more > summary { cursor: pointer; font-weight: 600; min-height: 26px; }
+.lab-more[open] > summary { margin-bottom: 8px; }
+.lab-more .reflect { margin: 0; }
+.lab-views { margin: 0 0 10px; }
+.lab-views summary { cursor: pointer; color: var(--accent); }
+.lab-views ul { margin: 6px 0 0; padding-left: 18px; }
+.lab-deeper { margin: 12px 0; }
+.lab-stats { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 6px 0 12px; font-size: 13px; color: var(--muted); }
+.lab-stats b { display: block; font-size: 22px; color: var(--accent); }
+.lab-recap { margin: 0; padding-left: 22px; }
+.lab-recap .link { text-align: left; padding: 3px 0; color: inherit; }
+.lab-recap small { color: var(--muted); }
+.lab-chapter { display: block; margin: 8px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+/* Numbered lesson markers */
+.lab-num { position: absolute; z-index: 3; left: 9px; top: -19px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px;
+  background: var(--accent); color: #10131b; font: 700 11px/16px system-ui, sans-serif; text-align: center; pointer-events: none; }
+.node-anchor.visited .lab-num { background: #7a5a20; color: #fff; }
+.tour-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.tour-head .link { flex: none; font-size: 13px; padding: 0; line-height: 1.5; }
+@media (max-width: 700px) {
+  .tour-finding .tour { max-height: 42vh; }
+  .touring[data-atlas-view="globe"] .oa-canvas-tools, .touring:not([data-atlas-view]) .oa-canvas-tools { display: none; }
+  .touring .oa-atlas-status { display: none; }
+}
