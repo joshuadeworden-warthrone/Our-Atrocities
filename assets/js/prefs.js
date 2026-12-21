@@ -34,6 +34,14 @@
 
   /* ---------- Spanish interface ---------- */
   var ES = {
+    // Sentence-level evidence (assets/js/claim-evidence.js).
+    'Sentence-level evidence': 'Pruebas frase por frase', 'Select a linked statement to read the passage in the source that supports it.': 'Selecciona una afirmación enlazada para leer el pasaje de la fuente que la respalda.',
+    'statements linked to their sources': 'afirmaciones enlazadas a sus fuentes', 'partly supported': 'respaldada en parte', 'Evidence for this statement': 'Pruebas de esta afirmación',
+    'Supported by the source': 'Respaldada por la fuente', 'Partly supported': 'Respaldada en parte', 'Not found in the source': 'No figura en la fuente',
+    'What it shows': 'Qué muestra', 'Reliability': 'Fiabilidad', 'Read it in the source': 'Leerlo en la fuente', 'Archived copy': 'Copia archivada',
+    'Copy link to this evidence': 'Copiar enlace a esta prueba', 'Link copied': 'Enlace copiado', 'How statements are checked': 'Cómo se comprueban las afirmaciones',
+    'Close evidence': 'Cerrar pruebas', '(opens in a new tab)': '(se abre en una pestaña nueva)',
+    'Shows the passage from the source that supports this statement.': 'Muestra el pasaje de la fuente que respalda esta afirmación.',
     'Our': 'Nuestras', 'Atrocities': 'Atrocidades',
     'Documented history, with the evidence attached.': 'Historia documentada, con las pruebas adjuntas.',
     'Ask Theia': 'Pregunta a Theia', 'sees the record': 've el registro',
@@ -113,6 +121,8 @@
     'Personal story': 'Historia personal', 'Responsible': 'Responsable', 'Responsible:': 'Responsable:', 'Copy this link': 'Copia este enlace', '(with sources)': '(con fuentes)'
   };
   var ES_PATTERNS = [
+    [/^Passage (\d+) of (\d+)$/, 'Pasaje $1 de $2'], [/^Source (\d+) in the list$/, 'Fuente $1 en la lista'], [/^Tier (\d) · Primary record$/, 'Nivel $1 · Registro primario'],
+    [/^Checked against the source on (.+)\. Passages are copied word for word\.$/, 'Comprobado con la fuente el $1. Los pasajes se copian palabra por palabra.'],
     [/^Showing (\d[\d,]*) of (\d[\d,]*) events$/, 'Mostrando $1 de $2 eventos'],
     [/^(\d[\d,]*) of (\d[\d,]*) events$/, '$1 de $2 eventos'],
     [/^(\d+) incidents? inside$/, '$1 incidentes dentro'],

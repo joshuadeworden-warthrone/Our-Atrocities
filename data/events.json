@@ -24428,6 +24428,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: figures checked against the Interior Department's Vol. II release; Biden remarks linked from govinfo; burial-site figure corrected (74 sites at 65 schools)"
+      },
+      {
+        "date": "2026-12-19",
+        "change": "Claim-level evidence added: every sentence now opens the passage that supports it (data/evidence/federal-indian-boarding-schools.json). The closing year 1969 is marked partly supported: the sources give 1969 as the end of the funding count and 1970 in the President's remarks."
       }
     ],
     "id": "federal-indian-boarding-schools",
@@ -24490,7 +24494,8 @@
         "url": "https://www.bia.gov/service/federal-indian-boarding-school-initiative",
         "archived_url": "",
         "checked": "2026-12-18",
-        "link_status": "opened; confirms initiative dates and Vol. I/II; figures are on s3 2026-12-18"
+        "link_status": "opened; confirms initiative dates and Vol. I/II; figures are on s3 2026-12-18",
+        "reliability": "Official page of the Interior Department office that ran the investigation. Reliable for what the initiative did and when; it summarizes the reports rather than reproducing them."
       },
       {
         "id": "s2",
@@ -24500,7 +24505,8 @@
         "url": "https://www.govinfo.gov/content/pkg/DCPD-202400946/html/DCPD-202400946.htm",
         "archived_url": "",
         "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "link_status": "opened and read; claims checked 2026-12-18",
+        "reliability": "Official transcript published by the Government Publishing Office, with the White House's own corrections in brackets. Reliable for what the President said; his figures are spoken round numbers, less exact than the department's."
       },
       {
         "id": "s3",
@@ -24510,7 +24516,8 @@
         "url": "https://www.doi.gov/pressreleases/secretary-haaland-announces-major-milestones-federal-indian-boarding-school",
         "archived_url": "",
         "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "link_status": "opened and read; claims checked 2026-12-18",
+        "reliability": "The Interior Department's release on its own Volume II report. Reliable for the report's findings; the counts are minimums the department confirmed, not complete totals."
       }
     ],
     "us_role": {
@@ -24521,7 +24528,8 @@
     "additions": [
       "Specific practices (cutting hair, banning languages and religions, harsh punishment, forced labor) were cut: not in the sources opened. Add them from Vol. I or Vol. II of the report."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "claim_evidence": true
   },
   {
     "status": "published",
