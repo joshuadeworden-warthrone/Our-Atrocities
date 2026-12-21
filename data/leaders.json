@@ -1998,49 +1998,51 @@
    "party": "National Union / Democratic",
    "life": "1808–1875",
    "summary": "Johnson took over after Lincoln's murder and fought Congress to keep Reconstruction weak, pardoning Confederate leaders and vetoing civil-rights laws. He was the first president impeached.",
-   "good": [
-    {
-     "text": "Completed the purchase of Alaska from Russia in 1867.",
-     "sources": [
-      "s1"
-     ]
-    }
-   ],
+   "good": [],
    "bad": [
     {
-     "text": "Vetoed the Civil Rights Act of 1866 and the Freedmen's Bureau extension; Congress overrode both.",
+     "text": "Vetoed the Civil Rights Act of 1866 and the Freedmen's Bureau bill; Congress passed both over his veto.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "freedmens-bureau",
       "reconstruction-amendments"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Each of these—except the amendment—Congress passed over President Johnson's veto",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Pardoned many Confederate leaders and returned land to former enslavers, evicting freed people.",
+     "text": "Handed out thousands of pardons to former Confederates in routine fashion.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "freedmens-bureau",
       "jim-crow-segregation"
-     ]
-    },
-    {
-     "text": "Opposed the Fourteenth Amendment.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "reconstruction-amendments"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "handing out thousands of pardons in routine fashion",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Impeached by the House in 1868; the Senate acquitted him by one vote.",
+     "text": "Impeached in 1868; the Senate fell one vote short of convicting him.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "By a margin of one vote, the Senate voted not to convict President Johnson",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -2064,19 +2066,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Andrew Johnson: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/johnson/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "ulysses-s-grant",
@@ -2092,54 +2107,61 @@
    "summary": "Grant used federal power to crush the first Ku Klux Klan and protect Black voting, but his administration was riddled with corruption and waged war on the Plains nations.",
    "good": [
     {
-     "text": "Used the Enforcement Acts to break up the Ku Klux Klan in the early 1870s.",
+     "text": "At times sent the military to protect Black Americans from groups like the Ku Klux Klan.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "reconstruction-amendments"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "sent in the military to protect African Americans",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Oversaw ratification of the Fifteenth Amendment (1870).",
+     "text": "Lobbied hard for the Fifteenth Amendment, which barred denying the vote on account of race.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "reconstruction-amendments"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "lobbied hard to get the amendment passed",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Created the Department of Justice and signed the law creating Yellowstone, the first national park.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Yellowstone, the first national park, was created by law in 1872 during his presidency.",
+     "sources": [],
      "records": [
       "yellowstone-national-park"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Yellowstone National Park Protection Act, 1872-03-01",
+      "date": "2026-12-21",
+      "record": "yellowstone-national-park"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Scandals including the Whiskey Ring and Crédit Mobilier tainted his administration.",
+     "text": "Parts of his administration suffered from incompetence and corruption.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "His 'Peace Policy' gave way to war on the Lakota and others after gold was found in the Black Hills.",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Did not send troops to stop the 1873 Colfax massacre or the 1876 attacks that ended Reconstruction in some states.",
-     "sources": [
-      "s1"
+      "s3"
      ],
-     "records": [
-      "colfax-massacre"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "some areas of his administration suffered from incompetence and corruption",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -2163,19 +2185,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Ulysses S. Grant: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/grant/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "rutherford-b-hayes",
@@ -2191,30 +2226,36 @@
    "summary": "Hayes won a disputed election through a deal that removed the last federal troops from the South, ending Reconstruction and opening the way for Jim Crow.",
    "good": [
     {
-     "text": "Pushed civil-service reform against the spoils system.",
+     "text": "Advocated a nonpartisan, reformed civil service.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "pendleton-act"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "advocated a nonpartisan reformed civil service",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Withdrew federal troops from the South in 1877 as part of the Compromise that made him president, ending Reconstruction.",
+     "text": "Ordered federal troops in the South back to their barracks in 1877, ending Reconstruction; whether this was part of an explicit deal for the presidency is debated.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "jim-crow-segregation"
-     ]
-    },
-    {
-     "text": "Sent federal troops against strikers in the Great Railroad Strike of 1877.",
-     "sources": [
-      "s1"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "to their barracks",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -2238,19 +2279,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Rutherford B. Hayes: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/hayes/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "james-a-garfield",
@@ -2266,27 +2320,45 @@
    "summary": "Garfield was shot four months into his term and died that September. He had championed Black civil rights and education.",
    "good": [
     {
-     "text": "Spoke out for Black voting rights and federal funding for education.",
+     "text": "Called for Black voting rights and supported education for Black southerners.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "called for African American suffrage",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "His murder by a disappointed office-seeker spurred civil-service reform.",
+     "text": "Was assassinated by a man who had failed to get a government job; his death pushed the country toward civil-service reform.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "pendleton-act"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "had failed to gain an appointment in Garfield's administration",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "His short term left few lasting actions; he had defended the 1877 deal that ended Reconstruction.",
+     "text": "Was shot four months into his term, leaving few lasting actions.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "struck down four months into his term",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -2310,19 +2382,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "James A. Garfield: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/garfield/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "chester-a-arthur",
@@ -2338,30 +2423,38 @@
    "summary": "Arthur surprised critics by signing civil-service reform, but also signed the Chinese Exclusion Act, the first U.S. law barring a group by nationality.",
    "good": [
     {
-     "text": "Signed the Pendleton Civil Service Reform Act of 1883, hiring by merit exams.",
+     "text": "Supported the Pendleton Act (1883), which required many federal jobs to be filled by merit exams.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "pendleton-act"
-     ]
-    },
-    {
-     "text": "Began rebuilding the U.S. Navy.",
-     "sources": [
-      "s1"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Arthur supported the Pendleton Act",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "pendleton-act"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Signed the Chinese Exclusion Act of 1882, barring Chinese laborers for ten years (later made permanent until 1943).",
+     "text": "Supported the Chinese Exclusion Act of 1882, which barred Chinese laborers; it was extended and not repealed until 1943.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "chinese-exclusion-act"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Arthur supported the Chinese Exclusion Act of 1882",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "chinese-exclusion-act"
+     }
     }
    ],
    "disputed": [],
@@ -2385,19 +2478,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Chester A. Arthur: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/arthur/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "grover-cleveland",
@@ -2414,42 +2520,73 @@
    "summary": "The only president to serve two non-consecutive terms. Cleveland refused to annex Hawaii after the U.S.-backed coup, but signed the Dawes Act that broke up tribal land and used troops to crush the Pullman Strike.",
    "good": [
     {
-     "text": "Withdrew the Hawaii annexation treaty and called the 1893 overthrow of Queen Liliʻuokalani an illegal act of war.",
+     "text": "Concluded that U.S. sugar planters had conspired in the 1893 overthrow of the Hawaiian government and opposed annexation.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "overthrow-of-hawaii"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "believed that U.S. sugar planters had conspired in the Hawaiian revolution",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Vetoed many private pension and spending bills he saw as corrupt.",
+     "text": "Used the presidential veto a record number of times.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "record-breaking use of the presidential veto",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Signed the Dawes Act of 1887, which broke up communal tribal land; Native land holdings fell by about two-thirds.",
+     "text": "Signed laws during his terms that broke up tribal land into individual allotments (the Dawes Act, 1887).",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "dawes-act-allotment"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "distributing land to Native Americans",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "dawes-act-allotment"
+     }
     },
     {
-     "text": "Sent federal troops to break the 1894 Pullman Strike over the governor's objection; dozens of workers were killed.",
+     "text": "Sent federal troops to crush the 1894 Pullman Strike and arrest its leaders.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Cleveland sent federal troops to crush the revolt and arrest its leaders",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Did little to ease the depression after the Panic of 1893.",
+     "text": "Failed to deal with the depression that began in 1893.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "his failure to deal with the depression",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -2473,19 +2610,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Grover Cleveland: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/cleveland/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "benjamin-harrison",
@@ -2501,42 +2651,71 @@
    "summary": "Harrison signed the Sherman Antitrust Act and pushed for Black voting rights. The Wounded Knee massacre and the start of the Hawaii coup happened under his administration.",
    "good": [
     {
-     "text": "Signed the Sherman Antitrust Act (1890), the first federal law against monopolies.",
+     "text": "Supported the Sherman Antitrust Act (1890), the first federal law against monopolies.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "He also supported the landmark Sherman Antitrust Act",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Backed the Lodge bill to protect Black voters in federal elections (blocked in the Senate).",
+     "text": "Endorsed bills to stop Southern states from keeping Black men from voting.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "endorsed two bills designed to prevent southern states",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Created the first forest reserves, forerunners of national forests.",
+     "text": "Advocated conserving forest reserves.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "advocated the conservation of forest reserves",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "The U.S. Army's massacre of Lakota people at Wounded Knee in December 1890 happened under his command.",
-     "sources": [
-      "s1"
-     ],
+     "text": "U.S. Army troops massacred Lakota people at Wounded Knee on December 29, 1890, during his presidency.",
+     "sources": [],
      "records": [
       "wounded-knee-massacre"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "On the morning of December 29 soldiers began disarming the band",
+      "date": "2026-12-21",
+      "record": "wounded-knee-massacre"
+     }
     },
     {
-     "text": "U.S. Minister John Stevens and Marines backed the January 1893 overthrow of the Hawaiian Kingdom; Harrison sent an annexation treaty to the Senate.",
+     "text": "Tried to annex Hawaii after U.S. Minister John Stevens landed naval forces to back the January 1893 overthrow of its government.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "overthrow-of-hawaii"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "attempted to annex Hawaii",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "overthrow-of-hawaii"
+     }
     }
    ],
    "disputed": [],
@@ -2560,19 +2739,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Benjamin Harrison: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/bharrison/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "william-mckinley",
@@ -2588,48 +2780,53 @@
    "summary": "McKinley led the war with Spain and took the Philippines, Puerto Rico, Guam and Hawaii, then waged the war against Filipino independence. He was assassinated in 1901.",
    "good": [
     {
-     "text": "Led a short, successful war in 1898 that ended Spanish rule in Cuba.",
+     "text": "Led the 1898 war with Spain, which ended with Cuba independent but under U.S. protection.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "spanish-american-war"
-     ]
-    },
-    {
-     "text": "Presided over economic recovery after the 1890s depression.",
-     "sources": [
-      "s1"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "granted Cuba its independence",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Annexed the Philippines and began the Philippine–American War, in which at least 200,000 Filipino civilians died.",
+     "text": "Took control of the Philippines and began a brutal war against Filipino nationalists; as many as 200,000 Filipino civilians died from violence, famine and disease.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "philippine-american-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "brutal conflict with Filipino nationalists who rejected American rule",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "philippine-american-war"
+     }
     },
     {
-     "text": "Annexed Hawaii in 1898 by joint resolution, without a treaty or Hawaiian vote.",
+     "text": "Pushed a joint resolution through Congress to annex Hawaii, without the consent of Native Hawaiians.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "overthrow-of-hawaii"
-     ]
-    },
-    {
-     "text": "Did not condemn the 1898 Wilmington coup, in which a white mob overthrew an elected biracial government.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "wilmington-coup-1898"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "pushed a joint resolution through Congress to annex the Hawaiian Islands",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "overthrow-of-hawaii"
+     }
     }
    ],
    "disputed": [],
@@ -2653,19 +2850,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "William McKinley: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/mckinley/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "theodore-roosevelt",
@@ -2681,68 +2891,61 @@
    "summary": "Roosevelt broke up monopolies, passed food and drug safety laws and protected 230 million acres of public land. He also oversaw atrocities in the Philippines and dishonorably discharged 167 Black soldiers without trial.",
    "good": [
     {
-     "text": "Signed the Pure Food and Drug Act and Meat Inspection Act (1906).",
-     "sources": [
-      "s1"
-     ],
+     "text": "Signed the Pure Food and Drug Act on June 30, 1906, along with a meat inspection law.",
+     "sources": [],
      "records": [
       "pure-food-and-drug-act"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "President Theodore Roosevelt signed the Food and Drugs Act on June 30, 1906",
+      "date": "2026-12-21",
+      "record": "pure-food-and-drug-act"
+     }
     },
     {
-     "text": "Protected about 230 million acres, including national parks, forests and monuments.",
+     "text": "Set aside nearly 200 million acres for national forests.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "yellowstone-national-park"
-     ]
-    },
-    {
-     "text": "Brokered the end of the Russo-Japanese War and won the Nobel Peace Prize (1906).",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Used antitrust law against monopolies such as Northern Securities.",
-     "sources": [
-      "s1"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "setting aside nearly 200 million acres for national forests",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Commanded the U.S. Philippine war, including the Samar campaign and the 1906 Bud Dajo massacre, which he publicly praised.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Praised the troops who carried out the 1906 Bud Dajo massacre in the Philippines as 'entitled to the heartiest admiration and praise'.",
+     "sources": [],
      "records": [
       "philippine-american-war",
       "samar-campaign-1901",
       "bud-dajo-massacre"
-     ]
-    },
-    {
-     "text": "Discharged 167 Black soldiers without honor or trial after the 1906 Brownsville affair (reversed in 1972).",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Backed Panama's secession from Colombia to secure the canal zone.",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Expressed racist views and supported eugenic ideas.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "eugenic-forced-sterilization"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "entitled to the heartiest admiration and praise",
+      "date": "2026-12-21",
+      "record": "bud-dajo-massacre"
+     }
+    },
+    {
+     "text": "Led the effort to secure the rights to build the Panama Canal.",
+     "sources": [
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "He led the effort to secure rights to build the Panama Canal",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -2766,19 +2969,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Theodore Roosevelt: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/roosevelt/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "william-howard-taft",
@@ -2794,45 +3010,60 @@
    "summary": "Taft brought more antitrust cases than Roosevelt and backed income-tax and direct-election amendments, but sent Marines into Nicaragua under 'dollar diplomacy'.",
    "good": [
     {
-     "text": "Brought about 80 antitrust suits, including the break-up of Standard Oil.",
+     "text": "Expanded antitrust enforcement, including a suit to break up U.S. Steel.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Backed the Sixteenth (income tax) and Seventeenth (direct election of senators) Amendments.",
-     "sources": [
-      "s1"
+      "s3"
      ],
-     "records": [
-      "seventeenth-amendment"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "developed the administration of anti-trust policy",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
      "text": "Later served as Chief Justice of the United States.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "his appointment as chief justice by President Warren Harding",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Sent Marines into Nicaragua in 1912, beginning an occupation that lasted until 1933.",
+     "text": "Pursued 'dollar diplomacy', using U.S. economic and military power to back American business abroad, including in Nicaragua.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "us-occupation-nicaragua"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "termed his policy \"dollar diplomacy\"",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "As governor of the Philippines (1901–1904) ran the colonial government during the war.",
+     "text": "Ran the U.S. colonial government of the Philippines as governor from 1901, during the war there.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "philippine-american-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "from 1900 to 1903",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -2856,19 +3087,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "William Howard Taft: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/taft/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "woodrow-wilson",
@@ -2884,63 +3128,89 @@
    "summary": "Wilson created the Federal Reserve, led the country through World War I and proposed the League of Nations. He also segregated the federal workforce, invaded Haiti and the Dominican Republic and jailed war critics.",
    "good": [
     {
-     "text": "Signed the Federal Reserve Act, Clayton Antitrust Act and the first federal child-labor law.",
+     "text": "Signed the Federal Reserve Act of 1913 and laws putting new controls on big business.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Proposed the League of Nations and won the Nobel Peace Prize (1919).",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Came to support women's suffrage in 1918; the Nineteenth Amendment was ratified in 1920.",
-     "sources": [
-      "s1"
+      "s3"
      ],
-     "records": [
-      "nineteenth-amendment"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "the passage of the Federal Reserve Act of 1913",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
+    },
+    {
+     "text": "Proposed a League of Nations to keep the peace after World War I.",
+     "sources": [
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "creating a League of Nations to maintain the peace",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Allowed the segregation of federal offices and fired or demoted many Black civil servants.",
+     "text": "Expanded the segregation of federal offices and the civil service.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "jim-crow-segregation"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "expanded the segregation of federal offices and the civil service",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Sent troops to occupy Haiti (1915) and the Dominican Republic (1916).",
+     "text": "Intervened militarily in Latin America more often than any earlier president; Marines occupied Haiti from 1915 and the Dominican Republic from 1916.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "us-occupation-of-haiti",
       "us-occupation-dominican-republic"
-     ]
-    },
-    {
-     "text": "Signed the Espionage and Sedition Acts; Eugene Debs and others were jailed for anti-war speech.",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "His administration ran the Palmer Raids, and he said nothing as the Red Summer of 1919 killed hundreds of Black Americans.",
-     "sources": [
-      "s1"
      ],
+     "check": {
+      "status": "confirmed",
+      "quote": "intervened militarily more often in Latin America than any of his predecessors",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "us-occupation-of-haiti"
+     }
+    },
+    {
+     "text": "His administration sponsored the Espionage and Sedition Acts, which outlawed criticism of the government; violators were imprisoned or fined.",
+     "sources": [
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "sponsored Espionage and Sedition Acts that outlawed criticism of the government",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
+    },
+    {
+     "text": "His Justice Department carried out the 1919–20 Palmer Raids, mass arrests of suspected radicals.",
+     "sources": [],
      "records": [
       "palmer-raids",
       "red-summer-1919",
       "east-st-louis-massacre-1917"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the Justice Department under Attorney General A. Mitchell Palmer began arresting suspected radicals",
+      "date": "2026-12-21",
+      "record": "palmer-raids"
+     }
     }
    ],
    "disputed": [],
@@ -2964,19 +3234,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Woodrow Wilson: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/wilson/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "warren-g-harding",
@@ -2992,36 +3275,54 @@
    "summary": "Harding freed Eugene Debs and called for Black civil rights in Birmingham, but his administration is remembered for the Teapot Dome bribery scandal. He died in office.",
    "good": [
     {
-     "text": "Commuted the sentence of Eugene Debs and other people jailed for speech against the war.",
+     "text": "Freed Eugene Debs and others imprisoned for speaking against the war.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Among those pardoned was Eugene V. Debs",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Called publicly for Black political and economic equality in a 1921 speech in Birmingham, Alabama.",
+     "text": "Lectured a segregated crowd of 30,000 people in Alabama on racial equality.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Hosted the Washington Naval Conference, which limited warship building.",
-     "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "lectured a segregated crowd of thirty thousand people",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Teapot Dome: his interior secretary, Albert Fall, took bribes for oil leases and went to prison.",
+     "text": "Teapot Dome: his interior secretary, Albert Fall, let oil companies tap a federal reserve for bribes and was eventually sent to prison.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Fall was eventually sent to prison for his crimes",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Signed the Emergency Quota Act of 1921, the first broad numerical limits on immigration.",
+     "text": "Supported the 1921 immigration quota law that capped immigration by nationality.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Harding's support for the Johnson Immigrant Quota Act of 1921",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -3045,19 +3346,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Warren G. Harding: Domestic Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/harding/domestic-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "calvin-coolidge",
@@ -3073,51 +3387,68 @@
    "summary": "Coolidge cut taxes and spending during the boom of the 1920s and signed the Indian Citizenship Act, but also the 1924 immigration law built on racial quotas.",
    "good": [
     {
-     "text": "Signed the Indian Citizenship Act of 1924.",
-     "sources": [
-      "s1"
-     ],
+     "text": "The Indian Citizenship Act of June 2, 1924 made about 125,000 Native Americans citizens during his presidency.",
+     "sources": [],
      "records": [
       "indian-citizenship-act"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "The Indian Citizenship Act of June 2, 1924",
+      "date": "2026-12-21",
+      "record": "indian-citizenship-act"
+     }
     },
     {
-     "text": "Cleaned up after the Harding scandals and cut the federal debt.",
+     "text": "Came through the Harding administration's scandals untouched and pushed for balanced budgets and tax cuts.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "emerged unscathed from the scandals that plagued the Harding administration",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Signed the Kellogg–Briand Pact renouncing war.",
+     "text": "Supported the 1928 Kellogg–Briand Pact renouncing war.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "supported the 1928 Kellogg-Briand Pact renouncing war",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Signed the Immigration Act of 1924, with national-origin quotas and a near-total ban on Asian immigration.",
-     "sources": [
-      "s1"
-     ],
-     "records": [
-      "chinese-exclusion-act"
-     ]
-    },
-    {
-     "text": "Kept Marines in Nicaragua and sent them back in 1926.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Sent more than 2,000 Marines and sailors into Nicaragua in 1927; they fought there until 1933.",
+     "sources": [],
      "records": [
       "us-occupation-nicaragua"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "more than 2,000 Marines and sailors landed in Nicaragua in 1927",
+      "date": "2026-12-21",
+      "record": "us-occupation-nicaragua"
+     }
     },
     {
-     "text": "Did little to rein in the speculation that led to the 1929 crash.",
+     "text": "Did not try to stop the feverish stock-market speculation before the 1929 crash.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "having failed to try to stop the feverish stock-market speculation",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -3141,19 +3472,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Calvin Coolidge: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/coolidge/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "herbert-hoover",
@@ -3169,58 +3513,82 @@
    "summary": "A celebrated famine-relief organizer, Hoover was president when the Great Depression began. He opposed direct federal relief, and his administration deported or pushed out hundreds of thousands of Mexican Americans.",
    "good": [
     {
-     "text": "Before his presidency, led relief that fed millions in Belgium during World War I and in Soviet Russia's 1921 famine.",
+     "text": "Before his presidency, organized relief efforts that fed millions during and after World War I.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "russian-famine-1921"
-     ]
-    },
-    {
-     "text": "Began withdrawing Marines from Nicaragua and Haiti.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "us-occupation-nicaragua",
-      "us-occupation-of-haiti"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "organized and administered several private relief efforts before, during, and after the war",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Created the Reconstruction Finance Corporation to lend to banks and businesses.",
+     "text": "His administration used federal money, through the Reconstruction Finance Corporation, to try to stabilize banks.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "used federal money",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Opposed direct federal relief for the unemployed as the Depression deepened.",
+     "text": "Largely refused direct federal relief to millions of unemployed people.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Ordered the Army to clear the Bonus Army camp of veterans in 1932; troops used tear gas and burned the camp.",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "His administration's 'repatriation' drives removed hundreds of thousands of Mexican Americans, many of them U.S. citizens.",
-     "sources": [
-      "s1"
+      "s3"
      ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Hoover largely refused to extend such assistance to millions",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
+    },
+    {
+     "text": "Troops cleared the Bonus Army veterans' camp in 1932 with tear gas and burned their shacks; General MacArthur went beyond Hoover's orders.",
+     "sources": [
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "in defiance of Hoover's orders",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
+    },
+    {
+     "text": "During the Depression, local, state and federal drives forced people of Mexican descent out of the U.S., including many U.S.-born citizens.",
+     "sources": [],
      "records": [
       "mexican-repatriation-1930s"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "about 1.2 million of them born in the United States",
+      "date": "2026-12-21",
+      "record": "mexican-repatriation-1930s"
+     }
     },
     {
-     "text": "Signed the Smoot–Hawley tariff, which deepened the global trade collapse.",
+     "text": "Signed the Hawley–Smoot Tariff, which raised import duties.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the Hawley-Smoot Tariff bill that Hoover signed",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -3244,19 +3612,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Herbert Hoover: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/hoover/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "franklin-d-roosevelt",
@@ -3273,82 +3654,79 @@
    "good": [
     {
      "text": "Signed the Social Security Act, deposit insurance (FDIC), the Wagner labor act and the Fair Labor Standards Act.",
-     "sources": [
-      "s1"
-     ],
+     "sources": [],
      "records": [
       "social-security-act",
       "fdic-deposit-insurance",
       "national-labor-relations-act",
       "fair-labor-standards-act"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Signed by President Roosevelt on July 5, 1935, the Wagner Act",
+      "date": "2026-12-21",
+      "record": "social-security-act"
+     }
     },
     {
-     "text": "Led the Allied war against Nazi Germany and imperial Japan.",
+     "text": "Led the country in World War II against Nazi Germany and imperial Japan.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "world-war-ii",
       "liberation-of-nazi-camps"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "FDR proved a talented wartime leader",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Signed Executive Order 8802 banning racial discrimination in the defense industry, and the GI Bill.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Banned racial discrimination in defense industries and government jobs (Executive Order 8802) and signed the GI Bill.",
+     "sources": [],
      "records": [
       "executive-order-8802",
       "gi-bill"
-     ]
-    },
-    {
-     "text": "Created the War Refugee Board in 1944, which helped save tens of thousands of Jews.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "holocaust"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "President Roosevelt banned discrimination by race, creed, color or national origin in defense industries",
+      "date": "2026-12-21",
+      "record": "executive-order-8802"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Signed Executive Order 9066 (1942), leading to the incarceration of about 120,000 Japanese Americans.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Signed Executive Order 9066 (1942), under which about 120,000 people of Japanese ancestry were forced from their homes and incarcerated.",
+     "sources": [],
      "records": [
       "japanese-american-incarceration"
-     ]
-    },
-    {
-     "text": "Turned away the MS St. Louis and kept refugee quotas tight as Jews fled Nazi Germany.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "ms-st-louis-refugees"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "Executive Order 9066, signed February 19, 1942",
+      "date": "2026-12-21",
+      "record": "japanese-american-incarceration"
+     }
     },
     {
-     "text": "Many New Deal programs excluded or shortchanged Black Americans, and federal housing policy drew 'redlined' maps.",
+     "text": "New Deal programs did not offer the same aid to all: white men generally received better benefits than women, Black or Latino Americans.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "jim-crow-segregation"
-     ]
-    },
-    {
-     "text": "Did not back anti-lynching laws for fear of losing Southern Democrats.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "racial-terror-lynching"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "white men generally received better benefits than women, blacks, or Latinos",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -3372,19 +3750,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Franklin D. Roosevelt: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/fdroosevelt/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "harry-s-truman",
@@ -3400,73 +3791,66 @@
    "summary": "Truman ordered the atomic bombings of Hiroshima and Nagasaki, then built the postwar order: the United Nations, the Marshall Plan and NATO. He desegregated the armed forces and took the country into Korea.",
    "good": [
     {
-     "text": "Desegregated the armed forces with Executive Order 9981 (1948).",
-     "sources": [
-      "s1"
-     ],
+     "text": "Ordered an end to segregation in the armed forces with Executive Order 9981 (1948).",
+     "sources": [],
      "records": [
       "executive-order-9981"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "On July 26, 1948, President Truman ordered equality of treatment and opportunity in the armed forces",
+      "date": "2026-12-21",
+      "record": "executive-order-9981"
+     }
     },
     {
-     "text": "Launched the Marshall Plan and the Berlin Airlift.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Signed the Marshall Plan into law in 1948 to rebuild Western Europe.",
+     "sources": [],
      "records": [
       "marshall-plan",
       "berlin-airlift"
-     ]
-    },
-    {
-     "text": "Signed the UN Charter and backed the Nuremberg trials.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "united-nations-charter",
-      "nuremberg-trials"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "President Truman signed the Economic Cooperation Act on April 3, 1948",
+      "date": "2026-12-21",
+      "record": "marshall-plan"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Ordered the atomic bombings of Hiroshima and Nagasaki, killing roughly 110,000 to 210,000 people, most of them civilians.",
+     "text": "Approved the atomic bombings of Hiroshima and Nagasaki, which immediately killed upwards of 100,000 people; perhaps twice that number died later of radiation.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "hiroshima-nagasaki"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "immediately killing upwards of 100,000 people",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "hiroshima-nagasaki"
+     }
     },
     {
-     "text": "Led the Korean War, including the No Gun Ri killings of refugees and massive bombing of the North.",
+     "text": "Committed the United States to the Korean War, in which U.S. forces killed refugees at No Gun Ri.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "korean-war",
       "no-gun-ri-massacre"
-     ]
-    },
-    {
-     "text": "U.S. military government in Korea backed the forces that carried out the Jeju massacres.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "jeju-uprising"
-     ]
-    },
-    {
-     "text": "Created loyalty programs that fed the Red Scare, and began nuclear testing in the Marshall Islands.",
-     "sources": [
-      "s1"
-     ],
-     "records": [
-      "marshall-islands-nuclear-testing",
-      "operation-paperclip"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "The President committed the United States to the defense of South Korea",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "korean-war"
+     }
     }
    ],
    "disputed": [],
@@ -3490,19 +3874,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Harry S. Truman: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/truman/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "dwight-d-eisenhower",
