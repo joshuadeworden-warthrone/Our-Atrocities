@@ -93,3 +93,11 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 U.S. state shapes: U.S. Census Bureau cartographic boundaries (public domain), via us-atlas.
+
+## qrcode-generator 2.0.4
+MIT License. Copyright (c) 2009 Kazuhiko Arase. https://github.com/kazuhikoarase/qrcode-generator
+
+Same permission notice and disclaimer as globe.gl above.
+
+## Source Serif 4 and Inter (assets/fonts, used on share cards)
+SIL Open Font License 1.1. Full texts: assets/fonts/LICENSE-SourceSerif4.txt and assets/fonts/LICENSE-Inter.txt

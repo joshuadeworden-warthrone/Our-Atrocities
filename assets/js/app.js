@@ -231,11 +231,11 @@
   }
   // A Theia search (#ask=<question>) shows exactly Theia's answer on the globe, across every tab and era.
   // Theia ranks the entries; app.js only asks it for the ids. Other filters can still narrow the set.
-  var askCache = { q: '', ids: null };
+  var askCache = { q: '', ids: null, corrected: '' };
   function askIds() {
     if (!state.ask) return null;
     if (askCache.q === state.ask) return askCache.ids;
-    askCache.q = state.ask; askCache.ids = null;
+    askCache = { q: state.ask, ids: null, corrected: '' };
     var q = state.ask;
     if (window.Theia && window.Theia.mapIds) window.Theia.mapIds(q).then(function (ids) {
       if (askCache.q !== q) return;
@@ -1010,6 +1010,27 @@
     globe.pointOfView(pov || { lat: cur.lat, lng: cur.lng, altitude: 2.2 }, 1400);
   }
 
+  // Turn the globe so a set of events is in view; if they are spread too wide, face the best match.
+  var frameTimer = null;
+  function frameEvents(list, first) {
+    if (!globe || !list.length || !$('story').hidden) return;
+    var rad = Math.PI / 180;
+    var vec = function (la, ln) { return [Math.cos(la * rad) * Math.cos(ln * rad), Math.cos(la * rad) * Math.sin(ln * rad), Math.sin(la * rad)]; };
+    var angle = function (a, b) { return Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) / rad; };
+    var pts = list.map(function (e) { return vec(plat(e), plng(e)); });
+    var mid = [0, 1, 2].map(function (i) { return pts.reduce(function (t, p) { return t + p[i]; }, 0); });
+    var len = Math.hypot(mid[0], mid[1], mid[2]) || 1; mid = mid.map(function (x) { return x / len; });
+    var spread = Math.max.apply(null, pts.map(function (p) { return angle(mid, p); }));
+    if (spread > 70) { mid = vec(plat(first), plng(first)); spread = 70; }
+    var altitude = 0.7 + spread * 0.023;
+    if (window.innerWidth <= 700) altitude = Math.min(3, altitude * 1.35);
+    flight++;
+    globe.controls().autoRotate = false;
+    var still = window.OAPrefs && window.OAPrefs.reducedMotion && window.OAPrefs.reducedMotion();
+    // Aim a little south so markers clear the timeline panel.
+    globe.pointOfView({ lat: Math.max(-80, Math.asin(mid[2]) / rad - altitude * 8), lng: Math.atan2(mid[1], mid[0]) / rad, altitude: altitude }, still ? 0 : 900);
+  }
+
   function openStory(id, opts) {
     if(window.OAAtlas)window.OAAtlas.closeCluster(false);
     var e = events.find(function (x) { return x.id === id; });
@@ -1137,66 +1158,38 @@
     (x.sources || []).slice().sort(function (a, b) { return (a.tier || 9) - (b.tier || 9); }).forEach(function (s) { if (s.publisher && !seen[s.publisher]) { seen[s.publisher] = 1; out.push(s.publisher); } });
     return out.slice(0, 3);
   }
+  // "5,600,000 to 6,000,000" reads better on a card as "5.6 to 6 million".
+  function killedShort(e) {
+    var k = e.scale.killed, round = function (n) { return n == null || (n >= 1e6 && n % 1e5 === 0); }, m = function (n) { return String(n / 1e6); };
+    if (!round(k.low) || !round(k.high)) return killedText(e);
+    return (k.high == null ? 'At least ' + m(k.low) : k.low == null ? 'Up to ' + m(k.high) : k.low === k.high ? m(k.low) : m(k.low) + ' to ' + m(k.high)) + ' million';
+  }
+  // The facts on a share card. share-cards.js draws them. The words come from the entry itself, never from a generic blurb.
   function eventCardData(e) {
-    return { eyebrow: ((typeInfo[e.type.primary] || {}).label || '') + (isTheory(e) ? ' · ' + evidenceLabel[e.evidence_strength] : ''), title: e.title, date: e.date.display + ' · ' + (e.location.name || ''),
-      text: teaser(e), color: markerColor(e), glyph: glyph(e), sources: sourceNames(e), url: siteBase() + 'events/' + e.id + '.html', id: e.id };
+    var theory = isTheory(e), k = e.scale && e.scale.killed, sec = e.sections || {}, m = (media[e.id] || [])[0], facts = [];
+    var verdict = theory ? evidenceLabel[e.evidence_strength].replace(/ theory$/i, '') + ' claim' : '';
+    if (k && k.low !== 0 && (k.low || k.high)) facts.push(['Killed', killedShort(e), '#ff8d85']);
+    if (!theory) facts.push(['Evidence', evidenceLabel[e.evidence_strength] || 'Not assessed']);
+    var primary = (e.sources || []).filter(function (s) { return s.tier === 1; }).length;
+    var total = (e.sources || []).length;
+    facts.push(['Sources', !primary ? String(total) : primary < total ? total + ' (' + primary + ' primary)' : total === 1 ? '1 primary record' : total + ', all primary']);
+    if (e.status !== 'published' && facts.length < 3) facts.push(['Status', 'Under review']);
+    return { id: e.id, url: siteBase() + 'events/' + e.id + '.html', title: e.title, when: e.date.display,
+      kicker: (theory ? 'Checked against the record' : (typeInfo[e.type.primary] || {}).label || '') + (e.status === 'published' ? '' : ' · Draft'),
+      verdict: verdict, verdictColor: e.evidence_strength === 'disproven' ? '#ff8d85' : '#e6c384',
+      meta: [e.date.display, e.location.name].filter(Boolean).join(' · '), color: theory ? '#b8bcc8' : (typeInfo[e.type.primary] || {}).color || '#e0a458',
+      text: theory && e.theory && e.theory.claim ? 'The claim: ' + e.theory.claim.replace(/([^.!?])$/, '$1.') + (e.evidence_strength === 'disproven' ? ' The available record contradicts it.' : ' The available record does not establish it.') : sec.what_happened || teaser(e),
+      facts: facts, sources: sourceNames(e), credit: m && m.credit, place: { lat: e.location.lat, lng: e.location.lng } };
   }
   function personCardData(p, ev) {
-    return { eyebrow: 'Personal story' + (ev ? ' · ' + ev.title : ''), title: p.name, date: [p.role, p.life].filter(Boolean).join(' · '),
-      text: p.summary || (p.story || [])[0] || '', color: ev ? markerColor(ev) : '#e0a458', glyph: '●', sources: sourceNames(p), url: siteBase() + 'people/' + p.id + '.html', id: p.id };
+    var at = p.location && typeof p.location.lat === 'number' ? p.location : ev && ev.location, facts = [];
+    if (ev) facts.push(['Part of', ev.title.split(': ')[0]]);
+    facts.push(['Sources', String((p.sources || []).length)]);
+    return { id: p.id, url: siteBase() + 'people/' + p.id + '.html', title: p.name, when: '', kicker: 'Personal story' + (p.status === 'published' ? '' : ' · Draft'),
+      meta: [p.role, p.life].filter(Boolean).join(' · '), color: ev ? (typeInfo[ev.type.primary] || {}).color || '#e0a458' : '#e0a458', text: p.summary || (p.story || [])[0] || '',
+      facts: facts, sources: sourceNames(p), credit: p.portrait && [String(p.portrait.credit || '').replace(/\s*\(cropped source image\)/i, ''), p.portrait.license].filter(Boolean).join(', '), place: at ? { lat: at.lat, lng: at.lng } : null };
   }
-  function wrap(ctx, text, maxW, maxLines) {
-    var words = String(text).split(/\s+/), lines = [], line = '';
-    words.forEach(function (w) { var t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
-    if (line) lines.push(line);
-    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
-    return lines;
-  }
-  function drawCard(d) {
-    var c = document.createElement('canvas'); c.width = 1200; c.height = 630;
-    var g = c.getContext('2d');
-    var bg = g.createLinearGradient(0, 0, 1200, 630); bg.addColorStop(0, '#0b1120'); bg.addColorStop(1, '#05070d'); g.fillStyle = bg; g.fillRect(0, 0, 1200, 630);
-    var halo = g.createRadialGradient(1030, 150, 10, 1030, 150, 260); halo.addColorStop(0, hexA(d.color, 0.45)); halo.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = halo; g.fillRect(700, 0, 500, 450);
-    g.fillStyle = d.color; g.fillRect(0, 0, 14, 630);
-    g.font = '120px serif'; g.textAlign = 'center'; g.fillStyle = d.color; g.fillText(d.glyph, 1030, 195); g.textAlign = 'left';
-    g.font = '600 22px system-ui, sans-serif'; g.fillStyle = d.color; g.fillText(String(d.eyebrow).toUpperCase().slice(0, 70), 70, 90);
-    g.font = '58px Georgia, serif'; g.fillStyle = '#ffffff';
-    var tl = wrap(g, d.title, 860, 3), y = 165; tl.forEach(function (l) { g.fillText(l, 70, y); y += 66; });
-    g.font = '24px system-ui, sans-serif'; g.fillStyle = '#9aa3b5'; g.fillText(wrap(g, d.date, 1060, 1)[0] || '', 70, y + 6); y += 56;
-    g.font = '27px system-ui, sans-serif'; g.fillStyle = '#d5dae4';
-    wrap(g, d.text, 1060, Math.max(2, Math.min(4, Math.floor((540 - y) / 38)))).forEach(function (l) { g.fillText(l, 70, y); y += 38; });
-    g.fillStyle = '#1d2538'; g.fillRect(70, 540, 1060, 1);
-    g.font = '20px system-ui, sans-serif'; g.fillStyle = '#9aa3b5';
-    g.fillText(wrap(g, d.sources.length ? 'Sources: ' + d.sources.join(' · ') : 'Every claim links to its source', 800, 1)[0] || '', 70, 578);
-    g.textAlign = 'right'; g.font = '600 22px system-ui, sans-serif'; g.fillStyle = '#e0a458'; g.fillText('OUR ATROCITIES', 1130, 578);
-    g.font = '18px system-ui, sans-serif'; g.fillStyle = '#6f7890'; g.fillText(d.url.replace(/^https?:\/\//, '').slice(0, 95), 1130, 606);
-    return c;
-  }
-  function openShareCard(d) {
-    var m = $('share-modal');
-    if (!m) {
-      m = document.createElement('div'); m.id = 'share-modal'; m.className = 'about'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
-      document.body.appendChild(m);
-      m.addEventListener('click', function (ev) { if (ev.target === m || ev.target.closest('[data-close]')) m.hidden = true; });
-    }
-    var c = drawCard(d), url = c.toDataURL('image/png');
-    m.innerHTML = '<div class="about-card share-card"><h2>Share this story</h2><img src="' + url + '" alt="Share card for ' + esc(d.title) + '">' +
-      '<p class="notes">The card links back to the full story and its sources.</p><div class="about-actions">' +
-      '<a class="primary btnlike" download="our-atrocities-' + esc(d.id) + '.png" href="' + url + '">Download image</a>' +
-      '<button type="button" id="share-copy">Copy link</button>' + (navigator.share ? '<button type="button" id="share-native">Share…</button>' : '') +
-      '<button type="button" class="link" data-close="1">Close</button></div></div>';
-    m.hidden = false;
-    $('share-copy').addEventListener('click', function () { var b = this; if (navigator.clipboard) navigator.clipboard.writeText(d.url).then(function () { b.textContent = 'Link copied'; }); else prompt('Copy this link', d.url); });
-    var sn = $('share-native');
-    if (sn) sn.addEventListener('click', function () {
-      c.toBlob(function (blob) {
-        var file = new File([blob], 'our-atrocities-' + d.id + '.png', { type: 'image/png' });
-        var data = { title: d.title, text: d.title + ' (with sources)', url: d.url };
-        if (navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
-        navigator.share(data).catch(function () {});
-      });
-    });
-  }
+  function openShareCard(d) { if (window.OACards) window.OACards.open(d); }
 
   /* ---------- On this day ---------- */
   function onThisDay(now) {
@@ -1237,7 +1230,7 @@
       if (ev.target.closest('[data-share-day]')) {
         // One post a day: a share card for today's top story, labelled with the date.
         var x = items[0], d = eventCardData(x.e);
-        d.eyebrow = (items.exact ? 'On this day, ' + label : 'This week in history') + ' · ' + x.year;
+        d.kicker = (items.exact ? 'On this day, ' + label : 'This week in history') + ' · ' + x.year;
         openShareCard(d); return;
       }
       var g = ev.target.closest('[data-go]'); if (g) { if (window.innerWidth <= 700){panel.hidden=true;b.setAttribute('aria-expanded','false');}openStory(g.getAttribute('data-go')); }
@@ -1658,12 +1651,32 @@
     if (el) { ev.preventDefault(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1500); }
   });
   window.OurAtrocities = {
-    card: function (id) {
+    // A share card as a JPEG data URL, for scripts/build_og.js.
+    card: function (id, format, picture) {
       var e = events.find(function (x) { return x.id === id; }), p = people.find(function (x) { return x.id === id; });
       var d = e ? eventCardData(e) : p ? personCardData(p, events.find(function (x) { return x.id === personEvents(p)[0]; })) : null;
-      return d ? drawCard(d).toDataURL('image/jpeg', 0.82) : null;
+      return d ? window.OACards.draw(d, format || 'link', picture).then(function (c) { return c.toDataURL('image/jpeg', 0.84); }) : Promise.resolve(null);
     },
     region: function (e) { return regionOf(e); },
+    // Theia's search bar: show only these records on the globe and turn it to face them. "commit" is the Enter key.
+    // The address is replaced, not pushed, so typing leaves no trail of history steps.
+    search: function (found, commit) {
+      if (tour.active) endTour();
+      var keep = { section: state.section, color: state.color }, p = new URLSearchParams(found.hash);
+      if (keep.section) p.set('section', keep.section);
+      if (keep.color === 'party') p.set('color', 'party');
+      history.replaceState(null, '', location.pathname + location.search + '#' + p.toString());
+      askCache = { q: found.q, ids: {}, corrected: found.corrected };
+      found.ids.forEach(function (id) { askCache.ids[id] = 1; });
+      if (window.OAAtlas) window.OAAtlas.closeCluster(false);
+      if (window.OAIcons) window.OAIcons.setActive(null);
+      state = readHash(); $('story').hidden = true; showTopics(false);
+      refreshFilterOptions(); syncControls(); renderLegend(); refreshColors(); update();
+      clearTimeout(frameTimer);
+      if (commit && shown.length === 1) { openStory(shown[0].id); return; }
+      var first = shown.find(function (e) { return e.id === found.ids[0]; }) || shown[0];
+      frameTimer = setTimeout(function () { frameEvents(shown, first); }, commit ? 0 : 450);
+    },
     // Theia calls this when its search box is emptied: drop the question and every filter, keep the section.
     clearFilters: function () {
       if (!state.ask && !activeFilterCount()) return;
@@ -1990,26 +2003,28 @@
   document.addEventListener('click',function(ev){var ref=ev.target.closest('[data-source-ref]');if(!ref)return;var target=document.getElementById(ref.dataset.sourceRef);if(target){ev.preventDefault();target.scrollIntoView({block:'center'});target.focus({preventScroll:true});}});
 
   /* ---------- Update loop ---------- */
-  // "Theia: <question> · N on the globe · Clear" while a Theia search is filtering the map.
+  // "<question> · N on the globe · Library · Clear" while a Theia search is filtering the map.
   function renderAskChip() {
-    var chip = $('ask-chip');
+    var chip = $('ask-chip'), input = $('theia-q');
     if (!chip) {
       chip = document.createElement('div'); chip.id = 'ask-chip'; chip.className = 'ask-chip'; chip.setAttribute('role', 'status');
       document.body.appendChild(chip);
       chip.addEventListener('click', function (ev) {
-        if (ev.target.closest('[data-ask-clear]')) {
-          var keep = state.section; state = defaultState(); state.section = keep; state.covert = keep === 'covert';
-          refreshFilterOptions(); syncControls(); renderLegend(); refreshColors(); $('story').hidden = true; update();
-        } else if (ev.target.closest('[data-ask-edit]') && window.Theia) window.Theia.ask(state.ask || state.q);
+        if (ev.target.closest('[data-ask-clear]')) { if (input) input.value = ''; window.OurAtrocities.clearFilters(); }
+        else if (ev.target.closest('[data-ask-edit]') && window.Theia) window.Theia.edit();
       });
     }
-    var query=state.ask||state.q;
+    var query = state.ask || state.q;
+    // The search bar always shows what the globe is filtered by, except while the reader is typing in it.
+    if (input && document.activeElement !== input) input.value = query;
     chip.hidden = !query;
     if (!query) return;
     var ready = state.ask ? !!askIds() : !!filterSearchIds();
-    chip.innerHTML = '<span class="theia-eye" aria-hidden="true"></span><button type="button" class="ask-q" data-ask-edit title="Open this answer in Theia">' + esc(query) + '</button>' +
-      '<span class="ask-n">' + (ready ? shown.length + ' on the globe' : 'Looking\u2026') + '</span>' +
-      '<button type="button" class="ask-clear" data-ask-clear aria-label="Clear the Theia search from the globe">Clear</button>';
+    var label = state.ask && askCache.corrected || query;
+    chip.innerHTML = '<span class="theia-eye" aria-hidden="true"></span><button type="button" class="ask-q" data-ask-edit title="Change this search">' + esc(label) + '</button>' +
+      '<span class="ask-n">' + (!ready ? 'Looking\u2026' : shown.length ? shown.length + ' on the globe' : 'Nothing on the globe') + '</span>' +
+      '<a class="ask-lib" href="library.html?q=' + encodeURIComponent(label) + '">Library</a>' +
+      '<button type="button" class="ask-clear" data-ask-clear aria-label="Clear the search from the globe">Clear</button>';
   }
   function update() {
     shown = events.filter(matches);
@@ -2117,7 +2132,7 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;
       var sm = $('share-modal'), od = $('otd');
-      if (sm && !sm.hidden) { sm.hidden = true; return; }
+      if (sm && !sm.hidden) { window.OACards.close(); return; }
       if (od && !od.hidden) { od.hidden = true; return; }
       if (!$('about').hidden) closeAbout(); else if (!$('lessons').hidden) $('lessons').hidden = true; else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
     });
