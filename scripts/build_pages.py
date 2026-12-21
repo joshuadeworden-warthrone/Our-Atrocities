@@ -435,10 +435,17 @@ def leader_body(l, by_id, prev=None, nxt=None):
     def recs(ids):
         links = [f"<a href='../events/{e_(r)}.html?view=text'>{e_(by_id[r]['title'])}</a>" for r in ids or [] if r in by_id]
         return f"<span class='ledger-records'>On the map: {', '.join(links)}</span>" if links else ""
+    def mark(it):
+        c = it.get("check") or {}
+        if c.get("status") == "confirmed":
+            return f"<span class='ledger-check' title='Checked against the source on {e_(c.get('date', ''))}'>✓ checked</span>"
+        if c.get("status") == "unconfirmed":
+            return "<span class='ledger-check open'>not yet confirmed</span>"
+        return ""
     def ledger(items, empty):
         if not items:
             return f"<p class='muted ledger-empty'>{empty}</p>"
-        return "<ul class='ledger-list'>" + "".join(f"<li><span>{e_(it['text'])}{cite(it.get('sources', []))}</span>{recs(it.get('records'))}</li>" for it in items) + "</ul>"
+        return "<ul class='ledger-list'>" + "".join(f"<li><span>{e_(it['text'])}{cite(it.get('sources', []))}{mark(it)}</span>{recs(it.get('records'))}</li>" for it in items) + "</ul>"
     pres = l.get("kind") == "president"
     if pres:
         eyebrow = " and ".join(ordinal(n) for n in l.get("number", [])) + " President of the United States"

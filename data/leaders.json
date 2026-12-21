@@ -15,66 +15,99 @@
    "summary": "Commander of the Continental Army and first president, Washington set the precedents of the office, including leaving after two terms. He also enslaved more than 300 people at Mount Vernon and signed laws that protected slavery.",
    "good": [
     {
-     "text": "Set the two-term tradition by retiring in 1797, a peaceful handover of power that later became the Twenty-second Amendment.",
+     "text": "Set the two-term precedent by stepping down after two terms.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "his retirement after two terms",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Signed the Judiciary Act of 1789 and oversaw the first federal government under the new Constitution.",
+     "text": "As the first president, built the office and the first federal government from scratch.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "As the first president, Washington literally crafted the office from scratch",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Kept the young country out of the war between Britain and France with the 1793 Neutrality Proclamation.",
+     "text": "Proclaimed U.S. neutrality in the 1793 war between Britain and France.",
      "sources": [
-      "s1"
-     ]
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Washington's proclamation of neutrality",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     },
     {
-     "text": "Freed the people he personally enslaved in his will, effective after Martha Washington's death; the only slaveholding founding president to do so.",
+     "text": "His will set out the eventual freeing of the people he owned after Martha Washington's death.",
      "sources": [
-      "s1"
+      "s5"
      ],
      "records": [
       "slavery-united-states"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "directions for the eventual emancipation of enslaved people he owned after the passing of Martha Washington",
+      "date": "2026-12-21",
+      "source": "s5"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Enslaved hundreds of people at Mount Vernon and pursued those who escaped, including Ona Judge.",
+     "text": "Enslaved hundreds of people; 317 enslaved people lived at Mount Vernon in 1799. Ona Judge escaped his household.",
      "sources": [
-      "s1"
+      "s5"
      ],
      "records": [
       "slavery-united-states"
-     ]
-    },
-    {
-     "text": "Signed the Fugitive Slave Act of 1793, letting enslavers seize people who had fled to free states.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "slavery-united-states"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "317 enslaved people lived at Mount Vernon in 1799",
+      "date": "2026-12-21",
+      "source": "s5"
+     }
     },
     {
-     "text": "Ordered campaigns against Native nations in the Northwest Territory and, during the Revolution, the 1779 Sullivan expedition that burned dozens of Haudenosaunee towns.",
+     "text": "Presided over the violent seizure of extensive territory from Native American nations, including war in the Northwest Territory.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "american-revolutionary-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the violent seizure of extensive territory from Native American nations",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Led about 13,000 militia to put down the Whiskey Rebellion in 1794.",
+     "text": "Called out the militias of four states to put down the Whiskey Rebellion.",
      "sources": [
-      "s1"
-     ]
+      "s6"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Washington summoned the militias of Virginia, Maryland, Pennsylvania, and New Jersey",
+      "date": "2026-12-21",
+      "source": "s6"
+     }
     }
    ],
    "disputed": [],
@@ -98,19 +131,62 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "George Washington: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/washington/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 2,
+     "title": "George Washington: Foreign Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/washington/foreign-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s5",
+     "tier": 2,
+     "title": "Ten Facts About Washington & Slavery",
+     "publisher": "George Washington's Mount Vernon",
+     "url": "https://www.mountvernon.org/slavery/10facts",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s6",
+     "tier": 2,
+     "title": "George Washington: Domestic Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/washington/domestic-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "john-adams",
@@ -126,36 +202,42 @@
    "summary": "Adams avoided full war with France and handed power peacefully to his rival, but signed the Alien and Sedition Acts, used to jail critics of his government.",
    "good": [
     {
-     "text": "Avoided a full war with France during the Quasi-War and reached the Convention of 1800 peace settlement.",
+     "text": "Avoided war with France during the Quasi-War.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Adams was able to avoid war with France",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Handed power peacefully to his political opponent Thomas Jefferson in 1801, the first transfer between parties.",
+     "text": "Lost the 1800 election to his rival Thomas Jefferson and left office.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Never owned enslaved people and opposed slavery in private writings.",
-     "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "lost the 1800 election to Jefferson",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Signed the Alien and Sedition Acts of 1798; the Sedition Act was used to prosecute newspaper editors and a congressman for criticizing the government.",
+     "text": "Signed the Alien and Sedition Acts of 1798; the Sedition Act brought fifteen indictments and ten convictions of government critics.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Filled the courts with last-minute 'midnight judges' before leaving office.",
-     "sources": [
-      "s1"
-     ]
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "There were fifteen indictments and ten convictions under the Sedition Act",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     }
    ],
    "disputed": [],
@@ -179,19 +261,42 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "John Adams: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/adams/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 2,
+     "title": "John Adams: Domestic Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/adams/domestic-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "thomas-jefferson",
@@ -209,64 +314,95 @@
     {
      "text": "Wrote the Declaration of Independence, whose claim that 'all men are created equal' became a rallying text for later freedom movements.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the author of the Declaration of Independence",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Signed the 1807 Act Prohibiting the Importation of Slaves, which took effect in 1808.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Signed the 1807 Act Prohibiting the Importation of Slaves, which took effect on January 1, 1808.",
+     "sources": [],
      "records": [
       "slave-trade-ban-1807"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "President Jefferson signed the Act to Prohibit the Importation of Slaves on March 2, 1807",
+      "date": "2026-12-21",
+      "record": "slave-trade-ban-1807"
+     }
     },
     {
-     "text": "Made the Louisiana Purchase in 1803 and sent the Lewis and Clark expedition.",
+     "text": "Made the Louisiana Purchase for $15 million and authorized the Lewis and Clark Expedition (1804–1806).",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "led to the Louisiana Purchase for $15 million",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Pardoned people convicted under the Sedition Act.",
+     "text": "Pardoned the ten people still in prison under the Sedition Act.",
      "sources": [
-      "s1"
-     ]
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "personally pardoned the ten victims of those laws who were still in prison",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Enslaved more than 600 people over his lifetime and freed only a few.",
+     "text": "Enslaved over 600 people in his lifetime; he freed two during his life and five in his will.",
      "sources": [
-      "s1"
+      "s5"
      ],
      "records": [
       "slavery-united-states"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "over 600 human beings throughout the course of his life",
+      "date": "2026-12-21",
+      "source": "s5"
+     }
     },
     {
-     "text": "Fathered children with Sally Hemings, a woman he enslaved; historians at Monticello accept the DNA and documentary evidence.",
+     "text": "Fathered children with Sally Hemings, a woman he enslaved.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
-    },
-    {
-     "text": "Pressed Native nations to cede land and first proposed moving them west of the Mississippi.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "trail-of-tears"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "Jefferson was indeed the biological father of Heming's children",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "The 1807 Embargo Act wrecked American trade and was widely evaded and resented.",
+     "text": "His embargo on trade with Britain and France devastated the American economy.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "This trade war devastated the economy",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -290,19 +426,52 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Thomas Jefferson: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/jefferson/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 2,
+     "title": "Thomas Jefferson: Domestic Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/jefferson/domestic-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s5",
+     "tier": 2,
+     "title": "How many people did Thomas Jefferson own?",
+     "publisher": "Thomas Jefferson Foundation (Monticello)",
+     "url": "https://monticello.org/slavery/slavery-faqs/property",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "james-madison",
@@ -318,45 +487,63 @@
    "summary": "Madison drafted much of the Constitution and the Bill of Rights before becoming president. As president he led the country into the War of 1812, and he enslaved people all his life.",
    "good": [
     {
-     "text": "Drafted the Bill of Rights as a congressman in 1789.",
+     "text": "Was the primary drafter of the amendments that became the Bill of Rights, as a congressman in 1789.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "bill-of-rights"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Madison became the primary drafter and major proponent of numerous amendments",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Played the leading role in designing the Constitution at the 1787 convention.",
+     "text": "Formulated the Virginia Plan and became known as the 'Father of the Constitution'.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Wrote the 1798 Virginia Resolution against the Alien and Sedition Acts.",
-     "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "formulated the Virginia Plan",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Led an unprepared country into the War of 1812, during which British troops burned Washington.",
+     "text": "Asked Congress for war in 1812; the war ended in a draw with no U.S. objectives met.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "war-of-1812"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "delivered a war message to Congress",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Enslaved more than 100 people and freed none in his will.",
+     "text": "Enslaved people at Montpelier, his family's plantation, which had a large enslaved population.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "a large enslaved population",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -380,19 +567,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "James Madison: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/madison/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "james-monroe",
@@ -408,52 +608,57 @@
    "summary": "Monroe led the 'Era of Good Feelings', signed the Missouri Compromise and issued the Monroe Doctrine, later used to justify U.S. interventions in Latin America.",
    "good": [
     {
-     "text": "Issued the Monroe Doctrine in 1823, warning European empires against new colonies in the Americas.",
+     "text": "Announced the Monroe Doctrine in December 1823: the U.S. would resist European intervention in the Western Hemisphere.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "America would resist European intervention in the Western Hemisphere",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Signed the Adams–Onís Treaty, gaining Florida from Spain by negotiation.",
+     "text": "Pressured Spain into selling Florida to the United States.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "pressure Spain into selling Florida to the United States",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Enslaved people throughout his life.",
+     "text": "Supported and signed the Missouri Compromise, which admitted Missouri as a slave state.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
-    },
-    {
-     "text": "Signed the Missouri Compromise of 1820, which let slavery expand into Missouri.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "slavery-united-states"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "Monroe worked in support of the compromise",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Backed Andrew Jackson's 1818 invasion of Spanish Florida, which included destroying Seminole towns.",
+     "text": "Sent Andrew Jackson into Spanish Florida in 1818 to subdue the Seminole people.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "The Monroe Doctrine was later cited to justify many U.S. interventions in Latin America.",
-     "sources": [
-      "s1"
+      "s3"
      ],
-     "records": [
-      "us-occupation-of-haiti",
-      "us-occupation-nicaragua"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "sent General Andrew Jackson to Spanish Florida to subdue the Seminole Indians",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -477,19 +682,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "James Monroe: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/monroe/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "john-quincy-adams",
@@ -505,42 +723,45 @@
    "summary": "A weak president but a strong diplomat and congressman, Adams later spent years in the House fighting the 'gag rule' on anti-slavery petitions and defended the Amistad captives.",
    "good": [
     {
-     "text": "Never enslaved anyone; after his presidency, fought the House 'gag rule' on anti-slavery petitions until it was repealed in 1844.",
+     "text": "After his presidency, as a congressman, was instrumental in ending the House 'gag rule' that blocked debate on slavery.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
-    },
-    {
-     "text": "Argued for the freedom of the Africans of the Amistad before the Supreme Court in 1841, and won.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "atlantic-slave-trade-ouidah"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "instrumental in ending the \"gag rule\"",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Pushed for national roads, canals, science and education.",
+     "text": "Proposed national roads, canals and educational institutions.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "construction of roads, canals, educational institutions",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Took office after the 'corrupt bargain' charge: he won the House vote and named Henry Clay secretary of state.",
+     "text": "Won the presidency in the House with Henry Clay's support, then named Clay secretary of state, which Jackson called a 'corrupt bargain'.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Upheld the Treaty of Indian Springs at first, signed by a minority of Creek leaders, before renegotiating it.",
-     "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Adams named Clay secretary of state",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -564,19 +785,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "John Quincy Adams: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/jqadams/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "andrew-jackson",
@@ -592,57 +826,76 @@
    "summary": "Jackson widened the vote for white men and fought the national bank, but he signed the Indian Removal Act and ignored the Supreme Court's ruling for the Cherokee, leading to forced removals in which thousands died.",
    "good": [
     {
-     "text": "Faced down South Carolina's attempt to nullify federal law in 1832–33 and defended the Union.",
+     "text": "Upheld federal supremacy when South Carolina tried to nullify federal tariff law in 1832–33.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "His era widened voting and office-holding for white men without property.",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Paid off the national debt in 1835, the only time it has been fully paid.",
-     "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "acted quickly to uphold federal supremacy",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Signed the Indian Removal Act of 1830, under which Cherokee, Muscogee, Seminole, Chickasaw and Choctaw people were forced west and thousands died.",
+     "text": "Strong-armed Native nations into moving west of the Mississippi under the Indian Removal Act of 1830; in the Cherokee removal alone, more than 4,000 died.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "trail-of-tears"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "strong-armed Indian tribes into removing west of the Mississippi",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "trail-of-tears"
+     }
     },
     {
-     "text": "Refused to enforce Worcester v. Georgia (1832), the Supreme Court ruling that protected Cherokee sovereignty.",
+     "text": "Refused to protect Native treaty rights even after the Supreme Court recognized them.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "trail-of-tears"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "refused to protect Indians' treaty rights despite their recognition",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Enslaved about 150 people at the Hermitage and traded in enslaved people.",
+     "text": "Enslaved people on his cotton plantation, the Hermitage.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "cotton plantation",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Let anti-slavery mail be blocked in the South and replaced civil servants with loyalists (the 'spoils system').",
+     "text": "Condemned antislavery agitation and replaced many government officials on partisan grounds (the 'spoils system').",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "replaced many government officials on partisan grounds",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -666,19 +919,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Andrew Jackson: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/jackson/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "martin-van-buren",
@@ -694,42 +960,73 @@
    "summary": "Van Buren carried out the Cherokee removal known as the Trail of Tears and faced the Panic of 1837. Later he ran as the anti-slavery-expansion Free Soil candidate.",
    "good": [
     {
-     "text": "Created an independent treasury to keep federal money out of private banks.",
+     "text": "Proposed an independent Treasury to hold federal money instead of a national bank; Congress passed it in 1840.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "housing federal dollars in an independent Treasury rather than a national bank",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Ran in 1848 on the Free Soil ticket against the spread of slavery into the West.",
+     "text": "Ran for president in 1848 as the nominee of the antislavery Free Soil Party.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the antislavery Free Soil Party nominated Van Buren to head its ticket",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Oversaw the forced removal of the Cherokee in 1838, the Trail of Tears, in which an estimated 4,000 died.",
+     "text": "Oversaw the forced removal of the Cherokee in 1838, the Trail of Tears; more than 4,000 Cherokees are estimated to have died.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "trail-of-tears"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "oversaw the removal of the Cherokee Indians",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "trail-of-tears"
+     }
     },
     {
-     "text": "Continued the Second Seminole War.",
+     "text": "Continued the war against the Seminole people in Florida.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "persisted in prosecuting the war against the Seminole Indians in Florida",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Did little to ease the Panic of 1837, a long depression.",
+     "text": "His opponents attacked his weak response to the depression that began in 1837.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "weak, ineffective response to the economic depression",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -753,19 +1050,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Martin Van Buren: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/vanburen/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "william-henry-harrison",
@@ -781,24 +1091,42 @@
    "summary": "Harrison died 31 days after taking office. His record before the presidency was as a territorial governor and general who took Native land through treaties and war.",
    "good": [
     {
-     "text": "His death settled that the vice president takes over as full president (the 'Tyler precedent').",
+     "text": "Died after only one month in office, the shortest presidency.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "died after serving only one month in office",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "As governor of Indiana Territory, pressed Native nations into the 1809 Treaty of Fort Wayne and other cessions of millions of acres.",
+     "text": "As territorial governor, negotiated treaties, including the Treaty of Fort Wayne, that took Native lands for little money in return.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "most of them deprived the Indians of their lands for little money in return",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Led the 1811 attack at Tippecanoe against Tecumseh's confederacy.",
+     "text": "Led 950 men against Tecumseh's confederacy at Tippecanoe in November 1811.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Harrison led a force of 950 men against his Indian Confederacy",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -822,19 +1150,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "William Henry Harrison: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/harrison/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "john-tyler",
@@ -850,46 +1191,49 @@
    "summary": "Tyler established that a vice president becomes full president, annexed Texas as a slave state and later joined the Confederate Congress.",
    "good": [
     {
-     "text": "Insisted the vice president becomes full president, settling the succession question.",
+     "text": "After Harrison's death, asserted that he held the full powers of the presidency, settling the succession question.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Ended the Second Seminole War in 1842 and signed the Webster–Ashburton Treaty with Britain.",
-     "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Tyler firmly asserted that the Constitution gave him full and unqualified powers of office",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Annexed Texas in 1845 as a slave state.",
+     "text": "Pushed through the annexation of Texas, which abolitionists feared would become another slave state.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states",
       "mexican-american-war"
-     ]
-    },
-    {
-     "text": "Enslaved people throughout his life.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "slavery-united-states"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "succeeded in achieving Texas's incorporation into the Union",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Joined the Confederacy and was elected to its congress in 1861.",
+     "text": "Became a leading supporter of Southern secession in 1861.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "american-civil-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "became a leading proponent of Southern secession",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -913,19 +1257,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "John Tyler: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/tyler/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "james-k-polk",
@@ -941,36 +1298,49 @@
    "summary": "Polk expanded the country to the Pacific through the Oregon settlement and the Mexican–American War, which he provoked; Mexico lost about half its territory.",
    "good": [
     {
-     "text": "Settled the Oregon boundary with Britain peacefully in 1846.",
+     "text": "Acquired the territory of present-day Oregon, Washington and Idaho from Britain by agreement.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Created an independent treasury and lowered tariffs, as he promised.",
-     "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "acquiring the territory containing present-day Oregon, Washington, and Idaho from the British",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Sent troops into disputed land to provoke war with Mexico in 1846; the war took about half of Mexico's territory.",
+     "text": "Sent troops into land disputed with Mexico and, after a clash in April 1846, asked Congress for war; the peace treaty transferred nearly half of Mexico's territory to the United States.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "mexican-american-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "sent U.S. Army troops, under then-Colonel Zachary Taylor",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "mexican-american-war"
+     }
     },
     {
-     "text": "Enslaved people and secretly bought enslaved people while president.",
+     "text": "Enslaved people; his family held more than fifty enslaved people.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Both Polk and his Whig opponent, Henry Clay, owned slaves",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -994,19 +1364,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "James K. Polk: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/polk/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "zachary-taylor",
@@ -1022,30 +1405,48 @@
    "summary": "A Mexican–American War general who died 16 months into office. Though an enslaver, he threatened force against secession.",
    "good": [
     {
-     "text": "Opposed the spread of slavery to new territories by the South's demands and threatened to hang secessionists.",
+     "text": "Threatened to hang anyone who tried to break up the Union by force, and wanted California and New Mexico to decide on slavery for themselves.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "would hang anyone who tried to disrupt the Union by force",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Enslaved more than 100 people.",
+     "text": "Was a wealthy enslaver.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "a wealthy slave owner",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Led U.S. forces in the Mexican–American War and the Second Seminole War.",
+     "text": "Led U.S. forces in the Mexican–American War and fought Native nations in Florida.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "mexican-american-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "a battle against the Mexican General Santa Anna at Buena Vista",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -1069,19 +1470,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Zachary Taylor: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/taylor/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "millard-fillmore",
@@ -1097,33 +1511,57 @@
    "summary": "Fillmore signed the Compromise of 1850, including the Fugitive Slave Act, which forced free states to help capture people who escaped slavery.",
    "good": [
     {
-     "text": "Sent Commodore Perry's mission that opened trade with Japan.",
+     "text": "Sent Commodore Perry to open Japan to Western trade.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "dispatched Commodore Perry to 'open' Japan to Western trade",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "The Compromise of 1850 admitted California as a free state and ended the slave trade in Washington, D.C.",
+     "text": "Backed the Compromise of 1850, which admitted California as a free state.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "would admit California as a new free state",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Signed the Fugitive Slave Act of 1850, which denied accused people a jury trial and forced free states to help return them to slavery.",
+     "text": "Enforced the Fugitive Slave Law of 1850 in the North, forcing free states to help return people who had escaped slavery.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "established a fugitive slave law",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Later ran as the candidate of the anti-immigrant, anti-Catholic Know-Nothing party in 1856.",
+     "text": "Ran in 1856 as the candidate of a fusion with the anti-immigrant 'Know-Nothing' party.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the anti-immigrant American (nicknamed 'Know-Nothing') Party",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -1147,19 +1585,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Millard Fillmore: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/fillmore/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "franklin-pierce",
@@ -1173,32 +1624,22 @@
    "party": "Democratic",
    "life": "1804–1869",
    "summary": "Pierce signed the Kansas–Nebraska Act, which reopened the West to slavery and led to the violence of 'Bleeding Kansas'.",
-   "good": [
-    {
-     "text": "Completed the Gadsden Purchase from Mexico by treaty in 1853.",
-     "sources": [
-      "s1"
-     ]
-    }
-   ],
+   "good": [],
    "bad": [
     {
-     "text": "Signed the Kansas–Nebraska Act of 1854, repealing the Missouri Compromise line and setting off 'Bleeding Kansas'.",
+     "text": "Encouraged Congress to pass the Kansas–Nebraska Act of 1854, which reopened western territories to slavery.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
-    },
-    {
-     "text": "Enforced the Fugitive Slave Act, sending federal troops to return Anthony Burns to slavery in 1854.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "slavery-united-states"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "he did encourage its passage by Congress",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -1222,19 +1663,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Franklin Pierce: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/pierce/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "james-buchanan",
@@ -1248,41 +1702,52 @@
    "party": "Democratic",
    "life": "1791–1868",
    "summary": "Historians regularly rank Buchanan among the worst presidents. He backed the Dred Scott decision and a pro-slavery constitution for Kansas, and did nothing as Southern states seceded.",
-   "good": [
-    {
-     "text": "Opposed secession as illegal in principle.",
-     "sources": [
-      "s1"
-     ]
-    }
-   ],
+   "good": [],
    "bad": [
     {
-     "text": "Pressured the Supreme Court and endorsed the Dred Scott decision (1857), which held Black Americans could not be citizens.",
+     "text": "Influenced the Supreme Court's Dred Scott decision (1857), which held that enslaved and formerly enslaved people were not citizens.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Influenced by the new President, who was sympathetic to Southern interests",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
      "text": "Backed the fraudulent pro-slavery Lecompton Constitution for Kansas.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "slavery-united-states"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "endorsed a proslavery constitution for Kansas",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Took no action as seven states seceded, saying he lacked the power to stop them.",
+     "text": "Took no action to stop secession, saying he lacked the power.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "american-civil-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Maintaining that he lacked power, the lame-duck Buchanan took no action to stop secession",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -1306,19 +1771,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "James Buchanan: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/buchanan/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "abraham-lincoln",
@@ -1334,84 +1812,120 @@
    "summary": "Lincoln led the Union through the Civil War, issued the Emancipation Proclamation and pushed the Thirteenth Amendment ending slavery. His administration also approved the largest mass execution in U.S. history, of 38 Dakota men.",
    "good": [
     {
-     "text": "Issued the Emancipation Proclamation in 1863 and pushed the Thirteenth Amendment through Congress.",
+     "text": "Issued the Emancipation Proclamation on January 1, 1863, and used all the powers of his office to push the Thirteenth Amendment through the House.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "emancipation-proclamation",
       "reconstruction-amendments"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Lincoln used all the powers of his office",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Preserved the Union in the Civil War.",
+     "text": "Led the Union to victory in the Civil War.",
      "sources": [
       "s1"
      ],
      "records": [
       "american-civil-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the Union was indeed saved",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
     },
     {
-     "text": "Signed the Homestead Act and the Morrill Land-Grant Act, which founded public universities.",
+     "text": "Signed the Homestead Act and the Morrill Land-Grant Act (1862).",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "homestead-act",
       "morrill-land-grant-act"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "which he signed into law on May 20, 1862",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Signed the act creating the Freedmen's Bureau in March 1865.",
-     "sources": [
-      "s1"
-     ],
+     "text": "His government created the Freedmen's Bureau on March 3, 1865, to aid formerly enslaved people.",
+     "sources": [],
      "records": [
       "freedmens-bureau"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Congress created the Bureau of Refugees, Freedmen, and Abandoned Lands on March 3, 1865",
+      "date": "2026-12-21",
+      "record": "freedmens-bureau"
+     }
     },
     {
-     "text": "Reduced the death sentences of most of the 303 Dakota men condemned in 1862.",
+     "text": "Reviewed the trial records of the 303 Dakota men sentenced to death in 1862 and spared most of them.",
      "sources": [
-      "s1"
+      "s4"
      ],
      "records": [
       "dakota-1862-execution-expulsion"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "President Lincoln reviewed the transcripts and approved 39 names",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Approved the hanging of 38 Dakota men at Mankato in December 1862, the largest mass execution in U.S. history, after trials lasting minutes.",
+     "text": "Approved the execution of 39 Dakota men (one was reprieved); 38 were hanged together at Mankato on December 26, 1862.",
      "sources": [
-      "s1"
+      "s4"
      ],
      "records": [
       "dakota-1862-execution-expulsion"
-     ]
-    },
-    {
-     "text": "Suspended habeas corpus and allowed the arrest of thousands of civilians without trial.",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "His administration carried out the Navajo Long Walk and the Homestead and railroad acts gave away Native land.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "navajo-long-walk",
-      "homestead-act"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "38 Dakota men were hanged together at Mankato",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     },
     {
-     "text": "Supported sending freed Black Americans abroad ('colonization') for much of his career.",
+     "text": "Suspended habeas corpus; between 15,000 and 20,000 citizens were arrested.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Between fifteen thousand and twenty thousand citizens",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
+    },
+    {
+     "text": "Supported the colonization of freed Black Americans abroad, and as president funded projects in Central America and Haiti.",
+     "sources": [
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "supported the voluntary colonization of blacks to Africa",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -1423,8 +1937,8 @@
      "publisher": "Miller Center, University of Virginia",
      "url": "https://millercenter.org/president/lincoln/impact-and-legacy",
      "archived_url": "",
-     "checked": "",
-     "link_status": "not yet opened"
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     },
     {
      "id": "s2",
@@ -1435,19 +1949,42 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Abraham Lincoln: Domestic Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/lincoln/domestic-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 3,
+     "title": "Trials and Hanging",
+     "publisher": "Minnesota Historical Society, The U.S.-Dakota War of 1862",
+     "url": "https://www.mnhs.org/usdakotawar/stories/history/aftermath/trials-hanging",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "andrew-johnson",
