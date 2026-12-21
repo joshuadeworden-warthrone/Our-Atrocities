@@ -964,16 +964,8 @@
       '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
     return h;
   }
-  function ordered() {
-    return shown.slice().sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
-  }
-  function navHtml(e) {
-    var list = ordered(), i = list.findIndex(function (x) { return x.id === e.id; });
-    var prev = i > 0 ? list[i - 1] : null, next = i !== -1 && i < list.length - 1 ? list[i + 1] : null;
-    return '<div class="story-nav">' +
-      (prev ? '<button type="button" data-go="' + esc(prev.id) + '" title="' + esc(prev.title) + '">&larr; Earlier</button>' : '') +
-      (next ? '<button type="button" data-go="' + esc(next.id) + '" title="' + esc(next.title) + '">Later &rarr;</button>' : '') +
-      '<button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button></div>';
+  function shareButtons() {
+    return '<div class="story-nav"><button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button></div>';
   }
   function share(e, btn) {
     var url = siteBase() + 'events/' + e.id + '.html';
@@ -1052,7 +1044,7 @@
       el.innerHTML = storyHead(e) + '<div class="warning"><p><b>Content note.</b> This account describes killing and abuse in factual detail.</p>' +
         '<button type="button" id="ack">Continue reading</button></div>';
     } else {
-      el.innerHTML = storyHtml(e) + navHtml(e);
+      el.innerHTML = storyHtml(e) + shareButtons();
     }
     el.setAttribute('data-story', e.id);
     if (window.innerWidth <= 700) { $('filters').classList.remove('open'); $('toggle-filters').setAttribute('aria-expanded', 'false'); }
