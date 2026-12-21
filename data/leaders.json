@@ -4739,73 +4739,92 @@
    "summary": "Reagan cut taxes, built up the military and signed the INF treaty with the Soviet Union. His administration secretly sold arms to Iran to fund the Contras and backed armies that massacred civilians in Central America.",
    "good": [
     {
-     "text": "Signed the INF Treaty (1987), eliminating a whole class of nuclear missiles.",
+     "text": "Signed the INF Treaty with Gorbachev in December 1987, removing intermediate-range nuclear missiles from Europe.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Gorbachev and Reagan signed the INF Treaty in December 1987",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Signed the Civil Liberties Act of 1988: an apology and $20,000 to each surviving Japanese American incarcerated in WWII.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Signed the Civil Liberties Act of 1988, an official apology and redress to Japanese Americans incarcerated in World War II.",
+     "sources": [],
      "records": [
       "civil-liberties-act-1988"
-     ]
-    },
-    {
-     "text": "Backed the Montreal Protocol on the ozone layer and announced free civilian GPS access.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "montreal-protocol",
-      "gps-opened-to-civilians"
-     ]
-    },
-    {
-     "text": "Signed the 1986 immigration law that legalized about 2.7 million people.",
-     "sources": [
-      "s1"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "What is most important in this bill has less to do with property than with honor",
+      "date": "2026-12-21",
+      "record": "civil-liberties-act-1988"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Iran–Contra: secret arms sales to Iran funded the Nicaraguan Contras in defiance of Congress.",
+     "text": "Iran–Contra: his officials secretly sold arms to Iran and diverted the proceeds to the Nicaraguan Contras, though Congress had barred such funding; Reagan said he did not know of the diversion.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "iran-contra-affair",
       "cia-contras-crack"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "divert the proceeds",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "iran-contra-affair"
+     }
     },
     {
-     "text": "Backed Salvadoran and Guatemalan forces that committed massacres, including El Mozote.",
+     "text": "Continued military support for El Salvador's government in its war against leftist rebels.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "el-mozote-massacre",
       "el-salvador-civil-war",
       "guatemala-maya-genocide"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "continued the Carter administration's support of El Salvador's efforts",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Slow federal response to the AIDS epidemic; he did not give a major speech on it until 1987.",
+     "text": "Did not recognize the magnitude of the AIDS crisis and was faulted for not speaking out sooner.",
      "sources": [
-      "s1"
-     ]
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "President Reagan did not recognize the magnitude of the AIDS crisis",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     },
     {
-     "text": "Fired 11,000 striking air traffic controllers, and backed apartheid South Africa ('constructive engagement'), vetoing sanctions.",
+     "text": "Fired the striking air traffic controllers of the PATCO union in 1981.",
      "sources": [
-      "s1"
+      "s4"
      ],
      "records": [
       "anti-apartheid-protests"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "nearly 12,000",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     }
    ],
    "disputed": [],
@@ -4829,19 +4848,42 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Ronald Reagan: Foreign Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/reagan/foreign-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 2,
+     "title": "Ronald Reagan: Domestic Affairs",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/reagan/domestic-affairs",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "george-h-w-bush",
@@ -4857,70 +4899,78 @@
    "summary": "Bush oversaw the end of the Cold War and German reunification, signed the Americans with Disabilities Act and led the Gulf War coalition. He invaded Panama and pardoned Iran–Contra figures.",
    "good": [
     {
-     "text": "Signed the Americans with Disabilities Act (1990) and the Clean Air Act Amendments of 1990.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Signed the Americans with Disabilities Act on July 26, 1990.",
+     "sources": [],
      "records": [
       "americans-with-disabilities-act",
       "clean-air-act"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "President George H. W. Bush signed the Americans with Disabilities Act on July 26, 1990",
+      "date": "2026-12-21",
+      "record": "americans-with-disabilities-act"
+     }
     },
     {
-     "text": "Managed the peaceful end of the Cold War and German reunification; began Nunn–Lugar nuclear cleanup.",
+     "text": "Steered the United States through the end of the Cold War.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "nunn-lugar-threat-reduction"
-     ]
-    },
-    {
-     "text": "Signed NAGPRA and the Radiation Exposure Compensation Act (1990).",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "nagpra",
-      "radiation-exposure-compensation-act"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "helped the United States navigate the end of the Cold War",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Invaded Panama in 1989; hundreds of Panamanian civilians were killed.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Invaded Panama on December 20, 1989, to seize its ruler Manuel Noriega; U.S. forces attacked the crowded El Chorrillo neighborhood.",
+     "sources": [],
      "records": [
       "panama-invasion-1989"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "On December 20, 1989, the United States invaded Panama",
+      "date": "2026-12-21",
+      "record": "panama-invasion-1989"
+     }
     },
     {
-     "text": "The Gulf War bombing destroyed Iraq's power and water systems, and sanctions followed.",
+     "text": "Led the international coalition in the 1991 Gulf War that forced Iraq out of Kuwait.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "gulf-war",
       "iraq-sanctions-1990s",
       "nayirah-testimony"
-     ]
-    },
-    {
-     "text": "Encouraged Iraqis to rise up in 1991, then let Saddam Hussein crush the revolts.",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Pardoned six Iran–Contra figures, including Caspar Weinberger, in 1992.",
-     "sources": [
-      "s1"
      ],
+     "check": {
+      "status": "confirmed",
+      "quote": "led an international coalition of countries",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
+    },
+    {
+     "text": "Pardoned six Iran–Contra figures in 1992, including former Defense Secretary Caspar Weinberger.",
+     "sources": [],
      "records": [
       "iran-contra-affair"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "In 1992 President George H.W. Bush pardoned six people, including former Defense Secretary Caspar Weinberger",
+      "date": "2026-12-21",
+      "record": "iran-contra-affair"
+     }
     }
    ],
    "disputed": [],
@@ -4944,19 +4994,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "George H. W. Bush: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/bush/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "bill-clinton",
@@ -4972,68 +5035,88 @@
    "summary": "Clinton presided over a long boom and a budget surplus, signed the Family and Medical Leave Act and ended the Bosnian war. He also signed the 1994 crime bill, did not act during the Rwandan genocide and was impeached.",
    "good": [
     {
-     "text": "Signed the Family and Medical Leave Act, the Brady gun law and the children's health program (CHIP).",
+     "text": "Used NATO bombing in Bosnia and Kosovo to force Serbia to end its attacks.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Brokered the Dayton Accords ending the Bosnian war, and led NATO in Kosovo.",
-     "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "bosnian-ethnic-cleansing",
       "kosovo-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "NATO bombings in Bosnia and Kosovo",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Signed the 1993 apology to Native Hawaiians and apologized for the Tuskegee study (1997).",
-     "sources": [
-      "s1"
-     ],
+     "text": "Signed the 1993 apology for the U.S. role in overthrowing the Hawaiian Kingdom, and in 1997 apologized to the survivors of the Tuskegee syphilis study.",
+     "sources": [],
      "records": [
       "hawaii-apology-resolution",
       "tuskegee-settlement-and-apology"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "On May 16, 1997, President Clinton formally apologized at the White House to the surviving men",
+      "date": "2026-12-21",
+      "record": "tuskegee-settlement-and-apology"
+     }
     },
     {
-     "text": "Left office with a federal budget surplus.",
+     "text": "Turned the largest budget deficit in U.S. history into a surplus.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the greatest fiscal deficit in American history into a surplus",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Did not act to stop the 1994 Rwandan genocide and blocked a stronger UN response; he later called it his greatest regret.",
+     "text": "Failed to mobilize support to stop the 1994 genocide in Rwanda.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "rwanda-genocide-tutsi"
-     ]
-    },
-    {
-     "text": "Signed the 1994 crime bill, which expanded prison building and mandatory sentences.",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Kept the Iraq sanctions in place; UN agencies reported large rises in child deaths.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "iraq-sanctions-1990s"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "failed to mobilize support to end the genocide in Rwanda",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "rwanda-genocide-tutsi"
+     }
     },
     {
-     "text": "Signed the Defense of Marriage Act and 'Don't Ask, Don't Tell'; impeached in 1998 for perjury and obstruction (acquitted).",
+     "text": "Made tough crime laws a focus of his agenda.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "tough crime laws",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
+    },
+    {
+     "text": "Was impeached by the House in 1998; the Senate did not convict him.",
+     "sources": [
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "failed to convict Clinton on the impeachment charges",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -5057,19 +5140,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Bill Clinton: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/clinton/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "george-w-bush",
@@ -5085,69 +5181,69 @@
    "summary": "Bush led the country after the September 11 attacks, launched the wars in Afghanistan and Iraq and created PEPFAR, which has saved millions from AIDS. His administration authorized torture of detainees.",
    "good": [
     {
-     "text": "Created PEPFAR (2003), credited with saving more than 25 million lives from HIV/AIDS.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Announced PEPFAR in 2003, the largest commitment by any nation to fight a single disease, HIV/AIDS.",
+     "sources": [],
      "records": [
       "pepfar"
-     ]
-    },
-    {
-     "text": "Signed the Emmett Till Unsolved Civil Rights Crime Act (2008).",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "emmett-till-cold-case-act"
-     ]
-    },
-    {
-     "text": "Created the Papahānaumokuākea marine national monument.",
-     "sources": [
-      "s1"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "Announced by President Bush in his January 2003 State of the Union",
+      "date": "2026-12-21",
+      "record": "pepfar"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Invaded Iraq in 2003 over weapons of mass destruction that did not exist.",
+     "text": "Invaded Iraq in 2003 over weapons of mass destruction; none were found.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "iraq-war",
       "iraq-wmd-claims"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "no weapons of mass destruction were found in Iraq",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "iraq-war"
+     }
     },
     {
-     "text": "Authorized 'enhanced interrogation' (torture), CIA black sites and Guantánamo detention without trial.",
+     "text": "His administration approved 'enhanced interrogation' techniques and held men at Guantánamo without trial; the Supreme Court ruled in 2008 that they could challenge their detention.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "cia-detention-interrogation",
       "guantanamo-detention",
       "abu-ghraib"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "approved a list of 'enhanced-interrogation techniques'",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "guantanamo-detention"
+     }
     },
     {
-     "text": "Launched warrantless NSA surveillance of Americans.",
+     "text": "Set up the Terrorist Surveillance Program to scour domestic communications.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "nsa-mass-surveillance-2013"
-     ]
-    },
-    {
-     "text": "Slow federal response to Hurricane Katrina in 2005.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "coast-guard-katrina-rescues"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "instituted the Terrorist Surveillance Program (TSP) to scour domestic communications",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -5171,19 +5267,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "George W. Bush: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/gwbush/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "barack-obama",
@@ -5199,80 +5308,61 @@
    "summary": "The first Black president, Obama passed the Affordable Care Act, steered recovery from the 2008 crisis and banned torture by executive order. He also greatly expanded drone strikes and deported more people than any previous president.",
    "good": [
     {
-     "text": "Signed the Affordable Care Act (2010); about 20 million people gained coverage.",
+     "text": "Became the first Black president and passed health-care reform, the Affordable Care Act.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "pass health-care reform legislation",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Banned torture by executive order in 2009 and ended the Iraq combat mission.",
+     "text": "Banned the CIA's harsh interrogation techniques in January 2009 and withdrew most U.S. troops from Iraq.",
      "sources": [
-      "s1"
+      "s3"
      ],
      "records": [
       "cia-detention-interrogation",
       "iraq-war"
-     ]
-    },
-    {
-     "text": "Signed the Paris climate agreement and the Iran nuclear deal.",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Ended 'Don't Ask, Don't Tell' and supported marriage equality.",
-     "sources": [
-      "s1"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "President Obama banned the techniques in January 2009",
+      "date": "2026-12-21",
+      "source": "s3",
+      "record": "cia-detention-interrogation"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Expanded drone strikes in Pakistan, Yemen and Somalia; civilian deaths were undercounted.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Greatly expanded drone strikes; the government counted 64 to 116 civilian deaths in 473 strikes from 2009 to 2015, while independent counts ran far higher.",
+     "sources": [],
      "records": [
       "us-drone-strikes"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "64 to 116 civilian deaths in 473 strikes from 2009 to 2015",
+      "date": "2026-12-21",
+      "record": "us-drone-strikes"
+     }
     },
     {
-     "text": "Backed the Saudi-led war in Yemen from 2015 with refueling and arms.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Backed the Saudi-led war in Yemen from 2015 with weapons sales and advice.",
+     "sources": [],
      "records": [
       "yemen-war-us-support"
-     ]
-    },
-    {
-     "text": "Expanded NSA programs revealed in 2013 and prosecuted more leakers under the Espionage Act than all predecessors combined.",
-     "sources": [
-      "s1"
      ],
-     "records": [
-      "nsa-mass-surveillance-2013",
-      "prism-section-702"
-     ]
-    },
-    {
-     "text": "Deported about 3 million people; the 2011 Libya intervention left a collapsed state.",
-     "sources": [
-      "s1"
-     ],
-     "records": [
-      "libya-2011"
-     ]
-    },
-    {
-     "text": "Failed to close Guantánamo.",
-     "sources": [
-      "s1"
-     ],
-     "records": [
-      "guantanamo-detention"
-     ]
+     "check": {
+      "status": "confirmed",
+      "quote": "administered at least $54.6 billion in military support to Saudi Arabia and the UAE",
+      "date": "2026-12-21",
+      "record": "yemen-war-us-support"
+     }
     }
    ],
    "disputed": [],
@@ -5296,19 +5386,32 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Barack Obama: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/obama/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "donald-trump",
@@ -5325,82 +5428,103 @@
    "summary": "Trump is the second president to serve non-consecutive terms. His first term saw tax cuts, the First Step Act and Operation Warp Speed, and the border family separations; he was impeached twice. His second term has included mass deportation drives, the war with Iran and the capture of Venezuela's president.",
    "good": [
     {
-     "text": "Signed the First Step Act (2018), which shortened some federal prison sentences.",
+     "text": "Signed the First Step Act on December 21, 2018, letting federal prisoners earn time credits toward early release to home confinement or halfway houses.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "On December 21, 2018",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Launched Operation Warp Speed, which sped development of COVID-19 vaccines.",
+     "text": "Launched Operation Warp Speed in May 2020 to speed COVID-19 vaccines; by March 2021 the FDA had authorized three vaccines for emergency use.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Brokered the Abraham Accords normalizing Israel's ties with several Arab states.",
-     "sources": [
-      "s1"
-     ]
+      "s4"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "announced in May 2020, then known as Operation Warp Speed",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     }
    ],
    "bad": [
     {
-     "text": "Ran the 2018 'zero tolerance' policy that separated thousands of children from their parents at the border.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Ran the 2018 'zero tolerance' policy under which children were taken from their parents at the border.",
+     "sources": [],
      "records": [
       "family-separation-2018"
-     ]
-    },
-    {
-     "text": "Impeached in 2019 and again in 2021 for incitement after the January 6 attack on the Capitol; acquitted both times.",
-     "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Second term: deported men to El Salvador's CECOT prison despite a court order, and detention deaths hit a record.",
-     "sources": [
-      "s1"
      ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Under a 'zero tolerance' policy",
+      "date": "2026-12-21",
+      "record": "family-separation-2018"
+     }
+    },
+    {
+     "text": "Impeached in December 2019 and again in January 2021; acquitted both times.",
+     "sources": [
+      "s5"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "impeached him in December 2019",
+      "date": "2026-12-21",
+      "source": "s5"
+     }
+    },
+    {
+     "text": "Second term: sent Venezuelan men to El Salvador's CECOT prison despite a judge's order to turn the flights around; deaths in immigration detention reached a record.",
+     "sources": [],
      "records": [
       "cecot-deportations-2025",
       "ice-detention-deaths-2025",
       "operation-metro-surge-2026"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "despite a judge's emergency order to turn the flights around",
+      "date": "2026-12-21",
+      "record": "cecot-deportations-2025"
+     }
     },
     {
-     "text": "Second term: lethal strikes on alleged drug boats, the Venezuela raid and the 2026 war with Iran, all without congressional authorization.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Second term: ordered strikes on boats the administration says carried drugs, the January 2026 raid that seized Venezuela's president, and the 2026 war with Iran.",
+     "sources": [],
      "records": [
       "us-boat-strikes-2025",
       "us-venezuela-raid-2026",
       "iran-war-2026",
       "minab-school-strike-2026"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "U.S. forces have struck small boats",
+      "date": "2026-12-21",
+      "record": "us-boat-strikes-2025"
+     }
     },
     {
-     "text": "Sent federalized National Guard troops into cities over governors' objections.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Federalized National Guard troops and sent them into cities over the objections of governors; courts blocked several deployments.",
+     "sources": [],
      "records": [
       "national-guard-deployments-2025",
       "no-kings-protests"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the president federalized National Guard units, over the objections of California's and Illinois's governors",
+      "date": "2026-12-21",
+      "record": "national-guard-deployments-2025"
+     }
     }
    ],
-   "disputed": [
-    {
-     "text": "Whether the second-term military actions are lawful is contested; the administration cites the president's powers as commander in chief.",
-     "sources": [
-      "s1"
-     ]
-    }
-   ],
+   "disputed": [],
    "sources": [
     {
      "id": "s1",
@@ -5421,19 +5545,52 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 1,
+     "title": "An Overview of the First Step Act",
+     "publisher": "Federal Bureau of Prisons",
+     "url": "https://www.bop.gov/inmates/fsa/overview.jsp",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 1,
+     "title": "COVID-19: Continued Attention Needed to Enhance Federal Preparedness, Response, Service Delivery, and Program Integrity (GAO-21-443)",
+     "publisher": "U.S. Government Accountability Office",
+     "url": "https://www.gao.gov/assets/gao-21-443.pdf",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s5",
+     "tier": 2,
+     "title": "Donald Trump: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/trump/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "joe-biden",
@@ -5449,53 +5606,73 @@
    "summary": "Biden passed large laws on infrastructure, climate and semiconductors and the first major gun-safety law in decades. He ended the Afghanistan war in a chaotic withdrawal and sent Israel billions in weapons during the Gaza war.",
    "good": [
     {
-     "text": "Signed the Infrastructure Investment and Jobs Act, the Inflation Reduction Act (climate) and the CHIPS Act.",
+     "text": "Passed a bipartisan infrastructure law.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "produced a bipartisan infrastructure bill",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     },
     {
-     "text": "Signed the Bipartisan Safer Communities Act (2022), the first major gun law in nearly 30 years.",
+     "text": "Signed the Inflation Reduction Act, which capped insulin at $35 a month for people on Medicare from 2023.",
      "sources": [
-      "s1"
-     ]
-    },
-    {
-     "text": "Capped insulin at $35 a month for Medicare patients and led aid to Ukraine after Russia's invasion.",
-     "sources": [
-      "s1"
+      "s4"
      ],
      "records": [
       "russia-ukraine-war"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "no more than $35 for a month's supply",
+      "date": "2026-12-21",
+      "source": "s4"
+     }
     }
    ],
    "bad": [
     {
-     "text": "The 2021 Afghanistan withdrawal: 13 U.S. troops and about 170 Afghans died in the Kabul airport bombing, and a U.S. drone strike killed 10 civilians.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Ended the Afghanistan war with the August 2021 withdrawal, during which a U.S. drone strike in Kabul killed up to 10 civilians, including up to seven children.",
+     "sources": [],
      "records": [
       "afghanistan-war",
       "us-drone-strikes"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "a U.S. drone strike in Kabul killed up to 10 civilians, including up to seven children",
+      "date": "2026-12-21",
+      "record": "afghanistan-war"
+     }
     },
     {
-     "text": "Sent at least $21.7 billion in military aid to Israel during the Gaza war despite reports of mass civilian deaths.",
-     "sources": [
-      "s1"
-     ],
+     "text": "Sent Israel billions of dollars in military aid during the Gaza war; the U.S. total reached at least $21.7 billion in two years.",
+     "sources": [],
      "records": [
       "gaza-war-arms-and-funding",
       "gaza-genocide-allegation"
-     ]
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the United States sent at least $21.7 billion in military aid in two years",
+      "date": "2026-12-21",
+      "record": "gaza-war-arms-and-funding"
+     }
     },
     {
-     "text": "Inflation rose to a 40-year high of about 9% in 2022.",
+     "text": "Faced rising inflation.",
      "sources": [
-      "s1"
-     ]
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "rising inflation",
+      "date": "2026-12-21",
+      "source": "s3"
+     }
     }
    ],
    "disputed": [],
@@ -5519,19 +5696,42 @@
      "archived_url": "",
      "checked": "",
      "link_status": "not yet opened"
+    },
+    {
+     "id": "s3",
+     "tier": 2,
+     "title": "Joe Biden: Life in Brief",
+     "publisher": "Miller Center, University of Virginia",
+     "url": "https://millercenter.org/president/biden/life-in-brief",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s4",
+     "tier": 1,
+     "title": "Inflation Reduction Act lowers health care costs for millions of Americans",
+     "publisher": "Centers for Medicare & Medicaid Services",
+     "url": "https://www.cms.gov/newsroom/fact-sheets/inflation-reduction-act-lowers-health-care-costs-millions-americans",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
     }
    ],
-   "status": "review",
+   "status": "published",
    "last_checked": "2026-12-21",
-   "review_notes": [
-    "Each line is drafted from the Miller Center essays and the linked map records; check each line against s1/s2 or the linked record and add a Tier 1 record where one exists."
-   ],
+   "review_notes": [],
    "changelog": [
     {
      "date": "2026-12-21",
      "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
     }
-   ]
+   ],
+   "verified_on": "2026-12-21"
   },
   {
    "id": "martin-luther-king-jr",
