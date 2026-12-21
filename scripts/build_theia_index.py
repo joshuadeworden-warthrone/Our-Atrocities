@@ -86,11 +86,13 @@ def build():
             if not any(x.get("id") == s.get("id") for x in e["sources"]):
                 e["sources"].append(s)
     people = load("people.json", {}).get("people", [])
+    leaders = load("leaders.json", {}).get("leaders", [])
     places = load("places.json", {})
     index = {
         "version": 1,
         "events": [slim_event(e) for e in events if e.get("id") and e.get("title") and e.get("type")],
         "people": [slim_person(p) for p in people if p.get("id") and p.get("name")],
+        "leaders": [pick(l, ["id", "name", "kind", "number", "office", "term", "party", "life", "summary", "good", "bad", "disputed", "records", "status"]) | {"sources": [slim_source(x) for x in l.get("sources") or [] if x.get("url")]} for l in leaders],
         "states": sorted((places.get("states") or {}).keys()),
         "aliases": load("theia-aliases.json", {}).get("aliases", {}),
     }
