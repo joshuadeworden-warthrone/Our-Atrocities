@@ -300,6 +300,643 @@
       },
       "reflect": "US diplomats reported the killings as they happened in 1915. Why might a government wait a century to name what its own records showed?"
     },
+    "columbus-hispaniola": {
+      "question": {
+        "prompt": "What did the royal investigator Francisco de Bobadilla do after looking into Columbus's rule?",
+        "options": [
+          "Praised him and extended his term",
+          "Removed him as governor and sent him to Spain in chains",
+          "Closed the colony"
+        ],
+        "answer": 1,
+        "explain": "Bobadilla's report held testimony from 23 people. It lay undiscovered in a Spanish archive until 2005."
+      },
+      "reflect": "Columbus is remembered for his voyages and for his rule. How should one account hold both?"
+    },
+    "king-philips-war": {
+      "question": {
+        "prompt": "What happened to many Native people who surrendered to avoid being enslaved?",
+        "options": [
+          "They were enslaved at nearly the same rate as captured fighters",
+          "They were given land in Rhode Island",
+          "They were sent home after the war"
+        ],
+        "answer": 0,
+        "explain": "Historian Linford Fisher found this in colonial records. Rhode Island's 1676 law looked like a ban on Indian slavery but did not work as one."
+      },
+      "reflect": "The war is named after the leader the English fought. How might its name change if Native nations had chosen it?"
+    },
+    "american-revolutionary-war": {
+      "question": {
+        "prompt": "Which killed more Americans, by the figures on this map?",
+        "options": [
+          "Battle",
+          "British prison ships",
+          "The two were about equal"
+        ],
+        "answer": 1,
+        "explain": "More than 11,500 prisoners died on the ships off Brooklyn. U.S. Veterans Affairs records 4,435 battle deaths in the whole war."
+      },
+      "reflect": "Why do you think battles are remembered more widely than the prison ships?"
+    },
+    "mexican-american-war": {
+      "question": {
+        "prompt": "Why did Gen. Winfield Scott issue General Orders No. 20?",
+        "options": [
+          "To annex Mexico City",
+          "To ban Mexican newspapers",
+          "So U.S. soldiers could be tried for crimes against Mexicans"
+        ],
+        "answer": 2,
+        "explain": "It made crimes such as murder, rape and robbery by U.S. soldiers court-martial offenses."
+      },
+      "reflect": "The Army's own official history records these abuses. Does it matter when an institution documents its own wrongs?"
+    },
+    "american-civil-war": {
+      "question": {
+        "prompt": "About how many of the 45,000 prisoners held at Andersonville died?",
+        "options": [
+          "Nearly 1,300",
+          "Nearly 13,000",
+          "Nearly 30,000"
+        ],
+        "answer": 1,
+        "explain": "They died of disease, poor sanitation, malnutrition, overcrowding and exposure. The camp's commander, Henry Wirz, was tried and executed in November 1865."
+      },
+      "reflect": "Wirz was one of few people tried for war crimes in this war. What would fair accountability have looked like?"
+    },
+    "overthrow-of-hawaii": {
+      "question": {
+        "prompt": "How did the United States annex Hawaii in 1898?",
+        "options": [
+          "By a treaty the Senate approved",
+          "By a vote of Native Hawaiians",
+          "By a joint resolution of Congress, after a treaty fell short in the Senate"
+        ],
+        "answer": 2,
+        "explain": "The treaty could not win two-thirds of the Senate. In 1993 Congress apologized and said Native Hawaiians had never consented."
+      },
+      "reflect": "Congress apologized a century later. What can an apology do, and what can't it do?"
+    },
+    "philippine-american-war": {
+      "question": {
+        "prompt": "What did U.S. forces call 'reconcentration'?",
+        "options": [
+          "Moving civilians into guarded zones",
+          "Regrouping troops around Manila",
+          "Training a Filipino army"
+        ],
+        "answer": 0,
+        "explain": "Spain had used the same policy in Cuba, and the United States had condemned it there in 1898."
+      },
+      "reflect": "The United States condemned a policy in Cuba, then used it in the Philippines. How do governments explain contradictions like this?"
+    },
+    "pequot-war-mystic-massacre": {
+      "question": {
+        "prompt": "According to English reports, when were most Pequot killed on May 26, 1637?",
+        "options": [
+          "While the fort was burning",
+          "During the English withdrawal afterward",
+          "In a sea battle"
+        ],
+        "answer": 1,
+        "explain": "Between 400 and 500 Pequot died in the campaign. The Pequot tribe's own museum has studied the battlefield and the withdrawal route."
+      },
+      "reflect": "The Mashantucket Pequot now lead research on this site. How might that change what gets asked?"
+    },
+    "gnadenhutten-massacre": {
+      "question": {
+        "prompt": "Who were the people killed at Gnadenhutten?",
+        "options": [
+          "Christian Native American villagers at a Moravian mission",
+          "British soldiers",
+          "Militiamen who had deserted"
+        ],
+        "answer": 0,
+        "explain": "The militia imprisoned them overnight and killed them the next day, claiming to be ending raids on settlers."
+      },
+      "reflect": "The villagers were killed in the name of stopping raids. Where else on this map do you see a whole group punished for what others did?"
+    },
+    "dakota-1862-execution-expulsion": {
+      "question": {
+        "prompt": "How many men did the military commission sentence to death, before Lincoln's review?",
+        "options": [
+          "38",
+          "120",
+          "303"
+        ],
+        "answer": 2,
+        "explain": "Lincoln reviewed the transcripts and approved 39 names. One was reprieved, and 38 men were hanged together at Mankato."
+      },
+      "reflect": "392 men were tried in under six weeks. What does a fair trial need that these may have lacked?"
+    },
+    "bear-river-massacre": {
+      "question": {
+        "prompt": "What happened to the massacre site in 2018?",
+        "options": [
+          "It became a military base",
+          "Its 350 acres were bought so the Shoshone could restore it",
+          "It was flooded by a dam"
+        ],
+        "answer": 1,
+        "explain": "The Park Service's battle record had listed it as a 'Union victory'. The site was renamed the Bear River Massacre Site in 1993 after tribal objections."
+      },
+      "reflect": "The same event was called a victory and a massacre. Who gets to decide which word goes on the sign?"
+    },
+    "navajo-long-walk": {
+      "question": {
+        "prompt": "What did the Treaty of 1868 allow?",
+        "options": [
+          "The Army to stay at Bosque Redondo",
+          "Settlers to take the rest of Navajo country",
+          "The Diné to return to part of their homeland"
+        ],
+        "answer": 2,
+        "explain": "It ended the internment and set out a reservation of about 3.5 million acres."
+      },
+      "reflect": "The Diné negotiated their way home. What does this story lose if it is told only as one of defeat?"
+    },
+    "marias-massacre": {
+      "question": {
+        "prompt": "What do the records say about the band that Baker's troops attacked?",
+        "options": [
+          "It was not the band they had been sent to find",
+          "It had attacked first",
+          "It was made up only of warriors"
+        ],
+        "answer": 0,
+        "explain": "Chief Heavy Runner was shot after showing papers that said he was a friend to the whites. Many in the camp were sick with smallpox."
+      },
+      "reflect": "Baker's count and Agent Pease's count of the dead differed sharply. How would you decide which to trust?"
+    },
+    "atlantic-slave-trade-ouidah": {
+      "question": {
+        "prompt": "How did Dahomey's role change from the mid-1700s?",
+        "options": [
+          "It ended its part in the trade",
+          "It also bought captives from farther inland and sold them on",
+          "It began buying captives from Europe"
+        ],
+        "answer": 1,
+        "explain": "Earlier kings had relied on slave-raiding. European traders had run posts at Ouidah since the 1670s."
+      },
+      "reflect": "African rulers and European traders both profited. How can responsibility be shared without letting anyone off?"
+    },
+    "spanish-american-war": {
+      "question": {
+        "prompt": "What was Spain's 'reconcentration' policy in Cuba?",
+        "options": [
+          "Moving Spanish troops back to Havana",
+          "Forcing rural Cubans into fortified towns and camps",
+          "Dividing Cuba into free states"
+        ],
+        "answer": 1,
+        "explain": "Many died of hunger and disease. President McKinley told Congress: 'it was not civilized warfare; it was extermination.'"
+      },
+      "reflect": "The war was argued for on humanitarian grounds and ended with new U.S. territories. How would you weigh the two?"
+    },
+    "samar-campaign-1901": {
+      "question": {
+        "prompt": "What was Gen. Jacob Smith's punishment after his court-martial?",
+        "options": [
+          "Ten years in prison",
+          "He was admonished and forced to retire",
+          "None, he was acquitted"
+        ],
+        "answer": 1,
+        "explain": "He was convicted of conduct prejudicial to good order and discipline. Smith had treated Filipino boys aged ten and older as combatants."
+      },
+      "reflect": "The attack at Balangiga came first. Does an attack change what is allowed in response?"
+    },
+    "bud-dajo-massacre": {
+      "question": {
+        "prompt": "What did President Theodore Roosevelt say about the officers and men at Bud Dajo?",
+        "options": [
+          "That they deserved 'the heartiest admiration and praise'",
+          "That they should be court-martialed",
+          "That he regretted the deaths"
+        ],
+        "answer": 0,
+        "explain": "The War Department cables in Senate Document 289 reported about 600 killed, including a considerable number of women and children."
+      },
+      "reflect": "The families were refusing a tax and colonial rule. How does a government turn a refusal into a battle?"
+    },
+    "us-occupation-of-haiti": {
+      "question": {
+        "prompt": "What happened when Haiti's legislature rejected the U.S.-backed constitution?",
+        "options": [
+          "The U.S. withdrew the draft",
+          "It was put to a vote in Washington",
+          "The U.S. forced the legislature's dissolution"
+        ],
+        "answer": 2,
+        "explain": "The constitution allowed foreign land ownership. The legislature stayed dissolved until 1929."
+      },
+      "reflect": "What does an occupation leave behind after the last soldiers go home?"
+    },
+    "us-occupation-dominican-republic": {
+      "question": {
+        "prompt": "What did the 1921 to 1922 Senate committee conclude?",
+        "options": [
+          "That the intervention was justified but the administration ineffective",
+          "That the Marines had committed no violence",
+          "That the occupation was illegal"
+        ],
+        "answer": 0,
+        "explain": "It heard Dominican testimony but said it could not substantiate the charges of abuse. A later Marine Corps history does record a captain facing a tribunal for beating a prisoner and ordering four shot."
+      },
+      "reflect": "The committee investigated its own government. How much weight would you give its finding, and why?"
+    },
+    "us-occupation-nicaragua": {
+      "question": {
+        "prompt": "Who led the guerrilla war against the U.S. Marines?",
+        "options": [
+          "Anastasio Somoza",
+          "Augusto César Sandino",
+          "José Santos Zelaya"
+        ],
+        "answer": 1,
+        "explain": "Sandino fought for about five years. The last Marines left on January 2, 1933."
+      },
+      "reflect": "The records give a count of Marines killed but no figure for Nicaraguans. What does a missing number tell you?"
+    },
+    "korean-war": {
+      "question": {
+        "prompt": "How did the fighting in Korea formally stop?",
+        "options": [
+          "With a peace treaty in 1953",
+          "With an armistice, and no peace treaty has been signed",
+          "With North Korea's surrender"
+        ],
+        "answer": 1,
+        "explain": "The armistice was signed at Panmunjom on July 27, 1953."
+      },
+      "reflect": "All sides killed civilians and prisoners. Why might each side remember only some of those killings?"
+    },
+    "vietnam-war": {
+      "question": {
+        "prompt": "Of some 270 million cluster bomblets dropped on Laos, about how many did not explode?",
+        "options": [
+          "8 million",
+          "30 million",
+          "80 million"
+        ],
+        "answer": 2,
+        "explain": "Weapons like these can go on killing for decades after a war ends."
+      },
+      "reflect": "Declassified Army records showed crimes that went unpunished. What should happen when proof comes out decades later?"
+    },
+    "panama-invasion-1989": {
+      "question": {
+        "prompt": "How did Americas Watch's civilian death estimate compare with the Pentagon's original figure?",
+        "options": [
+          "It was about 50 percent higher",
+          "It was the same",
+          "It was lower"
+        ],
+        "answer": 0,
+        "explain": "Americas Watch estimated at least 280 to 305, against the Pentagon's 202. In 2018 a human rights commission found that the operation broke basic principles such as distinction and proportionality."
+      },
+      "reflect": "Counts by armies and by independent groups often differ. What would you want to know about how each was made?"
+    },
+    "iraq-war": {
+      "question": {
+        "prompt": "What does the Iraq Body Count figure on this map cover?",
+        "options": [
+          "Only deaths caused by U.S. forces",
+          "Only soldiers",
+          "Civilian deaths from direct violence by all parties"
+        ],
+        "answer": 2,
+        "explain": "It documented between 186,694 and 210,038 deaths from 2003 to 2023. Insurgents, militias, U.S. forces and contractors all killed civilians."
+      },
+      "reflect": "Who bears responsibility for deaths that an invasion sets in motion but others carry out?"
+    },
+    "haditha-killings": {
+      "question": {
+        "prompt": "How many of the accused Marines served prison time for Haditha?",
+        "options": [
+          "None",
+          "One",
+          "Eight"
+        ],
+        "answer": 0,
+        "explain": "The squad leader's 13 charges were dropped for one count of dereliction of duty. He was demoted and spent no time in confinement."
+      },
+      "reflect": "The investigation took about six years. What does delay do to justice?"
+    },
+    "nisour-square-shooting": {
+      "question": {
+        "prompt": "What happened to the four Blackwater guards after they were convicted?",
+        "options": [
+          "They served their full sentences",
+          "They were pardoned in December 2020",
+          "They were retried in Iraq"
+        ],
+        "answer": 1,
+        "explain": "Fourteen Iraqi civilians had been killed. The UN human rights office said the pardons contribute 'to impunity'."
+      },
+      "reflect": "The guards worked for a private company. Should contractors in a war zone answer to different rules than soldiers?"
+    },
+    "operation-ajax-iran-1953": {
+      "question": {
+        "prompt": "When were CIA documents posted that included its first formal acknowledgement of helping carry out the coup?",
+        "options": [
+          "1954",
+          "1979",
+          "2013"
+        ],
+        "answer": 2,
+        "explain": "U.S. officials had denied involvement for decades. In 2017 the State Department published the operational records."
+      },
+      "reflect": "Many Iranians cite 1953 when explaining distrust of the United States. How can a covert action shape relations for generations?"
+    },
+    "operation-pbsuccess-guatemala-1954": {
+      "question": {
+        "prompt": "Which reform by President Árbenz took unused land from owners that included the United Fruit Company?",
+        "options": [
+          "Land reform",
+          "Banking reform",
+          "Army reform"
+        ],
+        "answer": 0,
+        "explain": "The Eisenhower administration saw him as a communist risk. The CIA armed a rebel force and ran a radio propaganda station."
+      },
+      "reflect": "Officials cited communism, and a U.S. company had lost land. How would you find out which mattered more?"
+    },
+    "cia-assassination-plots": {
+      "question": {
+        "prompt": "What did the Church Committee conclude about Patrice Lumumba's killing?",
+        "options": [
+          "The CIA carried it out with poison",
+          "The CIA had sent poison, but the committee found no U.S. involvement in his killing",
+          "The CIA had no plan to kill him"
+        ],
+        "answer": 1,
+        "explain": "The poison was carried to the Congo in 1960 and never used. In 1976 President Ford banned political assassination by executive order."
+      },
+      "reflect": "The committee separated what was planned from what was done. Why does that distinction matter?"
+    },
+    "operation-chaos-shamrock-minaret": {
+      "question": {
+        "prompt": "What was the CIA's Operation CHAOS trying to prove, and never did?",
+        "options": [
+          "That foreign powers controlled the anti-war movement",
+          "That telegraph companies were spying",
+          "That Congress was leaking secrets"
+        ],
+        "answer": 0,
+        "explain": "The findings led to the 1978 Foreign Intelligence Surveillance Act, which set up a court to approve surveillance."
+      },
+      "reflect": "These programs ran for years despite legal limits. What makes a limit on a secret agency real?"
+    },
+    "iran-contra-affair": {
+      "question": {
+        "prompt": "Why was sending arms money to the Contras a problem in U.S. law?",
+        "options": [
+          "The Contras were a U.S. enemy",
+          "Congress had banned such aid in the Boland Amendment",
+          "The Supreme Court had forbidden all arms sales"
+        ],
+        "answer": 1,
+        "explain": "The prosecutor won 11 convictions. Two were overturned on appeal, and President George H.W. Bush pardoned six people in 1992."
+      },
+      "reflect": "Some officials believed they were saving hostages. When, if ever, does a good aim excuse breaking the law?"
+    },
+    "iraq-wmd-claims": {
+      "question": {
+        "prompt": "What did the Senate Intelligence Committee say in 2004 about most key judgments in the 2002 intelligence estimate?",
+        "options": [
+          "They were correct but came too late",
+          "They were written by the UN",
+          "They were overstated or not supported by the underlying intelligence"
+        ],
+        "answer": 2,
+        "explain": "The Iraq Survey Group found no evidence of weapons stockpiles before the war."
+      },
+      "reflect": "Investigations disagree on whether officials knowingly misled the public. What evidence would settle it for you?"
+    },
+    "herero-nama-genocide": {
+      "question": {
+        "prompt": "What record shows General von Trotha's intent toward the Herero?",
+        "options": [
+          "His written order of October 2, 1904",
+          "A film of the battle",
+          "A confession at trial"
+        ],
+        "answer": 0,
+        "explain": "The order said any Herero found within the German frontier should be shot. Germany now recognizes the events as genocide."
+      },
+      "reflect": "Recognition came more than a century later. What should follow after a state admits genocide?"
+    },
+    "assyrian-greek-genocides": {
+      "question": {
+        "prompt": "Which body passed a 2007 resolution calling the Ottoman campaign against Assyrians and Greeks a genocide?",
+        "options": [
+          "The UN Security Council",
+          "The International Association of Genocide Scholars",
+          "The League of Nations"
+        ],
+        "answer": 1,
+        "explain": "More than 80 percent of voting members were in favor."
+      },
+      "reflect": "These killings are less widely known than the Armenian genocide. Why do some victims get remembered less?"
+    },
+    "holodomor": {
+      "question": {
+        "prompt": "What did Soviet authorities do in January 1933, as people starved?",
+        "options": [
+          "Cancelled the grain quotas",
+          "Invited foreign aid",
+          "Restricted peasants from leaving Ukraine and the Kuban to look for food"
+        ],
+        "answer": 2,
+        "explain": "Officials had also seized grain and other food, and blacklisted villages that fell short of their quotas."
+      },
+      "reflect": "Historians debate how to prove intent when the weapon is hunger. What would count as proof?"
+    },
+    "holocaust": {
+      "question": {
+        "prompt": "By the U.S. Holocaust Memorial Museum's figures, about how many Jews were killed in mass shootings?",
+        "options": [
+          "About 200,000",
+          "About 2 million",
+          "About 5 million"
+        ],
+        "answer": 1,
+        "explain": "About 2.7 million more were killed at killing centers. Others died in ghettos, camps and other violence."
+      },
+      "reflect": "Much of the evidence comes from the killers' own transport lists and reports. Why would a state record its own crimes?"
+    },
+    "roma-sinti-genocide": {
+      "question": {
+        "prompt": "What happened at the 'Gypsy family camp' at Auschwitz-Birkenau in August 1944?",
+        "options": [
+          "It was liquidated in a single night",
+          "It was liberated by Allied troops",
+          "It was moved to Germany"
+        ],
+        "answer": 0,
+        "explain": "The museum estimates that at least 250,000 Roma and Sinti were killed, and possibly as many as 500,000."
+      },
+      "reflect": "The estimate has a very wide range. What does that say about who was counted, and who was not?"
+    },
+    "bangladesh-1971": {
+      "question": {
+        "prompt": "What did 20 officers at the U.S. Consulate in Dacca do in 1971?",
+        "options": [
+          "Joined the Pakistan Army",
+          "Closed the consulate in secret",
+          "Signed a dissent telegram saying their government had failed to denounce atrocities"
+        ],
+        "answer": 2,
+        "explain": "They wrote that 'the overworked term genocide is applicable.'"
+      },
+      "reflect": "The officers put their names to a protest against their own government. What might it have cost them, and what did it achieve?"
+    },
+    "cambodia-khmer-rouge": {
+      "question": {
+        "prompt": "When were Nuon Chea and Khieu Samphan convicted of genocide?",
+        "options": [
+          "1979",
+          "1998",
+          "2018"
+        ],
+        "answer": 2,
+        "explain": "That was almost 40 years after the regime fell. A UN-backed court gave both life sentences."
+      },
+      "reflect": "Is a verdict four decades later still worth having? Who is it for?"
+    },
+    "guatemala-maya-genocide": {
+      "question": {
+        "prompt": "What happened to the 2013 genocide verdict against Efraín Ríos Montt?",
+        "options": [
+          "The Constitutional Court overturned it less than two weeks later",
+          "He served his full 80 years",
+          "It was upheld by the UN"
+        ],
+        "answer": 0,
+        "explain": "The UN-backed truth commission had already concluded in 1999 that agents of the state committed acts of genocide against Maya groups."
+      },
+      "reflect": "A truth commission and a criminal court do different jobs. What can each one give to survivors?"
+    },
+    "anfal-campaign": {
+      "question": {
+        "prompt": "What was Human Rights Watch's 1993 finding of genocide based on?",
+        "options": [
+          "Satellite photographs only",
+          "Several tons of captured Iraqi government documents",
+          "A confession by Saddam Hussein"
+        ],
+        "answer": 1,
+        "explain": "Recordings of Ali Hassan al-Majid's own meetings were also recovered."
+      },
+      "reflect": "Iraq had used chemical weapons on Kurdish villages. What do you think other governments should have done in 1988?"
+    },
+    "rwanda-genocide-tutsi": {
+      "question": {
+        "prompt": "What was historic about the 1998 judgment against Jean-Paul Akayesu?",
+        "options": [
+          "It was the first trial ever held in Rwanda",
+          "It was the first judgment by an international court for genocide",
+          "It ended the civil war"
+        ],
+        "answer": 1,
+        "explain": "The tribunal also held that rape can be an act of genocide."
+      },
+      "reflect": "Radio helped drive the killing. When does speech become part of a crime?"
+    },
+    "srebrenica-genocide": {
+      "question": {
+        "prompt": "What did the International Court of Justice find about Serbia in 2007?",
+        "options": [
+          "That it committed the genocide",
+          "That no genocide took place",
+          "That it did not commit the genocide but broke its duty to prevent it"
+        ],
+        "answer": 2,
+        "explain": "The court found that Bosnian Serb forces committed the acts of genocide."
+      },
+      "reflect": "Srebrenica was a UN 'safe area'. What does a promise of protection require of those who make it?"
+    },
+    "darfur-genocide": {
+      "question": {
+        "prompt": "How did the U.S. and a UN commission differ over Darfur in 2004 and 2005?",
+        "options": [
+          "The U.S. said genocide; the UN commission found no genocide policy, but crimes against humanity and war crimes",
+          "The UN said genocide; the U.S. denied any crimes",
+          "Both said there was no evidence of crimes"
+        ],
+        "answer": 0,
+        "explain": "By 2008 the UN said more than 2.7 million people had been driven from their homes."
+      },
+      "reflect": "Does it matter to victims which legal word is used? Does it matter to governments?"
+    },
+    "yazidi-genocide": {
+      "question": {
+        "prompt": "Where did a court issue the first judgment for genocide against the Yazidis?",
+        "options": [
+          "Baghdad",
+          "The Hague",
+          "Frankfurt"
+        ],
+        "answer": 2,
+        "explain": "In 2021 a German court convicted a former ISIS member over the enslavement of a Yazidi woman and her daughter, and the girl's death."
+      },
+      "reflect": "The crimes took place in Iraq and the trial was in Germany. Should any country be able to try genocide?"
+    },
+    "rohingya-genocide": {
+      "question": {
+        "prompt": "About how many Rohingya had fled to Bangladesh by mid-December 2017?",
+        "options": [
+          "More than 64,000",
+          "More than 647,000",
+          "More than 6 million"
+        ],
+        "answer": 1,
+        "explain": "In November 2026 the International Court of Justice ruled 9 to 6 that Myanmar committed genocide against the Rohingya."
+      },
+      "reflect": "The case was brought by The Gambia, thousands of miles away. Why might a distant country act?"
+    },
+    "sudan-rsf-genocide": {
+      "question": {
+        "prompt": "How long did the siege of El Fasher last before the RSF took it in October 2025?",
+        "options": [
+          "18 days",
+          "6 months",
+          "18 months"
+        ],
+        "answer": 2,
+        "explain": "The siege was followed by mass killings, gang rapes and abductions. UN investigators described 'hallmarks of genocide'."
+      },
+      "reflect": "The siege lasted a year and a half. What stands between knowing about a danger and acting on it?"
+    },
+    "cia-detention-interrogation": {
+      "question": {
+        "prompt": "What did the Senate Intelligence Committee find about the CIA's techniques?",
+        "options": [
+          "They produced intelligence that could not be had any other way",
+          "They did not produce unique intelligence and were misrepresented to policymakers",
+          "They were approved by the UN"
+        ],
+        "answer": 1,
+        "explain": "President Obama banned the techniques in January 2009. The committee's summary was released in December 2014."
+      },
+      "reflect": "The public learned this from a report on classified files. Who should decide when secrets like these come out?"
+    },
+    "universal-declaration-of-human-rights": {
+      "question": {
+        "prompt": "How did the vote on the Universal Declaration go in 1948?",
+        "options": [
+          "None against, eight abstentions",
+          "Unanimous, with no abstentions",
+          "It passed by one vote"
+        ],
+        "answer": 0,
+        "explain": "Eleanor Roosevelt chaired the drafting committee."
+      },
+      "reflect": "The Declaration is not a treaty. How can a document without legal force still change things?"
+    },
     "jeffrey-epstein-case": {
       "question": {
         "prompt": "What did the Justice Department's own review find about the 2007 deal?",

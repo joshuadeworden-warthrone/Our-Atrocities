@@ -450,13 +450,15 @@
           '<span style="color:' + markerColor(e) + '">' + esc(glyph(e)) + ' ' + esc(isTheory(e) ? evidenceLabel[e.evidence_strength] : (ti.label || '')) + '</span><br>' +
           '<b>' + esc(e.title) + '</b><br><span style="opacity:.75">' + esc(e.date.display) + ' · click to open</span></div>';
       })
-      .onObjectClick(function (e, ev) { if(window.OAAtlas&&window.OAAtlas.suppressGeography(ev))return;openStory(e.id); })
+      .onObjectClick(function (e, ev) { if(window.OAAtlas&&window.OAAtlas.suppressGeography(ev))return;markerClick(e); })
       .onObjectHover(function (e) {
         if (hoverObj && window.OAIcons) window.OAIcons.setHover(hoverObj, false);
         hoverObj = e ? iconCache[iconKey(e)] : null;
         if (hoverObj && window.OAIcons) window.OAIcons.setHover(hoverObj, true);
         $('globe').style.cursor = e ? 'pointer' : '';
       })
+      .onGlobeClick(function (at, ev) { if(window.OAAtlas&&window.OAAtlas.suppressGeography(ev))return; if (finding() && at) dropPin(at.lat, at.lng); })
+      .pointsData([]).pointLat('lat').pointLng('lng').pointColor(function () { return '#ffffff'; }).pointAltitude(0.015).pointRadius(0.45).pointsTransitionDuration(0)
       .ringLat(function (e) { return plat(e); })
       .ringLng(function (e) { return plng(e); })
       .ringColor(function (e) { var c = markerColor(e); return function (t) { return hexA(c, 1 - t); }; })
@@ -524,6 +526,7 @@
             })
             .onPolygonClick(function (d, ev, at) {
               if(window.OAAtlas&&window.OAAtlas.suppressGeography(ev))return;
+              if (finding()) { if (at && typeof at.lat === 'number') dropPin(at.lat, at.lng); return; }
               // States sit on top of the U.S. outline: a click or tap inside a state opens that state, not the whole country.
               if (d && d.properties.kind === 'country' && d.properties.name === 'United States of America') {
                 var st = at && typeof at.lat === 'number' && states.find(function (f) { return featureContains(f, at.lng, at.lat); });
@@ -603,7 +606,7 @@
       el.innerHTML = '<button type="button" class="node" aria-label="' + esc(e.title) + '"><span class="oa-node-symbol" aria-hidden="true">' + esc(glyph(e)) + '</span></button>' +
         '<span class="node-shadow"></span><span class="node-label"><b>' + esc(e.title) + '</b><br>' + esc(e.date.display) + '</span>';
       if(window.OAAtlas)window.OAAtlas.bindMarker(el.querySelector('.node'));
-      el.querySelector('.node').addEventListener('click', function (ev) { ev.stopPropagation(); openStory(e.id); });
+      el.querySelector('.node').addEventListener('click', function (ev) { ev.stopPropagation(); markerClick(e); });
       el.addEventListener('mouseenter', function () { labelHover = el; fitLabel(el); kickLabelLoop(); });
       el.addEventListener('focusin', function () { labelHover = el; fitLabel(el); kickLabelLoop(); });
       el.addEventListener('mouseleave', function () { if (labelHover === el) labelHover = null; });
@@ -670,6 +673,7 @@
     if(window.OAAtlas)window.OAAtlas.bindMarker(button);
     button.addEventListener('click', function(ev) {
       ev.stopPropagation();
+      if (finding()) { dropPin(e.location.lat, e.location.lng); return; }
       if (window.OAAtlas) window.OAAtlas.openCluster(e.members, button, function(){
         if (globe) globe.pointOfView(framing(e,Math.max(.16,globe.pointOfView().altitude*.48)), 650);
       });
@@ -702,7 +706,7 @@
   }
   function renderClustered(force) {
     if(!globe)return;
-    var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event,window.OAAtlas.layerOptions().density) : {singles:markerList,clusters:[]};
+    var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event||tourEventId,tour.active?'detailed':window.OAAtlas.layerOptions().density) : {singles:markerList,clusters:[]};
     var nextClusters=new Map();data.clusters=data.clusters.map(function(g){var old=stableClusters.get(g.id)||g;nextClusters.set(g.id,old);return old;});stableClusters=nextClusters;visibleAtlasMarkers=data.clusters.concat(data.singles);
     var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',')+';'+atlasLabelRecords.map(function(e){return e.id;}).join(',')+';'+use3DIcons;
     if(!force && key===lastClusterSignature)return;lastClusterSignature=key;
@@ -965,7 +969,7 @@
     return h;
   }
   function ordered() {
-    return shown.slice().sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
+    return shown.filter(function (e) { return !e._stop; }).sort(function (a, b) { return (startYear(a) || 0) - (startYear(b) || 0); });
   }
   function navHtml(e) {
     var list = ordered(), i = list.findIndex(function (x) { return x.id === e.id; });
@@ -1007,7 +1011,13 @@
     if (!globe) return;
     flight++;
     var cur = globe.pointOfView();
-    globe.pointOfView(pov || { lat: cur.lat, lng: cur.lng, altitude: 2.2 }, 1400);
+    pov = pov || { lat: cur.lat, lng: cur.lng, altitude: 2.2 };
+    // On a phone the lesson panel covers the lower half, so lift the globe into the part still in view.
+    if (tour.active && tour.phase !== 'find' && window.innerWidth <= 700) {
+      var on = tour.i >= 0 && tour.steps[Math.min(tour.i, tour.steps.length - 1)].event;
+      pov = { lat: Math.max(-60, (tour.phase === 'check' ? plat(on) : pov.lat) - 38), lng: tour.phase === 'check' ? plng(on) : pov.lng, altitude: 2.8 };
+    }
+    globe.pointOfView(pov, 1400);
   }
 
   function openStory(id, opts) {
@@ -1018,7 +1028,7 @@
       var sec = isGood(e) ? 'good' : isTheory(e) ? 'claims' : isCovert(e) ? 'covert' : isNow(e) && state.section === 'now' ? 'now' : '';
       if (state.section !== sec) { state.section = sec; state.covert = sec === 'covert'; syncControls(); renderLegend(); refreshColors(); update(); showTopics(false); }
     }
-    if (state.from != null && endYear(e) != null && endYear(e) < state.from) {
+    if (!tour.active && state.from != null && endYear(e) != null && endYear(e) < state.from) {
       // Opening an older event moves the timeline back far enough to show it.
       state.from = null; $('f-from').value = ''; syncTimeline(); update();
     }
@@ -1043,7 +1053,11 @@
     if (ack) ack.addEventListener('click', function () { acknowledged[id] = true; openStory(id, { noFly: true }); });
     el.querySelector('.close').addEventListener('click', closeStory);
     Array.prototype.forEach.call(el.querySelectorAll('[data-go]'), function (b) {
-      b.addEventListener('click', function () { if (tour.active) endTour(); openStory(b.getAttribute('data-go')); });
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-go'), at = tour.active ? tour.steps.findIndex(function (s) { return s.event.id === id; }) : -1;
+        if (at !== -1) { goTo(at); return; }   // "Earlier" and "Later" stay inside the lesson
+        if (tour.active) endTour(); openStory(id);
+      });
     });
     bindLearning(e, el);
     var sb = el.querySelector('[data-share]');
@@ -1686,11 +1700,12 @@
   function tourSteps(def, key) {
     var byId = {};
     events.forEach(function (e) { byId[e.id] = e; });
-    return def.steps.map(function (s, k) {
+    return (def.steps || []).map(function (s, k) {
       var e = s.event && byId[s.event];
       if (!e && s.title && s.place) {
         e = { id: 'stop-' + (key || 'lesson') + '-' + k, _stop: true, title: s.title, date: { display: s.date || '' },
-          location: { name: s.place.name || '', lat: s.place.lat, lng: s.place.lng }, type: { primary: def.icon || '' } };
+          location: { name: s.place.name || '', lat: s.place.lat, lng: s.place.lng }, type: { primary: def.icon || '' },
+          status: 'published', responsible: [], sources: s.sources || [], sections: { what_happened: s.text || '' } };
       }
       if (!e) return null;
       var q = s.quiz || (e._stop ? null : (learning[e.id] || {}).question) || null;
@@ -1722,7 +1737,7 @@
       var n = l.steps.length, p = loadProgress(l.key);
       var at = Math.max(0, Math.min(n, p.done ? n : p.i + 1));
       var pct = Math.round(at / n * 100);
-      var cta = p.done ? 'Review' : at > 0 ? 'Continue: lesson ' + Math.min(n, at + (p.i >= 0 ? 0 : 1)) + ' of ' + n : 'Start';
+      var cta = p.done ? 'Review' : at > 0 ? 'Continue: stop ' + Math.min(n, at + (p.i >= 0 ? 0 : 1)) + ' of ' + n : 'Start';
       var g = window.OAIcons ? window.OAIcons.glyphs[l.def.icon] || '◆' : '◆';
       var cover = lessonCover(l);
       var art = '<div class="lesson-art" style="--c:' + color(l.def.icon) + '"><span class="lesson-glyph">' + esc(g) + '</span>' +
@@ -1731,13 +1746,14 @@
       var chapters = [];
       l.steps.forEach(function (s) { if (s.chapter && chapters.indexOf(s.chapter) === -1) chapters.push(s.chapter); });
       return '<article class="lesson-card" style="--c:' + color(l.def.icon) + '">' + art +
-        '<div class="lesson-info"><span class="eyebrow">' + n + ' lessons · about ' + Math.max(5, Math.round(n * 1.5)) + ' min</span>' +
+        '<div class="lesson-info"><span class="eyebrow">' + n + ' stops · about ' + Math.max(5, n * 2) + ' min</span>' +
         '<h3>' + esc(l.def.title) + '</h3><p>' + esc(l.def.blurb || '') + '</p>' +
         ((l.def.learn || []).length ? '<ul class="learn">' + l.def.learn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
         (chapters.length > 1 ? '<p class="chapters">' + chapters.map(esc).join(' · ') + '</p>' : '') +
         '<div class="lesson-progress" aria-label="' + pct + '% complete"><span style="width:' + pct + '%"></span></div>' +
         '<button type="button" class="primary" data-lesson="' + esc(l.key) + '">' + esc(cta) + '</button>' +
         ' <button type="button" class="link" data-worksheet="' + esc(l.key) + '">Printable worksheet</button>' +
+        ' <button type="button" class="link" data-lesson-link="' + esc(l.key) + '">Copy link to this lesson</button>' +
         (at > 0 ? ' <button type="button" class="link" data-restart="' + esc(l.key) + '">Start over</button>' : '') +
         '</div></article>';
     }).join('') || '<p class="notes">Lessons will appear here once their events are on the map.</p>';
@@ -1791,7 +1807,9 @@
       var ws = ev.target.closest('[data-worksheet]');
       if (ws) { openWorksheet(ws.getAttribute('data-worksheet')); return; }
       var b = ev.target.closest('[data-lesson]'), r = ev.target.closest('[data-restart]');
-      if (r) { try { localStorage.removeItem('oa-tour-' + r.getAttribute('data-restart') + '-pos'); } catch (e) {} startTour(r.getAttribute('data-restart'), false); }
+      var ln = ev.target.closest('[data-lesson-link]');
+      if (ln) { copyText(siteBase() + '#lesson=' + ln.getAttribute('data-lesson-link'), ln, 'Link copied'); return; }
+      if (r) { resetLesson(r.getAttribute('data-restart')); startTour(r.getAttribute('data-restart'), false); }
       else if (b) startTour(b.getAttribute('data-lesson'), true);
     });
   }
@@ -1805,36 +1823,162 @@
     try { localStorage.setItem('oa-tour-' + tour.name + '-pos', JSON.stringify({ i: Math.min(tour.i, tour.steps.length - 1), done: done })); } catch (e) {}
   }
   var study = (function () { try { return JSON.parse(localStorage.getItem('oa-learning')) || {}; } catch (e) { return {}; } })();
-  study.answers = study.answers || {}; study.notes = study.notes || {};
+  study.answers = study.answers || {}; study.notes = study.notes || {}; study.lab = study.lab || {};
   function saveStudy() { try { localStorage.setItem('oa-learning', JSON.stringify(study)); } catch (e) {} }
+  /* While a lesson runs, the globe, the 2D map and the list hold only that lesson's stops. The reader's own
+     filters are left untouched in `state`, so ending the lesson brings their view back exactly as it was. */
+  function lessonEvents() {
+    var seen = {}, out = [];
+    tour.steps.forEach(function (s) { if (!seen[s.event.id]) { seen[s.event.id] = 1; if (s.event.id !== tour.hidden) out.push(s.event); } });
+    if (tour.showAll) events.forEach(function (e) { if (!seen[e.id] && matches(e)) out.push(e); });
+    return out;
+  }
+  function lessonFromHash() {
+    var k = new URLSearchParams(location.hash.replace(/^#/, '')).get('lesson');
+    return k && tours[k] ? k : '';
+  }
+  // Number the markers in lesson order, and show which stop is current and which are done.
+  function markLessonStops() {
+    var numbered = {};
+    tour.steps.forEach(function (s, k) {
+      if (numbered[s.event.id]) return; numbered[s.event.id] = 1;
+      var el = nodeElement(s.event), now = tour.steps[tour.i], here = !!now && tour.phase !== 'check' && now.event.id === s.event.id;
+      el.dataset.stop = k + 1;
+      var num = el.querySelector('.lab-num');
+      if (!num) { num = document.createElement('span'); num.className = 'lab-num'; num.setAttribute('aria-hidden', 'true'); el.appendChild(num); }
+      num.textContent = k + 1;
+      el.classList.toggle('active', here && !tour.hidden);
+      el.classList.toggle('visited', k < tour.i);
+    });
+  }
+  function clearLessonStops() {
+    tour.steps.forEach(function (s) {
+      var el = nodeCache[s.event.id]; if (!el) return;
+      var num = el.querySelector('.lab-num'); if (num) num.remove();
+      delete el.dataset.stop; el.classList.remove('active', 'visited');
+      if (s.event._stop) delete nodeCache[s.event.id];
+    });
+  }
+  // Lesson-only stops often share a city with an event. Nudge them apart so both markers can be reached.
+  function spreadLessonStops(steps) {
+    var placed = [];
+    steps.forEach(function (s) {
+      var e = s.event, near = placed.filter(function (p) { return Math.abs(p.location.lat - e.location.lat) < 0.15 && Math.abs(p.location.lng - e.location.lng) < 0.15; }).length;
+      if (e._stop && near) {
+        var a = near * 2.39996 + 1, r = 0.75 * Math.sqrt(near);
+        e._lat = e.location.lat + r * Math.sin(a); e._lng = e.location.lng + r * Math.cos(a) / Math.max(0.3, Math.cos(e.location.lat * Math.PI / 180));
+      }
+      placed.push(e);
+    });
+  }
+  function markerClick(e) {
+    if (!tour.active) { openStory(e.id); return; }
+    if (finding()) { dropPin(plat(e), plng(e)); return; }
+    var at = tour.steps.findIndex(function (s) { return s.event.id === e.id; });
+    if (at !== -1) goTo(at); else openStory(e.id);
+  }
+  function labKey(part) { return 'lesson:' + tour.name + ':' + part; }
+  function interactive() { return study.mode !== 'read' && !!window.OALessonLab; }
+  function onGlobe() { return !!globe && (document.body.dataset.atlasView || 'globe') === 'globe'; }
+  function finding() { return tour.active && tour.phase === 'find' && !tour.pin; }
+  function resetLesson(name) {
+    var def = tours[name]; if (!def) return;
+    try { localStorage.removeItem('oa-tour-' + name + '-pos'); } catch (e) {}
+    tourSteps(def, name).forEach(function (s) { delete study.answers[s.qkey]; });
+    Object.keys(study.lab).forEach(function (k) { if (k.indexOf('lesson:' + name + ':') === 0) delete study.lab[k]; });
+    saveStudy();   // the reader's written notes are kept
+  }
+  function copyText(text, btn, done) {
+    var label = btn.textContent, ok = function () { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () { prompt('Copy this', text); }); else prompt('Copy this', text);
+  }
   function startTour(name, resume) {
     var def = tours[name];
     if (!def) return;
+    if (tour.active) endTour(true);
     closeAboutPanel();
     $('lessons').hidden = true;
-    $('story').hidden = true;
+    $('story').hidden = true; state.event = ''; state.person = '';
+    if (window.OAAtlas) window.OAAtlas.closeCluster(false);
+    $('filters').classList.remove('open'); document.body.classList.remove('filters-open'); $('toggle-filters').setAttribute('aria-expanded', 'false');
+    var hint = document.querySelector('.first-hint'); if (hint) hint.remove();
     showTopics(false); $('topics-open').hidden = true;
     var progress = loadProgress(name);
     var steps = tourSteps(def, name);
-    tour = { active: true, name: name, def: def, steps: steps, i: -1 };
-    if (resume && !progress.done && progress.i >= 0 && progress.i < steps.length) tour.i = progress.i;
+    if (!steps.length) return;
+    spreadLessonStops(steps);
+    tour = { active: true, name: name, def: def, steps: steps, i: -1, phase: '', hidden: null, pin: null, showAll: false,
+      plan: window.OALessonLab ? window.OALessonLab.plan(steps) : steps.map(function () { return { open: null, after: 'quiz', check: null }; }) };
     document.body.classList.add('touring');
     $('tour').hidden = false;
+    goTo(resume && !progress.done && progress.i >= 0 && progress.i < steps.length ? progress.i : -1);
+  }
+  function endTour(quiet) {
+    clearLessonStops();
+    tour.active = false; tour.hidden = null; tour.pin = null; tour.phase = '';
+    tourEventId = null;
+    document.body.classList.remove('touring', 'tour-finding');
+    $('tour').hidden = true;
+    if (globe) { globe.arcsData([]); globe.pointsData([]); }
+    showTopics(false);
+    update();   // back to the reader's own filters
+    if (quiet !== true) flyOut();
+  }
+  // Each stop opens with an activity (find it on the globe, or a first guess), then the reading, then sometimes a checkpoint.
+  function goTo(i, phase) {
+    var n = tour.steps.length, s = tour.steps[i], p = tour.plan[i];
+    tour.i = i; tour.pin = null;
+    if (!s || i >= n) tour.phase = '';
+    else if (phase) tour.phase = phase;
+    else if (!interactive()) tour.phase = 'read';
+    else if (p.open === 'find' && onGlobe() && study.lab[labKey('find:' + i)] == null) tour.phase = 'find';
+    else if (p.open === 'guess' && study.answers[s.qkey] == null) tour.phase = 'guess';
+    else tour.phase = 'read';
     renderTour();
   }
-  function endTour() {
-    tour.active = false;
-    tourEventId = null;
-    document.body.classList.remove('touring');
-    $('tour').hidden = true;
-    if (globe) globe.arcsData([]);
-    showTopics(false);
-    setNodes(shown);
-    renderHistogram();
-    if (state.color !== "party") renderLegend();
-    flyOut();
+  function tourNext() {
+    var i = tour.i, n = tour.steps.length;
+    if (i >= n) { endTour(); openLessons(); return; }
+    if (i < 0) { goTo(0); return; }
+    if (tour.phase === 'find' && !tour.pin) { dropPin(null); return; }
+    if (tour.phase === 'find' || tour.phase === 'guess') { goTo(i, 'read'); return; }
+    if (tour.phase === 'read' && interactive() && tour.plan[i].check != null) { goTo(i, 'check'); return; }
+    goTo(i + 1);
   }
-  function goTo(i) { tour.i = i; renderTour(); }
+  function tourBack() {
+    if (tour.i < 0) return;
+    if (tour.phase === 'check') goTo(tour.i, 'read'); else goTo(tour.i - 1, tour.i > 0 ? 'read' : undefined);
+  }
+  /* "Find it on the globe": the reader drops a pin before the location is shown. */
+  function dropPin(lat, lng) {
+    var s = tour.steps[tour.i], e = s.event, to = { lat: e.location.lat, lng: e.location.lng };
+    tour.pin = lat == null ? { shown: true } : { lat: lat, lng: lng, km: window.OALessonLab.km({ lat: lat, lng: lng }, to) };
+    study.lab[labKey('find:' + tour.i)] = lat == null ? -1 : Math.round(tour.pin.km); saveStudy();
+    tour.hidden = null; tourEventId = e.id;
+    document.body.classList.remove('tour-finding');
+    update();
+    if (lat == null) { globe.pointsData([]); flyTo(e); }
+    else {
+      globe.pointsData([{ lat: lat, lng: lng }]);
+      globe.arcsData([{ startLat: lat, startLng: lng, endLat: plat(e), endLng: plng(e) }]);
+      flight++; globe.pointOfView(framing(e, tour.pin.km > 4000 ? 2 : tour.pin.km > 1200 ? 1.2 : 0.7), 1400);
+    }
+    renderFind();
+    $('tour-next').focus({ preventScroll: true });
+  }
+  function renderFind() {
+    var s = tour.steps[tour.i], pin = tour.pin, body = $('tour-body');
+    var place = '<b>' + esc(s.event.location.name || s.event.title) + '</b>';
+    if (!pin) {
+      body.innerHTML = '<div class="lab-find"><h4>Find it on the globe</h4><p>Where did this happen? Turn the globe, then click or tap to drop a pin.</p></div>';
+      $('tour-next').textContent = 'Show me where';
+      return;
+    }
+    var how = pin.shown ? '' : pin.km < 300 ? 'Very close. ' : pin.km < 1500 ? 'The right part of the world. ' : '';
+    body.innerHTML = '<div class="lab-find"><h4>' + (pin.shown ? 'Here is where it happened' : 'Your pin') + '</h4><p role="status">' + how +
+      (pin.shown ? place + '.' : 'You were about ' + esc(window.OALessonLab.distanceText(pin.km)) + ' from ' + place + '.') + '</p></div>';
+    $('tour-next').innerHTML = 'Read what happened &rarr;';
+  }
   function renderDots() {
     var n = tour.steps.length;
     $('tour-dots').innerHTML = tour.steps.map(function (s, k) {
@@ -1844,11 +1988,11 @@
         (k === tour.i ? ' aria-selected="true"' : '') + ' title="' + esc(s.event.title) + '"></button>';
     }).join('');
   }
-  function quizHtml(e, q, key) {
+  function quizHtml(e, q, key, heading) {
     q = q || (learning[e.id] || {}).question; if (!q) return '';
     var a = study.answers[key || e.id];
     var answered = a != null;
-    var h = '<div class="quiz"><h4>Check your understanding</h4><p>' + esc(q.prompt) + '</p><div class="opts">';
+    var h = '<div class="quiz"><h4>' + esc(heading || 'Check your understanding') + '</h4><p>' + esc(q.prompt) + '</p><div class="opts">';
     q.options.forEach(function (o, k) {
       var cls = answered ? (k === q.answer ? 'right' : (k === a ? 'wrong' : '')) : '';
       h += '<button type="button" data-opt="' + k + '" class="' + cls + '"' + (answered ? ' disabled' : '') + '>' + esc(o) + '</button>';
@@ -1869,12 +2013,12 @@
     var q = quizHtml(e), r = reflectHtml(e);
     return q || r ? '<h3>Learn more</h3>' + q + r : '';
   }
-  function bindLearning(e, root, q, key) {
+  function bindLearning(e, root, q, key, heading) {
     Array.prototype.forEach.call(root.querySelectorAll('[data-opt]'), function (b) {
       b.addEventListener('click', function () {
         study.answers[key || e.id] = parseInt(b.getAttribute('data-opt'), 10); saveStudy();
-        var box = root.querySelector('.quiz'); var tmp = document.createElement('div'); tmp.innerHTML = quizHtml(e, q, key);
-        box.replaceWith(tmp.firstChild); bindLearning(e, root, q, key);
+        var box = root.querySelector('.quiz'); var tmp = document.createElement('div'); tmp.innerHTML = quizHtml(e, q, key, heading);
+        box.replaceWith(tmp.firstChild); bindLearning(e, root, q, key, heading);
         var fb = root.querySelector('.quiz .feedback'); if (fb) fb.scrollIntoView({ block: 'nearest' });
         if (tour.active) renderDots();
       });
@@ -1893,90 +2037,196 @@
     return '<figure class="' + (small ? 'thumb' : 'photo') + '"><img src="' + esc(m.src) + '" alt="' + esc(m.alt || '') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()">' +
       (small ? '' : '<figcaption>' + esc(m.caption || '') + ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.credit || 'Source') + '</a></figcaption>') + '</figure>';
   }
+  /* ---------- Lesson screens ---------- */
+  function lessonStats() {
+    var asked = tour.steps.filter(function (s, k) { return s.q && study.answers[s.qkey] != null && firstUse(k); });
+    var pins = tour.steps.map(function (s, k) { return study.lab[labKey('find:' + k)]; }).filter(function (d) { return d != null && d >= 0; });
+    return { asked: asked, missed: asked.filter(function (s) { return study.answers[s.qkey] !== s.q.answer; }), pins: pins,
+      near: pins.filter(function (d) { return d < 800; }).length };
+  }
+  function firstUse(k) { return tour.steps.findIndex(function (s) { return s.qkey === tour.steps[k].qkey; }) === k; }
+  function noteSteps() { return tour.steps.filter(function (s, k) { return firstUse(k) && (study.notes[s.event.id] || '').trim(); }); }
+  function reflectOf(e) { return (learning[e.id] || {}).reflect || (e.questions_to_consider || [])[0] || ''; }
   function summaryHtml() {
-    var asked = tour.steps.filter(function (s) { return s.q && study.answers[s.qkey] != null; });
-    var right = asked.filter(function (s) { return study.answers[s.qkey] === s.q.answer; }).length;
-    var notes = tour.steps.filter(function (s) { return (study.notes[s.event.id] || '').trim(); });
-    var h = '<p>You finished all ' + tour.steps.length + ' lessons in ' + esc(tour.def.title) + '.</p>';
-    if (asked.length) h += '<div class="summary-score">' + right + ' of ' + asked.length + '</div><p>questions answered correctly.</p>';
-    else h += '<p class="notes">Open any stop\'s full story to answer its question and add your own notes.</p>';
-    if (notes.length) {
-      h += '<h3 class="tour-step">Your notes</h3><dl class="summary-notes">' + notes.map(function (s) {
-        return '<dt>' + esc(s.event.title) + '</dt><dd>' + esc(study.notes[s.event.id]) + '</dd>';
-      }).join('') + '</dl><p><button type="button" id="copy-notes">Copy my notes</button></p>';
-    }
+    var st = lessonStats(), notes = noteSteps(), right = st.asked.length - st.missed.length;
+    var h = '<div class="lab-stats">' +
+      (st.asked.length ? '<div><b id="lab-right">' + right + ' of ' + st.asked.length + '</b>questions right</div>' : '') +
+      (st.pins.length ? '<div><b>' + st.near + ' of ' + st.pins.length + '</b>pins within 500 miles</div>' : '') +
+      (notes.length ? '<div><b>' + notes.length + '</b>' + (notes.length === 1 ? 'note' : 'notes') + ' written</div>' : '') + '</div>';
     h += '<p>' + esc(tour.def.outro) + '</p>';
+    if (st.missed.length) h += '<div id="lab-retry"><button type="button" id="lab-retry-go">Try the ' + (st.missed.length === 1 ? 'question' : st.missed.length + ' questions') + ' you missed</button></div>';
+    var chapter = null;
+    h += '<details class="lab-more"><summary>Look back over the ' + tour.steps.length + ' stops</summary><ol class="lab-recap">' + tour.steps.map(function (s, k) {
+      var head = s.chapter && s.chapter !== chapter ? '<span class="lab-chapter">' + esc(s.chapter) + '</span>' : ''; chapter = s.chapter || chapter;
+      return '<li>' + head + '<button type="button" class="link" data-stop="' + k + '">' + esc(s.event.title) + '</button> <small>' + esc(s.event.date.display) + '</small></li>';
+    }).join('') + '</ol></details>';
+    if (notes.length) h += '<details class="lab-more" open><summary>Your notes</summary><dl class="summary-notes">' + notes.map(function (s) {
+      return '<dt>' + esc(s.event.title) + '</dt><dd>' + esc(study.notes[s.event.id]) + '</dd>';
+    }).join('') + '</dl></details>';
+    var list = lessonList(), at = list.findIndex(function (l) { return l.key === tour.name; }), next = list[at + 1];
+    h += '<p class="lab-row"><button type="button" id="copy-notes">Copy my results</button>' +
+      (next ? ' <button type="button" id="lab-next" data-key="' + esc(next.key) + '">Next: ' + esc(next.def.title) + '</button>' : '') + '</p>';
     return h;
   }
-  function renderTour() {
-    var n = tour.steps.length, i = tour.i;
-    var intro = i < 0, outro = i >= n;
-    saveProgress();
-    renderDots();
-    $('tour-back').disabled = intro;
-    $('tour-read').hidden = intro || outro || !!(tour.steps[i] && tour.steps[i].event._stop);
-    $('tour-next').innerHTML = intro ? 'Begin &rarr;' : outro ? 'Back to lessons' : (i === n - 1 ? 'See my results &rarr;' : 'Next &rarr;');
-    var body = $('tour-body');
-    if (intro) {
-      tourEventId = null;
-      $('tour-step').textContent = 'Lesson collection · ' + n + ' lessons';
-      $('tour-title').textContent = tour.def.title;
-      body.innerHTML = '<p>' + esc(tour.def.intro) + '</p>';
-      if (globe) { globe.arcsData([]); if (tour.def.start) { flight++; globe.controls().autoRotate = false; globe.pointOfView(tour.def.start, 1600); } }
-    } else if (outro) {
-      tourEventId = null;
-      $('tour-step').textContent = 'Collection complete';
-      $('tour-title').textContent = 'Your results';
-      body.innerHTML = summaryHtml();
-      if (globe) globe.arcsData(tour.steps.slice(1).map(function (s, k) { return arcBetween(tour.steps[k].event, s.event); }));
-      flyOut(tour.def.start ? { lat: tour.def.start.lat, lng: tour.def.start.lng, altitude: Math.max(2.2, tour.def.start.altitude || 2.2) } : { lat: 30, lng: -100, altitude: 2.6 });
-      var cn = $('copy-notes');
-      if (cn) cn.addEventListener('click', function () {
-        var txt = tour.steps.filter(function (s) { return (study.notes[s.event.id] || '').trim(); })
-          .map(function (s) { return s.event.title + '\n' + ((learning[s.event.id] || {}).reflect || '') + '\n' + study.notes[s.event.id]; }).join('\n\n');
-        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { cn.textContent = 'Copied'; });
-        else prompt('Copy your notes', txt);
+  function bindSummary(body) {
+    $('copy-notes').addEventListener('click', function () {
+      var st = lessonStats();
+      var txt = [tour.def.title, (st.asked.length - st.missed.length) + ' of ' + st.asked.length + ' questions right'];
+      if (st.pins.length) txt.push(st.near + ' of ' + st.pins.length + ' pins within 500 miles');
+      noteSteps().forEach(function (s) { txt.push('\n' + s.event.title + '\n' + reflectOf(s.event) + '\n' + study.notes[s.event.id]); });
+      copyText(txt.join('\n'), this, 'Copied');
+    });
+    var nx = $('lab-next'); if (nx) nx.addEventListener('click', function () { startTour(nx.getAttribute('data-key'), true); });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-stop]'), function (b) { b.addEventListener('click', function () { goTo(+b.getAttribute('data-stop'), 'read'); }); });
+    var go = $('lab-retry-go');
+    if (go) go.addEventListener('click', function () {
+      var box = $('lab-retry'), missed = lessonStats().missed; box.innerHTML = '';
+      missed.forEach(function (s) {
+        delete study.answers[s.qkey];
+        var d = document.createElement('div'); d.innerHTML = '<p class="lab-chapter">' + esc(s.event.title) + '</p>' + quizHtml(s.event, s.q, s.qkey); box.appendChild(d);
+        bindLearning(s.event, d, s.q, s.qkey);
       });
-
+      saveStudy(); renderDots();
+      box.addEventListener('click', function () { var n = lessonStats(); $('lab-right').textContent = (n.asked.length - n.missed.length) + ' of ' + n.asked.length; });
+      $('lab-right').textContent = (lessonStats().asked.length) + ' of ' + (lessonStats().asked.length);
+    });
+  }
+  // "Dig deeper": the parts of the record a reader can open without leaving the lesson.
+  function deeperHtml(s) {
+    var e = s.event, h = '', lab = window.OALessonLab;
+    var link = function (id) { var x = lab && lab.sourceOf(e, id); return x && x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.publisher || x.title) + '</a>' : ''; };
+    var said = lab ? lab.quotesOf(s) : [];
+    if (said.length) h += '<details class="lab-more"><summary>In their own words</summary>' + said.map(function (q) {
+      return '<blockquote class="lab-quote">' + esc(q.quote) + '<cite>' + esc(q.speaker) + (q.date ? ', ' + esc(q.date) : '') + link(q.source_id) + '</cite></blockquote>'; }).join('') + '</details>';
+    var disp = ((e.sections || {}).what_is_disputed || []).filter(function (d) { return d.question && (d.positions || []).length; });
+    if (disp.length) h += '<details class="lab-more"><summary>What is disputed</summary>' + disp.map(function (d) {
+      return '<p><b>' + esc(d.question) + '</b></p><details class="lab-views"><summary>What do you think? Then see what the sources say</summary><ul>' +
+        d.positions.map(function (p) { return '<li>' + esc(p.view) + link(p.source_id) + '</li>'; }).join('') + '</ul></details>'; }).join('') + '</details>';
+    var who = e._stop ? [] : peopleFor(e.id);
+    if (who.length) h += '<details class="lab-more"><summary>' + (who.length === 1 ? 'One person\'s story' : 'People\'s stories') + '</summary>' + who.map(function (p) {
+      return '<p><button type="button" class="link" data-lab-person="' + esc(p.id) + '">' + esc(p.name) + '</button> ' + esc(p.role || '') + '</p>'; }).join('') + '</details>';
+    var r = reflectOf(e);
+    if (r) h += '<details class="lab-more"' + (study.notes[e.id] ? ' open' : '') + '><summary>Think about it</summary><div class="reflect"><p>' + esc(r) + '</p><label class="visually-hidden" for="lab-note">Your thoughts</label>' +
+      '<textarea id="lab-note" placeholder="Write a sentence or two. Your notes stay on this device.">' + esc(study.notes[e.id] || '') + '</textarea></div></details>';
+    return h ? '<div class="lab-deeper">' + h + '</div>' : '';
+  }
+  function renderRead(s, i, body) {
+    var p = tour.plan[i], lab = window.OALessonLab, on = interactive();
+    body.innerHTML = figureHtml(s.event, !s.image, s.image) + '<p>' + esc(s.text) + '</p>' +
+      (s.sources.length ? '<div class="tour-sources"><h4>Primary sources</h4><ul>' + s.sources.map(function (x) {
+        return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a>' + (x.note ? ' <span class="notes">' + esc(x.note) + '</span>' : '') + '</li>';
+      }).join('') + '</ul></div>' : '') +
+      '<div id="lab-after"></div>' + deeperHtml(s);
+    var after = $('lab-after');
+    // A skipped first guess comes back here as a normal question.
+    if (on && s.q && (p.after === 'quiz' || study.answers[s.qkey] == null)) { after.innerHTML = quizHtml(s.event, s.q, s.qkey); bindLearning(s.event, after, s.q, s.qkey); }
+    else if (on && p.after === 'source') {
+      var r = lab.sourceRound(s), key = labKey('source:' + i);
+      lab.mountChoice(after, { heading: 'Check the record', prompt: 'You want to see the evidence for yourself. Which of these is a primary record?',
+        options: r.options.map(function (x) { return esc(x.title) + '<small>' + esc(x.publisher || '') + '</small>'; }), answer: r.answer,
+        explain: 'A primary record comes from the time, or from the people and institutions involved. <a href="' + esc(r.right.url) + '" target="_blank" rel="noopener">Open it</a>.' },
+        study.lab[key], function (k) { study.lab[key] = k; saveStudy(); });
+    }
+    var note = $('lab-note'), timer;
+    if (note) note.addEventListener('input', function () { study.notes[s.event.id] = note.value; clearTimeout(timer); timer = setTimeout(saveStudy, 400); });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-lab-person]'), function (b) {
+      b.addEventListener('click', function () { openPerson(b.getAttribute('data-lab-person'), { noFly: true }); if (window.innerWidth <= 700) $('tour').hidden = true; });
+    });
+  }
+  // A checkpoint recalls the stops since the last one: put them in order, then "Who said it?"
+  function renderCheck(i, body) {
+    var lab = window.OALessonLab, from = tour.plan[i].check, last = i === tour.steps.length - 1;
+    var asked = [], quotes = [];
+    for (var k = 0; k <= i; k++) if (tour.plan[k].check != null) {
+      quotes = lab.quoteRounds(tour.steps, tour.plan[k].check, k, 2, tour.name, asked);
+      asked = asked.concat(quotes.map(function (q) { return q.event.id; }));
+    }
+    var order = lab.orderRound(tour.steps, from, i, last ? 5 : 4, tour.name + i);
+    body.innerHTML = '<p>' + (last ? 'One last look back over the whole lesson.' : 'A pause to look back at what you have read.') + '</p>';
+    var slot = function () { var d = document.createElement('div'); body.appendChild(d); return d; };
+    var save = function (key) { return function (v) { study.lab[key] = v; saveStudy(); }; };
+    if (order) { var ok = labKey('order:' + i); lab.mountOrder(slot(), order, study.lab[ok], save(ok)); }
+    quotes.forEach(function (q) {
+      var qk = labKey('quote:' + q.event.id);
+      lab.mountChoice(slot(), { heading: 'Who said it?', prompt: 'These words are in the record. Whose are they?', quote: q.quote, options: q.options.map(esc), answer: q.answer,
+        explain: esc(q.speaker) + (q.date ? ', ' + esc(q.date) : '') + '. From: ' + esc(q.event.title) + '.' + (q.source && q.source.url ? ' <a href="' + esc(q.source.url) + '" target="_blank" rel="noopener">See the source</a>.' : '') },
+        study.lab[qk], save(qk));
+    });
+  }
+  function renderMapNote() {
+    var n = lessonEvents().length, all = tour.showAll;
+    $('tour-map-note').textContent = all ? 'The map shows your usual events as well.' : 'The map shows only this lesson.';
+    $('tour-all').textContent = all ? 'Show only this lesson' : 'Show other events';
+    $('tour-all').setAttribute('aria-pressed', String(!!all));
+    return n;
+  }
+  function renderTour() {
+    var n = tour.steps.length, i = tour.i, phase = tour.phase;
+    var intro = i < 0, outro = i >= n, s = tour.steps[i], body = $('tour-body');
+    saveProgress();
+    $('tour').hidden = false; $('story').hidden = true; state.event = ''; state.person = '';
+    if (window.OAIcons) window.OAIcons.setActive(s ? s.event.id : null);
+    if (window.OAAtlas) window.OAAtlas.closeCluster(false);
+    tour.hidden = phase === 'find' ? s.event.id : null;
+    tourEventId = s && phase !== 'find' ? s.event.id : null;
+    document.body.classList.toggle('tour-finding', phase === 'find');
+    $('tour').setAttribute('data-phase', intro ? 'intro' : outro ? 'end' : phase);
+    renderDots(); renderMapNote();
+    $('tour-back').disabled = intro;
+    $('tour-read').hidden = phase !== 'read' || !!s.event._stop;
+    $('tour-map').hidden = phase === 'find' || phase === 'check';
+    $('tour-next').innerHTML = intro ? 'Begin &rarr;' : outro ? 'Back to lessons' : phase === 'guess' ? (study.answers[s.qkey] != null ? 'Read what happened &rarr;' : 'Skip the guess') :
+      phase === 'read' && interactive() && tour.plan[i].check != null ? 'Checkpoint &rarr;' : i === n - 1 ? 'See my results &rarr;' : 'Next &rarr;';
+    update();
+    if (globe) globe.pointsData([]);
+    if (intro) {
+      $('tour-step').textContent = 'Lesson · ' + n + ' stops';
+      $('tour-title').textContent = tour.def.title;
+      var on = study.mode !== 'read';
+      body.innerHTML = '<p>' + esc(tour.def.intro) + '</p><fieldset class="lab-mode"><legend>How do you want to go through it?</legend>' +
+        '<label><input type="radio" name="lab-mode" value="do"' + (on ? ' checked' : '') + '><span><b>Interactive</b> Find places on the globe, make first guesses and check what you remember.</span></label>' +
+        '<label><input type="radio" name="lab-mode" value="read"' + (on ? '' : ' checked') + '><span><b>Read only</b> Move from stop to stop without questions.</span></label></fieldset>';
+      Array.prototype.forEach.call(body.querySelectorAll('[name="lab-mode"]'), function (r) { r.addEventListener('change', function () { study.mode = r.value; saveStudy(); }); });
+      if (globe) { globe.arcsData([]); if (tour.def.start) { globe.controls().autoRotate = false; flyOut(tour.def.start); } }
+    } else if (outro) {
+      $('tour-step').textContent = 'Lesson complete';
+      $('tour-title').textContent = 'Looking back';
+      body.innerHTML = summaryHtml(); bindSummary(body);
+      if (globe) globe.arcsData(tour.steps.slice(1).map(function (x, k) { return arcBetween(tour.steps[k].event, x.event); }));
+      flyOut(tour.def.start ? { lat: tour.def.start.lat, lng: tour.def.start.lng, altitude: Math.max(2.2, tour.def.start.altitude || 2.2) } : { lat: 30, lng: -100, altitude: 2.6 });
     } else {
-      var s = tour.steps[i];
-      tourEventId = s.event.id;
-      $('tour-step').textContent = 'Lesson ' + (i + 1) + ' of ' + n + (s.chapter ? ' · ' + s.chapter : '') + ' · ' + s.event.date.display;
-      $('tour-title').textContent = s.event.title;
-      var stepQuiz = s.q && (s.event._stop || s.qkey !== s.event.id);
-      body.innerHTML = figureHtml(s.event, !s.image, s.image) + '<p>' + esc(s.text) + '</p>' +
-        (s.sources.length ? '<div class="tour-sources"><h4>Primary sources</h4><ul>' + s.sources.map(function (x) {
-          return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a>' + (x.note ? ' <span class="notes">' + esc(x.note) + '</span>' : '') + '</li>';
-        }).join('') + '</ul></div>' : '') +
-        (stepQuiz ? quizHtml(s.event, s.q, s.qkey) : s.q ? '<p class="notes">The full story has a question to check your understanding.</p>' : '');
-      if (stepQuiz) bindLearning(s.event, body, s.q, s.qkey);
-      $('story').hidden = true;
-      if (globe) {
-        if (!s.event._stop) setNodes(shown.indexOf(s.event) === -1 ? shown.concat([s.event]) : shown);
+      $('tour-step').textContent = 'Stop ' + (i + 1) + ' of ' + n + (s.chapter ? ' · ' + s.chapter : '') + (phase === 'check' ? '' : ' · ' + s.event.date.display);
+      $('tour-title').textContent = phase === 'check' ? 'Checkpoint' : s.event.title;
+      if (phase === 'find') { renderFind(); if (globe) { globe.arcsData([]); flyOut(); } }
+      else if (phase === 'guess') {
+        body.innerHTML = '<p class="notes">Before you read, take a guess. It is fine to be wrong.</p><div id="lab-guess"></div>';
+        var g = $('lab-guess'); g.innerHTML = quizHtml(s.event, s.q, s.qkey, 'First guess'); bindLearning(s.event, g, s.q, s.qkey, 'First guess');
+        g.addEventListener('click', function () { if (study.answers[s.qkey] != null) $('tour-next').innerHTML = 'Read what happened &rarr;'; });
+      } else if (phase === 'check') renderCheck(i, body);
+      else renderRead(s, i, body);
+      if (globe && (phase === 'guess' || phase === 'read')) {
         globe.arcsData(i > 0 ? [arcBetween(tour.steps[i - 1].event, s.event)] : []);
         flyTo(s.event);
+      } else if (globe && phase === 'check') {
+        globe.arcsData(tour.steps.slice(1, i + 1).map(function (x, k) { return arcBetween(tour.steps[k].event, x.event); })); flyOut();
       }
     }
-    renderHistogram();
-    if (state.color !== "party") renderLegend();
     $('tour').scrollTop = 0;
   }
   function arcBetween(a, b) {
     return { startLat: plat(a), startLng: plng(a), endLat: plat(b), endLng: plng(b) };
   }
   function setupTour() {
-    $('tour-next').addEventListener('click', function () {
-      if (tour.i >= tour.steps.length) { endTour(); openLessons(); return; }
-      goTo(tour.i + 1);
-    });
-    $('tour-back').addEventListener('click', function () { if (tour.i > -1) goTo(tour.i - 1); });
-    $('tour-exit').addEventListener('click', endTour);
+    $('tour-next').addEventListener('click', tourNext);
+    $('tour-back').addEventListener('click', tourBack);
+    $('tour-exit').addEventListener('click', function () { endTour(); });
     $('tour-dots').addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-i]'); if (b) goTo(parseInt(b.getAttribute('data-i'), 10));
+      var b = ev.target.closest('button[data-i]'); if (b) goTo(parseInt(b.getAttribute('data-i'), 10));
     });
     $('tour-read').addEventListener('click', function () {
       var s = tour.steps[tour.i]; if (s) openStory(s.event.id, { noFly: true });
     });
+    $('tour-all').addEventListener('click', function () { tour.showAll = !tour.showAll; update(); renderMapNote(); });
     $('start-tour-top').addEventListener('click', openLessons);
     $('about-tour').addEventListener('click', openLessons);
     document.addEventListener('keydown', function (ev) {
@@ -2012,9 +2262,10 @@
       '<button type="button" class="ask-clear" data-ask-clear aria-label="Clear the Theia search from the globe">Clear</button>';
   }
   function update() {
-    shown = events.filter(matches);
+    shown = tour.active ? lessonEvents() : events.filter(matches);
     if (globe) setNodes(shown);
     if (window.OAAtlas) window.OAAtlas.update(shown,state.event);
+    if (tour.active) markLessonStops();
     renderHistogram();
     if (state.color !== "party") renderLegend();
     if (!$('topics').hidden) renderTopics();
@@ -2028,6 +2279,7 @@
   function init(data) {
     events = data.filter(function (e) { return e.location && typeof e.location.lat === 'number'; });
     events.forEach(function (e) { if (e.parent) hasChildren[e.parent] = true; });
+    var lessonLink = lessonFromHash();   // read before writeHash() rewrites the address
     state = readHash();
     setupFilters();
     setupTimeline();
@@ -2038,7 +2290,7 @@
     setupTopics();
     renderLegend();
     if (window.OAAtlas) window.OAAtlas.connect({
-      open:openStory,
+      open:function(id){ var e = tour.active && tour.steps.map(function (s) { return s.event; }).find(function (x) { return x.id === id; }); if (e) markerClick(e); else openStory(id); },
       cluster:function(){ if(globe)globe.controls().autoRotate=false; $('story').hidden=true;document.body.classList.remove('story-open');state.event='';state.person='';writeHash();if(window.OAIcons)window.OAIcons.setActive(null);$('filters').classList.remove('open');document.body.classList.remove('filters-open');$('toggle-filters').setAttribute('aria-expanded','false');showTopics(false); },
 
       place:function(name,kind){ var f=placeFeatures && (kind==='state'?placeFeatures.states:placeFeatures.countries).find(function(x){return x.properties.name===name;}); if(f)openPlace(f); },
@@ -2109,7 +2361,11 @@
     var syncOpen = function () { document.body.classList.toggle('story-open', !$('story').hidden); if(window.OAAtlas) window.OAAtlas.enrichStory($('story')); };
     new MutationObserver(syncOpen).observe($('story'), { attributes: true, attributeFilter: ['hidden'], childList:true }); syncOpen();
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
+    if (lessonLink) startTour(lessonLink, true);
     window.addEventListener('hashchange', function () {
+      var link = lessonFromHash();
+      if (link) { startTour(link, true); return; }
+      if (tour.active) endTour();
       state = readHash(); refreshFilterOptions(); fitSectionToEvent(); syncControls(); renderLegend(); refreshColors(); update();
       if (state.event) openStory(state.event); else if (state.person) openPerson(state.person); else $('story').hidden = true;
       showTopics(!state.event && !state.person);
