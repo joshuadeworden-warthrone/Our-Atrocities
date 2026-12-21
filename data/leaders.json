@@ -8512,6 +8512,342 @@
     "darfur-genocide"
    ],
    "verified_on": "2026-12-21"
+  },
+  {
+   "id": "adolf-hitler",
+   "name": "Adolf Hitler",
+   "kind": "world",
+   "office": "Leader of the Nazi Party; dictator of Germany, 1933–1945",
+   "life": "1889–1945",
+   "summary": "Hitler was appointed chancellor of Germany in 1933 and turned the country into a dictatorship. He ordered the invasion of Poland that began the Second World War in Europe and authorized the Holocaust, the Nazi mass murder of Europe's Jews. He died by suicide in April 1945.",
+   "country": "Germany",
+   "good": [],
+   "bad": [
+    {
+     "text": "Authorized the 'Final Solution', the Nazi mass murder of Europe's Jews.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "holocaust"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "He authorized the Final Solution",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "Ordered the invasion of Poland in September 1939.",
+     "sources": [
+      "s1"
+     ],
+     "records": [
+      "world-war-ii"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Hitler ordered the invasion of Poland",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "After his appointment as chancellor on January 30, 1933, he and other Nazi leaders turned Germany from a democracy into a dictatorship under his control.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "from a democracy into a dictatorship",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    }
+   ],
+   "disputed": [],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 1,
+     "title": "Adolf Hitler",
+     "publisher": "Holocaust Encyclopedia, United States Holocaust Memorial Museum",
+     "url": "https://encyclopedia.ushmm.org/content/en/article/adolf-hitler",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    }
+   ],
+   "status": "published",
+   "last_checked": "2026-12-21",
+   "review_notes": [],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    }
+   ],
+   "records": [
+    "holocaust",
+    "world-war-ii"
+   ],
+   "verified_on": "2026-12-21"
+  },
+  {
+   "id": "nelson-mandela",
+   "name": "Nelson Mandela",
+   "kind": "world",
+   "office": "President of South Africa, 1994–1999",
+   "life": "1918–2013",
+   "summary": "Mandela, a leader of the African National Congress, spent 27 years in prison for opposing apartheid. After his release in 1990 he shared the 1993 Nobel Peace Prize with F.W. de Klerk and became president when the ANC won the 1994 election.",
+   "country": "South Africa",
+   "good": [
+    {
+     "text": "Shared the 1993 Nobel Peace Prize 'for laying the foundations for a new democratic South Africa'.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "for laying the foundations for a new democratic South Africa",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "As president from 1994, followed a policy of reconciliation between South Africa's ethnic groups.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "policy of reconciliation",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    },
+    {
+     "text": "Was sentenced to life imprisonment with other ANC leaders on a charge of plotting to overthrow the apartheid government by violence; he was released on February 11, 1990.",
+     "sources": [
+      "s2"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "sentenced to life imprisonment",
+      "date": "2026-12-21",
+      "source": "s2"
+     }
+    }
+   ],
+   "bad": [],
+   "disputed": [
+    {
+     "text": "Argued for setting up the ANC's armed wing, Umkhonto we Sizwe, and was chosen to lead it in the armed struggle against apartheid.",
+     "sources": [
+      "s2"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "argued for the setting up of a military wing",
+      "date": "2026-12-21",
+      "source": "s2"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "tier": 2,
+     "title": "Nelson Mandela: speed read",
+     "publisher": "The Nobel Prize (Nobel Prize Outreach)",
+     "url": "https://nobelprize.org/prizes/peace/1993/mandela/speedread",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s2",
+     "tier": 2,
+     "title": "Nelson Mandela: biographical",
+     "publisher": "The Nobel Prize (Nobel Prize Outreach)",
+     "url": "https://nobelprize.org/prizes/peace/1993/mandela/biographical",
+     "archived_url": "",
+     "checked": "2026-12-21",
+     "link_status": "opened and read 2026-12-21"
+    }
+   ],
+   "status": "published",
+   "last_checked": "2026-12-21",
+   "review_notes": [],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    }
+   ],
+   "records": [],
+   "verified_on": "2026-12-21"
+  },
+  {
+   "id": "vladimir-putin",
+   "name": "Vladimir Putin",
+   "kind": "world",
+   "office": "President of Russia",
+   "life": "Born 1952",
+   "summary": "Putin has led Russia as president or prime minister since 1999. Russia launched its full-scale invasion of Ukraine in February 2022, and in 2023 the International Criminal Court issued a warrant for his arrest over the deportation of Ukrainian children.",
+   "country": "Russia",
+   "good": [],
+   "bad": [
+    {
+     "text": "On March 17, 2023 the International Criminal Court issued a warrant for his arrest for the war crime of unlawfully deporting Ukrainian children.",
+     "sources": [],
+     "records": [
+      "russia-ukraine-war"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "arrest warrants on March 17, 2023 for President Vladimir Putin",
+      "date": "2026-12-21",
+      "record": "russia-ukraine-war"
+     }
+    }
+   ],
+   "disputed": [],
+   "sources": [],
+   "status": "published",
+   "last_checked": "2026-12-21",
+   "review_notes": [],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    }
+   ],
+   "records": [
+    "russia-ukraine-war"
+   ],
+   "verified_on": "2026-12-21"
+  },
+  {
+   "id": "radovan-karadzic",
+   "name": "Radovan Karadžić",
+   "kind": "world",
+   "office": "Bosnian Serb political leader during the Bosnian war, 1992–1995",
+   "life": "Born 1945",
+   "summary": "Karadžić led the Bosnian Serbs during the 1992–95 war. A UN tribunal convicted him of genocide at Srebrenica and of persecution, extermination and terror against civilians.",
+   "country": "Bosnia and Herzegovina",
+   "good": [],
+   "bad": [
+    {
+     "text": "On March 24, 2016 the UN tribunal for the former Yugoslavia convicted him of persecution, extermination, murder, deportation and forcible transfer across Bosnia, of genocide at Srebrenica, and of terror and hostage-taking in Sarajevo.",
+     "sources": [],
+     "records": [
+      "bosnian-ethnic-cleansing"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "convicted Radovan Karadžić of persecution, extermination, murder, deportation",
+      "date": "2026-12-21",
+      "record": "bosnian-ethnic-cleansing"
+     }
+    }
+   ],
+   "disputed": [],
+   "sources": [],
+   "status": "published",
+   "last_checked": "2026-12-21",
+   "review_notes": [],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    }
+   ],
+   "records": [
+    "bosnian-ethnic-cleansing",
+    "srebrenica-genocide",
+    "icty"
+   ],
+   "verified_on": "2026-12-21"
+  },
+  {
+   "id": "donald-rumsfeld",
+   "name": "Donald Rumsfeld",
+   "kind": "cabinet",
+   "office": "Secretary of Defense, 1975–1977 and 2001–2006",
+   "life": "1932–2021",
+   "summary": "Rumsfeld was Secretary of Defense twice, under Ford and George W. Bush. He led the Pentagon during the wars in Afghanistan and Iraq, and a 2008 Senate report tied the abuse of prisoners at Abu Ghraib to interrogation techniques he approved.",
+   "good": [],
+   "bad": [
+    {
+     "text": "In December 2008 the Senate Armed Services Committee tied the abuse of prisoners at Abu Ghraib to policies approved by senior officials, including his December 2, 2002 approval of aggressive interrogation techniques.",
+     "sources": [],
+     "records": [
+      "abu-ghraib"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Secretary Rumsfeld's December 2, 2002 approval of aggressive techniques",
+      "date": "2026-12-21",
+      "record": "abu-ghraib"
+     }
+    }
+   ],
+   "disputed": [
+    {
+     "text": "In May 2004 he said the Abu Ghraib abuses 'occurred on my watch' and that he took full responsibility.",
+     "sources": [],
+     "records": [
+      "abu-ghraib"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "I take full responsibility",
+      "date": "2026-12-21",
+      "record": "abu-ghraib"
+     }
+    }
+   ],
+   "sources": [],
+   "status": "published",
+   "last_checked": "2026-12-21",
+   "review_notes": [],
+   "changelog": [
+    {
+     "date": "2026-12-21",
+     "change": "First draft: good, bad and disputed lines with sources and links to map records."
+    },
+    {
+     "date": "2026-12-21",
+     "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    }
+   ],
+   "records": [
+    "abu-ghraib"
+   ],
+   "verified_on": "2026-12-21"
   }
  ]
 }
