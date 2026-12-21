@@ -14646,7 +14646,7 @@
   },
   {
     "id": "jeffrey-epstein-case",
-    "title": "Jeffrey Epstein: the crimes, the death and the files",
+    "title": "Jeffrey Epstein: the trafficking network, the failures and the files",
     "status": "review",
     "location": {
       "name": "Metropolitan Correctional Center, New York City (also Palm Beach, Florida, and the U.S. Virgin Islands)",
@@ -14658,54 +14658,102 @@
     "date": {
       "start": "1994",
       "end": "",
-      "display": "Abuse from about 1994; investigations 2005 to today"
+      "display": "Abuse from at least 1994; investigations from 2005 to today"
     },
     "responsible": [
       {
+        "party": "No state party",
+        "unit": "Jeffrey Epstein (charged with sex trafficking in 2019, died before trial) and Ghislaine Maxwell (convicted in 2021)"
+      },
+      {
         "party": "United States",
-        "unit": "U.S. Attorney's Office for the Southern District of Florida (2008 non-prosecution agreement); Federal Bureau of Prisons (custody failures in 2019)"
+        "unit": "Failures by the U.S. Attorney's Office for the Southern District of Florida (2007 non-prosecution agreement) and the Federal Bureau of Prisons (custody in 2019)"
       }
     ],
     "type": {
       "primary": "covert-program",
-      "secondary": []
+      "secondary": [
+        "enslavement-forced-labor"
+      ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": ""
+      "notes": "Counts differ by what was counted: more than 30 girls in a 2021 court opinion, about 150 people approved for compensation, and more than 1,000 victims in a 2025 Justice Department memo."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Financier Jeffrey Epstein sexually abused girls, many of them under 18, at his homes for years, using a network of recruiters. Palm Beach police began investigating in 2005. In 2008 federal prosecutors in Florida, under U.S. Attorney Alexander Acosta, agreed not to bring federal charges; Epstein pleaded guilty to two state prostitution charges, one involving a minor, and served less than 13 months, part of it on work release. After reporting by the Miami Herald in 2018, federal prosecutors in New York charged him with sex trafficking in July 2019. He was found dead in his cell on August 10, 2019. His associate Ghislaine Maxwell was convicted of sex trafficking a teenage girl and other charges and sentenced to 20 years; the Supreme Court declined her appeal in October 2025.",
-      "who_was_affected": "Hundreds of girls and young women. A victims' compensation program paid more than 100 claimants. The victims were not told of the 2008 agreement before it was signed.",
-      "what_the_records_show": "The New York City medical examiner ruled Epstein's death a suicide; he was found hanged in his cell. The Justice Department Inspector General in 2023 found serious negligence and misconduct by jail staff (guards who falsified records, a cellmate not assigned, cameras not working) but no evidence contradicting suicide. A July 2025 FBI and Justice Department memo said there was no evidence of a 'client list' or blackmail and confirmed suicide. Congress then passed the Epstein Files Transparency Act (signed November 19, 2025), and in January 2026 the Justice Department released nearly 3.5 million pages, plus videos and images. Lawmakers from both parties said records were still withheld or inconsistently redacted, and in December 2026 Congress passed a second bill that would let survivors, state officials and members of Congress challenge the department in federal court; as of December 2 the President had not said whether he would sign it. A 2020 Justice Department review found Acosta used 'poor judgment' in the 2008 deal but did not commit professional misconduct.",
-      "what_those_responsible_said": [],
+      "what_happened": "Jeffrey Epstein was a wealthy financier who sexually abused girls and young women for years, with other people helping him find them. A federal appeals court wrote that he and his co-conspirators abused more than 30 girls between 1999 and 2007, some of them not yet 15, in Palm Beach, Florida, and elsewhere. [s8] His associate Ghislaine Maxwell was convicted of helping him recruit, groom and abuse girls from at least 1994 to about 2004. [s7][s9] Police attention began when the parents of a 14-year-old girl complained that Epstein had paid her for a massage. [s1] In May 2007 a federal prosecutor in Florida drafted a 60-count indictment. [s1] In September 2007, the U.S. Attorney's Office signed an agreement not to prosecute him federally if he pleaded guilty to state charges. [s1][s8] The victims were not told before it was signed. [s1] He served less than 13 months, with work release. [s1] In 2018 the Miami Herald published the accounts of survivors it had tracked down. [s16] In July 2019 federal prosecutors in New York charged Epstein with sex trafficking of minors. [s10] He was found dead in his jail cell on August 10, 2019, before any trial. [s3] Maxwell was convicted in December 2021 and sentenced to 20 years. [s7] The Supreme Court declined her appeal in October 2025. [s6]",
+      "who_was_affected": "Girls and young women, some as young as 14. [s9][s10] There is no single agreed count, because each source counted something different. The 2021 appeals court opinion says more than 30 girls. [s8] The Miami Herald's reporter identified 80 survivors. [s16] A victims' compensation fund received about 225 claims and found about 150 people eligible. [s17] The Justice Department and FBI said in 2025 that Epstein harmed over one thousand victims. [s3] Survivors were harmed again when their names appeared in the government's own releases. One survivor, who had stayed anonymous as a Jane Doe, said her name appeared more than 500 times. [s28]",
+      "what_the_records_show": "The deal. The Justice Department's own review found that the 2007 agreement protected Epstein, four named co-conspirators and \"any potential co-conspirators\" from federal charges in southern Florida. [s1] It found that U.S. Attorney Alexander Acosta used \"poor judgment\", but not professional misconduct, and it found no evidence of corruption. [s1] In 2021 the appeals court said the facts \"tell a tale of national disgrace\" and that victims were left \"in the dark\", but ruled that the law gave them no way to sue. [s8] The death. The New York City medical examiner ruled it a suicide by hanging. [s22] In 2023 the Justice Department's Inspector General found that jail staff left Epstein without a required cellmate and falsified the records of their rounds, and that nearly all the cameras around his unit were not recording. It found no evidence contradicting the FBI's conclusion that no crime caused the death. [s2] The missed chances. A Republican-led House committee reported in November 2026, after 19 interviews and depositions, that Epstein's crimes after 2005 could have been prevented. [s12] It said the government's release of the files failed to protect survivors and did not include every record the law required. [s12]",
+      "what_those_responsible_said": [
+        {
+          "date": "2019-07-10",
+          "speaker": "Alexander Acosta, the former U.S. attorney who approved the deal",
+          "quote": "We live in a very different world. Today's world treats victims very, very differently.",
+          "source_id": "s23"
+        },
+        {
+          "date": "2022-06-28",
+          "speaker": "Ghislaine Maxwell, at her sentencing",
+          "quote": "It is the greatest regret of my life that I ever met Jeffrey Epstein.",
+          "source_id": "s24"
+        },
+        {
+          "date": "2023-06-12",
+          "speaker": "JPMorgan Chase, on its $290 million settlement with survivors",
+          "quote": "Any association with him was a mistake and we regret it.",
+          "source_id": "s18"
+        },
+        {
+          "date": "2025-07-07",
+          "speaker": "U.S. Justice Department and FBI memo, declining to release more files",
+          "quote": "no further disclosure would be appropriate or warranted",
+          "source_id": "s3"
+        }
+      ],
       "what_is_disputed": [
         {
-          "question": "How did Epstein die?",
+          "question": "Who else took part?",
           "positions": [
             {
-              "view": "The medical examiner, the FBI and the Inspector General all concluded suicide.",
-              "source_id": "s2"
+              "view": "The 2025 Justice Department and FBI memo said the agencies found no evidence that could support investigating anyone else who had not been charged.",
+              "source_id": "s3"
             },
             {
-              "view": "A pathologist hired by Epstein's brother argued some injuries were more consistent with strangulation; jail failures (broken cameras, guards asleep) fuel doubt.",
-              "source_id": "s2"
+              "view": "The House committee's November 2026 report said Epstein \"was not the only abuser\" of his assistants and that key people around him should be questioned again.",
+              "source_id": "s12"
             }
           ]
         },
         {
-          "question": "Did Epstein run a blackmail operation, or work for an intelligence agency?",
+          "question": "Have all the files been released?",
           "positions": [
             {
-              "view": "The July 2025 FBI and Justice Department memo found no evidence of blackmail or a client list.",
-              "source_id": "s3"
+              "view": "President Trump, vetoing the second files law in December 2026, said the department had \"already released every permissible Epstein document\".",
+              "source_id": "s15"
             },
             {
-              "view": "Survivors, journalists and lawmakers say the full files have not been released, so the question cannot be closed.",
-              "source_id": "s4"
+              "view": "House Oversight Democrats say the department withheld over 2.5 million of the more than six million pages it collected.",
+              "source_id": "s13"
+            },
+            {
+              "view": "The Republican-led House report also said the release did not include every file the law required.",
+              "source_id": "s12"
+            }
+          ]
+        },
+        {
+          "question": "How did Epstein die?",
+          "positions": [
+            {
+              "view": "The medical examiner ruled it a suicide and said she stood firmly behind that finding.",
+              "source_id": "s22"
+            },
+            {
+              "view": "A pathologist hired by Epstein's family said the injuries were more consistent with strangulation by another person.",
+              "source_id": "s22"
             }
           ]
         }
@@ -14715,12 +14763,13 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "Report on the Department's investigation and resolution of the 2006-2008 federal investigation of Jeffrey Epstein (November 2020)",
+        "title": "Report on the investigation into the U.S. Attorney's Office for the Southern District of Florida's resolution of its 2006-2008 federal criminal investigation of Jeffrey Epstein (November 2020)",
         "publisher": "U.S. Department of Justice, Office of Professional Responsibility",
         "url": "https://www.justice.gov/opr/page/file/1336471/dl",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; poor judgment finding, victims not informed, plea and under-13-month incarceration confirmed 2026-12-17"
+        "checked": "2026-12-21",
+        "link_status": "executive summary opened and read; cited claims checked 2026-12-21",
+        "reliability": "The Justice Department reviewing its own prosecutors. Strong on what the documents show; it is not an outside review."
       },
       {
         "id": "s2",
@@ -14729,18 +14778,20 @@
         "publisher": "U.S. Department of Justice, Office of the Inspector General",
         "url": "https://oig.justice.gov/sites/default/files/2023-06/6-27-2023_0.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; negligence findings and suicide determination confirmed 2026-12-17"
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Reviewed the conduct of jail staff. The FBI, not this office, investigated whether the death was a crime."
       },
       {
         "id": "s3",
-        "tier": 2,
-        "title": "DOJ memo says no evidence of Jeffrey Epstein client list or blackmail (July 2025)",
-        "publisher": "NPR",
-        "url": "https://www.npr.org/2025/07/08/nx-s1-5460954/doj-memo-says-no-evidence-of-jeffrey-epstein-client-list-or-blackmail",
+        "tier": 1,
+        "title": "Memo on the review of Epstein investigative holdings (unsigned, released July 7, 2025)",
+        "publisher": "U.S. Department of Justice and FBI (copy hosted by Fox News)",
+        "url": "https://static.foxnews.com/foxnews.com/content/uploads/2025/07/doj-memo.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "site blocks automated reading; not checked 2026-12-17"
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "States the official conclusions but shows little of the evidence behind them. It came before the large 2025-26 releases."
       },
       {
         "id": "s4",
@@ -14749,8 +14800,9 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/12/2/us-congress-passes-a-new-epstein-files-bill-what-would-it-do",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; 2025 act, nearly 3.5 million pages, withholding complaints confirmed; second bill passed Congress but not yet signed as of December 2 2026-12-17"
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Written before the veto and the override."
       },
       {
         "id": "s5",
@@ -14759,8 +14811,9 @@
         "publisher": "NPR",
         "url": "https://www.npr.org/2026/01/30/nx-s1-5693904/epstein-files-doj-trump",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "opened and read 2026-12-16"
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "News report on the day of the release."
       },
       {
         "id": "s6",
@@ -14769,12 +14822,269 @@
         "publisher": "PBS NewsHour",
         "url": "https://www.pbs.org/newshour/nation/supreme-court-rejects-appeal-from-ghislaine-maxwell-former-girlfriend-of-jeffrey-epstein",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; 20-year term and October 6, 2025 denial confirmed 2026-12-17"
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "News report of a court order."
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "United States v. Maxwell, No. 22-1426 (2d Cir., September 17, 2024)",
+        "publisher": "U.S. Court of Appeals for the Second Circuit, via GovInfo",
+        "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ca2-22-01426/pdf/USCOURTS-ca2-22-01426-0.pdf",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Appeals court ruling that upheld a jury verdict. The strongest kind of source here."
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "In re Courtney Wild, No. 19-13843 (11th Cir. en banc, April 15, 2021)",
+        "publisher": "U.S. Court of Appeals for the Eleventh Circuit",
+        "url": "https://media.ca11.uscourts.gov/opinions/pub/files/201913843.enb.pdf",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Full appeals court. Its account of the abuse is background to a ruling on victims’ rights, not a criminal verdict."
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Ghislaine Maxwell Sentenced To 20 Years In Prison (June 28, 2022)",
+        "publisher": "U.S. Attorney’s Office, Southern District of New York",
+        "url": "https://www.justice.gov/usao-sdny/pr/ghislaine-maxwell-sentenced-20-years-prison-conspiring-jeffrey-epstein-sexually-abuse",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Prosecutors’ summary of what was proved at trial."
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Jeffrey Epstein Charged In Manhattan Federal Court With Sex Trafficking Of Minors (July 8, 2019)",
+        "publisher": "U.S. Attorney’s Office, Southern District of New York",
+        "url": "https://www.justice.gov/usao-sdny/pr/jeffrey-epstein-charged-manhattan-federal-court-sex-trafficking-minors",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Charges, not findings. Epstein died before a trial."
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "A Review of the Federal Government's Mishandling of the Jeffrey Epstein and Ghislaine Maxwell Criminal Investigations (majority staff report, November 10, 2026)",
+        "publisher": "U.S. House Committee on Oversight and Government Reform",
+        "url": "https://oversight.house.gov/wp-content/uploads/2026/11/A-Review-of-the-Federal-Governments-Mishandling-of-the-Jeffrey-Epstein-and-Ghislaine-Maxwell-Criminal-Investigations_OGR-Maj-Report.pdf",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "pages 1 to 43 opened and read; later pages could not be loaded, so the closing findings are cited to PBS (s12). Cited claims checked 2026-12-21",
+        "reliability": "Written by the committee’s Republican majority after 19 interviews and depositions. Democrats on the committee dispute parts of it."
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "4 key findings in the Jeffrey Epstein report from GOP-led House Oversight panel (November 2026)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/politics/4-key-findings-in-the-jeffrey-epstein-report-from-gop-led-house-oversight-panel",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Independent summary of the House report, with the Democrats’ response."
+      },
+      {
+        "id": "s13",
+        "tier": 1,
+        "title": "Epstein Investigation Roadmap (interim report, December 15, 2026)",
+        "publisher": "House Oversight Committee Democrats",
+        "url": "https://oversightdemocrats.house.gov/imo/media/doc/2026-12-15cogrdemsepsteinroadmap.pdf",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "The minority party’s own account. Used only for what it says about page counts and bank transactions."
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "After Epstein's death, investigation weighed potential charges against co-conspirators (2026)",
+        "publisher": "ABC News",
+        "url": "https://abcnews.com/US/after-epsteins-death-investigation-weighed-potential-charges-conspirators/story?id=129752545",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Reports on an 86-page internal prosecution memo from December 2019. The memo’s legal analysis is almost entirely blacked out."
+      },
+      {
+        "id": "s15",
+        "tier": 2,
+        "title": "Epstein files bill becomes law after Senate and House swiftly override Trump’s veto (December 17, 2026)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/politics/epstein-files-bill-becomes-law-after-senate-and-house-swiftly-override-trumps-veto",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "News report on the day of the votes."
+      },
+      {
+        "id": "s16",
+        "tier": 2,
+        "title": "Jeffrey Epstein's Victims Speak Out In 'Perversion Of Justice' By Julie K. Brown (July 2021)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2021/07/20/1017968999/jeffrey-epsteins-victims-speak-out-in-perversion-of-justice-by-julie-k-brown",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Review of the book by the Miami Herald reporter who found the survivors."
+      },
+      {
+        "id": "s17",
+        "tier": 2,
+        "title": "Epstein victims’ fund ends claims process after awarding $125m (August 9, 2021)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/economy/2021/8/9/epstein-victims-fund-ends-claims-process-after-awarding-125m",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Figures announced by the compensation program."
+      },
+      {
+        "id": "s18",
+        "tier": 2,
+        "title": "Epstein survivors secure a $290 million settlement with JPMorgan Chase (June 12, 2023)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2023/06/12/1181675580/epstein-jane-doe-1-290-million-settlement-jpmorgan-chase",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Reported when the deal still needed court approval."
+      },
+      {
+        "id": "s19",
+        "tier": 2,
+        "title": "Jeffrey Epstein's estate reaches a $105M settlement with the U.S. Virgin Islands (December 1, 2022)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2022/12/01/1140096222",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "The government’s claims were settled, not proved in court."
+      },
+      {
+        "id": "s20",
+        "tier": 2,
+        "title": "1996 Epstein complaint validates Maria Farmer (December 2025)",
+        "publisher": "CNN, via WCVB",
+        "url": "https://www.wcvb.com/article/epstein-1996-complaint-maria-farmer/69830109",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Describes the FBI document itself and has the lawyer’s confirmation of who filed it."
+      },
+      {
+        "id": "s21",
+        "tier": 1,
+        "title": "Congressional Record, Extensions of Remarks, pages E489-E490 (May 26, 2026): written testimony of survivors",
+        "publisher": "U.S. Congress, via GovInfo",
+        "url": "https://www.govinfo.gov/link/crec/172/e/489",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Survivors’ own words, entered into the record by members of Congress."
+      },
+      {
+        "id": "s22",
+        "tier": 2,
+        "title": "Medical examiner dismisses doubts about Epstein autopsy (October 2019)",
+        "publisher": "Associated Press, via PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/medical-examiner-dismisses-doubts-about-epstein-autopsy",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Quotes both the medical examiner and the pathologist who disagreed."
+      },
+      {
+        "id": "s23",
+        "tier": 2,
+        "title": "Alex Acosta news conference on Jeffrey Epstein (July 10, 2019)",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/amp/news/alex-acosta-labor-secretary-news-conference-on-jeffrey-epstein-today-2019-07-10-live-updates",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Live report with direct quotes."
+      },
+      {
+        "id": "s24",
+        "tier": 2,
+        "title": "Ghislaine Maxwell sentenced (June 28, 2022)",
+        "publisher": "ABC News, via Good Morning America",
+        "url": "https://www.goodmorningamerica.com/news/story/jeffrey-epstein-associate-ghislaine-maxwell-sentenced-tuesday-85665587",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Court reporting with direct quotes."
+      },
+      {
+        "id": "s25",
+        "tier": 2,
+        "title": "UN experts on the Epstein files (February 2026)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2026/02/1166980",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Independent experts appointed by the UN Human Rights Council. They are not UN staff and this is not a court finding."
+      },
+      {
+        "id": "s26",
+        "tier": 1,
+        "title": "Audit of the Department of Justice's Compliance with the Epstein Files Transparency Act (ongoing, posted April 23, 2026)",
+        "publisher": "U.S. Department of Justice, Office of the Inspector General",
+        "url": "https://oig.justice.gov/ongoing-work/audit-department-justices-compliance-epstein-files-transparency-act",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "Notice of an audit still under way. It has no findings yet."
+      },
+      {
+        "id": "s27",
+        "tier": 1,
+        "title": "Epstein Library (updated December 11, 2026)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/epstein",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "landing page opened and read 2026-12-21",
+        "reliability": "The official collection of released records. A document is not verified just by being there."
+      },
+      {
+        "id": "s28",
+        "tier": 2,
+        "title": "'Powerful remained protected': Survivors recall Epstein crimes at congressional hearing in West Palm Beach (May 12, 2026)",
+        "publisher": "WUSF",
+        "url": "https://www.wusf.org/courts-law/2026-05-12/powerful-remained-protected-survivors-recall-epstein-crimes-at-congressional-hearing",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "News report of a hearing held by committee Democrats."
+      },
+      {
+        "id": "s29",
+        "tier": 2,
+        "title": "Architect of plea deal Alex Acosta denies alleged Epstein intelligence ties (October 17, 2025)",
+        "publisher": "The Daily Caller, via AOL",
+        "url": "https://www.aol.com/articles/architect-sweetheart-plea-deal-alex-215612010.html",
+        "archived_url": "",
+        "checked": "2026-12-21",
+        "link_status": "opened and read; cited claims checked 2026-12-21",
+        "reliability": "A partisan outlet, used only for its direct quotes from the House interview transcript."
       }
     ],
-    "related": [],
-    "last_checked": "2026-12-17",
+    "related": [
+      "pizzagate",
+      "qanon"
+    ],
+    "last_checked": "2026-12-21",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14783,76 +15093,209 @@
       {
         "date": "2026-12-17",
         "change": "Five sources checked; corrected the second Epstein files measure (passed Congress, not yet law as of Dec 2), page count and plea details."
+      },
+      {
+        "date": "2026-12-21",
+        "change": "Rebuilt around the trafficking network: 23 new sources (court rulings, the House Oversight report, the released files), eight labelled claims, how the network worked, key reports and timeline. Updated for the December 17, 2026 veto override. Replaced the older 'theory' block. Corrected the U.S. relationship from 'perpetrated' to 'complicit'."
       }
     ],
-    "theory": {
-      "claim": "Epstein was murdered to protect powerful people, and ran a blackmail operation for an intelligence agency.",
-      "what_is_supported": [
-        {
-          "text": "Epstein abused many girls for years and received an unusually lenient federal deal in 2008.",
-          "sources_for": [
-            "s1"
-          ]
-        },
-        {
-          "text": "Jail staff failed badly on the night he died, and falsified records.",
-          "sources_for": [
-            "s2"
-          ]
-        },
-        {
-          "text": "Many records were withheld for years, and lawmakers say some still are.",
-          "sources_for": [
-            "s4"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "That he was murdered. Every official investigation found suicide.",
-          "sources_for": [
-            "s2"
-          ]
-        },
-        {
-          "text": "That he ran a blackmail ring or worked for an intelligence agency. No released record shows this.",
-          "sources_for": [
-            "s3"
-          ]
-        }
-      ]
-    },
     "declassified": [
       {
-        "date": "2025-11-19",
-        "what": "Epstein Files Transparency Act signed",
-        "source_id": "s4"
+        "date": "2018",
+        "what": "Miami Herald investigation 'Perversion of Justice' presents survivors' accounts of the abuse and the secret deal",
+        "source_id": "s16"
+      },
+      {
+        "date": "2020-11",
+        "what": "Justice Department review of the 2007 deal: 'poor judgment', and victims not told",
+        "source_id": "s1"
+      },
+      {
+        "date": "2021-04-15",
+        "what": "Federal appeals court opinion in the case brought by Courtney Wild sets out the abuse and the secrecy",
+        "source_id": "s8"
+      },
+      {
+        "date": "2023-06-27",
+        "what": "Inspector General's report on the jail failures before Epstein's death",
+        "source_id": "s2"
+      },
+      {
+        "date": "2025-12-19",
+        "what": "First files under the Epstein Files Transparency Act, including the 1996 FBI complaint",
+        "source_id": "s20"
       },
       {
         "date": "2026-01-30",
-        "what": "Justice Department releases more than 3 million pages",
+        "what": "Justice Department releases more than 3 million pages, 2,000 videos and 180,000 images",
         "source_id": "s5"
       },
       {
-        "date": "2026-12",
-        "what": "Congress passes a second law to enforce release",
-        "source_id": "s4"
+        "date": "2026-11-10",
+        "what": "House Oversight majority report on the failed investigations",
+        "source_id": "s11"
+      },
+      {
+        "date": "2026-12-15",
+        "what": "House Oversight Democrats publish their own interim report",
+        "source_id": "s13"
       }
     ],
     "questions_to_consider": [
       "Why might people distrust official findings even when several investigations agree?",
-      "The 2008 deal was kept from the victims. What should prosecutors owe to victims when they make a plea deal?"
+      "The 2007 deal was kept from the victims. What should prosecutors owe victims when they make a deal?",
+      "How can the public see government records without exposing the people who were harmed?"
     ],
     "review_notes": [
-      "Active story: confirm whether the second Epstein files bill was signed or vetoed.",
-      "The July 2025 DOJ memo (NPR, s3) could not be read automatically; confirm, and source the brother's pathologist claim separately.",
-      "Victims' compensation count, 'about 1994' start date and the Miami Herald 2018 series need sources."
+      "Awaiting Joshua's read-through before publishing, because the page concerns living people.",
+      "Active story: the second files law took effect December 17, 2026. Recheck lawsuits, new releases and the Inspector General's audit."
     ],
     "us_role": {
-      "bucket": "perpetrated",
-      "text": "The United States is listed as responsible: U.S. Attorney's Office for the Southern District of Florida (2008 non-prosecution agreement); Federal Bureau of Prisons (custody failures in 2019)."
+      "bucket": "backed",
+      "text": "The crimes were committed by Epstein and his network, not by the government. The U.S. role was failure: federal prosecutors agreed not to charge him or his potential co-conspirators in southern Florida and did not tell the victims first [s1], and federal jail staff failed to watch him properly before he died awaiting trial [s2]."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-21",
+    "context": [
+      {
+        "title": "How the network worked",
+        "text": "Money and access held it together. Epstein paid employees to find girls and bring them to him, and paid some victims to recruit others. [s8] The House report says he looked for girls and young women who lacked support. [s11] Maxwell groomed girls and gave him access to them. [s7] The abuse took place at his homes in New York, Florida and New Mexico and at Maxwell's home in London. [s9] The U.S. Virgin Islands government alleged that crimes also took place on his private island, Little St. James; his estate settled that case for more than $105 million without admitting wrongdoing. [s19] The House report faults JPMorgan Chase and Deutsche Bank for keeping him as a client after his 2008 conviction. [s11] Survivors reached settlements of $290 million with JPMorgan and $75 million with Deutsche Bank. [s18]"
+      },
+      {
+        "title": "Who is named here, and why",
+        "text": "Maxwell is the only person besides Epstein charged in the federal case. [s14] This page names someone as responsible only when a court or an official inquiry has made a finding about them. Being named in the files is not evidence of a crime."
+      },
+      {
+        "title": "Reading the files yourself",
+        "text": "The Justice Department's Epstein Library is the official collection and can be searched. [s27] Being in the library does not mean a document has been verified, so treat each one as a lead and look for a second source. The department warns that it may still contain private information and descriptions of sexual assault. [s27] If you come across a survivor's name that should have been hidden, please do not share it."
+      }
+    ],
+    "claims": [
+      {
+        "claim": "Epstein ran a trafficking network, and did not act alone.",
+        "believers_say": "Other people recruited, scheduled and paid the girls.",
+        "evidence": "A jury convicted Maxwell of sex trafficking a minor and conspiracy, and the verdict was upheld on appeal. [s7] The Eleventh Circuit describes paid employees and victims who were paid to recruit other girls. [s8]",
+        "label": "established"
+      },
+      {
+        "claim": "Prosecutors kept the 2007 deal from the victims.",
+        "believers_say": "The girls learned about the deal only after it was done.",
+        "evidence": "The Justice Department's review confirms that victims were not told or consulted before the agreement was signed. [s1] In January 2008, months after it was signed, a letter told survivor Courtney Wild that the case was \"currently under investigation\". [s8]",
+        "label": "established"
+      },
+      {
+        "claim": "The FBI was warned about Epstein in 1996.",
+        "believers_say": "Artist Maria Farmer reported him nearly ten years before the Florida police case.",
+        "evidence": "An FBI record dated September 3, 1996, released in December 2025, describes a complaint that Epstein stole photos of the complainant's underage sisters and threatened to burn down her house. Her lawyer confirmed that the complainant was Farmer. The report on the document says it is not known what the FBI did in response. [s20]",
+        "label": "well-documented"
+      },
+      {
+        "claim": "Other men abused the girls and were never charged.",
+        "believers_say": "Powerful friends took part, and officials looked away.",
+        "evidence": "The Eleventh Circuit wrote that girls were abused by Epstein or by others he allowed. [s8] The House committee sent the Justice Department allegations against two associates in 2026. [s12] No one but Epstein and Maxwell has been charged in the federal case, and officials said the claims against men named in a 2019 internal memo were uncorroborated or not credible. [s14] The specific allegations have not been tested in court.",
+        "label": "contested"
+      },
+      {
+        "claim": "There is a 'client list', and Epstein blackmailed powerful people.",
+        "believers_say": "He recorded famous guests and used the recordings against them.",
+        "evidence": "The Justice Department and FBI said in 2025 that they found no client list and no credible evidence of blackmail. [s3] That memo shows little of the evidence behind it, and an audit of how the department handled the files is still under way. [s26]",
+        "label": "unproven"
+      },
+      {
+        "claim": "Epstein was murdered in jail.",
+        "believers_say": "Broken cameras and missing guards were no accident.",
+        "evidence": "The jail failures are real and documented. [s2] But the medical examiner ruled the death a suicide, and the FBI and Inspector General found no evidence of a crime. [s2][s22] A pathologist hired by the family disagrees. [s22] The House committee said it could not fully rule out some theories, but that its evidence did not disprove the finding of suicide. [s11]",
+        "label": "unproven"
+      },
+      {
+        "claim": "Epstein worked for an intelligence agency.",
+        "believers_say": "Acosta was told to back off because Epstein \"belonged to intelligence\".",
+        "evidence": "Acosta told House investigators in 2025, \"I have no knowledge of his membership in the intelligence community.\" Asked about foreign agencies, he said he did not know. [s29] None of the official reports cited on this page finds that he did.",
+        "label": "unproven"
+      },
+      {
+        "claim": "Anyone named in the files is guilty.",
+        "believers_say": "If a name appears in the files, that person was involved.",
+        "evidence": "None of the men named in the 2019 prosecution memo has been charged. [s14] A name shows only that someone was mentioned, so what matters is what the document says and whether anything else supports it.",
+        "label": "disproven"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1994",
+        "event": "Start of the period covered by Maxwell's conviction.",
+        "source_id": "s7"
+      },
+      {
+        "date": "1996-09-03",
+        "event": "A complaint about Epstein is recorded by the FBI.",
+        "source_id": "s20"
+      },
+      {
+        "date": "2007-05",
+        "event": "A federal prosecutor in Florida drafts a 60-count indictment.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2007-09-24",
+        "event": "Federal prosecutors sign the non-prosecution agreement.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2008-06",
+        "event": "Epstein pleads guilty in state court and is sentenced to 18 months in jail.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2008-07",
+        "event": "Courtney Wild sues over the secret deal.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2019-07-08",
+        "event": "New York prosecutors announce sex trafficking charges.",
+        "source_id": "s10"
+      },
+      {
+        "date": "2019-08-10",
+        "event": "Epstein is found dead in his cell.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2021-12-29",
+        "event": "A jury convicts Maxwell on five of six counts.",
+        "source_id": "s7"
+      },
+      {
+        "date": "2022-06-28",
+        "event": "Maxwell is sentenced to 20 years.",
+        "source_id": "s9"
+      },
+      {
+        "date": "2025-07-07",
+        "event": "A Justice Department and FBI memo says no more files should be released.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2025-11-19",
+        "event": "The Epstein Files Transparency Act becomes law.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2026-02",
+        "event": "Independent UN experts say the files contain \"disturbing and credible evidence\" and call for an impartial investigation.",
+        "source_id": "s25"
+      },
+      {
+        "date": "2026-04-23",
+        "event": "The Justice Department's Inspector General posts its audit of the releases.",
+        "source_id": "s26"
+      },
+      {
+        "date": "2026-12-17",
+        "event": "Congress overrides President Trump's veto, 415-5 in the House and 98-1 in the Senate. The new law lets survivors, state attorneys general and members of Congress sue for the files.",
+        "source_id": "s15"
+      }
+    ]
   },
   {
     "id": "jfk-assassination-conspiracy",
