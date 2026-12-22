@@ -1,6 +1,6 @@
 /* Accountability sections on an event page: warning signs ignored, how it was carried out or how the system failed,
    what they said beside what the records show, what happened to those responsible, and what changed afterward.
-   Data: the `accountability` object in data/events.json. Rules: docs/evidence-standard.md section 12.
+   Data: the `accountability` object in data/events.json. Rules: docs/evidence-standard.md section 13.
    scripts/build_pages.py writes the same sections as plain HTML for readers without JavaScript: keep the labels in step. */
 (function () {
   'use strict';
@@ -9,7 +9,8 @@
     convicted: ['Convicted', 'held'], fined: ['Fined', 'held'], paid: ['Paid', 'held'], admitted: ['Admitted wrong', 'held'],
     disciplined: ['Disciplined, not tried', 'part'], 'honor-removed': ['Honors removed', 'part'], mixed: ['Mixed', 'part'],
     dismissed: ['Paid, then case dropped', 'part'], moved: ['Moved to another post', 'part'],
-    acquitted: ['Acquitted', 'open'], none: ['Never charged', 'free'], promoted: ['Promoted', 'free'], 'no-verdict': ['No verdict', 'open']
+    acquitted: ['Acquitted', 'open'], none: ['Never charged', 'free'], promoted: ['Promoted', 'free'], 'no-verdict': ['No verdict', 'open'],
+    dropped: ['Charges dismissed', 'open'], overturned: ['Verdict overturned', 'open'], honored: ['Later honored', 'free']
   };
   function html(e, cited, esc) {
     var a = e.accountability; if (!a) return { story: '', said: '', end: '' };
