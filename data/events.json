@@ -18352,7 +18352,7 @@
     "content_warning": false,
     "sections": {
       "what_happened": "In March 1951 Iran nationalized the assets of the Anglo-Iranian Oil Company, which led to a dispute with Britain [s3]. In 1953 the CIA planned and carried out a covert operation, TPAJAX, to overthrow Prime Minister Mohammad Mosaddeq; British intelligence provided part of the financing and its network in Iran [s3] [s4]. The CIA used propaganda to turn public opinion against Mosaddeq, gave Gen. Fazlollah Zahedi and his military colleagues at least $50,000 before the coup, and its agents harassed religious leaders to turn them against him [s4]. A first joint U.S.-British attempt collapsed; on August 19, 1953, pro-Shah police, military units and crowds paid by the coup organizers overthrew Mosaddeq [s1] [s3].",
-      "who_was_affected": "Mosaddeq, who was overthrown and later imprisoned, and his government and supporters [s1].",
+      "who_was_affected": "Mosaddeq, who was overthrown and later imprisoned, and his government and supporters [s1]. Opponents of the Shah in the decades after the coup: in 1976 the International Commission of Jurists reported that his security service, SAVAK, was accountable to no one except the Shah, and that torture had been systematically practiced for years against suspects [s5]. It counted 424 known people imprisoned on state-security charges since 1971, 75 of them executed [s5].",
       "what_the_records_show": "For decades U.S. intelligence agencies refused to confirm the CIA's role [s1]. CIA documents posted by the National Security Archive in 2013 include the agency's first formal acknowledgement of its role in the coup [s1]. In 2017 the State Department published a long-delayed retrospective Foreign Relations of the United States volume covering the planning and implementation of TPAJAX [s2] [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -18411,6 +18411,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Human Rights and the Legal System in Iran (William J. Butler and Georges Levasseur, March 1976)",
+        "publisher": "International Commission of Jurists",
+        "url": "https://www.icj.org/wp-content/uploads/1976/01/Iran-human-righst-and-the-legal-system-thematic-report-1976-eng.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
@@ -18430,6 +18440,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: added the 2017 FRUS volume preface and the CIA's Wilber history (Tier 1); each sentence cited; death toll, house arrest and SAVAK lines moved to additions until sourced."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "restored the Shah's later repression, cited to the International Commission of Jurists' 1976 report on SAVAK and torture."
       }
     ],
     "declassified": [
@@ -18460,8 +18474,7 @@
       }
     ],
     "additions": [
-      "Source the August 19 death toll, Mosaddeq's trial and house arrest until his death in 1967, and the Shah's rule until 1979 (e.g. Abrahamian, The Coup, 2013).",
-      "Add a source on SAVAK's abuses after 1953."
+      "Source the August 19 death toll, Mosaddeq's trial and house arrest until his death in 1967, and the Shah's rule until 1979 (e.g. Abrahamian, The Coup, 2013)."
     ]
   },
   {
@@ -23143,11 +23156,11 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "international-criminal-court"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -23156,6 +23169,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (Al Jazeera): figures, fitness ruling, plea and quote confirmed (quote extended to the full sentence). Cut the 2011-2019 investigation period, Manila as arrest place and 'including children' (not in s1). ICC page unreachable."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the ICC prosecutor's March 12, 2025 statement (Tier 1, copy) for the charges, period and surrender; each sentence cited."
       }
     ],
     "id": "philippines-drug-war",
@@ -23195,9 +23212,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After Rodrigo Duterte became president in 2016, police and unidentified gunmen killed thousands of people accused of using or selling drugs. Duterte was arrested and transferred to the International Criminal Court in The Hague in March 2025. His trial opened November 30, 2026, and he pleaded not guilty.",
-      "who_was_affected": "People accused of using or selling drugs, many in poor neighborhoods such as Manila's slums.",
-      "what_the_records_show": "The ICC charges Duterte with crimes against humanity covering more than 80 alleged murders and attempted murders between 2013 and 2018, from his time as mayor of Davao and as president. In October 2026 the court ruled him fit to stand trial.",
+      "what_happened": "After Rodrigo Duterte became president in 2016, police and unidentified gunmen killed thousands of people accused of using or selling drugs [s1] [s3]. ICC prosecutors allege crimes against humanity of murder, torture and rape between 1 November 2011 and 16 March 2019, covering his time as mayor of Davao, when prosecutors say he headed the Davao Death Squad, and as president [s3]. Duterte was surrendered to the International Criminal Court on 12 March 2025 [s3]. His trial opened on November 30, 2026, and he pleaded not guilty [s1].",
+      "who_was_affected": "People accused of using or selling drugs; prosecutors say the attack resulted in thousands of deaths [s3].",
+      "what_the_records_show": "The ICC charges against Duterte cover more than 80 alleged murders and attempted murders, according to reporting on his trial [s1]. In October 2026 the court ruled him fit to stand trial [s1].",
       "what_those_responsible_said": [
         {
           "date": "2016-06",
@@ -23242,6 +23259,16 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "icc-cpi.int failed to load from this environment 2026-12-17; not yet read"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Statement of the ICC Office of the Prosecutor on the arrest and surrender of Rodrigo Roa Duterte (12 March 2025), copy",
+        "publisher": "International Criminal Court, via GlobalSecurity.org",
+        "url": "https://www.globalsecurity.org/military/library/news/2025/03/mil-250312-icc02.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "current": {
@@ -23273,15 +23300,15 @@
         "source_id": "s2"
       }
     ],
-    "review_notes": [
-      "Read s2 (ICC case page) or the case information sheet: confirm the charge wording, the Davao/nationwide split and the ICC investigation period. icc-cpi.int would not load here.",
-      "Children among the victims was cut until sourced."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Replace the trial and charge details with the ICC's own case page or confirmation decision (icc-cpi.int fails here); restore children among the victims with a source."
+    ]
   },
   {
     "status": "review",
@@ -24300,8 +24327,8 @@
     ]
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "changelog": [
       {
@@ -24315,6 +24342,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added OHCHR's July 31, 2025 press release (Tier 1); toll updated to its count (1,373: 859 near GHF sites, 514 on convoy routes); each sentence cited."
       }
     ],
     "id": "gaza-aid-seeker-killings",
@@ -24358,17 +24389,17 @@
     },
     "evidence_strength": "well-documented",
     "sections": {
-      "what_happened": "From late May 2025, food distribution in Gaza moved largely to the Gaza Humanitarian Foundation, an Israeli-backed American contractor operating a few sites inside Israeli military zones. Crowds of hungry people walking to these sites and to UN aid convoys came under fire repeatedly.",
-      "who_was_affected": "Palestinians seeking food. The UN human rights office counted 1,054 killed by July 2025, 766 of them on the way to GHF sites.",
-      "what_the_records_show": "The UN human rights office (OHCHR) recorded the killings from hospital and field reports and attributed most to Israeli forces.",
+      "what_happened": "From late May 2025, food distribution in Gaza moved largely to the Gaza Humanitarian Foundation (GHF), an Israeli-backed American contractor operating a few sites inside Israeli military zones [s1]. Crowds of hungry people walking to these sites and to UN aid convoys came under fire repeatedly [s1] [s4].",
+      "who_was_affected": "Palestinians seeking food. The UN human rights office counted at least 1,373 killed while seeking food between May 27 and July 31, 2025: 859 near GHF sites and 514 along food convoy routes [s4].",
+      "what_the_records_show": "The UN human rights office (OHCHR) said most of these killings were committed by the Israeli military; it noted other armed elements in the same areas but said it had no information indicating their involvement [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Who fired, and why?",
           "positions": [
             {
-              "view": "OHCHR says Israeli forces killed most of those shot near aid sites and convoys.",
-              "source_id": "s1"
+              "view": "OHCHR says most of the killings near aid sites and convoys were committed by the Israeli military.",
+              "source_id": "s4"
             },
             {
               "view": "The Israeli military says it 'has only fired warning shots near aid sites.' GHF rejected what it called 'false and exaggerated statistics' from the UN.",
@@ -24408,21 +24439,32 @@
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17",
         "id": "s3"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "OHCHR: Killings of Palestinians seeking food in Gaza continue as starvation deepens (press release, 31 July 2025)",
+        "publisher": "UN Office of the High Commissioner for Human Rights, via UNISPAL",
+        "url": "https://www.un.org/unispal/document/ohchr-killings-of-palestinians-seeking-food-in-gaza-continue-as-starvation-deepens-press-release",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source: OHCHR's own statements (July and August 2025) and a final count through the October 2025 ceasefire."
-    ],
+    "review_notes": [],
     "parent": "gaza-genocide-allegation",
     "us_role": {
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s2] [s3]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add OHCHR's final count through the October 2025 ceasefire."
+    ]
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "changelog": [
       {
@@ -24440,6 +24482,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rechecked: claims confirmed on Dec 17; each sentence now cited."
       }
     ],
     "id": "wck-aid-convoy-strike",
@@ -24480,9 +24526,9 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "Israeli drones struck three vehicles of a World Central Kitchen convoy in succession as it left a warehouse in Deir al-Balah after delivering food, killing all seven aid workers. WCK says the team was traveling in a deconflicted zone and had coordinated its movements with the Israeli military.",
-      "who_was_affected": "Seven World Central Kitchen workers: three British citizens, a Polish citizen, an Australian, a Canadian-American dual citizen, and their Palestinian driver.",
-      "what_the_records_show": "The Israeli military's own investigation found the forces misidentified the vehicles as carrying Hamas operatives and that the strikes violated orders and standard operating procedures. It removed a major and a reserve colonel from their posts and formally reprimanded three more senior officers.",
+      "what_happened": "Israeli drones struck three vehicles of a World Central Kitchen convoy in succession as it left a warehouse in Deir al-Balah after delivering food, killing all seven aid workers [s2] [s3]. WCK says the team was traveling in a deconflicted zone and had coordinated its movements with the Israeli military [s3].",
+      "who_was_affected": "Seven World Central Kitchen workers: three British citizens, a Polish citizen, an Australian, a Canadian-American dual citizen, and their Palestinian driver [s3].",
+      "what_the_records_show": "The Israeli military's own investigation found the forces misidentified the vehicles as carrying Hamas operatives and that the strikes violated orders and standard operating procedures [s2]. It removed a major and a reserve colonel from their posts and formally reprimanded three more senior officers [s1].",
       "what_those_responsible_said": [
         {
           "date": "2024-04-05",
@@ -24565,7 +24611,7 @@
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s4] [s5]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -24897,8 +24943,8 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "parent": "gaza-genocide-allegation",
     "related": [
@@ -24920,6 +24966,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rechecked: claims confirmed on Dec 17; each sentence now cited."
       }
     ],
     "id": "rafah-paramedics-killing",
@@ -24959,9 +25009,9 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "Before dawn on March 23, 2025, Israeli troops opened fire on a convoy of ambulances, a fire truck and a UN vehicle in Tel al-Sultan, Rafah. The 15 dead were buried in what the UN called a makeshift mass grave; the UN says it was granted access only five days later, and the bodies were recovered about a week after the attack.",
-      "who_was_affected": "Eight Palestine Red Crescent Society medics, six Civil Defence workers and one UN staff member.",
-      "what_the_records_show": "Israel first said the vehicles approached without emergency signals. Cellphone video recovered from one of the dead medics showed flashing lights and visible logos. The Israeli military's own investigation in April 2025 found 'professional failures' and an 'operational misunderstanding', found no evidence of execution, and dismissed the deputy commander who opened fire, also for giving an inaccurate report.",
+      "what_happened": "Before dawn on March 23, 2025, Israeli troops opened fire on a convoy of ambulances, a fire truck and a UN vehicle in Tel al-Sultan, Rafah [s1] [s2]. The 15 dead were buried in what the UN called a makeshift mass grave; the UN says it was granted access only five days later, and the bodies were recovered about a week after the attack [s2].",
+      "who_was_affected": "Eight Palestine Red Crescent Society medics, six Civil Defence workers and one UN staff member [s1].",
+      "what_the_records_show": "Israel first said the vehicles approached without emergency signals [s1]. Cellphone video recovered from one of the dead medics showed flashing lights and visible logos [s1]. The Israeli military's own investigation in April 2025 found 'professional failures' and an 'operational misunderstanding', found no evidence of execution, and dismissed the deputy commander who opened fire, also for giving an inaccurate report [s1].",
       "what_those_responsible_said": [
         {
           "date": "2025-04-20",
@@ -25033,7 +25083,7 @@
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s3] [s4]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -25270,8 +25320,8 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "parent": "gaza-genocide-allegation",
     "related": [
@@ -25293,6 +25343,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rechecked: claims confirmed on Dec 17; each sentence now cited."
       }
     ],
     "id": "rafah-tent-camp-strike",
@@ -25332,9 +25386,9 @@
     },
     "evidence_strength": "well-documented",
     "sections": {
-      "what_happened": "On the night of May 26, 2024, an Israeli airstrike targeting Hamas commanders hit an area of tents housing displaced people in Tal al-Sultan, Rafah, setting off a fire. The strike came two days after the ICJ ordered Israel to halt its offensive in Rafah.",
-      "who_was_affected": "At least 45 people were killed, including at least 12 women, eight children and three older people, according to the Gaza Health Ministry.",
-      "what_the_records_show": "The Israeli military said the strike killed two senior Hamas militants and opened an investigation. Two days earlier, on May 24, 2024, the ICJ had ordered Israel, by 13 votes to 2, to immediately halt its military offensive in Rafah and any other action there that may inflict on Palestinians in Gaza conditions of life that could bring about their physical destruction in whole or in part.",
+      "what_happened": "On the night of May 26, 2024, an Israeli airstrike targeting Hamas commanders hit an area of tents housing displaced people in Tal al-Sultan, Rafah, setting off a fire [s1]. The strike came two days after the ICJ ordered Israel to halt its offensive in Rafah [s1] [s2].",
+      "who_was_affected": "At least 45 people were killed, including at least 12 women, eight children and three older people, according to the Gaza Health Ministry [s1].",
+      "what_the_records_show": "The Israeli military said the strike killed two senior Hamas militants and opened an investigation [s1]. Two days earlier, on May 24, 2024, the ICJ had ordered Israel, by 13 votes to 2, to immediately halt its military offensive in Rafah and any other action there that may inflict on Palestinians in Gaza conditions of life that could bring about their physical destruction in whole or in part [s2].",
       "what_those_responsible_said": [
         {
           "date": "2024-05-27",
@@ -25402,7 +25456,7 @@
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s3] [s4]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -27299,8 +27353,8 @@
     "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "related": [
       "gaza-genocide-allegation",
@@ -27318,6 +27372,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added Israel's Foreign Ministry response of March 21, 2019 (Tier 1) for Israel's position; rechecked UN figures; each sentence cited."
       }
     ],
     "id": "great-march-of-return",
@@ -27362,10 +27420,17 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "From March 30, 2018, Palestinians in Gaza held weekly mass protests along the fence with Israel, demanding the right of return and an end to the blockade. Israeli forces responded with live fire.",
-      "who_was_affected": "Protesters, including children, journalists, health workers and people with disabilities. The UN Commission of Inquiry counted more than 180 Palestinians killed and 6,106 wounded by live ammunition in 2018. One Israeli soldier was killed outside the protest sites.",
-      "what_the_records_show": "The UN Commission of Inquiry on the 2018 protests found in February 2019 reasonable grounds to believe Israeli snipers shot at journalists, health workers, children and persons with disabilities, and that Israel committed serious violations of human rights and international humanitarian law.",
-      "what_those_responsible_said": [],
+      "what_happened": "From March 30, 2018, Palestinians in Gaza held weekly mass protests along the fence with Israel, demanding the right of return and an end to the blockade [s1]. Israeli forces responded with live fire [s1].",
+      "who_was_affected": "Protesters, including children, journalists, health workers and people with disabilities [s1]. The UN Commission of Inquiry counted more than 180 Palestinians shot dead and 6,106 wounded by live ammunition at protest sites in 2018 [s1]. One Israeli soldier was killed on a protest day, outside the protest sites [s1].",
+      "what_the_records_show": "On February 28, 2019, the UN Commission of Inquiry on the 2018 protests reported reasonable grounds to believe that Israeli snipers shot at journalists, health workers, children and persons with disabilities, and that Israel committed serious violations of human rights and international humanitarian law [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "2019-03-21",
+          "speaker": "Israel Ministry of Foreign Affairs, response to the Commission of Inquiry",
+          "quote": "the clear and documented involvement of Hamas in the events from their start",
+          "source_id": "s4"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Were the shootings justified?",
@@ -27375,8 +27440,8 @@
               "source_id": "s1"
             },
             {
-              "view": "Israel says Hamas used the protests as cover for attacks on the fence and that troops fired to prevent breaches (see review notes).",
-              "source_id": "s1"
+              "view": "Israel's Foreign Ministry rejected the report, citing 'the clear and documented involvement of Hamas in the events from their start', explosives placed on the border fence, and 'clear evidence of political bias against Israel'.",
+              "source_id": "s4"
             }
           ]
         }
@@ -27412,16 +27477,24 @@
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17",
         "id": "s3"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Israel's response to UNHRC Commission of Inquiry report (21 March 2019)",
+        "publisher": "Israel Ministry of Foreign Affairs",
+        "url": "https://embassies.gov.il/MFA/InternatlOrgs/Issues/Pages/Israel-s-response-to-UNHRC-Commission-of-Inquiry-report-21-March-2019.aspx",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Israel's position (Hamas used the protests as cover; troops fired to prevent breaches) needs a dated, sourced statement, e.g. the MFA response to A/HRC/40/74."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s2] [s3]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -30319,12 +30392,12 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "second-congo-war",
       "herero-nama-genocide"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -30333,6 +30406,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked: Casement report citation, Notre Dame (Breac) article, NPR and Cambridge abstract; King Philippe quotes and commission finding confirmed; uncited 10 million claim cut. Stays in review until the Casement report text is opened."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: methods and the Commission of Inquiry now cited to the Breac study of the Casement report; Casement's population finding rechecked; U.S. role and 1908 annexation cited to the State Department (Tier 1); each sentence cited."
       }
     ],
     "id": "congo-free-state",
@@ -30369,9 +30446,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "At the Berlin Conference of 1884–85, European powers recognized the Congo Free State as the personal possession of King Leopold II of Belgium. To profit from the rubber boom of the 1890s, the state and concession companies forced Congolese villages to collect quotas of wild rubber. The state's army, the Force Publique, and company sentries enforced the quotas with hostage-taking, flogging, burning of villages, killings and the cutting off of hands. International protest after reports by missionaries and the British consul Roger Casement led Belgium to take over the territory as a colony in 1908.",
-      "who_was_affected": "The peoples of the Congo basin, especially in the rubber-producing regions. Casement found settlements he had known in the 1880s nearly empty; one community he had seen with 4,000 to 5,000 people numbered no more than 500.",
-      "what_the_records_show": "Casement's report was published by the British government in 1904 as a parliamentary paper (Cd. 1933). It denounced the 'rubber terror' and described a tax system that enslaved the population. Leopold's own Commission of Inquiry, which worked in the Congo from October 1904 to February 1905, 'confirmed that atrocities were being committed on Congolese soil', though it presented the facts with their grey areas. In 2020 King Philippe of Belgium wrote to the President of the Democratic Republic of the Congo acknowledging 'acts of violence and cruelty' and expressing his 'deepest regrets.'",
+      "what_happened": "The Congo Free State, recognized by the signatory powers of the Berlin Conference, was the personal property of King Leopold II of Belgium [s2]. The state and concession companies forced Africans to extract rubber from wild vines for the profit of the state or the concessionaires [s2]. Families were taken hostage when men did not meet their rubber quotas, people were flogged with the chicotte, and sentries cut off hands [s2]. International outrage at the mistreatment of the Congo's peoples followed, and Belgium annexed the territory as a colony on November 15, 1908 [s5].",
+      "who_was_affected": "The peoples of the Congo basin, especially in the rubber-producing regions [s2]. British consul Roger Casement found that one community he had known in 1887 with 4,000 to 5,000 people numbered no more than 500, most of its villages deserted [s1].",
+      "what_the_records_show": "Casement's report was published by the British government in 1904 [s1], and denounced what a later study calls the atrocious system of the 'rubber terror' [s2]. Leopold's own Commission of Inquiry, which worked in the Congo from October 1904 to February 1905, 'confirmed that atrocities were being committed on Congolese soil' [s2]. In 2020 King Philippe of Belgium wrote to the President of the Democratic Republic of the Congo acknowledging 'acts of violence and cruelty' and expressing his 'deepest regrets' [s3].",
       "what_those_responsible_said": [
         {
           "date": "2020-06-30",
@@ -30447,21 +30524,31 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened (abstract); Hochschild wording confirmed 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Congo Free State (A Guide to the United States' History of Recognition, Diplomatic, and Consular Relations)",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/countries/congo-free-state",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Open Casement's report text (Cd. 1933, No. 3) and check the claims drawn from it: Epondo's severed hand, the village that fell from 4,000-5,000 people to under 500, and the methods listed in what_happened (hostage-taking, flogging, burning villages, cutting off hands). None are confirmed by the sources read so far.",
-      "Force Publique and Berlin Conference recognition are not in the sources read; add a Tier 2 history.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "In 1884 the United States became the first country to recognize King Leopold II's association as a government in the Congo."
+      "text": "The United States recognized the Congo Free State on September 11, 1885, with President Grover Cleveland writing to King Leopold as its sovereign ruler [s5].",
+      "source_ids": [
+        "s5"
+      ]
     },
     "additions": [
-      "'Figures as high as 10 million are widely quoted but contested' was cut: not in the cited sources. Add Hochschild (1998) and a critique (Vansina, Vanthemsche)."
+      "'Figures as high as 10 million are widely quoted but contested' was cut: not in the cited sources. Add Hochschild (1998) and a critique (Vansina, Vanthemsche).",
+      "Source the Force Publique's role, the burning of villages, and the U.S. recognition of Leopold's association's flag on April 22, 1884 (FRUS 1885 documents)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "published",
@@ -37674,11 +37761,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "chinese-exclusion-act"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -37687,6 +37774,10 @@
       {
         "date": "2026-12-18",
         "change": "Act record opened. Stays in review until the dictation-test text is confirmed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: dictation test now quoted from the Act's text (section 3(a)) and the National Archives of Australia (Tier 1); the unsourced 1973 end moved to additions; each sentence cited."
       }
     ],
     "id": "white-australia-policy",
@@ -37716,9 +37807,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Immigration Restriction Act 1901, one of the first laws of the new Australian federation, let officials exclude non-European migrants through a dictation test in any European language [s1]. The policy was dismantled in stages and ended in 1973.",
-      "who_was_affected": "Asian, Pacific Islander and other non-European migrants and would-be migrants.",
-      "what_the_records_show": "The act as passed is published on the Federal Register of Legislation [s1].",
+      "what_happened": "The Immigration Restriction Act 1901, one of the first laws of the new Australian federation, was part of a package of laws designed to restrict the immigration and settlement of non-European people [s1] [s2]. Under section 3(a), anyone who failed, when an officer asked, to write out at dictation a passage of fifty words in a European language chosen by the officer could be barred as a prohibited immigrant [s3]. The dictation test became the key means of restricting immigration to Australia for over 50 years [s2].",
+      "who_was_affected": "Non-European migrants and would-be migrants [s2].",
+      "what_the_records_show": "The act as passed is published on the Federal Register of Legislation, and the National Archives holds the original [s1] [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -37732,11 +37823,29 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened; Act and date (23 December 1901) confirmed; dictation-test text not in the page view 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Immigration Restriction Act 1901 (learning resource)",
+        "publisher": "National Archives of Australia",
+        "url": "https://www.naa.gov.au/learn/learning-resources/learning-resource-themes/society-and-culture/migration-and-multiculturalism/immigration-restriction-act-1901",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Immigration Restriction Act 1901 (transcript), Documenting Democracy",
+        "publisher": "Museum of Australian Democracy / National Archives of Australia",
+        "url": "https://www.foundingdocs.gov.au/resources/transcripts/cth4ii_doc_1901a.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Check the dictation test provision (section 3(a)) in the Act's text, and add a source for the policy's dismantling by 1973."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -37746,7 +37855,10 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Source the dismantling of the policy (dictation test abolished 1958; race-blind policy 1973)."
+    ]
   },
   {
     "status": "review",
@@ -45224,7 +45336,7 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "great-leap-forward-famine",
       "tiananmen-square-protests"
@@ -45238,6 +45350,10 @@
       {
         "date": "2026-12-22",
         "change": "checked against the 1981 party resolution; kept in review because the only account is from the side responsible."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added independent scholarship (Walder and Su's county-annals study; Walder's 2019 estimate) on deaths, injuries and persecution; 'Who was affected' now describes the victims."
       }
     ],
     "id": "cultural-revolution",
@@ -45272,8 +45388,8 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "From May 1966 to October 1976 Mao Zedong led the 'cultural revolution', which the Chinese Communist Party itself later called responsible for the most severe setback and the heaviest losses suffered by the party, the state and the people since 1949 [s1].",
-      "who_was_affected": "People across China. The party's own resolution describes losses to the party, the state and the people as a whole [s1].",
+      "what_happened": "From May 1966 to October 1976 Mao Zedong led the 'cultural revolution', which the Chinese Communist Party itself later called responsible for the most severe setback and the heaviest losses suffered by the party, the state and the people since 1949 [s1]. Rebel students and workers caused about a quarter of the deaths; most came from the repression by which political order was restored, through armed suppression of rebel groups and later campaigns against suspected political enemies [s3].",
+      "who_was_affected": "People branded political enemies across China. A study of 1,520 county annals estimated that in rural China alone between 750,000 and 1.5 million people were killed, a similar number permanently injured, and 36 million suffered some form of political persecution, mostly from 1968 to 1971 [s2]. Andrew Walder's later estimate is 1.1 to 1.6 million dead for 1966 to 1969, and he reports that the party's own internal investigations put the toll at 1.2 million (1982) and 1.7 million (1987) [s3].",
       "what_the_records_show": "On June 27, 1981, the Sixth Plenary Session of the Eleventh Central Committee adopted the 'Resolution on certain questions in the history of our party since the founding of the People's Republic of China', which holds Mao chiefly responsible for the 'Left' error of the cultural revolution [s1]. It says the groups around Lin Biao and Jiang Qing 'rigged up two counter-revolutionary cliques in an attempt to seize supreme power' and committed many crimes [s1].",
       "what_those_responsible_said": [
         {
@@ -45295,16 +45411,33 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Andrew G. Walder and Yang Su, 'The Cultural Revolution in the Countryside: Scope, Timing and Human Impact' (The China Quarterly, 2003), abstract",
+        "publisher": "Walter H. Shorenstein Asia-Pacific Research Center, Stanford University",
+        "url": "https://aparc.fsi.stanford.edu/node/24671",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "China's Cultural Revolution was a power grab from within the government, not from without, Stanford sociologist finds (on Andrew Walder, Agents of Disorder, 2019)",
+        "publisher": "Stanford University News",
+        "url": "https://news.stanford.edu/?p=30818",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Only source is the Chinese Communist Party's own 1981 resolution. Needs independent sources on deaths and persecution (e.g. scholarly estimates by Andrew Walder or Yang Su, survivor and local-gazetteer records) before publishing.",
-      "'Who was affected' must describe the victims (persecuted officials, teachers, 'class enemies', those killed in rural massacres), not the party's losses."
-    ],
+    "review_notes": [],
     "verified_on": "2026-12-22",
     "additions": [
       "Add a sourced death toll range (scholarly estimates vary widely) and Tier 2 history of the persecution, Red Guards and 'sent-down' youth."
@@ -46349,16 +46482,20 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "bengal-famine-1770",
       "qing-conquest-of-ming"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rebuilt on the Treaty of Nanking's text and the State Department's history (Tier 1); corrected the treaty's signing date (August 29, 1842, not August 17); dropped the Tier 3 museum page; each sentence cited."
       }
     ],
     "id": "opium-wars",
@@ -46393,9 +46530,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "To pay for Chinese goods, the East India Company and other merchants smuggled Indian opium into China [s2]. In May 1839 Chinese authorities forced the British superintendent at Canton to hand over opium for destruction, which sparked war; fighting ran from November 1839 until the Treaty of Nanking on August 17, 1842 [s2]. A second war, with France joining Britain, followed from 1856 to 1860 [s2].",
-      "who_was_affected": "China, which lost Hong Kong to Britain and was forced to open Canton, Amoy, Foochow, Shanghai and Ningpo as treaty ports and pay reparations [s2].",
-      "what_the_records_show": "The US State Department's history office notes that American traders also turned to opium, and that the US Treaty of Wangxia (1844) secured the same five treaty ports and extraterritoriality for Americans [s1]. France, Russia and the US signed treaties at Tianjin in 1858 after the second war [s1].",
+      "what_happened": "British traders had found a large market in southern China for smuggled opium [s1]. In March 1839 the opium of British subjects at Canton was delivered up to Chinese authorities [s3]. The First Opium War between Britain and China followed, from 1839 to 1842 [s1]. It ended with the Treaty of Nanking, signed on August 29, 1842 [s3]. In a second war Britain attacked Guangzhou and Tianjin, and in 1858 France, Russia and the United States signed treaties with China at Tianjin [s1].",
+      "who_was_affected": "China, which under the Treaty of Nanking ceded the island of Hong Kong to Britain in perpetuity, opened Canton, Amoy, Foochow, Ningpo and Shanghai to British trade, and agreed to pay 21 million dollars, including 6 million for the opium surrendered in 1839 [s3].",
+      "what_the_records_show": "The U.S. State Department's history office notes that American traders also turned to opium, and that the U.S. Treaty of Wangxia (1844) opened the same five ports to American trade [s1]. The Treaty of Nanking itself describes the 6 million dollars for the opium as 'a Ransom for the lives' of British officials and subjects held at Canton [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -46411,24 +46548,26 @@
         "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
-        "id": "s2",
-        "tier": 3,
-        "title": "First China War (Opium War), 1839-1842",
-        "publisher": "National Army Museum (UK)",
-        "url": "https://www.nam.ac.uk/explore/opium-war-1839-1842",
+        "id": "s3",
+        "tier": 1,
+        "title": "Treaty of Nanjing (Nanking), 1842 (text)",
+        "publisher": "USC U.S.-China Institute, University of Southern California",
+        "url": "https://china.usc.edu/node/2127",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The US did not fight in the first war, but American traders also sold opium and the US gained the same treaty ports in 1844 [s1]."
     },
-    "review_notes": [
-      "The British side of the story rests on a Tier 3 museum page: add the Treaty of Nanking text or Hansard (1840 debate) as a Tier 1 source; add Lin Zexu and the burning of the Summer Palace (1860) with sources."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add Commissioner Lin Zexu's role, the British Parliament's 1840 debate (Hansard) and the burning of the Summer Palace (1860), each with a source.",
+      "Add a sourced date range and French role for the Second Opium War."
+    ]
   },
   {
     "status": "published",
