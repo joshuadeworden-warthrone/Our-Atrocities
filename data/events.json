@@ -27478,7 +27478,7 @@
       "great-terror",
       "world-war-ii"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27491,6 +27491,10 @@
       {
         "date": "2026-12-18",
         "change": "U.S. role paragraph rewritten to what the CIA Studies in Intelligence article says about the Madden Committee."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: how it was carried out, how the truth was held back, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "katyn-massacre",
@@ -27578,10 +27582,40 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Katyn Forest Massacre: Final Report of the House Select Committee, H. Rept. 2505 (December 22, 1952)",
+        "publisher": "U.S. House of Representatives, via GovInfo",
+        "url": "https://www.govinfo.gov/content/pkg/SERIALSET-11578_00_00-217-2505-0000/pdf/SERIALSET-11578_00_00-217-2505-0000.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Secret memos show U.S. hushed up Katyn crime (September 10, 2012)",
+        "publisher": "Associated Press, via The Moscow Times",
+        "url": "https://www.themoscowtimes.com/2012/09/10/secret-memos-show-us-hushed-up-katyn-crime-a17661",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Katyn massacre case thrown out by human rights court (October 21, 2013)",
+        "publisher": "The Moscow Times",
+        "url": "https://www.themoscowtimes.com/2013/10/21/katyn-massacre-case-thrown-out-by-human-rights-court-a28770/pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [
-      "Needs a Tier 1 source: the March 5, 1940 Politburo decision or Beria memo (published by the Russian archives in 2010) or the Duma statement itself."
+      "The 1952 House committee report (s3) is now cited as a Tier 1 source. Still to do before publishing: add the March 5, 1940 decision or the Duma statement itself."
     ],
     "us_role": {
       "bucket": "response",
@@ -27594,7 +27628,88 @@
       "Add a Tier 2 source on historians' rejection of the forgery claim (cut: not in the cited article). Duma vote was on Friday Nov 26, 2010 (article dated Nov 28).",
       "Add the Madden Committee's 1952 final report for its finding that the NKVD carried out the massacre."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "accountability": {
+      "carried": {
+        "intro": "The killings were ordered in writing at the top of the Soviet state.",
+        "steps": [
+          {
+            "when": "March 5, 1940",
+            "name": "The order is signed",
+            "text": "Stalin signed an order condemning 21,857 prisoners to “the supreme penalty: shooting.” [s1]"
+          },
+          {
+            "when": "April and May 1940",
+            "name": "The prisoners are shot",
+            "text": "The secret police, the NKVD, took them away and shot them. Some were killed in the cellar of its headquarters in Smolensk. [s1]"
+          },
+          {
+            "when": "January 1944",
+            "name": "The blame is moved",
+            "text": "A Soviet commission announced that the Germans had done it in 1941. [s1]"
+          }
+        ]
+      },
+      "failed": {
+        "title": "How the truth was held back",
+        "intro": "The Allies had evidence against the Soviet Union during the war, when it was their partner.",
+        "steps": [
+          {
+            "when": "1943",
+            "name": "The British and U.S. governments",
+            "had": "A British diplomat’s report that threw “serious doubt on Russian disclaimers of responsibility.” [s4]",
+            "did": "Both governments officially accepted the Soviet version for the rest of the war. [s1]"
+          },
+          {
+            "when": "1945",
+            "name": "U.S. Army Intelligence",
+            "had": "A report by Lt. Col. John Van Vliet, who concluded that the Soviets were responsible. [s1]",
+            "did": "It vanished. Congress concluded that it “was either removed or purposely destroyed in Army Intelligence.” [s3]"
+          },
+          {
+            "when": "1946",
+            "name": "The Nuremberg tribunal",
+            "had": "Testimony about Katyn.",
+            "did": "“No decision as to guilt was announced by the tribunal.” [s3]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "The Soviet Burdenko Commission",
+          "when": "January 1944",
+          "said": "The Germans shot the prisoners in 1941. [s1]",
+          "record": "The Soviet Union admitted in 1990 that the NKVD had done it. In 1992 Russia gave Poland a copy of the order Stalin signed. [s1]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "The people who ordered and carried out the killings",
+          "role": "",
+          "outcome": "none",
+          "text": "As of 2013, “none of the culprits have ever been identified” by investigators. Russia closed its case in 2004 and classified 36 of its 183 volumes. [s5] Yeltsin’s promise to punish any still alive was not kept. [s1]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "December 1952",
+            "text": "A U.S. House committee published its final report, blaming the Soviet NKVD. [s3]"
+          },
+          {
+            "when": "October 1990",
+            "text": "The Soviet Union admitted responsibility. [s1]"
+          },
+          {
+            "when": "November 2010",
+            "text": "Russia’s parliament called the killings a “crime by the Stalinist regime and the Soviet Union, a totalitarian state.” [s2]"
+          }
+        ],
+        "never": [
+          "In 2013 the European Court of Human Rights said it had no power to rule on the killings. It did find that Russia had failed to hand over material it was required to give the court. [s5]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
@@ -41749,7 +41864,7 @@
     "related": [
       "french-conquest-of-algeria"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
@@ -41758,6 +41873,10 @@
       {
         "date": "2026-12-18",
         "change": "Merged with duplicate entry kenya-colonial-emergency-abuses from the research atlas batch"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "mau-mau-emergency",
@@ -41837,6 +41956,56 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Colonel Young (resignation), written answer (February 2, 1955)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/written-answers/1955/feb/02/colonel-young-resignation",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Sins of colonialists lay concealed for decades in secret archive (2012 reprint)",
+        "publisher": "Ian Cobain and Richard Norton-Taylor, via La Clé des Langues, ENS de Lyon",
+        "url": "https://cle.ens-lyon.fr/anglais/archives/archives-revue-de-presse/sins-of-colonialists-lay-concealed-for-decades-in-secret-archive",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Kenya: the shameful truth about British colonial abuse and how it was covered up (2023)",
+        "publisher": "The Conversation",
+        "url": "https://theconversation.com/kenya-the-shameful-truth-about-british-colonial-abuse-and-how-it-was-covered-up-218608",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Hola Camp, Kenya (Report), House of Commons debate (July 27, 1959)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1959/jul/27/hola-camp-kenya-report",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Hola Detention Camp (Deaths), House of Commons debate (May 14, 1959)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1959/may/14/hola-detention-camp-deaths",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -41848,7 +42017,73 @@
     "additions": [
       "Add a Tier 2 history (e.g., on the detention camps and the 'migrated archives') with death and detention figures.",
       "Merged duplicate entry 'kenya-colonial-emergency-abuses' (research atlas batch). Its sources to open: UK Foreign & Commonwealth Office https://www.gov.uk/government/news/statement-to-parliament-on-settlement-of-mau-mau-claims"
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "December 1954",
+          "who": "Col. Arthur Young, Kenya’s police commissioner",
+          "text": "Resigned before his year was up. He said the police needed more independence, and that the undisciplined Home Guard, a local force on the government’s side, threatened public trust in the law. [s2]",
+          "then": "The government admitted there had been abuses and said it was taking steps. It called the Home Guard essential to the campaign. [s2] Eleven detainees were beaten to death in a camp four years later. [s4]"
+        }
+      ],
+      "failed": {
+        "intro": "The abuse was known to officials at the time. The records show several of them choosing secrecy.",
+        "steps": [
+          {
+            "when": "June 1957",
+            "name": "Kenya’s attorney general",
+            "had": "The job of upholding the law.",
+            "did": "Eric Griffith-Jones wrote to the governor: “If we are going to sin, we must sin quietly.” He stressed “the need for complete secrecy.” [s3]"
+          },
+          {
+            "when": "May 1959",
+            "name": "Prosecutors",
+            "had": "Eleven men beaten to death at Hola camp.",
+            "did": "The attorney general decided that no charge could be proved against any identified person. [s6]"
+          },
+          {
+            "when": "1950s and 1960s",
+            "name": "The Colonial Office",
+            "had": "Files that recorded the abuse.",
+            "did": "Sensitive papers were marked for European eyes only, then destroyed or moved to Britain. [s4]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "The first official account of the deaths at Hola",
+          "when": "March 1959",
+          "said": "The men had died after drinking contaminated water. [s4][s5]",
+          "record": "The inquest found that they died of “shock and haemorrhage due to multiple bruising caused by violence.” [s4]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "The guards and officers at Hola",
+          "role": "",
+          "outcome": "none",
+          "text": "No one was ever prosecuted for the killings. In 1959 the government said only that disciplinary proceedings had begun against the camp’s two senior officers. [s4][s6]"
+        },
+        {
+          "name": "The British government",
+          "role": "",
+          "outcome": "paid",
+          "text": "Paid £19.9 million in 2013 to settle the claims of 5,228 Kenyans, while still denying liability. [s1]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "June 6, 2013",
+            "text": "The Foreign Secretary told Parliament that Kenyans had been tortured, and said Britain “sincerely regrets” it. He agreed to support a memorial in Nairobi. [s1]"
+          }
+        ],
+        "never": [
+          "Britain said it does “not believe that this settlement establishes a precedent” for other former colonies. [s1]"
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -41935,11 +42170,15 @@
       "salt-march",
       "bengal-famine-1943"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: how accountability failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "amritsar-massacre-1919",
@@ -42001,6 +42240,56 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Punjab Disturbances: The Case of General Dyer, House of Lords debate (July 19, 1920)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/lords/1920/jul/19/punjab-disturbances-the-case-of-general",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "They would have laughed, by Ferdinand Mount (April 2019)",
+        "publisher": "London Review of Books",
+        "url": "https://lrb.co.uk/v41/n07/ferdinand-mount/they-would-have-laughed",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Repression: The Amritsar massacre, 1919: the Irish connection",
+        "publisher": "History Ireland",
+        "url": "https://historyireland.com/?p=8913",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The 100-year-old massacre the British now “deeply regret” but won’t apologise for (April 2019)",
+        "publisher": "Quartz India",
+        "url": "https://qz.com/india/1591737/theresa-mays-regret-over-jallianwalla-bagh-massacre-isnt-enough",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Punjab Disturbances: The Case of General Dyer, House of Lords debate (July 20, 1920)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/lords/1920/jul/20/punjab-disturbances-the-case-of-general",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -42011,7 +42300,66 @@
     "verified_on": "2026-12-18",
     "additions": [
       "Add the Hunter Committee report (1920) and Indian National Congress inquiry figures; add Theresa May's 2019 'deep regret' statement from Hansard."
-    ]
+    ],
+    "accountability": {
+      "failed": {
+        "title": "How accountability failed",
+        "intro": "An official committee condemned the shooting. Powerful people defended the man who ordered it.",
+        "steps": [
+          {
+            "when": "April 1919",
+            "name": "The governor of Punjab",
+            "had": "News that troops had fired on a crowd.",
+            "did": "Michael O’Dwyer approved of what Dyer had done, and declared martial law on April 15. [s4]"
+          },
+          {
+            "when": "July 1920",
+            "name": "The government in London",
+            "had": "A committee’s finding against Dyer.",
+            "did": "He lost his post and went on half-pay. Churchill told the Commons that Dyer’s conduct deserved more, but that the Cabinet did not think it right to discipline him: “at any rate he has his rights.” [s1]"
+          },
+          {
+            "when": "July 20, 1920",
+            "name": "The House of Lords",
+            "had": "A motion calling the treatment of Dyer “unjust to that officer.” [s6]",
+            "did": "It took his side, by 129 votes to 86. [s3]"
+          },
+          {
+            "when": "1920",
+            "name": "The British public",
+            "had": "A newspaper appeal on Dyer’s behalf.",
+            "did": "It raised £26,000 for him. [s3][s4]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Brig. Gen. Reginald Dyer, to the committee",
+          "when": "1919",
+          "said": "He kept firing to produce a “sufficient moral effect” across Punjab. [s3]",
+          "record": "The committee answered that the firing “cannot be justified because of the effect such firing may have upon people in other places.” [s2]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Brig. Gen. Reginald Dyer",
+          "role": "Ordered the shooting",
+          "outcome": "disciplined",
+          "text": "Removed from his post and put on half-pay in 1920. [s1]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "April 10, 2019",
+            "text": "Prime Minister Theresa May expressed “deep regret,” just before the 100th anniversary. [s5]"
+          }
+        ],
+        "never": [
+          "Her statement stopped short of a full apology. [s5]"
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -43009,7 +43357,7 @@
       "chile-coup-1973",
       "brazil-dictatorship-repression"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
@@ -43018,6 +43366,10 @@
       {
         "date": "2026-12-18",
         "change": "Merged with duplicate entry argentina-dictatorship-disappearances from the research atlas batch"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "argentina-dirty-war",
@@ -43074,6 +43426,86 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Memorandum of conversation, Kissinger and Guzzetti, Santiago (June 10, 1976)",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1969-76ve11p2/d48",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Kissinger to the Argentine generals in 1976 (declassified records)",
+        "publisher": "National Security Archive",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB133/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Final Document of the Military Junta on the War against Subversion and Terrorism (April 1983), in Spanish",
+        "publisher": "Military Junta of Argentina, via Wikisource",
+        "url": "https://es.wikisource.org/wiki/Documento_Final_de_la_Junta_Militar_sobre_la_guerra_contra_la_subversi%C3%B3n_y_el_terrorismo",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Argentine Leaders Are Convicted of Human Rights Violations",
+        "publisher": "EBSCO Research Starters",
+        "url": "https://ebsco.com/research-starters/history/argentine-leaders-are-convicted-human-rights-violations",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Jorge Rafael Videla",
+        "publisher": "EBSCO Research Starters",
+        "url": "https://ebsco.com/research-starters/politics-and-government/jorge-rafael-videla",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "40 years after the sentence of the military juntas (December 2025), in Spanish",
+        "publisher": "La Izquierda Diario",
+        "url": "https://www.laizquierdadiario.com/A-40-anos-de-la-sentencia-a-las-Juntas-Militares",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Two decades of trials: 382 sentences and 1,263 people convicted (December 16, 2026), in Spanish",
+        "publisher": "Tiempo Argentino",
+        "url": "https://www.tiempoar.com.ar/ta_article/dos-decadas-de-juicios-de-lesa-humanidad-ya-se-realizaron-382-debates-y-hubo-1263-condenados/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Accounting for the Past: The lessons for South Africa from Latin America: Argentina (October 23, 1992)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/reports/1992/southafrica/3.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -43081,12 +43513,112 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "Needs a Tier 1 source (official record, court or commission document) before publishing. Add the Nunca Más report text; add the US role from the declassified Argentina Declassification Project records."
+      "The U.S. record of June 10, 1976 and the junta’s own Final Document are now cited. Still to do before publishing: add the Nunca Más report text."
     ],
     "verified_on": "2026-12-18",
     "additions": [
       "Merged duplicate entry 'argentina-dictatorship-disappearances' (research atlas batch). Its sources to open: Archivo Nacional de la Memoria, Argentina https://www.argentina.gob.ar/node/421253"
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "May 28, 1976",
+          "who": "Robert Hill, U.S. ambassador to Argentina",
+          "text": "Formally raised human rights with Argentina’s foreign minister, two months after the coup. [s3]",
+          "then": "Two weeks later Secretary of State Henry Kissinger told the same minister: “If there are things that have to be done, you should do them quickly. But you must get back quickly to normal procedures.” [s2]"
+        }
+      ],
+      "carried": {
+        "intro": "The truth commission found that the kidnapping, torture and secret killing were systematic, and planned at the highest levels of command. [s1]",
+        "steps": [
+          {
+            "when": "1976 to 1983",
+            "name": "People are taken",
+            "text": "Task forces “raided homes and kidnapped, murdered, and tortured suspects with impunity.” [s5]"
+          },
+          {
+            "when": "1976 to 1982",
+            "name": "They are held in secret",
+            "text": "The military set up 340 secret detention camps. [s5]"
+          },
+          {
+            "when": "Throughout",
+            "name": "Families are told nothing",
+            "text": "The commission called the silence “an intentional strategy by the government.” It concluded that all of the disappeared were killed. [s1]"
+          },
+          {
+            "when": "1983",
+            "name": "The records are destroyed",
+            "text": "The last military president, Reynaldo Bignone, ordered military documents destroyed. [s1]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "The military junta’s “Final Document”",
+          "when": "April 1983",
+          "said": "“There are no secret places of detention” in Argentina (translated). [s4]",
+          "record": "The truth commission documented 8,960 disappearances. [s1] The military had set up 340 secret camps. [s5]"
+        },
+        {
+          "who": "The same document",
+          "when": "April 1983",
+          "said": "The actions of the armed forces were “acts of service” (translated). [s4]",
+          "record": "In December 1985 a court convicted five of the junta’s leaders. [s7]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Jorge Videla",
+          "role": "First leader of the junta",
+          "outcome": "convicted",
+          "text": "Sentenced to life in 1985, then pardoned. A court struck down the pardon in 2007. He was convicted again in 2010 and 2012, and died in prison in 2013. [s6]"
+        },
+        {
+          "name": "Emilio Massera",
+          "role": "Head of the navy",
+          "outcome": "pardoned",
+          "text": "Sentenced to life in 1985. [s7] President Carlos Menem pardoned the convicted commanders in 1989 and 1990. [s5]"
+        },
+        {
+          "name": "Roberto Viola, Armando Lambruschini and Orlando Agosti",
+          "role": "Junta members",
+          "outcome": "convicted",
+          "text": "Sentenced in 1985 to 17 years, 8 years and 4 and a half years. [s7] They were covered by the same pardons. [s5]"
+        },
+        {
+          "name": "Leopoldo Galtieri, Omar Graffigna and two others",
+          "role": "Junta members",
+          "outcome": "acquitted",
+          "text": "Acquitted in the 1985 trial. [s5][s7]"
+        },
+        {
+          "name": "Officers, police and others",
+          "role": "",
+          "outcome": "convicted",
+          "text": "By December 2026, courts had convicted 1,263 people and acquitted 252 since trials restarted in 2006. [s8]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "1983 and 1984",
+            "text": "A truth commission took more than 7,000 statements and published its findings. [s1]"
+          },
+          {
+            "when": "1986 to 1990",
+            "text": "Two new laws stopped most prosecutions. [s9] President Menem then pardoned those already convicted. [s5]"
+          },
+          {
+            "when": "2003 to 2006",
+            "text": "The two laws were repealed in 2003 [s1] and later ruled unconstitutional. Trials began again in 2006. [s8]"
+          }
+        ],
+        "never": [
+          "Half of the 382 sentences since 2006, 191 of them, were still not final in December 2026. [s8]"
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -43523,11 +44055,15 @@
       "bhopal-gas-disaster",
       "dupont-pfoa"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "minamata-disease",
@@ -43578,6 +44114,56 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Late lessons from early warnings, chapter 5: Minamata disease (2013)",
+        "publisher": "European Environment Agency",
+        "url": "https://www.eea.europa.eu/publications/late-lessons-2/late-lessons-chapters/late-lessons-ii-chapter-5",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Minamata: The Irresponsibility of the Japanese State",
+        "publisher": "The Asia-Pacific Journal: Japan Focus",
+        "url": "https://apjjf.org/yoshinaga-fusako/1559/article",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Japan’s court recognizes more victims of Minamata mercury poisoning (September 2023)",
+        "publisher": "Associated Press, via ABC4",
+        "url": "https://www.abc4.com/news/business/ap-business/ap-japans-court-recognizes-more-victims-of-minamata-mercury-poisoning-and-awards-them-compensation/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Court denies justice to Minamata disease survivors (April 29, 2026)",
+        "publisher": "International Pollutants Elimination Network, an advocacy group",
+        "url": "https://ipen.org/court-denies-justice-to-minamata-disease-survivors/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "World comes together to tackle mercury poisoning (August 16, 2017)",
+        "publisher": "UN Environment Programme",
+        "url": "https://www.unep.org/news-and-stories/press-release/world-comes-together-tackle-mercury-poisoning",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -43585,7 +44171,7 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "The ministry page does not name Chisso: add a source that names the company and the 12 years between discovery and official recognition."
+      "The accountability sections now name Chisso and the 12 years, with sources (s2, s3). Ready to publish after a last read-through."
     ],
     "verified_on": "2026-12-18",
     "corporate": true,
@@ -43594,7 +44180,100 @@
         "how": "inquiry",
         "quote": "In 1968 the Japanese government announced it was caused by eating fish and shellfish contaminated with methylmercury"
       }
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "November 1956",
+          "who": "Researchers at Kumamoto University",
+          "text": "Reported that the disease was “not contagious” but a poisoning from contaminated fish. [s2]",
+          "then": "In 1957 the health ministry told the prefecture to keep warning people, but declined a full ban. [s2]"
+        },
+        {
+          "when": "January 1957",
+          "who": "Local fishermen",
+          "text": "Asked the chemical company, Chisso, to stop its discharges. [s3]",
+          "then": "The plant kept making the chemical that produced the mercury waste until May 1968. [s2]"
+        },
+        {
+          "when": "October 7, 1959",
+          "who": "Dr. Hajime Hosokawa, director of Chisso’s own hospital",
+          "text": "Gave a cat the factory’s wastewater, and it developed the disease. [s2]",
+          "then": "“The findings were kept secret and the factory prohibited further studies.” [s2]"
+        }
+      ],
+      "failed": {
+        "intro": "It took 12 years from the first reported case for the government to name the cause. [s2]",
+        "steps": [
+          {
+            "when": "September 1957",
+            "name": "The health ministry",
+            "had": "A food safety law that could stop people eating the fish.",
+            "did": "It did not apply the law, saying there was “no clear evidence that all fish and all shellfish are poisoned.” [s2]"
+          },
+          {
+            "when": "November 1959",
+            "name": "The government’s own advisers",
+            "had": "A finding that organic mercury was the cause.",
+            "did": "The committee was suddenly dissolved after reporting it. [s2]"
+          },
+          {
+            "when": "1960 to 1969",
+            "name": "The national government",
+            "had": "A 1960 law on factory waste.",
+            "did": "It did not apply the law to Minamata Bay until 1969, after the discharges had stopped. [s3]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "The health ministry",
+          "when": "September 1957",
+          "said": "“There was no clear evidence that all fish and all shellfish are poisoned.” [s2]",
+          "record": "In 1968 the government accepted that Chisso’s wastewater caused the disease. In 2004 the Supreme Court held the national and local governments liable too. [s2]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Chisso’s former president and former factory head",
+          "role": "",
+          "outcome": "convicted",
+          "text": "Sentenced in 1979 to two years in prison, suspended for three years. The Supreme Court made it final in 1988. [s2]"
+        },
+        {
+          "name": "Chisso",
+          "role": "",
+          "outcome": "paid",
+          "text": "Paid certified patients about 144 billion yen by March 2001. The government helped finance the payments. [s1]"
+        },
+        {
+          "name": "The national and Kumamoto governments",
+          "role": "",
+          "outcome": "paid",
+          "text": "The Supreme Court held them liable in October 2004 and ordered compensation. [s2][s3]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "September 26, 1968",
+            "text": "The government accepted that the factory caused the disease. [s2]"
+          },
+          {
+            "when": "August 16, 2017",
+            "text": "A global treaty on mercury, named after Minamata, took effect. [s6]"
+          },
+          {
+            "when": "September 2023",
+            "text": "A court in Osaka recognized 128 more people as victims and ordered the government, the prefecture and Chisso to pay them. [s4]"
+          }
+        ],
+        "never": [
+          "Survivors are still in court. In April 2026 a court turned down seven people from Minamata who wanted to be recognized as victims. [s5]"
+        ],
+        "today": "The treaty requires its member countries to ban new mercury mines and to control mercury in products, factories and power plants. [s6]"
+      }
+    }
   },
   {
     "status": "published",
@@ -44308,11 +44987,15 @@
     "related": [
       "canada-residential-schools"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "magdalene-laundries",
@@ -44382,6 +45065,66 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Concluding observations of the Committee against Torture: Ireland (June 2011)",
+        "publisher": "United Nations, via University of Minnesota Human Rights Library",
+        "url": "https://hrlibrary.umn.edu/cat/observations/ireland2011.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Seanad debate on the Magdalene Laundries (June 9, 2011)",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2011-06-09/10",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Ireland criticised by UN for response to Magdalene Laundries allegations (August 12, 2017)",
+        "publisher": "Irish Examiner",
+        "url": "https://www.irishexaminer.com/news/arid-20456891.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Religious orders rebuffed funding request for Magdalene women redress (March 14, 2017)",
+        "publisher": "Irish Examiner",
+        "url": "https://www.irishexaminer.com/viewpoints/analysis/religious-orders-rebuffed-funding-request-for-magdalene-women-redress-445161.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Universal Periodic Review, Fourth Cycle National Report (August 2026)",
+        "publisher": "Government of Ireland",
+        "url": "https://assets.gov.ie/static/documents/e86877b1/01_Universal_Periodic_Review_National_Report.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Extension of compensation for women of Ireland’s Magdalene laundries (December 13, 2018)",
+        "publisher": "Global Sisters Report",
+        "url": "https://www.globalsistersreport.org/news/trends/extension-compensation-women-irelands-magdalene-laundries-adds-healing-55700",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -44389,9 +45132,71 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "The report landing page (s2) was not opened; name the four religious congregations that ran the laundries with a source, then publish."
+      "The four congregations are now named with a source. Still to do: open the 2013 inquiry report itself (s2 is its landing page), then publish."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "accountability": {
+      "failed": {
+        "intro": "The laundries were run by religious orders, but the state sent women to them and did not protect them there.",
+        "steps": [
+          {
+            "when": "1922 to 1996",
+            "name": "Government bodies",
+            "had": "Power over where women and girls were sent.",
+            "did": "The state “was directly involved in over a quarter of all admissions.” [s1]"
+          },
+          {
+            "when": "1922 to 1996",
+            "name": "State oversight",
+            "had": "A duty to protect people held in institutions.",
+            "did": "The UN Committee against Torture found a “failure by the State party to protect girls and women,” and said the state did not regulate the laundries. [s3]"
+          },
+          {
+            "when": "Up to 2011",
+            "name": "Later governments",
+            "had": "Survivors asking for an inquiry.",
+            "did": "The UN committee was “gravely concerned” that there had been no “prompt, independent and thorough investigations.” [s3]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "The Irish government, to the UN committee",
+          "when": "2011",
+          "said": "The vast majority of women went in “voluntarily” or, if they were minors, “with the consent of their parents.” [s4]",
+          "record": "The government’s own inquiry found in 2013 that the state was directly involved in more than a quarter of admissions. [s1]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "The four religious orders",
+          "role": "Sisters of Mercy, Good Shepherd Sisters, Sisters of Charity, Sisters of Our Lady of Charity",
+          "outcome": "refused",
+          "text": "Ran the laundries. All four told the government in 2013 that they would not pay into the fund for survivors. [s1][s6]"
+        },
+        {
+          "name": "The Irish State",
+          "role": "",
+          "outcome": "paid",
+          "text": "Apologized in February 2013. [s1] By August 2026 it had paid €33.4 million to 834 people. [s7]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "February 2013",
+            "text": "An official inquiry was published, and the Taoiseach, Ireland’s prime minister, apologized in parliament. [s1]"
+          },
+          {
+            "when": "2018",
+            "text": "The government opened the payments to women from 14 more institutions, after the Ombudsman reported on the scheme. [s8]"
+          }
+        ],
+        "never": [
+          "In 2017 the UN committee said Ireland “has not undertaken an independent, thorough, and effective investigation” into the laundries. [s5]"
+        ]
+      }
+    }
   },
   {
     "id": "bermuda-triangle",
