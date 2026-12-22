@@ -65,6 +65,14 @@ The build picks a level from the sources. Set `proof` by hand where it cannot te
 
 **Ownership and monopoly.** The media web shows documented ownership and votes. It never says that an owner ordered a story unless a source proves it. The word "monopoly" is used as fact only where a court or jury found one.
 
+**What changed.** `changes` lists new rulings, laws and releases: `date` (`2026-12-17` or `2026-12`), `web`, `point` and one sentence. The build fails unless the point or its evidence shows that month. The gallery lists the newest six. A point is marked "New" for about six months.
+
+**How the webs link.** `web.html#web=all-webs` is drawn from `pairs`, which the build works out. Two webs are linked when they share a person, event or record, when a war thread joins them, or when a point leads to the other web. Nothing is linked by hand. `web.html#compare=<id>,<id>` shows two webs side by side.
+
+**Saving.** Share offers a picture with numbered sources, or a text file with every quote and source. `assets/js/web-more.js` makes both in the reader's browser.
+
+**Webs in lessons.** `data/lesson-webs.json` names five to seven entries for each lesson. The build finds the documented links between them and leaves out records still under review. It fails if an entry has no link. Students join the entries at the end of the lesson, and `assets/js/lesson-web.js` shows the evidence for each one they find.
+
 **Reader suggestions.** "Suggest a link we missed" opens a GitHub form (`.github/ISSUE_TEMPLATE/suggest-link.yml`). Suggestions wait in the repository's issues with the label `Suggest a link`. To accept one, open the source, check the exact words, add the link here and close the issue. Nothing is added automatically.
 
 Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<number>` or `&source=<key>`, or `&from=<web>/<point>&to=<web>/<point>` for a route.
