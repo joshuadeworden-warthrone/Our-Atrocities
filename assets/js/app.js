@@ -928,6 +928,15 @@
       if ((rec.alternative_explanations || []).length) h += '<h3>Alternative explanations</h3>' + recList(rec.alternative_explanations, 'text');
       if ((rec.unanswered_questions || []).length) h += '<h3>Unanswered questions</h3>' + recList(rec.unanswered_questions, 'text');
     }
+    var xb = (e.exposed_by || []).filter(function (x) { return x.name; });
+    if (xb.length) {
+      h += '<h3>Who exposed it</h3>' + xb.map(function (x) {
+        return '<div class="claim-card"><div class="claim-head"><b>' + esc(x.name) + '</b></div>' + (x.role ? '<p class="note">' + esc(x.role) + '</p>' : '') +
+          (x.what_they_did ? '<p>' + cited(e, x.what_they_did) + '</p>' : '') +
+          (x.what_happened_after ? '<p><span class="claim-label">What happened to them</span>' + cited(e, x.what_happened_after) + '</p>' : '') +
+          '</div>';
+      }).join('');
+    }
     var dc = (e.declassified || []).filter(function (d) { return d.what; });
     if (dc.length) {
       h += '<h3>How it came to light</h3><ol class="key-dates">' + dc.map(function (d) {

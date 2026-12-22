@@ -144,6 +144,13 @@ def event_page(ev):
     for key, title in [("documented_facts", "Documented facts"), ("proponent_evidence", "Evidence cited by proponents, and how reliable it is"),
                        ("contradictory_evidence", "Contradictory evidence"), ("alternative_explanations", "Alternative explanations"), ("unanswered_questions", "Unanswered questions")]:
         if rec.get(key): b.append(f"<h2>{title}</h2>" + rlist(rec[key], "evidence" if key == "proponent_evidence" else "text"))
+    xb = [x for x in ev.get("exposed_by", []) if x.get("name")]
+    if xb:
+        b.append("<h2>Who exposed it</h2>")
+        for x in xb:
+            b.append(f"<h3>{e_(x['name'])}{(' · ' + e_(x['role'])) if x.get('role') else ''}</h3>"
+                     + (f"<p>{cited(ev, x['what_they_did'])}</p>" if x.get("what_they_did") else "")
+                     + (f"<p><b>What happened to them:</b> {cited(ev, x['what_happened_after'])}</p>" if x.get("what_happened_after") else ""))
     dc = [d for d in ev.get("declassified", []) if d.get("what")]
     if dc:
         b.append("<h2>How it came to light</h2><ol>" + "".join(f"<li><b>{e_(d.get('date'))}</b> {e_(d['what'])}{ref(ev, d.get('source_id'))}</li>" for d in dc) + "</ol>")
