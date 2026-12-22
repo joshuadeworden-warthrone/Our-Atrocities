@@ -251,9 +251,9 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -262,6 +262,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked figures, 13th Amendment date and H.Res. 194 wording; added House passage source. Two claims still need sources, so the entry stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the Census Bureau (1860 count) and S.Con.Res. 26 text; inline citations added; uncited 'hereditary in every colony' and 'grew mainly by birth' lines replaced with sourced wording."
       }
     ],
     "id": "slavery-united-states",
@@ -295,16 +299,16 @@
       "affected": {
         "low": 388000,
         "high": 388000,
-        "note": "Africans shipped directly to mainland North America; by 1860 nearly 4 million people were enslaved in the U.S."
+        "note": "Africans shipped directly to mainland North America (Trans-Atlantic Slave Trade Database estimate). The 1860 census counted 3,953,760 enslaved people."
       },
       "notes": "About 12.5 million people were shipped from Africa to the Americas overall, and about 10.7 million survived the crossing."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Enslaved Africans were brought to the English colonies from 1619. Slavery became legal and hereditary in every colony and was protected by the U.S. Constitution and federal law after independence. The enslaved population grew mainly by birth, reaching nearly 4 million by 1860. Slavery ended with the Thirteenth Amendment, ratified December 6, 1865.",
+      "what_happened": "Slavery existed in the English colonies and then the United States from 1619 through 1865, and the country legally recognized slavery through its Constitution and its laws [s3]. The 1860 census, the last to count enslaved people, found that the enslaved population had peaked at 3,953,760 [s5]. Slavery ended with the Thirteenth Amendment, ratified December 6, 1865 [s2].",
       "who_was_affected": "Africans transported across the Atlantic and generations of their descendants born into slavery, who were denied freedom, wages, family security, education and legal personhood.",
-      "what_the_records_show": "The Trans-Atlantic Slave Trade Database records about 12.5 million people shipped from Africa, about 388,000 of them directly to mainland North America. U.S. census returns counted enslaved people as property of their enslavers. The Thirteenth Amendment is held by the National Archives.",
+      "what_the_records_show": "The Trans-Atlantic Slave Trade Database estimates that about 12.5 million people were shipped from Africa to the Americas, and that about 388,000 of the 10.7 million who survived the crossing were shipped directly to North America [s1]. Census returns counted enslaved people until 1860 [s5]. The Thirteenth Amendment is held by the National Archives [s2].",
       "what_those_responsible_said": [
         {
           "date": "2008-07-29",
@@ -318,8 +322,8 @@
           "question": "Reparations",
           "positions": [
             {
-              "view": "The 2008 House and 2009 Senate apologies were not followed by reparations, and the Senate version stated it could not be used to support claims against the United States. Whether and how to provide reparations remains an open public debate.",
-              "source_id": "s3"
+              "view": "The 2008 House and 2009 Senate apologies were not followed by reparations, and the Senate version says nothing in it 'authorizes or supports any claim against the United States' [s6]. Whether and how to provide reparations remains an open public debate.",
+              "source_id": "s6"
             }
           ]
         }
@@ -333,8 +337,8 @@
         "publisher": "PBS",
         "url": "https://www.pbs.org/wnet/african-americans-many-rivers-to-cross/history/how-many-slaves-landed-in-",
         "archived_url": "https://web.archive.org/web/20261221070512/https://www.pbs.org/wnet/african-americans-many-rivers-to-cross/history/how-many-slaves-landed-in-the-us/",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; 12.5 million, 10.7 million and about 388,000 confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -343,8 +347,8 @@
         "publisher": "National Archives",
         "url": "https://www.archives.gov/milestone-documents/13th-amendment",
         "archived_url": "https://web.archive.org/web/20261218215244/https://www.archives.gov/milestone-documents/13th-amendment",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; ratified December 6, 1865 confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s3",
@@ -353,8 +357,8 @@
         "publisher": "U.S. Government Publishing Office",
         "url": "https://www.govinfo.gov/content/pkg/CREC-2008-07-29/html/CREC-2008-07-29-pt1-PgH7224.htm",
         "archived_url": "https://web.archive.org/web/20201115032818/https://www.govinfo.gov/content/pkg/CREC-2008-07-29/html/CREC-2008-07-29-pt1-PgH7224.htm",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; quoted clause matches item (3) of the resolution 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; quote exact. The record shows the voice vote then postponed on a quorum objection; passage the same day is confirmed by s4 2026-12-22"
       },
       {
         "id": "s4",
@@ -363,20 +367,39 @@
         "publisher": "Office of Rep. Steve Cohen",
         "url": "https://cohen.house.gov/press-release/congressman-cohens-slavery-apology-resolution-passes-house-representatives",
         "archived_url": "https://web.archive.org/web/20241111080354/https://cohen.house.gov/press-release/congressman-cohens-slavery-apology-resolution-passes-house-representatives",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "June 2025: Juneteenth (Census history story)",
+        "publisher": "U.S. Census Bureau",
+        "url": "https://www.census.gov/about/history/stories/monthly/2025/june-2025.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "S.Con.Res. 26 (111th Congress), apologizing for slavery and Jim Crow, as passed by the Senate (June 18, 2009)",
+        "publisher": "U.S. Senate (govinfo)",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-111sconres26es/html/BILLS-111sconres26es.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "1860 census figure (nearly 4 million) still needs a Census Bureau source.",
-      "Senate disclaimer (S.Con.Res. 26, 2009) still needs its own source.",
-      "Scope: may work better as an overview linked to specific events."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Colonial and state governments, federal law (Fugitive Slave Acts), and enslavers."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Scope: may work better as an overview linked to specific events (slave codes, Fugitive Slave Acts, Dred Scott)."
+    ]
   },
   {
     "status": "published",
@@ -3458,9 +3481,9 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3477,6 +3500,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (new source: HRW on the March 21 2022 determination)."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: ICJ press release, MSF survey, Khaosod/AP report and HRW checked. Fixed: ICJ ordered investigation and prosecution 'if warranted'; MSF all-cause range 9,425–13,759; inline citations added."
       }
     ],
     "id": "rohingya-genocide",
@@ -3522,9 +3549,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After attacks by the Arakan Rohingya Salvation Army on August 25, 2017, Myanmar's military, police and local militias launched 'clearance operations' in northern Rakhine State. Civilians were killed, including people burned to death in their homes, and more than 647,000 Rohingya fled to Bangladesh by mid-December 2017.",
-      "who_was_affected": "The Rohingya, a mostly Muslim minority. MSF surveys estimate at least 6,700 were killed by violence in the first month, including at least 730 children under five. About 1.2 million Rohingya refugees now live mainly in camps in Cox's Bazar, Bangladesh.",
-      "what_the_records_show": "On November 19, 2026, the International Court of Justice ruled 9 to 6 in The Gambia v. Myanmar that Myanmar committed genocide against the Rohingya group in northern Rakhine State during the 2017 operations. It ordered Myanmar to prosecute those responsible, give assurances of non-repetition, make restitution including safe return, and pay compensation.",
+      "what_happened": "After attacks by the Arakan Rohingya Salvation Army on August 25, 2017, Myanmar's military, police and local militias launched 'clearance operations' in northern Rakhine State. Civilians were killed, including people burned to death in their homes, and more than 647,000 Rohingya fled to Bangladesh by December 12, 2017 [s2].",
+      "who_was_affected": "The Rohingya, a mostly Muslim minority. MSF surveys estimate at least 6,700 were killed by violence in the first month, including at least 730 children under five [s2]. About 1.2 million Rohingya refugees now live in Bangladesh, mainly in camps in Cox's Bazar [s3].",
+      "what_the_records_show": "On November 19, 2026, the International Court of Justice ruled 9 to 6 in The Gambia v. Myanmar that Myanmar committed genocide against the Rohingya group in northern Rakhine State. It ordered Myanmar to investigate those suspected over the 2017 clearance operations and, if warranted, prosecute them; to give assurances of non-repetition; to take restitution measures allowing the safe, voluntary and dignified return of displaced Rohingya; and to pay compensation, with the amount set later [s1].",
       "what_those_responsible_said": [
         {
           "date": "2026-11-20",
@@ -3538,7 +3565,7 @@
           "question": "How many were killed?",
           "positions": [
             {
-              "view": "MSF calls its estimate of at least 6,700 killed by violence in the first month its most conservative; it says total deaths from all causes in that month could be as high as 13,759.",
+              "view": "MSF calls its estimate of at least 6,700 killed by violence in the first month its most conservative; its surveys put deaths from all causes in that month at 9,425 to 13,759.",
               "source_id": "s2"
             }
           ]
@@ -3553,8 +3580,8 @@
         "publisher": "International Court of Justice (via Refworld)",
         "url": "https://www.refworld.org/sites/default/files/2026-11/178-20261119-pre-01-00-en.pdf",
         "archived_url": "https://web.archive.org/web/20261127154729/https://www.refworld.org/sites/default/files/2026-11/178-20261119-pre-01-00-en.pdf",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -3563,8 +3590,8 @@
         "publisher": "Médecins Sans Frontières",
         "url": "https://www.msf.org/myanmarbangladesh-msf-surveys-estimate-least-6700-rohingya-were-killed-during-attacks-myanmar",
         "archived_url": "https://web.archive.org/web/20261217062105/https://www.msf.org/myanmarbangladesh-msf-surveys-estimate-least-6700-rohingya-were-killed-during-attacks-myanmar",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s3",
@@ -3573,8 +3600,8 @@
         "publisher": "Khaosod English (AP)",
         "url": "https://www.khaosodenglish.com/news/international/2026/11/20/myanmar-dismisses-the-un-courts-ruling-on-its-responsibility-for-rohingya-genocide-as-unfair/",
         "archived_url": "https://web.archive.org/web/20261122095746/https://www.khaosodenglish.com/news/international/2026/11/20/myanmar-dismisses-the-un-courts-ruling-on-its-responsibility-for-rohingya-genocide-as-unfair/",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "tier": 2,
@@ -3582,8 +3609,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2022/03/21/myanmar-us-recognizes-genocide-against-rohingya",
         "id": "s4",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22",
         "archived_url": "https://web.archive.org/web/20261122080637/https://www.hrw.org/news/2022/03/21/myanmar-us-recognizes-genocide-against-rohingya"
       }
     ],
@@ -3597,12 +3624,12 @@
       "Add Myanmar's earlier position (Aung San Suu Kyi at the ICJ, December 2019).",
       "Violence began in October 2016; the ICJ finding concerns the 2017 operations. Source the 2016 start."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3615,6 +3642,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (s2, the Jan 7 2025 determination)."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: policy question settled: Joshua decided on Dec 17 that non-state perpetrators are allowed. Claims were already checked."
       }
     ],
     "id": "sudan-rsf-genocide",
@@ -3714,9 +3745,7 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Policy question for Joshua: the RSF is a paramilitary at war with Sudan's government, not a state. Decide whether it meets evidence standard section 1.2 ('a state, or a group acting for or alongside a state'). All claims now check against the sources."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
       "text": "In January 2025 the US Secretary of State determined that the Rapid Support Forces and allied militias committed genocide in Sudan. [s2]"
@@ -3726,12 +3755,12 @@
       "Quote the RSF denial directly with a date; Al Jazeera only paraphrases it.",
       "Add an overall death range once a credible estimate exists."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3740,6 +3769,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified all 4 sources. Fixed: 'devil-worshippers' (Brookings says that is a wrong accusation; UN says ISIS called them pagan); men and boys over 12 who refused to convert; children placed with fighters (not 'indoctrinated as fighters'); quote spelling matched; Frankfurt case wording matched Amnesty. Left in review only for the non-state policy question."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
       }
     ],
     "id": "yazidi-genocide",
@@ -3851,7 +3884,6 @@
       }
     ],
     "review_notes": [
-      "Policy question for Joshua: ISIS is a non-state group that declared itself a state. Decide whether it meets evidence standard section 1.2. All claims now check against the sources.",
       "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
     ],
     "us_role": {
@@ -3863,7 +3895,7 @@
       "Source that most of the world's Yazidis lived in Sinjar (cut).",
       "Other death estimates (for example the Kurdistan Region's) run higher; add with source."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -4267,7 +4299,7 @@
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -4284,6 +4316,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the 1988 Report to Congress (s2) in the U.S. role paragraph."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Rewrote against the University of Minnesota CHGS page and the 2015 demographic study: quotas, grain seizure, blacklisting, January 1933 directives, 2006 law. Unsourced Commission finding and Davies–Wheatcroft position moved to additions. Stays in review for a readable Tier 1 source."
       }
     ],
     "id": "holodomor",
@@ -4317,7 +4353,7 @@
       "killed": {
         "low": 3900000,
         "high": 3900000,
-        "note": "Rudnytskyi et al. (2015): 3.9 million excess deaths in Ukraine; a second estimate is needed for a range"
+        "note": "Rudnytskyi et al. (2015): 3.9 million excess deaths in Ukraine. Most scholarly estimates range from about 3.5 to 7 million (University of Minnesota CHGS)."
       },
       "affected": null,
       "notes": "Total losses including 0.6 million lost births: 4.5 million (Rudnytskyi et al.)."
@@ -4325,9 +4361,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "During forced collectivization of agriculture, Soviet authorities set grain quotas for Ukraine that could not be met, seized grain and other food, blacklisted villages that fell short, and in January 1933 restricted peasants from leaving Ukraine and the Kuban in search of food. Millions starved.",
-      "who_was_affected": "Ukrainian peasants above all. A 2015 demographic study (Rudnytskyi and colleagues) estimates 3.9 million excess deaths in Ukraine, plus 0.6 million lost births.",
-      "what_the_records_show": "The US Commission on the Ukraine Famine adopted its report to Congress on April 19, 1988. Soviet decrees on grain procurement, blacklisting and travel restrictions survive in archives opened after 1991 (source needed).",
+      "what_happened": "During forced collectivization of agriculture, Stalin set unrealistically high grain procurement quotas for Ukraine. Authorities took 4.27 million tons of grain from Ukraine in 1932 and searched homes for hidden food; more than a third of Ukrainian villages were put on 'blacklists' for missing quotas and cut off from supplies; and directives from Stalin and Molotov in January 1933 stopped farmers from leaving Ukraine and the Kuban [s4]. Millions starved.",
+      "who_was_affected": "Ukrainian peasants above all. A 2015 demographic study (Rudnytskyi and colleagues) estimates 3.9 million excess deaths in Ukraine, plus 0.6 million lost births [s1]; most scholarly estimates range from about 3.5 million to 7 million deaths [s4].",
+      "what_the_records_show": "A US Commission on the Ukraine Famine reported to Congress in 1988 [s2]. On November 28, 2006, Ukraine's parliament defined the Holodomor as a deliberate act of genocide [s4].",
       "what_those_responsible_said": [
         {
           "date": "2017-11",
@@ -4342,11 +4378,11 @@
           "question": "Was the famine a genocide against Ukrainians?",
           "positions": [
             {
-              "view": "The US Commission on the Ukraine Famine (1988) and a growing number of states conclude that it was, pointing to measures applied specifically to Ukraine and the Kuban.",
-              "source_id": "s2"
+              "view": "Ukraine's parliament (2006) defines it as a deliberate act of genocide, pointing to measures such as blacklisting and the sealing of Ukraine's borders.",
+              "source_id": "s4"
             },
             {
-              "view": "Historians such as R.W. Davies and Stephen Wheatcroft argue Stalin's policies caused the famine but did not aim to destroy Ukrainians as a group. Russia says the famine hit many Soviet regions.",
+              "view": "Russia rejects the genocide label; a Russian Foreign Ministry spokeswoman called it 'politically charged' (2017).",
               "source_id": "s3"
             }
           ]
@@ -4361,8 +4397,8 @@
         "publisher": "Canadian Studies in Population / Harvard Ukrainian Research Institute",
         "url": "https://gis.huri.harvard.edu/publications/demography-man-made-human-catastrophe-case-massive-famine-ukraine-1932%E2%80%931933",
         "archived_url": "https://web.archive.org/web/20260523221451/https://www.gis.huri.harvard.edu/publications/demography-man-made-human-catastrophe-case-massive-famine-ukraine-1932%E2%80%931933",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -4371,8 +4407,8 @@
         "publisher": "Commission on the Ukraine Famine (catalogue record)",
         "url": "https://catalog.hathitrust.org/Record/001291139",
         "archived_url": "https://web.archive.org/web/20250429083105/https://catalog.hathitrust.org/Record/001291139",
-        "checked": "2026-12-17",
-        "link_status": "catalog record opened 2026-12-17: confirms title and April 19, 1988 adoption; report text not read"
+        "checked": "2026-12-22",
+        "link_status": "catalog record only; HathiTrust full view failed from this fetcher 2026-12-22"
       },
       {
         "id": "s3",
@@ -4383,19 +4419,31 @@
         "archived_url": "https://web.archive.org/web/20260812112004/https://www.acton.org/publications/transatlantic/2017/11/27/russia-still-denies-holodomor-was-genocide",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Holodomor",
+        "publisher": "University of Minnesota, Center for Holocaust and Genocide Studies",
+        "url": "https://cla.umn.edu/chgs/holodomor",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [
-      "Open the 1988 Commission report text (HathiTrust full view) and quote its genocide finding; the catalog record doesn't state it.",
-      "Source the grain quotas, blacklisting and January 1933 travel restrictions (Tier 1 decrees or a Tier 2 history).",
-      "Source 'Famine also struck Kazakhstan, the Volga region and the North Caucasus' (cut for now) and Ukraine's 2006 law.",
-      "Dispute position 2 (Davies and Wheatcroft) cites s3, which doesn't mention them; add their book. s3 is Tier 3."
+      "Needs a readable Tier 1 source: the 1988 Commission report text (HathiTrust full view failed here) or the 1932–33 decrees themselves. Text is otherwise checked against Tier 2 sources."
     ],
     "us_role": {
       "bucket": "response",
       "text": "The US Commission on the Ukraine Famine, created by Congress, concluded in 1988 that Stalin and those around him committed genocide against Ukrainians in 1932 and 1933. [s2]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add the 1988 Commission's genocide finding with a quote once the report text opens.",
+      "Add Davies and Wheatcroft, The Years of Hunger (2004), for the view that Stalin's policies caused the famine without aiming to destroy Ukrainians as a group.",
+      "Add a source for famine in Kazakhstan, the Volga and the North Caucasus (see the Kazakh famine entry)."
+    ]
   },
   {
     "status": "published",
@@ -5961,10 +6009,10 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -5977,6 +6025,10 @@
       {
         "date": "2026-12-17",
         "change": "Costs of War paper moved (old PDF link returned 410); updated the link."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added Tier 1 sources (DOJ Nisur Square release, Taguba report) and Iraq Body Count's current range; Haditha, pardon and UN quote checked; Costs of War figure corrected to what its page says."
       }
     ],
     "related": [
@@ -6017,24 +6069,28 @@
     },
     "scale": {
       "killed": {
-        "low": 186694,
-        "high": 210038,
-        "note": "Iraqi civilians killed by direct violence, March 2003 to March 2023, by all parties (Iraq Body Count via Costs of War, 2023). Survey-based studies give higher totals."
+        "low": 200065,
+        "high": 226628,
+        "note": "Iraqi civilians killed by violence by all parties, 2003 to early 2026, as documented by Iraq Body Count. Survey-based and wider estimates are higher."
       },
       "affected": null,
       "notes": ""
     },
     "sections": {
-      "what_happened": "A U.S.-led coalition began bombing Iraq on March 19, 2003 (U.S. time), invaded, and overthrew Saddam Hussein's government. An insurgency and sectarian civil war followed. Insurgent groups, including al-Qaeda in Iraq, carried out bombings that killed large numbers of civilians, and sectarian militias carried out killings. U.S. forces and contractors also killed civilians: Marines killed 24 civilians in Haditha on November 19, 2005, and Blackwater guards killed 14 civilians at Nisour Square in Baghdad on September 16, 2007. U.S. personnel abused detainees at Abu Ghraib prison. Most U.S. forces left Iraq by December 2011.",
+      "what_happened": "A U.S.-led coalition began bombing Iraq on March 19, 2003 (U.S. time), invaded, and overthrew Saddam Hussein's government. An insurgency and sectarian civil war followed. Insurgent groups, including al-Qaeda in Iraq, carried out bombings that killed large numbers of civilians, and sectarian militias carried out killings. U.S. forces and contractors also killed civilians: Marines killed 24 civilians in Haditha on November 19, 2005 [s2], and Blackwater guards killed 14 civilians and injured 18 at Nisur Square in Baghdad on September 16, 2007 [s5]. U.S. personnel abused detainees at Abu Ghraib prison [s6]. Most U.S. forces left Iraq by December 2011.",
       "who_was_affected": "Iraqi civilians in every part of the country; detainees; millions displaced.",
-      "what_the_records_show": "Iraq Body Count documented between 186,694 and 210,038 civilian deaths from direct violence by all parties from 2003 to 2023. In the Haditha case, the squad leader's 13 charges were dropped for one lesser count of dereliction of duty and no Marine served prison time. Four Blackwater guards were convicted for Nisour Square; President Trump pardoned them on December 22, 2020, and the UN human rights office said the pardons contribute 'to impunity'.",
+      "what_the_records_show": "Iraq Body Count has documented between 200,065 and 226,628 civilian deaths from violence by all parties since 2003 [s4]. In the Haditha case, the squad leader's 13 charges were dropped for one count of negligent dereliction of duty, and under the plea deal no Marine served prison time [s2]. Four Blackwater guards were convicted for Nisur Square in 2014 [s5]; President Trump pardoned them on December 22, 2020, and the UN human rights office said the pardons contribute 'to impunity' [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many Iraqis died?",
           "positions": [
             {
-              "view": "Iraq Body Count's documented count, used by the Costs of War project, is 186,694 to 210,038 civilians, and may rise by up to 10,000 from WikiLeaks data.",
+              "view": "Iraq Body Count's documented count of civilians killed by violence is 200,065 to 226,628 since 2003.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Brown University's Costs of War project estimates 550,000 to 580,000 people killed in Iraq and Syria since 2003, and says several times as many may have died of indirect causes.",
               "source_id": "s1"
             }
           ]
@@ -6043,7 +6099,7 @@
           "question": "Was justice done for Haditha?",
           "positions": [
             {
-              "view": "No Marine was imprisoned; the squad leader's charges were dropped for one count of dereliction of duty.",
+              "view": "No Marine was imprisoned; the squad leader's charges were dropped for one count of negligent dereliction of duty.",
               "source_id": "s2"
             }
           ]
@@ -6058,8 +6114,8 @@
         "publisher": "Costs of War project, Watson Institute, Brown University",
         "url": "https://costsofwar.watson.brown.edu/paper/blood-and-treasure-united-states-budgetary-costs-and-human-costs-20-years-war-iraq-and-syria",
         "archived_url": "https://web.archive.org/web/20261207081157/https://costsofwar.watson.brown.edu/paper/blood-and-treasure-united-states-budgetary-costs-and-human-costs-20-years-war-iraq-and-syria",
-        "checked": "2026-12-17",
-        "link_status": "old PDF link returns 410; moved to the paper page on the new Costs of War site, opened and read 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened; landing page gives 550,000–580,000 killed in Iraq and Syria, not the IBC range 2026-12-22"
       },
       {
         "id": "s2",
@@ -6068,8 +6124,8 @@
         "publisher": "PBS Frontline",
         "url": "https://www.pbs.org/wgbh/frontline/article/marine-to-serve-no-time-in-haditha-war-crimes-case",
         "archived_url": "https://web.archive.org/web/20260926202321/https://www.pbs.org/wgbh/frontline/article/marine-to-serve-no-time-in-haditha-war-crimes-case/",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s3",
@@ -6078,19 +6134,49 @@
         "publisher": "KOMO News (AP)",
         "url": "https://komonews.com/news/nation-world/un-rights-office-criticizes-trump-pardons-of-ex-contractors",
         "archived_url": "https://web.archive.org/web/20261221073218/https://komonews.com/news/nation-world/un-rights-office-criticizes-trump-pardons-of-ex-contractors",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Iraq Body Count database",
+        "publisher": "Iraq Body Count",
+        "url": "https://www.iraqbodycount.org/database/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Four former Blackwater employees sentenced to decades in prison for fatal 2007 shootings in Iraq",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/archives/opa/pr/four-former-blackwater-employees-sentenced-decades-prison-fatal-2007-shootings-iraq",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Article 15-6 Investigation of the 800th Military Police Brigade (Taguba Report, 2004)",
+        "publisher": "U.S. Army (copy at University of Minnesota Human Rights Library)",
+        "url": "https://hrlibrary.law.umn.edu/OathBetrayed/Taguba-Report.pdf",
+        "link_status": "opened and read under abu-ghraib; abuse findings checked 2026-12-22",
+        "archived_url": "",
+        "checked": "2026-12-22"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source: Nisour Square court records or DOJ releases (used in the Nisour entry), Haditha court-martial records, or the Bargewell report.",
-      "Add the higher survey-based estimates (Lancet 2006, Iraq Family Health Survey) under disputed, with sources."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S.-led coalition forces and U.S. contractors."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add the survey-based estimates (Lancet 2006, Iraq Family Health Survey 2008) under 'How many Iraqis died?', with sources."
+    ]
   },
   {
     "status": "review",
@@ -11286,7 +11372,7 @@
   {
     "id": "tuskegee-syphilis-study",
     "title": "Tuskegee syphilis study",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Macon County, Alabama (Tuskegee Institute)",
       "country": "United States",
@@ -11313,20 +11399,20 @@
       "killed": {
         "low": 28,
         "high": 128,
-        "note": "28 died of syphilis; about 100 more of related complications (CDC)"
+        "note": "At least 28, perhaps more than 100, died directly of syphilis (Brandt 1978)."
       },
       "affected": {
         "low": 600,
         "high": 600,
         "note": "399 men with syphilis, 201 controls"
       },
-      "notes": "40 wives infected; 19 children born with congenital syphilis."
+      "notes": ""
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
       "what_happened": "The U.S. Public Health Service began a study in 1932 to record the natural course of untreated syphilis in Black men in Macon County, Alabama. The men were told they were being treated for 'bad blood' and were never told they had syphilis. Penicillin was the treatment of choice by 1943, but it was not offered to the men. The study continued for 40 years until Public Health Service employee Peter Buxtun leaked the story, and the Associated Press, which published it in July 1972.",
-      "who_was_affected": "600 Black men: 399 with latent syphilis and 201 without, as a comparison group. By the time the study ended, 28 of the men had died directly of syphilis and about 100 of related complications; 40 wives had been infected and 19 children were born with congenital syphilis (figures reported by History.com; a Tier 1 or 2 source is still needed).",
+      "who_was_affected": "600 Black men: 399 with syphilis and 201 without, as a comparison group [s1]. By the time the study ended, at least 28, and perhaps more than 100, had died directly of syphilis [s6], and the children of several were born with congenital syphilis [s6]. Wives, widows and children were added to the Tuskegee Health Benefit Program in 1975 [s1].",
       "what_the_records_show": "A federal advisory panel in 1973 found the study 'ethically unjustified.' A 1974 class-action settlement of $10 million provided payments and lifetime medical benefits to participants and later their families. In 1997 President Clinton issued a formal apology at the White House. The study led directly to the 1974 National Research Act and the rules on informed consent that govern U.S. research today.",
       "what_those_responsible_said": [
         {
@@ -11341,8 +11427,8 @@
           "question": "Exact death toll",
           "positions": [
             {
-              "view": "Reported figures are 28 deaths from syphilis and about 100 from related complications; these come from incomplete records.",
-              "source_id": "s3"
+              "view": "Historian Allan Brandt wrote that at least 28, but perhaps more than 100, died directly from advanced syphilis; the study's records are incomplete.",
+              "source_id": "s6"
             }
           ]
         }
@@ -11356,8 +11442,8 @@
         "publisher": "Centers for Disease Control and Prevention",
         "url": "https://www.cdc.gov/tuskegee/about/timeline.html",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; 600 men, bad blood, penicillin, $10 million, 1997 apology confirmed; death and family figures not on this page 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -11377,7 +11463,7 @@
         "url": "https://www.history.com/news/the-infamous-40-year-tuskegee-study",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "link_status": "Tier 3; no longer cited for figures 2026-12-22"
       },
       {
         "id": "s4",
@@ -11459,6 +11545,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: death figures moved from History.com to Brandt (1978) and the CDC timeline; unsourced 40 wives / 19 children moved to additions."
       }
     ],
     "theory": {
@@ -11487,9 +11577,7 @@
       "Peter Buxtun objected for six years before going to the press. What makes it hard to blow the whistle from inside an institution?",
       "How might Tuskegee affect trust in public health today?"
     ],
-    "review_notes": [
-      "Death, spouse and child figures currently rest on a Tier 3 source; find them in a Tier 1 or 2 source (e.g. the 1973 advisory panel report or Reverby's Examining Tuskegee)."
-    ],
+    "review_notes": [],
     "timeline": [
       {
         "date": "1932",
@@ -11526,7 +11614,7 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Public Health Service."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "exposed_by": [
       {
         "name": "Peter Buxtun",
@@ -11642,7 +11730,10 @@
           "The apology came 25 years after the study ended. The last man in the study died in 2004. [s1]"
         ]
       }
-    }
+    },
+    "additions": [
+      "Add a Tier 1 or 2 source for the often-cited 40 wives infected and 19 children born with congenital syphilis."
+    ]
   },
   {
     "id": "guatemala-syphilis-experiments",
@@ -18901,7 +18992,7 @@
   {
     "id": "watergate-cover-up",
     "title": "The Watergate cover-up",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Watergate complex, Washington, D.C.",
       "country": "United States",
@@ -18934,45 +19025,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Early on June 17, 1972, police arrested five men inside the Democratic National Committee offices at the Watergate building in Washington, carrying cameras and bugging equipment. They were working for President Nixon's re-election committee. Within days, White House officials began covering up the link. On June 23 Nixon approved a plan to have the CIA ask the FBI to stop its investigation on false national-security grounds. Over two years, reporting by the Washington Post, a federal trial, a Senate committee and a special prosecutor uncovered a wider campaign of political spying, sabotage and hush money. Secret White House tapes proved Nixon's role. Facing certain impeachment, he resigned on August 9, 1974, the only U.S. president to do so.",
+      "what_happened": "On June 17, 1972, five men were arrested for breaking into the Democratic National Committee headquarters at the Watergate building in Washington [s1]. White House officials soon worked to cover up the link: on June 23 Nixon quickly agreed to a plan to have the CIA ask the FBI to stop its investigation [s2]. Reporting by the Washington Post, Senate hearings and a special prosecutor uncovered a wider campaign of political spying and sabotage [s1]. Nixon resigned on August 9, 1974 [s5].",
       "who_was_affected": "Democratic Party officials and campaigns that were spied on and sabotaged; the public, which was lied to; and the justice system, which was obstructed.",
-      "what_the_records_show": "The Senate Watergate Committee's 1973 hearings revealed the White House taping system. In United States v. Nixon (July 24, 1974), the Supreme Court ruled unanimously that Nixon had to hand over the tapes. The June 23, 1972 'smoking gun' tape showed him approving the plan to use the CIA to block the FBI. The House Judiciary Committee approved three articles of impeachment in late July 1974. Dozens of people were convicted, including Attorney General John Mitchell and top aides H.R. Haldeman and John Ehrlichman. President Ford pardoned Nixon on September 8, 1974. Congress then passed reforms on campaign finance, ethics and government records.",
+      "what_the_records_show": "At the Senate hearings in July 1973, Alexander Butterfield revealed the White House taping system [s1]. On July 24, 1974, the Supreme Court ruled unanimously in United States v. Nixon that executive privilege did not cover the subpoenaed tapes [s1] [s6]. The June 23, 1972 'smoking gun' tape, released in August 1974, led congressional Republicans to call on Nixon to step down or face impeachment [s2]. A grand jury indicted top aides H.R. Haldeman and John Ehrlichman, Charles Colson and former Attorney General John Mitchell in March 1974 [s1]. President Ford pardoned Nixon on September 8, 1974 [s5].",
       "what_those_responsible_said": [
         {
           "date": "1973-11-17",
-          "speaker": "President Richard Nixon, press conference at Disney World",
-          "quote": "I am not a crook.",
-          "source_id": "s1"
+          "speaker": "President Richard Nixon, question-and-answer session at the Associated Press Managing Editors convention, Walt Disney World, Orlando",
+          "quote": "Well, I am not a crook.",
+          "source_id": "s7"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Who ordered the break-in?",
-          "positions": [
-            {
-              "view": "No record shows Nixon ordered the break-in itself; the evidence shows he led the cover-up.",
-              "source_id": "s1"
-            },
-            {
-              "view": "Some aides later said senior campaign officials, including John Mitchell, approved the plan; Mitchell denied it.",
-              "source_id": "s1"
-            }
-          ]
-        },
-        {
-          "question": "Was the Ford pardon right?",
-          "positions": [
-            {
-              "view": "Ford said it was needed to end 'our long national nightmare' and let the country move on.",
-              "source_id": "s1"
-            },
-            {
-              "view": "Critics said it put a president above the law.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -18982,8 +19046,8 @@
         "publisher": "University of Virginia, Miller Center",
         "url": "https://millercenter.org/the-presidency/educational-resources/watergate/watergate-cover",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; June 23 CIA plan, unanimous ruling, articles of impeachment, indictments confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -18992,8 +19056,8 @@
         "publisher": "University of Virginia, Miller Center",
         "url": "https://millercenter.org/the-presidency/secret-white-house-tapes/smoking-gun",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s3",
@@ -19002,8 +19066,8 @@
         "publisher": "Richard Nixon Presidential Library and Museum (National Archives)",
         "url": "https://nixonlibrary.gov/watergate-trial-tapes",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-22",
+        "link_status": "not opened this pass; nothing cited to it 2026-12-22"
       },
       {
         "id": "s4",
@@ -19012,15 +19076,45 @@
         "publisher": "Library of Congress, U.S. Reports",
         "url": "https://www.loc.gov/item/usrep418683/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened; Library of Congress U.S. Reports entry confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "loc.gov fails from this fetcher; LII copy (s6) used 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Proclamation 4311, Granting Pardon to Richard Nixon (September 8, 1974)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/proclamation-4311-granting-pardon-richard-nixon",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "United States v. Nixon, 418 U.S. 683 (1974), opinion text",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "url": "https://www.law.cornell.edu/supremecourt/text/418/683",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Question-and-Answer Session at the Annual Convention of the Associated Press Managing Editors Association, Orlando, Florida (November 17, 1973)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/question-and-answer-session-the-annual-convention-the-associated-press-managing-editors",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
       "cia-assassination-plots",
       "operation-chaos-shamrock-minaret"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -19029,6 +19123,10 @@
       {
         "date": "2026-12-17",
         "change": "Miller Center and LOC sources checked; several well-known facts still lack an opened source, so it stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: Miller Center pages, Proclamation 4311, the LII opinion and the 1973 Q&A transcript checked. Fixed the 'not a crook' wording and venue; cut unsourced convictions, articles count, reforms and disputes to additions."
       }
     ],
     "theory": {
@@ -19130,15 +19228,12 @@
       "Two young reporters, a security guard who noticed tape on a door, and a Senate committee all played a part. Which check on power mattered most?",
       "Was pardoning Nixon the right choice for the country?"
     ],
-    "review_notes": [
-      "Resignation date, 'I am not a crook' quote, Ford pardon, convictions of Mitchell, Haldeman and Ehrlichman, and the dispute about who approved the break-in need sources (Miller Center page covers indictments only).",
-      "Smoking-gun tape page (s2) and Nixon Library (s3) not yet opened."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: President Richard Nixon, White House staff and the Committee for the Re-election of the President."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "press",
@@ -19152,6 +19247,10 @@
         "how": "inquiry",
         "quote": "reveals the taping system to the Senate committee"
       }
+    ],
+    "additions": [
+      "Add sources for the convictions of Mitchell, Haldeman and Ehrlichman, the House Judiciary Committee's three articles, and the post-Watergate reforms.",
+      "Add a sourced dispute on who approved the break-in, and on Ford's pardon (Ford's 'long national nightmare' line was from his August 9 swearing-in, not the pardon)."
     ]
   },
   {
@@ -21632,7 +21731,7 @@
   },
   {
     "status": "review",
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "changelog": [
       {
@@ -21646,6 +21745,10 @@
       {
         "date": "2026-12-17",
         "change": "All eight sources re-checked claim by claim; analyst warning reworded to match the report; army inquiry and hostage release now sourced. Two items remain."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
       }
     ],
     "id": "october-7-attack",
@@ -21846,7 +21949,6 @@
       }
     ],
     "review_notes": [
-      "Policy question for Joshua: Hamas is a non-state armed group that governed Gaza de facto. Evidence standard 1.2 requires a state or a group acting for or alongside one (same question as ISIS and the RSF).",
       "Ghazi Hamad quote comes via a MEMRI translation reported by the Times of Israel; find the LBC broadcast or a second independent translation.",
       "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
     ],
@@ -21854,7 +21956,7 @@
       "bucket": "response",
       "text": "Americans were among those killed and taken hostage. The United States then sent military support to Israel."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -30512,11 +30614,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "north-korea-prison-camps"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -30529,6 +30631,10 @@
       {
         "date": "2026-12-18",
         "change": "Pompeo genocide determination checked and added to the dispute; OHCHR report text could not be opened. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: OHCHR assessment wording ('Vocational Educational and Training Centres', 'may constitute international crimes, in particular crimes against humanity', no genocide finding) checked via UN News."
       }
     ],
     "id": "xinjiang-uyghur-detention",
@@ -30566,9 +30672,9 @@
     "evidence_strength": "well-documented",
     "content_warning": false,
     "sections": {
-      "what_happened": "Since about 2017 Chinese authorities have detained large numbers of Uyghurs and other mostly Muslim minorities in Xinjiang in facilities the government calls vocational training centers [s1]. The UN human rights office concluded in 2022 that the abuses 'may constitute international crimes, in particular crimes against humanity' [s1].",
+      "what_happened": "Since about 2017 Chinese authorities have detained large numbers of Uyghurs and other mostly Muslim minorities in Xinjiang in facilities the government calls vocational training centers [s1] [s4]. The UN human rights office concluded in 2022 that the abuses 'may constitute international crimes, in particular crimes against humanity' [s1] [s4].",
       "who_was_affected": "Uyghurs, Kazakhs and other mostly Muslim minorities in Xinjiang.",
-      "what_the_records_show": "The UN Office of the High Commissioner for Human Rights published its assessment on August 31, 2022 [s1].",
+      "what_the_records_show": "The UN Office of the High Commissioner for Human Rights published its assessment on August 31, 2022 [s1] [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -30594,8 +30700,8 @@
         "publisher": "UN Office of the High Commissioner for Human Rights",
         "url": "https://www.ohchr.org/en/documents/country-reports/ohchr-assessment-human-rights-concerns-xinjiang-uyghur-autonomous-region",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "landing page opened (date confirmed); report PDF fails here 2026-12-18"
+        "checked": "2026-12-22",
+        "link_status": "OHCHR pages fail from this fetcher; wording checked against UN News (s4) 2026-12-22"
       },
       {
         "tier": 1,
@@ -30616,17 +30722,27 @@
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17",
         "archived_url": ""
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "UN rights office finds 'serious human rights violations' in China's Xinjiang (31 August 2022)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2022/08/1125932",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "response",
       "text": "In January 2021 the US State Department determined that China was committing genocide and crimes against humanity in Xinjiang. [s2] Congress passed the Uyghur Forced Labor Prevention Act in 2021. [s3]"
     },
-    "review_notes": [
-      "Open the OHCHR assessment PDF and check the 'vocational training centres' wording, the 'may constitute international crimes, in particular crimes against humanity' quote, and that it does not find genocide.",
-      "Add an independent estimate of the number detained."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add an independent estimate of the number detained (the US determination cites 'more than one million')."
+    ]
   },
   {
     "status": "published",
@@ -31002,7 +31118,7 @@
       "nine-eleven-unresolved-questions",
       "afghanistan-war"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -31011,6 +31127,10 @@
       {
         "date": "2026-12-18",
         "change": "Hijacking sequence checked against the 9/11 Commission Report. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
       }
     ],
     "id": "september-11-attacks",
@@ -31096,14 +31216,13 @@
     "review_notes": [
       "Check the 2,977 toll, the tower collapses and al-Qaeda attribution against later chapters of the 9/11 Commission Report.",
       "Source the military commission charges, the 2024 plea deals and the July 2025 appeals ruling (NPR could not be opened here).",
-      "Non-state perpetrator: same open policy question as October 7 and ISIS entries.",
       "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
     ],
     "us_role": {
       "bucket": "response",
       "text": "The attack targeted the United States, which responded with the wars in Afghanistan and Iraq and the programs covered in linked entries."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -33032,7 +33151,7 @@
       "deir-yassin-massacre",
       "lebanon-war-2026"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -33041,6 +33160,10 @@
       {
         "date": "2026-12-18",
         "change": "Kahan report checked: entry time, IDF cordon, findings on indirect responsibility and Sharon wording corrected. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
       }
     ],
     "id": "sabra-and-shatila-massacre",
@@ -33138,14 +33261,13 @@
     ],
     "review_notes": [
       "Check the casualty range (460 Lebanese prosecutor; 700–800 Israeli intelligence; 3,500 Kapeliouk) against the rest of the Kahan report and a Tier 2 source.",
-      "Source Sharon's resignation and UNGA Resolution 37/123 D (December 1982).",
-      "Non-state perpetrator (Phalangist militia): same open policy question as other militia entries."
+      "Source Sharon's resignation and UNGA Resolution 37/123 D (December 1982)."
     ],
     "us_role": {
       "bucket": "response",
       "text": "US Marines had left Beirut weeks earlier under a US-brokered agreement meant to protect Palestinian civilians after the PLO withdrew."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
