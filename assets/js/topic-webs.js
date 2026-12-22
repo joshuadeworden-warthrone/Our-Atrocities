@@ -223,7 +223,7 @@
   }
   function evidence(list) {
     return '<div class="tw-ev">' + list.map(function (v) {
-      var from = v.from === 'source' ? 'Quoted from the source, opened ' + esc(v.checked) + '.' : v.from === 'person' ? 'Checked line on the <a href="people/' + esc(v.who) + '.html">People page</a>.' : 'From the record <a href="events/' + esc(v.rec) + '.html?view=text">' + esc(v.name) + '</a>' + (v.review ? ', which is still under review' : '') + (v.whole ? '. That record lists its sources together.' : '.');
+      var from = v.from === 'source' ? 'Quoted from the source, opened ' + esc(v.checked) + '.' : v.from === 'person' ? 'Checked line on the <a href="people/' + esc(v.who) + '.html">Human Cost page</a>.' : 'From the record <a href="events/' + esc(v.rec) + '.html?view=text">' + esc(v.name) + '</a>' + (v.review ? ', which is still under review' : '') + (v.whole ? '. That record lists its sources together.' : '.');
       return '<blockquote>' + esc(v.q) + '</blockquote><p>' + (v.date ? 'Dated ' + esc(v.date) + '. ' : '') + (v.page ? '<b>Page ' + esc(v.page) + ' of the document.</b> ' : '') + from + '</p>' + sources(v.s);
     }).join('') + '</div>';
   }
@@ -245,7 +245,7 @@
     w = w || web; if (w.docs) return w.docs; var by = {};
     Object.keys(w.points).forEach(function (id) {
       w.points[id].ev.forEach(function (v) {
-        (v.whole ? [{ t: 'Archive record: ' + (v.name || 'People page'), u: v.rec ? 'events/' + v.rec + '.html?view=text' : 'people/' + v.who + '.html', local: true }] : v.s).forEach(function (s) { var d = by[s.u] = by[s.u] || { t: s.t, p: s.p, u: s.u, a: s.a, r: s.r, local: s.local, on: {} }; d.on[id] = 1; });
+        (v.whole ? [{ t: 'Archive record: ' + (v.name || 'Human Cost page'), u: v.rec ? 'events/' + v.rec + '.html?view=text' : 'people/' + v.who + '.html', local: true }] : v.s).forEach(function (s) { var d = by[s.u] = by[s.u] || { t: s.t, p: s.p, u: s.u, a: s.a, r: s.r, local: s.local, on: {} }; d.on[id] = 1; });
       });
     });
     w.docs = Object.keys(by).map(function (k) { var n = 5381, i = 0; for (; i < k.length; i++) n = (n * 33 ^ k.charCodeAt(i)) >>> 0; by[k].key = n.toString(36); return by[k]; }) // a key from the address, so a shared link survives new sources

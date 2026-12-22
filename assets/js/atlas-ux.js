@@ -176,7 +176,7 @@
     var link=document.createElement('a');link.href='index.html';link.className='oa-brand-link';link.setAttribute('aria-label','Our Atrocities home');
     brand.parentNode.insertBefore(link,brand);link.appendChild(brand);
     var nav=document.createElement('nav');nav.className='oa-institution-nav';nav.setAttribute('aria-label','Research navigation');
-    nav.innerHTML='<a href="index.html" aria-current="page">'+lang('Atlas','Atlas')+'</a><a href="library.html">'+lang('Library','Biblioteca')+'</a><a href="web.html">'+lang('Historical Web','Red histórica')+'</a><a href="collections.html">'+lang('Collections','Colecciones')+'</a><a href="people/index.html">'+lang('People','Personas')+'</a><details class="oa-nav-more"><summary>'+lang('More','Más')+'</summary><div><a href="now.html">Now · updates</a><a href="progress.html">The Good · progress &amp; repair</a><a href="history/index.html">'+lang('Country histories','Historias por país')+'</a><a href="transparency.html">'+lang('Transparency','Transparencia')+'</a><a href="methodology.html">'+lang('Evidence standard','Norma de evidencia')+'</a><a href="research.html">'+lang('Research sources','Fuentes')+'</a><a href="about.html">'+lang('About our mission','Nuestra misión')+'</a></div></details>';
+    nav.innerHTML='<a href="index.html" aria-current="page">'+lang('Atlas of Humanity','Atlas de la Humanidad')+'</a><a href="library.html">'+lang('Evidence Vault','Bóveda de evidencias')+'</a><a href="web.html">'+lang('Historical Web','Red histórica')+'</a><a href="collections.html">'+lang('Collections','Colecciones')+'</a><a href="people/index.html">'+lang('Human Cost','El costo humano')+'</a><details class="oa-nav-more"><summary>'+lang('More','Más')+'</summary><div><a href="now.html">Now · updates</a><a href="progress.html">'+lang('Acts of Humanity · progress &amp; repair','Actos de humanidad · progreso y reparación')+'</a><a href="history/index.html">'+lang('Country histories','Historias por país')+'</a><a href="transparency.html">'+lang('Transparency','Transparencia')+'</a><a href="methodology.html">'+lang('Evidence standard','Norma de evidencia')+'</a><a href="research.html">'+lang('Research sources','Fuentes')+'</a><a href="about.html">'+lang('About our mission','Nuestra misión')+'</a></div></details>';
     header.appendChild(nav);if(window.OAResearch)window.OAResearch.bind();if(window.OANavigation)window.OANavigation.init();
     var menu=nav.querySelector('details');
     menu.addEventListener('keydown',function(ev){if(ev.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}});
@@ -187,13 +187,13 @@
     header.after(mapbar);mapbar.appendChild(views);
     var tabs=views.querySelector('.tabs'), covert=$('toggle-covert');
     if(covert){
-      covert.textContent=lang('Covert','Encubierto');covert.title=lang('Documented covert operations and cover-ups','Operaciones y encubrimientos documentados');
-      var claims=document.createElement('button');claims.type='button';claims.id='toggle-claims';claims.className='section-btn';claims.dataset.section='claims';claims.setAttribute('aria-pressed','false');claims.textContent=lang('Claims','Afirmaciones');covert.after(claims);
+      covert.textContent=lang('Secrets Exposed','Secretos revelados');covert.title=lang('Documented covert operations and cover-ups','Operaciones y encubrimientos documentados');
+      var claims=document.createElement('button');claims.type='button';claims.id='toggle-claims';claims.className='section-btn';claims.dataset.section='claims';claims.setAttribute('aria-pressed','false');claims.textContent=lang('Claims Observatory','Observatorio de afirmaciones');covert.after(claims);
     }
     $('toggle-facts').textContent=lang('History','Historia');
     $('toggle-facts').title=lang('Documented historical records','Registros históricos documentados');
-    var good=$('toggle-good');if(good)good.title='The Good · progress, prevention and repair';
-    // History, Covert and Claims are self-explanatory. No decorative tab label.
+    var good=$('toggle-good');if(good)good.title=lang('Acts of Humanity · progress, prevention and repair','Actos de humanidad · progreso, prevención y reparación');
+    // The section names are self-explanatory. No decorative tab label.
     var legacyQuery=$('f-q');if(legacyQuery){var oldField=legacyQuery.closest('label');if(oldField)oldField.remove();else legacyQuery.remove();}var oldSuggest=$('f-suggest');if(oldSuggest)oldSuggest.remove();
 
     var oldAbout=$('open-about');if(oldAbout){oldAbout.textContent=lang('About','Acerca de');oldAbout.title='About the atlas';}
@@ -223,12 +223,12 @@
     var status=document.createElement('div');status.className='oa-atlas-status';status.id='oa-atlas-status';status.setAttribute('role','status');
     status.innerHTML='<span class="oa-status-dot"></span><span id="oa-atlas-status-text">'+lang('Preparing the atlas…','Preparando el atlas…')+'</span><a href="transparency.html">'+lang('Coverage & verification','Cobertura y verificación')+'</a>';document.body.appendChild(status);
     var loader=document.createElement('div');loader.id='oa-atlas-loading';loader.className='oa-loader';loader.setAttribute('role','status');
-    loader.innerHTML='<span class="oa-loader-ring" aria-hidden="true"></span><h2>'+lang('Loading the Historical Atlas','Cargando el atlas histórico')+'</h2><p>'+lang('Preparing the globe and its records.','Preparando el globo y sus registros.')+'</p><a href="library.html">'+lang('Open research library instead','Abrir biblioteca de investigación')+'</a>';
+    loader.innerHTML='<span class="oa-loader-ring" aria-hidden="true"></span><h2>'+lang('Loading the Atlas of Humanity','Cargando el Atlas de la Humanidad')+'</h2><p>'+lang('Preparing the globe and its records.','Preparando el globo y sus registros.')+'</p><a href="library.html">'+lang('Open the Evidence Vault instead','Abrir la Bóveda de evidencias')+'</a>';
     document.body.appendChild(loader);
     var flat=document.createElement('div');flat.id='oa-flat-map';flat.className='oa-flat-map';flat.hidden=true;
     flat.innerHTML='<div class="oa-map-frame"><svg id="oa-map-svg" viewBox="0 0 1000 500" role="group" tabindex="0" aria-label="Interactive world map. Wheel or pinch to zoom, drag or arrow keys to pan. Plus, minus and Home control the view."><g id="oa-flat-world"></g><g id="oa-flat-historical"></g><g id="oa-flat-labels"></g><g id="oa-flat-markers"></g></svg><div class="oa-map-caption">Present-day boundaries · Wheel or pinch to zoom · Drag to move</div></div>';document.body.appendChild(flat);
     var list=document.createElement('section');list.id='oa-atlas-list';list.className='oa-atlas-list';list.hidden=true;list.setAttribute('aria-label','Current records');
-    list.innerHTML='<header><div class="oa-list-heading"><h2>Records in this view</h2><a href="library.html">Full research library ↗</a></div><label class="oa-theia-search oa-theia-large"><span class="oa-theia-name">Theia</span><input type="search" id="oa-list-query" placeholder="Search these records by title, place, subject or question…" autocomplete="off"></label><p id="oa-list-count" role="status"></p></header><div id="oa-atlas-list-body"></div>';document.body.appendChild(list);
+    list.innerHTML='<header><div class="oa-list-heading"><h2>Records in this view</h2><a href="library.html">Evidence Vault ↗</a></div><label class="oa-theia-search oa-theia-large"><span class="oa-theia-name">Theia</span><input type="search" id="oa-list-query" placeholder="Search these records by title, place, subject or question…" autocomplete="off"></label><p id="oa-list-count" role="status"></p></header><div id="oa-atlas-list-body"></div>';document.body.appendChild(list);
     var tray=document.createElement('aside');tray.id='oa-cluster-tray';tray.className='oa-cluster-tray';tray.hidden=true;tray.setAttribute('aria-labelledby','oa-cluster-title');
     tray.innerHTML='<header><div class="oa-inspector-heading"><h2 id="oa-cluster-title"></h2><span id="oa-cluster-note"></span></div><div class="oa-inspector-actions"><button type="button" id="oa-cluster-expand" aria-pressed="false" aria-label="Expand record explorer" title="Expand record explorer">⛶</button><button id="oa-close-cluster" aria-label="Close record group">×</button></div></header><div class="oa-cluster-overview"><div><strong id="oa-cluster-count"></strong><span> records</span></div><div><strong id="oa-cluster-published"></strong><span> published</span></div><button type="button" id="oa-cluster-zoom">◎ Zoom to area</button></div><div class="oa-cluster-tools"><label class="oa-theia-search"><span class="oa-theia-name">Theia</span><input type="search" id="oa-cluster-query" placeholder="Search this group…" autocomplete="off"></label><div class="oa-group-sort"><span id="oa-cluster-results" role="status"></span><label>Sort <select id="oa-cluster-sort"><option value="chronological">Chronological</option><option value="title">Title A–Z</option><option value="recent">Newest first</option></select></label></div></div><div id="oa-cluster-body"></div>';document.body.appendChild(tray);
     ui={loader:loader,tools:maptools,status:status,flat:flat,list:list,tray:tray};
@@ -312,7 +312,7 @@
     new MutationObserver(function(){if(!$('story').hidden)closeCluster(false);}).observe($('story'),{attributes:true,attributeFilter:['hidden']});
     if(/[?&]view=text\b/.test(location.search))loader.hidden=true;
     // Accessible default even if the script responsible for launching WebGL never completes.
-    ui.timeout=setTimeout(function(){if(!loader.hidden){fail('The globe is taking longer than expected. You can continue in the library or try the list.');}},15000);
+    ui.timeout=setTimeout(function(){if(!loader.hidden){fail('The globe is taking longer than expected. You can continue in the Evidence Vault or try the list.');}},15000);
   }
   function selectRecord(ev){
     var b=ev.target.closest('[data-record]');if(!b)return;
@@ -390,7 +390,7 @@
   function ready(){ui.loaded=true;if(ui.loader)ui.loader.hidden=true;clearTimeout(ui.timeout);}
   function fail(message){
     ui.loaded=false;if(!ui.loader)return;clearTimeout(ui.timeout);
-    ui.loader.innerHTML='<h2>Globe unavailable</h2><p>'+esc(message)+'</p><div><button data-fallback="map">Try 2D map</button> <button data-fallback="list">Browse list</button></div><a href="library.html">Open research library</a>';
+    ui.loader.innerHTML='<h2>Globe unavailable</h2><p>'+esc(message)+'</p><div><button data-fallback="map">Try 2D map</button> <button data-fallback="list">Browse list</button></div><a href="library.html">Open the Evidence Vault</a>';
     ui.loader.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){ui.loader.hidden=true;showMode(b.dataset.fallback);});});
     ui.loader.hidden=currentMode!=='globe';
   }

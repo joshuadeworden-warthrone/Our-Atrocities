@@ -26,9 +26,9 @@
   ];
   var GOOD_TYPES = ['rights-law', 'welfare-opportunity', 'humanitarian-aid', 'environment-health', 'redress-apology', 'justice-accountability', 'science-security'];
   var SECTIONS = {
-    covert: { eyebrow: 'Covert operations', title: 'Documented investigations', sub: 'Secret programs, interventions and cover-ups supported by records.' },
-    claims: { eyebrow: 'Claims & fact-checks', title: 'Claims checked against the record', sub: 'Unproven and disproven claims are not established historical events.' },
-    good: { eyebrow: 'The Good', title: 'Accountability & human progress', sub: 'Justice, reforms, rights and advances, with their limits shown too.' },
+    covert: { eyebrow: 'Secrets Exposed', title: 'Documented investigations', sub: 'Secret programs, interventions and cover-ups supported by records.' },
+    claims: { eyebrow: 'Claims Observatory', title: 'Claims checked against the record', sub: 'Unproven and disproven claims are not established historical events.' },
+    good: { eyebrow: 'Acts of Humanity', title: 'Accountability & human progress', sub: 'Justice, reforms, rights and advances, with their limits shown too.' },
     now: { eyebrow: 'Now', title: 'Current Events and Cases in Court', sub: 'Ongoing events, with dated updates and where the courts stand.' }
   };
   var FACTS_CFG = { eyebrow: 'Facts & Atrocities', title: 'Documented Atrocities', sub: 'Built from primary records, investigations and scholarship. Each card is a marker on the globe.' };
@@ -826,7 +826,7 @@
     h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
     if(window.OAResearch){var prec=window.OAResearch.precision(e);h+='<p class="oa-location-precision"><span class="'+(prec.exact?'exact':'uncertain')+'">'+esc(prec.label)+'</span> · <a href="glossary.html">What location precision means</a></p>';}
     h += '<p class="meta">' + (good ? 'Done by: ' : 'Responsible: ') + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
-    // The death toll sits beside the type tags, near the top, for every event (Joshua, Dec 18). The Good shows people helped.
+    // The death toll sits beside the type tags, near the top, for every event (Joshua, Dec 18). Acts of Humanity shows people helped.
     var toll;
     if (good) { var helped = amountText(e.scale && e.scale.affected); toll = helped ? '<span class="tag oa-toll good"><small>Helped</small> ' + esc(helped) + '</span>' : ''; }
     else { var kt = killedText(e); toll = '<span class="tag oa-toll' + (kt === 'Not estimated' ? ' none' : '') + '"><small>Killed</small> ' + esc(kt) + '</span>'; }
@@ -841,7 +841,7 @@
     var sources=e.sources||[],primary=sources.filter(function(x){return x.tier===1;}).length,archived=sources.filter(function(x){return !!x.archived_url;}).length;
     h += '<div class="oa-provenance"><div><strong>'+sources.length+'</strong><span>Source citations</span></div><div><strong>'+primary+'</strong><span>Primary records</span></div><div><strong>'+archived+'</strong><span>Archived links</span></div></div><p class="oa-provenance-note">'+(e.last_checked?'Recorded review date: '+esc(e.last_checked)+'. ':'No recorded review date. ')+'Source counts are not a measure of certainty.</p>';
 
-    h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="library.html">Research library</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
+    h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="library.html">Evidence Vault</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
     return h;
   }
   function storyHtml(e) {
@@ -1121,7 +1121,7 @@
       (p.portrait.license_url?' · <a href="'+esc(p.portrait.license_url)+'" target="_blank" rel="noopener">'+esc(p.portrait.license)+'</a>':' · '+esc(p.portrait.license||'Rights information at source'))+'</figcaption></figure>';
     else h += '<div class="oa-portrait-unavailable"><strong>Portrait not yet cleared</strong><span>The archive has not established a suitable, rights-cleared image of this person.</span></div>';
     h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>'+esc(evidenceLabel[p.evidence_strength]||'Not assessed')+'</b></div><div><small>Editorial review</small><b>'+(p.status==='published'?'Published':'Under review')+'</b></div><div><small>Source citations</small><b>'+(p.sources||[]).length+'</b></div></div>';
-    h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html'+(TEXT_VIEW?'">View on globe':'?view=text">Read full profile ↗')+'</a><a href="people/index.html">People index</a></div>';
+    h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html'+(TEXT_VIEW?'">View on globe':'?view=text">Read full profile ↗')+'</a><a href="people/index.html">Human Cost</a></div>';
     if (p.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
     (p.story || []).forEach(function (para) { h += '<p class="person-para">' + esc(para) + '</p>'; });
     (p.quotes || []).filter(function (q) { return q.quote; }).forEach(function (q) {
@@ -2257,7 +2257,7 @@
   document.addEventListener('click',function(ev){var ref=ev.target.closest('[data-source-ref]');if(!ref)return;var target=document.getElementById(ref.dataset.sourceRef);if(target){ev.preventDefault();target.scrollIntoView({block:'center'});target.focus({preventScroll:true});}});
 
   /* ---------- Update loop ---------- */
-  // "<question> · N on the globe · Library · Clear" while a Theia search is filtering the map.
+  // "<question> · N on the globe · Evidence Vault · Clear" while a Theia search is filtering the map.
   function renderAskChip() {
     var chip = $('ask-chip'), input = $('theia-q');
     if (!chip) {
@@ -2277,7 +2277,7 @@
     var label = state.ask && askCache.corrected || query;
     chip.innerHTML = '<span class="theia-eye" aria-hidden="true"></span><button type="button" class="ask-q" data-ask-edit title="Change this search">' + esc(label) + '</button>' +
       '<span class="ask-n">' + (!ready ? 'Looking\u2026' : shown.length ? shown.length + ' on the globe' : 'Nothing on the globe') + '</span>' +
-      '<a class="ask-lib" href="library.html?q=' + encodeURIComponent(label) + '">Library</a>' +
+      '<a class="ask-lib" href="library.html?q=' + encodeURIComponent(label) + '">Evidence Vault</a>' +
       '<button type="button" class="ask-clear" data-ask-clear aria-label="Clear the search from the globe">Clear</button>';
   }
   function update() {
@@ -2348,7 +2348,7 @@
       } catch (err) {
         globe = null; console.warn('Globe unavailable:', err);
         if(window.OAAtlas) window.OAAtlas.fail('WebGL could not initialize. You can still use the 2D map or records list.');
-        else $('globe').innerHTML = '<p class="noscript">The globe is unavailable. <a href="library.html">Open the research library</a>.</p>';
+        else $('globe').innerHTML = '<p class="noscript">The globe is unavailable. <a href="library.html">Open the Evidence Vault</a>.</p>';
         if(window.topojson && window.OAAtlas)Promise.all([getJson('assets/vendor/countries-110m.json'),getJson('assets/vendor/us-states-10m.json').catch(function(){return null;})]).then(function(res){
           var f=topojson.feature(res[0],res[0].objects.countries).features,st=res[1]?topojson.feature(res[1],res[1].objects.states).features:[];
           f.forEach(function(x){x.properties.kind='country';});st.forEach(function(x){x.properties.kind='state';});
@@ -2439,7 +2439,7 @@
     })
     .then(init)
     .catch(function (err) {
-      if(window.OAAtlas) window.OAAtlas.fail('The historical data could not be loaded. Open the research library or try refreshing.');
+      if(window.OAAtlas) window.OAAtlas.fail('The historical data could not be loaded. Open the Evidence Vault or try refreshing.');
       document.body.insertAdjacentHTML('beforeend', '<p class="noscript">Could not load the event data (' + esc(err.message) +
         '). If you opened this file directly, run a local web server instead, for example: python3 -m http.server</p>');
     });

@@ -13,7 +13,7 @@ body:
     id: section
     attributes:
       label: Which part of the site?
-      options: ["Facts & Atrocities", "Covert & Theories", "The Good", "Now (current events)", "A personal story", "Not sure"]
+      options: ["Facts & Atrocities", "Secrets Exposed", "Claims Observatory", "Acts of Humanity", "Now (current events)", "A personal story", "Not sure"]
     validations: { required: true }
   - type: input
     id: what

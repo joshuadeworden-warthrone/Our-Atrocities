@@ -419,3 +419,5 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .facet-on{color:var(--accent);text-transform:none;letter-spacing:0}
 .people-facets .facet[data-fi="0"],.people-facets .facet[data-fi="4"]{grid-column:auto}
 .people-facets .facet[data-fi="5"]{grid-column:1/-1}
+/* Section names are longer than one word: fewer links in the bar on small screens, the rest under More */
+@media(max-width:780px){.site-nav>a:nth-of-type(n+3){display:none}}@media(max-width:350px){.site-nav>a[aria-current]{display:none!important}}

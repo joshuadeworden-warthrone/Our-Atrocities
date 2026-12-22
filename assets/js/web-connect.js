@@ -29,7 +29,7 @@
       cursor = -1; input.removeAttribute('aria-activedescendant');
       var note = function (t) { return '<li class="tw-note" role="option" aria-disabled="true" aria-selected="false">' + t + '</li>'; };
       ul.innerHTML = (read && found.length ? note('Theia read this as “' + esc(read) + '”') : '') + found.slice(0, opt.max || 7).map(function (e, i) { var x = e.entry; return '<li role="option" id="' + ul.id + 'o' + i + '" aria-selected="false" data-i="' + i + '">' + (opt.icon ? opt.icon(x) : '') + '<span>' + esc(x.name) + '</span><small>' + esc(opt.small(x)) + (e.via ? '. Found in the record “' + esc(e.via) + '”' : '') + '</small></li>'; }).join('') +
-        (found.length || !input.value.trim() ? '' : note(looking ? 'Theia is reading the records…' : 'Nothing matches. Try the Library for every record.'));
+        (found.length || !input.value.trim() ? '' : note(looking ? 'Theia is reading the records…' : 'Nothing matches. Try the Evidence Vault for every record.'));
       ul.hidden = !ul.innerHTML; place(); input.setAttribute('aria-expanded', String(!ul.hidden)); if (opt.change) opt.change(found.map(function (e) { return e.entry; }));
     }
     function show() {

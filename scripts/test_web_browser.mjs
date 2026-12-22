@@ -180,7 +180,7 @@ try{
   assert.equal(await page.locator('.oa-mini-node').count(),near.near['my-lai-massacre'].p.length);assert.match(await page.locator('.oa-mini-guides a').first().getAttribute('href'),/web\.html#web=vietnam-war/);await page.close();
   console.log('Passed topic webs and event webs.');
   page=await open('',{width:1280,height:900},{reducedMotion:'reduce'});await page.click('[data-open="holocaust"]');assert.match(await page.textContent('#web-panel h2'),/Holocaust/);await page.close();
-  page=await browser.newPage();await page.goto(base+'library.html');assert.equal(await page.locator('.site-nav > a').nth(2).textContent(),'Historical Web','Historical Web sits beside Library');assert(await page.locator('.site-nav > a').nth(2).isVisible());
+  page=await browser.newPage();await page.goto(base+'library.html');assert.deepEqual(await page.locator('.site-nav > a').allTextContents(),['Atlas of Humanity','Evidence Vault','Historical Web','Collections','Human Cost']);assert(await page.locator('.site-nav > a').nth(2).isVisible());
   await page.goto(base+'people/index.html');assert.equal(await page.locator('.site-nav > a').filter({hasText:'Historical Web'}).evaluate(a=>new URL(a.href).pathname.endsWith('/web.html')&&!a.href.includes('/people/')),true);
   console.log('Passed narrow screens, reduced motion and navigation.');
 }finally{await browser.close();}
