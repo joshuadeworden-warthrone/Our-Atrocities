@@ -57,15 +57,16 @@ try{
   // Topic webs: gallery, a point, a thread, the walk, the time slider, sharing and Back.
   page=await open('',{width:1440,height:900});
   assert.equal(await page.locator('#tw-gallery .tw-card').count(),Object.keys(near.webs).length+1,'every web plus the chain of wars');
-  await page.click('#tw-gallery a[href="#web=jeffrey-epstein"]');await page.waitForSelector('#tw-view:not([hidden]) .tw-point');
+  await page.click('#tw-gallery a[href="#web=jeffrey-epstein"]');await page.waitForSelector('#tw-view:not([hidden]) .tw-point',{state:'attached'});
   assert.equal(await page.textContent('#tw-title'),'Jeffrey Epstein');
-  const points=await page.locator('.tw-point').count();assert(points>10);
+  assert.equal(await page.locator('.tw-point:visible').count(),0,'this web starts with only its middle');await page.click('[data-grow="all"]');
+  const points=await page.locator('.tw-point:visible').count();assert(points>10);
   const clash=await page.evaluate(()=>{const r=[...document.querySelectorAll('.tw-point')].map(b=>b.getBoundingClientRect());let n=0;r.forEach((a,i)=>r.slice(i+1).forEach(b=>{if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>8&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>8)n++;}));return n;});assert.equal(clash,0,'points do not cover each other');
   await page.locator('.tw-point').first().click();assert(await page.locator('#tw-body blockquote').count()>0,'a point shows its quoted evidence');assert(await page.locator('#tw-body a[href^="https://"]').count()>0);assert.match(page.url(),/point=/);
   const shared=page.url(),heading=await page.textContent('#tw-body h2');
   await page.click('#tw-steps [data-step="1"]');assert.notEqual(await page.textContent('#tw-body h2'),heading,'Next moves on');
   await page.goto(base+'web.html#web=civil-war');await page.waitForFunction(()=>document.querySelector('#tw-title').textContent==='American Civil War');
-  await page.goBack();await page.waitForFunction(()=>document.querySelector('#tw-title').textContent==='Jeffrey Epstein');
+  await page.goBack();await page.waitForFunction(()=>document.querySelector('#tw-title').textContent==='Jeffrey Epstein');if(await page.locator('[data-grow="all"]').count())await page.click('[data-grow="all"]');
   await page.evaluate(()=>{const r=document.querySelector('#tw-year');r.value=r.min;r.dispatchEvent(new Event('input',{bubbles:true}));});
   assert(await page.locator('.tw-point:disabled').count()>0,'the slider hides later points');
   await page.click('#tw-play');await page.waitForFunction(()=>!document.querySelector('.tw-point:disabled'),null,{timeout:30000});
@@ -130,6 +131,24 @@ try{
   assert.deepEqual(page.errors,[]);await page.close();
   for(const width of [1000,768,390,320]){page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});for(const end of ['follow-the-money&trail=opioids','europe-money&ledger=1']){await page.goto(base+'web.html#web='+end);await page.waitForSelector('.tr-stage,.lg');await page.waitForTimeout(200);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${end} at ${width}px has no sideways scroll`);}
     await page.goto(base+'web.html#web=follow-the-money&trail=opioids');await page.waitForSelector('.tr-stage');await page.click('[data-trail-move="1"]');assert.match(await page.textContent('#tr-count'),/Step 2/,'with reduced motion the step changes at once');await page.close();}
+  // Click to grow, the evidence behind a link, what a mention means, how the system failed, and survivors first.
+  const ep=all.webs.find(w=>w.id==='jeffrey-epstein'),epPoints=pointsOf(ep),named=epPoints.filter(p=>p.kind==='person'||p.kind==='corporation');
+  assert(named.every(p=>p.standing),'every person and company says what the mention means');assert(ep.paths.every(p=>p.steps.every(s=>s.ev.length)),'every step has evidence');
+  const speakers=epPoints.filter(p=>p.standing?.is==='survivor').map(p=>p.name);assert(epPoints.filter(p=>p.standing?.is==='survivor').every(p=>!p.face&&!p.pic),'no survivor has a photo');assert.deepEqual(ep.paths.find(p=>p.kind==='voices').steps.map(s=>s.name).sort(),speakers.slice().sort());
+  page=await open('',{width:1440,height:900});await page.goto(base+'web.html#web=jeffrey-epstein');await page.waitForSelector('.is-seed');const visible=()=>page.locator('.tw-point:visible').count();
+  assert.equal(await visible(),0);const hub=await page.locator('[data-hub]').boundingBox();assert(hub.y>0&&hub.y+hub.height<900,'the first name is on the screen');await page.click('[data-hub]');assert.equal(await page.locator('.tw-strand>h3:visible').count(),ep.strands.length);assert.equal(await visible(),0);
+  const cash=ep.strands.findIndex(s=>s.name==='The money');await page.click(`[data-strand="${cash}"]`);assert.equal(await visible(),ep.strands[cash].points.length,'a part opens its own points');
+  await page.click('.tw-point[data-point="jpmorgan"]');const grownTo=await visible();assert(grownTo>ep.strands[cash].points.length,'a point draws what it connects to');assert.match(await page.textContent('.cs-badge'),/not a finding of guilt/);
+  await page.locator('.tw-knot:visible').first().click();assert.match(await page.textContent('#tw-body .tw-kind'),/Why this link exists/);assert(await page.locator('#tw-body blockquote').count()>0);
+  await page.click('[data-grow="back"]');assert(await visible()<grownTo,'Back takes away the last ring');await page.click('[data-grow="all"]');assert.equal(await visible(),epPoints.length);
+  await page.goto(base+'web.html#web=jeffrey-epstein&thread='+ep.ties.findIndex(t=>t.a==='black'));await page.reload();await page.waitForFunction(()=>/Page 10 of the document/.test(document.querySelector('#tw-body').textContent));
+  await page.click('.tw-tabs a:has-text("What a mention means")');await page.waitForSelector('.cs-ladder');const ladder=await page.textContent('.cs-ladder');assert(named.filter(p=>p.standing.is!=='survivor').every(p=>ladder.includes(p.name)));assert(speakers.every(n=>!ladder.includes(n)),'survivors are not ranked with the others');
+  await page.click('.tw-tabs a:has-text("How the system failed")');await page.waitForSelector('.cs-chain');const fails=ep.paths.find(p=>p.kind==='failed').steps.length;assert.equal(await page.locator('.cs-fail').count(),fails);
+  const dots=await page.locator('.cs-strip button').evaluateAll(b=>b.map(x=>x.getBoundingClientRect().left));assert(dots.every((x,i)=>!i||x-dots[i-1]>=34),'numbers on the time line do not cover each other');await page.locator('.cs-strip button').last().click();await page.waitForFunction(i=>document.activeElement.id==='case-'+i,fails-1);
+  await page.click('.tw-tabs a:has-text("Survivors first")');await page.waitForSelector('.cs-safe');assert.match(await page.textContent('.cs-help'),/800-656-4673/);assert.equal(await page.locator('.cs-voices img').count(),0);
+  await page.goto(base+'web.html#web=civil-war');await page.waitForSelector('[data-grow="start"]');await page.click('[data-grow="start"]');assert.equal(await visible(),0,'any web can be grown');assert.deepEqual(page.errors,[]);await page.close();
+  for(const width of [1000,390,320]){page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});for(const end of ['','&mention=1','&path=failed','&path=survivors']){await page.goto(base+'web.html#web=jeffrey-epstein'+end);await page.waitForSelector(end?'.cs-head':'.tw-strand>h3');await page.waitForTimeout(200);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${end||'web'} at ${width}px has no sideways scroll`);}
+    await page.goto(base+'web.html#web=jeffrey-epstein');await page.click('[data-strand="0"]');assert.equal(await page.locator('.tw-point:visible').count(),ep.strands[0].points.length,'a part opens on a phone');await page.close();}
   // The small web on an event page.
   page=await browser.newPage();await page.goto(base+'events/my-lai-massacre.html?view=text');await page.click('#ack');await page.waitForSelector('.oa-mini-node',{state:'attached'});
   assert.equal(await page.locator('.oa-mini-node').count(),near.near['my-lai-massacre'].p.length);assert.match(await page.locator('.oa-mini-guides a').first().getAttribute('href'),/web\.html#web=vietnam-war/);await page.close();
