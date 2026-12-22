@@ -37,6 +37,16 @@ try{
   await page.goBack();await page.waitForFunction(()=>document.querySelector('#web-panel h2').textContent.startsWith('COINTELPRO'));
   await page.click('#web-back');assert.match(await page.textContent('#web-panel h2'),/Start with a story/);
   // Records under review stay hidden until asked for.
+  // nothing in the archive map may be cut off: every tag sits inside the frame and the stories scroll to their end
+  const frame=page.viewportSize();
+  for(const [width,height] of [[1280,700],[1100,720],[1440,900],[1512,860],[900,700],[390,844]]){
+    await page.setViewportSize({width,height});await page.waitForTimeout(250);
+    const cut=await page.evaluate(()=>{const box=document.querySelector('.web-layout').getBoundingClientRect(),panel=document.querySelector('.web-panel'),p=panel.getBoundingClientRect(),out=[];
+      for(const b of document.querySelectorAll('.web-legend button')){const r=b.getBoundingClientRect();if(r.bottom>box.bottom+1||r.right>box.right+1||r.left<box.left-1)out.push(b.textContent)}
+      if(p.bottom>box.bottom+1)out.push('story panel');panel.scrollTop=1e6;const last=panel.querySelector('.web-starts li:last-child').getBoundingClientRect();if(last.bottom>box.bottom+1)out.push('last story');panel.scrollTop=0;return out});
+    assert.deepEqual(cut,[],`nothing cut off in the archive map at ${width}x${height}`);
+  }
+  await page.setViewportSize(frame);
   const count=async()=>Number((await page.textContent('#web-heading')).match(/(\d+) sourced/)[1]);
   const before=await count();await page.click('.web-review');assert(await count()>before,'review toggle adds links');assert.match(page.url(),/review=1/);
   await page.click('[data-kind="government"]');assert(await count()<before*2);await page.click('[data-kind="government"]');
