@@ -5,13 +5,13 @@
   var kit, esc, page, NS = 'http://www.w3.org/2000/svg';
   var ROLES = { payer: 'Who pays', middle: 'In between', result: 'The result' };
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)'), small = window.matchMedia('(max-width: 760px)');
-  var flow, web, at, timer, frame, playing, pouring, watcher; // the open trail and the step it is on
+  var flow, web, at, timer, frame, playing, pouring, watcher, onward; // the open trail and the step it is on
 
   function halt() { clearTimeout(timer); cancelAnimationFrame(frame); playing = pouring = false; var c = page && page.querySelector('.tr-coins'); if (c) c.textContent = ''; }
   function close() { if (!page) return; halt(); if (watcher) { watcher.disconnect(); watcher = null; } flow = null; page.hidden = true; page.innerHTML = ''; }
 
   /* ---------- trace a dollar ---------- */
-  function trail(w, id) {
+  function trail(w, id, telling) { // telling: the story plays on through the money and ends on who paid
     close(); web = w; flow = w.flows.filter(function (f) { return f.id === id; })[0] || w.flows[0]; at = 0; page.hidden = false;
     page.innerHTML = '<div class="tr-head"><h2>' + esc(flow.title) + '</h2>' + (w.flows.length > 1 ? '<nav class="tr-pick" aria-label="Choose a money trail">' + w.flows.map(function (f) { return '<a href="#web=' + w.id + '&amp;trail=' + f.id + '"' + (f === flow ? ' aria-current="true"' : '') + '>' + esc(f.title) + '</a>'; }).join('') + '</nav>' : '') + '</div>' +
       '<div class="tr-stage"><svg aria-hidden="true"><g class="tr-pipes"></g><g class="tr-coins"></g></svg><ol>' + flow.steps.map(function (s, i) {
@@ -19,7 +19,7 @@
       '<div class="tr-bar"><button type="button" class="btn" data-trail-move="-1">Back</button><button type="button" class="btn primary" id="tr-play">Play</button><button type="button" class="btn" data-trail-move="1">Next</button><span id="tr-count"></span></div>' +
       '<div class="tr-seat"><div class="tr-caption" id="tr-caption" aria-live="polite"></div></div>' +
       '<p class="tr-note">The trail shows where records or reporting say the money went. It does not show that everyone along it knew how it would end.</p>' + sides(w);
-    show(0); pipes(); threads();
+    show(0); pipes(); threads(); onward = !!telling; if (telling) { window.scrollTo(0, 0); play(); document.getElementById('tr-play').focus({ preventScroll: true }); }
     if (window.ResizeObserver) { watcher = new ResizeObserver(function () { pipes(); threads(); }); watcher.observe(page.querySelector('.tr-stage')); watcher.observe(page.querySelector('.lg')); }
   }
   function pipes() { // the pipe between each pair of points, drawn through the middle of their icons
@@ -63,7 +63,7 @@
       if (all) { layer.textContent = ''; done(); } else frame = requestAnimationFrame(step);
     })(performance.now());
   }
-  function next() { if (!playing) return; if (at === flow.steps.length - 1) { halt(); label(); return; } pour(at, function () { if (!playing) return; show(at + 1); rest(); }); }
+  function next() { if (!playing) return; if (at === flow.steps.length - 1) { halt(); label(); if (onward) toEnd(true); return; } pour(at, function () { if (!playing) return; show(at + 1); rest(); }); }
   function rest() { timer = setTimeout(next, 1500 + flow.steps[at].says.length * 42); } // long enough to read the caption
   function play() { if (playing) { halt(); label(); return; } if (at === flow.steps.length - 1) show(0); playing = true; label(); rest(); }
   function move(i) { var skip = pouring; halt(); if (i === at + 1 && !skip) { pouring = true; pour(at, function () { pouring = false; show(i); }); } else show(i); label(); }
@@ -82,10 +82,10 @@
       '<p class="tr-note">' + (l.note ? esc(l.note) + ' ' : '') + 'These lists are short on purpose, and none is complete. Someone on the left did not always cause the harm on the right.</p></section>';
   }
   function toEnd(smooth) { var end = document.getElementById('lg-end'); end.focus({ preventScroll: true }); end.scrollIntoView({ block: 'start', behavior: smooth && !calm.matches ? 'smooth' : 'instant' }); }
-  function ledger(w) { // on a web with money trails this is the lower half of the same page
+  function ledger(w, telling) { // on a web with money trails this is the lower half of the same page
     if (w.flows.length) { trail(w, w.flows[0].id); toEnd(); return; }
     close(); web = w; page.hidden = false; page.innerHTML = sides(w);
-    threads(); if (window.ResizeObserver) { watcher = new ResizeObserver(threads); watcher.observe(page.querySelector('.lg')); }
+    threads(); if (telling) toEnd(true); if (window.ResizeObserver) { watcher = new ResizeObserver(threads); watcher.observe(page.querySelector('.lg')); }
   }
   function threads() { // from the web in the middle to every row
     var box = page.querySelector('.lg'); if (!box) return; var svg = box.querySelector('svg'), o = box.getBoundingClientRect(), h = box.querySelector('.lg-hub').getBoundingClientRect(), d = ''; if (!o.width) return;
