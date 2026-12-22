@@ -147,7 +147,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -156,6 +156,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified: Checked against NPS and National Archives; 'signed protests' corrected to 'protested'; affected count set to the NPS figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, how the safeguards failed, statements against the record, and what changed."
       }
     ],
     "id": "trail-of-tears",
@@ -241,6 +245,56 @@
         "archived_url": "https://web.archive.org/web/20261211000847/https://www.archives.gov/milestone-documents/jacksons-message-to-congress-on-indian-removal",
         "checked": "2026-12-17",
         "link_status": "opened and read; Jackson quote matches transcript word for word 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Protest of the Treaty of New Echota (letter of September 28, 1836)",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/articles/000/protest-treaty-of-new-echota.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Worcester v. Georgia (1832)",
+        "publisher": "New Georgia Encyclopedia",
+        "url": "https://www.georgiaencyclopedia.org/articles/government-politics/worcester-v-georgia-1832/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "President Martin Van Buren’s message to Congress, December 3, 1838",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/mava/learn/historyculture/martin-van-buren-december-3-1838-second-annual-message-to-congress.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Apology to Native peoples long overdue (January 12, 2010)",
+        "publisher": "Indianz.com",
+        "url": "https://indianz.com/News/2010/017951.asp",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Delegate to Congress",
+        "publisher": "Cherokee Nation",
+        "url": "https://www.cherokee.gov/our-government/delegate-to-congress",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -248,7 +302,83 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Federal government under the Indian Removal Act; U.S. Army and state militias."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "accountability": {
+      "warnings": [
+        {
+          "when": "September 28, 1836",
+          "who": "John Ross, principal chief of the Cherokee Nation",
+          "text": "Wrote to Congress that the Treaty of New Echota “is not the act of our Nation.” [s3] More than 15,000 Cherokees protested it. [s1]",
+          "then": "The government kept to the treaty. Soldiers began rounding people up in May 1838. [s1]"
+        }
+      ],
+      "carried": {
+        "intro": "Removal was U.S. policy, set in law and carried out by soldiers.",
+        "steps": [
+          {
+            "when": "1830",
+            "name": "Congress passes the law",
+            "text": "President Jackson called removal a “benevolent policy.” [s2]"
+          },
+          {
+            "when": "December 1835",
+            "name": "A treaty without the nation",
+            "text": "Officials made a deal with a small group. None of them “were elected officials of the Cherokee Nation.” [s1]"
+          },
+          {
+            "when": "May 1838",
+            "name": "Families are locked up",
+            "text": "Federal troops and state militias forced Cherokees into stockades. The camps were crowded and dirty, and many people died. [s1]"
+          },
+          {
+            "when": "1838 to 1839",
+            "name": "The journey west",
+            "text": "One group lost three to five people a day to illness and drought. A missionary doctor estimated that more than 4,000 Cherokees died in all. [s1]"
+          }
+        ]
+      },
+      "failed": {
+        "title": "How the safeguards failed",
+        "intro": "The courts and the Senate could have stopped it.",
+        "steps": [
+          {
+            "when": "1832",
+            "name": "Georgia and President Jackson",
+            "had": "A Supreme Court ruling that the Cherokee Nation was sovereign and that Georgia’s laws had no force there. [s4]",
+            "did": "Georgia ignored the ruling and Jackson did not enforce it. He wrote that it “has fell still born.” [s4]"
+          },
+          {
+            "when": "May 23, 1836",
+            "name": "The U.S. Senate",
+            "had": "A treaty that no elected Cherokee official had signed. [s1]",
+            "did": "It approved the treaty by one vote. [s1]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "President Martin Van Buren",
+          "when": "December 3, 1838",
+          "said": "The Cherokees “have emigrated without any apparent reluctance.” [s5]",
+          "record": "More than 15,000 had protested the treaty, and soldiers had to round families up into stockades. [s1]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "December 19, 2009",
+            "text": "President Obama signed an apology to Native peoples “for the many instances of violence, maltreatment, and neglect.” It was placed inside a defense spending law. [s6]"
+          },
+          {
+            "when": "November 2022",
+            "text": "A House committee held a hearing on seating a Cherokee delegate. [s7]"
+          }
+        ],
+        "never": [
+          "The 1835 treaty says the Cherokee Nation “shall be entitled to a delegate in the House of Representatives.” The Cherokee Nation says the House has still not seated one. [s7]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
@@ -1881,7 +2011,7 @@
       "nazi-forced-labor",
       "ms-st-louis-refugees"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1902,6 +2032,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: U.S. role paragraph sourced: USHMM articles checked; Nuremberg and 1924 detail moved to additions."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, how others failed to stop it, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "holocaust",
@@ -2096,6 +2230,76 @@
         "archived_url": "https://web.archive.org/web/20261127162547/https://encyclopedia.ushmm.org/content/en/article/liberation-of-nazi-camps",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "The Riegner Telegram",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/the-riegner-telegram",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s15",
+        "tier": 2,
+        "title": "The United States and the Holocaust, 1942–45",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/the-united-states-and-the-holocaust-1942-45",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s16",
+        "tier": 2,
+        "title": "Theresienstadt: Red Cross Visit",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/theresienstadt-red-cross-visit",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s17",
+        "tier": 2,
+        "title": "International Military Tribunal: The Defendants",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/international-military-tribunal-the-defendants",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s18",
+        "tier": 2,
+        "title": "War Crimes Trials",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/war-crimes-trials",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s19",
+        "tier": 2,
+        "title": "Eichmann Trial",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/eichmann-trial",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s20",
+        "tier": 2,
+        "title": "UN Convention on the Prevention and Punishment of Genocide",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/timeline-event/un-convention-on-the-prevention-and-punishment-of-genocide",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -2154,7 +2358,116 @@
           "s2"
         ]
       }
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "August 8, 1942",
+          "who": "Gerhart Riegner, World Jewish Congress, Switzerland",
+          "text": "Warned U.S. and British diplomats of a plan to kill 3.5 to 4 million Jews “at one blow.” [s14]",
+          "then": "The U.S. minister in Switzerland called it a “war rumor inspired by fear.” The State Department chose not to pass the message to Rabbi Stephen Wise, the American it was meant for. He got it from London on August 29. The department confirmed the news to him on November 24. [s14]"
+        }
+      ],
+      "carried": {
+        "intro": "This was not a system that broke down. The German state planned the killing and used its own offices, police and railways to do it.",
+        "steps": [
+          {
+            "when": "From 1941",
+            "name": "Mass shootings",
+            "text": "Mobile units shot Jews in the occupied Soviet Union. About 2 million people were killed in mass shootings. [s1]"
+          },
+          {
+            "when": "January 20, 1942",
+            "name": "Officials agree to work together",
+            "text": "At the Wannsee Conference, Reinhard Heydrich laid out plans to extend the killing to 11 million Jews in Europe. [s8]"
+          },
+          {
+            "when": "1941 to 1945",
+            "name": "Killing centers",
+            "text": "About 2.7 million Jews were killed at centers built for murder, about 1 million of them at the Auschwitz complex. [s1]"
+          }
+        ]
+      },
+      "failed": {
+        "title": "How others failed to stop it",
+        "intro": "Nazi Germany and its helpers did the killing. The records also show chances to rescue people that the U.S. government did not take.",
+        "steps": [
+          {
+            "when": "1933 to 1945",
+            "name": "The U.S. immigration system",
+            "had": "Reliable news of the persecution of Jews. [s12]",
+            "did": "It gave out far fewer visas than the law allowed. Thousands more people could have been let in if the quotas had been filled. [s12]"
+          },
+          {
+            "when": "April 1943",
+            "name": "The Bermuda Conference",
+            "had": "Public reports of mass murder, confirmed months earlier. [s14]",
+            "did": "The United States and Britain met to discuss refugees, but strict instructions limited what their delegates could offer. [s15]"
+          },
+          {
+            "when": "1943",
+            "name": "The U.S. State Department",
+            "had": "Reports on the murder of Jews coming in from Switzerland. [s15]",
+            "did": "An official, Breckinridge Long, told the office there to stop sending them. Treasury staff wrote a report on “the Acquiescence of this Government in the Murder of the Jews.” [s15]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "SS officials, to Red Cross visitors at Theresienstadt",
+          "when": "June 23, 1944",
+          "said": "No Jewish prisoners were being deported from the ghetto. [s16]",
+          "record": "About 70,000 had already been deported, most of them to their deaths. About 7,500 were sent to Auschwitz in May 1944 so that the ghetto would look less crowded. [s16]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Hermann Göring",
+          "role": "One of the highest Nazi leaders",
+          "outcome": "convicted",
+          "text": "Found guilty on all four counts at Nuremberg and sentenced to death. He killed himself the night before he was to be hanged. [s17]"
+        },
+        {
+          "name": "Other leaders tried at Nuremberg",
+          "role": "",
+          "outcome": "mixed",
+          "text": "On October 1, 1946, the court convicted 19 defendants, Göring among them, and acquitted three. Twelve were sentenced to death, three to life and four to between 10 and 20 years. [s18]"
+        },
+        {
+          "name": "Doctors, judges, officers and businessmen",
+          "role": "Tried in 12 later U.S. trials",
+          "outcome": "mixed",
+          "text": "Of 177 people tried, 142 were convicted. [s18]"
+        },
+        {
+          "name": "Adolf Eichmann",
+          "role": "SS officer who organized deportations",
+          "outcome": "convicted",
+          "text": "Israeli agents caught him in Argentina in May 1960. A court in Israel convicted him in December 1961. He was hanged on June 1, 1962. [s19]"
+        },
+        {
+          "name": "Most of the perpetrators",
+          "role": "",
+          "outcome": "none",
+          "text": "The U.S. Holocaust Memorial Museum says most “have never been tried or punished.” [s18]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "January 22, 1944",
+            "text": "After the Treasury report, President Roosevelt set up the War Refugee Board. It helped save tens of thousands of people. [s15]"
+          },
+          {
+            "when": "December 9, 1948",
+            "text": "The United Nations adopted the Genocide Convention unanimously. It took effect on January 12, 1951. [s20]"
+          }
+        ],
+        "never": [
+          "Many perpetrators went back to their old jobs after the war. [s18]"
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -2261,7 +2574,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -2278,6 +2591,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: U.S. role paragraph sourced: Yale Cambodian Genocide Program checked; UN-seat vote and 1994 Act moved to additions."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, how other countries failed to stop it, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "cambodia-khmer-rouge",
@@ -2385,6 +2702,86 @@
         "archived_url": "https://web.archive.org/web/20251215165211/https://www.npr.org/sections/thetwo-way/2013/05/31/187559587/top-khmer-rouge-leaders-apologize-for-regimes-atrocities",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "After 16 years and 3 convictions, an international tribunal closes down in Cambodia (September 22, 2022)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2022/09/22/1124432798/cambodia-khmer-rouge-tribunal",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "United States Policy on the Khmer Rouge Regime, 1975–1979",
+        "publisher": "Yale Genocide Studies Program",
+        "url": "https://macmillan.yale.edu/gsp/united-states-policy-khmer-rouge-regime-1975-1979",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The priest who tried to warn people about the Khmer Rouge",
+        "publisher": "Eureka Street",
+        "url": "https://www.eurekastreet.com.au/article/the-priest-who-tried-to-warn-people-about-the-khmer-rouge",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Cambodia: Renewed War",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://www.ushmm.org/genocide-prevention/countries/cambodia/renewed-war",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Cambodia: Tribunal",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://www.ushmm.org/genocide-prevention/countries/cambodia/tribunal",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Enigma Pol Pot Says, “My Conscience Is Clear” (October 23, 1997)",
+        "publisher": "The Spokesman-Review",
+        "url": "https://www.spokesman.com/stories/1997/oct/23/enigma-pol-pot-says-my-conscience-is-clear",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Sole surviving Khmer Rouge leader denies role in genocide (August 19, 2021)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2021/8/19/sole-surviving-khmer-rouge-leader-denies-role-in-genocide",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "UN-backed tribunal ends with conviction upheld for last living Khmer Rouge leader (September 22, 2022)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2022/09/1127521",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -2397,10 +2794,129 @@
     },
     "additions": [
       "Add the 2009 ECCC demographic report (Tabeau) for a sourced range, the 2022 appeal judgment, and a source for the targeting of Buddhist monks (cut).",
-      "Second 'is it genocide' position (1948 Convention excludes political groups) cites Yale; add a legal source that states it.",
-      "Add sources for the US vote to keep the Khmer Rouge-led government in Cambodia's UN seat after 1979, and for the Cambodian Genocide Justice Act (1994)."
+      "Second 'is it genocide' position (1948 Convention excludes political groups) cites Yale; add a legal source that states it."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "accountability": {
+      "warnings": [
+        {
+          "when": "By February 1976",
+          "who": "François Ponchaud, a French priest who had lived in Cambodia",
+          "text": "Wrote in the newspaper Le Monde about abuses under the Khmer Rouge. [s6]",
+          "then": "People who reported the atrocities were brushed off as spreading pro-American propaganda. The regime stayed in power until January 1979. [s6]"
+        }
+      ],
+      "carried": {
+        "intro": "The court found that the leaders shared a plan to remake the country at any cost, and that the plan “was itself criminal in character.” [s1]",
+        "steps": [
+          {
+            "when": "From April 1975",
+            "name": "The cities are emptied",
+            "text": "One of the regime’s five policies was “the repeated movement of the population from towns and cities to rural areas.” [s1]"
+          },
+          {
+            "when": "1975 to 1979",
+            "name": "People are forced to work",
+            "text": "Farm cooperatives and work sites were used to control people and make them labor. [s1]"
+          },
+          {
+            "when": "1975 to 1979",
+            "name": "“Enemies” are killed",
+            "text": "The policy was to “identify, arrest, isolate and ‘smash’” people seen as enemies. At least 11,742 prisoners of the S-21 prison were executed. [s1]"
+          },
+          {
+            "when": "1975 to 1979",
+            "name": "Groups are singled out",
+            "text": "The Cham and the Vietnamese were targeted for who they were. The regime also forced couples to marry. [s1]"
+          }
+        ]
+      },
+      "failed": {
+        "title": "How other countries failed to stop it",
+        "intro": "The Khmer Rouge did the killing. The records also show how the United States dealt with them, during their rule and after it.",
+        "steps": [
+          {
+            "when": "November 26, 1975",
+            "name": "Secretary of State Henry Kissinger",
+            "had": "A clear view of who the Khmer Rouge were. He called them “murderous thugs.” [s5]",
+            "did": "He asked Thailand’s foreign minister to tell them that the United States would be friends with them: “we won’t let that stand in our way.” [s5]"
+          },
+          {
+            "when": "After January 1979",
+            "name": "The United States and other UN members",
+            "had": "The Khmer Rouge had been driven from power, and a new government asked for Cambodia’s UN seat. [s7]",
+            "did": "They voted to let the Khmer Rouge keep the seat. U.S. officials said that a change would excuse Vietnam’s invasion. [s7]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Pol Pot, leader of the Khmer Rouge",
+          "when": "October 1997",
+          "said": "“My conscience is clear.” He also said, “To say that millions died is too much.” [s9]",
+          "record": "About 1.7 million people died, about 21 percent of the population. [s2]"
+        },
+        {
+          "who": "Khieu Samphan, former head of state",
+          "when": "August 19, 2021",
+          "said": "On the charge that he meant to commit the crimes: “I have never committed them.” [s10]",
+          "record": "The court found that he knew of the attack on civilians and that his acts were part of it. [s1] His conviction was upheld in 2022. [s11]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Pol Pot",
+          "role": "Leader of the Khmer Rouge",
+          "outcome": "toolate",
+          "text": "Died in 1998 at age 72. [s4] The UN and Cambodia did not sign the deal for the court until 2003. [s8]"
+        },
+        {
+          "name": "Nuon Chea",
+          "role": "Second in command",
+          "outcome": "convicted",
+          "text": "Convicted twice and given life in prison. He died in 2019. [s4]"
+        },
+        {
+          "name": "Khieu Samphan",
+          "role": "Head of state",
+          "outcome": "convicted",
+          "text": "Convicted twice and given life in prison. His last appeal failed on September 22, 2022. [s4][s11]"
+        },
+        {
+          "name": "Kaing Guek Eav, known as Duch",
+          "role": "Head of the S-21 prison",
+          "outcome": "convicted",
+          "text": "Convicted in 2010. He died in 2020 while serving a life sentence. [s4]"
+        },
+        {
+          "name": "Ieng Sary and Ieng Thirith",
+          "role": "Government ministers",
+          "outcome": "toolate",
+          "text": "He died in 2013 before his trial ended. She was found unfit for trial in 2011 because of dementia and died in 2015. [s4]"
+        },
+        {
+          "name": "Four mid-level suspects",
+          "role": "",
+          "outcome": "dropped",
+          "text": "Their cases ended without a trial. The court’s Cambodian and foreign members split over them, after Prime Minister Hun Sen said there would be no more prosecutions. [s4]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "1994",
+            "text": "President Clinton signed the Cambodian Genocide Justice Act, which aimed to bring the main leaders to trial. [s8]"
+          },
+          {
+            "when": "2003",
+            "text": "The UN and Cambodia agreed to set up a special court. [s8]"
+          }
+        ],
+        "never": [
+          "After 16 years and about $337 million, the court had convicted three people. [s4]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
@@ -5088,7 +5604,7 @@
       "world-war-i",
       "holocaust"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -5109,6 +5625,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: rebuilt text checked against USHMM, FRUS, H.Res. 296, the 1919 verdict and presidential statements. Fixed: desert destination wording, killing description, 'enemy' not named as Russia, 1915–1923 attributed to the House."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "armenian-genocide",
@@ -5326,6 +5846,66 @@
         "archived_url": "https://web.archive.org/web/20260108074953/https://www.presidency.ucsb.edu/documents/statement-armenian-remembrance-day-0",
         "checked": "2026-12-18",
         "link_status": "second read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s14",
+        "tier": 1,
+        "title": "Ambassador Sharp to the Secretary of State, telegram of May 28, 1915, with the Allied declaration",
+        "publisher": "Office of the Historian, U.S. Department of State",
+        "url": "https://history.state.gov/historicaldocuments/frus1915Supp/d1398",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s15",
+        "tier": 1,
+        "title": "The Secretary of State to Ambassador Morgenthau, telegram of July 16, 1915",
+        "publisher": "Office of the Historian, U.S. Department of State",
+        "url": "https://history.state.gov/historicaldocuments/frus1915Supp/d1402",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s16",
+        "tier": 2,
+        "title": "The Forgotten Genocide",
+        "publisher": "Dole Institute of Politics, University of Kansas",
+        "url": "https://dolecollections.ku.edu/s/exhibit-armenia/page/forgotten-genocide",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s17",
+        "tier": 2,
+        "title": "Talaat Pasha",
+        "publisher": "EBSCO Research Starters",
+        "url": "https://ebsco.com/research-starters/history/talaat-pasha",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s18",
+        "tier": 2,
+        "title": "Enver Pasha",
+        "publisher": "NZHistory, New Zealand government",
+        "url": "https://nzhistory.govt.nz/media/photo/enver-pasha",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s19",
+        "tier": 2,
+        "title": "Ahmed Jemal Pasha",
+        "publisher": "Armenian National Institute",
+        "url": "https://armenian-genocide.org/jemal.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -5397,7 +5977,99 @@
       "Public-domain image still to add (loc.gov unreachable from the build environment).",
       "Confirm the July 10, 1915 date line on the FRUS page for Morgenthau's telegram 841."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "accountability": {
+      "warnings": [
+        {
+          "when": "May 24, 1915",
+          "who": "Britain, France and Russia",
+          "text": "Condemned “new crimes of Turkey against humanity and civilization” and said they would hold Ottoman officials “personally responsible.” [s14]",
+          "then": "The government kept expanding the deportations, even in places far from the fighting. [s10]"
+        },
+        {
+          "when": "July 10, 1915",
+          "who": "Henry Morgenthau, U.S. ambassador",
+          "text": "Passed on a consul’s report of “a systematic plan to crush the Armenian race.” [s5]",
+          "then": "Washington approved of his pleas to Ottoman ministers. It said it could “offer no additional suggestions.” [s15]"
+        }
+      ],
+      "carried": {
+        "intro": "The government ran the deportations through its own officials. In 1919 an Ottoman court found that leaders of the ruling party had organized massacres. [s12]",
+        "steps": [
+          {
+            "when": "April 24, 1915",
+            "name": "Leaders are taken first",
+            "text": "Police arrested about 240 Armenian community leaders in Constantinople and sent them east. [s10]"
+          },
+          {
+            "when": "From May 1915",
+            "name": "Whole communities are deported",
+            "text": "Local officials and agents of the ruling party’s Special Organization enforced the orders. [s10]"
+          },
+          {
+            "when": "1915 to 1916",
+            "name": "Killing and death marches",
+            "text": "Most Armenian men of fighting age were murdered, along with thousands of women and children. Many more died of hunger, exposure or disease on the way to desert camps. [s10]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "The Ottoman government",
+          "when": "1915",
+          "said": "Said Armenians had to be moved because rebels were in touch with the enemy. [s10]",
+          "record": "Armenians were deported “regardless of distance from combat zones.” [s10]"
+        },
+        {
+          "who": "Turkey’s Foreign Ministry",
+          "when": "April 24, 2021",
+          "said": "Said the word genocide is not “supported by any evidence.” [s4]",
+          "record": "An Ottoman military court found in 1919 that party leaders organized and carried out massacres. [s12] In 1997 the main association of genocide scholars called it a case of genocide. [s11]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Talaat Pasha",
+          "role": "Interior minister",
+          "outcome": "absentia",
+          "text": "Fled to Germany in November 1918 and was sentenced to death while away. [s12][s17] An Armenian, Soghomon Tehlirian, shot him dead in Berlin on March 15, 1921. A German jury found Tehlirian not guilty. In 1943 Talaat’s ashes were returned to Turkey and placed in a mausoleum. [s17]"
+        },
+        {
+          "name": "Enver Pasha",
+          "role": "War minister",
+          "outcome": "absentia",
+          "text": "Fled to Germany and was sentenced to death while away. [s12] He was killed fighting the Red Army in Central Asia on August 4, 1922. [s18]"
+        },
+        {
+          "name": "Djemal Pasha",
+          "role": "Navy minister",
+          "outcome": "absentia",
+          "text": "Fled and was sentenced to death while away. [s12] Two Armenians killed him in Tbilisi in 1922. [s19]"
+        },
+        {
+          "name": "Dr. Nazim",
+          "role": "Ruling party leader",
+          "outcome": "absentia",
+          "text": "Sentenced to death while away. [s12]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "August 6, 1919",
+            "text": "Congress chartered Near East Relief, which helped survivors. [s9]"
+          },
+          {
+            "when": "2019 and 2021",
+            "text": "The U.S. House, the Senate and then the president formally recognized the genocide. [s6][s7][s2]"
+          }
+        ],
+        "never": [
+          "A 1920 treaty promised trials. The treaty that replaced it in 1923 came with an amnesty for crimes committed between 1915 and 1923. [s16]",
+          "Turkey still rejects the word genocide. [s4]"
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -13260,12 +13932,52 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The Truth About Tonkin (February 2008)",
+        "publisher": "Naval History Magazine, U.S. Naval Institute",
+        "url": "https://www.usni.org/magazines/naval-history-magazine/2008/february/truth-about-tonkin",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "President Johnson’s report to the American people, August 4, 1964",
+        "publisher": "The American Presidency Project",
+        "url": "https://www.presidency.ucsb.edu/node/238730",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "McNamara asks for truth about Gulf of Tonkin (November 9, 1995)",
+        "publisher": "The Seattle Times",
+        "url": "https://archive.seattletimes.com/archive/19951109/2151509/mcnamara-asks-for-truth-about-gulf-of-tonkin----giap-there-was-no-attack",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "The Gulf of Tonkin and the limits of presidential power",
+        "publisher": "National Constitution Center",
+        "url": "https://constitutioncenter.org/blog/the-gulf-of-tonkin-and-the-limits-of-presidential-power",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
       "vietnam-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -13274,6 +13986,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified: NSA history and National Archives checked; vote tallies reduced to what the source states; critics' position matched to the cited source; casualty figures pointed to the Vietnam War entry."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, and what changed."
       }
     ],
     "theory": {
@@ -13355,7 +14071,79 @@
         "how": "declassified",
         "quote": "NSA declassifies its own history concluding no attack occurred on August 4"
       }
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "August 4, 1964",
+          "who": "Capt. John Herrick, on the USS Maddox",
+          "text": "Cabled that his review “makes many reported contacts and torpedoes fired appear doubtful.” [s4]",
+          "then": "He later cabled that he was certain the first ambush that night was real. [s4] Johnson went on television that night and announced a military response. [s5]"
+        },
+        {
+          "when": "August 4, 1964",
+          "who": "James Stockdale, a Navy pilot over the scene",
+          "text": "Saw no enemy boats. He later wrote that “our destroyers were just shooting at phantom targets.” [s4]",
+          "then": "U.S. planes struck North Vietnam. Congress passed the war resolution on August 7. [s3]"
+        }
+      ],
+      "failed": {
+        "intro": "The government’s own historian later showed how doubtful reports turned into a case for war.",
+        "steps": [
+          {
+            "when": "August 1964",
+            "name": "The National Security Agency",
+            "had": "Intercepts that, taken together, “would have told the story that no attack occurred.” [s4]",
+            "did": "It gave officials only the reports that backed up an attack. Nearly 90 percent of the relevant intercepts were left out. [s1]"
+          },
+          {
+            "when": "August 4, 1964",
+            "name": "Defense Secretary Robert McNamara",
+            "had": "The Navy commander’s doubts about the second attack. [s3]",
+            "did": "He did not tell President Johnson about them. [s3] Johnson told the public that the attack had happened. [s5]"
+          },
+          {
+            "when": "August 7, 1964",
+            "name": "Congress",
+            "had": "Only days to study the claims.",
+            "did": "It passed the resolution. Only two senators, Wayne Morse and Ernest Gruening, voted no. [s3]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "President Lyndon Johnson",
+          "when": "August 4, 1964",
+          "said": "Said that hostile boats had attacked “two U.S. destroyers with torpedoes” that day. [s5]",
+          "record": "No attack took place on August 4. [s1] Johnson later said in private that the sailors “were just shooting at flying fish.” [s4]"
+        },
+        {
+          "who": "Defense Secretary Robert McNamara, to the Senate",
+          "when": "August 6, 1964",
+          "said": "The Navy “was not aware of, any South Vietnamese actions.” [s4]",
+          "record": "U.S.-backed commandos had raided the coast days before. [s1] In private, McNamara had told Johnson there was “no question” that the raids had a bearing on the attack. [s4]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "January 1971",
+            "text": "Congress repealed the resolution. [s7]"
+          },
+          {
+            "when": "1973",
+            "text": "Congress passed the War Powers Resolution over President Nixon’s veto. A president must report to Congress within 48 hours of sending forces into combat. [s7]"
+          },
+          {
+            "when": "November 1995",
+            "text": "McNamara went to Hanoi and asked what had happened. Gen. Vo Nguyen Giap told him that on August 4 there was “absolutely nothing.” [s6]"
+          }
+        ],
+        "never": [
+          "The NSA resisted releasing its files on the incident. They came out in 2005, 41 years after the vote. [s2]"
+        ]
+      }
+    }
   },
   {
     "id": "operation-sea-spray",
@@ -26594,7 +27382,7 @@
       "japan-war-crimes-asia",
       "world-war-ii"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -26611,6 +27399,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: U.S. role paragraph sourced: IMTFE judgment chapters checked."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "nanjing-massacre",
@@ -26737,6 +27529,36 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Justice and Judgment After the Nanjing Atrocities",
+        "publisher": "Facing History & Ourselves",
+        "url": "https://www.facinghistory.org/resource-library/justice-judgment-after-nanjing-atrocities",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Japanese war criminals hanged in Tokyo (December 23, 1948)",
+        "publisher": "History.com",
+        "url": "https://www.history.com/this-day-in-history/japanese-war-criminals-hanged-in-tokyo",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 3,
+        "title": "1947: Hisao Tani, for the Rape of Nanking",
+        "publisher": "ExecutedToday.com",
+        "url": "https://www.executedtoday.com/2017/04/26/1947-hisao-tani-for-the-rape-of-nanking/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -26753,7 +27575,96 @@
       "Add the 1947 Nanjing War Crimes Tribunal verdict (300,000 figure) and a source for low estimates by Japanese historians (e.g. Hata Ikuhiko).",
       "Add a Tier 2 overview (e.g. Fogel, ed., The Nanjing Massacre in History and Historiography, 2000)."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "accountability": {
+      "warnings": [
+        {
+          "when": "December 1937 to January 1938",
+          "who": "Lewis Smythe, secretary of the Safety Zone committee",
+          "text": "Filed two protests a day with the Japanese for the first six weeks. [s1]",
+          "then": "Japanese embassy staff told missionaries that complaints to the army had no effect. [s1]"
+        },
+        {
+          "when": "During the killings",
+          "who": "Japanese diplomats",
+          "text": "Sent reports of the atrocities to Foreign Minister Hirota Koki in Tokyo. [s1]",
+          "then": "He passed them to the War Ministry, and they were discussed at high-level meetings. Reports of atrocities kept coming for at least another month. [s1][s4]"
+        }
+      ],
+      "failed": {
+        "title": "How those in charge let it go on",
+        "intro": "Japanese soldiers did the killing. The Tokyo tribunal found that leaders who had the duty to stop them knew and did not act.",
+        "steps": [
+          {
+            "when": "December 1937 onward",
+            "name": "Gen. Matsui Iwane, commander",
+            "had": "Reports of the atrocities. The tribunal was “satisfied that Matsui knew what was happening.” [s4]",
+            "did": "He gave orders for good conduct. The tribunal found that they “were of no effect,” and that he must have known it. [s4]"
+          },
+          {
+            "when": "December 1937 onward",
+            "name": "Hirota Koki, foreign minister",
+            "had": "Reports from his own diplomats. [s1]",
+            "did": "He relied on promises “which he knew were not being implemented.” The tribunal called this “criminal negligence.” [s4]"
+          },
+          {
+            "when": "Early 1938",
+            "name": "The Japanese government",
+            "had": "Bad reports and public pressure from abroad. [s1]",
+            "did": "It recalled Matsui and about 80 of his officers, “but took no action to punish any of them.” [s1]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Japan’s War Ministry",
+          "when": "Winter of 1937 to 1938",
+          "said": "Gave assurances that the atrocities would be stopped. [s4]",
+          "record": "Reports of atrocities “continued to come in for at least a month.” [s4]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Gen. Matsui Iwane",
+          "role": "Commander",
+          "outcome": "convicted",
+          "text": "Japan gave him a medal for his service in the China war. [s1] After the war, the Tokyo tribunal found him guilty of failing to stop the atrocities. [s4] He was hanged on December 23, 1948. [s7]"
+        },
+        {
+          "name": "Hirota Koki",
+          "role": "Foreign minister",
+          "outcome": "convicted",
+          "text": "Found guilty of failing to act on Nanjing, and of planning and waging aggressive war. [s4] He was executed. [s6]"
+        },
+        {
+          "name": "Lt. Gen. Tani Hisao",
+          "role": "Division commander",
+          "outcome": "convicted",
+          "text": "Convicted in a Chinese war crimes trial and shot outside the city’s gates on April 26, 1947. [s8]"
+        },
+        {
+          "name": "About 80 officers",
+          "role": "Recalled with Matsui",
+          "outcome": "unpunished",
+          "text": "Japan’s government did not punish any of them at the time. [s1]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "November 1948",
+            "text": "The Tokyo tribunal put the killings on the record in its judgment. It held leaders guilty for not stopping crimes they knew about. [s1][s4]"
+          },
+          {
+            "when": "Today",
+            "text": "Japan’s Foreign Ministry says that “the killing of noncombatants, looting and other acts occurred.” [s2]"
+          }
+        ],
+        "never": [
+          "Japan’s government gives no number of its own for the dead. It says there are “numerous theories.” [s2]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
