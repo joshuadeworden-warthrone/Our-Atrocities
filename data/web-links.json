@@ -1685,7 +1685,7 @@
    "relation": "ran",
    "to": "cia-detention-interrogation",
    "record": "cia-detention-interrogation",
-   "quote": "the CIA held people in secret prisons abroad"
+   "quote": "the CIA held people in secret prisons overseas"
   },
   {
    "from": "church-committee-and-fisa",
@@ -1720,10 +1720,10 @@
   },
   {
    "from": "salvador-truth-commission",
-   "relation": "found fully proven",
+   "relation": "found a deliberate strategy behind",
    "to": "el-mozote-massacre",
    "record": "el-mozote-massacre",
-   "quote": "found the massacre fully proven",
+   "quote": "found a deliberate strategy to eliminate or terrorize the peasant population",
    "stage": "Finding of an inquiry, not a conviction"
   },
   {
@@ -1846,31 +1846,31 @@
   },
   {
    "from": "cia",
-   "relation": "carried out, with MI6,",
+   "relation": "carried out",
    "to": "operation-ajax-iran-1953",
    "record": "operation-ajax-iran-1953",
-   "quote": "the CIA and MI6 paid for street protests"
+   "quote": "the CIA planned and carried out a covert operation, TPAJAX"
   },
   {
    "from": "mi6",
-   "relation": "carried out, with the CIA,",
+   "relation": "helped finance",
    "to": "operation-ajax-iran-1953",
    "record": "operation-ajax-iran-1953",
-   "quote": "the CIA and MI6 paid for street protests"
+   "quote": "British intelligence provided part of the financing"
   },
   {
    "from": "operation-ajax-iran-1953",
    "relation": "removed from power",
    "to": "mohammad-mosaddeq",
    "record": "operation-ajax-iran-1953",
-   "quote": "Mosaddeq was arrested"
+   "quote": "overthrew Mosaddeq"
   },
   {
    "from": "cia",
    "relation": "organized",
    "to": "operation-pbsuccess-guatemala-1954",
    "record": "operation-pbsuccess-guatemala-1954",
-   "quote": "The CIA organized, armed and trained"
+   "quote": "a CIA-organized armed force"
   },
   {
    "from": "operation-pbsuccess-guatemala-1954",
@@ -1881,10 +1881,10 @@
   },
   {
    "from": "united-fruit",
-   "relation": "owned land taken in the reform that preceded",
+   "relation": "had ties to the U.S. decision makers behind",
    "to": "operation-pbsuccess-guatemala-1954",
    "record": "operation-pbsuccess-guatemala-1954",
-   "quote": "carried out a land reform"
+   "quote": "had a family, business or professional tie to the United Fruit Company"
   },
   {
    "from": "emmett-till-cold-case-act",

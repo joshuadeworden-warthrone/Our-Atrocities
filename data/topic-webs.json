@@ -8784,11 +8784,11 @@
        "name": "September 11 attacks",
        "kind": "event",
        "when": "2001",
-       "says": "2,977 people were killed.",
+       "says": "More than 2,600 people died at the World Trade Center, 125 at the Pentagon and 256 on the planes.",
        "evidence": [
         {
          "record": "september-11-attacks",
-         "quote": "2,977 people were killed"
+         "quote": "More than 2,600 people died at the World Trade Center"
         }
        ],
        "open": "september-11-attacks"
@@ -8851,7 +8851,7 @@
        "evidence": [
         {
          "record": "cia-detention-interrogation",
-         "quote": "At least 119 detainees held by the CIA"
+         "quote": "At least 119 people held in the CIA's secret overseas detention program"
         },
         {
          "record": "cia-detention-interrogation",
@@ -10337,15 +10337,15 @@
        "name": "Anglo-Iranian Oil Company",
        "kind": "corporation",
        "when": "1951 to 1953",
-       "says": "Iran nationalized it. Britain and the United States, citing oil and fear of Soviet influence, planned to remove its leader.",
+       "says": "Iran nationalized it, which led to a dispute with Britain. The CIA then planned the coup that removed Iran’s prime minister.",
        "evidence": [
         {
          "record": "operation-ajax-iran-1953",
-         "quote": "nationalized the British-owned Anglo-Iranian Oil Company"
+         "quote": "Iran nationalized the assets of the Anglo-Iranian Oil Company"
         },
         {
          "record": "operation-ajax-iran-1953",
-         "quote": "citing oil and fear of Soviet influence"
+         "quote": "the CIA planned and carried out a covert operation, TPAJAX"
         }
        ],
        "open": "operation-ajax-iran-1953",
@@ -10367,15 +10367,15 @@
        "name": "United Fruit Company",
        "kind": "corporation",
        "when": "1954",
-       "says": "Lost unused land to Guatemala’s reform. A CIA-backed coup removed the president, and the reform was reversed.",
+       "says": "U.S. decision makers had ties to it. A CIA-organized force removed Guatemala’s president.",
        "evidence": [
         {
          "record": "operation-pbsuccess-guatemala-1954",
-         "quote": "including the U.S.-based United Fruit Company"
+         "quote": "had a family, business or professional tie to the United Fruit Company"
         },
         {
          "record": "operation-pbsuccess-guatemala-1954",
-         "quote": "The land reform was reversed"
+         "quote": "a CIA-organized armed force"
         }
        ],
        "open": "operation-pbsuccess-guatemala-1954"
@@ -13792,15 +13792,15 @@
        "name": "Mohammad Mosaddeq",
        "kind": "person",
        "when": "1951 to 1953",
-       "says": "Iran’s prime minister when parliament took over the British-owned oil company. He was arrested after the coup.",
+       "says": "Iran’s prime minister when the country nationalized the British-owned oil company. The coup overthrew him.",
        "evidence": [
         {
          "record": "operation-ajax-iran-1953",
-         "quote": "Iran's parliament nationalized the British-owned Anglo-Iranian Oil Company under Prime Minister Mohammad Mosaddeq"
+         "quote": "Iran nationalized the assets of the Anglo-Iranian Oil Company"
         },
         {
          "record": "operation-ajax-iran-1953",
-         "quote": "Mosaddeq was arrested"
+         "quote": "overthrew Mosaddeq"
         }
        ],
        "open": "operation-ajax-iran-1953"
@@ -13810,11 +13810,11 @@
        "name": "Operation Ajax",
        "kind": "event",
        "when": "1953",
-       "says": "The CIA and British intelligence paid for street protests, bribed officials and backed army officers.",
+       "says": "The CIA used propaganda against him and paid his military opponents. British intelligence shared the cost.",
        "evidence": [
         {
          "record": "operation-ajax-iran-1953",
-         "quote": "the CIA and MI6 paid for street protests, bribed officials and press"
+         "quote": "gave Gen. Fazlollah Zahedi and his military colleagues at least $50,000 before the coup"
         }
        ],
        "open": "operation-ajax-iran-1953",
@@ -13836,15 +13836,11 @@
        "name": "The Shah’s rule",
        "kind": "outcome",
        "when": "1953 to 1979",
-       "says": "The Shah returned with greater power. His security service imprisoned and tortured opponents.",
+       "says": "Police and army units loyal to the Shah carried out the coup’s last day.",
        "evidence": [
         {
          "record": "operation-ajax-iran-1953",
-         "quote": "the Shah returned with greater power, ruling until the 1979 revolution"
-        },
-        {
-         "record": "operation-ajax-iran-1953",
-         "quote": "imprisoned and tortured opponents for 25 years"
+         "quote": "pro-Shah police, military units and crowds paid by the coup organizers overthrew Mosaddeq"
         }
        ]
       }
@@ -13858,11 +13854,11 @@
        "name": "United Fruit Company",
        "kind": "corporation",
        "when": "before 1954",
-       "says": "The U.S. company was one of the large owners whose unused land was taken by the reform.",
+       "says": "Every major U.S. decision maker in the case had ties to the company.",
        "evidence": [
         {
          "record": "operation-pbsuccess-guatemala-1954",
-         "quote": "including the U.S.-based United Fruit Company"
+         "quote": "had a family, business or professional tie to the United Fruit Company"
         }
        ]
       },
@@ -13871,11 +13867,11 @@
        "name": "Jacobo Árbenz",
        "kind": "person",
        "when": "1954",
-       "says": "The elected president carried out a land reform. He resigned after the CIA’s operation.",
+       "says": "The elected president carried out an agrarian reform. He resigned after the CIA’s operation.",
        "evidence": [
         {
          "record": "operation-pbsuccess-guatemala-1954",
-         "quote": "carried out a land reform"
+         "quote": "carried out an agrarian reform"
         },
         {
          "record": "operation-pbsuccess-guatemala-1954",
@@ -13889,11 +13885,11 @@
        "name": "Operation PBSuccess",
        "kind": "event",
        "when": "1954",
-       "says": "The CIA armed a small rebel force, ran a radio station and bombed targets. It had a $2.7 million budget for psychological and political work.",
+       "says": "A CIA-organized armed force ousted Árbenz. The CIA had a $2.7 million budget for psychological and political work.",
        "evidence": [
         {
          "record": "operation-pbsuccess-guatemala-1954",
-         "quote": "The CIA organized, armed and trained a small rebel force"
+         "quote": "a CIA-organized armed force"
         },
         {
          "source": "gua",
@@ -13910,7 +13906,7 @@
         "evidence": [
          {
           "record": "operation-pbsuccess-guatemala-1954",
-          "quote": "The CIA released its internal history of the operation (by Nicholas Cullather) and related files in 1997"
+          "quote": "The CIA released records on the operation on May 23, 1997"
          }
         ]
        },
@@ -13921,12 +13917,8 @@
        "name": "Genocide against the Maya",
        "kind": "event",
        "when": "1981 to 1983",
-       "says": "The coup began decades of military rule and a civil war. In that war, state forces committed genocide.",
+       "says": "Decades later, in Guatemala’s civil war, state forces committed genocide.",
        "evidence": [
-        {
-         "record": "operation-pbsuccess-guatemala-1954",
-         "quote": "The coup began decades of military rule and the civil war"
-        },
         {
          "record": "guatemala-maya-genocide",
          "quote": "agents of the State committed acts of genocide against Maya groups"
@@ -14136,7 +14128,7 @@
        "evidence": [
         {
          "record": "operation-condor",
-         "quote": "kidnapped, tortured and killed each other's exiled opponents"
+         "quote": "find and kill opponents in their own countries and in Europe"
         }
        ],
        "open": "operation-condor"
@@ -14195,11 +14187,11 @@
        "name": "The CIA admits Iran",
        "kind": "outcome",
        "when": "2013",
-       "says": "Released files held the agency’s first formal statement that it helped carry out the 1953 coup.",
+       "says": "Released files held the agency’s first formal acknowledgement of its role in the 1953 coup.",
        "evidence": [
         {
          "record": "operation-ajax-iran-1953",
-         "quote": "the agency's first formal acknowledgement that it helped plan and carry out the coup"
+         "quote": "the agency's first formal acknowledgement of its role in the coup"
         }
        ],
        "proof": "record"
@@ -14253,11 +14245,11 @@
     {
      "from": "fruit",
      "to": "arbenz",
-     "says": "Árbenz’s land reform took unused land from owners including United Fruit.",
+     "says": "U.S. decision makers had ties to United Fruit when Árbenz’s reform took effect.",
      "evidence": [
       {
        "record": "operation-pbsuccess-guatemala-1954",
-       "quote": "took unused land from large owners, including the U.S.-based United Fruit Company"
+       "quote": "had a family, business or professional tie to the United Fruit Company"
       }
      ]
     },
@@ -14341,11 +14333,11 @@
     {
      "from": "ajax",
      "to": "shah",
-     "says": "The coup returned him to power.",
+     "says": "Units loyal to the Shah carried out the coup.",
      "evidence": [
       {
        "record": "operation-ajax-iran-1953",
-       "quote": "the Shah returned with greater power, ruling until the 1979 revolution"
+       "quote": "pro-Shah police, military units and crowds paid by the coup organizers overthrew Mosaddeq"
       }
      ]
     },
@@ -14356,22 +14348,11 @@
      "evidence": [
       {
        "record": "operation-pbsuccess-guatemala-1954",
-       "quote": "The CIA organized, armed and trained a small rebel force"
+       "quote": "a CIA-organized armed force"
       },
       {
        "record": "operation-pbsuccess-guatemala-1954",
        "quote": "Árbenz resigned on June 27, 1954"
-      }
-     ]
-    },
-    {
-     "from": "pbsuccess",
-     "to": "genocide",
-     "says": "Military rule and civil war followed the coup. State forces later committed genocide.",
-     "evidence": [
-      {
-       "record": "operation-pbsuccess-guatemala-1954",
-       "quote": "The coup began decades of military rule and the civil war"
       }
      ]
     },
@@ -14451,18 +14432,8 @@
     "gained": [
      {
       "name": "The Shah of Iran",
-      "says": "He came back with more power and ruled until 1979.",
+      "says": "Units loyal to him overthrew his prime minister.",
       "point": "shah"
-     },
-     {
-      "name": "United Fruit Company",
-      "says": "The land reform that took its unused land was reversed.",
-      "evidence": [
-       {
-        "record": "operation-pbsuccess-guatemala-1954",
-        "quote": "The land reform was reversed."
-       }
-      ]
      },
      {
       "name": "Generals Pinochet and Mobutu",
@@ -14493,12 +14464,6 @@
       ]
      },
      {
-      "figure": "25 years",
-      "name": "Of torture in Iran",
-      "says": "The Shah’s security service jailed and tortured his opponents.",
-      "point": "shah"
-     },
-     {
       "figure": "Six countries",
       "name": "Hunted their exiles",
       "says": "Their military governments killed each other’s opponents under Operation Condor.",
@@ -14506,7 +14471,7 @@
       "evidence": [
        {
         "record": "operation-condor",
-        "quote": "the military governments of Argentina, Chile, Uruguay, Paraguay, Bolivia and Brazil"
+        "quote": "Chile, Argentina, Uruguay, Paraguay, Brazil and Bolivia"
        }
       ]
      }

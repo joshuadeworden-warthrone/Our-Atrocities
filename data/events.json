@@ -3920,9 +3920,9 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3935,6 +3935,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rechecked against HRW's Genocide in Iraq introduction; U.S. role now cited to the 1988 Statement of Administration Policy; each sentence cited."
       }
     ],
     "id": "anfal-campaign",
@@ -3976,9 +3980,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "In eight stages between February 23 and September 6, 1988, Iraqi forces under Ali Hassan al-Majid attacked Kurdish rural areas declared 'prohibited areas.' The army used chemical weapons and destroyed some 2,000 villages between 1987 and 1989. Men and teenage boys were routinely killed en masse, and many thousands of women and children also died.",
-      "who_was_affected": "Rural Kurdish civilians in northern Iraq. Assyrian and Chaldean Christians in the zones were treated even more severely, Human Rights Watch found, and Turkmen were not spared. HRW's most conservative estimate is 50,000 dead.",
-      "what_the_records_show": "Human Rights Watch's 1993 report 'Genocide in Iraq', based on several tons of captured Iraqi government documents, concluded the regime committed genocide. Audio recordings of al-Majid's meetings, recovered in 1991, document his own words. On June 24, 2007, an Iraqi court sentenced al-Majid to death for crimes including genocide.",
+      "what_happened": "In eight stages between February 23 and September 6, 1988, Iraqi forces under Ali Hassan al-Majid attacked Kurdish rural areas declared 'prohibited areas' [s1]. The campaign included the widespread use of chemical weapons, including mustard gas and the nerve agent GB, and the wholesale destruction of some 2,000 villages [s1]. Males from about fourteen to fifty were routinely killed en masse, and many thousands of women and children perished [s1].",
+      "who_was_affected": "Rural Kurdish civilians in northern Iraq [s1]. Assyrian and Chaldean Christians in the zones were dealt with even more severely, Human Rights Watch found, and Turkmen who fought with the Kurdish peshmerga were not spared [s1]. HRW's most conservative estimate is 50,000 dead [s1].",
+      "what_the_records_show": "Human Rights Watch's 1993 report 'Genocide in Iraq', based on several tons of captured Iraqi government documents, concluded that the regime committed genocide [s1]. Audiotapes of al-Majid's meetings with his aides record his own words [s1] [s2]. On June 24, 2007, an Iraqi court sentenced al-Majid to death for crimes including genocide [s3] [s4].",
       "what_those_responsible_said": [
         {
           "date": "1988-05-26",
@@ -4049,19 +4053,31 @@
         "archived_url": "https://web.archive.org/web/20261011191637/https://www.rferl.org/amp/1077300.html",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Statement of Administration Policy: H.R. 5337, to provide for the imposition of sanctions on Iraq (September 26, 1988)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://presidency.ucsb.edu/documents/statement-administration-policy-hr-5337-provide-for-the-imposition-sanctions-irag",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The United States supported Iraq during the Iran-Iraq war. After the 1988 chemical attacks on Kurds, the Senate passed a Prevention of Genocide Act to sanction Iraq, but it did not become law."
+      "text": "In September 1988 the Reagan administration said it was 'determined to prevent Iraq from using chemical weapons again against the Kurds', but opposed a House bill (H.R. 5337) to impose sanctions on Iraq [s5].",
+      "source_ids": [
+        "s5"
+      ]
     },
     "additions": [
-      "Add the Iraqi High Tribunal judgment text and a Kurdistan Regional Government source for the 182,000 figure (cut)."
+      "Add the Iraqi High Tribunal judgment text and a Kurdistan Regional Government source for the 182,000 figure (cut).",
+      "Source U.S. support for Iraq during the Iran-Iraq war and the Senate's 1988 Prevention of Genocide Act (S. 2763)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "published",
@@ -5111,7 +5127,7 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
     "last_checked": "2026-12-22",
     "changelog": [
@@ -5126,6 +5142,10 @@
       {
         "date": "2026-12-22",
         "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: U.S. role now cited to the President's August 7, 2014 statement (Tier 1); rechecked against the UN report summary; each sentence cited."
       }
     ],
     "id": "yazidi-genocide",
@@ -5171,9 +5191,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On August 3, 2014, ISIS attacked the Sinjar region of northern Iraq. Fighters killed Yazidi men and boys over 12 who refused to convert, held women and girls in sexual slavery, and placed children with ISIS fighters, cutting them off from their community's beliefs. Tens of thousands of Yazidis were trapped on Mount Sinjar without water, food or shelter.",
-      "who_was_affected": "Yazidis, a religious minority ISIS called pagans and polytheists. A household survey estimated 3,100 killed and 6,800 kidnapped in the attack, which unfolded over just a few days.",
-      "what_the_records_show": "The UN Commission of Inquiry on Syria concluded on June 16, 2016 that ISIS was committing genocide against the Yazidis. ISIS openly described the enslavement in its own online magazine in October 2014. On November 30, 2021, the Higher Regional Court in Frankfurt, Germany, issued the first court judgment for genocide against the Yazidis, convicting a former ISIS member who bought a Yazidi woman and her five-year-old daughter as slaves and let the girl die.",
+      "what_happened": "On August 3, 2014, ISIS attacked the Sinjar region of northern Iraq [s1]. Fighters separated Yazidi men and boys older than 12 and killed those who refused to convert, held women and girls in sexual slavery, and transferred children from their families to ISIS fighters [s1]. Thousands, perhaps tens of thousands, of Yazidis were trapped on Mount Sinjar without food or water [s5].",
+      "who_was_affected": "Yazidis, a religious minority ISIS called a 'pagan minority' [s1]. A household survey estimated 3,100 killed and 6,800 kidnapped in the attack, which unfolded over just a few days [s2].",
+      "what_the_records_show": "The UN Commission of Inquiry on Syria concluded on June 16, 2016, that ISIS was committing genocide against the Yazidis [s1]. ISIS openly described the enslavement in its own online magazine in October 2014 [s4]. On November 30, 2021, the Higher Regional Court in Frankfurt, Germany, issued the first court judgment for genocide against the Yazidis, convicting a former ISIS member who bought a Yazidi woman and her five-year-old daughter as slaves and let the girl die [s3].",
       "what_those_responsible_said": [
         {
           "date": "2014-10",
@@ -5234,19 +5254,31 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Statement by the President on Iraq (August 7, 2014)",
+        "publisher": "The White House (Obama administration archive)",
+        "url": "https://obamawhitehouse.archives.gov/blog/2014/08/07/president-obama-makes-statement-iraq",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "US air strikes began in August 2014 partly to protect Yazidis trapped on Mount Sinjar. In March 2016 Secretary of State John Kerry said ISIS was responsible for genocide against Yazidis, Christians and Shia Muslims."
+      "text": "On August 7, 2014, President Obama authorized targeted airstrikes to help break the siege of Mount Sinjar and 'prevent a potential act of genocide', and U.S. aircraft dropped food and water to the people trapped there [s5].",
+      "source_ids": [
+        "s5"
+      ]
     },
     "additions": [
       "Add the full UN COI report 'They came to destroy' (A/HRC/32/CRP.2) and UNITAD's 2021 findings as Tier 1 sources.",
       "Source that most of the world's Yazidis lived in Sinjar (cut).",
-      "Other death estimates (for example the Kurdistan Region's) run higher; add with source."
+      "Other death estimates (for example the Kurdistan Region's) run higher; add with source.",
+      "Add Secretary Kerry's March 17, 2016 genocide statement with a source (state.gov archive blocked here)."
     ],
     "verified_on": "2026-12-22"
   },
@@ -9708,11 +9740,11 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "american-civil-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -9721,6 +9753,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (National Archives Prologue) and s2 (NPS). Softened 'registered as not hostile' to what Prologue says; 'mutilated' to 'committed atrocities on the dead'; 'officers' to 'men'. Needs a Tier 1 record to publish."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added Public Law 106-465 (Tier 1) for the date, force, leaders and death toll; each sentence cited; refusals and the no-punishment line moved to additions until sourced."
       }
     ],
     "id": "sand-creek-massacre",
@@ -9765,21 +9801,11 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "At dawn about 700 soldiers with four mountain howitzers, led by Col. John Chivington, attacked a camp of Cheyenne and Arapaho people led by Black Kettle on Big Sandy Creek. The people in the camp believed they were at peace with the government and under its protection. Soldiers killed people as they fled, committed atrocities on the dead, and displayed scalps and body parts in Denver. Some of Chivington's own men refused to take part.",
-      "who_was_affected": "Southern Cheyenne and Arapaho people in a village of about 500. Most of those killed were women, children and elderly people.",
-      "what_the_records_show": "The massacre was condemned by three separate federal investigations in 1865 and 1867. The National Park Service summarizes their finding that Chivington and his men fabricated a reason for the attack. By then they had left the military, and Chivington faced no judicial punishment. The site is now a National Historic Site.",
+      "what_happened": "On November 29, 1864, approximately 700 volunteer soldiers commanded by Col. John M. Chivington attacked a peaceful village of Cheyenne and Arapaho people led by Chief Black Kettle along Sand Creek in southeastern Colorado Territory [s3]. The soldiers had four twelve-pounder mountain howitzers [s1]. The people in the camp believed they were not only at peace with the U.S. government but also under its protection [s1]. Soldiers committed atrocities on the dead, and on their return to Denver scalps and body parts taken from the victims were displayed [s1].",
+      "who_was_affected": "About 500 Southern Cheyenne and Arapaho people camped at the site [s1]. More than 150 were killed, most of them women, children or elderly people [s3].",
+      "what_the_records_show": "The massacre was condemned by three separate federal investigations [s1]. In 2000 Congress passed Public Law 106-465 to establish the Sand Creek Massacre National Historic Site [s1] [s3].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "How many were killed?",
-          "positions": [
-            {
-              "view": "Federal and Park Service summaries give at least 150 dead; Cheyenne and Arapaho accounts and some historians give higher figures.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -9801,17 +9827,29 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Sand Creek Massacre National Historic Site Establishment Act of 2000, Public Law 106-465",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-106publ465/html/PLAW-106publ465.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "No Tier 1 source yet: add the 1865 Joint Committee on the Conduct of the War report (govinfo Serial Set) and quote its finding directly.",
-      "Optional: a sourced higher casualty estimate; Chivington's testimony, the 1865 Treaty of the Little Arkansas reparations clause and Colorado's 2014 apology, each with a source."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Colorado 1st and 3rd Cavalry (volunteers) and troops from Fort Lyon, under Col. John Chivington."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Quote the 1865 Joint Committee on the Conduct of the War report (Senate Report No. 142) directly; govinfo's Serial Set PDF failed here.",
+      "Source the officers who refused to take part (Silas Soule, Joseph Cramer) and that Chivington faced no punishment.",
+      "Add sourced higher death toll estimates from Cheyenne and Arapaho accounts and historians."
+    ]
   },
   {
     "status": "published",
@@ -11256,11 +11294,11 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "philippine-american-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -11269,6 +11307,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked the Apology Resolution (s1, s2): all quotes confirmed. Fixed: USS Boston not in the source (now 'U.S. naval forces'); Committee of Safety wording; 1898 annexation by the Newlands Joint Resolution after the treaty failed; lands are 'crown, government and public'. Added the 2009 Supreme Court syllabus (s3)."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rechecked every claim against the enacted text of Public Law 103-150 (107 Stat. 1510); each sentence cited; the sovereignty position now quotes the resolution itself."
       }
     ],
     "id": "overthrow-of-hawaii",
@@ -11303,9 +11345,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On January 16, 1893, U.S. Minister John L. Stevens had U.S. naval forces land in Honolulu in support of a Committee of Safety that represented American and European sugar planters, descendants of missionaries and financiers. On January 17 the committee declared a provisional government. Queen Liliʻuokalani yielded her authority to the United States under protest, to avoid bloodshed. An annexation treaty failed to win two-thirds of the Senate, and in 1898 the United States annexed Hawaii by the Newlands Joint Resolution, without the consent of the Native Hawaiian people.",
-      "who_was_affected": "Native Hawaiians (Kānaka Maoli), who lost their government; about 1.8 million acres of crown, government and public lands passed to the United States.",
-      "what_the_records_show": "In 1993 Congress passed the Apology Resolution (Public Law 103-150). It states that the U.S. minister 'conspired with a small group of non-Hawaiian residents' and 'caused armed naval forces of the United States to invade the sovereign Hawaiian nation', and that the 1898 annexation took place 'without the consent of or compensation to the Native Hawaiian people of Hawaii or their sovereign government'. It quotes the Queen: 'I yield to the superior force of the United States of America'.",
+      "what_happened": "On January 16, 1893, U.S. Minister John L. Stevens had U.S. naval forces land in Honolulu in support of a Committee of Safety that represented American and European sugar planters, descendants of missionaries and financiers [s2]. On January 17 the committee declared a provisional government [s2]. Queen Liliʻuokalani yielded her authority to the United States under protest, to avoid bloodshed [s2]. An annexation treaty failed to win two-thirds of the Senate, and in 1898 the United States annexed Hawaii by the Newlands Joint Resolution, without the consent of the Native Hawaiian people [s2].",
+      "who_was_affected": "Native Hawaiians (Kānaka Maoli), who lost their government; 1,800,000 acres of crown, government and public lands of the Kingdom of Hawaii passed to the United States [s2].",
+      "what_the_records_show": "In 1993 Congress passed the Apology Resolution (Public Law 103-150) [s2]. It states that the U.S. minister 'conspired with a small group of non-Hawaiian residents' and 'caused armed naval forces of the United States to invade the sovereign Hawaiian nation', and that the 1898 annexation took place 'without the consent of or compensation to the Native Hawaiian people of Hawaii or their sovereign government' [s2]. It quotes the Queen: 'I yield to the superior force of the United States of America' [s2].",
       "what_those_responsible_said": [
         {
           "date": "1993-11-23",
@@ -11323,8 +11365,8 @@
               "source_id": "s3"
             },
             {
-              "view": "Native Hawaiian sovereignty groups argue the overthrow and annexation were illegal and remain unresolved.",
-              "source_id": "s1"
+              "view": "The Apology Resolution itself states that the Native Hawaiian people 'never directly relinquished their claims to their inherent sovereignty as a people or over their national lands to the United States'; sovereignty groups argue the overthrow and annexation remain unresolved.",
+              "source_id": "s2"
             }
           ]
         }
@@ -11362,14 +11404,15 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Second disputed position (Native Hawaiian sovereignty groups' view) still cites the resolution; add a Native Hawaiian scholarly source (for example Noenoe Silva) before publishing."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Minister John L. Stevens; U.S. Navy and Marines from USS Boston; Congress (Newlands Resolution)."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add a Native Hawaiian scholarly source on the sovereignty view (for example Noenoe Silva, Aloha Betrayed, 2004)."
+    ]
   },
   {
     "status": "review",
@@ -13445,7 +13488,7 @@
   {
     "id": "guatemala-syphilis-experiments",
     "title": "Guatemala syphilis experiments",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Guatemala City, Guatemala",
       "country": "Guatemala",
@@ -13482,15 +13525,15 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "U.S. Public Health Service researchers deliberately infected Guatemalan prisoners, soldiers, psychiatric patients and sex workers with syphilis, gonorrhea and chancroid to test whether penicillin could prevent infection. Methods included paying infected sex workers to have sex with prisoners and directly inoculating people. Many were never told what was being done to them. The records sat unpublished in the papers of lead researcher John Cutler until historian Susan Reverby found them in 2010.",
-      "who_was_affected": "About 1,300 people were deliberately exposed to sexually transmitted diseases, out of about 5,500 people involved in the research. At least 83 of the subjects died during the period, though the commission could not determine how many deaths the experiments caused.",
-      "what_the_records_show": "President Obama ordered a review, and the Presidential Commission for the Study of Bioethical Issues reported in 2011 that the experiments involved 'gross violations of ethics.'",
+      "what_happened": "From 1946 to 1948, U.S. Public Health Service researchers in Guatemala intentionally exposed prisoners, soldiers and psychiatric patients to sexually transmitted diseases, using infected sex workers to transmit disease as well as other methods [s1]. They also studied treatments and preventives for the infections [s1]. There is no record that the subjects of the serology experiments consented [s1]. Lead researcher John Cutler donated the records to the University of Pittsburgh in 1990; historian Susan Reverby found them there and presented her findings in May 2010 [s1].",
+      "who_was_affected": "The studies intentionally exposed 1,308 research subjects to sexually transmitted diseases, and diagnostic testing covered 5,128 subjects [s1]. At least 83 subjects died during the period, though the commission could not determine how many deaths the experiments caused [s2].",
+      "what_the_records_show": "On November 24, 2010, President Obama charged the Presidential Commission for the Study of Bioethical Issues with a fact-finding investigation [s1]. Its September 2011 report concluded that the experiments involved 'gross violations of ethics' by today's standards and by the researchers' own understanding at the time [s1].",
       "what_those_responsible_said": [
         {
           "date": "2010-10-01",
-          "speaker": "Secretary of State Hillary Clinton",
+          "speaker": "Secretary of State Hillary Clinton and Health and Human Services Secretary Kathleen Sebelius",
           "quote": "clearly unethical",
-          "source_id": "s2"
+          "source_id": "s1"
         }
       ],
       "what_is_disputed": [
@@ -13530,7 +13573,7 @@
     "related": [
       "tuskegee-syphilis-study"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -13539,6 +13582,10 @@
       {
         "date": "2026-12-17",
         "change": "Commission landing page and Al Jazeera report checked; figures and quotes matched to what the sources say; unsourced 'unconscionable' quote replaced with 'gross violations of ethics'."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: checked against the commission's full report (Tier 1): 1,308 exposed, 5,128 tested; corrected the discovery timeline (records found at Pittsburgh, findings presented May 2010) and removed the claim that penicillin was the preventive tested; each sentence cited."
       }
     ],
     "declassified": [
@@ -13553,26 +13600,26 @@
         "source_id": "s1"
       }
     ],
-    "review_notes": [
-      "Read the full commission report PDF to confirm the 1,308 figure and add its exact language; add Reverby's 2011 article as Tier 2.",
-      "The 2011 lawsuit dismissal (sovereign immunity) needs a source."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Public Health Service, funded through the National Institutes of Health; carried out with Guatemalan health, military and prison officials."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "inquiry",
         "quote": "Presidential commission publishes 'Ethically Impossible'"
       }
+    ],
+    "additions": [
+      "Source the 2011 lawsuit dismissal (sovereign immunity) and add Reverby's 2011 article as Tier 2."
     ]
   },
   {
     "id": "us-human-radiation-experiments",
     "title": "U.S. human radiation experiments",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Oak Ridge, Tennessee (one of many sites, including Rochester, Chicago, San Francisco and Fernald, Massachusetts)",
       "country": "United States",
@@ -13607,15 +13654,15 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "During the Cold War, U.S. agencies sponsored thousands of experiments in which people were exposed to radiation, often without informed consent. Eighteen hospital patients were injected with plutonium between 1945 and 1947 to see how it moved through the body. Boys at the Fernald School in Massachusetts were fed radioactive tracers in their breakfast cereal. Prisoners in Oregon and Washington had their testicles irradiated. Agencies also carried out intentional releases of radiation into the environment.",
-      "who_was_affected": "The 1995 presidential advisory committee identified about 4,000 federally sponsored human radiation experiments. Many were low-risk tracer studies; the committee singled out dozens where subjects were harmed or not told the truth, including patients, prisoners, children with disabilities and pregnant women.",
-      "what_the_records_show": "In 1993, after reporting by Eileen Welsome named plutonium-injection patients, Energy Secretary Hazel O'Leary opened the records. President Clinton created the Advisory Committee on Human Radiation Experiments, whose 1995 final report concluded the government had wronged people who were used without consent. The government later paid settlements in some cases, including $4.8 million to Fernald School subjects in 1998.",
+      "what_happened": "Between 1944 and 1974 the federal government sponsored nearly 4,000 human radiation experiments [s3]. Government-funded doctors injected plutonium into 18 patients without their knowledge [s4]. The government also carried out several hundred intentional releases of radiation into the environment for research [s3].",
+      "who_was_affected": "Patients, children and other subjects [s3] [s4]. The advisory committee found that most of the tracer studies involved adults and were unlikely to have caused physical harm, but in some nontherapeutic studies involving children, radioisotope exposures were associated with increased risk [s3].",
+      "what_the_records_show": "President Clinton created the Advisory Committee on Human Radiation Experiments; the government declassified thousands of documents for it [s4]. Its 1995 final report found government officials and investigators blameworthy for not having policies and practices in place to protect subjects, and recommended a personal, individualized apology [s3]. The government later settled compensation claims with the 16 families of plutonium-injection subjects who came forward [s5].",
       "what_those_responsible_said": [
         {
           "date": "1995-10-03",
           "speaker": "President Bill Clinton, accepting the advisory committee's report",
           "quote": "the United States of America offers a sincere apology to those of our citizens who were subjected to these experiments",
-          "source_id": "s1"
+          "source_id": "s4"
         }
       ],
       "what_is_disputed": [
@@ -13623,8 +13670,8 @@
           "question": "How harmful were the experiments?",
           "positions": [
             {
-              "view": "The committee found most experiments posed little risk, while a minority caused real harm or used deceit; it did not count total injuries.",
-              "source_id": "s1"
+              "view": "The government's 1997 response said the majority of the experiments advanced biomedical science and were unlikely to have caused harm, but some were conducted unethically.",
+              "source_id": "s5"
             }
           ]
         }
@@ -13650,12 +13697,42 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; confirms thousands of experiments and the October 1995 report; no figures or apology wording 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Final Report of the Advisory Committee on Human Radiation Experiments: Summary (1995)",
+        "publisher": "U.S. Department of Energy, Office of Human Radiation Experiments",
+        "url": "https://ehss.energy.gov/OHRE/roadmap/achre/summary.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Remarks on accepting the report of the Advisory Committee on Human Radiation Experiments (October 3, 1995)",
+        "publisher": "Public Papers of the Presidents, U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/PPP-1995-book2/html/PPP-1995-book2-doc-pg1530.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Building Public Trust: Actions to Respond to the Report of the Advisory Committee on Human Radiation Experiments, Executive Summary (1997)",
+        "publisher": "The White House, via Federation of American Scientists",
+        "url": "https://sgp.fas.org/library/humexp/exesum.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
       "mkultra"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -13664,6 +13741,10 @@
       {
         "date": "2026-12-17",
         "change": "Both sources opened: the OSTI link is a catalogue page and the AIP article gives no specifics, so every number in the entry still needs a source."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rebuilt from the ACHRE summary, Clinton's October 3, 1995 remarks and the 1997 White House response (all Tier 1); Fernald, prisoners and settlement amount moved to additions until sourced."
       }
     ],
     "declassified": [
@@ -13678,14 +13759,12 @@
         "source_id": "s1"
       }
     ],
-    "review_notes": [
-      "None of the specific claims (4,000 experiments, 18 plutonium injections, Fernald, prisoners, Clinton apology wording, $4.8 million settlement) could be confirmed from the two linked pages. Link the report chapters themselves (ehss.energy.gov or the GWU copy) and the Clinton remarks (govinfo Public Papers, October 3, 1995)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Manhattan Project, Atomic Energy Commission, Department of Defense and other agencies."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "declassified",
@@ -13695,6 +13774,9 @@
         "how": "inquiry",
         "quote": "Advisory committee final report"
       }
+    ],
+    "additions": [
+      "Source the Fernald School cereal studies, the Oregon and Washington prisoner experiments, Eileen Welsome's reporting and the 1998 Fernald settlement (ACHRE report chapters)."
     ]
   },
   {
@@ -14795,7 +14877,7 @@
   {
     "id": "nsa-mass-surveillance-2013",
     "title": "NSA bulk phone-records collection (Section 215), revealed by Snowden",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "NSA headquarters, Fort Meade, Maryland",
       "country": "United States",
@@ -14828,32 +14910,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In June 2013 NSA contractor Edward Snowden gave journalists documents showing that, under secret court orders citing Section 215 of the Patriot Act, the NSA had for years collected the phone records (numbers dialed, times and call lengths, but not content) of nearly all Americans. The first story, published by the Guardian on June 5, 2013, concerned an order covering Verizon customers' call records. Three months earlier, Director of National Intelligence James Clapper had told the Senate the NSA did not 'wittingly' collect data on millions of Americans. A companion program, PRISM, is covered in its own entry.",
-      "who_was_affected": "The call records of most Americans, collected whether or not they were suspected of anything.",
-      "what_the_records_show": "The government confirmed both programs. In January 2014 the Privacy and Civil Liberties Oversight Board found Section 215 did not provide an adequate legal basis for the phone-records program and that it had not identified a single instance in which the program made a concrete difference to a counterterrorism investigation. The USA FREEDOM Act of 2015 largely ended bulk phone-records collection, and in September 2020 a federal appeals court (United States v. Moalin) ruled the program had violated FISA.",
+      "what_happened": "Under secret court orders citing Section 215 of the Patriot Act, the NSA collected in bulk the call detail records of certain telephone companies: the numbers on each call, its date, time and duration, but not its content [s1]. On June 5, 2013, the Guardian published the first of a series of articles based on documents from NSA contractor Edward Snowden, about an order covering Verizon customers' records [s1]. Three months earlier, asked whether the NSA collects 'any type of data at all on millions, or hundreds of millions, of Americans', Director of National Intelligence James Clapper had told the Senate 'No, sir' and 'Not wittingly' [s3]. A companion program, PRISM, is covered in its own entry.",
+      "who_was_affected": "Americans whose call records were collected in bulk, whether or not they were suspected of anything [s1].",
+      "what_the_records_show": "In its January 23, 2014 report, the Privacy and Civil Liberties Oversight Board concluded that Section 215 does not provide an adequate legal basis for the program, said it had not identified a single instance involving a threat to the United States in which the program made a concrete difference to a counterterrorism investigation, and recommended that the government end it [s1]. In September 2020 a federal appeals court (United States v. Moalin) ruled that the program had violated FISA [s2].",
       "what_those_responsible_said": [
         {
           "date": "2013-03-12",
           "speaker": "Director of National Intelligence James Clapper, Senate testimony, asked if the NSA collects data on millions of Americans",
-          "quote": "No, sir. ... Not wittingly.",
-          "source_id": "s1"
+          "quote": "No, sir. ... Not wittingly. There are cases where they could inadvertently, perhaps, collect, but not wittingly.",
+          "source_id": "s3"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Was Snowden's leak justified?",
-          "positions": [
-            {
-              "view": "Supporters say it revealed illegal programs that courts and Congress later curbed.",
-              "source_id": "s2"
-            },
-            {
-              "view": "The U.S. government charged him under the Espionage Act, saying the leaks harmed national security.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -14875,6 +14943,16 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; Moalin (2 September 2020) held the program violated FISA 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Current and Projected National Security Threats to the United States, Senate Select Committee on Intelligence hearing, March 12, 2013 (S. Hrg. 113-89)",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/CHRG-113shrg82721/html/CHRG-113shrg82721.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
@@ -14882,7 +14960,7 @@
       "operation-chaos-shamrock-minaret",
       "cointelpro"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14891,6 +14969,10 @@
       {
         "date": "2026-12-17",
         "change": "PCLOB report and Lawfare checked; findings reworded to match them. Clapper quote and the Snowden charges still need sources."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: Clapper's testimony now cited to the March 12, 2013 hearing record (Tier 1); PCLOB findings rechecked; unsourced charges and the 2015 law moved to additions; each sentence cited."
       }
     ],
     "declassified": [
@@ -14905,10 +14987,7 @@
         "source_id": "s1"
       }
     ],
-    "review_notes": [
-      "Clapper quote: add the March 12, 2013 hearing transcript as its own source.",
-      "Espionage Act charges against Snowden need a source (currently pointed at the PCLOB report)."
-    ],
+    "review_notes": [],
     "timeline": [
       {
         "date": "2001-10",
@@ -14954,7 +15033,7 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: National Security Agency, under orders of the Foreign Intelligence Surveillance Court."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "leaked",
@@ -14964,6 +15043,9 @@
         "how": "court",
         "quote": "Appeals court rules in United States v. Moalin that the program was unlawful"
       }
+    ],
+    "additions": [
+      "Source the USA FREEDOM Act of 2015 ending bulk collection, and the Espionage Act charges against Snowden, then restore the question of whether the leak was justified."
     ]
   },
   {
@@ -18232,7 +18314,7 @@
   {
     "id": "operation-ajax-iran-1953",
     "title": "Operation Ajax: the CIA-backed coup in Iran",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Tehran, Iran",
       "country": "Iran",
@@ -18269,9 +18351,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 1951 Iran's parliament nationalized the British-owned Anglo-Iranian Oil Company under Prime Minister Mohammad Mosaddeq. Britain and the United States, citing oil and fear of Soviet influence, planned his removal. In August 1953 the CIA and MI6 paid for street protests, bribed officials and press, and backed army officers loyal to the Shah. After a first attempt failed on August 15, a second on August 19 succeeded. Mosaddeq was arrested and the Shah returned with greater power, ruling until the 1979 revolution.",
-      "who_was_affected": "Mosaddeq was tried and kept under house arrest until his death in 1967. Street fighting on August 19 killed people in Tehran; estimates vary and need sourcing. The Shah's government that followed, with its SAVAK security service, imprisoned and tortured opponents for 25 years.",
-      "what_the_records_show": "U.S. officials denied involvement for decades. CIA documents posted by the National Security Archive in 2013 include the agency's first formal acknowledgement that it helped plan and carry out the coup. In 2017 the State Department published a long-delayed Foreign Relations of the United States volume with the operational records.",
+      "what_happened": "In March 1951 Iran nationalized the assets of the Anglo-Iranian Oil Company, which led to a dispute with Britain [s3]. In 1953 the CIA planned and carried out a covert operation, TPAJAX, to overthrow Prime Minister Mohammad Mosaddeq; British intelligence provided part of the financing and its network in Iran [s3] [s4]. The CIA used propaganda to turn public opinion against Mosaddeq, gave Gen. Fazlollah Zahedi and his military colleagues at least $50,000 before the coup, and its agents harassed religious leaders to turn them against him [s4]. A first joint U.S.-British attempt collapsed; on August 19, 1953, pro-Shah police, military units and crowds paid by the coup organizers overthrew Mosaddeq [s1] [s3].",
+      "who_was_affected": "Mosaddeq, who was overthrown and later imprisoned, and his government and supporters [s1].",
+      "what_the_records_show": "For decades U.S. intelligence agencies refused to confirm the CIA's role [s1]. CIA documents posted by the National Security Archive in 2013 include the agency's first formal acknowledgement of its role in the coup [s1]. In 2017 the State Department published a long-delayed retrospective Foreign Relations of the United States volume covering the planning and implementation of TPAJAX [s2] [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -18282,8 +18364,8 @@
               "source_id": "s1"
             },
             {
-              "view": "Some historians stress the role of Iranian clerics, officers and politicians who opposed Mosaddeq for their own reasons.",
-              "source_id": "s2"
+              "view": "Historian Mark Gasiorowski notes that Iranian clerical leaders and organizations were to play a major role in the coup, and that some actions were probably carried out by Iranians in the CIA's BEDAMN network.",
+              "source_id": "s4"
             }
           ]
         }
@@ -18309,13 +18391,33 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; 2017 FRUS retrospective volume confirmed 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Foreign Relations of the United States, 1952–1954, Iran, 1951–1954 (retrospective volume, 2017), Preface",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1951-54Iran/preface",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "CIA Clandestine Service History, 'Overthrow of Premier Mossadeq of Iran' (Donald Wilber, 1954), with commentary by Mark Gasiorowski",
+        "publisher": "National Security Archive, George Washington University",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB28/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
       "cia-assassination-plots",
       "operation-pbsuccess-guatemala-1954"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -18324,6 +18426,10 @@
       {
         "date": "2026-12-17",
         "change": "Both National Security Archive sources checked; CIA wording corrected (the 'act of U.S. foreign policy' phrase was not found)."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the 2017 FRUS volume preface and the CIA's Wilber history (Tier 1); each sentence cited; death toll, house arrest and SAVAK lines moved to additions until sourced."
       }
     ],
     "declassified": [
@@ -18341,25 +18447,27 @@
     "questions_to_consider": [
       "Many Iranians cite 1953 when explaining distrust of the United States. How can a covert action shape relations for generations?"
     ],
-    "review_notes": [
-      "Death toll on August 19, Mosaddeq's house arrest until 1967, the August 15 first attempt and the historians' view on Iranian actors need sources (e.g. Abrahamian, The Coup, 2013)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Central Intelligence Agency (operation TPAJAX)."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "declassified",
         "quote": "CIA internal history acknowledging its role released under FOIA"
       }
+    ],
+    "additions": [
+      "Source the August 19 death toll, Mosaddeq's trial and house arrest until his death in 1967, and the Shah's rule until 1979 (e.g. Abrahamian, The Coup, 2013).",
+      "Add a source on SAVAK's abuses after 1953."
     ]
   },
   {
     "id": "operation-pbsuccess-guatemala-1954",
     "title": "Operation PBSuccess: the CIA-backed coup in Guatemala",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Guatemala City, Guatemala",
       "country": "Guatemala",
@@ -18392,9 +18500,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Guatemala's elected president, Jacobo Árbenz, carried out a land reform that took unused land from large owners, including the U.S.-based United Fruit Company. The Eisenhower administration saw him as a communist risk. The CIA organized, armed and trained a small rebel force under Carlos Castillo Armas, ran a radio propaganda station and used CIA-flown planes to bomb targets. Árbenz resigned on June 27, 1954, and Castillo Armas took power.",
-      "who_was_affected": "Árbenz and his supporters, many of whom were jailed, exiled or killed. The land reform was reversed. The coup began decades of military rule and the civil war in which state forces later committed genocide against the Maya (see the separate entry).",
-      "what_the_records_show": "The CIA released its internal history of the operation (by Nicholas Cullather) and related files in 1997, including a training manual discussing assassination. The State Department published a FRUS retrospective volume on Guatemala in 2003.",
+      "what_happened": "Guatemala's elected president, Jacobo Árbenz, carried out an agrarian reform; historian John Coatsworth notes that every significant U.S. decision maker in the case had a family, business or professional tie to the United Fruit Company [s3]. In 1954 a CIA-organized armed force under a disgruntled general, Carlos Castillo Armas, ousted Árbenz [s1] [s3]. Árbenz resigned on June 27, 1954, and the CIA installed Castillo Armas in power [s1]. CIA planning included psychological warfare, political action and lists of people for 'disposal' [s1].",
+      "who_was_affected": "Árbenz and his government [s4], and his supporters: after Castillo Armas took power, hundreds of Guatemalans were rounded up and killed [s1].",
+      "what_the_records_show": "The CIA released records on the operation on May 23, 1997, including a manual on assassination and a list of 58 people to be assassinated, with the names blacked out [s1]. In 2003 the State Department published a retrospective Foreign Relations of the United States volume documenting the CIA's role in the ouster of Árbenz, which the earlier volume had left out [s4]. The CIA's internal history by Nicholas Cullather says the operation barely succeeded [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -18428,13 +18536,23 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Foreign Relations of the United States, 1952–1954, Guatemala (retrospective volume, 2003), Preface",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1952-54Guat/preface",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
       "guatemala-maya-genocide",
       "operation-ajax-iran-1953"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -18447,6 +18565,10 @@
       {
         "date": "2026-12-17",
         "change": "Added Coatsworth's ReVista table (s3) as a source for the U.S. role paragraph."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: checked the 1997 CIA release (NSAEBB4), the 2003 FRUS preface and Coatsworth; each sentence cited; radio, bombing and land-reform reversal moved to additions until sourced."
       }
     ],
     "declassified": [
@@ -18456,9 +18578,7 @@
         "source_id": "s1"
       }
     ],
-    "review_notes": [
-      "United Fruit and land reform, the radio station and CIA-flown bombing raids are not in s1; confirm from Cullather (s2, publisher page) or the 2003 FRUS volume."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Central Intelligence Agency (PBSuccess). Historian John Coatsworth lists Guatemala 1954 among 17 direct U.S. interventions that changed Latin American governments between 1898 and 1994. [s3]",
@@ -18466,12 +18586,15 @@
         "s3"
       ]
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "declassified",
         "quote": "CIA releases its history of PBSuccess and related files"
       }
+    ],
+    "additions": [
+      "Source the CIA radio station (Voice of Liberation), CIA-flown air raids and the reversal of the land reform (Cullather's Secret History, s2, or the 2003 FRUS documents); add a sourced link to the later civil war."
     ]
   },
   {
@@ -31625,11 +31748,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "tuskegee-syphilis-study"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -31638,6 +31761,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked Buck v. Bell holding and Holmes quote (LII). NPR could not be opened; stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: state laws and totals now cited to Indiana's historical marker (Tier 1) and Lombardo's 2023 count (32 states, 65,370 people); unconfirmed NPR-only claims and compensation lines moved to additions; each sentence cited."
       }
     ],
     "id": "eugenic-forced-sterilization",
@@ -31674,9 +31801,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Starting with Indiana in 1907, more than 30 states passed laws allowing the forced sterilization of people deemed 'unfit', mostly in state institutions [s2]. In Buck v. Bell (1927) the Supreme Court upheld Virginia's law, with Justice Oliver Wendell Holmes writing 'Three generations of imbeciles are enough' [s1][s3].",
-      "who_was_affected": "Disabled people, poor women, people in prisons and asylums, and disproportionately Black, Latina and Native women. Estimates run from about 60,000 to 70,000 people [s2].",
-      "what_the_records_show": "The Buck v. Bell decision is the key federal record [s1]. North Carolina (2013) and Virginia (2015) later compensated surviving victims.",
+      "what_happened": "Indiana passed the first eugenic sterilization law on March 9, 1907, aimed at people in state custody [s5]. By 1937, 32 states had passed such laws, aimed at people labeled 'unfit' or 'defective', mostly patients and inmates of state institutions [s4]. In Buck v. Bell (1927) the Supreme Court upheld Virginia's law, with Justice Oliver Wendell Holmes writing 'Three generations of imbeciles are enough' [s3].",
+      "who_was_affected": "People in state institutions labeled 'feeble-minded', 'insane' or criminal, and other wards of the state [s4]. Lombardo's state-by-state count totals 65,370 people sterilized under these laws, about 2,500 of them in Indiana [s4] [s5].",
+      "what_the_records_show": "The Buck v. Bell decision is the key federal record: the Court held that Virginia's sterilization law did not violate due process or equal protection [s1] [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -31710,17 +31837,38 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Paul A. Lombardo, 'The Politics of Eugenic Sterilization' (Journal of Law, Medicine & Ethics, 2023)",
+        "publisher": "PubMed Central (U.S. National Library of Medicine)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10209985/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Indiana's 1907 Eugenics Law (state historical marker 49.2007.1, with annotations)",
+        "publisher": "Indiana Historical Bureau, State of Indiana",
+        "url": "https://www.in.gov/history/markers/524.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "State laws upheld by the US Supreme Court."
     },
-    "review_notes": [
-      "The state laws (Indiana 1907, 30+ states), the 60,000 to 70,000 estimate and the groups targeted rest on s2 (NPR), which could not be opened here; check them there or add another source.",
-      "Add Tier 1 sources for the North Carolina (2013) and Virginia (2015) compensation programs."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add Tier 1 sources for the North Carolina (2013) and Virginia (2015) compensation programs.",
+      "Source the disproportionate sterilization of Black, Latina and Native women (including the 1970s Indian Health Service and California prison cases)."
+    ]
   },
   {
     "status": "published",
@@ -32259,12 +32407,12 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "abu-ghraib",
       "guantanamo-detention"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -32273,6 +32421,10 @@
       {
         "date": "2026-12-18",
         "change": "Report PDF could not be opened here; stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: checked against the Congressional Record of December 9, 2014 (Tier 1): 119 detainees, techniques, the three key findings and the program's end; the unconfirmed 39 figure moved to additions; each sentence cited."
       }
     ],
     "id": "cia-detention-interrogation",
@@ -32309,9 +32461,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the September 11 attacks, the CIA held people in secret prisons abroad and used 'enhanced interrogation techniques', including waterboarding, sleep deprivation and confinement in boxes [s1]. The Senate Intelligence Committee found in 2014 that the techniques were brutal, did not produce unique intelligence, and were misrepresented to policymakers [s1]. President Obama banned the techniques in January 2009 [s1].",
-      "who_was_affected": "At least 119 detainees held by the CIA, according to the Senate committee, at least 39 of whom were subjected to the techniques [s1].",
-      "what_the_records_show": "The declassified executive summary of the Senate Intelligence Committee's study was released in December 2014 [s1].",
+      "what_happened": "After the September 11 attacks, the CIA held people in secret prisons overseas ('black sites') and used coercive interrogation techniques, including waterboarding, and sleep deprivation for days, in one case up to 180 hours [s2]. The CIA waterboarded Abu Zubaydah, Khalid Shaikh Mohammed and Abd al-Rahim al-Nashiri [s2]. The program was ended by an executive order that was one of President Obama's first acts in office [s2].",
+      "who_was_affected": "At least 119 people held in the CIA's secret overseas detention program, according to the Senate committee [s2].",
+      "what_the_records_show": "The Senate Intelligence Committee's declassified executive summary, released on December 9, 2014, found that the techniques were not an effective means of acquiring accurate intelligence, that the program was far more brutal than people were led to believe, and that the CIA gave extensive inaccurate information about the program and its effectiveness to the White House, Congress, the media and the public [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -32325,26 +32477,36 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "report PDF fails from here (govinfo, intelligence.senate.gov); govinfo details page confirms title and Dec 9, 2014 date 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Senate floor statements on the release of the Committee Study of the CIA's Detention and Interrogation Program (Congressional Record, December 9, 2014)",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/CREC-2014-12-09/html/CREC-2014-12-09-pt1-PgS6405-4.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "A CIA program authorized at the highest levels of the US government."
     },
-    "review_notes": [
-      "Open the Senate report's executive summary and check: 119 detainees, 39 subjected to the techniques, the named techniques, and the findings on effectiveness and misrepresentation. The PDF could not be read from this environment.",
-      "Add a source for President Obama's January 2009 executive order (EO 13491)."
-    ],
-    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "declassified",
-        "quote": "The declassified executive summary of the Senate Intelligence Committee's study was released in December 2014"
+        "quote": "declassified executive summary, released on December 9, 2014"
       },
       {
         "how": "inquiry",
-        "quote": "The Senate Intelligence Committee found in 2014 that the techniques were brutal"
+        "quote": "The Senate Intelligence Committee's declassified executive summary"
       }
+    ],
+    "additions": [
+      "Confirm from the report itself (govinfo PDF failed here) the figure of 39 detainees subjected to the techniques and the confinement-box technique; cite Executive Order 13491 (January 22, 2009)."
     ]
   },
   {
@@ -32562,11 +32724,11 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "chile-coup-1973"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -32575,6 +32737,10 @@
       {
         "date": "2026-12-18",
         "change": "Source opened; it does not carry the claims. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rewritten from the National Security Archive's Condor trial documents (Tier 1); claims the linked ODNI page did not hold were cut; each sentence cited."
       }
     ],
     "id": "operation-condor",
@@ -32623,21 +32789,11 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Operation Condor was a campaign in which the military governments of Argentina, Chile, Uruguay, Paraguay, Bolivia and Brazil shared intelligence and kidnapped, tortured and killed each other's exiled opponents [s1]. In Argentina the 1976 to 1983 junta 'disappeared' thousands of people [s1].",
-      "who_was_affected": "Leftists, union members, students and others the regimes saw as subversive.",
-      "what_the_records_show": "The 2019 Argentina Declassification Project released thousands of US records on the period [s1].",
+      "what_happened": "Operation Condor was founded by the Pinochet regime in November 1975; its original members were the intelligence services of Chile, Argentina, Uruguay, Paraguay, Brazil and Bolivia, and Peru and Ecuador later joined [s2]. A 1976 State Department report said the regimes had set up Condor to find and kill opponents in their own countries and in Europe, and a 1976 Defense Intelligence Agency report described special teams formed to carry out assassinations abroad [s2]. Condor agents killed Chilean exile Orlando Letelier and his colleague Ronni Moffitt with a car bomb in downtown Washington, D.C. [s2]",
+      "who_was_affected": "Exiles and opponents of the regimes. The Buenos Aires Condor trial that opened in 2013 covered 171 victims, about 80 of them Uruguayans, 50 Argentines and 20 Chileans; about 42 survived and some 120 were killed or disappeared [s2].",
+      "what_the_records_show": "Declassified U.S. records show that Secretary of State Henry Kissinger received a 1976 report on Condor based on CIA intelligence [s2]. In 2013, 25 officials were charged in the Buenos Aires Condor trial [s2]. The 2019 Argentina Declassification Project released thousands more U.S. records on the period [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "How many were disappeared in Argentina?",
-          "positions": [
-            {
-              "view": "Argentina's national commission (CONADEP, 1984) documented 8,961 cases; human rights groups estimate 30,000.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -32649,24 +32805,38 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened; project page covers releases on 'human rights abuses in Argentina between 1975 and 1984' but none of the entry's claims 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Operation Condor on Trial: legal proceedings in Buenos Aires (declassified U.S., Argentine and Paraguayan documents, Electronic Briefing Book No. 416, March 8, 2013)",
+        "publisher": "National Security Archive, George Washington University",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB416/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "US officials knew of the Condor program and supported the regimes involved, according to declassified records."
+      "text": "U.S. officials knew of Condor's assassination plans: a 1976 report to Secretary of State Kissinger, based on CIA intelligence, described them [s2].",
+      "source_ids": [
+        "s2"
+      ]
     },
-    "review_notes": [
-      "None of the entry's claims (Condor countries, cross-border killings, CONADEP 8,961, 30,000 estimate) are on the source page. Add CONADEP's Nunca Más, a FRUS volume or National Security Archive Condor documents."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add the Condor trial verdict (2016) and the Argentine disappearance counts with CONADEP's Nunca Más as the source (the 30,000 figure is shown in the Argentina entry)."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "el-mozote-massacre",
       "iran-contra-affair"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -32675,6 +32845,10 @@
       {
         "date": "2026-12-18",
         "change": "Romero and Jesuit killings and dates checked against the Truth Commission report; toll and attribution share not yet found in the part read. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: U.S. role and the pattern of violence against peasants now cited to the Inter-American Court's 2012 judgment (Tier 1); toll and aid total moved to additions; each sentence cited."
       }
     ],
     "id": "el-salvador-civil-war",
@@ -32724,7 +32898,7 @@
     "content_warning": true,
     "sections": {
       "what_happened": "From 1980 the US-backed government of El Salvador fought the FMLN guerrillas; a peace agreement was signed on January 16, 1992 [s1]. The UN-sponsored Truth Commission documented killings by government forces, including the assassination of Archbishop Óscar Romero by a sniper during mass on March 24, 1980, and the army's killing of six Jesuit priests, their housekeeper Elba Ramos and her 15-year-old daughter Celina at the Central American University on November 16, 1989 [s1].",
-      "who_was_affected": "Salvadoran civilians, especially rural communities suspected of supporting the guerrillas.",
+      "who_was_affected": "Salvadoran civilians, especially peasant communities in areas of guerrilla activity; the Truth Commission described a deliberate strategy to eliminate or terrorize the peasant population [s2].",
       "what_the_records_show": "The Commission on the Truth for El Salvador reported in 1993 as 'From Madness to Hope' [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
@@ -32739,25 +32913,38 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened; read to chapter IV (fetch cut off) 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Massacres of El Mozote and Nearby Places v. El Salvador, Judgment of October 25, 2012 (Series C No. 252)",
+        "publisher": "Inter-American Court of Human Rights, via University of Minnesota Human Rights Library",
+        "url": "https://hrlibrary.umn.edu/iachr/C/252-ing.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The US gave the Salvadoran government billions in military and economic aid and trained its troops."
+      "text": "From January 1981 the United States sharply increased military and economic aid to El Salvador to train, modernize and expand its armed forces, and the army's rapid-deployment battalions were trained under U.S. military guidance [s2].",
+      "source_ids": [
+        "s2"
+      ]
     },
-    "review_notes": [
-      "Check the 75,000 toll and the 'great majority of violence by government forces and death squads' finding against the full report (the fetch here cut off partway).",
-      "Add a Tier 1 source for the US aid total."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add the war's death toll (about 75,000) and the Truth Commission's finding on the share of violence by government forces and death squads, from the full report; add the U.S. aid total from a Tier 1 source."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "el-salvador-civil-war",
       "my-lai-massacre"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -32766,6 +32953,10 @@
       {
         "date": "2026-12-18",
         "change": "Report opened but the case section could not be read here. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the Inter-American Court's 2012 judgment (Tier 1) for dates, places, victim counts, exhumations and the U.S. role; each sentence cited."
       }
     ],
     "id": "el-mozote-massacre",
@@ -32806,9 +32997,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On December 11 and 12, 1981, soldiers of the Salvadoran army's Atlácatl Battalion killed hundreds of villagers, many of them children, in El Mozote and nearby hamlets [s1]. US officials publicly questioned reports of the massacre at the time; forensic exhumations in 1992 confirmed it [s1].",
-      "who_was_affected": "Residents of El Mozote and surrounding villages in Morazán.",
-      "what_the_records_show": "The UN-backed Truth Commission found the massacre fully proven [s1].",
+      "what_happened": "On December 11, 12 and 13, 1981, during a military operation in northern Morazán, troops of the Salvadoran army's Atlácatl Rapid Deployment Infantry Battalion, with other units, killed villagers in El Mozote, La Joya, Ranchería, Los Toriles, Jocote Amarillo, Cerro Pando and a cave on Cerro Ortiz [s2]. About 1,000 people were killed, many of them children [s2]. U.S. government statements at the time said there was no proof that government forces had massacred civilians; exhumations by the Argentine Forensic Anthropology Team beginning in 1992 provided conclusive evidence [s2].",
+      "who_was_affected": "Peasant families in El Mozote and nearby villages; the State's own list names 936 victims [s2]. In El Mozote, more than 95 percent of the 143 people identified in the exhumations were children [s2].",
+      "what_the_records_show": "The 1993 UN-backed Truth Commission described one of the worst massacres of the war [s1], and found a deliberate strategy to eliminate or terrorize the peasant population, not isolated excesses [s2]. A 1993 amnesty law halted the investigation [s2]. In January 2012 President Mauricio Funes apologized at El Mozote, and El Salvador acknowledged its responsibility before the Inter-American Court, which ruled against the State in October 2012 [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -32822,19 +33013,28 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened; the El Mozote case section was past the part the fetch could read 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Massacres of El Mozote and Nearby Places v. El Salvador, Judgment of October 25, 2012 (Series C No. 252)",
+        "publisher": "Inter-American Court of Human Rights, via University of Minnesota Human Rights Library",
+        "url": "https://hrlibrary.umn.edu/iachr/C/252-ing.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The Atlácatl Battalion had been trained by US advisers; US officials disputed the first reports."
+      "text": "From January 1981 the United States sharply increased military aid to El Salvador, and the rapid-deployment battalions were trained under U.S. military guidance; U.S. officials disputed the first reports of the massacre [s2].",
+      "source_ids": [
+        "s2"
+      ]
     },
-    "review_notes": [
-      "Check the El Mozote section of the Truth Commission report: dates (December 11-12, 1981), more than 500 identified victims, the finding wording and the 1992 exhumations.",
-      "Add the Inter-American Court of Human Rights judgment (2012) for the later victim count.",
-      "Add a source for US officials questioning the reports at the time."
-    ],
+    "review_notes": [],
     "parent": "el-salvador-civil-war",
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -34193,7 +34393,7 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "nine-eleven-inside-job",
       "nine-eleven-unresolved-questions",
@@ -34212,6 +34412,10 @@
       {
         "date": "2026-12-22",
         "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: death counts, tower collapses and the al-Qaeda finding now cited to the 9/11 Commission's executive summary (Tier 1); the legal case and disputes moved to additions until sourced; each sentence cited."
       }
     ],
     "id": "september-11-attacks",
@@ -34252,25 +34456,11 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On the morning of September 11, 2001, 19 men hijacked four transcontinental flights [s1]. American 11 and United 175 were flown into the North and South Towers of the World Trade Center in New York; American 77 hit the Pentagon at 9:37; United 93 crashed into an empty field in Shanksville, Pennsylvania, after the passengers fought back [s1].",
-      "who_was_affected": "2,977 people were killed: passengers and crew, office workers, and more than 400 firefighters, police officers and other first responders. People from more than 90 countries died.",
-      "what_the_records_show": "The National Commission on Terrorist Attacks Upon the United States (the 9/11 Commission) published its final report in July 2004, tracing the plot to al-Qaeda leaders in Afghanistan. Khalid Sheikh Mohammed and others were charged before a U.S. military commission at Guantanamo Bay with offenses including attacking civilians and murder in violation of the law of war. Plea deals agreed in 2024 were withdrawn by the Defense Secretary, and in July 2025 a federal appeals court upheld that withdrawal, so the case continues.",
+      "what_happened": "On the morning of September 11, 2001, 19 men hijacked four transcontinental flights [s1] [s3]. American 11 and United 175 were flown into the North and South Towers of the World Trade Center in New York; American 77 hit the Pentagon at 9:37; United 93 crashed into an empty field in Shanksville, Pennsylvania, after the passengers fought back [s1]. Both towers collapsed less than 90 minutes later [s3].",
+      "who_was_affected": "More than 2,600 people died at the World Trade Center, 125 at the Pentagon and 256 on the four planes [s3].",
+      "what_the_records_show": "The 9/11 Commission published its final report in July 2004 [s1]. It found that the attack was driven by Usama Bin Ladin and carried out at the behest of Islamist extremists headquartered in Afghanistan, from an idea brought to Bin Ladin by Khalid Sheikh Mohammed [s3].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Is it a war crime or a crime of terrorism?",
-          "positions": [
-            {
-              "view": "U.S. military commission charges treat the attacks as violations of the law of war (attacking civilians, murder in violation of the law of war).",
-              "source_id": "s1"
-            },
-            {
-              "view": "Many legal scholars and the UN Security Council describe them as terrorist attacks; whether an armed conflict existed on September 11 is debated.",
-              "source_id": "s2"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -34292,25 +34482,35 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "not opened: npr.org blocks this fetcher 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The 9/11 Commission Report: Executive Summary (2004)",
+        "publisher": "National Commission on Terrorist Attacks Upon the United States",
+        "url": "https://9-11commission.gov/report/911Report_Exec.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Check the 2,977 toll, the tower collapses and al-Qaeda attribution against later chapters of the 9/11 Commission Report.",
-      "Source the military commission charges, the 2024 plea deals and the July 2025 appeals ruling (NPR could not be opened here).",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The attack targeted the United States, which responded with the wars in Afghanistan and Iraq and the programs covered in linked entries."
+      "text": "The attack targeted the United States; the wars and programs that followed are covered in linked entries."
     },
-    "verified_on": "2026-12-22"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Source the military commission charges against Khalid Sheikh Mohammed and others, the 2024 plea deals and the July 2025 appeals ruling (NPR, s2, could not be opened here), and restore the war crime versus terrorism question with sources.",
+      "Add the official total of 2,977 victims and the first responder count (e.g. FDNY's 343) with a source."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "cia-assassination-plots"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -34323,6 +34523,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked against the National Security Archive briefing: toll corrected to 'up to 500,000' with up to a million imprisoned; US support wording matched. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rechecked against the National Security Archive's 2017 embassy files (Tier 1); the unopened higher-estimate source and its dispute moved to additions; each sentence cited."
       }
     ],
     "id": "indonesia-mass-killings-1965",
@@ -34367,25 +34571,11 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the September 30th Movement killed six army generals in a failed purge in 1965, the army's propaganda blamed the Communist Party of Indonesia (PKI), and the army under General Suharto and its paramilitary allies launched a 'campaign of annihilation' against the party [s1]. Up to 500,000 alleged PKI supporters were killed between October 1965 and March 1966 and up to a million imprisoned; ethnic Chinese residents and shops were also attacked [s1]. Suharto took power and ruled for 32 years until May 1998 [s1].",
-      "who_was_affected": "Members and suspected supporters of the PKI, ethnic Chinese Indonesians, labor and peasant organizers, and their families.",
+      "what_happened": "In 1965 the September 30th Movement, a group of military officers working with a handful of Communist Party of Indonesia (PKI) leaders, kidnapped and killed six high-ranking army generals [s1]. The army under General Suharto and its paramilitary allies then launched a 'campaign of annihilation' against the PKI [s1]. Up to 500,000 alleged PKI supporters were killed between October 1965 and March 1966 and up to a million more were imprisoned; ethnic Chinese residents were also attacked [s1]. Suharto took power and ruled for 32 years until he was overthrown in May 1998 [s1].",
+      "who_was_affected": "Alleged members and supporters of the PKI, labor union leaders and ethnic Chinese Indonesians [s1].",
       "what_the_records_show": "US embassy files declassified in 2017 show that American officials had detailed knowledge of the killings and actively supported the army's campaign against the labor movement [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "How many people were killed?",
-          "positions": [
-            {
-              "view": "US embassy files and the National Security Archive give up to 500,000 killed from October 1965 to March 1966.",
-              "source_id": "s1"
-            },
-            {
-              "view": "Other researchers give higher estimates, up to about a million.",
-              "source_id": "s2"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -34409,15 +34599,16 @@
         "link_status": "not opened this pass 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Add a Tier 2 source for the higher estimate (for example Geoffrey Robinson, The Killing Season, 2018) and open s2.",
-      "Add Komnas HAM 2012 report and the January 11, 2023 presidential statement as sources."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
       "text": "The US government had detailed knowledge of the army's campaign of mass killing, and embassy diplomats kept a record of which Communist Party leaders were executed, according to declassified cables. [s1]"
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add higher death toll estimates (up to about a million) with a source such as Geoffrey Robinson, The Killing Season (2018).",
+      "Add Komnas HAM's 2012 report and President Widodo's January 11, 2023 statement as sources."
+    ]
   },
   {
     "status": "review",
@@ -36227,7 +36418,7 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "deir-yassin-massacre",
       "lebanon-war-2026"
@@ -36245,6 +36436,10 @@
       {
         "date": "2026-12-22",
         "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rechecked against the Kahan Commission report (Israel MFA copy, Tier 1); dates and findings cited per sentence; the casualty range and MacBride view, which the report pages read did not hold, moved to additions."
       }
     ],
     "id": "sabra-and-shatila-massacre",
@@ -36289,34 +36484,11 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the assassination of Lebanon's president-elect Bashir Gemayel, Israeli forces occupying West Beirut sent Phalangist militiamen into the Sabra and Shatila Palestinian refugee camps. Over about 40 hours the militia killed Palestinian and Lebanese civilians while Israeli troops surrounded the camps.",
-      "who_was_affected": "Palestinian refugees and Lebanese Shia residents of the camps, including women, children and old men.",
-      "what_the_records_show": "Israel's Kahan Commission (February 1983) found that a Phalangist unit carried out the massacre and that no Israeli was directly responsible, but that Israel bore 'indirect responsibility' because its forces held the area; it found Defense Minister Ariel Sharon responsible for ignoring the danger of bloodshed and revenge when he approved the Phalangists' entry and for not taking measures to prevent it [s2]. Sharon resigned as defense minister.",
+      "what_happened": "Lebanon's president-elect Bashir Gemayel was killed by a bomb in Beirut on September 14, 1982 [s2]. Israeli forces, which then held West Beirut and had the Sabra and Shatila Palestinian refugee camps surrounded, let Phalangist militiamen enter the camps on the evening of September 16 [s2]. Between September 16 and 18 the militia killed Palestinian and Lebanese civilians, including women, children and old people [s2].",
+      "who_was_affected": "Palestinian refugees and Lebanese residents of the camps, including women, children and old people [s2].",
+      "what_the_records_show": "Israel's Kahan Commission (February 1983) found that a Phalangist unit carried out the massacre and that no Israeli was directly responsible, but that Israel bore 'indirect responsibility' because its forces held the area [s2]. It found Defense Minister Ariel Sharon responsible for ignoring the danger of bloodshed and revenge when he approved the Phalangists' entry and for not taking measures to prevent it, and recommended that the Defense Minister resign [s2].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Death toll",
-          "positions": [
-            {
-              "view": "Counts range from 460 to 3,500.",
-              "source_id": "s1"
-            }
-          ]
-        },
-        {
-          "question": "Israel's responsibility",
-          "positions": [
-            {
-              "view": "The Kahan Commission found indirect responsibility.",
-              "source_id": "s1"
-            },
-            {
-              "view": "The MacBride Commission (1983) and others held Israel more directly responsible as the occupying power.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -36340,15 +36512,17 @@
         "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "review_notes": [
-      "Check the casualty range (460 Lebanese prosecutor; 700–800 Israeli intelligence; 3,500 Kapeliouk) against the rest of the Kahan report and a Tier 2 source.",
-      "Source Sharon's resignation and UNGA Resolution 37/123 D (December 1982)."
-    ],
+    "review_notes": [],
     "us_role": {
-      "bucket": "response",
-      "text": "US Marines had left Beirut weeks earlier under a US-brokered agreement meant to protect Palestinian civilians after the PLO withdrew."
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-22"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add the death toll range with sources: the Kahan report's figures (Lebanese prosecutor about 460; Israeli intelligence 700 to 800) and higher counts (e.g. Kapeliouk 3,500).",
+      "Add the MacBride Commission (1983) view that Israel bore direct responsibility as occupying power, UNGA Resolution 37/123 D (December 1982) and Sharon's resignation, each with a source.",
+      "Source the U.S. role (Marines' withdrawal after the PLO evacuation agreement)."
+    ]
   },
   {
     "status": "review",
