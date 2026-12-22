@@ -1071,6 +1071,7 @@
     if (window.OAIcons) window.OAIcons.setActive(id);
     kickLabelLoop();
     var el = $('story');
+    el.classList.remove('is-static', 'gated');   // the built page's own text gives way to the full story
     if (e.content_warning && !acknowledged[id]) {
       el.innerHTML = storyHead(e) + '<div class="warning"><p><b>Content note.</b> This account describes killing and abuse in factual detail.</p>' +
         '<button type="button" id="ack">Continue reading</button></div>';
@@ -1160,6 +1161,7 @@
     if (window.OAIcons) window.OAIcons.setActive(ev ? ev.id : null);
     var el = $('story');
     if (window.OA_READ === id) acknowledged['p:' + id] = true;   // they pressed Continue before the scripts arrived
+    el.classList.remove('is-static', 'gated');
     if (p.content_warning && !acknowledged['p:' + id]) {
       el.innerHTML = '<button type="button" class="icon close" aria-label="Close">&times;</button><div class="warning"><h2>' + esc(p.name) + '</h2><p>This story describes violence and loss.</p><button type="button" id="ack">Continue reading</button></div>';
     } else el.innerHTML = personHtml(p);

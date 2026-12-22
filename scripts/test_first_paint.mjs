@@ -42,6 +42,10 @@ for(const [w,h] of [[1280,800],[1000,800],[768,1024],[390,844],[320,640]])for(co
   const z=await frame(page),moved=Object.keys(z).filter(k=>a[k]!==z[k]);
   check(!moved.length,`${tag}: nothing in the frame changes when scripts finish${moved.map(k=>`\n       ${k}: ${a[k]} -> ${z[k]}`).join('')}`);
   check(await pressed(page)===tab,`${tag}: ${tab} stays marked`);
+  if(/^(events|people)/.test(path)){   // the full story takes over: its content note works and its title has its own size
+    const ack=page.locator('#ack');if(await ack.count()){check(await ack.isVisible(),`${tag}: Continue reading can be pressed`);await ack.click({timeout:5000}).catch(()=>{});}
+    check(await page.$eval('#story h2',h=>parseFloat(getComputedStyle(h).fontSize)>=28&&h.offsetHeight>0),`${tag}: the full story keeps its title style`);
+  }
   await done();
 });
 // The reading page and Spanish must be right from the start too.

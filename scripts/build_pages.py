@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261226a"
+ASSET_V = "20261226b"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -376,7 +376,7 @@ def clone(template, base, title, desc, path, image, start, static_html, jsonld, 
     t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e_(desc)}">', t, count=1)
     t = re.sub(r"<!-- seo:start -->.*?<!-- seo:end -->", "<!-- seo:start -->\n" + seo_head(base, title, desc, path, image, "article", jsonld) + "\n<!-- seo:end -->", t, count=1, flags=re.S)
     t = re.sub(r'<article id="story" class="story" hidden([^>]*)></article>',
-               lambda m: f'<article id="story" class="story static-story{" gated" if gated else ""}"{m.group(1)}>{static_html}</article>', t, count=1)
+               lambda m: f'<article id="story" class="story static-story is-static{" gated" if gated else ""}"{m.group(1)}>{static_html}</article>', t, count=1)
     # The first paint must match what the scripts will show: the story is open, under its own tab.
     t = t.replace("<body>", '<body class="story-open">', 1)
     if older:   # app.js moves the timeline back for these, which counts as one filter
