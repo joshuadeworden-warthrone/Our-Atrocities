@@ -305,7 +305,7 @@
  .cs-fail{grid-template-columns:36px minmax(0,1fr);gap:0 14px}.cs-year{text-align:left}.cs-fail .cs-year{grid-column:2;padding:0}.cs-num{grid-column:1;grid-row:1/3;width:34px;height:34px}.cs-fail article{grid-column:2}.cs-fail::before,.cs-gap::before{left:16px}.cs-gap span{left:50px}
  .cs-voices>li{grid-template-columns:1fr}.cs-strip button{width:26px;height:26px;top:4px;font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.is-fresh,.is-seed .tw-hub{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.tw-stage .is-fresh:is(.is-fresh,#_),.is-seed .tw-hub{animation:none!important}}
 
 /* The opening view: four key points around the name, and the story in 30 seconds beside it */
 .tw-key{display:none!important}.is-seed .tw-key{display:block!important;font-size:14px!important;color:#ecd2a0!important;margin-bottom:2px}
