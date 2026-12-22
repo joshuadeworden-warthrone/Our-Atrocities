@@ -14,7 +14,7 @@
   };
   var ORDER = Object.keys(KINDS), SHORT = { event: 'Events', person: 'People', government: 'Governments', military: 'Military', organization: 'Organizations', corporation: 'Companies', movement: 'Movements', law: 'Laws', investigation: 'Courts and inquiries', outcome: 'Redress' };
   var LEVELS = {
-    statement: 'Quoted from the archive record', checked: 'Checked statement from the Human Cost page',
+    statement: 'Quoted from the archive record', checked: 'Checked statement from a page about a person',
     record: 'From the record’s own entry; its sources are listed together', archive: 'Editorial grouping, not a historical claim'
   };
   var STARTS = [['church-committee-and-fisa', 'One Senate inquiry and the secret programs it documented', 'The Church Committee'], ['srebrenica-genocide', 'A genocide, two international courts and the men convicted'],

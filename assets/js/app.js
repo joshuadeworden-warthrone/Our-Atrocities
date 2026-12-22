@@ -1134,7 +1134,7 @@
     h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>'+esc(evidenceLabel[p.evidence_strength]||'Not assessed')+'</b></div><div><small>Editorial review</small><b>'+(p.status==='published'?'Published':'Under review')+'</b></div><div><small>Source citations</small><b>'+(p.sources||[]).length+'</b></div></div>';
     h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html'+(TEXT_VIEW?'">View on globe':'?view=text">Read full profile ↗')+'</a><a href="people/index.html">Human Cost</a></div>';
     if (p.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
-    (p.story || []).forEach(function (para) { h += '<p class="person-para">' + esc(para) + '</p>'; });
+    (p.story || []).forEach(function (para) { h += '<p class="person-para">' + cited(p, para) + '</p>'; });
     (p.quotes || []).filter(function (q) { return q.quote; }).forEach(function (q) {
       h += '<blockquote>“' + esc(q.quote) + '”<cite>' + esc(q.speaker || '') + (q.date ? ', ' + esc(q.date) : '') + src(q.source_id) + '</cite></blockquote>';
     });

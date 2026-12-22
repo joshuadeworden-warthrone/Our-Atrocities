@@ -114,7 +114,10 @@
       "additions": [
         "Ford Library files (s3) show the compensation bill was drafted at $750,000 and later at $1,250,000; the ABA Journal and Courthouse News give $750,000 (each son $187,500). Read the Rockefeller report chapter (s1) for its own wording. Exhumation year (1994) and examiner's name still unsourced."
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-17",
+      "themes": [
+        "health"
+      ]
     },
     {
       "status": "published",
@@ -226,7 +229,11 @@
       "additions": [
         "Confirm his death date; source Fred Gray as the lawyer who filed the suit; check descendants' groups (Voices for Our Fathers Legacy Foundation) for how families want the men named. Article is dated July 27, 1972 (datelined July 26)."
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-17",
+      "themes": [
+        "health",
+        "racism"
+      ]
     },
     {
       "status": "review",
@@ -323,7 +330,11 @@
       "additions": [
         "Source with Tier 1/2: agent Roy Mitchell's role, the 4:30 a.m. time, the 'disrupt, misdirect and otherwise neutralize' order, Mark Clark's age and the number wounded, the Justice Department's 'no admission' statement, Hoover's $200 bonus letter, and the settlement year (1982; WTTW implies 1983)."
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-17",
+      "themes": [
+        "protest",
+        "racism"
+      ]
     },
     {
       "status": "published",
@@ -431,7 +442,10 @@
         "family_wishes line about her brother Masahiro: verify in an opened source (NPS mentions only 'her mother and brother').",
         "Source the statue's design (a girl lifting a crane) and the exact unveiling date."
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-17",
+      "themes": [
+        "war"
+      ]
     },
     {
       "status": "published",
@@ -548,7 +562,12 @@
       "additions": [
         "Add the 1983 ruling (584 F.Supp. 1406) and Aiko Herzig-Yoshinaga's role in finding the records. Densho dates the Medal of Freedom to 1999; LOC and the Korematsu Institute say 1998."
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-17",
+      "themes": [
+        "racism",
+        "prison",
+        "protest"
+      ]
     },
     {
       "status": "published",
@@ -666,7 +685,11 @@
       "additions": [
         "Source her Comanche birthplace, sharecropper family, 1932 marriage, the 2020 filing date and the 2023 district-court dismissal (cut). 'Oldest known survivor' wording also cut."
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-17",
+      "themes": [
+        "war",
+        "racism"
+      ]
     },
     {
       "status": "review",
@@ -751,7 +774,10 @@
       "review_notes": [
         "Needs a Tier 1 source or a second independent outlet: Al Jazeera and the Vietnamese army newspaper disagree on which family members died and how he survived. Find AP or the Son My memorial's own account."
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-17",
+      "themes": [
+        "war"
+      ]
     },
     {
       "status": "published",
@@ -847,7 +873,11 @@
       "additions": [
         "A Supreme Court petition (No. 26-740) was filed in late 2026; confirm who filed it and its status, and whether the Fourth Circuit changed the damages (its remand section wasn't read). Detention dates still unsourced."
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-17",
+      "themes": [
+        "prison",
+        "war"
+      ]
     },
     {
       "status": "review",
@@ -941,7 +971,11 @@
       "review_notes": [
         "Needs a Tier 1 source (for example adoption or Army records, or the 1991 reburial records). Consider adding a Lakota-authored source; some private-life details may be cut if descendants or Pine Ridge historians ask."
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-17",
+      "themes": [
+        "war",
+        "children"
+      ]
     },
     {
       "status": "published",
@@ -1052,7 +1086,10 @@
       "additions": [
         "Confirm that Mohammed Kinani testified at the 2014 trial (cut: The Intercept says only that the author met him)."
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-17",
+      "themes": [
+        "war"
+      ]
     },
     {
       "status": "review",
@@ -1190,7 +1227,10 @@
         "Open s5 (Sky News, blocked here) for Rana Faqih, the Quran and counting games, Eiyad, the doctor dream, the mother's whisper and Hind's quoted words.",
         "Open s3 (Forensic Architecture) and s4 (PBS on the criminal probe)."
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-17",
+      "themes": [
+        "war"
+      ]
     },
     {
       "status": "published",
@@ -1283,7 +1323,3133 @@
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "",
-      "review_notes": []
+      "review_notes": [],
+      "themes": [
+        "slavery",
+        "protest"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "rufina-amaya",
+      "name": "Rufina Amaya",
+      "event": "el-mozote-massacre",
+      "role": "Survivor of El Mozote whose testimony kept the truth of the massacre alive",
+      "life": "died March 2007, aged 64",
+      "location": {
+        "name": "El Mozote, Morazán, El Salvador",
+        "lat": 13.9,
+        "lng": -88.11
+      },
+      "summary": "Rufina Amaya hid behind trees while soldiers killed her husband and four of her children at El Mozote in December 1981. She told what she had seen for the rest of her life.",
+      "story": [
+        "In December 1981 soldiers took control of the village of El Mozote. Rufina Amaya's husband, Domingo Carlos, and four of her children were killed there: a nine-year-old son and three daughters aged five, three and eight months. [s1]",
+        "She was being led away with a group of women when she slipped into some bushes and stayed hidden through the afternoon. [s2] From there, she said, she heard her son call out to her. [s1]",
+        "She reached a cave where another family was hiding, and later lived for eight years in the Colomoncagua refugee camp in Honduras, until February 1990. [s2]",
+        "She testified over many years. Before the Inter-American Court of Human Rights, the State of El Salvador itself expressed appreciation for her as a survivor and described her as a symbol of the truth in the case. [s3]"
+      ],
+      "quotes": [
+        {
+          "quote": "It was a great massacre.",
+          "speaker": "Rufina Amaya, to a visiting reporter, about a month after the massacre",
+          "date": "1982",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1981-12",
+          "text": "Survives the massacre at El Mozote.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1990-02-14",
+          "text": "Leaves the Colomoncagua refuge in Honduras.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2007-03",
+          "text": "Dies of a stroke at 64.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Rufina Amaya, Survivor of the El Mozote Massacre (March 17, 2007)",
+          "publisher": "NPR",
+          "url": "https://www.npr.org/transcripts/8972597",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Application to the Inter-American Court, Case 10.720, El Mozote Massacre",
+          "publisher": "Inter-American Commission on Human Rights",
+          "url": "https://www.cidh.oas.org/demandas/10.720Eng.pdf",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Case of the Massacres of El Mozote and Nearby Places v. El Salvador, judgment of October 25, 2012",
+          "publisher": "Inter-American Court of Human Rights, via University of Minnesota Human Rights Library",
+          "url": "https://hrlibrary.law.umn.edu/iachr/C/252-ing.html",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "war"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "kim-hak-sun",
+      "name": "Kim Hak-sun",
+      "event": "comfort-women-system",
+      "role": "First Korean survivor to testify publicly about the Japanese military's 'comfort women' system",
+      "life": "1924 – December 16, 1997",
+      "location": {
+        "name": "Seoul, South Korea",
+        "lat": 37.5665,
+        "lng": 126.978
+      },
+      "summary": "Kim Hak-sun was a teenager when Japanese soldiers took her to a military 'comfort station' in China. On August 14, 1991, she became the first survivor to say so in public, and others followed.",
+      "story": [
+        "Kim Hak-sun was born in 1924 in Jilin, China. Her father died early, and her mother raised her. [s1]",
+        "She was still a teenager, 16 or 17 by the two accounts in her filmed interview, when Japanese soldiers took her to a military 'comfort station' in China and enslaved her there. [s1]",
+        "On August 14, 1991, she spoke publicly about what had been done to her. [s2] She was the first survivor to do so, and August 14 is now marked as an international memorial day. [s1] That year she joined a lawsuit against the Japanese government. [s2]",
+        "She wanted a full acknowledgement and an official apology, not money. She died on December 16, 1997, without the apology she had asked for. [s1] [s2]"
+      ],
+      "quotes": [
+        {
+          "quote": "I started sharing my story, because I had to say what I wanted to say before I died.",
+          "speaker": "Kim Hak-sun, last filmed interview",
+          "date": "1997-07",
+          "source_id": "s1"
+        },
+        {
+          "quote": "I, a former 'Comfort Woman', am not the one who should be ashamed.",
+          "speaker": "Kim Hak-sun",
+          "date": "",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1924",
+          "text": "Born in Jilin, China.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1991-08-14",
+          "text": "Speaks publicly for the first time.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1994-06",
+          "text": "Appears at the Tokyo District Court.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1997-12-16",
+          "text": "Dies.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Hak-sun Kim: last interview and biography",
+          "publisher": "UCLA Center for Korean Studies",
+          "url": "https://www.international.ucla.edu/cks/care/comfortwomen_speakup/267562",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Kim Hak-sun",
+          "publisher": "Kyeol, Research Institute on Japanese Military Sexual Slavery",
+          "url": "https://kyeol.kr/en/boards/bd_en_look_hist/462",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "She asked for the Japanese government's full acknowledgement of the truth and an official apology.",
+      "review_notes": [],
+      "additions": [
+        "Her age when taken differs between accounts (16 or 17); her age at death is given as 73 and 74."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "slavery",
+        "war"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "nadia-murad",
+      "name": "Nadia Murad",
+      "event": "yazidi-genocide",
+      "role": "Yazidi survivor of ISIS captivity and winner of the 2018 Nobel Peace Prize",
+      "life": "aged 21 when ISIS attacked in 2014",
+      "location": {
+        "name": "Kocho, Sinjar, Iraq",
+        "lat": 35.99,
+        "lng": 41.79
+      },
+      "summary": "Nadia Murad was 21 and living on her family's farm when ISIS attacked the Yazidis of Sinjar in 2014. Her mother and six brothers were killed and she was enslaved. She has campaigned ever since for the perpetrators to be tried.",
+      "story": [
+        "Nadia Murad grew up as a village girl in Kocho, south of Sinjar in northern Iraq, and dreamed of finishing high school. [s1]",
+        "On August 3, 2014, Islamic State fighters attacked the Yazidis of Sinjar. She was 21. They killed her mother and six of her brothers, and held her with many other women in sexual slavery for several months, until she escaped. [s2]",
+        "She chose to tell her story in public, and in 2018 shared the Nobel Peace Prize. [s2] In her Nobel lecture she said that sympathy was not enough, and that the people who committed sexual violence against Yazidi women and girls had yet to be prosecuted for it. [s1]"
+      ],
+      "quotes": [
+        {
+          "quote": "I do not seek more sympathy; I want to translate those feelings into actions on the ground.",
+          "speaker": "Nadia Murad, Nobel Lecture",
+          "date": "2018-12-10",
+          "source_id": "s1"
+        },
+        {
+          "quote": "If justice is not done, this genocide will be repeated against us and against other vulnerable communities.",
+          "speaker": "Nadia Murad, Nobel Lecture",
+          "date": "2018-12-10",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2014-08-03",
+          "text": "ISIS attacks the Yazidis of Sinjar.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2018-12-10",
+          "text": "Gives her Nobel lecture in Oslo.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Nadia Murad: Nobel Lecture, December 10, 2018",
+          "publisher": "The Nobel Prize",
+          "url": "https://www.nobelprize.org/prizes/peace/2018/murad/lecture/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Nobel laureate Nadia Murad tells of her escape from ISIS (June 4, 2019)",
+          "publisher": "Harvard Gazette",
+          "url": "https://news.harvard.edu/gazette/story/newsplus/nobel-laureate-nadia-murad-tells-of-her-escape-from-isis/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "She asks for prosecution of the perpetrators and protection for Yazidis rather than sympathy.",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "genocide",
+        "slavery"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "carrie-buck",
+      "name": "Carrie Buck",
+      "event": "eugenic-forced-sterilization",
+      "role": "Virginia woman sterilized by the state after losing her case at the Supreme Court",
+      "life": "July 2, 1906 – January 28, 1983",
+      "location": {
+        "name": "Charlottesville, Virginia",
+        "lat": 38.0293,
+        "lng": -78.4767
+      },
+      "summary": "Carrie Buck was 17 and pregnant, by her account after a rape, when a court declared her 'feebleminded'. Virginia used her as the test case for its sterilization law, won at the Supreme Court in 1927 and sterilized her.",
+      "story": [
+        "Carrie Buck was born in Charlottesville in 1906 and placed with foster parents at three. She left school before finishing sixth grade to do their housework. [s1]",
+        "In 1923 she became pregnant. She said she had been raped by her foster parents' nephew. In January 1924, at the foster parents' request, a court declared her epileptic and feebleminded. Her daughter Vivian was born that March, and in June Carrie was sent to the state colony near Lynchburg. [s1]",
+        "The colony's superintendent chose her as the test case for Virginia's new sterilization law. [s1] Her own lawyer called no witnesses. On May 2, 1927, the Supreme Court ruled against her, and Justice Holmes wrote: \"Three generations of imbeciles are enough.\" [s2] She was sterilized on October 19, 1927. [s1]",
+        "Vivian made the honor roll at school in 1931 and died of an illness at eight. [s1] Historians have found that neither mother nor daughter had a mental disability. [s2] Carrie Buck worked, married twice and died in 1983. [s1] In 2002 Virginia's governor apologized for the program, which had sterilized about 8,300 people. [s2]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1906-07-02",
+          "text": "Born in Charlottesville.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1924-06-04",
+          "text": "Committed to the state colony.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1927-05-02",
+          "text": "Supreme Court rules against her in Buck v. Bell.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1927-10-19",
+          "text": "Sterilized.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1983-01-28",
+          "text": "Dies in Waynesboro.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Carrie Buck (1906–1983)",
+          "publisher": "Encyclopedia Virginia, Virginia Humanities",
+          "url": "https://encyclopediavirginia.org/entries/buck-carrie-1906-1983/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Buck v. Bell (1927)",
+          "publisher": "Encyclopedia Virginia, Virginia Humanities",
+          "url": "https://encyclopediavirginia.org/entries/buck-v-bell-1927/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "No verbatim words of her own found in an opened source yet."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "health"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "khaled-el-masri",
+      "name": "Khaled El-Masri",
+      "event": "cia-detention-interrogation",
+      "role": "German man seized at a border, handed to the CIA and later left on a roadside in Albania",
+      "life": "seized December 31, 2003",
+      "location": {
+        "name": "Skopje, North Macedonia",
+        "lat": 41.9973,
+        "lng": 21.428
+      },
+      "summary": "Khaled El-Masri was pulled off his journey to Skopje, held in a hotel, handed to the CIA and kept for four months in a secret prison in Afghanistan. Europe's human rights court found that his treatment amounted to torture.",
+      "story": [
+        "On December 31, 2003, Khaled El-Masri was travelling from Ulm in Germany to Macedonia when border officials stopped him. [s3] They suspected his passport was fake. He was held in a hotel for more than three weeks, interrogated, and refused contact with the German embassy. [s2]",
+        "He was then handed to a CIA team at Skopje airport and flown to Afghanistan. He was held in a CIA-run prison for over four months and went on a 37-day hunger strike. He was finally flown to Albania and left by a roadside, eighteen kilograms lighter. [s2]",
+        "On December 13, 2012, the European Court of Human Rights held Macedonia responsible. It found his account established beyond reasonable doubt and his treatment at the airport to be torture. [s1] It awarded him 60,000 euros, and Macedonia formally apologized in 2018. [s2] German prosecutors had issued warrants for thirteen CIA agents. [s2]"
+      ],
+      "quotes": [
+        {
+          "quote": "The U.S. policy of 'extraordinary rendition' has a human face, and it is mine.",
+          "speaker": "Khaled El-Masri, Los Angeles Times, quoted by the Council of Europe",
+          "date": "2005-12",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2003-12-31",
+          "text": "Stopped at the Macedonian border.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2004-05-28",
+          "text": "Flown out of Afghanistan and left in Albania.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2012-12-13",
+          "text": "European Court of Human Rights rules in his favor.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2018",
+          "text": "Macedonia apologizes.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "European Court Vindicates Rendition Claims, Finds CIA Engaged in Torture (December 13, 2012)",
+          "publisher": "Open Society Justice Initiative (his legal representatives)",
+          "url": "https://www.justiceinitiative.org/newsroom/european-court-vindicates-rendition-claims-finds-cia-engaged-torture",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "El Masri v. 'the Former Yugoslav Republic of Macedonia': compensation and official apology",
+          "publisher": "Council of Europe",
+          "url": "https://www.coe.int/web/impact-convention-human-rights/-/compensation-and-official-apology-for-victim-of-cia-torture-and-secret-rendition-",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "El-Masri v. The Former Yugoslav Republic of Macedonia: case analysis",
+          "publisher": "Columbia Global Freedom of Expression",
+          "url": "https://globalfreedomofexpression.columbia.edu/cases/maced-el-masri-v-former-yugoslav-republic-macedonia/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "prison"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "chanie-wenjack",
+      "name": "Chanie Wenjack",
+      "event": "canada-residential-schools",
+      "role": "Twelve-year-old Anishinaabe boy who died trying to walk home from residential school",
+      "life": "January 19, 1954 – October 23, 1966",
+      "location": {
+        "name": "Near Farlane, Ontario, Canada",
+        "lat": 49.98,
+        "lng": -94.2
+      },
+      "summary": "Chanie Wenjack was sent to a residential school more than 600 km from home. At 12 he ran away to see his father and died of cold and hunger beside the railway line. His death led to an inquest that asked whether the school system was right.",
+      "story": [
+        "Chanie Wenjack was an Anishinaabe boy from Ogoki Post in northern Ontario. At nine he and three of his sisters were sent to the Cecilia Jeffrey school near Kenora, more than 600 km away, where he was called 'Charlie'. [s1]",
+        "On October 16, 1966, he and two friends ran away in light cotton clothing. He said he wanted to see his father. He followed the railway tracks alone with a few matches in a glass jar, through snow squalls and freezing rain. He died on October 23. A train engineer found him beside the line. [s1]",
+        "His family learned of the inquest from the radio and newspapers and were not allowed to attend. [s1] The jury wrote that the system 'causes tremendous emotional and adjustment problems' for the children, and asked for a study of Indian education: 'Is it right?' [s3]",
+        "In 2025 Canada named him a national historic person, saying his story represents the experience of thousands of children. [s2]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1954-01-19",
+          "text": "Born at Ogoki Post.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1966-10-16",
+          "text": "Runs away from Cecilia Jeffrey school.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1966-10-23",
+          "text": "Dies beside the railway line.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1966-11-17",
+          "text": "Inquest held in Kenora.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2025",
+          "text": "Named a national historic person.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Chanie 'Charlie' Wenjack",
+          "publisher": "The Canadian Encyclopedia",
+          "url": "https://www.thecanadianencyclopedia.ca/en/article/charlie-wenjack",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Chanie Wenjack (1954–1966) National Historic Person",
+          "publisher": "Parks Canada",
+          "url": "https://parks.canada.ca/culture/designation/personnage-person/chanie-wenjack",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "The Lonely Death of Chanie Wenjack, by Ian Adams (February 1967)",
+          "publisher": "Maclean's",
+          "url": "https://www.macleans.ca/society/the-lonely-death-of-chanie-wenjack/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "This page uses his own name, Chanie. 'Charlie' was the name given to him at the school.",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "children"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "rigoberta-menchu",
+      "name": "Rigoberta Menchú Tum",
+      "event": "guatemala-maya-genocide",
+      "role": "K'iche' Maya leader who lost her parents and brother and won the 1992 Nobel Peace Prize",
+      "life": "born January 9, 1959, Aldea Chimel, Guatemala",
+      "location": {
+        "name": "Chimel, Quiché, Guatemala",
+        "lat": 15.52,
+        "lng": -90.78
+      },
+      "summary": "Rigoberta Menchú's father, mother and brother were killed by state forces in 1979 and 1980. She fled to Mexico, told the world about the attacks on Guatemala's Maya people and won the Nobel Peace Prize in 1992.",
+      "story": [
+        "Rigoberta Menchú was born in 1959 to a poor K'iche' Maya family and worked as a child on family farms and coffee plantations. [s1]",
+        "Her father was imprisoned and tortured, then joined the Committee of the Peasant Union. Between 1979 and 1980 state forces killed her brother and both her parents. [s1] Her father died in a fire during an occupation of the Spanish embassy in Guatemala City. [s2]",
+        "In 1981 she went into hiding and then into exile in Mexico. She told her life story to an anthropologist, and the 1983 book drew world attention to the army's atrocities. In 1992 she received the Nobel Peace Prize. [s1]",
+        "In 1999 the anthropologist David Stoll reported that parts of the book about her own life were not accurate. The Nobel Committee's secretary answered that the prize had not rested mainly on the autobiography. [s1] The deaths of her parents and brother stand in the Nobel record. [s2]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1959-01-09",
+          "text": "Born in Chimel.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1980",
+          "text": "Her father dies in the Spanish embassy fire.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1981",
+          "text": "Goes into hiding, then exile in Mexico.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1992-10-16",
+          "text": "Nobel Peace Prize announced.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Rigoberta Menchú Tum: Biographical",
+          "publisher": "The Nobel Prize",
+          "url": "https://nobelprize.org/prizes/peace/1992/tum/biographical",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Rigoberta Menchú Tum: Speed read",
+          "publisher": "The Nobel Prize",
+          "url": "https://www.nobelprize.org/prizes/peace/1992/tum/speedread/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "Both opened sources are from the Nobel Prize. Add an independent one."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "genocide",
+        "protest"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "vann-nath",
+      "name": "Vann Nath",
+      "event": "cambodia-khmer-rouge",
+      "role": "Painter kept alive in the S-21 prison to make portraits of Pol Pot, who then painted what he saw",
+      "life": "died September 5, 2011, aged 66",
+      "location": {
+        "name": "Tuol Sleng (S-21), Phnom Penh, Cambodia",
+        "lat": 11.5494,
+        "lng": 104.9176
+      },
+      "summary": "Vann Nath was one of a handful of people known to have survived the Khmer Rouge prison S-21. The guards kept him alive to paint their leaders. Afterward he painted the prison itself and testified against its commander.",
+      "story": [
+        "Vann Nath was an artist from Battambang. He was arrested in December 1977, tortured with electric shocks, and taken to S-21 in Phnom Penh on January 7, 1978. He spent about a month in a mass cell. [s1]",
+        "The prison's commander, Duch, chose him for a workshop because he could paint. For about eleven months he made portraits of Pol Pot. He later saw a prisoner list with a note beside his name: 'keep for use'. On January 7, 1979, he escaped as the regime fell. [s1]",
+        "He painted what he had witnessed, and in 1998 published a memoir. [s2] In June 2009 he became the first survivor to testify at the tribunal trying Duch. [s2] He said he wanted only to see justice done. [s1] He died in Phnom Penh in 2011. [s2]"
+      ],
+      "quotes": [
+        {
+          "quote": "They degraded us. It's indescribable.",
+          "speaker": "Vann Nath, testimony at the trial of Duch",
+          "date": "2009-06-29",
+          "source_id": "s1"
+        },
+        {
+          "quote": "This is my privilege. This is my honor.",
+          "speaker": "Vann Nath, on testifying",
+          "date": "2009-06-29",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1978-01-07",
+          "text": "Brought to S-21.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1979-01-07",
+          "text": "Escapes as the Khmer Rouge fall.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2009-06-29",
+          "text": "Testifies against Duch.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2011-09-05",
+          "text": "Dies in Phnom Penh.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Trial report, June 29, 2009",
+          "publisher": "Cambodia Tribunal Monitor",
+          "url": "https://cambodiatribunal.org/sites/default/files/ctm_blog_6-29-2009.pdf",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Cambodia's 'Killing Fields' painter dies (September 5, 2011)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2011/9/5/cambodias-killing-fields-painter-dies",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "He asked for justice and told the court he did not seek reparations. He wanted young people to understand what happened.",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "genocide",
+        "prison"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "settela-steinbach",
+      "name": "Settela Steinbach",
+      "event": "roma-sinti-genocide",
+      "role": "Nine-year-old Sinti girl, known for decades only as 'the girl with the headscarf'",
+      "life": "December 23, 1934 – summer 1944",
+      "location": {
+        "name": "Westerbork, Netherlands",
+        "lat": 52.917,
+        "lng": 6.607
+      },
+      "summary": "For decades the girl looking out of a deportation train at Westerbork had no name. In the 1990s a journalist found it: Anna Maria 'Settela' Steinbach, a nine-year-old Sinti girl killed at Auschwitz with her family.",
+      "story": [
+        "Anna Maria Steinbach, called Settela, was born in Buchten in the Netherlands on December 23, 1934, one of seven children in a Sinti family. Her father was a trader and violinist. [s1]",
+        "In May 1944 police rounded up Sinti and Roma families and took them to the Westerbork camp. On May 19, 245 Sinti and Roma were deported from there to Auschwitz-Birkenau. [s1] A prisoner, Rudolf Breslauer, had been ordered to film the camp, and caught her face just before the door was bolted. [s2]",
+        "She was killed at Auschwitz with the rest of her family who had been deported, when the camp for Roma and Sinti was destroyed that summer. She was nine. Her father survived and died in 1946. [s1]",
+        "The picture was long taken to show a Jewish girl. In the early 1990s the Dutch journalist Aad Wagenaar found out who she was. [s1]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1934-12-23",
+          "text": "Born in Buchten.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1944-05-19",
+          "text": "Deported from Westerbork.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1944-08",
+          "text": "Killed at Auschwitz-Birkenau (sources differ by days on the date).",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Anna Maria 'Settela' Steinbach",
+          "publisher": "Holocaust Memorial Day Trust",
+          "url": "https://www.hmd.org.uk/resource/anna-maria-settela-steinbach/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Werner Breslauer, Westerbork deportation footage",
+          "publisher": "United States Holocaust Memorial Museum, Experiencing History",
+          "url": "https://perspectives.ushmm.org/item/werner-breslauer-westerbork-deportation-footage",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "Date of death: HMDT gives the night of August 2, 1944; USHMM gives July 31 to August 1."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "genocide"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "consolee-nishimwe",
+      "name": "Consolee Nishimwe",
+      "event": "rwanda-genocide-tutsi",
+      "role": "Survivor who was 14 when her father and three brothers were killed",
+      "life": "aged 14 in 1994",
+      "location": {
+        "name": "Rwanda",
+        "lat": -1.94,
+        "lng": 29.87
+      },
+      "summary": "Consolee Nishimwe was 14 when the genocide began. Her father and three young brothers were killed and she was raped and infected with HIV. She now speaks for survivors, especially women.",
+      "story": [
+        "Consolee Nishimwe remembers a happy childhood in a large family, in a country where Tutsis already faced discrimination. Then radio broadcasts began calling them 'cockroaches' and 'snakes'. [s1]",
+        "In 1994 her family hid for three months. Her father was killed first, then her three brothers, [s1] who were nine, seven and 18 months old. [s2] Her grandparents and uncles were murdered too. Her mother and sisters survived. [s1]",
+        "She was 14. [s2] She was raped during those months and contracted HIV. [s1] She moved to New York, wrote the book Tested to the Limit, and became an advocate for women who survive war. She has said that her faith, her family and telling her story have helped her heal. [s1]"
+      ],
+      "quotes": [
+        {
+          "quote": "I want to be a voice for the genocide survivors, especially women, who are still not able to share their own stories.",
+          "speaker": "Consolee Nishimwe, interview with Africa Renewal",
+          "date": "2016-04",
+          "source_id": "s1"
+        },
+        {
+          "quote": "I will never forget what happened to me.",
+          "speaker": "Consolee Nishimwe, interview with TIME",
+          "date": "2014",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1994",
+          "text": "Her father and brothers are killed; she survives in hiding.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2016-04",
+          "text": "Speaks to the UN's Africa Renewal magazine.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "'I was tested to the limit': Rwanda genocide survivor (April 2016)",
+          "publisher": "United Nations, Africa Renewal",
+          "url": "https://africarenewal.un.org/en/magazine/i-was-tested-limit-rwanda-genocide-survivor",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Rwanda genocide survivor on lasting reminders",
+          "publisher": "TIME",
+          "url": "https://time.com/74113/rwanda-genocide-survivor-lasting-reminders/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "She wants survivors' stories, and those who died, to be remembered.",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "genocide"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "aurora-mardiganian",
+      "name": "Aurora Mardiganian",
+      "event": "armenian-genocide",
+      "role": "Teenage survivor who told her story to millions of Americans",
+      "life": "born 1901, Çemişgezek, Ottoman Empire",
+      "location": {
+        "name": "Çemişgezek, Turkey",
+        "lat": 39.06,
+        "lng": 38.91
+      },
+      "summary": "Aurora Mardiganian was 14 when her father and oldest brother were imprisoned and the rest of the family was deported. She was sold into slavery, escaped, reached America, and became the public face of the genocide.",
+      "story": [
+        "Arshaluys Mardiganian, later called Aurora, was born in 1901 to a well-off Armenian family in Çemişgezek. When she was 14 her father and oldest brother were imprisoned and the rest of the family was deported. [s1]",
+        "Over the next three years she lost members of her family, saw young women tortured and murdered, and was sold as a slave more than once. She escaped to Russian-held territory, where a missionary doctor sheltered her, and was helped on to the United States. [s1]",
+        "Her account became the 1918 book Ravished Armenia, and then a 1919 film. [s2] She was injured and traumatized during the filming, and said it did not capture the true horror. [s1] Between 1918 and 1920 she was the face of the genocide to millions of Americans, and her story helped raise large sums for relief. [s2]",
+        "When she could not go on, look-alikes were hired to appear in her place. She later sued her guardian and won $7,000. She married, had a son, and died alone at 93. [s1]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1901",
+          "text": "Born in Çemişgezek.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1918",
+          "text": "Ravished Armenia is published.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1919-02",
+          "text": "The film premieres in New York.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Aurora Mardiganian and Ravished Armenia (July 22, 2015)",
+          "publisher": "Near East Relief Historical Society",
+          "url": "https://neareastmuseum.com/2015/07/22/aurora-mardiganian-and-ravished-armenia",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Aurora Mardiganian on the Armenian Genocide",
+          "publisher": "USC Shoah Foundation",
+          "url": "https://sfi.usc.edu/node/4453",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "Date of death (her filmed testimony is at the USC Shoah Foundation)."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "genocide",
+        "slavery"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "jane-muthoni-mara",
+      "name": "Jane Muthoni Mara",
+      "event": "mau-mau-emergency",
+      "role": "Kenyan woman tortured in a British screening camp at 15 who took the British government to court",
+      "life": "born about 1939, Embu District, Kenya",
+      "location": {
+        "name": "Gatithi, Kenya",
+        "lat": -0.62,
+        "lng": 37.37
+      },
+      "summary": "Jane Muthoni Mara was about 15 when she was tortured in a British camp to make her confess to an oath. Almost sixty years later she won the right to sue. Britain did not dispute that she had been tortured.",
+      "story": [
+        "Jane Muthoni Mara was born around 1939 in Embu District. In 1954, at about 15, she was arrested and held at Gatithi screening camp. [s2]",
+        "There she was sexually tortured to force a confession that she had taken the Mau Mau oath. The attack was allegedly carried out by a Home Guard under the eyes of a British district officer. [s1] She was not released until 1957. [s2]",
+        "In 2009 she was one of five elderly Kenyans who brought test cases against the British government. [s2] In its judgment of October 5, 2012, the High Court recorded that the government did not dispute that she had suffered torture at the hands of the colonial administration. The judge also noted she had not felt able to talk about it with her husband. [s1]",
+        "The claims ended with an apology from the British government, £19.9 million in compensation for more than 5,000 survivors, and a memorial in Kenya. [s2]"
+      ],
+      "quotes": [
+        {
+          "quote": "I felt completely and utterly violated by this sexual torture, but I continued to insist that I had not taken an oath.",
+          "speaker": "Jane Muthoni Mara, statement published by her lawyers",
+          "date": "",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1954-07",
+          "text": "Tortured at Gatithi screening camp.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1957",
+          "text": "Released.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2009-06-23",
+          "text": "Claims begin in London.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2012-10-05",
+          "text": "High Court rules on whether the case can go ahead; the government does not dispute the torture.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Mutua and others v. Foreign and Commonwealth Office, judgment of October 5, 2012",
+          "publisher": "High Court of Justice, Queen's Bench Division",
+          "url": "https://www.judiciary.uk/wp-content/uploads/JCO/Documents/Judgments/mutua-fco-judgment-05102012.pdf",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "The Mau Mau claims",
+          "publisher": "Leigh Day (the claimants' lawyers)",
+          "url": "https://www.leighday.co.uk/news/cases-and-testimonials/cases/the-mau-mau-claims/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "prison"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "rashida-bee",
+      "name": "Rashida Bee",
+      "event": "bhopal-gas-disaster",
+      "role": "Bhopal survivor who led a 19-day hunger strike and won the Goldman Prize for her campaign",
+      "life": "aged 48 in 2004",
+      "location": {
+        "name": "Bhopal, India",
+        "lat": 23.2599,
+        "lng": 77.4126
+      },
+      "summary": "Rashida Bee ran from the gas with her family on the night of the Bhopal disaster in December 1984. With fellow survivor Champa Devi Shukla she has spent decades demanding a trial, a clean-up and care for the sick.",
+      "story": [
+        "On the night of December 2, 1984, Rashida Bee's household woke to children coughing and choking as gas from the Union Carbide pesticide plant came into the house. The family was separated as they fled. She has said she could run only half a kilometre before she had to stop, and later searched among thousands of bodies for missing relatives. [s1]",
+        "She says her father and other relatives later developed cancers, and that women exposed as babies suffer lasting illness. [s1]",
+        "She and Champa Devi Shukla, another survivor, helped oversee women workers at a stationery business that employs survivors. In 2002 they led a 19-day hunger strike in New Delhi. They demanded that Union Carbide's former chief executive stand trial in Bhopal, and that Dow Chemical pay for health care and clean up the site. [s1]",
+        "In 2004 they shared the Goldman Environmental Prize. They used the money to set up the Chingari Trust, which gives therapy, schooling and medical care to children harmed by the disaster. [s2]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1984-12-02",
+          "text": "Flees the gas with her family.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2002",
+          "text": "Leads a 19-day hunger strike in New Delhi.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2004-04-19",
+          "text": "Receives the Goldman Environmental Prize.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Interview with Rashida Bee and Champa Devi Shukla, by Michelle Nijhuis (April 20, 2004)",
+          "publisher": "Grist",
+          "url": "https://grist.org/article/nijhuis-bee/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "2004 Goldman Prize winners Rashida Bee and Champa Devi Shukla",
+          "publisher": "Goldman Environmental Prize",
+          "url": "https://www.goldmanprize.org/blog/throwback-thursday-2004-goldman-prize-winners-rashida-bee-and-champa-devi-shukla",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "Medical claims are her own account; link them to health studies on the event page."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "health",
+        "protest"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "kim-phuc",
+      "name": "Kim Phuc Phan Thi",
+      "event": "vietnam-war",
+      "role": "Nine-year-old burned by napalm in a photograph seen around the world",
+      "life": "aged 9 in June 1972",
+      "location": {
+        "name": "Trang Bang, Vietnam",
+        "lat": 11.03,
+        "lng": 106.36
+      },
+      "summary": "Kim Phuc was nine when a South Vietnamese plane dropped napalm on her village. The photograph of her running became one of the most famous of the war. She asks to be seen as a person, not a symbol.",
+      "story": [
+        "On June 8, 1972, Kim Phuc was playing in a temple courtyard in Trang Bang when a plane dropped napalm. [s2] The plane was South Vietnamese. Third-degree burns covered about 30 percent of her body. [s1]",
+        "Nick Ut of the Associated Press photographed her running, then drove her to a hospital. She was discharged thirteen months later, after many skin grafts and operations. [s1]",
+        "After the war she was made to leave medical school, and officials used her as a propaganda figure. She studied in Cuba, married, and in 1992 defected during a refuelling stop in Canada. [s1] She lives in Ontario and works with a foundation that helps child victims of war. [s2]",
+        "As a child she resented the picture and felt ashamed. Over time her view changed, and she has written that she is grateful for its power. [s2]"
+      ],
+      "quotes": [
+        {
+          "quote": "We are not symbols. We are human.",
+          "speaker": "Kim Phuc Phan Thi, essay, 'I am not the napalm girl anymore'",
+          "date": "2022-06",
+          "source_id": "s2"
+        },
+        {
+          "quote": "I really wanted to escape from that little girl.",
+          "speaker": "Kim Phuc, interview with the Associated Press",
+          "date": "2012",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1972-06-08",
+          "text": "Burned by napalm at Trang Bang.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1992",
+          "text": "Defects to Canada with her husband.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2022-06",
+          "text": "Publishes an essay fifty years on.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "AP 'napalm girl' photo from Vietnam War turns 40 (2012)",
+          "publisher": "CBS News (Associated Press)",
+          "url": "https://www.cbsnews.com/news/ap-napalm-girl-photo-from-vietnam-war-turns-40",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "It has been 50 years. I am not the 'napalm girl' anymore, by Kim Phuc Phan Thi (June 7, 2022)",
+          "publisher": "The Salt Lake Tribune",
+          "url": "https://www.sltrib.com/opinion/commentary/2022/06/07/kim-phuc-phan-thi-it-has",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "She asks to be seen as a person rather than as 'the napalm girl', so this page does not use the photograph.",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "war"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "john-anjain",
+      "name": "John Anjain",
+      "event": "marshall-islands-nuclear-testing",
+      "role": "Rongelap magistrate who recorded the names of everyone caught in the fallout, including his own son",
+      "life": "died 2004, aged 81",
+      "location": {
+        "name": "Rongelap Atoll, Marshall Islands",
+        "lat": 11.16,
+        "lng": 166.89
+      },
+      "summary": "John Anjain was magistrate of Rongelap when fallout from the Bravo test reached the island in 1954. He wrote down the names of 86 people exposed. His son Lekoj, one year old that day, died of leukemia eighteen years later.",
+      "story": [
+        "On the morning of March 1, 1954, [s2] John Anjain was awake drinking coffee and took the flash of the Bravo hydrogen bomb test for a brilliant sunrise. As magistrate of Rongelap he warned people not to drink the water, which had turned yellow. [s1]",
+        "The islanders were evacuated by ship and did not go home until the end of June 1957. [s2]",
+        "He recorded the names of 86 victims. By 1997, 38 of them had died. Four of his children developed cancer. His son Lekoj, who was one at the time of the test, died of leukemia eighteen years later. [s1] A U.S. government advisory committee also recorded the fatal leukemia, in 1972, of an exposed young man, without naming him. [s2]",
+        "John Anjain kept medical records of the victims, asked the United States for help, and travelled to Japan many times to speak against nuclear weapons. He died in 2004. [s1]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1954-03-01",
+          "text": "The Bravo test at Bikini; fallout reaches Rongelap.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1957-06",
+          "text": "Islanders are returned to Rongelap.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1972",
+          "text": "His son Lekoj dies of leukemia, eighteen years after the test.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2004",
+          "text": "Dies at 81.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "John Anjain",
+          "publisher": "Nuclear Age Peace Foundation",
+          "url": "https://www.wagingpeace.org/?p=8464",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Advisory Committee on Human Radiation Experiments, final report, chapter 12: The Marshallese",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://ehss.energy.gov/ohre/roadmap/achre/chap12_3.html",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "Lekoj Anjain's exact date of death; a Tier 1 source naming him."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "health",
+        "protest"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "victor-jara",
+      "name": "Víctor Jara",
+      "event": "chile-coup-1973",
+      "role": "Folk singer tortured and shot in a Santiago stadium days after the coup",
+      "life": "killed September 1973, aged 40",
+      "location": {
+        "name": "Estadio Víctor Jara, Santiago, Chile",
+        "lat": -33.4447,
+        "lng": -70.6697
+      },
+      "summary": "Víctor Jara was one of Chile's best-loved singers. Soldiers took him from the university where he taught, tortured him in a stadium and shot him 44 times. It took his family almost fifty years to see the final convictions.",
+      "story": [
+        "Víctor Jara was one of Chile's biggest music stars and taught at a university in Santiago. On September 12, 1973, the day after General Pinochet's coup, troops took the campus. [s1] He was arrested, aged 40, and held with about 5,000 others in a sports stadium. [s2]",
+        "He was interrogated and tortured there, and his fingers were crushed. His body was found days later with 44 bullet wounds. [s2]",
+        "His widow and children kept pressing for justice. In 2016 a jury in Florida found a former lieutenant, Pedro Barrientos, liable and ordered him to pay the family 28 million dollars. He was removed to Chile on December 1, 2023, to face criminal charges. [s1]",
+        "In August 2023 Chile's Supreme Court upheld prison terms of up to 25 years for retired soldiers over his murder and that of Littre Quiroga. [s2] The stadium where he was killed now carries his name. [s1]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1973-09-12",
+          "text": "Arrested the day after the coup.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2009",
+          "text": "Reburied in an official ceremony.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2016-06-27",
+          "text": "Florida jury finds a former officer liable.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2023-08",
+          "text": "Chile's Supreme Court upholds the convictions.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Jara v. Barrientos",
+          "publisher": "Center for Justice and Accountability (the family's lawyers)",
+          "url": "https://cja.org/what-we-do/litigation/jara-v-barrientos/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Chile court upholds jail term for retired soldiers over Victor Jara murder (August 29, 2023)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2023/8/29/chile-court-upholds-jail-term-for-retired-soldiers-over-victor-jara-murder",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "Exact date of death."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "prison"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "claudette-colvin",
+      "name": "Claudette Colvin",
+      "event": "montgomery-bus-boycott",
+      "role": "Fifteen-year-old arrested for keeping her bus seat nine months before Rosa Parks",
+      "life": "died January 2026, aged 86",
+      "location": {
+        "name": "Montgomery, Alabama",
+        "lat": 32.3792,
+        "lng": -86.3077
+      },
+      "summary": "Claudette Colvin was 15 when she refused to give up her seat on a Montgomery bus in March 1955. She became a plaintiff in the case that ended bus segregation there. Her conviction was wiped from the record only in 2021.",
+      "story": [
+        "On March 2, 1955, Claudette Colvin was riding home from high school in Montgomery, Alabama, when she was told to give up her seat to a white passenger. She refused and was arrested. [s1]",
+        "She was convicted of breaking the segregation law, disturbing the peace and assaulting the officers, made a ward of the state and placed on indefinite probation. [s2] Rosa Parks was arrested nine months later. [s1]",
+        "On February 1, 1956, she became one of four plaintiffs in Browder v. Gayle. The court struck down bus segregation in Montgomery that June, the Supreme Court upheld the ruling in November, and segregated buses ended there on December 21, 1956. [s2]",
+        "At 82 she asked a court to clear her record, and in December 2021 it did. [s2] Montgomery's mayor said her bravery had too often been overlooked. She died in January 2026. [s1]"
+      ],
+      "quotes": [
+        {
+          "quote": "My mindset was on freedom.",
+          "speaker": "Claudette Colvin, on refusing to give up her seat",
+          "date": "2021",
+          "source_id": "s1"
+        },
+        {
+          "quote": "I told them that history had me glued to the seat.",
+          "speaker": "Claudette Colvin",
+          "date": "2021",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1955-03-02",
+          "text": "Arrested at 15.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1956-11-13",
+          "text": "Supreme Court upholds the ruling in her case.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2021-12",
+          "text": "Her juvenile record is expunged.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2026-01",
+          "text": "Dies at 86.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Claudette Colvin, who refused to move seats on a bus at start of civil rights movement, dies (January 13, 2026)",
+          "publisher": "NPR",
+          "url": "https://www.npr.org/2026/01/13/g-s1-105927/claudette-colvin-obituary-montgomery-bus-civil-rights",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "EJI Remembers Civil Rights Pioneer Claudette Colvin",
+          "publisher": "Equal Justice Initiative",
+          "url": "https://eji.org/news/eji-remembers-civil-rights-pioneer-claudette-colvin/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "racism",
+        "protest"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "azucena-villaflor",
+      "name": "Azucena Villaflor",
+      "event": "argentina-dirty-war",
+      "role": "Founder of the Mothers of Plaza de Mayo, abducted while searching for her son",
+      "life": "April 7, 1924 – disappeared December 10, 1977",
+      "location": {
+        "name": "Sarandí, Buenos Aires, Argentina",
+        "lat": -34.68,
+        "lng": -58.34
+      },
+      "summary": "Azucena Villaflor's son was kidnapped by Argentina's military government in 1976. She brought together other mothers to demand answers, and a year later was kidnapped herself. Her remains were identified in 2005.",
+      "story": [
+        "Azucena Villaflor was a housewife whose son Néstor was kidnapped on November 30, 1976. She joined other relatives of the disappeared and became the first president of the Mothers of Plaza de Mayo. [s1]",
+        "In December 1977 she and other mothers were preparing to publish a newspaper notice listing their missing sons and daughters. [s2] On December 10 she was taken from the street a few blocks from her home. Survivors later said they saw her alive inside the ESMA detention center. [s1]",
+        "For almost 28 years she was one of the disappeared. Forensic anthropologists exhumed remains from a cemetery at General Lavalle, and in 2005 a match with her daughter's DNA showed that one skeleton was hers. The bones there had fractures consistent with a fall from a great height, and the team's working theory is that the dead were thrown from aircraft. [s1]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1976-11-30",
+          "text": "Her son Néstor is kidnapped.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1977-12-10",
+          "text": "Abducted near her home.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2005-05-13",
+          "text": "Her remains are identified by DNA.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Argentina country report: identification of the remains from General Lavalle",
+          "publisher": "Argentine Forensic Anthropology Team (EAAF)",
+          "url": "https://www.eaaf.org/wp-content/uploads/2018/08/argentina-3.pdf",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "'Dirty War' protesters' remains found, by Bill Cormier (July 8, 2005)",
+          "publisher": "Associated Press, via latinamericanstudies.org",
+          "url": "https://www.latinamericanstudies.org/argentina/azucena.htm",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "prison",
+        "protest"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "lorna-cubillo",
+      "name": "Lorna Cubillo",
+      "event": "stolen-generations",
+      "role": "Aboriginal woman taken as a child who sued the Australian government",
+      "life": "1938 – 2020",
+      "location": {
+        "name": "Phillip Creek, Northern Territory, Australia",
+        "lat": -19.3,
+        "lng": 134.2
+      },
+      "summary": "Lorna Cubillo was taken from her family as a small child and raised in a mission home where she was beaten. She took the Australian government to court. The judge accepted that she had been assaulted in the home, but she lost.",
+      "story": [
+        "Lorna Cubillo was born at Banka Banka Station in the Northern Territory and taken from there at about five. [s2] In 1947 she and fifteen other children were driven away from the Phillip Creek settlement to the Retta Dixon Home in Darwin. [s1]",
+        "She and Peter Gunner brought a landmark case against the Commonwealth. [s2] In August 2000 the Federal Court dismissed it. The judge accepted that a missionary at the home had viciously assaulted her and that she had been 'starved for affection'. But the records of why the children were removed were missing and the officials were dead, so he could not decide what the reasons had been. [s1]",
+        "In 2008 she travelled to Canberra to hear the Prime Minister apologize to the Stolen Generations. Her nephew wrote that sorry was enough for her. She died in Darwin in September 2020. [s2]"
+      ],
+      "quotes": [
+        {
+          "quote": "I was happy at Banka Banka Station.",
+          "speaker": "Lorna Cubillo, to the royal commission on child abuse",
+          "date": "",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1947",
+          "text": "Taken from Phillip Creek to the Retta Dixon Home.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2000-08",
+          "text": "Her case is dismissed.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2008",
+          "text": "Hears the national apology in Canberra.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2020-09",
+          "text": "Dies in Darwin.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Cubillo v Commonwealth [2000] FCA 1084, summary of judgment",
+          "publisher": "Federal Court of Australia",
+          "url": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2000/2000fca1084/summaries/2000fca1084-summary",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "A courageous and remarkable woman who should never be forgotten, by Eddie Cubillo (September 14, 2020)",
+          "publisher": "NITV / SBS",
+          "url": "https://www.sbs.com.au/nitv/article/a-courageous-and-remarkable-woman-who-should-never-be-forgotten/5rcuhayep",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "Aboriginal and Torres Strait Islander readers are advised that this page names a person who has died. Her nephew published this tribute under her name.",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "children",
+        "racism"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "jiang-jielian",
+      "name": "Jiang Jielian",
+      "event": "tiananmen-square-protests",
+      "role": "Seventeen-year-old student shot on the way to Tiananmen Square, whose mother became a founder of the Tiananmen Mothers",
+      "life": "June 2, 1972 – June 3, 1989",
+      "location": {
+        "name": "Muxidi, Beijing, China",
+        "lat": 39.907,
+        "lng": 116.337
+      },
+      "summary": "Jiang Jielian climbed out of a window to join his classmates on the night of June 3, 1989, one day after his seventeenth birthday. He was shot from behind. His mother, Ding Zilin, helped found the Tiananmen Mothers.",
+      "story": [
+        "Jiang Jielian was a high-school student in Beijing who had turned 17 the day before. On the night of June 3, 1989, his mother tried to keep him at home. He climbed out of a window and left to meet a classmate. [s1]",
+        "Shortly after 11 p.m. he was shot at Muxidi, on the road to Tiananmen Square. [s2] The bullet hit him from behind and passed through his heart. [s1] Hospital records say he was dead on arrival. [s2]",
+        "His mother, Ding Zilin, taught at Renmin University. She and his father, Jiang Peikun, became leading members of the Tiananmen Mothers, the families of those killed. [s2] His father wrote an inscription for the box that holds his ashes. It begins: 'In these short 17 years.' [s1]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1972-06-02",
+          "text": "Born in Beijing.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1989-06-03",
+          "text": "Shot at Muxidi.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Testimony of Ding Zilin, mother of Jiang Jielian",
+          "publisher": "Human Rights in China",
+          "url": "https://www.hrichina.org/en/testimony-ding-zilin-mother-jiang-jielian",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Jiang Jielian",
+          "publisher": "Human Rights in China, Truth 30",
+          "url": "https://truth30.hrichina.org/jiang_jielian",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "His mother's testimony gives two times, about 11:10 p.m. and about 1:10 a.m."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "protest"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "mazen-al-hamada",
+      "name": "Mazen al-Hamada",
+      "event": "syrian-civil-war",
+      "role": "Activist who told the world about torture in Syrian prisons, then died in one",
+      "life": "found dead December 2024, in his late 40s",
+      "location": {
+        "name": "Damascus, Syria",
+        "lat": 33.5138,
+        "lng": 36.2765
+      },
+      "summary": "Mazen al-Hamada survived torture in Assad's prisons and spent years in Europe describing it. He went back in 2020 and vanished. His family found his body in December 2024, days after the regime fell.",
+      "story": [
+        "Mazen al-Hamada joined the protests against Bashar al-Assad in their earliest days and was arrested several times. He was released in 2013 after a long detention and left for the Netherlands. [s2]",
+        "He spent about seven years speaking openly about what had been done to him and to others, including in the 2017 documentary Syria's Disappeared. [s1]",
+        "In 2020 he went back to Damascus, hoping to free detainees including his nephew. A friend said his mental health had declined. He was detained at the airport and not heard from again. [s1]",
+        "On December 10, 2024, his family identified his body in a hospital morgue. They believed he had been killed only within the past week. [s1] Hundreds of people walked behind his coffin through central Damascus, joined by families of others still missing. [s2]"
+      ],
+      "quotes": [
+        {
+          "quote": "He was incredibly open — more than anyone else that I had spoken to.",
+          "speaker": "Sara Afshar, filmmaker and friend, to CBC",
+          "date": "2024-12-12",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2013",
+          "text": "Released, and leaves for the Netherlands.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2020",
+          "text": "Returns to Damascus and disappears.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2024-12-10",
+          "text": "His family identifies his body.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2024-12-12",
+          "text": "Funeral procession in Damascus.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "As It Happens: obituary of Mazen al-Hamada (December 12, 2024)",
+          "publisher": "CBC Radio",
+          "url": "https://www.cbc.ca/radio/asithappens/mazen-al-hamada-obituary-1.7408753",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Funeral for activist turns into call for justice for other missing Syrians",
+          "publisher": "ABC News (Associated Press)",
+          "url": "https://abcnews.go.com/International/wireStory/funeral-activist-turns-call-justice-missing-syrians-116727994",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "prison",
+        "protest"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "jina-mahsa-amini",
+      "name": "Jina Mahsa Amini",
+      "event": "woman-life-freedom-iran",
+      "role": "Twenty-two-year-old who died after arrest by the morality police, setting off nationwide protests",
+      "life": "died September 16, 2022, aged 22",
+      "location": {
+        "name": "Tehran, Iran",
+        "lat": 35.6892,
+        "lng": 51.389
+      },
+      "summary": "Jina Mahsa Amini, a young Iranian-Kurdish woman, was arrested in Tehran over her headscarf and collapsed 26 minutes after reaching the station. She died three days later. UN investigators found the state responsible.",
+      "story": [
+        "Morality police arrested Jina Mahsa Amini on September 13, 2022, as she left a metro station in Tehran, saying her hijab was 'improper'. She was taken to the Vozara detention facility and collapsed 26 minutes after arriving. [s1]",
+        "She died in hospital on September 16, aged 22. [s2] She was buried in Saqqez the next day, and protests began there right after the funeral and spread across Iran. [s1]",
+        "Iran has denied that she was beaten and has pointed to a childhood medical condition. [s2] The UN fact-finding mission reported in 2024 that it had reasonable grounds to believe she died from external causes, including physical violence in custody. It held the state responsible for her unlawful death. It also found that authorities harassed her family to stop them taking legal action. [s1]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "2022-09-13",
+          "text": "Arrested in Tehran.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2022-09-16",
+          "text": "Dies in hospital.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2022-09-17",
+          "text": "Buried in Saqqez.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2024-03",
+          "text": "UN mission reports its findings.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Report of the independent international fact-finding mission on the Islamic Republic of Iran, A/HRC/55/67",
+          "publisher": "United Nations Human Rights Council",
+          "url": "https://documents.un.org/doc/undoc/gen/g24/008/67/pdf/g2400867.pdf",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Iran is responsible for the 'physical violence' that killed Mahsa Amini in 2022, UN probe finds",
+          "publisher": "PBS NewsHour (Associated Press)",
+          "url": "https://www.pbs.org/newshour/world/iran-is-responsible-for-the-physical-violence-that-killed-mahsa-amini-in-2022-un-probe-finds",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "The family's own words, and a source on their preference for the name Jina."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "prison"
+      ]
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "ebb-cade",
+      "name": "Ebb Cade",
+      "event": "us-human-radiation-experiments",
+      "role": "Construction worker reportedly injected with plutonium after a car accident",
+      "life": "died April 13, 1953, aged about 61",
+      "location": {
+        "name": "Oak Ridge, Tennessee",
+        "lat": 36.0104,
+        "lng": -84.2696
+      },
+      "summary": "Ebb Cade was in hospital after a car crash when he was reportedly injected with plutonium for the atomic bomb project. A doctor later testified that he had not consented.",
+      "story": [
+        "Ebb Cade was 53 and mixed cement for a construction company at Oak Ridge, one of the sites of the atomic bomb project. On March 24, 1945, he was hurt in a car accident and taken to the Army hospital there. [s1]",
+        "On April 10 he was reportedly injected with 4.7 micrograms of plutonium and given the code name HP-12. Fifteen of his teeth were pulled and tested. The records do not make clear whether that was for his health or for the samples. [s1]",
+        "One of the doctors, Joseph Howland, later testified that the patient had not consented. The doctors' accounts of who ordered and gave the injection contradict each other, and a presidential committee could not settle it. [s1]",
+        "He reportedly left the hospital suddenly and moved away. He died of heart failure in Greensboro, North Carolina, in 1953. [s1]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1945-03-24",
+          "text": "Injured in a car accident.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1945-04-10",
+          "text": "Reportedly injected with plutonium.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1953-04-13",
+          "text": "Dies in Greensboro, North Carolina.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Advisory Committee on Human Radiation Experiments, final report, chapter 5: The Manhattan District Experiments",
+          "publisher": "U.S. Department of Energy",
+          "url": "https://ehss.energy.gov/OHRE/roadmap/achre/chap5_2.html",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [
+        "Needs a second, independent source."
+      ],
+      "additions": [
+        "A second source, and anything from his family."
+      ],
+      "themes": [
+        "health"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "xia-shuqin",
+      "name": "Xia Shuqin",
+      "event": "nanjing-massacre",
+      "role": "Survivor whose family was killed in 1937, and who beat a denier in court seventy years later",
+      "life": "a child in December 1937; aged 79 in 2009",
+      "location": {
+        "name": "Nanjing, China",
+        "lat": 32.02,
+        "lng": 118.79
+      },
+      "summary": "Xia Shuqin and her four-year-old sister were the only two of nine people in their home to survive the first day of the Nanjing massacre. When a Japanese author claimed she was not a real witness, she sued him and won.",
+      "story": [
+        "By her account, about 20 Japanese soldiers entered her family's home in Nanjing at about 10 a.m. on December 13, 1937. Seven members of the family were killed, including a newborn. Xia Shuqin and her four-year-old sister were bayoneted but survived. [s1]",
+        "An American missionary filmed her afterward. Historians often cite the film as key evidence of the massacre. [s1]",
+        "A Japanese professor, Shudo Higashinakano, later wrote that she was not the girl in the film. She sued. In November 2007 the Tokyo District Court ordered him and his publisher to pay her 4 million yen, [s2] and the judge said his claim could not be accepted as true. [s1] Japan's Supreme Court made the ruling final in February 2009, when she was 79. [s2]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1937-12-13",
+          "text": "Her family is killed.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2007-11",
+          "text": "Wins her libel case in Tokyo.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2009-02",
+          "text": "Japan's Supreme Court makes the ruling final.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Nanjing survivor wins ¥4 million in libel suit (November 3, 2007)",
+          "publisher": "The Japan Times",
+          "url": "https://japantimes.co.jp/news/2007/11/03/national/nanjing-survivor-wins-4-million-in-libel-suit",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Author on Nanjing loses libel appeal (February 7, 2009)",
+          "publisher": "The Japan Times",
+          "url": "https://japantimes.co.jp/news/2009/02/07/national/author-on-nanjing-loses-libel-appeal",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "The Magee film and diary as a Tier 1 source."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "war"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "vivian-silver",
+      "name": "Vivian Silver",
+      "event": "october-7-attack",
+      "role": "Peace activist who drove patients from Gaza to hospital, killed in her kibbutz",
+      "life": "born in Winnipeg, Canada; killed October 7, 2023, aged 74",
+      "location": {
+        "name": "Kibbutz Be'eri, Israel",
+        "lat": 31.424,
+        "lng": 34.491
+      },
+      "summary": "Vivian Silver spent decades working for peace between Israelis and Palestinians and drove sick people from Gaza to Israeli hospitals. She was killed in the Hamas-led attack on Kibbutz Be'eri. Her family was told 38 days later.",
+      "story": [
+        "Vivian Silver was born in Winnipeg and moved to Israel in 1974. From 1990 she lived in Kibbutz Be'eri, near Gaza, where she and her husband raised two sons. [s2]",
+        "In 2000 she founded an Arab-Jewish center for equality and cooperation, which she co-directed for more than a decade, and she was a founding member of Women Wage Peace. [s2] She volunteered to drive cancer patients from Gaza to hospitals in Israel. [s1]",
+        "On October 7, 2023, attackers entered the kibbutz. For 38 days she was believed to be a hostage, until her remains were identified. She had been killed that day. [s1]",
+        "Her son Yonatan Zeigen said her heart would have been broken by October 7 and by what came after it. [s1]"
+      ],
+      "quotes": [
+        {
+          "quote": "She had a giant spirit.",
+          "speaker": "Yonatan Zeigen, her son, on Israel Radio",
+          "date": "2023-11-14",
+          "source_id": "s1"
+        },
+        {
+          "quote": "We went through three horrific wars in the space of six years.",
+          "speaker": "Vivian Silver, interview with the Associated Press",
+          "date": "2017",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1974",
+          "text": "Moves to Israel.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2014",
+          "text": "Helps found Women Wage Peace.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2023-10-07",
+          "text": "Killed at Kibbutz Be'eri.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2023-11-13",
+          "text": "Her family is told of her death.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Canadian-born Israeli peace activist Vivian Silver is confirmed killed in Oct. 7 Hamas attack (November 14, 2023)",
+          "publisher": "PBS NewsHour (Associated Press)",
+          "url": "https://www.pbs.org/newshour/world/canadian-born-israeli-peace-activist-vivian-silver-is-confirmed-killed-in-oct-7-hamas-attack",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Profile of Vivian Silver (October 2023)",
+          "publisher": "TIME",
+          "url": "https://time.com/6324685/vivian-silver-hamas-hostage-gaza-israel",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "war"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "jackie-duddy",
+      "name": "Jackie Duddy",
+      "event": "bloody-sunday-1972",
+      "role": "Seventeen-year-old boxer shot while running from soldiers on Bloody Sunday",
+      "life": "killed January 30, 1972, aged 17",
+      "location": {
+        "name": "Rossville Flats, Derry, Northern Ireland",
+        "lat": 54.998,
+        "lng": -7.327
+      },
+      "summary": "Jackie Duddy was a factory worker and keen boxer, one of 15 children. A soldier shot him as he ran away. It took a public inquiry and 38 years to say so officially.",
+      "story": [
+        "Jackie Duddy was 17, one of 15 children, and worked in a local factory. Boxing was his passion, and he had fought all over Ireland. [s1]",
+        "On January 30, 1972, soldiers went into the Bogside in Derry. He was the first person hit by their gunfire after they entered. [s1] A single bullet struck his right shoulder. [s2] The photograph of a priest, Father Daly, waving a white handkerchief as the boy's body was carried away became the lasting image of the day. [s1]",
+        "The Bloody Sunday Inquiry reported in 2010 that he was running away from the soldiers when he was shot. Tests showed he had not been firing a weapon. It found that he probably had a stone in his hand. [s2] It said the soldier who most likely shot him may have fired in fear or panic, without proper thought about whether he was a threat. [s1]"
+      ],
+      "quotes": [
+        {
+          "quote": "In our view Jackie Duddy was running away from the soldiers when he was shot.",
+          "speaker": "Report of the Bloody Sunday Inquiry, volume IV, paragraph 55.58",
+          "date": "2010",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1972-01-30",
+          "text": "Shot in the courtyard of the Rossville Flats.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2010",
+          "text": "The Bloody Sunday Inquiry publishes its report.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "The Bloody Sunday victims: their stories and what the 2010 Saville report said about them",
+          "publisher": "The Irish Times",
+          "url": "https://www.irishtimes.com/news/ireland/irish-news/the-bloody-sunday-victims-their-stories-and-what-the-2010-saville-report-said-about-them-1.3825842",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Report of the Bloody Sunday Inquiry, volume IV, chapter 55",
+          "publisher": "The Bloody Sunday Inquiry (UK Government)",
+          "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/279145/0029_iv.pdf",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "protest",
+        "war"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "shinobu-sakamoto",
+      "name": "Shinobu Sakamoto",
+      "event": "minamata-disease",
+      "role": "Woman poisoned by mercury before she was born, who has warned the world since she was 15",
+      "life": "aged 61 in 2017",
+      "location": {
+        "name": "Minamata, Kumamoto, Japan",
+        "lat": 32.21,
+        "lng": 130.41
+      },
+      "summary": "Shinobu Sakamoto was poisoned in the womb by mercury from a chemical plant. At 15 she travelled to Stockholm to tell a UN conference about it. Forty-five years later she did it again in Geneva.",
+      "story": [
+        "Shinobu Sakamoto comes from Minamata, where waste water from a Chisso Corporation chemical plant poisoned the bay and tens of thousands of people who ate from it. [s2] She was exposed before birth, and is one of the few people born with Minamata disease who can still speak. [s1]",
+        "At 15 she went to Stockholm to tell the world about mercury poisoning. [s1] In September 2017, aged 61, she travelled to Geneva for the first meeting of countries that had signed the global treaty on mercury, and spoke to the delegates. [s3]"
+      ],
+      "quotes": [
+        {
+          "quote": "If I don't say something, no one will know about Minamata disease.",
+          "speaker": "Shinobu Sakamoto, before travelling to Geneva",
+          "date": "2017-09",
+          "source_id": "s1"
+        },
+        {
+          "quote": "Please do not allow pollution to occur. Please protect women and children.",
+          "speaker": "Shinobu Sakamoto, to delegates in Geneva",
+          "date": "2017-09-28",
+          "source_id": "s3"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1972",
+          "text": "Travels to Stockholm at 15 to speak about mercury poisoning.",
+          "source_id": "s3"
+        },
+        {
+          "date": "2017-09-28",
+          "text": "Speaks to delegates in Geneva.",
+          "source_id": "s3"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "More than 60 years on, Japan's mercury-poison victims fight to be heard (2017)",
+          "publisher": "IPEN",
+          "url": "https://ipen.org/news/more-60-years-japans-mercury-poison-victims-fight-be-heard",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Minamata disease victims' voices dim with age but still cry for recognition (September 28, 2017)",
+          "publisher": "The Japan Times",
+          "url": "https://japantimes.co.jp/news/2017/09/28/national/minamata-disease-victims-voices-dim-age-still-cry-recognition",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Press release, October 2, 2017",
+          "publisher": "UN Environment Programme, Global Mercury Partnership",
+          "url": "https://www.unep.org/globalmercurypartnership/node/27857",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "She sees it as her duty to tell the world about the dangers of mercury.",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "health",
+        "protest"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "mohamedou-slahi",
+      "name": "Mohamedou Ould Slahi",
+      "event": "guantanamo-detention",
+      "role": "Held for 14 years at Guantánamo without charge, and wrote a diary of it by hand",
+      "life": "born 1970, Mauritania",
+      "location": {
+        "name": "Guantánamo Bay, Cuba",
+        "lat": 19.9,
+        "lng": -75.13
+      },
+      "summary": "Mohamedou Ould Slahi was held at Guantánamo from 2002 to 2016 and never charged with a crime. U.S. investigators confirmed that he was abused. His handwritten account became a best-selling book.",
+      "story": [
+        "Mohamedou Ould Slahi won a scholarship to Germany and worked there as an engineer before going home to Mauritania in 2000. He has acknowledged fighting with al-Qaeda in Afghanistan in the early 1990s, against its communist government. [s1] [s2] U.S. officials accused him of recruiting three of the men involved in the September 11 attacks. [s2]",
+        "In 2001 he went in voluntarily for questioning. He was sent to a prison in Jordan, then to Bagram in Afghanistan, and in August 2002 to Guantánamo. [s1] A Justice Department investigation found that he was subjected there to beatings, extreme isolation, shackling, forced nudity, strobe lights and loud music. A military prosecutor declined to bring a case because he had been tortured. Slahi says he confessed falsely after threats to his mother. [s2]",
+        "In 2010 a federal judge ordered his release, but the government appealed [s1] and the ruling was set aside. [s2] His mother died in 2012 without seeing him again. His 466-page handwritten manuscript was published, with redactions, as Guantánamo Diary in 2015. He was released on October 17, 2016. [s1]"
+      ],
+      "quotes": [
+        {
+          "quote": "I feel grateful and indebted to the people who have stood by me.",
+          "speaker": "Mohamedou Ould Slahi, on his release",
+          "date": "2016-10-17",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2002-08",
+          "text": "Taken to Guantánamo Bay.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2010",
+          "text": "A federal judge orders his release; the government appeals.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2015-01",
+          "text": "Guantánamo Diary is published.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2016-10-17",
+          "text": "Released to Mauritania.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Finally Free: Guantánamo Diary Author Released After 14 Years (October 17, 2016)",
+          "publisher": "American Civil Liberties Union (his legal representatives)",
+          "url": "https://www.aclu.org/news/national-security/finally-free-guantanamo-diary-author-released-after-14-years",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Report on Mohamedou Ould Slahi and Guantánamo Diary, transcript",
+          "publisher": "NPR",
+          "url": "https://www.npr.org/transcripts/461878675",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "Tier 1: Slahi v. Obama opinion and the Justice Department Inspector General's report."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "prison"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "anne-frank",
+      "name": "Anne Frank",
+      "event": "holocaust",
+      "role": "Fifteen-year-old whose diary became the best-known voice of the Holocaust",
+      "life": "June 12, 1929 – February or March 1945",
+      "location": {
+        "name": "Prinsengracht 263, Amsterdam, Netherlands",
+        "lat": 52.3752,
+        "lng": 4.884
+      },
+      "summary": "Anne Frank hid with her family in Amsterdam for two years and kept a diary. They were found in August 1944. She died of typhus at Bergen-Belsen weeks before it was liberated. She was 15.",
+      "story": [
+        "Anne Frank was born in Frankfurt on June 12, 1929. After the Nazis came to power in 1933 her Jewish family moved to Amsterdam. Germany occupied the Netherlands in May 1940 and began deporting Jews from there in 1942. [s1]",
+        "On July 5, 1942, her sister Margot received a call-up, and the next day the family went into hiding behind her father's business at Prinsengracht 263. [s2] Four other people joined them. Helpers brought food at great risk, and Anne wrote in her diary. [s1]",
+        "On August 4, 1944, they were found and arrested. They were sent to Westerbork and then, on the last transport from there, to Auschwitz. In November Anne and Margot were moved to Bergen-Belsen. Both died of typhus in February or March 1945. British troops reached the camp on April 15. [s1]",
+        "Her father, Otto, was the only one of the eight to survive. [s2] Miep Gies, one of the helpers, had saved Anne's writing and gave it to him. [s1] The diary was first published in June 1947, in 3,000 copies. [s2]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1929-06-12",
+          "text": "Born in Frankfurt am Main.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1942-07-06",
+          "text": "The family goes into hiding.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1944-08-04",
+          "text": "Arrested.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1945-02",
+          "text": "Dies at Bergen-Belsen in February or March.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1947-06",
+          "text": "The diary is published.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Anne Frank Biography: Who was Anne Frank?",
+          "publisher": "United States Holocaust Memorial Museum",
+          "url": "https://encyclopedia.ushmm.org/content/en/article/anne-frank-biography",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Who was Anne Frank?",
+          "publisher": "Anne Frank House",
+          "url": "https://annefrank.org/en/anne-frank/who-was-anne-frank",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "The USHMM gives February or March 1945; the Anne Frank House gives February."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "genocide"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "mary-turner",
+      "name": "Mary Turner",
+      "event": "racial-terror-lynching",
+      "role": "Twenty-one-year-old killed by a mob for speaking out against her husband's lynching",
+      "life": "killed May 19, 1918, aged 21",
+      "location": {
+        "name": "Folsom's Bridge, near Valdosta, Georgia",
+        "lat": 31.05,
+        "lng": -83.38
+      },
+      "summary": "Mary Turner said in public that her husband's lynching was wrong. The next day a mob killed her too. She was 21 and eight months pregnant. No one was ever charged.",
+      "story": [
+        "In May 1918 a white farmer known for abusing Black workers was killed in Brooks County, Georgia. White mobs answered by killing Black people across the area. On May 18 they lynched Hayes Turner, whom they accused of helping. [s1]",
+        "His wife, Mary Turner, was 21 and eight months pregnant. [s2] She spoke out publicly against his killing. On May 19 a mob killed her and her unborn child at Folsom's Bridge, north of Valdosta. [s1]",
+        "At least seven Black people are confirmed to have been lynched. [s1] The historical marker says at least eleven. No charges were ever brought. [s2]",
+        "The marker to her was put up in 2010. It was vandalized so badly that it was taken down in 2020, and a new one was dedicated in 2021. [s2]"
+      ],
+      "quotes": [
+        {
+          "quote": "No charges were ever brought against known or suspected participants in these crimes.",
+          "speaker": "Text of the historical marker",
+          "date": "2010",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1918-05-18",
+          "text": "Her husband, Hayes Turner, is lynched.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1918-05-19",
+          "text": "Killed at Folsom's Bridge.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2010",
+          "text": "A historical marker is erected.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2021",
+          "text": "The marker is rededicated after vandalism.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "May 19, 1918: white mob lynches Mary Turner",
+          "publisher": "Equal Justice Initiative, A History of Racial Injustice",
+          "url": "https://calendar.eji.org/racial-injustice/may/19",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Mary Turner and the Lynching Rampage of 1918",
+          "publisher": "James Madison University, Lynching Markers",
+          "url": "https://sites.lib.jmu.edu/lynchingmarkers/?p=1193",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "We state how she was killed only in outline. Tier 1: Walter White's 1918 NAACP investigation."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "racism",
+        "protest"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "hatidza-mehmedovic",
+      "name": "Hatidža Mehmedović",
+      "event": "srebrenica-genocide",
+      "role": "Mother who lost her husband and both sons, and went back to Srebrenica to live",
+      "life": "1952 – July 22, 2018",
+      "location": {
+        "name": "Srebrenica, Bosnia and Herzegovina",
+        "lat": 44.1064,
+        "lng": 19.2972
+      },
+      "summary": "Hatidža Mehmedović's husband and two sons were killed in the Srebrenica genocide. She went back to live there alone, founded an association of mothers, and lived to see Ratko Mladić convicted.",
+      "story": [
+        "When Bosnian Serb forces took Srebrenica on July 11, 1995, Hatidža Mehmedović was separated from her husband, Abdullah, and their sons, Azmir, 21, and Almir, 18, and put on a bus. She thought they would be together again in a few days. All three were murdered, and so were her brothers. [s1]",
+        "In 2002 she returned to live in Srebrenica alone [s1] and led the Mothers of Srebrenica, the association of victims' relatives. [s2] In 2010 she buried her husband and sons. Only two small bones of Azmir had been found. [s1]",
+        "In November 2017 she was in The Hague when Ratko Mladić was convicted of genocide and sentenced to life in prison. She died in Sarajevo on July 22, 2018, aged 65. [s1]"
+      ],
+      "quotes": [
+        {
+          "quote": "I am a woman who lives in Srebrenica alone. I am a woman that once had a husband. I am a mother that gave birth to two sons.",
+          "speaker": "Hatidža Mehmedović",
+          "date": "",
+          "source_id": "s1"
+        },
+        {
+          "quote": "I never believed I could live this life as I live it now. But I do.",
+          "speaker": "Hatidža Mehmedović, to the journalist Adnan Rondić",
+          "date": "",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1995-07-11",
+          "text": "Separated from her husband and sons.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2002",
+          "text": "Returns to Srebrenica.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2010",
+          "text": "Buries her husband and sons.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2018-07-22",
+          "text": "Dies at 65.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Hatidža Mehmedović",
+          "publisher": "Holocaust Memorial Day Trust",
+          "url": "https://hmd.org.uk/?p=13026",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Hatidza Mehmedovic, head of Mothers of Srebrenica, dies at 65 (July 24, 2018)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/amp/features/2018/7/24/hatidza-mehmedovic-head-of-mothers-of-srebrenica-dies-at-65",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "genocide"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "zitkala-sa",
+      "name": "Zitkála-Šá",
+      "event": "federal-indian-boarding-schools",
+      "role": "Yankton Dakota writer who told what boarding school had taken from her",
+      "life": "February 22, 1876 – January 26, 1938",
+      "location": {
+        "name": "Wabash, Indiana",
+        "lat": 40.7978,
+        "lng": -85.8205
+      },
+      "summary": "Zitkála-Šá was eight when missionaries took her to a boarding school in Indiana. In 1900 she published her own account of having her hair cut off there. She lost a teaching job for her criticism and became a leading campaigner for Native rights.",
+      "story": [
+        "Zitkála-Šá was born on the Yankton reservation in South Dakota in 1876. At eight she was taken by Quaker missionaries to a school in Wabash, Indiana, and called Gertrude Simmons. [s1]",
+        "In 1900 she described the day the school cut the children's hair. She hid under a bed. They found her, dragged her out and tied her to a chair while she fought them. [s2]",
+        "She later taught at the Carlisle Indian school and was fired in 1901 after writing critically about the boarding school system. [s1]",
+        "She went on to help create the opera Sun Dance, published a report on the exploitation of Native people in Oklahoma, and in 1926 founded the National Council of American Indians with her husband. She led it until her death. She is buried in Arlington National Cemetery. [s1]"
+      ],
+      "quotes": [
+        {
+          "quote": "I remember being dragged out, though I resisted by kicking and scratching wildly.",
+          "speaker": "Zitkála-Šá, The School Days of an Indian Girl",
+          "date": "1900",
+          "source_id": "s2"
+        },
+        {
+          "quote": "Then I lost my spirit.",
+          "speaker": "Zitkála-Šá, The School Days of an Indian Girl",
+          "date": "1900",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1884",
+          "text": "Taken to boarding school in Wabash, Indiana.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1900",
+          "text": "Publishes The School Days of an Indian Girl.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1901",
+          "text": "Fired from Carlisle.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1926",
+          "text": "Founds the National Council of American Indians.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1938-01-26",
+          "text": "Dies in Washington, D.C.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Zitkala-Ša (Red Bird / Gertrude Simmons Bonnin)",
+          "publisher": "U.S. National Park Service",
+          "url": "https://home.nps.gov/people/zitkala-sa.htm",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "The School Days of an Indian Girl (1900)",
+          "publisher": "Her own account, text hosted by the University of Warwick",
+          "url": "https://warwick.ac.uk/fac/arts/english/currentstudents/postgraduates/pgmodules/narrativesofamericanempire/zitkala-sa_school_days_of_an_indian_girl.pdf",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "This page uses Zitkála-Šá, the name she wrote under.",
+      "review_notes": [],
+      "additions": [
+        "The NPS page gives 1938 in one place and 1928 in another for her death."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "children",
+        "protest"
+      ]
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "harriet-jacobs",
+      "name": "Harriet Jacobs",
+      "event": "slavery-united-states",
+      "role": "Woman who hid for seven years in a crawl space to escape slavery, then wrote her own story",
+      "life": "1813 – March 7, 1897",
+      "location": {
+        "name": "Edenton, North Carolina",
+        "lat": 36.0579,
+        "lng": -76.6077
+      },
+      "summary": "Harriet Jacobs was left to a child in a will when she was eleven. To escape the man who controlled her, she hid in a crawl space for seven years. She reached the North in 1842 and wrote her own account of slavery.",
+      "story": [
+        "Harriet Jacobs was born into slavery in Edenton, North Carolina, in 1813. Her first owner taught her to read. When that owner died, Harriet, aged eleven, was left to the woman's niece, and the niece's father, Dr. James Norcom, became her real master. For years she resisted his sexual threats. [s1]",
+        "In the summer of 1835 she hid in a crawl space in her grandmother's house. She stayed there for seven years. In 1842 she escaped north by boat and found her children. Norcom kept searching for her, and she had to keep moving. She was freed in 1852. [s1]",
+        "Her book, Incidents in the Life of a Slave Girl, was published in Boston in late 1860 under the name Linda Brent. During the Civil War she did relief work and founded a school with her daughter in Alexandria, Virginia. [s1]",
+        "The book was not reprinted in her lifetime. Scholars recognized its importance after a new edition in 1987. [s1]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1813",
+          "text": "Born in Edenton, North Carolina.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1835",
+          "text": "Goes into hiding.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1842",
+          "text": "Escapes to the North.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1860",
+          "text": "Her book is published.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1897-03-07",
+          "text": "Dies in Washington, D.C.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Harriet A. Jacobs: biography",
+          "publisher": "Documenting the American South, University of North Carolina at Chapel Hill",
+          "url": "https://docsouth.unc.edu/fpn/jacobs/bio.html",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "She published under a pseudonym while enslavers still had power. Her own name has been restored to the book.",
+      "review_notes": [
+        "Needs a second, independent source."
+      ],
+      "additions": [
+        "Quote her own book from the Documenting the American South text; add a second source."
+      ],
+      "themes": [
+        "slavery"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "ferdousi-priyabhashini",
+      "name": "Ferdousi Priyabhashini",
+      "event": "bangladesh-1971",
+      "role": "Sculptor and one of the first Birangona to say publicly what she had survived",
+      "life": "February 19, 1947 – March 6, 2018",
+      "location": {
+        "name": "Khulna, Bangladesh",
+        "lat": 22.8456,
+        "lng": 89.5403
+      },
+      "summary": "Ferdousi Priyabhashini was held and raped by Pakistani forces for months in 1971, then shunned by people who knew her. In 1999 she told her story in public under her own name, and she became one of Bangladesh's best-known sculptors.",
+      "story": [
+        "Ferdousi Priyabhashini was born in Khulna in 1947. In 1971 she was working at a jute mill to support her mother, her brothers and sisters and her three children. [s2]",
+        "Pakistani forces took her captive during the war. In her autobiography she wrote that she was raped for more than seven months. Afterward her co-workers shunned her and called her a collaborator. [s2]",
+        "In 1999 she described what had happened to her at the Bangladesh National Museum. She is credited as the first woman to identify herself publicly as a Birangona, the title meaning 'war heroine' given to women raped in the war. [s1]",
+        "She made sculptures, shown in at least 16 exhibitions, [s2] and campaigned for war crimes trials. In 2010 she received Bangladesh's highest state honor. [s1] [s2] She died in Dhaka in March 2018, aged 71. [s2]"
+      ],
+      "quotes": [],
+      "timeline": [
+        {
+          "date": "1947-02-19",
+          "text": "Born in Khulna.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1971",
+          "text": "Held captive during the war.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1999",
+          "text": "Speaks publicly for the first time.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2010",
+          "text": "Receives the Independence Award.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2018-03",
+          "text": "Dies in Dhaka.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Ferdousi Priyabhashini passes away (March 2018)",
+          "publisher": "The Daily Star (Bangladesh)",
+          "url": "https://www.thedailystar.net/arts-entertainment/ferdousi-priyabhashini-passes-away-1544326",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Report on Ferdousi Priyabhashini's life and death (March 8, 2018)",
+          "publisher": "BenarNews",
+          "url": "https://www.benarnews.org/english/news/bengali/bangladesh-independence-03082018163134.html",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "She chose to be named, and to speak for women who could not.",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "war",
+        "slavery"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "tursunay-ziyawudun",
+      "name": "Tursunay Ziyawudun",
+      "event": "xinjiang-uyghur-detention",
+      "role": "Uyghur camp survivor who testified to the U.S. Congress",
+      "life": "detained twice in Xinjiang, the second time from March 2018",
+      "location": {
+        "name": "Künes County, Xinjiang, China",
+        "lat": 43.45,
+        "lng": 83.26
+      },
+      "summary": "Tursunay Ziyawudun was held twice in Chinese camps. She told the U.S. Congress that she was beaten and raped there and that other women disappeared. She says she speaks for those who did not survive.",
+      "story": [
+        "Tursunay Ziyawudun comes from Künes county in the region she calls East Turkistan, which China calls Xinjiang. In her testimony to a U.S. congressional commission on March 1, 2022, she said she had been locked up in camps two different times. The second time began in March 2018 and lasted close to a year. [s1]",
+        "She described high walls, cameras and armed guards. Detainees had to memorize Communist Party songs and swear loyalty. She said guards beat her, and that one night she was taken from her cell and raped by three officers. She said other women were taken in the same way, and that some never came back. [s1]",
+        "She reached the United States with help from the U.S. government and the Uyghur Human Rights Project. [s1] On May 6, 2021, she testified for the first time before elected officials, at the House Foreign Affairs Committee. [s2] She has asked countries to accept more Uyghur refugees and to fund care for survivors of torture. [s1]"
+      ],
+      "quotes": [
+        {
+          "quote": "I must speak up, as a survivor, for all those who have not survived.",
+          "speaker": "Tursunay Ziyawudun, to the House Foreign Affairs Committee",
+          "date": "2021-05-06",
+          "source_id": "s2"
+        },
+        {
+          "quote": "I am only beginning to overcome this suffering by telling my story.",
+          "speaker": "Tursunay Ziyawudun, to the Congressional-Executive Commission on China",
+          "date": "2022-03-01",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2018-03",
+          "text": "Detained for the second time.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2021-05-06",
+          "text": "Testifies to a House committee.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2022-03-01",
+          "text": "Testifies to the Congressional-Executive Commission on China.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Testimony of Tursunay Ziyawudun, March 1, 2022",
+          "publisher": "Congressional-Executive Commission on China, via ecoi.net",
+          "url": "https://www.ecoi.net/en/file/local/2069912/CECC+Hearing+Testimony+-+Tursunay+Ziyawudun.pdf",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Uyghur camp survivor's testimony heard by US House Foreign Affairs Committee (May 7, 2021)",
+          "publisher": "Uyghur Human Rights Project",
+          "url": "https://uhrp.org/statement/uyghur-camp-survivors-testimony-heard-by-us-house-foreign-affairs-committee/",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "She asks governments to act, not for sympathy for herself.",
+      "review_notes": [],
+      "additions": [
+        "China's government's response to her account, with a source."
+      ],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "prison"
+      ]
+    },
+    {
+      "status": "published",
+      "last_checked": "2026-12-22",
+      "changelog": [
+        {
+          "date": "2026-12-22",
+          "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        }
+      ],
+      "id": "elizabeth-coppin",
+      "name": "Elizabeth Coppin",
+      "event": "magdalene-laundries",
+      "role": "Survivor of three Magdalene laundries who took Ireland to the United Nations",
+      "life": "born May 21, 1949, Killarney, Ireland",
+      "location": {
+        "name": "Cork, Ireland",
+        "lat": 51.8985,
+        "lng": -8.4756
+      },
+      "summary": "Elizabeth Coppin was committed to an industrial school at two and sent to the first of three Magdalene laundries at 14. She has spent more than twenty years asking Ireland for a proper investigation.",
+      "story": [
+        "Elizabeth Coppin was born in Killarney in 1949 to an unmarried 19-year-old. When she was two, a court committed her to an industrial school in Tralee run by nuns. [s1]",
+        "In March 1964 she was moved to a Magdalene laundry in Cork, and later to two more. In the second, she says, her hair was cut off and her name was changed to Enda. [s1] She says she was held against her will and subjected to forced labour, and denied her identity and privacy. [s2] She got out in April 1968. [s1]",
+        "She moved to England, married, had two children and became a teacher. In 1997 she reported the abuse to the Irish police. [s1] Her High Court case was struck out in 2000 because of the delay. [s2]",
+        "She then took Ireland to the UN Committee Against Torture. In 2022 it ruled for the state, saying Ireland had done what was necessary to investigate. Three members disagreed. She had received payments under two state schemes, which required her to sign waivers. [s2]"
+      ],
+      "quotes": [
+        {
+          "quote": "They failed to protect me and thousands of other women like me.",
+          "speaker": "Elizabeth Coppin, to The Irish Times",
+          "date": "2020-02",
+          "source_id": "s1"
+        },
+        {
+          "quote": "I could feel the blood draining from me.",
+          "speaker": "Elizabeth Coppin, on hearing the UN decision",
+          "date": "2023-02",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1951-08",
+          "text": "Committed to an industrial school at two.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1964-03-19",
+          "text": "Sent to a Magdalene laundry in Cork.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1968-04",
+          "text": "Leaves the laundries.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2022-10-31",
+          "text": "UN committee's decision is published.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Magdalene survivor: 'It feels like Ireland is abusing us again' (February 2020)",
+          "publisher": "The Irish Times",
+          "url": "https://www.irishtimes.com/news/social-affairs/magdalene-survivor-it-feels-like-ireland-is-abusing-us-again-1.4175704?mode=amp",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Report on the UN decision in Elizabeth Coppin's case (February 19, 2023)",
+          "publisher": "The Journal (Ireland)",
+          "url": "https://thejournal.ie/elizabeth-coppin-uncat-decision-5997125-Feb2023",
+          "archived_url": "",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-22",
+      "themes": [
+        "slavery"
+      ]
     }
   ]
 }
