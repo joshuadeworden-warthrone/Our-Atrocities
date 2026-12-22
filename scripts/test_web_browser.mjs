@@ -31,6 +31,8 @@ try{
   assert.match(await row.locator('blockquote').first().textContent(),/Book III documented the program/);
   assert(await row.locator('.web-ev a[href^="https://"]').count()>0,'evidence links to its sources');
   // Click a point in the drawing.
+  // Opening the evidence can leave the page scrolled so that the fixed header covers this part of the map. Bring the map back into view, as a reader would.
+  await page.evaluate(()=>document.querySelector('#web-stage canvas').scrollIntoView({block:'center',behavior:'instant'}));
   // Wait until the drawing has stopped and the point keeps its place on the screen; a fixed pause is too short on a busy machine.
   const [x,y]=await page.evaluate(async()=>{let last='',same=0;for(let i=0;i<600&&same<12;i++){await new Promise(requestAnimationFrame);const now=window.OAWeb.at('fbi').join();same=window.OAWeb.still()&&now===last?same+1:0;last=now;}return window.OAWeb.at('fbi');});
   await page.evaluate(()=>{window.taps=[];for(const t of ['pointerdown','pointerup','pointercancel'])document.addEventListener(t,e=>window.taps.push([t,e.target.id||e.target.className||e.target.tagName,Math.round(e.clientX),Math.round(e.clientY),Math.round(scrollY)].join(' ')),true);});
