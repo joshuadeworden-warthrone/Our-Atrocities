@@ -1,5 +1,5 @@
-/* Two pages inside every topic web: "Trace a dollar" (money moving from payer to middleman to result)
-   and "Who benefited, who paid". topic-webs.js hands over its tools through OAWebTrail.start(kit). */
+/* The money page inside every topic web: "Trace a dollar" (money moving from payer to middleman to result),
+   which ends on "Who benefited, who paid". A web with no payment records shows only the second part. topic-webs.js hands over its tools through OAWebTrail.start(kit). */
 (function () {
   'use strict';
   var kit, esc, page, NS = 'http://www.w3.org/2000/svg';
@@ -18,9 +18,9 @@
         return '<li class="is-' + s.role + '"><button type="button" data-trail-step="' + i + '"><span class="tr-role">' + ROLES[s.role] + '</span><span class="tr-medal">' + kit.glyph(s.kind) + '</span><b>' + esc(s.name) + '</b>' + (s.amount ? '<strong>' + esc(s.amount) + '</strong>' : '') + '</button></li>'; }).join('') + '</ol></div>' +
       '<div class="tr-bar"><button type="button" class="btn" data-trail-move="-1">Back</button><button type="button" class="btn primary" id="tr-play">Play</button><button type="button" class="btn" data-trail-move="1">Next</button><span id="tr-count"></span></div>' +
       '<div class="tr-seat"><div class="tr-caption" id="tr-caption" aria-live="polite"></div></div>' +
-      '<p class="tr-note">The trail shows where records or reporting say the money went. It does not show that everyone along it knew how it would end.</p>';
-    show(0); pipes();
-    if (window.ResizeObserver) { watcher = new ResizeObserver(pipes); watcher.observe(page.querySelector('.tr-stage')); }
+      '<p class="tr-note">The trail shows where records or reporting say the money went. It does not show that everyone along it knew how it would end.</p>' + sides(w);
+    show(0); pipes(); threads();
+    if (window.ResizeObserver) { watcher = new ResizeObserver(function () { pipes(); threads(); }); watcher.observe(page.querySelector('.tr-stage')); watcher.observe(page.querySelector('.lg')); }
   }
   function pipes() { // the pipe between each pair of points, drawn through the middle of their icons
     if (!flow) return;
@@ -42,7 +42,7 @@
   }
   function show(i) {
     at = i; seat(); mark(); var s = flow.steps[i], last = i === flow.steps.length - 1;
-    document.getElementById('tr-caption').innerHTML = '<p class="tw-kind">' + ROLES[s.role] + '</p><h3>' + esc(s.name) + (s.amount ? ' <strong>' + esc(s.amount) + '</strong>' : '') + '</h3><p class="tr-says">' + esc(s.says) + '</p>' + kit.proofLine(s.proof) + '<details><summary>Read the evidence</summary>' + kit.evidence(s.ev) + '</details>' + (s.point ? '<a class="tr-back" href="#web=' + web.id + '&amp;point=' + encodeURIComponent(s.point) + '">See this point in the web</a>' : '');
+    document.getElementById('tr-caption').innerHTML = '<p class="tw-kind">' + ROLES[s.role] + '</p><h3>' + esc(s.name) + (s.amount ? ' <strong>' + esc(s.amount) + '</strong>' : '') + '</h3><p class="tr-says">' + esc(s.says) + '</p>' + kit.proofLine(s.proof) + '<details><summary>Read the evidence</summary>' + kit.evidence(s.ev) + '</details>' + (s.point ? '<a class="tr-back" href="#web=' + web.id + '&amp;point=' + encodeURIComponent(s.point) + '">See this point in the web</a>' : '') + (last ? '<button type="button" class="btn primary tr-on" data-trail-end>See who benefited, and who paid</button>' : '');
     document.getElementById('tr-count').textContent = 'Step ' + (i + 1) + ' of ' + flow.steps.length;
     page.querySelector('[data-trail-move="-1"]').disabled = i === 0; page.querySelector('[data-trail-move="1"]').disabled = last;
     label(); if (small.matches) { pipes(); if (i) page.querySelectorAll('.tr-stage>ol>li')[i].scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); }
@@ -69,11 +69,22 @@
   function move(i) { var skip = pouring; halt(); if (i === at + 1 && !skip) { pouring = true; pour(at, function () { pouring = false; show(i); }); } else show(i); label(); }
 
   /* ---------- who benefited, who paid ---------- */
-  function rows(list) { return list.map(function (r) { return '<li>' + (r.figure ? '<strong>' + esc(r.figure) + '</strong>' : '') + '<b>' + esc(r.name) + '</b><p>' + esc(r.says) + '</p><details><summary>' + { record: 'Official record', reported: 'Reported', alleged: 'Alleged, not decided' }[r.proof] + ': read the evidence</summary>' + kit.evidence(r.ev) + '</details>' + (r.point ? '<a class="tr-back" href="#web=' + web.id + '&amp;point=' + encodeURIComponent(r.point) + '">See it in the web</a>' : '') + '</li>'; }).join(''); }
-  function ledger(w) {
-    close(); web = w; page.hidden = false; var l = w.ledger;
-    page.innerHTML = '<div class="lg"><svg aria-hidden="true"></svg><section class="lg-side is-gained"><h2>Who benefited</h2><ul>' + rows(l.gained) + '</ul></section><div class="lg-hub"><b>' + esc(w.title) + '</b><span>' + esc(w.when) + '</span></div><section class="lg-side is-paid"><h2>Who paid</h2><ul>' + rows(l.paid) + '</ul></section></div>' +
-      '<p class="tr-note">' + (l.note ? esc(l.note) + ' ' : '') + 'Both lists are short on purpose, and neither is complete. Someone on the left did not always cause the harm on the right.</p>';
+  var AFTER = { tried: 'Put on trial', convicted: 'Convicted', fined: 'Paid a penalty', settled: 'Paid a settlement', repaid: 'Paid compensation', ordered: 'Ordered to stop', finding: 'Officially found', regret: 'Regret, no apology', pardoned: 'Pardoned', undone: 'Freed on appeal', nothing: 'Nobody punished', free: 'Nobody jailed', undecided: 'Not decided yet', unknown: 'Unknown' }; // the list is checked in scripts/build_web.py
+  function proof(r) { return '<details><summary>' + { record: 'Official record', reported: 'Reported', alleged: 'Alleged, not decided' }[r.proof] + ': read the evidence</summary>' + kit.evidence(r.ev) + '</details>' + (r.point ? '<a class="tr-back" href="#web=' + web.id + '&amp;point=' + encodeURIComponent(r.point) + '">See it in the web</a>' : ''); }
+  function rows(list) { return list.map(function (r) { return '<li>' + (r.figure ? '<strong>' + esc(r.figure) + '</strong>' : '') + '<b>' + esc(r.name) + '</b><p>' + esc(r.says) + '</p>' + proof(r) + '</li>'; }).join(''); }
+  function sides(w) { // the same layout every time: one number, money on the left, people on the right, then what happened afterward
+    var l = w.ledger, top = l[l.headline[0]][l.headline[1]];
+    function rest(side) { return l[side].length > 1 ? l[side].filter(function (r) { return r !== top; }) : l[side]; }
+    return '<section class="lg-end" id="lg-end" tabindex="-1" aria-labelledby="lg-title"><h2 id="lg-title">Who benefited, who paid</h2>' +
+      '<div class="lg-top is-' + l.headline[0] + '"><strong>' + esc(top.figure) + '</strong><div><b>' + esc(top.name) + '</b><p>' + esc(top.says) + '</p>' + proof(top) + '</div></div>' +
+      '<div class="lg"><svg aria-hidden="true"></svg><section class="lg-side is-gained"><h3>Who benefited</h3><ul>' + rows(rest('gained')) + '</ul></section><div class="lg-hub"><b>' + esc(w.title) + '</b><span>' + esc(w.when) + '</span></div><section class="lg-side is-paid"><h3>Who paid</h3><ul>' + rows(rest('paid')) + '</ul></section></div>' +
+      '<section class="lg-after"><h3>What happened afterward</h3>' + (l.after.length ? '<ul>' + l.after.map(function (r) { return '<li class="is-' + r.is + '"><span class="lg-is">' + AFTER[r.is] + '</span><div><b>' + esc(r.name) + '</b><p>' + esc(r.says) + '</p>' + proof(r) + '</div></li>'; }).join('') + '</ul>' : '<ul><li class="is-unknown"><span class="lg-is">Unknown</span><div><p>The records used in this web do not say whether anyone was punished, or whether anyone was paid back.</p></div></li></ul>') + '</section>' +
+      '<p class="tr-note">' + (l.note ? esc(l.note) + ' ' : '') + 'These lists are short on purpose, and none is complete. Someone on the left did not always cause the harm on the right.</p></section>';
+  }
+  function toEnd(smooth) { var end = document.getElementById('lg-end'); end.focus({ preventScroll: true }); end.scrollIntoView({ block: 'start', behavior: smooth && !calm.matches ? 'smooth' : 'instant' }); }
+  function ledger(w) { // on a web with money trails this is the lower half of the same page
+    if (w.flows.length) { trail(w, w.flows[0].id); toEnd(); return; }
+    close(); web = w; page.hidden = false; page.innerHTML = sides(w);
     threads(); if (window.ResizeObserver) { watcher = new ResizeObserver(threads); watcher.observe(page.querySelector('.lg')); }
   }
   function threads() { // from the web in the middle to every row
@@ -89,6 +100,7 @@
   function start(k) {
     kit = k; esc = k.esc; page = document.getElementById('tw-page');
     page.addEventListener('click', function (e) {
+      if (e.target.closest('[data-trail-end]')) { halt(); label(); toEnd(true); return; }
       var b = e.target.closest('#tr-play,[data-trail-move],[data-trail-step]'); if (!b || !flow) return;
       if (b.id === 'tr-play') play(); else if (b.dataset.trailMove) move(at + +b.dataset.trailMove); else move(+b.dataset.trailStep);
     });

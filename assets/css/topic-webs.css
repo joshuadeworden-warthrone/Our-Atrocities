@@ -236,16 +236,24 @@
 .lg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 250px minmax(0,1fr);gap:0 70px}.lg>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none}
 .lg path{stroke-width:2;stroke-opacity:.6}.lg path.is-gained{stroke:#e3b873}.lg path.is-paid{stroke:#e98f7d}.lg circle.is-gained{fill:#e3b873}.lg circle.is-paid{fill:#e98f7d}
 .lg-hub{align-self:center;z-index:1;padding:18px 16px;text-align:center;border:1px solid #b8975f;border-radius:14px;background:#0c111a}.lg-hub b{display:block;font:500 23px/1.2 var(--serif)}.lg-hub span{display:block;margin-top:5px;font-size:13px;color:var(--accent)}
-.lg-side h2{font-size:28px}.lg-side.is-gained h2{color:#ecc98c}.lg-side.is-paid h2{color:#f0a797}.lg-side ul{list-style:none;margin:16px 0 0;padding:0}.lg-side li{margin:0 0 28px}
+.lg-side h3{margin:0;font-size:28px}.lg-side.is-gained h3{color:#ecc98c}.lg-side.is-paid h3{color:#f0a797}.lg-side ul{list-style:none;margin:16px 0 0;padding:0}.lg-side li{margin:0 0 28px}
 .lg-side.is-gained{text-align:right}.is-gained details[open]{text-align:left}.is-gained details[open] summary{text-align:right}
 .lg-side li>strong{display:block;font:500 clamp(30px,3.1vw,44px)/1.08 var(--serif)}.is-gained li>strong{color:#f0cf93}.is-paid li>strong{color:#f3b1a3}
 .lg-side li>b{display:block;font:500 21px/1.3 var(--serif)}.lg-side li>p{margin:3px 0 2px;color:#c0c7d1;line-height:1.5}
+/* the panel every money trail ends on: one number, both sides, what happened afterward */
+.lg-end{scroll-margin-top:84px}.lg-end:focus{outline:none}.tr-stage~.lg-end{margin-top:34px;padding-top:32px;border-top:1px solid #35404d}.lg-end>h2{margin:0 0 20px;font-size:clamp(25px,2.6vw,36px)}
+.lg-top{display:flex;align-items:center;gap:12px 34px;margin:0 0 44px;padding:24px 30px;border-radius:12px;background:#0c111a}.lg-top>strong{flex:none;max-width:50%;font:500 clamp(44px,6.4vw,92px)/1 var(--serif)}.lg-top.is-gained>strong{color:#f0cf93}.lg-top.is-paid>strong{color:#f3b1a3}
+.lg-top>div{max-width:560px}.lg-top b{display:block;font:500 25px/1.3 var(--serif)}.lg-top p{margin:3px 0 4px;font-size:17px;line-height:1.5;color:#c8ced7}.lg-top.is-gained details[open],.lg-top.is-gained details[open] summary{text-align:left}
+.lg-after{margin:14px 0 22px}.lg-after h3{margin:0 0 8px;font-size:28px}.lg-after ul{list-style:none;margin:0;padding:0}.lg-after li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px;margin:0;padding:17px 0;border-top:1px solid #283341}
+.lg-is{color:#a9dcc0;font:600 16px/1.7 var(--sans)}:is(.is-pardoned,.is-undone,.is-nothing,.is-free,.is-regret)>.lg-is{color:#f0a797}.is-undecided>.lg-is{color:#ecd08f}.lg-after .is-unknown>.lg-is{justify-self:start;align-self:start;padding:0 10px;border:1px dashed #8d95a1;border-radius:6px;color:#dfe5ee}
+.lg-after b{display:block;font:500 21px/1.3 var(--serif)}.lg-after p{max-width:720px;margin:3px 0 2px;line-height:1.5;color:#c8ced7}.tr-on{display:block;margin:16px 0 0}
 @media(max-width:1024px){.lg{grid-template-columns:1fr 200px 1fr;gap:0 36px}}
 @media(max-width:760px){
  .tw-page{padding:20px 16px}.tr-stage ol{flex-direction:column;gap:22px;padding:0}.tr-stage>ol>li:nth-child(even){padding:0}.tr-stage>ol>li:nth-child(even) button{margin:0}
  .tr-stage button{display:grid;grid-template-columns:58px 1fr;column-gap:16px;text-align:left;align-items:center;align-content:center;padding:0;min-height:62px}
  .tr-medal{width:56px;height:56px;margin:0 1px;grid-column:1;grid-row:1/4}.tr-medal svg{width:26px;height:26px}.tr-role,.tr-stage b,.tr-stage button strong{grid-column:2}.is-now .tr-medal{transform:none}
  .tr-bar{position:sticky;bottom:0;z-index:3;margin:0 -16px;background:#0c111a;border-top:1px solid #35404d;padding:9px 8px;gap:8px}.tr-bar .btn{padding:9px 13px}.tr-bar #tr-play{min-width:96px}.tr-stage .tr-caption{margin:6px 0 0 74px;padding:0;border:0;min-height:0}.tr-stage .tr-caption .tw-kind,.tr-stage .tr-caption h3{display:none}.tr-says{font-size:16.5px;margin:0}.tw-tabs{gap:12px}.tw-tabs a{font-size:14px}
+ .lg-top{flex-direction:column;align-items:flex-start;padding:20px}.lg-top>strong{max-width:100%}.lg-after li{grid-template-columns:1fr}
  .lg{grid-template-columns:1fr;gap:22px}.lg>svg{display:none}.lg-hub{order:-1}.lg-side.is-gained,.is-gained details[open] summary{text-align:left}.lg-side li{padding-left:14px;border-left:3px solid #e3b873}.lg-side.is-paid li{border-color:#e98f7d}
 }
 @media(prefers-reduced-motion:reduce){.tr-stage *{transition:none!important}}

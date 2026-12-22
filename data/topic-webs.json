@@ -3043,6 +3043,7 @@
    ],
    "left_out": "Unproven claims, such as a “client list”, murder or intelligence work, are not drawn. Nobody is shown only because their name is in the files, and no survivor is named unless they chose to speak in public.",
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "figure": "$170 million",
@@ -3098,6 +3099,26 @@
         "quote": "nearly 100 individual survivors whose lives have been turned upside down by the DOJ's latest release."
        }
       ]
+     }
+    ],
+    "after": [
+     {
+      "is": "convicted",
+      "name": "Ghislaine Maxwell",
+      "says": "A jury found her guilty. She is serving 20 years.",
+      "point": "maxwell"
+     },
+     {
+      "is": "settled",
+      "name": "JPMorgan Chase",
+      "says": "It paid survivors $290 million in a settlement.",
+      "point": "jpmorgan"
+     },
+     {
+      "is": "unknown",
+      "name": "The pages held back",
+      "says": "The Justice Department kept nearly 3 million pages. Nobody outside knows what they say.",
+      "point": "withheld"
      }
     ]
    },
@@ -4002,6 +4023,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "name": "The United States",
@@ -4026,7 +4048,8 @@
       "says": "They lost land faster after the war than before it.",
       "point": "land"
      }
-    ]
+    ],
+    "after": []
    }
   },
   {
@@ -4224,6 +4247,7 @@
    ],
    "ties": [],
    "ledger": {
+    "headline": "paid:1",
     "gained": [
      {
       "figure": "22 million acres",
@@ -4250,7 +4274,8 @@
        }
       ]
      }
-    ]
+    ],
+    "after": []
    }
   },
   {
@@ -4452,6 +4477,7 @@
     }
    ],
    "ledger": {
+    "headline": "gained:0",
     "gained": [
      {
       "figure": "Nearly half",
@@ -4482,7 +4508,8 @@
        }
       ]
      }
-    ]
+    ],
+    "after": []
    }
   },
   {
@@ -4769,6 +4796,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "figure": "4 million",
@@ -4815,6 +4843,14 @@
         "quote": "more than 300 Black soldiers were reported killed."
        }
       ]
+     }
+    ],
+    "after": [
+     {
+      "is": "convicted",
+      "name": "Henry Wirz",
+      "says": "The commander of the Andersonville prison was tried and executed in 1865.",
+      "point": "andersonville"
      }
     ]
    }
@@ -5103,6 +5139,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "figure": "$20 million",
@@ -5122,6 +5159,14 @@
       "name": "Cuban villagers",
       "says": "Many starved in Spain’s camps before the war.",
       "point": "camps"
+     }
+    ],
+    "after": [
+     {
+      "is": "convicted",
+      "name": "General Jacob Smith",
+      "says": "A court found him guilty over Samar. His sentence was a scolding, and he retired.",
+      "point": "samar"
      }
     ]
    }
@@ -5425,6 +5470,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "figure": "Enormous profits",
@@ -5456,6 +5502,25 @@
       "name": "Belgian and French civilians",
       "says": "The German army killed them in the first autumn.",
       "point": "civilians"
+     }
+    ],
+    "after": [
+     {
+      "is": "repaid",
+      "name": "Germany",
+      "says": "The Treaty of Versailles made it accept blame for the war and pay reparations.",
+      "point": "versailles"
+     },
+     {
+      "is": "convicted",
+      "name": "Leaders of the Armenian genocide",
+      "says": "An Ottoman court sentenced four of them to death. They were not there to hear it.",
+      "evidence": [
+       {
+        "record": "armenian-genocide",
+        "quote": "sentenced Talaat, Enver, Djemal and Dr. Nazim to death in absentia"
+       }
+      ]
      }
     ]
    }
@@ -5786,6 +5851,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "figure": "$1.25 billion",
@@ -5844,6 +5910,31 @@
       "name": "Japanese Americans",
       "says": "Their own government locked them up without charges.",
       "point": "camps"
+     }
+    ],
+    "after": [
+     {
+      "is": "tried",
+      "name": "Nazi leaders",
+      "says": "Twenty-two of the main leaders were tried at Nuremberg.",
+      "point": "nuremberg"
+     },
+     {
+      "is": "repaid",
+      "name": "Japanese Americans",
+      "says": "Congress apologized in 1988 and paid $20,000 to each survivor who qualified.",
+      "evidence": [
+       {
+        "record": "civil-liberties-act-1988",
+        "quote": "paid $20,000 to each eligible survivor"
+       }
+      ]
+     },
+     {
+      "is": "unknown",
+      "name": "Unit 731",
+      "says": "Japan’s germ warfare unit destroyed its files. How many people it killed will never be known exactly.",
+      "point": "unit731"
      }
     ]
    }
@@ -6164,6 +6255,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "figure": "Almost tripled",
@@ -6201,6 +6293,25 @@
         "quote": "between 5,000 and 7,000 South Korean civilians"
        }
       ]
+     }
+    ],
+    "after": [
+     {
+      "is": "regret",
+      "name": "No Gun Ri",
+      "says": "President Clinton said he deeply regretted the deaths. He did not apologize.",
+      "evidence": [
+       {
+        "record": "no-gun-ri-massacre",
+        "quote": "President Clinton issued a statement of regret on January 11, 2001 and announced a commemorative memorial fund, but did not apologize."
+       }
+      ]
+     },
+     {
+      "is": "unknown",
+      "name": "The missing logbook",
+      "says": "The journal that could show who gave the orders is gone from the National Archives.",
+      "point": "log"
      }
     ]
    }
@@ -6623,6 +6734,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "name": "North Vietnam’s government",
@@ -6657,6 +6769,34 @@
        {
         "record": "vietnam-war",
         "quote": "the U.S. dropped some 270 million cluster bomblets"
+       }
+      ]
+     }
+    ],
+    "after": [
+     {
+      "is": "convicted",
+      "name": "Lieutenant William Calley",
+      "says": "He was the only man convicted for My Lai. He was released after just under four years of house arrest.",
+      "evidence": [
+       {
+        "record": "my-lai-massacre",
+        "quote": "only Lt. William Calley was convicted, of 22 counts of premeditated murder in 1971."
+       },
+       {
+        "record": "my-lai-massacre",
+        "quote": "he was released after just under four years of house arrest."
+       }
+      ]
+     },
+     {
+      "is": "nothing",
+      "name": "Hundreds of soldiers",
+      "says": "The Army’s own records show they went unpunished for crimes against civilians.",
+      "evidence": [
+       {
+        "record": "vietnam-war",
+        "quote": "Declassified Army records show hundreds of soldiers went unpunished for crimes against Vietnamese civilians."
        }
       ]
      }
@@ -6977,6 +7117,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "name": "Kuwait’s rulers",
@@ -7013,7 +7154,8 @@
       "says": "Iraq said this many civilians died at Amiriyah.",
       "point": "amiriyah"
      }
-    ]
+    ],
+    "after": []
    }
   },
   {
@@ -7332,6 +7474,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "figure": "$771 billion",
@@ -7377,6 +7520,20 @@
       "name": "Afghan women and girls",
       "says": "They are shut out of school and most jobs.",
       "point": "women"
+     }
+    ],
+    "after": [
+     {
+      "is": "finding",
+      "name": "Australian special forces",
+      "says": "An official inquiry found that they unlawfully killed prisoners and civilians.",
+      "point": "australia"
+     },
+     {
+      "is": "unknown",
+      "name": "The interrogation tapes",
+      "says": "The CIA destroyed 92 videotapes of its interrogations.",
+      "point": "tapes"
      }
     ]
    }
@@ -7758,6 +7915,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "name": "Kellogg Brown & Root",
@@ -7793,6 +7951,20 @@
       "figure": "14",
       "name": "People in Nisour Square",
       "says": "The Blackwater guards convicted for it were pardoned.",
+      "point": "nisour"
+     }
+    ],
+    "after": [
+     {
+      "is": "free",
+      "name": "Haditha",
+      "says": "No Marine served prison time.",
+      "point": "haditha"
+     },
+     {
+      "is": "pardoned",
+      "name": "The Blackwater guards",
+      "says": "Four were convicted for Nisour Square. President Trump pardoned them in 2020.",
       "point": "nisour"
      }
     ]
@@ -8626,6 +8798,14 @@
         {
          "source": "sackler74",
          "quote": "has become legally effective"
+        },
+        {
+         "source": "sackler74",
+         "quote": "a $7.4 billion settlement reached with Purdue Pharma and its owners"
+        },
+        {
+         "source": "sackler74",
+         "quote": "to communities across the country over the next 15 years"
         }
        ]
       }
@@ -9098,6 +9278,7 @@
     }
    ],
    "ledger": {
+    "headline": "gained:0",
     "gained": [
      {
       "figure": "$771 billion",
@@ -9168,6 +9349,32 @@
         "quote": "The 346 people killed"
        }
       ]
+     }
+    ],
+    "after": [
+     {
+      "is": "fined",
+      "name": "Purdue Pharma",
+      "says": "It agreed to plead guilty over OxyContin, in a resolution of more than $8 billion.",
+      "point": "purdue"
+     },
+     {
+      "is": "settled",
+      "name": "The Sackler family",
+      "says": "Under a settlement now in force, victims and communities get $7.4 billion over 15 years.",
+      "point": "sackler"
+     },
+     {
+      "is": "fined",
+      "name": "HSBC",
+      "says": "It gave up $1.256 billion over drug cartel money. It was not prosecuted.",
+      "point": "hsbc"
+     },
+     {
+      "is": "fined",
+      "name": "Boeing",
+      "says": "It paid over $2.5 billion after misleading regulators about a plane that crashed twice.",
+      "point": "boeing"
      }
     ]
    }
@@ -10037,6 +10244,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "figure": "38.8%",
@@ -10076,6 +10284,20 @@
       "says": "A union says Alden cut this much of the staff at its papers, on average.",
       "proof": "reported",
       "point": "alden"
+     }
+    ],
+    "after": [
+     {
+      "is": "fined",
+      "name": "Sinclair",
+      "says": "It paid $48 million. Regulators said it had run sponsored stories without saying so.",
+      "point": "sinclair"
+     },
+     {
+      "is": "settled",
+      "name": "Fox",
+      "says": "It paid Dominion $787 million over false claims about its voting machines.",
+      "point": "dominion"
      }
     ]
    }
@@ -10213,6 +10435,10 @@
         {
          "source": "amztrial",
          "quote": "The case has not been tried. There is no liability holding."
+        },
+        {
+         "source": "amztrial",
+         "quote": "has a bench trial set for March 29, 2027."
         }
        ],
        "proof": "alleged",
@@ -10683,6 +10909,7 @@
     }
    ],
    "ledger": {
+    "headline": "gained:0",
     "gained": [
      {
       "figure": "$26.3 billion",
@@ -10724,6 +10951,26 @@
       "name": "Concertgoers",
       "says": "The Justice Department said Ticketmaster controlled about this much of concert ticketing.",
       "point": "live"
+     }
+    ],
+    "after": [
+     {
+      "is": "ordered",
+      "name": "Google",
+      "says": "A judge banned its exclusive search deals. He did not break the company up.",
+      "point": "gorder"
+     },
+     {
+      "is": "undecided",
+      "name": "Live Nation and Ticketmaster",
+      "says": "A jury found that they operated as a monopoly. A judge has yet to decide the penalty.",
+      "point": "live"
+     },
+     {
+      "is": "undecided",
+      "name": "Amazon",
+      "says": "The government’s case is set for trial in March 2027.",
+      "point": "amazon"
      }
     ]
    }
@@ -11268,6 +11515,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "name": "Everyone",
@@ -11301,6 +11549,20 @@
       "name": "Martin Luther King Jr.",
       "says": "He was killed on April 4, 1968.",
       "point": "king"
+     }
+    ],
+    "after": [
+     {
+      "is": "convicted",
+      "name": "Three killed in Mississippi",
+      "says": "Seven of 18 defendants were found guilty in 1967. None was found guilty of murder.",
+      "point": "freedom"
+     },
+     {
+      "is": "unknown",
+      "name": "The King recordings",
+      "says": "What the FBI recorded of Martin Luther King Jr. is still sealed.",
+      "point": "kingtapes"
      }
     ]
    }
@@ -11892,6 +12154,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "name": "The Shah of Iran",
@@ -11953,6 +12216,20 @@
         "quote": "the military governments of Argentina, Chile, Uruguay, Paraguay, Bolivia and Brazil"
        }
       ]
+     }
+    ],
+    "after": [
+     {
+      "is": "ordered",
+      "name": "Assassination",
+      "says": "President Ford banned it by executive order in 1976.",
+      "point": "ban"
+     },
+     {
+      "is": "unknown",
+      "name": "The MKUltra files",
+      "says": "The CIA destroyed most of them. The number of victims is not known.",
+      "point": "mkultra"
      }
     ]
    }
@@ -12457,6 +12734,7 @@
     }
    ],
    "ledger": {
+    "headline": "paid:0",
     "gained": [
      {
       "name": "Cotton planters and traders",
@@ -12492,6 +12770,26 @@
       "name": "People lynched",
       "says": "Documented in twelve Southern states between 1877 and 1950.",
       "point": "lynching"
+     }
+    ],
+    "after": [
+     {
+      "is": "nothing",
+      "name": "The people who lynched",
+      "says": "They were never held accountable.",
+      "point": "lynching"
+     },
+     {
+      "is": "undone",
+      "name": "The Colfax killers",
+      "says": "Three men were convicted. The courts threw the convictions out.",
+      "point": "colfax"
+     },
+     {
+      "is": "unknown",
+      "name": "The names",
+      "says": "For seventy years the census counted enslaved people without writing down who they were.",
+      "point": "names"
      }
     ]
    }
@@ -13339,6 +13637,7 @@
     }
    ],
    "ledger": {
+    "headline": "gained:0",
     "gained": [
      {
       "figure": "$6.3 billion",
@@ -13403,6 +13702,26 @@
       "name": "Taxpayers",
       "says": "Lost in one sales tax fraud.",
       "point": "moby"
+     }
+    ],
+    "after": [
+     {
+      "is": "convicted",
+      "name": "Hanno Berger",
+      "says": "A court sentenced the tax lawyer to eight years in prison.",
+      "point": "berger"
+     },
+     {
+      "is": "fined",
+      "name": "Danske Bank",
+      "says": "It agreed to give up more than $2 billion.",
+      "point": "danske"
+     },
+     {
+      "is": "unknown",
+      "name": "Who ordered the bomb?",
+      "says": "Five people were jailed for the murder of Daphne Caruana Galizia. Nobody has been convicted of ordering it.",
+      "point": "mastermind"
      }
     ]
    }
@@ -13976,6 +14295,7 @@
     }
    ],
    "ledger": {
+    "headline": "gained:0",
     "gained": [
      {
       "figure": "$126 million",
@@ -14022,7 +14342,21 @@
       "point": "boeing"
      }
     ],
-    "note": "What a conflict of interest costs is hard to count. This is the one case here where a settlement put a number on it."
+    "note": "What a conflict of interest costs is hard to count. This is the one case here where a settlement put a number on it.",
+    "after": [
+     {
+      "is": "convicted",
+      "name": "Darleen Druyun",
+      "says": "She was sentenced to nine months in federal prison.",
+      "point": "druyun"
+     },
+     {
+      "is": "settled",
+      "name": "Boeing",
+      "says": "It paid $615 million to settle that case and another one.",
+      "point": "boeing"
+     }
+    ]
    }
   }
  ],
