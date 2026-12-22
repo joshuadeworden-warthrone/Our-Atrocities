@@ -12,12 +12,12 @@
     movement: ['Movements and armed groups', 'Movement or armed group', '#d99a5b'], law: ['Laws and policies', 'Law or policy', '#8fb89d'],
     investigation: ['Investigations and courts', 'Investigation or court', '#7fc4bd'], outcome: ['Apology and redress', 'Apology or redress', '#c3d58c']
   };
-  var ORDER = Object.keys(KINDS);
+  var ORDER = Object.keys(KINDS), SHORT = { event: 'Events', person: 'People', government: 'Governments', military: 'Military', organization: 'Organizations', corporation: 'Companies', movement: 'Movements', law: 'Laws', investigation: 'Courts and inquiries', outcome: 'Redress' };
   var LEVELS = {
     statement: 'Quoted from the archive record', checked: 'Checked statement from the People page',
     record: 'From the record’s own entry; its sources are listed together', archive: 'Editorial grouping, not a historical claim'
   };
-  var STARTS = [['church-committee-and-fisa', 'One Senate inquiry and the secret programs it documented'], ['srebrenica-genocide', 'A genocide, two international courts and the men convicted'],
+  var STARTS = [['church-committee-and-fisa', 'One Senate inquiry and the secret programs it documented', 'The Church Committee'], ['srebrenica-genocide', 'A genocide, two international courts and the men convicted'],
     ['my-lai-massacre', 'The massacre, the cover-up inquiry and who was held to account'], ['holocaust', 'From the crime to the Nuremberg courtroom'],
     ['stolen-generations', 'Child removal, a national inquiry and an apology'], ['us-supreme-court', 'Rulings that upheld injustice, and rulings that ended it']];
   var MAX_RING = 56, PANEL_CAP = 30;
@@ -80,7 +80,7 @@
       });
       pts.forEach(function (p) { p.vx -= p.x * .012 * heat; p.vy -= p.y * .019 * heat; p.x += p.vx; p.y += p.vy; p.vx *= .62; p.vy *= .62; });
     }
-    pts.forEach(function (p) { p.n.tx = p.x; p.n.ty = p.y; p.n.r = 3.2 + Math.min(11, Math.sqrt(p.d) * 1.25); p.n.d = p.d; });
+    pts.forEach(function (p) { p.n.tx = p.x; p.n.ty = p.y; p.n.r = 3.8 + Math.min(11, Math.sqrt(p.d) * 1.3); p.n.d = p.d; });
     hidden = 0;
   }
   function layoutFocus() {
@@ -143,7 +143,7 @@
     shownLinks.forEach(function (l) {
       var a = byId[l.a], b = byId[l.b], x1 = sx(a.x), y1 = sy(a.y), x2 = sx(b.x), y2 = sy(b.y), own = lane ? lane.links.indexOf(l) !== -1 : lit && (l.a === lit.id || l.b === lit.id);
       var spoke = focusId && (l.a === focusId || l.b === focusId);
-      ctx.globalAlpha = own ? .95 : lane ? .08 : hover ? .1 : focusId ? (spoke ? .6 : .2) : .5;
+      ctx.globalAlpha = own ? .95 : lane ? .08 : hover ? .1 : focusId ? (spoke ? .6 : .2) : a.d > 60 || b.d > 60 ? .16 : .72; // an entry linked to almost everything would hide every other pattern
       ctx.strokeStyle = own ? '#ecc987' : '#b0905c'; ctx.lineWidth = own ? (lane ? 2.6 : 1.5) : (l.level === 'statement' || l.level === 'checked') ? 1 : .65;
       ctx.setLineDash(l.review ? [4, 4] : l.level === 'archive' ? [1, 4] : []);
       var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, bend = .11;
@@ -185,7 +185,7 @@
     if (lane) limit = 40;
     for (var i = 0, count = 0; i < pick.length && count < limit; i++) {
       var n = pick[i]; if ((hover || lane) && !near[n.id]) break;
-      var x = sx(n.x), y = sy(n.y), size = Math.min(16, 11.5 + n.r * .3); if (x < 0 || x > W || y < 0 || y > H) continue;
+      var x = sx(n.x), y = sy(n.y), size = Math.min(17, 13 + n.r * .28); if (x < 0 || x > W || y < 0 || y > H) continue;
       ctx.font = '500 ' + size + 'px "Source Serif 4",Georgia,serif';
       var text = clip(n.name, 210), w = ctx.measureText(text).width, r = radius(n), flip = x + r + 6 + w > W - 4, left = flip ? x - r - 6 - w : x + r + 6;
       if (left < 2) continue;
@@ -271,7 +271,7 @@
   function renderPanel() {
     if (!focusId && path) { panel.innerHTML = '<h2>The path, step by step</h2><p class="web-about">Open any step to read its quote and sources.</p>' + chain(trail[0], path.steps); panel.scrollTop = 0; return; }
     if (!focusId) {
-      panel.innerHTML = '<h2>Start with a story</h2><p class="web-about">Or select any point in the web. Threads from records still under review stay off until you turn them on, and are drawn dashed.</p><ul class="web-starts">' + STARTS.filter(function (s) { return byId[s[0]]; }).map(function (s) { return '<li><button type="button" data-open="' + s[0] + '"><b>' + esc(byId[s[0]].name) + '</b><span>' + esc(s[1]) + '</span></button></li>'; }).join('') + '</ul>'; return;
+      panel.innerHTML = '<h2>Start with a story</h2><p class="web-about">Or click any point on the map to see what it links to.</p><ul class="web-starts">' + STARTS.filter(function (s) { return byId[s[0]]; }).map(function (s) { return '<li><button type="button" data-open="' + s[0] + '">' + icon(byId[s[0]].kind) + '<b>' + esc(s[2] || byId[s[0]].name) + '</b><span>' + esc(s[1]) + '</span></button></li>'; }).join('') + '</ul>'; return;
     }
     var n = byId[focusId], list = linksOf(n.id), held = touching[n.id].filter(function (l) { return l.review; }).length;
     panel.innerHTML = '<p class="web-kind">' + icon(n.kind) + esc(KINDS[n.kind][1]) + (n.status === 'review' ? ' · Record under review' : '') + '</p><h2>' + esc(n.name) + '</h2><p class="web-about">' + esc(n.about || '') + '</p><div class="web-actions">' +
@@ -284,7 +284,7 @@
     $('web-back').hidden = !focusId && !path;
     if (picking) { $('web-heading').textContent = picking.length ? 'From ' + byId[picking[0]].name + '. Now choose the second point.' : 'Choose the first point.'; return; }
     if (path && !focusId) { $('web-heading').textContent = 'The path you traced'; return; }
-    $('web-heading').textContent = focusId ? (hidden ? 'Showing ' + (shown.length - 1) + ' of ' + (shown.length - 1 + hidden) + ' connected entries. The panel lists all.' : plural(shown.length - 1, 'connected entry', 'connected entries')) : plural(shown.length, 'entry', 'entries') + ', ' + plural(shownLinks.length, 'sourced connection', 'sourced connections');
+    $('web-heading').textContent = focusId ? (hidden ? 'Showing ' + (shown.length - 1) + ' of ' + (shown.length - 1 + hidden) + ' connected entries. The panel lists all.' : plural(shown.length - 1, 'connected entry', 'connected entries')) : plural(shown.length, 'entry', 'entries') + ', ' + plural(shownLinks.length, 'sourced connection', 'sourced connections') + '. Click any point.';
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-open],[data-trace],[data-more],[data-review]'); if (!b) return;
@@ -314,11 +314,11 @@
 
   /* ---------- filters, search, list ---------- */
   function legend() {
-    $('web-legend').innerHTML = ORDER.map(function (k) { return '<button type="button" data-kind="' + k + '" aria-pressed="' + !off[k] + '">' + icon(k) + KINDS[k][0] + '</button>'; }).join('') + '<button type="button" class="web-review" aria-pressed="' + showReview + '">Include records under review</button>';
+    $('web-legend').innerHTML = ORDER.map(function (k) { return '<button type="button" data-kind="' + k + '" aria-pressed="' + !off[k] + '" title="' + (off[k] ? 'Show ' : 'Hide ') + KINDS[k][0].toLowerCase() + '">' + icon(k) + SHORT[k] + '</button>'; }).join('') + (ORDER.some(function (k) { return off[k]; }) ? '<button type="button" class="web-allkinds" data-kind="all">Show all</button>' : '') + '<button type="button" class="web-review" aria-pressed="' + showReview + '" title="Links from records that are still being checked">Under review</button>';
   }
   $('web-legend').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var k = b.dataset.kind;
-    if (k) { off[k] = !off[k]; legend(); index(); relayout(true); renderPanel(); $('web-legend').querySelector('[data-kind="' + k + '"]').focus(); } else { setReview(!showReview); $('web-legend').querySelector('.web-review').focus(); }
+    if (k) { if (k === 'all') { off = {}; k = ORDER[0]; } else off[k] = !off[k]; legend(); index(); relayout(true); renderPanel(); $('web-legend').querySelector('[data-kind="' + k + '"]').focus(); } else { setReview(!showReview); $('web-legend').querySelector('.web-review').focus(); }
   });
   // Theia runs all three boxes here: find an entry, and the two ends of a trace.
   var entries = [];

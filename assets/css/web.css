@@ -9,9 +9,9 @@
 .web-main input{width:100%;height:48px;background:#0c121b;border:1px solid #6f6147;border-radius:7px;padding:8px 14px;color:var(--text);font-size:16px}
 .web-rule{margin:0 0 14px;font-size:14px;color:var(--muted)}
 .web-rule strong{color:var(--accent);font-weight:600}
-.web-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,410px);height:min(78vh,820px);min-height:560px;border:1px solid #35404d;border-radius:10px;overflow:hidden;background:#070a10}
-.web-stage{position:relative;min-width:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 46%,#151b26 0,#0a0e15 55%,#06080d 100%)}
-.web-stage canvas{flex:1;width:100%;min-height:0;display:block;touch-action:none;cursor:grab}
+.web-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,410px);grid-template-rows:minmax(0,1fr);height:clamp(560px,calc(100vh - 104px),860px);border:1px solid #35404d;border-radius:10px;overflow:hidden;background:#070a10}
+.web-stage{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 46%,#151b26 0,#0a0e15 55%,#06080d 100%)}
+.web-stage canvas{flex:1 1 0;height:0;width:100%;min-height:0;display:block;touch-action:none;cursor:grab}
 .web-stage canvas.is-over{cursor:pointer}.web-stage canvas.is-drag{cursor:grabbing}
 .web-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #232c38}
 .web-title{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);min-width:0}
@@ -24,12 +24,12 @@
 .web-legend button[aria-pressed=false]{color:#8590a0;text-decoration:line-through}
 .web-legend button[aria-pressed=false] svg{opacity:.35}
 .web-legend svg{width:14px;height:14px;flex:none}
-.web-legend .web-review{margin-left:auto;border-style:dashed}
+.web-legend .web-review{border-style:dashed}.web-legend .web-allkinds{color:var(--accent);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
 .web-legend .web-review[aria-pressed=false]{text-decoration:none}
 .web-legend .web-review[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .web-tip{position:absolute;z-index:4;max-width:290px;padding:9px 12px;border:1px solid #6f6147;border-radius:7px;background:#111824f5;pointer-events:none;font-size:13px;line-height:1.45}
 .web-tip b{display:block;font:500 16px/1.25 var(--serif)}.web-tip span{color:var(--muted)}
-.web-panel{border-left:1px solid #35404d;background:var(--surface);overflow:auto;padding:20px;outline-offset:-3px;min-width:0}
+.web-panel{border-left:1px solid #35404d;background:var(--surface);overflow:auto;padding:20px 20px 24px;min-height:0;scrollbar-width:thin;scrollbar-color:#6f6147 transparent;outline-offset:-3px;min-width:0}
 .web-panel h2{font-size:27px;overflow-wrap:anywhere}
 .web-panel .web-kind{font-size:13px;color:var(--accent);margin:0 0 6px;display:flex;align-items:center;gap:7px}
 .web-kind svg{width:13px;height:13px}
@@ -60,7 +60,7 @@
 .web-linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:inherit;text-align:left}
 .web-starts{display:grid;gap:0;margin:8px 0 0;padding:0;list-style:none}
 .web-starts li{margin:0;border-top:1px solid #283341}
-.web-starts button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 0}
+.web-starts button{display:grid;grid-template-columns:14px 1fr;column-gap:12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:11px 0}.web-starts button svg{width:13px;height:13px}.web-starts button span{grid-column:2}
 .web-starts button b{display:block;font:500 18px/1.3 var(--serif)}
 .web-starts button:hover b{color:var(--accent)}
 .web-starts button span{font-size:13px;color:var(--muted)}
@@ -94,8 +94,7 @@
 @media(max-width:650px){
  .web-main{padding:0 4vw 24px}
  .web-trace{padding:16px}.web-trace form{grid-template-columns:minmax(0,1fr) auto}.web-trace .web-end{grid-column:1}.web-trace .web-swap{grid-column:2;grid-row:1/3;align-self:center}.web-trace form>.primary{grid-column:1/-1}#web-examples button,.web-trace-more .btn{min-height:44px}
- .web-legend{flex-wrap:nowrap;overflow-x:auto}.web-legend button{flex:none;min-height:38px}
- .web-legend .web-review{margin-left:0}
+ .web-stage{height:auto;min-height:0}.web-stage canvas{flex:none;height:min(56vh,430px)}.web-legend{gap:6px}.web-legend button{min-height:40px;padding:0 9px;font-size:12.5px}
  .web-zoom button{min-width:40px;height:40px}
  .web-tip{display:none}
  .web-stage canvas{touch-action:pan-y}
