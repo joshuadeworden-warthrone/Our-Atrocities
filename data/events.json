@@ -14844,7 +14844,7 @@
     "related": [
       "operation-sea-spray"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14857,6 +14857,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "'Secret spraying today' card relabelled Unproven (was Disproven): it rested on a lack of evidence, not evidence against."
       }
     ],
     "review_notes": [],
@@ -14911,7 +14915,7 @@
       "unanswered_questions": [
         "How many people believe the claim today is not measured in the sources used here."
       ],
-      "assessment": "Disproven. Contrail physics explains the trails, government agencies deny any spraying, and 76 of 77 experts found no evidence of a program [s1][s2]. Past secret spraying tests are documented separately (Operation Sea-Spray).",
+      "assessment": "Disproven that jet trails are chemical spraying: contrail physics explains why trails form and linger [s1]. A secret large-scale program today is unproven: agencies deny it and 76 of 77 experts found no evidence, but a lack of evidence is not proof against it [s1][s2]. Past secret spraying tests are documented separately (Operation Sea-Spray).",
       "last_reviewed": "2026-12-18"
     },
     "claims": [
@@ -14927,9 +14931,10 @@
       {
         "claim": "Governments secretly spray at large scale today.",
         "believers_say": "",
-        "evidence": "76 of 77 experts found no evidence [s2].",
-        "label": "disproven",
+        "evidence": "No program has been found: 76 of 77 atmospheric experts found no evidence, and the EPA, FAA and NOAA say the government is not spraying [s1][s2]. A secret program can't be ruled out completely, so this part is unproven; what believers point to, lingering trails, is explained by contrail physics.",
+        "label": "unproven",
         "sources_for": [
+          "s1",
           "s2"
         ]
       },
@@ -45817,9 +45822,10 @@
       {
         "claim": "There are openings at the poles.",
         "believers_say": "Symmes holes lead inside.",
-        "evidence": "No opening has been found, and Byrd, often cited, never described one [s2].",
+        "evidence": "Seismic waves and Earth's density show a dense, layered interior with no hollow space for polar openings to lead into [s1]. Byrd, often cited, never described an opening [s2].",
         "label": "disproven",
         "sources_for": [
+          "s1",
           "s2"
         ]
       },
@@ -45899,13 +45905,17 @@
       "flat-earth",
       "antarctica-claims"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "verified_on": "2026-12-18",
     "review_notes": [],
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Polar-openings card now cites the seismic and density evidence against it, not only that none was found."
       }
     ]
   },
@@ -49593,7 +49603,7 @@
       "affected": null,
       "notes": ""
     },
-    "evidence_strength": "disproven",
+    "evidence_strength": "unproven",
     "content_warning": false,
     "sections": {
       "what_happened": "The reptilian theory, spread above all by David Icke, holds that a race of reptilian beings and their human-reptile hybrid bloodlines control world events [s1][s2]. Icke's 1999 book 'The Biggest Secret' claims reptilian 'Anunnaki' created humanity as a slave race and that a 'Brotherhood' of hybrids, from Sumerian kings to U.S. presidents, carries out their plan [s2]. Researchers document that Icke's work recycles antisemitic material, including attempts to rehabilitate the forged 'Protocols of the Elders of Zion' [s1][s2].",
@@ -49603,7 +49613,7 @@
       "what_is_disputed": []
     },
     "record": {
-      "description": "The reptilian theory claims shape-shifting lizard hybrids rule the world; there is no evidence for reptilian beings, and the theory recycles antisemitic conspiracy myths.",
+      "description": "The reptilian theory claims shape-shifting lizard hybrids rule the world; no evidence has ever been offered for it, and it recycles the forged Protocols and other antisemitic myths.",
       "background": "Icke's books blend alien mythology with older conspiracy theories about secret rulers [s2].",
       "origins": "In 'The Robots' Rebellion' (1994) Icke used the Protocols, swapping 'Jews' for 'Illuminati'; 'The Biggest Secret' (1999) set out the reptilian claims [s2].",
       "documented_facts": [
@@ -49629,7 +49639,7 @@
       "proponent_evidence": [
         {
           "evidence": "Icke's books and lectures.",
-          "reliability": "Assertions without physical evidence; the core 'secret' is unfalsifiable [s2].",
+          "reliability": "His own assertions; the sources reviewed describe no physical, biological or documentary evidence offered for reptilian beings [s2].",
           "sources_for": [
             "s2"
           ]
@@ -49637,10 +49647,10 @@
       ],
       "contradictory_evidence": [
         {
-          "text": "No physical or biological evidence of reptilian beings exists; the theory's structure mirrors the antisemitic Protocols forgery [s1][s2].",
+          "text": "The 'Protocols of the Elders of Zion,' which Icke drew on [s2], is a proven forgery [s3].",
           "sources_for": [
-            "s1",
-            "s2"
+            "s2",
+            "s3"
           ]
         }
       ],
@@ -49655,17 +49665,27 @@
       "unanswered_questions": [
         "Why such an extreme claim attracts a lasting audience is a question for researchers of belief, not of evidence."
       ],
-      "assessment": "Disproven. There is no evidence of reptilian beings or hybrids, and the theory recycles antisemitic conspiracy material [s1][s2].",
+      "assessment": "Unproven, not disproven. No evidence supports reptilian beings or hybrids, but a claim about hidden shape-shifters leaves nothing specific to test, so it cannot be refuted the way a claim about a place or a document can. What can be checked does fail: the Protocols material behind it is a documented forgery, and its antisemitic content is well documented [s1][s2][s3].",
       "last_reviewed": "2026-12-18"
     },
     "claims": [
       {
         "claim": "Reptilian hybrids secretly rule the world.",
         "believers_say": "Icke has revealed it.",
-        "evidence": "No evidence of reptilian beings exists [s2].",
-        "label": "disproven",
+        "evidence": "No evidence has been offered beyond Icke's own assertions [s2]. That makes it unproven rather than disproven: a claim about beings that hide in human form can't be checked the way a claim about a place or a record can.",
+        "label": "unproven",
         "sources_for": [
           "s2"
+        ]
+      },
+      {
+        "claim": "The Protocols of the Elders of Zion, which Icke used, reveal a real secret plan.",
+        "believers_say": "Icke says they describe a hidden cult's plan.",
+        "evidence": "The Protocols are a forgery first published in 1903 [s3]; Icke used them in 1994, swapping 'Jews' for 'Illuminati' [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2",
+          "s3"
         ]
       },
       {
@@ -49719,6 +49739,16 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Protocols of the Elders of Zion",
+        "publisher": "U.S. Holocaust Memorial Museum, Holocaust Encyclopedia",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/protocols-of-the-elders-of-zion",
+        "archived_url": "",
+        "checked": "2026-12-17",
+        "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
     "related": [
@@ -49726,7 +49756,7 @@
       "illuminati",
       "new-world-order"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "verified_on": "2026-12-18",
     "review_notes": [
       "Needs a Tier 1 (primary) record before publishing; all facts here are checked against Tier 2 sources."
@@ -49735,6 +49765,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Relabelled Unproven (was Disproven): its main card rested only on absence of evidence, which the evidence standard does not count as disproof (Joshua's question, Dec 22). Added a Disproven card for the Protocols forgery it relies on."
       }
     ]
   },
