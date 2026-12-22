@@ -1,0 +1,32 @@
+name: Suggest a link for the Historical Web
+description: Tell us about a documented connection between two people, events or institutions.
+title: "Web link: "
+labels: ["Suggest a link"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Nothing here goes on the site by itself. A person opens the source and checks the exact words first. A link says only what its source says, and it is not a claim of guilt. Please don't share private details about living people.
+  - type: input
+    id: web
+    attributes: { label: Which web?, placeholder: "Vietnam War" }
+  - type: input
+    id: from
+    attributes: { label: From, description: "A person, event, company, government or law.", placeholder: "Robert McNamara" }
+    validations: { required: true }
+  - type: input
+    id: to
+    attributes: { label: To, placeholder: "Pentagon Papers" }
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes: { label: How are they connected?, description: One or two sentences. }
+    validations: { required: true }
+  - type: textarea
+    id: quote
+    attributes: { label: The exact words, description: Copy the sentence from the source that shows the connection. }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Link to the source, placeholder: "https://..." }
+    validations: { required: true }

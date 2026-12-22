@@ -27,7 +27,7 @@ DATA = ROOT / "data"
 # Different spellings of one government. Different states (German Empire, Nazi Germany) stay apart.
 PARTY_ALIASES = {"Great Britain": "United Kingdom", "Islamic State (ISIS)": "Islamic State", "Empire of Japan": "Japan", "Government of Eritrea": "Eritrea", "People's Republic of China": "China"}
 PARTY_NAMES = {"United Kingdom": "United Kingdom and Great Britain"}
-NOT_WARS = {"jeffrey-epstein", "follow-the-money"}  # topic webs that are not a step in the chain of wars
+NOT_WARS = {"jeffrey-epstein", "follow-the-money", "civil-rights-movement", "cia-coups", "slavery-to-jim-crow"}  # topic webs that are not a step in the chain of wars
 SKIP_PARTIES = {"No state party", "Disputed", "Various"}
 NOT_GOVERNMENTS = {
     "Hamas", "Hezbollah", "Taliban", "Islamic State", "al-Qaeda", "National Liberation Front", "FMLN", "Biafra",
@@ -263,6 +263,9 @@ def build_topics(check_only=False):
         for ev in load(name):
             records.setdefault(ev["id"], ev)
     problems, faces = [], {re.sub(r"[^a-z]", "", l["name"].lower()): l["id"] for l in leaders.values() if portraits.get(l["id"], {}).get("src", "").startswith("assets/")}
+    extra = load("web-portraits.json")  # portraits of people with no page of their own
+    faces = {**{re.sub(r"[^a-z]", "", p["name"].lower()): i for i, p in extra.items()}, **faces}
+    portraits = {**extra, **portraits}
 
     def src(s):
         row = {"t": s.get("title"), "p": s.get("publisher"), "u": s.get("url"), "r": s.get("tier")}
@@ -323,15 +326,22 @@ def build_topics(check_only=False):
                     problems.append(f"{where}: no web called {p['web']}")
                 if p.get("open") and p["open"] not in records:
                     problems.append(f"{where}: no record called {p['open']}")
-                out = {k: p[k] for k in ("id", "name", "kind", "when", "says", "web", "open") if p.get(k)}
+                out = {k: p[k] for k in ("id", "name", "kind", "when", "says", "web", "open", "usd", "amount") if p.get(k)}
                 dated = re.search(r"\b(1[0-9]{3}|20[0-9]{2})", p.get("when", ""))
                 if dated:
                     out["year"] = int(dated.group(1))
                 face = faces.get(re.sub(r"[^a-z]", "", p["name"].lower())) if p["kind"] == "person" else None
                 if face:
                     shot = portraits[face]
-                    out["face"], out["credit"], out["person"] = shot["src"], f"{shot['credit']}. {shot['license']}.", face
+                    out["face"], out["credit"], out["person"] = shot["src"], f"{shot['credit']}. {shot['license']}.", face if face in leaders else None
                 out["ev"] = evidence(where, p)
+                if p.get("amount") or p.get("usd"):  # the sum shown must be the sum quoted, and usd (in millions) must match it
+                    sum_ = re.search(r"\$([\d.,]+) (million|billion)", p.get("amount", ""))
+                    words = " ".join(e["q"] for e in out["ev"]).replace("eight million dollars", "$8 million")
+                    if not sum_ or sum_.group(0) not in words:
+                        problems.append(f"{where}: the amount {p.get('amount')!r} is not in its evidence")
+                    elif abs(float(sum_.group(1).replace(",", "")) * (1000 if sum_.group(2) == "billion" else 1) - p["usd"]) > 1e-6:
+                        problems.append(f"{where}: usd {p['usd']} does not match {p['amount']}")
                 points[p["id"]] = out
                 row.append(out)
             strands.append({"name": strand["name"], "points": row})

@@ -39,7 +39,15 @@ The page opens on a gallery of guided webs: one story each, such as Jeffrey Epst
 
 Every quote must appear in a published record, in a confirmed People line, or name a checked source. `python3 scripts/build_web.py --check` fails otherwise. The build writes `data/topics.json`, which the page reads. The faint rings and spokes are decoration, and the page says so. The time slider hides points whose first year is later than the chosen one.
 
-Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<number>`.
+**Money.** A point may have `amount` (the words shown, such as `at least $31 billion`) and `usd` (the same sum in millions, which sets the thickness). The build fails if the amount is not in the quoted evidence. Each tenfold rise adds the same width. Sums are in dollars of their own time.
+
+**Portraits.** A person point shows a portrait when the People page has one, or when `data/web-portraits.json` has an entry with that `name`. Use only images whose rights statement is clear. An image that does not say which person it shows stays out.
+
+**How are these connected?** `assets/js/web-connect.js` joins the archive's links, the threads and the records each point quotes, then finds the shortest route. Every step shows its own quote. A route never passes through a whole government, because sharing a country says nothing about two people.
+
+**Reader suggestions.** "Suggest a link we missed" opens a GitHub form (`.github/ISSUE_TEMPLATE/suggest-link.yml`). Suggestions wait in the repository's issues with the label `Suggest a link`. To accept one, open the source, check the exact words, add the link here and close the issue. Nothing is added automatically.
+
+Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<number>`, or `&from=<web>/<point>&to=<web>/<point>` for a route.
 
 ## The small web on each event page
 

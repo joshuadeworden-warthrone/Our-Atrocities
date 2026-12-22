@@ -266,6 +266,62 @@
    "url": "https://www.cfr.org/backgrounder/islamic-state",
    "tier": 2,
    "checked": "2026-12-21"
+  },
+  "chl": {
+   "title": "The Allende Years and the Pinochet Coup, 1969–1973",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1969-1976/allende",
+   "tier": 2,
+   "checked": "2026-12-22"
+  },
+  "cng": {
+   "title": "The Congo, Decolonization, and the Cold War, 1960–1965",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1961-1968/congo-decolonization",
+   "tier": 2,
+   "checked": "2026-12-22"
+  },
+  "gua": {
+   "title": "CIA and Assassinations: The Guatemala 1954 Documents",
+   "publisher": "National Security Archive",
+   "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB4/",
+   "tier": 2,
+   "checked": "2026-12-22"
+  },
+  "cre": {
+   "title": "The Civil Rights Act of 1964: A Long Struggle for Freedom. Civil Rights Era (1950–1963)",
+   "publisher": "Library of Congress",
+   "url": "https://www.loc.gov/exhibits/civil-rights-act/civil-rights-era.html",
+   "tier": 2,
+   "checked": "2026-12-22"
+  },
+  "c50": {
+   "title": "Compromise of 1850",
+   "publisher": "U.S. National Archives",
+   "url": "https://www.archives.gov/milestone-documents/compromise-of-1850",
+   "tier": 1,
+   "checked": "2026-12-22"
+  },
+  "dred": {
+   "title": "Dred Scott v. Sandford (1857)",
+   "publisher": "U.S. National Archives",
+   "url": "https://www.archives.gov/milestone-documents/dred-scott-v-sandford",
+   "tier": 1,
+   "checked": "2026-12-22"
+  },
+  "cot": {
+   "title": "Slavery as a Cause of the Civil War",
+   "publisher": "U.S. National Park Service, Lincoln Home National Historic Site",
+   "url": "https://www.nps.gov/liho/learn/historyculture/slavery-cause-civil-war.htm",
+   "tier": 2,
+   "checked": "2026-12-22"
+  },
+  "idab": {
+   "title": "Ida B. Wells",
+   "publisher": "U.S. National Park Service",
+   "url": "https://www.nps.gov/people/idabwells.htm",
+   "tier": 2,
+   "checked": "2026-12-22"
   }
  },
  "chain": {
@@ -675,7 +731,9 @@
          "record": "jeffrey-epstein-case",
          "quote": "faults JPMorgan Chase and Deutsche Bank"
         }
-       ]
+       ],
+       "usd": 290,
+       "amount": "$290 million"
       },
       {
        "id": "deutsche",
@@ -692,7 +750,9 @@
          "record": "jeffrey-epstein-case",
          "quote": "faults JPMorgan Chase and Deutsche Bank"
         }
-       ]
+       ],
+       "usd": 75,
+       "amount": "$75 million"
       },
       {
        "id": "islands",
@@ -705,7 +765,9 @@
          "record": "jeffrey-epstein-case",
          "quote": "his estate settled that case"
         }
-       ]
+       ],
+       "usd": 105,
+       "amount": "more than $105 million"
       },
       {
        "id": "fund",
@@ -1436,7 +1498,9 @@
          "source": "tex",
          "quote": "in exchange for a $15 million lump sum payment"
         }
-       ]
+       ],
+       "usd": 15,
+       "amount": "$15 million"
       },
       {
        "id": "wilmot",
@@ -1898,7 +1962,9 @@
          "source": "sp",
          "quote": "Spain also agreed to sell the Philippines to the United States for the sum of $20 million."
         }
-       ]
+       ],
+       "usd": 20,
+       "amount": "$20 million"
       },
       {
        "id": "hawaii",
@@ -3035,7 +3101,9 @@
          "source": "gulf",
          "quote": "Iraq had largely financed the war effort through loans, and owed some $37 billion to Gulf creditors in 1990."
         }
-       ]
+       ],
+       "usd": 37000,
+       "amount": "about $37 billion"
       },
       {
        "id": "oil",
@@ -3734,7 +3802,9 @@
          "quote": "at least $31 billion, and possibly as much as $60 billion"
         }
        ],
-       "web": "follow-the-money"
+       "web": "follow-the-money",
+       "usd": 31000,
+       "amount": "at least $31 billion"
       },
       {
        "id": "dead",
@@ -3864,7 +3934,9 @@
          "source": "waste",
          "quote": "out of some $206 billion in total payments to contractors"
         }
-       ]
+       ],
+       "usd": 31000,
+       "amount": "at least $31 billion"
       },
       {
        "id": "five",
@@ -3877,7 +3949,9 @@
          "source": "five",
          "quote": "$771 billion in Pentagon contracts went to just five firms"
         }
-       ]
+       ],
+       "usd": 771000,
+       "amount": "$771 billion"
       }
      ]
     },
@@ -3914,7 +3988,9 @@
          "quote": "at least $54.6 billion in military support to Saudi Arabia and the UAE"
         }
        ],
-       "open": "yemen-war-us-support"
+       "open": "yemen-war-us-support",
+       "usd": 54600,
+       "amount": "at least $54.6 billion"
       },
       {
        "id": "israel",
@@ -3928,7 +4004,9 @@
          "quote": "the United States sent at least $21.7 billion in military aid in two years"
         }
        ],
-       "open": "gaza-war-arms-and-funding"
+       "open": "gaza-war-arms-and-funding",
+       "usd": 21700,
+       "amount": "at least $21.7 billion"
       }
      ]
     },
@@ -4042,7 +4120,9 @@
          "quote": "agreeing to pay about $206 billion over 25 years"
         }
        ],
-       "open": "big-tobacco-concealment"
+       "open": "big-tobacco-concealment",
+       "usd": 206000,
+       "amount": "about $206 billion"
       },
       {
        "id": "elections",
@@ -4060,7 +4140,9 @@
          "quote": "spent heavily in elections against members of Congress who criticized the war"
         }
        ],
-       "open": "gaza-war-arms-and-funding"
+       "open": "gaza-war-arms-and-funding",
+       "usd": 14.5,
+       "amount": "$14.5 million"
       }
      ]
     },
@@ -4079,7 +4161,9 @@
          "quote": "settlements of $290 million with JPMorgan"
         }
        ],
-       "web": "jeffrey-epstein"
+       "web": "jeffrey-epstein",
+       "usd": 290,
+       "amount": "$290 million"
       },
       {
        "id": "purdue",
@@ -4093,7 +4177,9 @@
          "quote": "totaled more than $8 billion"
         }
        ],
-       "open": "purdue-pharma-oxycontin"
+       "open": "purdue-pharma-oxycontin",
+       "usd": 8000,
+       "amount": "more than $8 billion"
       },
       {
        "id": "bhopal",
@@ -4107,7 +4193,9 @@
          "quote": "agreed to pay $470 million to the Indian government"
         }
        ],
-       "open": "bhopal-gas-disaster"
+       "open": "bhopal-gas-disaster",
+       "usd": 470,
+       "amount": "$470 million"
       },
       {
        "id": "cobell",
@@ -4121,7 +4209,9 @@
          "quote": "Congress approved the $3.4 billion Cobell settlement"
         }
        ],
-       "open": "indian-claims-commission-and-cobell"
+       "open": "indian-claims-commission-and-cobell",
+       "usd": 3400,
+       "amount": "$3.4 billion"
       }
      ]
     }
@@ -4150,6 +4240,1380 @@
       {
        "record": "gaza-war-arms-and-funding",
        "quote": "spent heavily in elections against members of Congress who criticized the war"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "civil-rights-movement",
+   "title": "The civil rights movement",
+   "when": "1941 to 1968",
+   "question": "How did a movement change the law, and who tried to stop it?",
+   "short": "Court cases, boycotts, sit-ins and marches pushed presidents and Congress to act. People were killed for it. At the same time the FBI ran a secret program against the movement’s leaders.",
+   "record": "civil-rights-act-1964",
+   "left_out": "Theories about who else was involved in Dr. King’s killing are not drawn. The archive covers them in a separate record.",
+   "strands": [
+    {
+     "name": "Before the marches",
+     "points": [
+      {
+       "id": "randolph",
+       "name": "A. Philip Randolph",
+       "kind": "person",
+       "when": "1941",
+       "says": "He threatened a mass march on Washington over jobs in defense plants.",
+       "evidence": [
+        {
+         "record": "executive-order-8802",
+         "quote": "A. Philip Randolph's threat to lead a mass march on Washington"
+        }
+       ]
+      },
+      {
+       "id": "fairjobs",
+       "name": "Fair jobs order",
+       "kind": "law",
+       "when": "1941",
+       "says": "President Roosevelt banned discrimination in defense industries and government jobs.",
+       "evidence": [
+        {
+         "record": "executive-order-8802",
+         "quote": "banned discrimination by race, creed, color or national origin in defense industries and government jobs"
+        }
+       ],
+       "open": "executive-order-8802"
+      },
+      {
+       "id": "military",
+       "name": "Military desegregated",
+       "kind": "law",
+       "when": "1948",
+       "says": "President Truman ordered equal treatment in the armed forces.",
+       "evidence": [
+        {
+         "record": "executive-order-9981",
+         "quote": "ordered equality of treatment and opportunity in the armed forces"
+        }
+       ],
+       "open": "executive-order-9981"
+      }
+     ]
+    },
+    {
+     "name": "The schools",
+     "points": [
+      {
+       "id": "marshall",
+       "name": "Thurgood Marshall",
+       "kind": "person",
+       "when": "1954",
+       "says": "He argued and won Brown v. Board of Education. He later became the first Black justice.",
+       "evidence": [
+        {
+         "person": "thurgood-marshall",
+         "quote": "Argued and won Brown v. Board of Education (1954)"
+        },
+        {
+         "person": "thurgood-marshall",
+         "quote": "its first Black justice"
+        }
+       ]
+      },
+      {
+       "id": "brown",
+       "name": "Brown v. Board of Education",
+       "kind": "law",
+       "when": "1954",
+       "says": "The Supreme Court ruled that segregated public schools were unconstitutional.",
+       "evidence": [
+        {
+         "record": "brown-v-board-and-little-rock",
+         "quote": "ruled unanimously that segregated public schools were unconstitutional"
+        }
+       ],
+       "open": "brown-v-board-and-little-rock"
+      },
+      {
+       "id": "littlerock",
+       "name": "Little Rock",
+       "kind": "event",
+       "when": "1957",
+       "says": "Arkansas turned away nine Black students. President Eisenhower sent 1,000 paratroopers to enforce the court’s order.",
+       "evidence": [
+        {
+         "record": "brown-v-board-and-little-rock",
+         "quote": "sent 1,000 paratroopers of the 101st Airborne"
+        }
+       ],
+       "open": "brown-v-board-and-little-rock"
+      }
+     ]
+    },
+    {
+     "name": "The protests",
+     "points": [
+      {
+       "id": "parks",
+       "name": "Rosa Parks",
+       "kind": "person",
+       "when": "1955",
+       "says": "She refused to give up her bus seat and was arrested.",
+       "evidence": [
+        {
+         "person": "rosa-parks",
+         "quote": "Refused to give up her seat on December 1, 1955"
+        }
+       ]
+      },
+      {
+       "id": "boycott",
+       "name": "Montgomery Bus Boycott",
+       "kind": "movement",
+       "when": "1955 to 1956",
+       "says": "Black residents stayed off the buses for over a year. Courts ruled bus segregation unconstitutional.",
+       "evidence": [
+        {
+         "record": "montgomery-bus-boycott",
+         "quote": "boycotted the city buses from December 5, 1955 to December 20, 1956"
+        },
+        {
+         "record": "montgomery-bus-boycott",
+         "quote": "a federal court ruled bus segregation unconstitutional"
+        }
+       ],
+       "open": "montgomery-bus-boycott"
+      },
+      {
+       "id": "king",
+       "name": "Martin Luther King Jr.",
+       "kind": "person",
+       "when": "1955 to 1968",
+       "says": "He was the main voice of the bus boycott and led the Selma march in 1965. He was killed on April 4, 1968.",
+       "evidence": [
+        {
+         "person": "martin-luther-king-jr",
+         "quote": "Became the main spokesman of the yearlong Montgomery bus boycott"
+        },
+        {
+         "person": "martin-luther-king-jr",
+         "quote": "Led the 1965 Selma march"
+        },
+        {
+         "record": "fair-housing-act-1968",
+         "quote": "Martin Luther King Jr. was assassinated on April 4, 1968"
+        }
+       ]
+      },
+      {
+       "id": "sitins",
+       "name": "Greensboro sit-in",
+       "kind": "movement",
+       "when": "1960",
+       "says": "Four students sat down at a segregated lunch counter in North Carolina.",
+       "evidence": [
+        {
+         "source": "cre",
+         "quote": "On February 1, 1960, four students from North Carolina A & T College sat down at a segregated Woolworth's lunch counter"
+        }
+       ]
+      },
+      {
+       "id": "lewis",
+       "name": "John Lewis",
+       "kind": "person",
+       "when": "1961 to 1965",
+       "says": "He was beaten on the Freedom Rides in 1961. State troopers fractured his skull at Selma in 1965.",
+       "evidence": [
+        {
+         "person": "john-lewis",
+         "quote": "Joined the 1961 Freedom Rides and was severely beaten."
+        },
+        {
+         "person": "john-lewis",
+         "quote": "left him with a fractured skull"
+        }
+       ]
+      },
+      {
+       "id": "washington",
+       "name": "March on Washington",
+       "kind": "movement",
+       "when": "1963",
+       "says": "More than 250,000 people gathered at the Lincoln Memorial for jobs and freedom.",
+       "evidence": [
+        {
+         "record": "march-on-washington-and-selma",
+         "quote": "more than 250,000 people gathered at the Lincoln Memorial"
+        }
+       ],
+       "open": "march-on-washington-and-selma"
+      }
+     ]
+    },
+    {
+     "name": "The violence",
+     "points": [
+      {
+       "id": "till",
+       "name": "Emmett Till",
+       "kind": "person",
+       "when": "1955",
+       "says": "He was murdered at the age of fourteen.",
+       "evidence": [
+        {
+         "source": "cre",
+         "quote": "Emmett Till was brutally murdered on August 28, 1955, at the age of fourteen, for allegedly whistling"
+        }
+       ]
+      },
+      {
+       "id": "evers",
+       "name": "Medgar Evers",
+       "kind": "person",
+       "when": "1963",
+       "says": "He was murdered in his own driveway in June 1963.",
+       "evidence": [
+        {
+         "source": "cre",
+         "quote": "On June 11, he was murdered in his driveway."
+        }
+       ]
+      },
+      {
+       "id": "birmingham",
+       "name": "Birmingham",
+       "kind": "event",
+       "when": "1963",
+       "says": "Police turned fire hoses on young Black marchers.",
+       "evidence": [
+        {
+         "source": "cre",
+         "quote": "police in Birmingham, Alabama, responded to marching African American youth with fire hoses"
+        }
+       ]
+      },
+      {
+       "id": "freedom",
+       "name": "Three killed in Mississippi",
+       "kind": "event",
+       "when": "1964",
+       "says": "James Chaney, Andrew Goodman and Michael Schwerner disappeared after a deputy arrested them. Seven men were found guilty, none of murder.",
+       "evidence": [
+        {
+         "record": "mississippi-burning-investigation",
+         "quote": "following their arrest by a deputy sheriff"
+        },
+        {
+         "record": "mississippi-burning-investigation",
+         "quote": "seven of the 18 defendants were found guilty, though none of murder"
+        }
+       ],
+       "open": "mississippi-burning-investigation"
+      },
+      {
+       "id": "selma",
+       "name": "Selma",
+       "kind": "event",
+       "when": "1965",
+       "says": "White state troopers attacked peaceful marchers.",
+       "evidence": [
+        {
+         "record": "voting-rights-act-1965",
+         "quote": "white state troopers attacked peaceful marchers in Selma"
+        }
+       ],
+       "open": "march-on-washington-and-selma"
+      }
+     ]
+    },
+    {
+     "name": "The FBI’s secret war",
+     "points": [
+      {
+       "id": "hoover",
+       "name": "J. Edgar Hoover",
+       "kind": "person",
+       "when": "1956 to 1971",
+       "says": "He ran COINTELPRO and had the FBI wiretap King.",
+       "evidence": [
+        {
+         "person": "j-edgar-hoover",
+         "quote": "Ran COINTELPRO (1956–71)"
+        },
+        {
+         "person": "j-edgar-hoover",
+         "quote": "Had the FBI wiretap Martin Luther King Jr."
+        }
+       ]
+      },
+      {
+       "id": "cointelpro",
+       "name": "COINTELPRO",
+       "kind": "government",
+       "when": "1956 to 1971",
+       "says": "FBI offices were told to “neutralize” Black nationalist groups and their leaders.",
+       "evidence": [
+        {
+         "record": "cointelpro",
+         "quote": "told field offices to 'expose, disrupt, misdirect, discredit, or otherwise neutralize'"
+        }
+       ],
+       "open": "cointelpro"
+      },
+      {
+       "id": "hampton",
+       "name": "Fred Hampton",
+       "kind": "person",
+       "when": "1969",
+       "says": "The Black Panther leader was killed in a Chicago police raid. An FBI informant had drawn the floor plan of his apartment.",
+       "evidence": [
+        {
+         "record": "cointelpro",
+         "quote": "an FBI informant had drawn the floor plan of his apartment"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The laws",
+     "points": [
+      {
+       "id": "act64",
+       "name": "Civil Rights Act",
+       "kind": "law",
+       "when": "1964",
+       "says": "It outlawed segregation in businesses and made job discrimination illegal.",
+       "evidence": [
+        {
+         "record": "civil-rights-act-1964",
+         "quote": "It outlawed segregation in businesses"
+        }
+       ],
+       "open": "civil-rights-act-1964"
+      },
+      {
+       "id": "vote65",
+       "name": "Voting Rights Act",
+       "kind": "law",
+       "when": "1965",
+       "says": "It outlawed literacy tests and sent federal examiners to register voters.",
+       "evidence": [
+        {
+         "record": "voting-rights-act-1965",
+         "quote": "It outlawed literacy tests, provided federal examiners to register voters"
+        }
+       ],
+       "open": "voting-rights-act-1965"
+      },
+      {
+       "id": "housing",
+       "name": "Fair Housing Act",
+       "kind": "law",
+       "when": "1968",
+       "says": "It was signed one week after King was killed.",
+       "evidence": [
+        {
+         "record": "fair-housing-act-1968",
+         "quote": "One week after Martin Luther King Jr. was assassinated"
+        }
+       ],
+       "open": "fair-housing-act-1968"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "randolph",
+     "to": "fairjobs",
+     "says": "Roosevelt signed the order facing Randolph’s threat of a march.",
+     "evidence": [
+      {
+       "record": "executive-order-8802",
+       "quote": "Facing A. Philip Randolph's threat"
+      }
+     ]
+    },
+    {
+     "from": "marshall",
+     "to": "brown",
+     "says": "Marshall argued the case and won.",
+     "evidence": [
+      {
+       "person": "thurgood-marshall",
+       "quote": "Argued and won Brown v. Board of Education (1954)"
+      }
+     ]
+    },
+    {
+     "from": "parks",
+     "to": "boycott",
+     "says": "Her arrest started the boycott.",
+     "evidence": [
+      {
+       "person": "rosa-parks",
+       "quote": "her arrest launched the Montgomery bus boycott"
+      }
+     ]
+    },
+    {
+     "from": "king",
+     "to": "boycott",
+     "says": "King led the group that ran the boycott.",
+     "evidence": [
+      {
+       "record": "montgomery-bus-boycott",
+       "quote": "led by the Montgomery Improvement Association and its president, Martin Luther King Jr."
+      }
+     ]
+    },
+    {
+     "from": "hoover",
+     "to": "king",
+     "says": "Hoover had King wiretapped. The FBI also sent him an anonymous letter that he read as urging him to kill himself.",
+     "evidence": [
+      {
+       "person": "j-edgar-hoover",
+       "quote": "Had the FBI wiretap Martin Luther King Jr. and send him an anonymous letter"
+      }
+     ]
+    },
+    {
+     "from": "selma",
+     "to": "vote65",
+     "says": "Congress passed the act after the attack on the Selma marchers.",
+     "evidence": [
+      {
+       "record": "voting-rights-act-1965",
+       "quote": "Congress passed the Voting Rights Act, signed August 6, 1965"
+      }
+     ]
+    },
+    {
+     "from": "lewis",
+     "to": "selma",
+     "says": "Lewis led the March 7 march and was badly injured there.",
+     "evidence": [
+      {
+       "person": "john-lewis",
+       "quote": "led the March 7, 1965 Selma march"
+      }
+     ]
+    },
+    {
+     "from": "king",
+     "to": "housing",
+     "says": "The act was signed one week after his assassination.",
+     "evidence": [
+      {
+       "record": "fair-housing-act-1968",
+       "quote": "One week after Martin Luther King Jr. was assassinated on April 4, 1968, President Johnson signed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cia-coups",
+   "title": "The CIA and the coups",
+   "when": "1951 to 1990",
+   "question": "Which governments did the CIA try to remove, and what do the records prove?",
+   "short": "U.S. records show that the CIA helped overthrow governments in Iran and Guatemala, plotted to kill leaders in Cuba and the Congo, and tried to start a coup in Chile. They also show where the evidence stops.",
+   "record": null,
+   "left_out": "Claims that go past the released records are not drawn. The Church Committee found no U.S. role in Lumumba’s killing and no hard evidence of direct help with Chile’s 1973 coup.",
+   "strands": [
+    {
+     "name": "Iran, 1953",
+     "points": [
+      {
+       "id": "mosaddeq",
+       "name": "Mohammad Mosaddeq",
+       "kind": "person",
+       "when": "1951 to 1953",
+       "says": "Iran’s prime minister when parliament took over the British-owned oil company. He was arrested after the coup.",
+       "evidence": [
+        {
+         "record": "operation-ajax-iran-1953",
+         "quote": "Iran's parliament nationalized the British-owned Anglo-Iranian Oil Company under Prime Minister Mohammad Mosaddeq"
+        },
+        {
+         "record": "operation-ajax-iran-1953",
+         "quote": "Mosaddeq was arrested"
+        }
+       ],
+       "open": "operation-ajax-iran-1953"
+      },
+      {
+       "id": "ajax",
+       "name": "Operation Ajax",
+       "kind": "event",
+       "when": "1953",
+       "says": "The CIA and British intelligence paid for street protests, bribed officials and backed army officers.",
+       "evidence": [
+        {
+         "record": "operation-ajax-iran-1953",
+         "quote": "the CIA and MI6 paid for street protests, bribed officials and press"
+        }
+       ],
+       "open": "operation-ajax-iran-1953"
+      },
+      {
+       "id": "shah",
+       "name": "The Shah’s rule",
+       "kind": "outcome",
+       "when": "1953 to 1979",
+       "says": "The Shah returned with greater power. His security service imprisoned and tortured opponents.",
+       "evidence": [
+        {
+         "record": "operation-ajax-iran-1953",
+         "quote": "the Shah returned with greater power, ruling until the 1979 revolution"
+        },
+        {
+         "record": "operation-ajax-iran-1953",
+         "quote": "imprisoned and tortured opponents for 25 years"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Guatemala, 1954",
+     "points": [
+      {
+       "id": "fruit",
+       "name": "United Fruit Company",
+       "kind": "corporation",
+       "when": "before 1954",
+       "says": "The U.S. company was one of the large owners whose unused land was taken by the reform.",
+       "evidence": [
+        {
+         "record": "operation-pbsuccess-guatemala-1954",
+         "quote": "including the U.S.-based United Fruit Company"
+        }
+       ]
+      },
+      {
+       "id": "arbenz",
+       "name": "Jacobo Árbenz",
+       "kind": "person",
+       "when": "1954",
+       "says": "The elected president carried out a land reform. He resigned after the CIA’s operation.",
+       "evidence": [
+        {
+         "record": "operation-pbsuccess-guatemala-1954",
+         "quote": "carried out a land reform"
+        },
+        {
+         "record": "operation-pbsuccess-guatemala-1954",
+         "quote": "Árbenz resigned on June 27, 1954"
+        }
+       ],
+       "open": "operation-pbsuccess-guatemala-1954"
+      },
+      {
+       "id": "pbsuccess",
+       "name": "Operation PBSuccess",
+       "kind": "event",
+       "when": "1954",
+       "says": "The CIA armed a small rebel force, ran a radio station and bombed targets. It had a $2.7 million budget for psychological and political work.",
+       "evidence": [
+        {
+         "record": "operation-pbsuccess-guatemala-1954",
+         "quote": "The CIA organized, armed and trained a small rebel force"
+        },
+        {
+         "source": "gua",
+         "quote": "carried a $2.7 million budget"
+        }
+       ],
+       "open": "operation-pbsuccess-guatemala-1954",
+       "usd": 2.7,
+       "amount": "$2.7 million"
+      },
+      {
+       "id": "genocide",
+       "name": "Genocide against the Maya",
+       "kind": "event",
+       "when": "1981 to 1983",
+       "says": "The coup began decades of military rule and a civil war. In that war, state forces committed genocide.",
+       "evidence": [
+        {
+         "record": "operation-pbsuccess-guatemala-1954",
+         "quote": "The coup began decades of military rule and the civil war"
+        },
+        {
+         "record": "guatemala-maya-genocide",
+         "quote": "agents of the State committed acts of genocide against Maya groups"
+        }
+       ],
+       "open": "guatemala-maya-genocide"
+      }
+     ]
+    },
+    {
+     "name": "Congo, 1960",
+     "points": [
+      {
+       "id": "lumumba",
+       "name": "Patrice Lumumba",
+       "kind": "person",
+       "when": "1960 to 1961",
+       "says": "A CIA scientist carried poison to the Congo to kill the elected prime minister. It was never used, and others killed him.",
+       "evidence": [
+        {
+         "record": "cia-assassination-plots",
+         "quote": "a CIA scientist carried poison to the Congo in 1960"
+        },
+        {
+         "record": "cia-assassination-plots",
+         "quote": "the committee found no U.S. involvement in his killing in early 1961"
+        }
+       ],
+       "open": "cia-assassination-plots"
+      },
+      {
+       "id": "mobutu",
+       "name": "Joseph Mobutu",
+       "kind": "person",
+       "when": "1960",
+       "says": "The colonel took power in a coup that September. The United States backed him for decades.",
+       "evidence": [
+        {
+         "source": "cng",
+         "quote": "orchestrated a coup d'état on September 14"
+        },
+        {
+         "source": "cng",
+         "quote": "financial, matériel, and political support"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cuba, 1960 to 1965",
+     "points": [
+      {
+       "id": "castro",
+       "name": "Fidel Castro",
+       "kind": "person",
+       "when": "1960 to 1965",
+       "says": "U.S. personnel plotted to kill him, with help from underworld figures. He survived.",
+       "evidence": [
+        {
+         "record": "cia-assassination-plots",
+         "quote": "U.S. personnel plotted to kill Castro from 1960 to 1965"
+        },
+        {
+         "record": "cia-assassination-plots",
+         "quote": "Castro survived."
+        }
+       ],
+       "open": "cia-assassination-plots"
+      },
+      {
+       "id": "pigs",
+       "name": "Bay of Pigs",
+       "kind": "event",
+       "when": "1961",
+       "says": "CIA-trained Cuban exiles landed to overthrow Castro and were defeated.",
+       "evidence": [
+        {
+         "record": "bay-of-pigs-and-operation-mongoose",
+         "quote": "CIA-trained Cuban exiles landed at the Bay of Pigs"
+        }
+       ],
+       "open": "bay-of-pigs-and-operation-mongoose"
+      },
+      {
+       "id": "kennedy",
+       "name": "John F. Kennedy",
+       "kind": "person",
+       "when": "1961",
+       "says": "He approved the invasion, then launched a secret program against Cuba’s government.",
+       "evidence": [
+        {
+         "person": "john-f-kennedy",
+         "quote": "Gave the green light to the failed Bay of Pigs invasion and launched Operation Mongoose"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chile, 1970 to 1973",
+     "points": [
+      {
+       "id": "nixon",
+       "name": "Richard Nixon",
+       "kind": "person",
+       "when": "1970",
+       "says": "He told the CIA to try to organize a coup to keep Allende from taking office.",
+       "evidence": [
+        {
+         "record": "chile-coup-1973",
+         "quote": "President Nixon directed the CIA to try to organize a military coup to block his inauguration"
+        }
+       ]
+      },
+      {
+       "id": "allende",
+       "name": "Salvador Allende",
+       "kind": "person",
+       "when": "1970 to 1973",
+       "says": "Chile’s elected president. The United States secretly spent $8 million there between 1970 and the coup.",
+       "evidence": [
+        {
+         "record": "chile-coup-1973",
+         "quote": "'eight million dollars was spent, covertly' between 1970 and the 1973 coup"
+        }
+       ],
+       "open": "chile-coup-1973",
+       "usd": 8,
+       "amount": "$8 million"
+      },
+      {
+       "id": "kissinger",
+       "name": "Henry Kissinger",
+       "kind": "person",
+       "when": "1973",
+       "says": "He backed the forces behind the coup and later said, “we helped them.”",
+       "evidence": [
+        {
+         "person": "henry-kissinger",
+         "quote": "Backed the forces behind Chile's 1973 coup"
+        }
+       ]
+      },
+      {
+       "id": "pinochet",
+       "name": "The 1973 coup",
+       "kind": "event",
+       "when": "1973 to 1990",
+       "says": "The armed forces overthrew Allende, and General Pinochet ruled as dictator. The Senate found “no hard evidence” of direct U.S. help with the coup itself.",
+       "evidence": [
+        {
+         "record": "chile-coup-1973",
+         "quote": "overthrew the elected government of Salvador Allende"
+        },
+        {
+         "record": "chile-coup-1973",
+         "quote": "'no hard evidence of direct U.S. assistance to the coup' itself"
+        }
+       ],
+       "open": "chile-coup-1973"
+      },
+      {
+       "id": "condor",
+       "name": "Operation Condor",
+       "kind": "event",
+       "when": "from 1975",
+       "says": "Chile and five other military governments hunted each other’s exiled opponents.",
+       "evidence": [
+        {
+         "record": "operation-condor",
+         "quote": "kidnapped, tortured and killed each other's exiled opponents"
+        }
+       ],
+       "open": "operation-condor"
+      }
+     ]
+    },
+    {
+     "name": "What came out",
+     "points": [
+      {
+       "id": "eisenhower",
+       "name": "Dwight D. Eisenhower",
+       "kind": "person",
+       "when": "1953 to 1961",
+       "says": "He often approved secret CIA operations, including the ones in Iran and Guatemala.",
+       "evidence": [
+        {
+         "person": "dwight-d-eisenhower",
+         "quote": "Frequently authorized CIA covert actions"
+        }
+       ]
+      },
+      {
+       "id": "church",
+       "name": "Church Committee",
+       "kind": "investigation",
+       "when": "1975",
+       "says": "The Senate inquiry reported on the murder plots and on Chile.",
+       "evidence": [
+        {
+         "record": "chile-coup-1973",
+         "quote": "The Senate's Church Committee found that US covert involvement in Chile"
+        },
+        {
+         "record": "cia-assassination-plots",
+         "quote": "The Church Committee's November 1975 interim report"
+        }
+       ],
+       "open": "church-committee-and-fisa"
+      },
+      {
+       "id": "ban",
+       "name": "Ban on assassination",
+       "kind": "law",
+       "when": "1976",
+       "says": "President Ford banned political assassination by executive order.",
+       "evidence": [
+        {
+         "record": "cia-assassination-plots",
+         "quote": "President Ford issued an executive order banning political assassination"
+        }
+       ]
+      },
+      {
+       "id": "admits",
+       "name": "The CIA admits Iran",
+       "kind": "outcome",
+       "when": "2013",
+       "says": "Released files held the agency’s first formal statement that it helped carry out the 1953 coup.",
+       "evidence": [
+        {
+         "record": "operation-ajax-iran-1953",
+         "quote": "the agency's first formal acknowledgement that it helped plan and carry out the coup"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "fruit",
+     "to": "arbenz",
+     "says": "Árbenz’s land reform took unused land from owners including United Fruit.",
+     "evidence": [
+      {
+       "record": "operation-pbsuccess-guatemala-1954",
+       "quote": "took unused land from large owners, including the U.S.-based United Fruit Company"
+      }
+     ]
+    },
+    {
+     "from": "eisenhower",
+     "to": "pbsuccess",
+     "says": "Eisenhower authorized the operation in August 1953.",
+     "evidence": [
+      {
+       "source": "gua",
+       "quote": "PBSUCCESS, authorized by President Eisenhower in August 1953"
+      }
+     ]
+    },
+    {
+     "from": "eisenhower",
+     "to": "ajax",
+     "says": "The CIA helped topple Iran’s government while he was president.",
+     "evidence": [
+      {
+       "person": "dwight-d-eisenhower",
+       "quote": "the CIA helped topple the governments of Iran (1953) and Guatemala (1954)"
+      }
+     ]
+    },
+    {
+     "from": "kennedy",
+     "to": "pigs",
+     "says": "Kennedy gave the go-ahead.",
+     "evidence": [
+      {
+       "person": "john-f-kennedy",
+       "quote": "Gave the green light to the failed Bay of Pigs invasion"
+      }
+     ]
+    },
+    {
+     "from": "nixon",
+     "to": "allende",
+     "says": "Nixon wanted to stop him from taking office.",
+     "evidence": [
+      {
+       "person": "richard-nixon",
+       "quote": "Authorized the CIA to stop Chile's elected president Salvador Allende from taking office"
+      }
+     ]
+    },
+    {
+     "from": "church",
+     "to": "ban",
+     "says": "Ford’s order came the year after the committee’s report on the plots.",
+     "evidence": [
+      {
+       "record": "cia-assassination-plots",
+       "quote": "In 1976 President Ford issued an executive order"
+      }
+     ]
+    },
+    {
+     "from": "ajax",
+     "to": "admits",
+     "says": "The files published in 2013 were about this operation.",
+     "evidence": [
+      {
+       "record": "operation-ajax-iran-1953",
+       "quote": "CIA documents posted by the National Security Archive in 2013"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slavery-to-jim-crow",
+   "title": "From slavery to Jim Crow",
+   "when": "1619 to 1965",
+   "question": "How did slavery end, and what replaced it?",
+   "short": "Slavery was legal for more than 200 years and protected by the Constitution. War and three amendments ended it. Then Southern states used new laws, prison labor and mob violence to take back much of what freed people had won.",
+   "record": "slavery-united-states",
+   "left_out": "This web covers the United States. The slave trades in Brazil, the Caribbean and across the Sahara have their own records.",
+   "strands": [
+    {
+     "name": "The trade",
+     "points": [
+      {
+       "id": "ouidah",
+       "name": "The port of Ouidah",
+       "kind": "event",
+       "when": "1671 to 1860s",
+       "says": "In the early 1700s, 15,000 to 20,000 enslaved people a year were shipped from this one West African port.",
+       "evidence": [
+        {
+         "record": "atlantic-slave-trade-ouidah",
+         "quote": "15,000 to 20,000 enslaved people a year were shipped from it"
+        }
+       ],
+       "open": "atlantic-slave-trade-ouidah"
+      },
+      {
+       "id": "hereditary",
+       "name": "Slavery made hereditary",
+       "kind": "law",
+       "when": "from 1619",
+       "says": "Slavery became legal and was passed from parent to child in every colony. By 1860 nearly 4 million people were enslaved.",
+       "evidence": [
+        {
+         "record": "slavery-united-states",
+         "quote": "Slavery became legal and hereditary in every colony"
+        },
+        {
+         "record": "slavery-united-states",
+         "quote": "reaching nearly 4 million by 1860"
+        }
+       ],
+       "open": "slavery-united-states"
+      },
+      {
+       "id": "ban",
+       "name": "Ban on importing people",
+       "kind": "law",
+       "when": "1808",
+       "says": "Congress banned bringing enslaved people into the country. Slavery itself went on, and the enslaved population grew by birth.",
+       "evidence": [
+        {
+         "record": "slave-trade-ban-1807",
+         "quote": "it took effect on January 1, 1808"
+        },
+        {
+         "record": "slavery-united-states",
+         "quote": "The enslaved population grew mainly by birth"
+        }
+       ],
+       "open": "slave-trade-ban-1807"
+      },
+      {
+       "id": "cotton",
+       "name": "Cotton money",
+       "kind": "event",
+       "when": "1840",
+       "says": "By 1840 Southern cotton earned more than all other U.S. exports combined.",
+       "evidence": [
+        {
+         "source": "cot",
+         "quote": "By 1840, cotton produced in the American South earned more money than all other U.S. exports combined."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The fight over it",
+     "points": [
+      {
+       "id": "fugitive",
+       "name": "Fugitive Slave Act",
+       "kind": "law",
+       "when": "1850",
+       "says": "Police in every state had to help catch people who had escaped. Helping them could mean prison.",
+       "evidence": [
+        {
+         "source": "c50",
+         "quote": "anyone aiding an enslaved person escape from bondage was subject to imprisonment and a fine."
+        },
+        {
+         "source": "c50",
+         "quote": "both federal and local law enforcement in all states"
+        }
+       ]
+      },
+      {
+       "id": "tubman",
+       "name": "Harriet Tubman",
+       "kind": "person",
+       "when": "1850s to 1863",
+       "says": "She went back to Maryland about 13 times and freed more than 70 people. In 1863 she guided a raid that freed more than 750.",
+       "evidence": [
+        {
+         "person": "harriet-tubman",
+         "quote": "Returned to Maryland about 13 times and freed more than 70 people."
+        },
+        {
+         "person": "harriet-tubman",
+         "quote": "freed more than 750 people"
+        }
+       ]
+      },
+      {
+       "id": "douglass",
+       "name": "Frederick Douglass",
+       "kind": "person",
+       "when": "1845",
+       "says": "He escaped slavery and published his own account of it.",
+       "evidence": [
+        {
+         "person": "frederick-douglass",
+         "quote": "Escaped slavery in 1838 and published his Narrative in 1845"
+        }
+       ]
+      },
+      {
+       "id": "dred",
+       "name": "Dred Scott",
+       "kind": "person",
+       "when": "1857",
+       "says": "The Supreme Court ruled against him. It said Congress could not ban slavery from federal territories.",
+       "evidence": [
+        {
+         "source": "dred",
+         "quote": "The opinion also stated that Congress had no authority to ban slavery from a federal territory."
+        },
+        {
+         "person": "roger-taney",
+         "quote": "Wrote the 1857 Dred Scott opinion"
+        }
+       ]
+      },
+      {
+       "id": "taney",
+       "name": "Roger Taney",
+       "kind": "person",
+       "when": "1857",
+       "says": "He wrote the opinion. It said Black people had “no rights which the white man was bound to respect.”",
+       "evidence": [
+        {
+         "person": "roger-taney",
+         "quote": "no rights which the white man was bound to respect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Freedom",
+     "points": [
+      {
+       "id": "war",
+       "name": "The Civil War",
+       "kind": "event",
+       "when": "1861 to 1865",
+       "says": "Eleven slave states left the Union to preserve slavery.",
+       "evidence": [
+        {
+         "record": "american-civil-war",
+         "quote": "Eleven slave states seceded to preserve slavery"
+        }
+       ],
+       "web": "civil-war"
+      },
+      {
+       "id": "emancipation",
+       "name": "Emancipation Proclamation",
+       "kind": "law",
+       "when": "1863",
+       "says": "Lincoln declared people free in the areas still in rebellion. Almost 200,000 Black soldiers and sailors fought for the Union.",
+       "evidence": [
+        {
+         "record": "emancipation-proclamation",
+         "quote": "enslaved people in the states and parts of states still in rebellion were free"
+        },
+        {
+         "record": "emancipation-proclamation",
+         "quote": "Almost 200,000 Black soldiers and sailors fought for the Union"
+        }
+       ],
+       "open": "emancipation-proclamation"
+      },
+      {
+       "id": "amendments",
+       "name": "13th, 14th and 15th Amendments",
+       "kind": "law",
+       "when": "1865 to 1870",
+       "says": "They ended slavery except as punishment for a crime, promised equal protection, and barred denying the vote by race.",
+       "evidence": [
+        {
+         "record": "reconstruction-amendments",
+         "quote": "abolished slavery except as punishment for a crime"
+        },
+        {
+         "record": "reconstruction-amendments",
+         "quote": "promised equal protection of the laws"
+        },
+        {
+         "record": "reconstruction-amendments",
+         "quote": "barred denying the vote on account of race"
+        }
+       ],
+       "open": "reconstruction-amendments"
+      },
+      {
+       "id": "bureau",
+       "name": "Freedmen’s Bureau",
+       "kind": "government",
+       "when": "1865 to 1872",
+       "says": "A federal agency that gave out food, ran hospitals and helped set up schools for freed people.",
+       "evidence": [
+        {
+         "record": "freedmens-bureau",
+         "quote": "It issued rations and clothing, ran hospitals and refugee camps, helped establish schools"
+        }
+       ],
+       "open": "freedmens-bureau"
+      }
+     ]
+    },
+    {
+     "name": "The promise broken",
+     "points": [
+      {
+       "id": "johnson",
+       "name": "Andrew Johnson",
+       "kind": "person",
+       "when": "1866",
+       "says": "He vetoed the Civil Rights Act and the Freedmen’s Bureau bill. Congress passed both anyway.",
+       "evidence": [
+        {
+         "person": "andrew-johnson",
+         "quote": "Vetoed the Civil Rights Act of 1866 and the Freedmen's Bureau bill; Congress passed both over his veto."
+        }
+       ]
+      },
+      {
+       "id": "colfax",
+       "name": "Colfax Massacre",
+       "kind": "event",
+       "when": "1873",
+       "says": "A white force killed Black men defending a Louisiana courthouse. The Supreme Court then freed the men convicted.",
+       "evidence": [
+        {
+         "record": "colfax-massacre",
+         "quote": "drove Black defenders into the Grant Parish courthouse"
+        },
+        {
+         "record": "colfax-massacre",
+         "quote": "the Supreme Court ordered the defendants discharged"
+        }
+       ],
+       "open": "colfax-massacre"
+      },
+      {
+       "id": "hayes",
+       "name": "Rutherford B. Hayes",
+       "kind": "person",
+       "when": "1877",
+       "says": "He ordered federal troops in the South back to their barracks, which ended Reconstruction.",
+       "evidence": [
+        {
+         "person": "rutherford-b-hayes",
+         "quote": "Ordered federal troops in the South back to their barracks in 1877, ending Reconstruction"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Jim Crow",
+     "points": [
+      {
+       "id": "leasing",
+       "name": "Convict leasing",
+       "kind": "law",
+       "when": "1865 to 1928",
+       "says": "States made it a crime to be out of work, then rented prisoners to private companies.",
+       "evidence": [
+        {
+         "record": "convict-leasing",
+         "quote": "authorized prisoners to be leased to private industries"
+        }
+       ],
+       "open": "convict-leasing"
+      },
+      {
+       "id": "plessy",
+       "name": "Plessy v. Ferguson",
+       "kind": "law",
+       "when": "1896",
+       "says": "The Supreme Court approved “separate but equal.” Segregation laws stood for decades after.",
+       "evidence": [
+        {
+         "record": "jim-crow-segregation",
+         "quote": "endorsing 'separate but equal'"
+        }
+       ],
+       "open": "jim-crow-segregation"
+      },
+      {
+       "id": "wilmington",
+       "name": "Wilmington coup",
+       "kind": "event",
+       "when": "1898",
+       "says": "An armed white mob killed Black residents and forced the mayor and city council to resign.",
+       "evidence": [
+        {
+         "record": "wilmington-coup-1898",
+         "quote": "forced the mayor and city council to resign"
+        }
+       ],
+       "open": "wilmington-coup-1898"
+      },
+      {
+       "id": "lynching",
+       "name": "Racial terror lynchings",
+       "kind": "event",
+       "when": "1877 to 1950",
+       "says": "The Equal Justice Initiative documented 4,084 in twelve Southern states. The killers were never held accountable.",
+       "evidence": [
+        {
+         "record": "racial-terror-lynching",
+         "quote": "documented 4,084 racial terror lynchings in twelve Southern states"
+        },
+        {
+         "record": "racial-terror-lynching",
+         "quote": "the perpetrators were never held accountable"
+        }
+       ],
+       "open": "racial-terror-lynching"
+      },
+      {
+       "id": "wells",
+       "name": "Ida B. Wells",
+       "kind": "person",
+       "when": "1892",
+       "says": "She risked her life to investigate lynchings. A mob destroyed her newspaper office.",
+       "evidence": [
+        {
+         "source": "idab",
+         "quote": "risked her own life traveling the south to gather information on other lynchings."
+        },
+        {
+         "source": "idab",
+         "quote": "A mob stormed her newspaper office and destroyed all of her equipment."
+        }
+       ]
+      },
+      {
+       "id": "end",
+       "name": "Civil rights laws",
+       "kind": "law",
+       "when": "1964 and 1965",
+       "says": "Segregation in public places became illegal nationwide, and literacy tests for voting were outlawed.",
+       "evidence": [
+        {
+         "record": "jim-crow-segregation",
+         "quote": "ended segregation in public places"
+        },
+        {
+         "record": "voting-rights-act-1965",
+         "quote": "It outlawed literacy tests"
+        }
+       ],
+       "web": "civil-rights-movement"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "taney",
+     "to": "dred",
+     "says": "Taney wrote the opinion against Scott.",
+     "evidence": [
+      {
+       "person": "roger-taney",
+       "quote": "Wrote the 1857 Dred Scott opinion"
+      }
+     ]
+    },
+    {
+     "from": "dred",
+     "to": "amendments",
+     "says": "The 13th and 14th Amendments overturned the ruling.",
+     "evidence": [
+      {
+       "source": "dred",
+       "quote": "was overturned by the 13th and 14th amendments to the Constitution, which abolished slavery."
+      }
+     ]
+    },
+    {
+     "from": "amendments",
+     "to": "leasing",
+     "says": "Convict leasing used the 13th Amendment’s exception for punishment of a crime.",
+     "evidence": [
+      {
+       "record": "convict-leasing",
+       "quote": "using a loophole in the Thirteenth Amendment"
+      }
+     ]
+    },
+    {
+     "from": "johnson",
+     "to": "bureau",
+     "says": "Johnson vetoed the bill for the Freedmen’s Bureau, and Congress overrode him.",
+     "evidence": [
+      {
+       "person": "andrew-johnson",
+       "quote": "Vetoed the Civil Rights Act of 1866 and the Freedmen's Bureau bill"
+      }
+     ]
+    },
+    {
+     "from": "douglass",
+     "to": "emancipation",
+     "says": "Douglass recruited Black men for the Union army, which the Proclamation had opened to them.",
+     "evidence": [
+      {
+       "person": "frederick-douglass",
+       "quote": "Recruited Black men for the Union army"
+      },
+      {
+       "record": "emancipation-proclamation",
+       "quote": "It also allowed Black men to be received into the armed services."
+      }
+     ]
+    },
+    {
+     "from": "wells",
+     "to": "lynching",
+     "says": "Wells traveled the South to investigate lynchings.",
+     "evidence": [
+      {
+       "source": "idab",
+       "quote": "risked her own life traveling the south to gather information on other lynchings."
       }
      ]
     }

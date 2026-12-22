@@ -15,6 +15,7 @@ for(const l of graph.links){
 // Topic webs: every point and thread carries quoted evidence, and nothing unproven is drawn. build_web.py --check compares the quotes with the records.
 const topics=JSON.parse(readFileSync(new URL('../data/topics.json',import.meta.url))),near=JSON.parse(readFileSync(new URL('../data/web-near.json',import.meta.url)));
 assert(JSON.stringify(topics).length>50000);
+for(const [id,p] of Object.entries(JSON.parse(readFileSync(new URL('../data/web-portraits.json',import.meta.url)))))assert(p.name&&p.alt&&p.credit&&p.title&&/^No known restrictions/.test(p.license)&&/^https:\/\/www\.loc\.gov\/item\//.test(p.link)&&readFileSync(new URL('../'+p.src,import.meta.url)).length>2000,`${id} portrait has its rights, source and file`);
 for(const id of Object.keys(near.near))assert(!theories.has(id),`${id} is a claims record and gets no web`);
 for(const item of Object.values(near.near))assert(item.p.length<=6&&item.p.every(p=>ids.has(p[0]))&&(item.w||[]).every(w=>near.webs[w]),'event webs point at known entries');
 console.log(`Passed evidence rules for ${graph.links.length} links.`);
@@ -72,6 +73,19 @@ try{
   assert.deepEqual(page.errors,[]);await page.close();
   page=await browser.newPage();await page.goto(shared);await page.waitForSelector('#tw-body h2');await page.waitForFunction(h=>document.querySelector('#tw-body h2').textContent===h,heading);await page.close();
   for(const width of [1100,1000,768,390,320]){page=await browser.newPage({viewport:{width,height:844}});for(const id of ['americas-wars','follow-the-money']){await page.goto(base+'web.html#web='+id);await page.waitForSelector('.tw-point');await page.waitForTimeout(300);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${id} at ${width}px has no sideways scroll`);}await page.close();}
+  // Search, "How are these connected?", money and suggestions.
+  page=await open('',{width:1440,height:900});
+  await page.fill('#tw-find-all input','selma');await page.keyboard.press('Enter');await page.waitForFunction(()=>location.hash.includes('civil-rights-movement'));assert.equal(await page.textContent('#tw-body h2'),'Selma');
+  await page.fill('#tw-find input','king');await page.waitForSelector('#tw-stage.is-lit');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');assert.equal(await page.textContent('#tw-body h2'),'Martin Luther King Jr.');
+  await page.click('[data-connect]');await page.waitForFunction(()=>window.OAConnect.key('richard-nixon'));await page.fill('#tw-second input','salvador allende');await page.keyboard.press('Enter');await page.waitForSelector('.tw-route');
+  const hops=await page.locator('.tw-route>li').count();assert(hops>1&&await page.locator('.tw-route blockquote').count()>=hops-1,'every step of a route has its quote');assert.match(await page.textContent('#tw-body'),/does not show that the two ends/);
+  const link=page.url();await page.goBack();await page.waitForSelector('#tw-second');await page.goBack();await page.waitForFunction(()=>!document.querySelector('#tw-second')&&!document.querySelector('.tw-route'));
+  await page.goto(link);await page.reload();await page.waitForSelector('.tw-route');
+  assert.equal(await page.evaluate(()=>{const e=window.OAConnect.entries().map(x=>x.ref);let bad=0;e.slice(0,60).forEach(a=>e.slice(-60).forEach(b=>{const r=window.OAConnect.route(a,b);if(r&&r.steps.slice(0,-1).some(s=>s.node==='united-states'))bad++;}));return bad;}),0,'no route runs through a whole government');
+  assert.match(await page.locator('.tw-suggest a').count()?await page.locator('.tw-suggest a').getAttribute('href'):'template=suggest-link.yml',/template=suggest-link\.yml/);
+  await page.goto(base+'web.html#web=follow-the-money');await page.waitForSelector('.tw-thread.is-money');
+  const wide=await page.evaluate(()=>[...document.querySelectorAll('.tw-thread.is-money')].map(l=>parseFloat(l.style.strokeWidth)));assert(Math.max(...wide)>Math.min(...wide)*2,'larger sums are thicker');assert((await page.locator('.tw-sum').allTextContents()).includes('$771 billion'));
+  assert.deepEqual(page.errors,[]);await page.close();
   // The small web on an event page.
   page=await browser.newPage();await page.goto(base+'events/my-lai-massacre.html?view=text');await page.click('#ack');await page.waitForSelector('.oa-mini-node',{state:'attached'});
   assert.equal(await page.locator('.oa-mini-node').count(),near.near['my-lai-massacre'].p.length);assert.match(await page.locator('.oa-mini-guides a').first().getAttribute('href'),/web\.html#web=vietnam-war/);await page.close();

@@ -1,0 +1,92 @@
+{
+  "benjamin-franklin": {
+    "name": "Benjamin Franklin",
+    "src": "assets/portraits/benjamin-franklin.jpg",
+    "alt": "Engraved portrait of Benjamin Franklin in profile, about 1825",
+    "credit": "Library of Congress, Prints and Photographs Division (cropped)",
+    "link": "https://www.loc.gov/item/2003690880/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Benjamin Franklin / J.V.N. Throop, sc."
+  },
+  "tecumseh": {
+    "name": "Tecumseh",
+    "src": "assets/portraits/tecumseh.jpg",
+    "alt": "Print of Tecumseh, about 1860, made decades after his death",
+    "credit": "Library of Congress, Prints and Photographs Division (cropped)",
+    "link": "https://www.loc.gov/item/95509400/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Tecumseh / B. & E. sc. ; S.W."
+  },
+  "winfield-scott": {
+    "name": "Winfield Scott",
+    "src": "assets/portraits/winfield-scott.jpg",
+    "alt": "Engraving of Major General Winfield Scott, about 1846",
+    "credit": "Library of Congress, Prints and Photographs Division (cropped)",
+    "link": "https://www.loc.gov/item/2012645266/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Major General Winfield Scott / engraved by T.B. Welch."
+  },
+  "syngman-rhee": {
+    "name": "Syngman Rhee",
+    "src": "assets/portraits/syngman-rhee.jpg",
+    "alt": "Photograph of Syngman Rhee, about 1939",
+    "credit": "Harris & Ewing. Library of Congress, Prints and Photographs Division (cropped)",
+    "link": "https://www.loc.gov/item/2016875712/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Dr. Syngman Rhee, Com'l."
+  },
+  "salvador-allende": {
+    "name": "Salvador Allende",
+    "src": "assets/portraits/salvador-allende.jpg",
+    "alt": "Photograph of Salvador Allende at the United Nations, about 1970",
+    "credit": "Bernard Gotfryd. Library of Congress, Prints and Photographs Division (cropped)",
+    "link": "https://www.loc.gov/item/2020729692/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Salvador Allende, President of Chile [United Nations, New York]"
+  },
+  "fidel-castro": {
+    "name": "Fidel Castro",
+    "src": "assets/portraits/fidel-castro.jpg",
+    "alt": "Photograph of Fidel Castro arriving in Washington, D.C., in 1959",
+    "credit": "Warren K. Leffler, U.S. News & World Report. Library of Congress, Prints and Photographs Division (cropped)",
+    "link": "https://www.loc.gov/item/2004672759/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Fidel Castro arrives MATS Terminal, Washington, D.C.]"
+  },
+  "ida-b-wells": {
+    "name": "Ida B. Wells",
+    "src": "assets/portraits/ida-b-wells.jpg",
+    "alt": "Engraved portrait of Ida B. Wells, 1891",
+    "credit": "Library of Congress, Prints and Photographs Division (cropped)",
+    "link": "https://www.loc.gov/item/93505758/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "[Ida B. Wells, head-and-shoulders portrait, facing slightly right]"
+  },
+  "a-philip-randolph": {
+    "name": "A. Philip Randolph",
+    "src": "assets/portraits/a-philip-randolph.jpg",
+    "alt": "Photograph of A. Philip Randolph, 1942",
+    "credit": "Gordon Parks, Office of War Information. Library of Congress, Prints and Photographs Division (cropped)",
+    "link": "https://www.loc.gov/item/2017840535/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Washington, D.C. Portrait of A. Philip Randolph, labor leader"
+  },
+  "dred-scott": {
+    "name": "Dred Scott",
+    "src": "assets/portraits/dred-scott.jpg",
+    "alt": "Engraved portrait of Dred Scott from a photograph, 1857",
+    "credit": "John H. Fitzgibbon, in Frank Leslie’s Illustrated Newspaper. Library of Congress, Prints and Photographs Division (cropped)",
+    "link": "https://www.loc.gov/item/2002707034/",
+    "license": "No known restrictions on publication",
+    "license_url": "",
+    "title": "Eliza and Lizzie, children of Dred Scott Dred Scott ; His wife, Harriet."
+  }
+}
