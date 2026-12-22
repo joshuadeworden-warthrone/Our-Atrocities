@@ -56,7 +56,7 @@ try{
   }
   // Topic webs: gallery, a point, a thread, the walk, the time slider, sharing and Back.
   page=await open('',{width:1440,height:900});
-  assert.equal(await page.locator('#tw-gallery a').count(),Object.keys(near.webs).length+1,'every web plus the chain of wars');
+  assert.equal(await page.locator('#tw-gallery .tw-card').count(),Object.keys(near.webs).length+1,'every web plus the chain of wars');
   await page.click('#tw-gallery a[href="#web=jeffrey-epstein"]');await page.waitForSelector('#tw-view:not([hidden]) .tw-point');
   assert.equal(await page.textContent('#tw-title'),'Jeffrey Epstein');
   const points=await page.locator('.tw-point').count();assert(points>10);
@@ -72,7 +72,7 @@ try{
   await page.click('.tw-bar a');await page.waitForSelector('#tw-gallery:not([hidden])');assert(await page.locator('#web-canvas').evaluate(c=>c.width>300),'the archive map redraws');
   assert.deepEqual(page.errors,[]);await page.close();
   page=await browser.newPage();await page.goto(shared);await page.waitForSelector('#tw-body h2');await page.waitForFunction(h=>document.querySelector('#tw-body h2').textContent===h,heading);await page.close();
-  for(const width of [1100,1000,768,390,320]){page=await browser.newPage({viewport:{width,height:844}});for(const id of ['americas-wars','follow-the-money','who-owns-the-media']){await page.goto(base+'web.html#web='+id);await page.waitForSelector('.tw-point');await page.waitForTimeout(300);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${id} at ${width}px has no sideways scroll`);}await page.close();}
+  for(const width of [1100,1000,768,390,320]){page=await browser.newPage({viewport:{width,height:844}});for(const id of ['americas-wars','follow-the-money','who-owns-the-media','all-webs']){await page.goto(base+'web.html#web='+id);await page.waitForSelector('.tw-point');await page.waitForTimeout(300);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${id} at ${width}px has no sideways scroll`);}await page.close();}
   // Search, "How are these connected?", money and suggestions.
   page=await open('',{width:1440,height:900});
   await page.fill('#tw-find-all input','selma');await page.keyboard.press('Enter');await page.waitForFunction(()=>location.hash.includes('civil-rights-movement'));assert.equal(await page.textContent('#tw-body h2'),'Selma');
@@ -101,6 +101,19 @@ try{
   const kept=flat.find(p=>p.hidden&&p.web==='cia-coups');await page.goto(base+`web.html#web=cia-coups&point=${kept.id}`);await page.waitForSelector('.tw-hidden');assert.match(await page.textContent('.tw-hidden'),new RegExp(kept.hidden.from+'.*'+kept.hidden.to));
   await page.selectOption('#tw-by','found');await page.evaluate(y=>{const r=document.querySelector('#tw-year');r.value=y;r.dispatchEvent(new Event('input',{bubbles:true}));},kept.hidden.to-1);
   assert(await page.locator(`.tw-point[data-point="${kept.id}"]`).isDisabled(),'a secret stays hidden until the year it came out');
+  assert.deepEqual(page.errors,[]);await page.close();
+  // The index of webs, comparing, what changed, and saving.
+  const all=JSON.parse(readFileSync(new URL('../data/topics.json',import.meta.url)));
+  page=await open('',{width:1440,height:900});assert.equal(await page.locator('.tw-news li').count(),6);assert(all.changes.every((c,i)=>!i||c.date<=all.changes[i-1].date),'newest change first');
+  await page.locator('.tw-news a').first().click();await page.waitForSelector('.tw-changed');
+  await page.goto(base+'web.html#web=all-webs');await page.waitForFunction(()=>document.querySelector('#tw-title').textContent==='How the webs link');
+  assert.equal(await page.locator('.tw-point').count(),all.webs.length);assert.equal(await page.locator('.tw-knot').count(),all.pairs.length);
+  await page.locator('#tw-body .tw-ties button').first().click();assert(await page.locator('#tw-body blockquote').count()>0,'a link between two webs has its quote');await page.click('#tw-body a[href^="#compare="]');await page.waitForSelector('#tw-compare:not([hidden]) svg');assert(await page.locator('#tw-view').isHidden());
+  const most=all.pairs.reduce((a,b)=>(b.shared||[]).length>(a.shared||[]).length?b:a);
+  await page.selectOption('#tw-cmp-a',most.a);await page.selectOption('#tw-cmp-b',most.b);assert.equal(await page.locator('.tw-bridge').count(),most.shared.length,'every shared point is joined');assert.equal(await page.locator('.tw-cmp-list article').count(),most.shared.length);
+  await page.reload();await page.waitForSelector('.tw-bridge');await page.goBack();await page.goBack();await page.waitForSelector('#tw-view:not([hidden]),#tw-compare:not([hidden])');
+  await page.goto(base+'web.html#web=cia-coups');await page.waitForFunction(()=>document.querySelector('#tw-title').textContent==='The CIA and the coups');
+  for(const [button,end] of [['#tw-picture','.png'],['#tw-list','.txt']]){if(!await page.locator('#tw-share').evaluate(d=>d.open))await page.click('#tw-share summary');const [file]=await Promise.all([page.waitForEvent('download'),page.click(button)]);assert.equal(file.suggestedFilename(),'cia-coups'+(end==='.txt'?'-sources':'')+end);const size=readFileSync(await file.path()).length;assert(size>(end==='.txt'?3000:200000),`${end} has content (${size})`);}
   assert.deepEqual(page.errors,[]);await page.close();
   // The small web on an event page.
   page=await browser.newPage();await page.goto(base+'events/my-lai-massacre.html?view=text');await page.click('#ack');await page.waitForSelector('.oa-mini-node',{state:'attached'});

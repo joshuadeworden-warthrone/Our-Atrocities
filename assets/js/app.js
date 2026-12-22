@@ -2060,7 +2060,7 @@
       (st.asked.length ? '<div><b id="lab-right">' + right + ' of ' + st.asked.length + '</b>questions right</div>' : '') +
       (st.pins.length ? '<div><b>' + st.near + ' of ' + st.pins.length + '</b>pins within 500 miles</div>' : '') +
       (notes.length ? '<div><b>' + notes.length + '</b>' + (notes.length === 1 ? 'note' : 'notes') + ' written</div>' : '') + '</div>';
-    h += '<p>' + esc(tour.def.outro) + '</p>';
+    h += '<p>' + esc(tour.def.outro) + '</p><div id="lab-web"></div>';
     if (st.missed.length) h += '<div id="lab-retry"><button type="button" id="lab-retry-go">Try the ' + (st.missed.length === 1 ? 'question' : st.missed.length + ' questions') + ' you missed</button></div>';
     var chapter = null;
     h += '<details class="lab-more"><summary>Look back over the ' + tour.steps.length + ' stops</summary><ol class="lab-recap">' + tour.steps.map(function (s, k) {
@@ -2076,6 +2076,7 @@
     return h;
   }
   function bindSummary(body) {
+    var wk = labKey('web'); if (window.OALessonWeb) window.OALessonWeb.mount($('lab-web'), tour.name, study.lab[wk], function (v) { study.lab[wk] = v; saveStudy(); });
     $('copy-notes').addEventListener('click', function () {
       var st = lessonStats();
       var txt = [tour.def.title, (st.asked.length - st.missed.length) + ' of ' + st.asked.length + ' questions right'];
