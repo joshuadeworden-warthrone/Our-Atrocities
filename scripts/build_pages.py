@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261224c"
+ASSET_V = "20261224k"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -100,7 +100,8 @@ OUTCOMES = {"convicted": "Convicted", "fined": "Fined", "paid": "Paid", "admitte
             "honor-removed": "Honors removed", "mixed": "Mixed", "dismissed": "Paid, then case dropped", "moved": "Moved to another post",
             "acquitted": "Acquitted", "none": "Never charged", "promoted": "Promoted", "no-verdict": "No verdict",
             "dropped": "Charges dismissed", "overturned": "Verdict overturned", "honored": "Later honored",
-            "pardoned": "Pardoned", "immunity": "Given immunity", "refused": "Refused to pay"}
+            "pardoned": "Pardoned", "immunity": "Given immunity", "refused": "Refused to pay",
+            "sanctioned": "Under sanctions", "wanted": "Arrest warrant issued", "ordered": "Ordered to pay", "compensated": "Were paid instead", "released": "Held, then released", "uncharged": "No charges yet"}
 
 def accountability_html(ev):
     """The `accountability` object as plain HTML, in the same three places app.js puts it."""
