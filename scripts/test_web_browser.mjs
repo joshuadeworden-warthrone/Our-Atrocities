@@ -79,7 +79,7 @@ try{
   await page.click('#tw-gallery a[href="#web=jeffrey-epstein"]');await page.waitForSelector('#tw-view:not([hidden]) .tw-point',{state:'attached'});
   assert.equal(await page.textContent('#tw-title'),'Jeffrey Epstein');
   assert.equal(await page.locator('.tw-point:visible').count(),4,'a web opens on four key points');assert.equal(await page.locator('.tw-brief li').count(),4);assert(await page.locator('.tw-foot').isHidden(),'the opening view keeps the other tools away');
-  const report=await page.locator('#tw-steps a.primary').getAttribute('href');assert.match(report,/events\/jeffrey-epstein-case\.html/,'the full report opens in the library');await page.click('[data-grow="all"]');await page.waitForTimeout(800);
+  const report=await page.locator('#tw-steps a').getAttribute('href');assert.match(report,/events\/jeffrey-epstein-case\.html/,'the full report opens in the library');await page.click('[data-grow="all"]');await page.waitForTimeout(800);
   const points=await page.locator('.tw-point:visible').count();assert(points>10);
   const clash=await page.evaluate(()=>{const r=[...document.querySelectorAll('.tw-point')].map(b=>b.getBoundingClientRect());let n=0;r.forEach((a,i)=>r.slice(i+1).forEach(b=>{if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>8&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>8)n++;}));return n;});assert.equal(clash,0,'points do not cover each other');
   await page.locator('.tw-point').first().click();assert(await page.locator('#tw-body blockquote').count()>0,'a point shows its quoted evidence');assert(await page.locator('#tw-body a[href^="https://"]').count()>0);assert.match(page.url(),/point=/);
@@ -89,7 +89,7 @@ try{
   await page.goBack();await page.waitForFunction(()=>document.querySelector('#tw-title').textContent==='Jeffrey Epstein');if(await page.locator('[data-grow="all"]').count())await page.click('[data-grow="all"]');
   await page.evaluate(()=>{const r=document.querySelector('#tw-year');r.value=r.min;r.dispatchEvent(new Event('input',{bubbles:true}));});
   assert(await page.locator('.tw-point:disabled').count()>0,'the slider hides later points');
-  await page.click('#tw-play');await page.waitForFunction(()=>!document.querySelector('.tw-point:disabled'),null,{timeout:30000});
+
   await page.click('.tw-bar a');await page.waitForSelector('#tw-gallery:not([hidden])');assert(await page.locator('#web-canvas').evaluate(c=>c.width>300),'the archive map redraws');
   assert.deepEqual(page.errors,[]);await page.close();
   page=await browser.newPage();await page.goto(shared);await page.waitForSelector('#tw-body h2');await page.waitForFunction(h=>document.querySelector('#tw-body h2').textContent===h,heading);await page.close();
@@ -143,6 +143,14 @@ try{
   await page.goto(base+'web.html#web=cia-coups');await page.waitForFunction(()=>document.querySelector('#tw-title').textContent==='The CIA and the coups');
   for(const [button,end] of [['#tw-picture','.png'],['#tw-list','.txt']]){if(!await page.locator('#tw-share').evaluate(d=>d.open))await page.click('#tw-share summary');const [file]=await Promise.all([page.waitForEvent('download'),page.click(button)]);assert.equal(file.suggestedFilename(),'cia-coups'+(end==='.txt'?'-sources':'')+end);const size=readFileSync(await file.path()).length;assert(size>(end==='.txt'?3000:200000),`${end} has content (${size})`);}
   assert.deepEqual(page.errors,[]);await page.close();
+  // One story: a single Play button walks the points in time order, follows the money and ends on who paid.
+  for(const id of ['europe-money','war-of-1812']){page=await open('',{width:1440,height:900});await page.clock.install();const w=all.webs.find(x=>x.id===id),n=pointsOf(w).length;
+    await page.goto(base+'web.html#web='+id);await page.click('#tw-steps [data-play]');assert.equal(await page.textContent('#tw-steps [data-play]'),'Pause');const years=[];
+    for(let i=1;i<=n;i++){assert.match(await page.textContent('#tw-steps'),new RegExp(`${i} of ${n}`));years.push(+await page.textContent('.tw-now'));if(i===2){await page.click('#tw-steps [data-play]');await page.clock.runFor(30000);assert.match(await page.textContent('#tw-steps'),new RegExp(`2 of ${n}`),'Pause holds the story');await page.click('#tw-steps [data-play]');}
+      for(let t=0;t<60&&!await page.evaluate(k=>!document.querySelector('#tw-page').hidden||document.querySelector('#tw-steps').textContent.includes(k+' of '),i+1);t++)await page.clock.runFor(500);}
+    assert.deepEqual(years,[...years].sort((a,b)=>a-b),'the story runs forward in time');
+    if(w.flows.length)for(let t=0;t<90&&await page.evaluate(()=>document.activeElement.id!=='lg-end');t++)await page.clock.runFor(1000);
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'lg-end','the story ends on who paid');assert.deepEqual(page.errors,[]);await page.close();}
   // Trace a dollar, who benefited and who paid, and what is still unknown.
   assert(all.webs.every(w=>w.ledger.gained.length&&w.ledger.paid.length),'every web shows both sides');assert(all.webs.every(w=>w.ledger[w.ledger.headline[0]][w.ledger.headline[1]].figure&&w.ledger.after.every(r=>r.ev.length)),'one headline number, and evidence for what happened afterward');
   assert(all.webs.flatMap(w=>w.flows).every(f=>f.steps[0].role==='payer'&&f.steps.some(s=>s.role==='middle')&&f.steps.at(-1).role==='result'&&f.steps.every(s=>s.ev.length)),'every trail runs from a payer to a result, with evidence at each step');
@@ -157,7 +165,7 @@ try{
   await page.goto(base+'web.html#web=gulf-war&ledger=1');await page.waitForSelector('.lg');assert.equal(await page.locator('.tr-stage').count(),0,'a web with no payment records shows only the panel');assert.match(await page.textContent('.lg-after'),/Unknown/);
   await page.goto(base+'web.html#web=follow-the-money&ledger=1');await page.waitForSelector('.tr-stage');assert(await page.evaluate(()=>scrollY>200),'the panel address opens at the panel');await page.reload();await page.waitForSelector('.lg');await page.click('.tw-tabs a:first-child');await page.click('[data-grow="all"]');await page.waitForSelector('.tw-knot');assert(await page.locator('#tw-page').isHidden());assert(await page.locator('.tw-point.is-unknown').count()>=2);
   await page.click('.tw-point[data-point="dark"]');assert.match(await page.textContent('#tw-body'),/How we know it is missing/);
-  const end=pointsOf(money).at(-1).id;await page.goto(base+'web.html#web=follow-the-money&point='+end);await page.click('#tw-steps a.primary');await page.waitForSelector('.lg');
+  const end=pointsOf(money).reduce((a,p)=>p.year>=a.year?p:a).id;await page.goto(base+'web.html#web=follow-the-money&point='+end);await page.click('#tw-steps a.primary');await page.waitForSelector('.lg');
   assert.deepEqual(page.errors,[]);await page.close();
   for(const width of [1000,768,390,320]){page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});for(const end of ['follow-the-money&trail=opioids','europe-money&ledger=1']){await page.goto(base+'web.html#web='+end);await page.waitForSelector('.tr-stage,.lg');await page.waitForTimeout(200);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${end} at ${width}px has no sideways scroll`);}
     await page.goto(base+'web.html#web=follow-the-money&trail=opioids');await page.waitForSelector('.tr-stage');await page.click('[data-trail-move="1"]');assert.match(await page.textContent('#tr-count'),/Step 2/,'with reduced motion the step changes at once');await page.close();}

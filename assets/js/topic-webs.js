@@ -203,6 +203,7 @@
     var bar = $('tw-grow'), left = grown ? order.length - Object.keys(grown.points).length : 0, button = function (what, text, main) { return '<button type="button" class="btn' + (main ? ' primary' : '') + '" data-grow="' + what + '">' + text + '</button>'; }; bar.hidden = !web.brief;
     if (grown && !left) { grown = null; unfold(); return; }
     bar.innerHTML = !grown ? button('start', 'Back to the key points') : opening() ? button('all', 'Show the whole web', true) + '<span>' + (narrow.matches ? 'All ' + order.length + ' points, in order.' : 'Four key points of ' + order.length + '. Click one to grow the web.') + '</span>' : button('back', 'Undo') + button('start', 'Key points') + button('all', 'Show the whole web') + '<span>' + left + ' still to find. Click any name to draw what it connects to.</span>';
+    if (picked && picked.told) bar.insertAdjacentHTML('beforeend', '<strong class="tw-now">' + picked.told + '</strong>'); // the year the story has reached
   }
   function medal(p) { return '<span class="tw-medal' + (p.face ? ' has-face' : '') + '">' + (p.face ? '<img src="' + esc(p.face) + '" alt="" loading="lazy">' : glyph(p.war ? 'war' : p.kind)) + '</span>'; }
   function drawWeb() {
@@ -275,10 +276,12 @@
     var list = tiesOf(id); if (!list.length) return '';
     return '<h3>Threads from here</h3><ul class="tw-ties">' + list.map(function (t) { var o = web.points[t.a === id ? t.b : t.a]; return '<li><button type="button" data-tie="' + web.ties.indexOf(t) + '"><b>' + esc(o.name) + '</b><span>' + esc(t.says) + '</span></button></li>'; }).join('') + '</ul>';
   }
+  function button(what, text, main, off) { return '<button type="button" class="btn' + (main ? ' primary' : '') + '" ' + what + (off ? ' disabled' : '') + '>' + text + '</button>'; }
   function steps() {
-    var i = picked && picked.point ? order.indexOf(picked.point) : -1;
-    if (i < 0 && web.brief && !picked) return (web.record ? '<a class="btn primary" href="events/' + esc(web.record) + '.html?view=text">Read the full report</a>' : '<span>' + order.length + ' points</span>') + '<button type="button" class="btn" data-step="1">Walk through it</button>';
-    return '<button type="button" class="btn" data-step="-1"' + (i < 1 ? ' disabled' : '') + '>Back</button><span>' + (i < 0 ? order.length + ' points' : (i + 1) + ' of ' + order.length) + '</span>' + (web.ledger && i === order.length - 1 ? '<a class="btn primary" href="#web=' + web.id + '&amp;ledger=1">Who paid?</a>' : '<button type="button" class="btn primary" data-step="1"' + (i === order.length - 1 ? ' disabled' : '') + '>' + (i < 0 ? 'Walk through it' : 'Next') + '</button>');
+    var all = tale(), i = picked && picked.point ? all.indexOf(picked.point) : -1, end = i === all.length - 1; $('tw-steps').style.setProperty('--at', (i + 1) / all.length);
+    if (web.index) return '<span>' + all.length + ' webs</span>';
+    if (i < 0) return (web.brief && !picked && web.record ? '<a class="btn" href="events/' + esc(web.record) + '.html?view=text">Read the full report</a>' : '<span>' + all.length + ' points</span>') + button('data-play', 'Play the story<small>' + length(all) + '</small>', true);
+    return button('data-step="-1"', 'Back', false, !i) + button('data-play', playing ? 'Pause' : 'Play', !end) + '<span>' + (i + 1) + ' of ' + all.length + '</span>' + (end && web.ledger ? '<a class="btn primary" href="#web=' + web.id + esc(money()) + '">' + (web.flows.length ? 'Follow the money' : 'Who paid?') + '</a>' : button('data-step="1"', 'Next', false, end));
   }
   function suggest(name) { // opens a form on GitHub; nothing is published until a person checks it
     return '<p class="tw-suggest"><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-link.yml&web=' + encodeURIComponent(web.title) + (name ? '&from=' + encodeURIComponent(name) : '') + '" target="_blank" rel="noopener">Suggest a link we missed</a> It needs a source, and a person checks it first.</p>';
@@ -343,7 +346,7 @@
   }
 
   /* ---------- time: points dated after the chosen year fade out; undated points always stay ---------- */
-  var year = $('tw-year'), playing = null;
+  var year = $('tw-year'), playing = null, telling = false; // telling: the story is moving on to the money page
   function yearOf(id) { var p = web.points[id]; return found && p.hidden ? p.hidden.to : p.year || 0; }
   function dated() { return order.map(yearOf).filter(Boolean); }
   function setTime() {
@@ -363,19 +366,36 @@
     stage.querySelectorAll('.tw-knot').forEach(function (k) { var t = web.ties[k.dataset.tie], hide = !!(late[t.a] || late[t.b] || off[t.proof]); k.classList.toggle('is-later', hide); k.disabled = hide; });
     $('tw-shown').textContent = now >= +year.max && count === order.length ? now + ', all' : now + ', ' + count + ' of ' + order.length;
   }
-  function stop() { clearInterval(playing); playing = null; $('tw-play').textContent = 'Play'; }
+  /* ---------- one story: the points in time order, then the money, then who paid ---------- */
+  function tale() { // a point without a date comes right after the one before it in its part
+    var at = 0, row = web.strands.reduce(function (all, s) { at = 0; return all.concat(s.points.map(function (p) { at = yearOf(p.id) || at; return { id: p.id, y: at }; })); }, []);
+    return row.map(function (r, i) { return [r.y, i, r.id]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (r) { return r[2]; });
+  }
+  function pause(id) { return 1900 + (web.points[id].name.length + (web.points[id].says || '').length) * 45; } // long enough to read it
+  function length(all) { return Math.max(1, Math.round(all.reduce(function (t, id) { return t + pause(id); }, 0) / 6e4)) + ' min'; }
+  function money() { return web.flows.length ? '&trail=' + web.flows[0].id : '&ledger=1'; }
+  function stop() { if (!playing) return; clearTimeout(playing); playing = null; var b = $('tw-steps').querySelector('[data-play]'); if (b) b.textContent = 'Play'; }
+  function tell(i) { // one step: the slider moves to its year, later points fade, and its evidence opens
+    var all = tale(), id = all[i], held = document.activeElement, key = $('tw-steps').contains(held) ? held.dataset.play !== undefined ? '[data-play]' : '[data-step="' + held.dataset.step + '"]' : null;
+    if (grown) showAll();
+    var seen = Math.max.apply(null, [+year.min].concat(all.slice(0, i + 1).map(yearOf))); year.value = i === all.length - 1 ? year.max : seen; until();
+    pick({ point: id, told: yearOf(id) || seen }); growBar(); var b = key && $('tw-steps').querySelector(key); if (b && b.disabled) b = $('tw-steps').querySelector('[data-play]'); if (b) b.focus({ preventScroll: true });
+    if (narrow.matches) stage.querySelector('[data-point="' + id + '"]').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+    else { var y = stage.getBoundingClientRect().top + places[id][1]; if (y < 130 || y > window.innerHeight - 90) scroller().scrollBy({ top: y - window.innerHeight / 2, behavior: calm.matches ? 'auto' : 'smooth' }); }
+  }
+  function play() {
+    var all = tale(), i = picked && picked.point ? all.indexOf(picked.point) : -1; if (i === all.length - 1) i = -1;
+    playing = 1; if (i < 0) { tell(0); i = 0; } else tell(i);
+    (function wait() { playing = setTimeout(function () {
+      if (++i < all.length) { tell(i); wait(); return; }
+      stop(); if (web.ledger) { telling = true; history.pushState(null, '', '#web=' + web.id + money()); read(); }
+    }, pause(all[i])); $('tw-steps').querySelector('[data-play]').textContent = 'Pause'; })();
+  }
   year.addEventListener('input', function () { stop(); until(); });
   $('tw-by').addEventListener('change', function () { found = this.value === 'found'; stage.classList.toggle('is-found', found); pick(null); setTime(); lay(); });
   $('tw-proofs').addEventListener('click', function (e) { var b = e.target.closest('[data-proof]'); if (!b) return; off[b.dataset.proof] = !off[b.dataset.proof]; b.setAttribute('aria-pressed', String(!off[b.dataset.proof])); if (picked || layer) pick(null); until(); });
   $('tw-sources').addEventListener('click', function () { if (layer) pick(null); else showLayer({}); });
   function showLayer(l, opened) { showAll(); layer = l; picked = trace = null; light(null); renderPanel(); save(!opened); }
-  $('tw-play').addEventListener('click', function () {
-    if (playing) { stop(); return; }
-    var years = dated().filter(function (y, i, all) { return all.indexOf(y) === i; }).sort(function (a, b) { return a - b; }), i = 0;
-    showAll(); pick(null); this.textContent = 'Pause'; year.value = years[0]; until();
-    playing = setInterval(function () { i++; if (i >= years.length) { stop(); return; } year.value = years[i]; until(); if (i === years.length - 1) stop(); }, Math.max(450, Math.min(1000, 11000 / years.length)));
-  });
-
   /* ---------- gallery ---------- */
   function mini(w, big) { // a small drawing of the same web; the featured one carries names
     var W = big ? 900 : 320, H = big ? 560 : 190, plan, s = '';
@@ -421,7 +441,7 @@
     view.classList.toggle('has-page', !!side); $('tw-tabs').hidden = !web.ledger;
     if (web.ledger) $('tw-tabs').innerHTML = [['', 'The web', !side]].concat((web.paths || []).map(function (p) { return ['&path=' + p.id, p.tab, side === '&path=' + p.id]; }), web.mentions ? [['&mention=1', 'What a mention means', side === '&mention=1']] : [], web.flows.length ? [['&trail=' + web.flows[0].id, web.mentions ? 'Follow the money' : 'Trace a dollar', /trail|ledger/.test(side)]] : [['&ledger=1', 'Who benefited, who paid', side === '&ledger=1']]).map(function (t) { return '<a href="#web=' + web.id + esc(t[0]) + '"' + (t[2] ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('');
     var tab = $('tw-tabs').querySelector('[aria-current]'); if (tab) $('tw-tabs').scrollLeft = tab.offsetLeft - $('tw-tabs').offsetLeft - 30; // keep the open tab in view on a phone
-    OAWebTrail.close(); if (side) { stop(); if (side === '&ledger=1') { if (web !== had) window.scrollTo(0, 0); OAWebTrail.ledger(web); } else if (path) OAWebCase.path(web, path); else if (side === '&mention=1') OAWebCase.mentions(web); else OAWebTrail.trail(web, side.slice(7)); }
+    OAWebTrail.close(); if (side) { stop(); if (side === '&ledger=1') { if (web !== had) window.scrollTo(0, 0); OAWebTrail.ledger(web, telling); } else if (path) OAWebCase.path(web, path); else if (side === '&mention=1') OAWebCase.mentions(web); else OAWebTrail.trail(web, side.slice(7), telling); } telling = false;
     if (web !== had) { off = {}; found = false; $('tw-by').value = 'happened'; stage.classList.remove('is-found'); $('tw-sources').hidden = !!(web.chain || web.index); $('tw-list').hidden = !!web.index; $('tw-compare-go').hidden = !!web.chain; $('tw-compare-go').href = '#compare=' + (web.index ? 'cia-coups,follow-the-money' : web.id + ',' + OAWebMore.best(web.id)); $('tw-share').open = false; if (web.brief && !picked && !q.get('from') && !q.get('source')) startGrowing(); else grown = null; drawWeb(); if (side !== '&ledger=1') window.scrollTo(0, 0); }
     if (q.get('from') && find(q.get('from'))) { light(null); connect(q.get('from'), q.get('to'), true); return; }
     if (q.get('source') && !web.chain && !web.index) { var n = documents().map(function (d) { return d.key; }).indexOf(q.get('source')); showLayer(n < 0 ? {} : { doc: n }, true); return; }
@@ -430,8 +450,8 @@
   }
 
   document.addEventListener('click', function (e) {
-    if (!web) return;
-    var b = e.target.closest('[data-point],[data-tie],[data-strand],[data-hub],[data-grow],[data-web],[data-step],[data-connect],[data-doc],[data-sources],[data-zoom]'); if (!b || !view.contains(b)) { if (e.target === stage || e.target.closest('#tw-svg')) pick(null); return; }
+    if (!web) return; if (playing && !e.target.closest('[data-play]') && view.contains(e.target)) stop();
+    var b = e.target.closest('[data-point],[data-tie],[data-strand],[data-hub],[data-grow],[data-web],[data-step],[data-play],[data-connect],[data-doc],[data-sources],[data-zoom]'); if (!b || !view.contains(b)) { if (e.target === stage || e.target.closest('#tw-svg')) pick(null); return; }
     if (b.dataset.grow === 'start') { pick(null); stop(); year.value = year.max; startGrowing(); lay(); toTop(); }
     else if (b.dataset.grow === 'back') shrink();
     else if (b.dataset.grow === 'all') showAll();
@@ -442,7 +462,8 @@
     else if (b.dataset.sources !== undefined) showLayer({});
     else if (b.dataset.connect !== undefined) connect(trace ? trace.from.ref : web.id + '/' + picked.point);
     else if (b.dataset.web) go(b.dataset.web);
-    else if (b.dataset.step) { var i = picked && picked.point ? order.indexOf(picked.point) : -1, id = order[Math.max(0, Math.min(order.length - 1, i + +b.dataset.step))]; pick({ point: id }); var s = $('tw-steps').querySelector('[data-step="' + b.dataset.step + '"]'); if (s && !s.disabled) s.focus(); if (narrow.matches) stage.querySelector('[data-point="' + id + '"]').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); }
+    else if (b.dataset.play !== undefined) { if (playing) stop(); else play(); }
+    else if (b.dataset.step) { var all = tale(), i = picked && picked.point ? all.indexOf(picked.point) : -1; tell(Math.max(0, Math.min(all.length - 1, i + +b.dataset.step))); }
     else { pick(b.dataset.tie !== undefined ? { tie: +b.dataset.tie } : { point: b.dataset.point }); if (panel.contains(document.activeElement) || !stage.contains(document.activeElement)) panel.focus({ preventScroll: true }); }
   });
   function zoom(img) { var d = $('tw-zoom'), big = d.querySelector('img'); big.src = img.src; big.alt = img.alt; d.showModal(); }
@@ -450,7 +471,8 @@
   [stage, panel].forEach(function (area) { area.addEventListener('pointerover', function (e) { var b = e.target.closest('[data-point],[data-tie]'); if (b && e.pointerType === 'mouse') light(b.dataset.tie !== undefined ? { tie: +b.dataset.tie } : { point: b.dataset.point }); });
   area.addEventListener('pointerout', function (e) { if (e.pointerType === 'mouse' && web) light(picked); }); });
   $('tw-close').addEventListener('click', function () { var id = picked && picked.point; pick(null); var b = id && stage.querySelector('[data-point="' + id + '"]'); if (b) b.focus({ preventScroll: true }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && web && !side && !$('tw-zoom').open && !$('tw-share').open && (picked || trace || layer)) $('tw-close').click(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stop(); if (e.key === 'Escape' && web && !side && !$('tw-zoom').open && !$('tw-share').open && (picked || trace || layer)) $('tw-close').click(); });
   $('tw-copy').addEventListener('click', function () {
     var b = this, done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy link'; }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { done('Copied'); }, function () { done('Copy failed'); }); else done('Copy from the address bar');
