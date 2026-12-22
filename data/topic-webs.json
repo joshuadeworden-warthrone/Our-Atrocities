@@ -10432,31 +10432,18 @@
        "name": "Big Tobacco",
        "kind": "corporation",
        "when": "1953 to 1998",
-       "says": "Agreed on a joint public-relations strategy after studies linked smoking to cancer. Later agreed to pay about $206 billion.",
+       "says": "Met in 1953 to hire a joint public relations firm after reports linked cigarettes to cancer. In 1998 the largest companies agreed to pay states in perpetuity.",
        "evidence": [
         {
          "record": "big-tobacco-concealment",
-         "quote": "agreed on a joint public-relations strategy"
+         "quote": "to hire a joint public relations firm"
         },
         {
          "record": "big-tobacco-concealment",
-         "quote": "agreeing to pay about $206 billion over 25 years"
+         "quote": "requires annual payments in perpetuity"
         }
        ],
        "open": "big-tobacco-concealment",
-       "usd": 206000,
-       "amount": "about $206 billion",
-       "hidden": {
-        "from": 1953,
-        "to": 1994,
-        "how": "Thousands of internal documents were leaked.",
-        "evidence": [
-         {
-          "record": "big-tobacco-concealment",
-          "quote": "In 1994 thousands of internal Brown & Williamson documents were leaked"
-         }
-        ]
-       },
        "other": [
         {
          "kind": "denial",
@@ -11270,7 +11257,7 @@
       "evidence": [
        {
         "record": "big-tobacco-concealment",
-        "quote": "Smoking causes about 480,000 deaths a year in the U.S."
+        "quote": "more than 480,000 deaths each year"
        }
       ]
      },

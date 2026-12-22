@@ -15492,7 +15492,7 @@
   {
     "id": "cia-contras-crack",
     "title": "The CIA, the Contras and the crack epidemic",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "South Central Los Angeles, California",
       "country": "United States; Nicaragua",
@@ -15523,9 +15523,9 @@
     "evidence_strength": "well-documented",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 1996 the San Jose Mercury News series 'Dark Alliance' by Gary Webb traced a cocaine pipeline from Contra-linked Nicaraguan traffickers to a Los Angeles dealer who sold to street gangs during the rise of crack cocaine. Webb's series was attacked by major newspapers and the CIA, and his editors later backed away from parts of it. Official investigations then confirmed some core facts while rejecting the broader claims.",
-      "who_was_affected": "Communities hit hardest by the crack epidemic, especially Black neighborhoods in Los Angeles and other cities.",
-      "what_the_records_show": "The Senate's 1989 Kerry Committee report found that some Contra networks were involved in drug trafficking and that U.S. officials knew. The CIA Inspector General's 1998 report (Volume II) found that in several cases knowledge of drug allegations did not stop the agency from using people, that its handling was inconsistent, and that a 1982 agreement with the Justice Department did not require it to report drug crimes by non-employee agents and assets.",
+      "what_happened": "In August 1996 the San Jose Mercury News published 'Dark Alliance', a three-part series by Gary Webb [s2]. It was read as alleging that the CIA and its operatives used crack cocaine sold in Los Angeles's Black community to raise millions for Central American operations [s3]. Journalists at the Washington Post and New York Times, and his own editor, accused Webb of blowing a few truths up into a massive conspiracy; Webb later agreed there was no hard evidence that the CIA as an institution carried out or profited from trafficking [s3]. The series prompted the CIA director to order an Inspector General investigation in September 1996 [s2].",
+      "who_was_affected": "Communities hit hardest by the crack epidemic, especially Black neighborhoods in Los Angeles [s3].",
+      "what_the_records_show": "A December 1988 Senate subcommittee report, 'Drugs, Law Enforcement and Foreign Policy' (the Kerry Committee report), listed companies with drug ties that had received U.S. humanitarian aid funds for the Contras, but did not pass definitive judgment on how much government agencies knew [s2] [s3]. The CIA Inspector General's Volume II, issued April 27, 1998, found no information that the CIA as an organization conspired with or assisted Contra-related traffickers, but found that the agency kept contact with some people tied to traffickers through 1986 to 1987, handled drug allegations inconsistently, and was not required by a 1982 agreement with the Justice Department to report drug crimes by non-employees [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -15578,7 +15578,7 @@
     "related": [
       "iran-contra-affair"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -15587,6 +15587,10 @@
       {
         "date": "2026-12-17",
         "change": "CIA IG report checked; findings reworded to its narrower language."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rechecked against the CIA Inspector General's report (Tier 1) and Frontline; corrected the Kerry Committee summary (it did not judge how much agencies knew); each sentence cited."
       }
     ],
     "theory": {
@@ -15614,20 +15618,20 @@
         }
       ]
     },
-    "review_notes": [
-      "Kerry Committee report is on archive.org, which is blocked here; check it by hand or link a govinfo/Senate copy.",
-      "Frontline (s3) not yet opened; add DOJ IG 1997 report and Webb's series."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Central Intelligence Agency; Contra rebel networks."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "inquiry",
-        "quote": "The Senate's 1989 Kerry Committee report found that some Contra networks were involved in drug trafficking"
+        "quote": "The CIA Inspector General's Volume II, issued April 27, 1998"
       }
+    ],
+    "additions": [
+      "Link the Kerry Committee report from a readable official copy (archive.org blocked here) and add the 1997 Justice Department Inspector General report."
     ]
   },
   {
@@ -21423,7 +21427,7 @@
   {
     "id": "big-tobacco-concealment",
     "title": "Big Tobacco's concealment of cancer and addiction risks",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Winston-Salem, North Carolina (R.J. Reynolds) and New York (Philip Morris); marker at Winston-Salem",
       "country": "United States",
@@ -21454,38 +21458,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In December 1953, after studies linked smoking to lung cancer, the heads of the major U.S. tobacco companies met in New York and agreed on a joint public-relations strategy. In January 1954 they ran 'A Frank Statement to Cigarette Smokers' in more than 400 newspapers, promising to research health effects and saying there was no proof smoking caused cancer. For decades the companies publicly denied that smoking caused disease and that nicotine was addictive, while their own scientists and documents said otherwise. They also marketed to young people and designed cigarettes to deliver nicotine effectively. On April 14, 1994, the heads of the seven largest companies told Congress under oath that they did not believe nicotine was addictive.",
-      "who_was_affected": "Smokers and their families. Smoking causes about 480,000 deaths a year in the U.S., including from secondhand smoke, according to the CDC; it is the leading cause of preventable death.",
-      "what_the_records_show": "In 1994 thousands of internal Brown & Williamson documents were leaked to researchers and Congress, and lawsuits forced the release of millions more, now in the University of California San Francisco Truth Tobacco Industry Documents library. A 1969 Brown & Williamson memo said 'Doubt is our product.' In 1998 the companies signed the Master Settlement Agreement with 46 states, agreeing to pay about $206 billion over 25 years and accept marketing limits. In 2006 federal judge Gladys Kessler ruled in United States v. Philip Morris that the companies had violated the federal racketeering (RICO) law, finding that for more than 50 years they 'lied, misrepresented, and deceived the American public' about the dangers of smoking. An appeals court affirmed the ruling in part in 2009, and the companies were ordered to run corrective statements, which began in 2017.",
+      "what_happened": "On December 14, 1953, executives of every major U.S. tobacco company except Liggett met at the Plaza Hotel in New York to discuss press reports linking cigarettes to cancer and to hire a joint public relations firm [s5]. On January 4, 1954, they published 'A Frank Statement to Cigarette Smokers' as a full-page ad in 448 newspapers, announcing an industry research committee [s5]. On April 14, 1994, the heads of the seven largest companies told Congress under oath that they did not believe nicotine was addictive [s2].",
+      "who_was_affected": "Smokers and their families, and people exposed to secondhand smoke [s4]. Cigarette smoking and secondhand smoke exposure cause more than 480,000 deaths each year in the United States, the CDC says, and smoking is the leading preventable cause of disease, death and disability [s6].",
+      "what_the_records_show": "On August 17, 2006, federal judge Gladys Kessler entered judgment against the companies in United States v. Philip Morris, finding them liable under the federal racketeering law (RICO) [s4]. She ordered corrective statements on the health effects of smoking, the addictiveness of smoking and nicotine, the lack of health benefit from 'low tar' and 'light' cigarettes, the manipulation of nicotine delivery, and secondhand smoke, and banned descriptors such as 'light' and 'mild' that suggest lower risk [s4]. An appeals court affirmed the ruling in part in 2009 [s1]. Earlier, in 1998, 52 state and territory attorneys general signed the Master Settlement Agreement with the four largest companies, which requires annual payments in perpetuity and restricts marketing [s7].",
       "what_those_responsible_said": [
         {
           "date": "1994-04-14",
           "speaker": "Heads of the seven largest U.S. tobacco companies, sworn testimony to a House subcommittee",
           "quote": "do not believe nicotine is addictive",
           "source_id": "s2"
-        },
-        {
-          "date": "1969",
-          "speaker": "Internal Brown & Williamson memo",
-          "quote": "Doubt is our product",
-          "source_id": "s3"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Should this count as a government-backed wrong under the site's standard?",
-          "positions": [
-            {
-              "view": "The deception was by private companies; the federal government warned the public from 1964 and later sued the companies.",
-              "source_id": "s1"
-            },
-            {
-              "view": "Critics note the government also subsidized tobacco farming and was slow to regulate for decades.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -21517,10 +21501,50 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "page needs JavaScript; content not readable 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "United States v. Philip Morris USA Inc., Final Judgment and Remedial Order (D.D.C., August 17, 2006)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/civil/cases/tobacco2/ORDER_FINAL.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "United States v. Philip Morris USA Inc., Amended Final Opinion, 449 F. Supp. 2d 1 (D.D.C. 2006)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/civil/cases/tobacco2/amended%20opinion.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Smoking and Tobacco Use: About",
+        "publisher": "U.S. Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/tobacco/about/index.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "The Master Settlement Agreement",
+        "publisher": "National Association of Attorneys General",
+        "url": "https://www.naag.org/our-work/naag-center-for-tobacco-and-public-health/the-master-settlement-agreement/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -21529,6 +21553,10 @@
       {
         "date": "2026-12-17",
         "change": "DOJ and Frontline sources checked; appeal outcome corrected to 'affirmed in part'."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rebuilt on the 2006 final judgment and opinion (Tier 1, justice.gov): the 1953 Plaza Hotel meeting, the 1954 Frank Statement (448 newspapers), the RICO liability and the corrective statements; unconfirmed claims moved to additions; each sentence cited."
       }
     ],
     "theory": {
@@ -21618,15 +21646,12 @@
       "Can you think of other industries accused of using the same 'doubt' strategy?",
       "Should companies' executives face criminal charges for this kind of deception, not just fines?"
     ],
-    "review_notes": [
-      "Kessler quote, 'Doubt is our product' memo, 1953 meeting, Frank Statement, MSA figures and 2017 corrective statements need readable sources (UCSF page needs JavaScript).",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
       "text": "In 2006 a US federal court (United States v. Philip Morris) found that the major tobacco companies had deceived the public about the dangers of smoking."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "corporate": true,
     "came_out": [
       {
@@ -21637,6 +21662,11 @@
         "how": "court",
         "quote": "Federal court RICO ruling against the companies"
       }
+    ],
+    "additions": [
+      "Quote Judge Kessler's finding that the companies 'lied, misrepresented, and deceived the American public' from the opinion (s5; the text past the first 100,000 characters wasn't read here).",
+      "Restore the question of whether this counts as a government-backed wrong, with sources.",
+      "Source the 'Doubt is our product' memo, the Master Settlement Agreement's estimated $206 billion over 25 years, the 1994 document leak and the start of corrective statements in 2017."
     ]
   },
   {
@@ -23911,7 +23941,7 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "last_checked": "2026-12-22",
     "content_warning": true,
     "changelog": [
@@ -23930,6 +23960,10 @@
       {
         "date": "2026-12-22",
         "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: U.S. role now cited to the President's October 9, 2023 statement (Tier 1); the Hamad quote (single MEMRI translation) removed until confirmed; each sentence cited to the sources checked earlier."
       }
     ],
     "id": "october-7-attack",
@@ -23978,17 +24012,10 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "On October 7, 2023, fighters led by Hamas's armed wing broke through the Gaza perimeter fence and attacked Israeli army posts, kibbutzim, towns and the Nova music festival. They killed about 1,200 people, most of them civilians, and took 251 people to Gaza as hostages.",
-      "who_was_affected": "Israeli civilians, including children and older people, foreign workers, and soldiers and police. HRW, using AFP data, counts 815 civilians among 1,195 killed. 251 civilians and security personnel were taken hostage; the last 20 living hostages were released in October 2025.",
-      "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024. Israel had warnings. More than a year before the attack, Israeli intelligence obtained Hamas's roughly 40-page battle plan, code-named 'Jericho Wall', which officials judged aspirational; in July 2023 a veteran analyst warned that the gap had narrowed and Hamas might carry out part of the plan after a training exercise, and her warnings were not heeded (New York Times, December 2023). Female surveillance soldiers at the Nahal Oz base reported Hamas drills near the fence, including training to kidnap soldiers, and say they got no response; 15 of them were killed and seven taken on October 7. Israel's Shin Bet security agency concluded in March 2025 that a policy of keeping calm with Hamas had allowed a massive buildup, that Qatari money meant for Gaza's civil government was diverted to Hamas's military wing, and that warning signs in the hours before the attack were dismissed. The army's own inquiries, released February 27, 2025, found it had misjudged Hamas's intentions, underestimated its capabilities and was unprepared for a surprise attack.",
-      "what_those_responsible_said": [
-        {
-          "date": "2023-10-24",
-          "speaker": "Ghazi Hamad, Hamas politburo member, LBC interview (as reported)",
-          "quote": "there will be a second, a third, a fourth",
-          "source_id": "s4"
-        }
-      ],
+      "what_happened": "On October 7, 2023, fighters led by Hamas's armed wing broke through the Gaza perimeter fence and attacked Israeli army posts, kibbutzim, towns and the Nova music festival [s1] [s2]. They killed about 1,200 people, most of them civilians, and took 251 people to Gaza as hostages [s2].",
+      "who_was_affected": "Israeli civilians, including children and older people, foreign workers, and soldiers and police [s2]. HRW, using AFP data, counts 815 civilians among 1,195 killed [s2]. 251 civilians and security personnel were taken hostage; the last 20 living hostages were released in October 2025 [s2] [s10].",
+      "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes [s1]. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack [s2]. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped [s3]. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024 [s5]. Israel had warnings [s6]. More than a year before the attack, Israeli intelligence obtained Hamas's roughly 40-page battle plan, code-named 'Jericho Wall', which officials judged aspirational; in July 2023 a veteran analyst warned that the gap had narrowed and Hamas might carry out part of the plan after a training exercise, and her warnings were not heeded (New York Times, December 2023) [s6]. Female surveillance soldiers at the Nahal Oz base reported Hamas drills near the fence, including training to kidnap soldiers, and say they got no response; 15 of them were killed and seven taken on October 7 [s8]. Israel's Shin Bet security agency concluded in March 2025 that a policy of keeping calm with Hamas had allowed a massive buildup, that Qatari money meant for Gaza's civil government was diverted to Hamas's military wing, and that warning signs in the hours before the attack were dismissed [s7]. The army's own inquiries, released February 27, 2025, found it had misjudged Hamas's intentions, underestimated its capabilities and was unprepared for a surprise attack [s9].",
+      "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Did Hamas target civilians and commit sexual violence?",
@@ -24059,16 +24086,6 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
-        "id": "s4",
-        "tier": 2,
-        "title": "Hamas official says group aims to repeat Oct. 7 onslaught many times to destroy Israel",
-        "publisher": "Times of Israel (MEMRI translation of LBC interview)",
-        "url": "https://www.timesofisrael.com/hamas-official-says-group-aims-to-repeat-oct-7-onslaught-many-times-to-destroy-israel/",
-        "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
-      },
-      {
         "id": "s5",
         "tier": 1,
         "title": "ICC issues warrants for Netanyahu, Gallant and Hamas commander Deif (21 November 2024)",
@@ -24127,17 +24144,30 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "Statement on United States citizens impacted by the Hamas attacks against Israel (October 9, 2023)",
+        "publisher": "Daily Compilation of Presidential Documents, U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/DCPD-202300886/html/DCPD-202300886.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Ghazi Hamad quote comes via a MEMRI translation reported by the Times of Israel; find the LBC broadcast or a second independent translation.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "Americans were among those killed and taken hostage. The United States then sent military support to Israel."
+      "text": "At least 11 American citizens were among those killed and Americans were feared to be among the hostages; President Biden said the United States would make sure Israel had what it needed to defend itself [s11].",
+      "source_ids": [
+        "s11"
+      ]
     },
-    "verified_on": "2026-12-22"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Restore Ghazi Hamad's October 24, 2023 LBC remarks only with the broadcast itself or a second independent translation."
+    ]
   },
   {
     "status": "published",
@@ -25086,8 +25116,8 @@
     "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "parent": "gaza-genocide-allegation",
     "related": [
@@ -25105,6 +25135,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the Israeli military's dated response (AFP, April 24, 2024) to the dispute; each sentence cited to UN News."
       }
     ],
     "id": "gaza-hospital-mass-graves",
@@ -25144,10 +25178,17 @@
     },
     "evidence_strength": "well-documented",
     "sections": {
-      "what_happened": "After Israeli forces withdrew from Nasser hospital in Khan Younis and al-Shifa hospital in Gaza City in spring 2024, Palestinian civil defence teams uncovered mass graves in the hospital grounds.",
-      "who_was_affected": "283 bodies recovered at Nasser (42 identified) and 30 at al-Shifa (12 identified) by April 23, 2024. Some were reportedly found stripped with hands tied, according to OHCHR.",
-      "what_the_records_show": "UN High Commissioner for Human Rights Volker Türk said he was horrified, stated that the intentional killing of civilians, detainees and others hors de combat is a war crime, and called for independent investigations.",
-      "what_those_responsible_said": [],
+      "what_happened": "After Israeli forces withdrew from Nasser hospital in Khan Younis and al-Shifa hospital in Gaza City in spring 2024, Palestinian civil defence teams uncovered mass graves in the hospital grounds [s1].",
+      "who_was_affected": "283 bodies recovered at Nasser (42 identified) and 30 at al-Shifa (12 identified) by April 23, 2024 [s1]. Some were reportedly found stripped with hands tied, according to OHCHR [s1].",
+      "what_the_records_show": "UN High Commissioner for Human Rights Volker Türk said he was horrified, stated that the intentional killing of civilians, detainees and others hors de combat is a war crime, and called for independent investigations [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "2024-04-24",
+          "speaker": "Israeli military, statement reported by AFP",
+          "quote": "baseless and unfounded",
+          "source_id": "s4"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "How did these people die and who buried them?",
@@ -25155,6 +25196,10 @@
             {
               "view": "OHCHR reported some victims were found with hands tied and stripped, and called for independent investigation.",
               "source_id": "s1"
+            },
+            {
+              "view": "The Israeli military said the bodies had been buried by Palestinians, that troops examined bodies 'in accordance to the effort to locate hostages and missing persons' and returned those that were not hostages to their place, and called the claim that it buried Palestinian bodies 'baseless and unfounded'.",
+              "source_id": "s4"
             }
           ]
         }
@@ -25190,21 +25235,31 @@
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17",
         "id": "s3"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Israel army denies burying bodies in Gaza hospital in hostage search (AFP, April 24, 2024)",
+        "publisher": "Malay Mail (AFP)",
+        "url": "https://www.malaymail.com/news/world/2024/04/24/israel-army-denies-burying-bodies-in-gaza-hospital-in-hostage-search/130438",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Israel's position on the Nasser graves has been removed until a dated IDF statement is found.",
-      "Check whether any independent investigation has since reported."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s2] [s3]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Check whether any independent investigation of the Nasser and al-Shifa graves has since reported."
+    ]
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "parent": "gaza-genocide-allegation",
     "related": [
@@ -25222,6 +25277,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added UN News (Tier 1) for the operation, hostages and toll; OHCHR's assessment remains cited to AP; each sentence cited."
       }
     ],
     "id": "nuseirat-hostage-raid",
@@ -25261,9 +25320,9 @@
     },
     "evidence_strength": "well-documented",
     "sections": {
-      "what_happened": "Israeli special forces raided two buildings in the crowded Nuseirat refugee camp in daylight and rescued four Israeli hostages, under heavy air and ground fire.",
-      "who_was_affected": "Four hostages were freed. Gaza health officials said at least 274 Palestinians were killed, including dozens of women and children.",
-      "what_the_records_show": "The UN human rights office said Israel's conduct raised serious concerns about proportionality, distinction and precaution, that Palestinian armed groups holding hostages in densely populated areas put civilians at added risk, and that the actions of both parties may amount to war crimes.",
+      "what_happened": "On Saturday, June 8, 2024, Israeli forces carried out an operation in the crowded Nuseirat refugee camp in Gaza and rescued four Israeli hostages, under heavy air and ground fire [s1] [s4].",
+      "who_was_affected": "Four hostages were freed [s4]. Gaza's health ministry said more than 270 people were killed in and around the camp, including dozens of women and children, and more than 600 were reported injured [s1] [s4].",
+      "what_the_records_show": "The UN human rights office said Israel's conduct raised serious concerns about proportionality, distinction and precaution, that Palestinian armed groups holding hostages in densely populated areas put civilians at added risk, and that the actions of both parties may amount to war crimes [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -25307,17 +25366,27 @@
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17",
         "id": "s3"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Gaza: Deaths and devastation during hostage rescue operation show 'seismic trauma' of ongoing war (9 June 2024)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2024/06/1150856",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Add OHCHR's own statement of 11 June 2024 as a Tier 1 source (UN page failed to load).",
-      "Add Israel's casualty estimate and stated justification, with a dated source."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s2] [s3]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add OHCHR's own statement of 11 June 2024 (UN page failed to load) and Israel's casualty estimate and stated justification, with dated sources."
+    ]
   },
   {
     "status": "published",
@@ -27497,8 +27566,8 @@
     "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "related": [
       "gaza-genocide-allegation",
@@ -27516,6 +27585,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added OCHA's key figures (Tier 1): dates, 2,251 Palestinians and 73 Israelis killed, displacement and housing; positions of the parties moved to additions; each sentence cited."
       }
     ],
     "id": "gaza-war-2014",
@@ -27559,9 +27632,9 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "During a 51-day war, Israel carried out airstrikes and a ground invasion in Gaza, and Palestinian armed groups fired rockets and mortars at Israel. It followed earlier Gaza wars in 2008 to 2009 and 2012.",
-      "who_was_affected": "The UN Commission of Inquiry reported 1,462 Palestinian civilians killed, a third of them children; rockets and mortars killed six civilians in Israel and injured at least 1,600 people.",
-      "what_the_records_show": "The UN Commission of Inquiry reported on June 22, 2015 that it had gathered substantial information pointing to possible war crimes by both Israel and Palestinian armed groups.",
+      "what_happened": "Between July 7 and August 26, 2014, Israel carried out airstrikes and a ground invasion in Gaza, and Palestinian armed groups fired rockets and mortars at Israel [s1] [s4]. At the height of the fighting about 500,000 people in Gaza, 28 percent of the population, were displaced, and 18,000 housing units were destroyed in whole or part [s4].",
+      "who_was_affected": "OCHA counted 2,251 Palestinians killed, including 1,462 civilians, 551 children and 299 women [s4]. In Israel, 67 soldiers and six civilians were killed [s4]; rockets and mortars injured at least 1,600 people [s1].",
+      "what_the_records_show": "The UN Commission of Inquiry reported on June 22, 2015, that it had gathered substantial information pointing to possible war crimes by both Israel and Palestinian armed groups [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -27605,17 +27678,27 @@
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17",
         "id": "s3"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Key figures on the 2014 hostilities",
+        "publisher": "UN Office for the Coordination of Humanitarian Affairs (OCHA), occupied Palestinian territory",
+        "url": "https://www.ochaopt.org/content/key-figures-2014-hostilities",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Add OCHA's total deaths (Palestinians and Israeli soldiers) from an opened source.",
-      "Add Israel's and Hamas's stated positions with dated sources."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s2] [s3]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add Israel's and Hamas's stated positions with dated sources."
+    ]
   },
   {
     "status": "review",
@@ -33577,12 +33660,12 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "afghanistan-war",
       "war-against-isis"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -33591,6 +33674,10 @@
       {
         "date": "2026-12-18",
         "change": "Neither source could confirm the figures here. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: DNI figures (473 strikes; 64 to 116 civilians) confirmed through the Long War Journal's verbatim quotation of the summary; independent count added; each sentence cited."
       }
     ],
     "id": "us-drone-strikes",
@@ -33625,9 +33712,9 @@
     "evidence_strength": "contested",
     "content_warning": false,
     "sections": {
-      "what_happened": "Since 2002 the United States has used armed drones and other aircraft to kill suspected militants in countries where it was not at war, mainly Pakistan, Yemen and Somalia [s1]. In 2016 the Director of National Intelligence estimated 64 to 116 civilian deaths in 473 strikes from 2009 to 2015 [s1]; independent trackers counted far more [s2].",
-      "who_was_affected": "People in the targeted areas, including civilians.",
-      "what_the_records_show": "The 2016 DNI summary was the first official US count [s1].",
+      "what_happened": "Since 2002 the United States has used armed drones and other aircraft to kill suspected militants in countries where it was not at war, mainly Pakistan, Yemen and Somalia [s1]. In 2016 the Director of National Intelligence reported 473 counterterrorism strikes outside areas of active hostilities from January 20, 2009 to December 31, 2015, killing between 2,372 and 2,581 combatants and between 64 and 116 civilians [s1] [s3]. Independent trackers counted significantly more civilian deaths; the Long War Journal alone recorded an estimated 207 civilians killed in Pakistan and Yemen in that period [s3].",
+      "who_was_affected": "People in the targeted areas, including civilians [s1] [s3].",
+      "what_the_records_show": "The 2016 DNI summary was the first official U.S. count [s1] [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -33638,8 +33725,8 @@
               "source_id": "s1"
             },
             {
-              "view": "Independent counts for the same strikes ran from about 200 to more than 800.",
-              "source_id": "s2"
+              "view": "Three independent trackers (Long War Journal, New America and the Bureau of Investigative Journalism) reported civilian deaths significantly higher than the government's; the Long War Journal counted about 207 in Pakistan and Yemen alone.",
+              "source_id": "s3"
             }
           ]
         }
@@ -33665,17 +33752,27 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened; project page gives no totals, so it does not carry the 200 to 800+ figure 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "US government releases data on 'counterterrorism strikes outside areas of active hostilities' (July 1, 2016)",
+        "publisher": "FDD's Long War Journal",
+        "url": "https://www.longwarjournal.org/archives/2016/07/us-government-releases-data-on-counterterrorism-strikes-outside-areas-of-active-hostilities.php",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Carried out by the CIA and US military."
     },
-    "review_notes": [
-      "Open the 2016 DNI summary and check 473 strikes and 64 to 116 civilian deaths (2009–2015).",
-      "Replace s2 with a page that gives the independent counts for the same period (Bureau of Investigative Journalism, New America or Long War Journal)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add New America's and the Bureau of Investigative Journalism's totals for 2009 to 2015 from opened pages; re-open the DNI summary PDF itself (the FAS copy returned no text here)."
+    ]
   },
   {
     "status": "published",
@@ -40844,11 +40941,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "iran-protest-crackdown-2026"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -40857,6 +40954,10 @@
       {
         "date": "2026-12-18",
         "change": "Index page opened; claims need the report itself. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rebuilt on UN News (Tier 1) and Al Jazeera's report of the fact-finding mission's March 2024 findings: Amini's death, 551 killed, nine executions, crimes against humanity; each sentence cited."
       }
     ],
     "id": "woman-life-freedom-iran",
@@ -40898,9 +40999,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Mahsa (Jina) Amini, 22, died on September 16, 2022, in the custody of Iran's morality police, who had arrested her over her headscarf. Women and young people led months of protests across Iran under the slogan 'Woman, Life, Freedom'. Security forces killed hundreds and arrested thousands, and several protesters were executed. A UN fact-finding mission found crimes against humanity.",
-      "who_was_affected": "Iranian protesters, especially women and young people.",
-      "what_the_records_show": "UN Independent International Fact-Finding Mission on Iran report (2024).",
+      "what_happened": "Mahsa (Jina) Amini, 22, died in September 2022 in state custody; the UN fact-finding mission found her death 'unlawful and caused by physical violence' for which the Iranian state is responsible [s2]. Women and young people led months of protests across Iran under the slogan 'Woman, Life, Freedom' [s2] [s3]. The mission cites credible figures of 551 protesters killed, and found that Iran arbitrarily executed at least nine young men in connection with the protests between December 2022 and January 2024 [s2] [s3]. It found that many of the violations amount to crimes against humanity, including murder, imprisonment, torture and rape [s3].",
+      "who_was_affected": "Iranian protesters, especially women and young people: the 551 dead included at least 49 women and 68 children, and hundreds of children, some as young as 10, were detained [s2] [s3].",
+      "what_the_records_show": "The UN Independent International Fact-Finding Mission on Iran published its first report on March 8, 2024, and presented it to the Human Rights Council on March 18 [s2] [s3]. Iranian authorities refused to cooperate with the mission [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -40914,16 +41015,37 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened; confirms the mission (res. S-35/1, Nov 2022) only 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Iran: Fact-Finding Mission presents report to Human Rights Council (18 March 2024)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2024/03/1147681",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Iran committed crimes against humanity during protest crackdown, UN says (8 March 2024)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2024/3/8/iran-committed-crimes-against-humanity-during-protest-crackdown-un-says",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "The OHCHR mission index page does not mention Amini or the toll; cite the mission's March 2024 report (crimes against humanity finding) and a source for the 500+ killed and the executions."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Cite the mission's report itself (A/HRC/55/67) and the morality police's role in Amini's arrest."
+    ]
   },
   {
     "id": "federal-reserve-american-dream-claims",
