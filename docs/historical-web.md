@@ -39,7 +39,7 @@ The page opens on a gallery of guided webs: one story each, such as Jeffrey Epst
 
 Every quote must appear in a published record, in a confirmed People line, or name a checked source. `python3 scripts/build_web.py --check` fails otherwise. The build writes `data/topics.json`, which the page reads. The faint rings and spokes are decoration, and the page says so. The time slider hides points whose first year is later than the chosen one.
 
-**Money.** A point may have `amount` (the words shown, such as `at least $31 billion`) and `usd` (the same sum in millions, which sets the thickness). The build fails if the amount is not in the quoted evidence. Each tenfold rise adds the same width. Sums are in dollars of their own time.
+**Money.** A point may have `amount` (the words shown, such as `at least $31 billion`) and `usd` (the same sum in millions, which sets the thickness). The build fails if the amount is not in the quoted evidence. Each tenfold rise adds the same width. Sums are in the money of their own time and place, so euros and dollars both appear.
 
 **Portraits.** A person point shows a portrait when the People page has one, or when `data/web-portraits.json` has an entry with that `name`. Use only images whose rights statement is clear. An image that does not say which person it shows stays out.
 
@@ -67,6 +67,16 @@ The build picks a level from the sources. Set `proof` by hand where it cannot te
 
 **What changed.** `changes` lists new rulings, laws and releases: `date` (`2026-12-17` or `2026-12`), `web`, `point` and one sentence. The build fails unless the point or its evidence shows that month. The gallery lists the newest six. A point is marked "New" for about six months.
 
+**Trace a dollar.** A web may have `flows`. Each has `id`, `title`, `coin` (`$` or `€`) and `steps`. A step has a `role` (`payer`, then `middle`, then `result`), `name`, `kind`, `says`, and maybe `amount`. It rests on its own `evidence` or on the point it names. The build fails if the order is wrong, a step has no evidence, or an amount is not in the quoted words. Every trail says that it does not show who knew what.
+
+**Who benefited, who paid.** Every web has a `ledger` with `gained` and `paid`. A row has `name`, `says`, maybe a large `figure`, and evidence or a point. The build fails if either side is empty or a number is not in the quoted words. Do not put a harm next to a gain in a way that suggests a cause no source supports. `note` adds a sentence under the lists.
+
+**What we still don't know.** Points of kind `unknown` are drawn hollow. Each needs `gap` (such as Sealed, Destroyed, Missing or Never counted) and a source that says the record is missing. Never fill the gap with a guess.
+
+**The revolving door.** Name a person only with a record of both jobs. Add their answer, recusal or clearance in `other` when there is one. A legal move is not proof of a favor.
+
+**Source check.** `scripts/check_links.py` runs every Monday (`.github/workflows/check-links.yml`). It opens every source link and lists the points a person should read again: a `recheck` date that is near or past, an accusation last checked over 60 days ago, or anything last checked over a year ago. The result is kept in one GitHub issue called "Source check". It never changes the site. To clear a row, open the source, correct the point and update `checked`.
+
 **How the webs link.** `web.html#web=all-webs` is drawn from `pairs`, which the build works out. Two webs are linked when they share a person, event or record, when a war thread joins them, or when a point leads to the other web. Nothing is linked by hand. `web.html#compare=<id>,<id>` shows two webs side by side.
 
 **Saving.** Share offers a picture with numbered sources, or a text file with every quote and source. `assets/js/web-more.js` makes both in the reader's browser.
@@ -75,7 +85,7 @@ The build picks a level from the sources. Set `proof` by hand where it cannot te
 
 **Reader suggestions.** "Suggest a link we missed" opens a GitHub form (`.github/ISSUE_TEMPLATE/suggest-link.yml`). Suggestions wait in the repository's issues with the label `Suggest a link`. To accept one, open the source, check the exact words, add the link here and close the issue. Nothing is added automatically.
 
-Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<number>` or `&source=<key>`, or `&from=<web>/<point>&to=<web>/<point>` for a route.
+Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<number>` or `&source=<key>` or `&trail=<id>` or `&ledger=1`, or `&from=<web>/<point>&to=<web>/<point>` for a route.
 
 ## The small web on each event page
 

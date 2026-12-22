@@ -28,7 +28,7 @@ DATA = ROOT / "data"
 PARTY_ALIASES = {"Great Britain": "United Kingdom", "Islamic State (ISIS)": "Islamic State", "Empire of Japan": "Japan", "Government of Eritrea": "Eritrea", "People's Republic of China": "China"}
 PARTY_NAMES = {"United Kingdom": "United Kingdom and Great Britain"}
 MONTHS = "January February March April May June July August September October November December".split()
-NOT_WARS = {"jeffrey-epstein", "follow-the-money", "civil-rights-movement", "cia-coups", "slavery-to-jim-crow", "who-owns-the-media", "monopolies"}  # topic webs that are not a step in the chain of wars
+NOT_WARS = {"jeffrey-epstein", "follow-the-money", "civil-rights-movement", "cia-coups", "slavery-to-jim-crow", "who-owns-the-media", "monopolies", "europe-money", "revolving-door"}  # topic webs that are not a step in the chain of wars
 SKIP_PARTIES = {"No state party", "Disputed", "Various"}
 NOT_GOVERNMENTS = {
     "Hamas", "Hezbollah", "Taliban", "Islamic State", "al-Qaeda", "National Liberation Front", "FMLN", "Biafra",
@@ -272,7 +272,7 @@ def proof_of(item, ev):
 
 def build_topics(check_only=False):
     data, leaders = load("topic-webs.json"), {l["id"]: l for l in load("leaders.json")["leaders"]}
-    portraits, kinds = load("portraits.json"), set("event person government military organization corporation movement law investigation outcome".split())
+    portraits, kinds = load("portraits.json"), set("event person government military organization corporation movement law investigation outcome unknown".split())
     records = {}
     for name in ("events.json", "expansion.json", "good.json"):
         for ev in load(name):
@@ -353,6 +353,67 @@ def build_topics(check_only=False):
             problems.append(f"{where}: the year it came out, {h['to']}, is not in the quoted evidence")
         return {"from": h["from"], "to": h["to"], "how": h["how"], "ev": ev}
 
+    def numbers(text):
+        """The numbers in a text, as (digits, value) pairs, so that "5 million" and "5,000,000" agree."""
+        words = {"three": "3", "four": "4", "six": "6", "fourteen": "14", "fifteen": "15"}
+        text = re.sub(r"\b(" + "|".join(words) + r")\b", lambda m: words[m.group(0)], text)
+        scale = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "m": 1e6, "bn": 1e9}
+        found = re.findall(r"(\d[\d,]*(?:\.\d+)?)\s?(thousand|million|billion|bn\b|m\b)?", text)
+        return {(n.replace(",", ""), float(n.replace(",", "")) * scale.get(unit, 1)) for n, unit in found}
+
+    def sums(where, figure, ev):
+        """Every number shown in large type must be in the quoted evidence."""
+        have = numbers(" ".join(e["q"] for e in ev))
+        for digits, value in numbers(figure):
+            if not any(digits == d or value == v for d, v in have):
+                problems.append(f"{where}: the figure {figure!r} is not in its evidence")
+                return
+
+    def borrowed(where, item, points):
+        """A trail step or a ledger row rests on its own evidence, or on the evidence of the point it names."""
+        point = points.get(item.get("point"))
+        if item.get("point") and not point:
+            problems.append(f"{where}: no point called {item['point']}")
+        ev = evidence(where, item) if item.get("evidence") else point["ev"] if point else []
+        if not ev:
+            problems.append(f"{where}: no evidence")
+        level = item.get("proof") or (point["proof"] if point and not item.get("evidence") else proof(where, item, ev))
+        return ev, level
+
+    def trails(w, points):
+        """Trace a dollar: money from the one who pays, through the middlemen, to the result."""
+        out = []
+        for flow in w.get("flows", []):
+            steps = []
+            for i, s in enumerate(flow["steps"]):
+                where = f"{w['id']} trail {flow['id']}, step {i + 1}"
+                if s["role"] not in ("payer", "middle", "result") or s["kind"] not in kinds:
+                    problems.append(f"{where}: unknown role or kind")
+                ev, level = borrowed(where, s, points)
+                sums(where, s.get("amount", ""), ev)
+                steps.append({**{k: s[k] for k in ("role", "name", "kind", "says", "amount", "point") if s.get(k)}, "ev": ev, "proof": level})
+            roles = [s["role"] for s in steps]
+            if roles != sorted(roles, key=["payer", "middle", "result"].index) or set(roles) != {"payer", "middle", "result"}:
+                problems.append(f"{w['id']} trail {flow['id']}: it must run from a payer, through a middleman, to a result")
+            out.append({"id": flow["id"], "title": flow["title"], "coin": flow["coin"], "steps": steps})
+        return out
+
+    def ledger(w, points):
+        """Who benefited and who paid. Every web ends with both sides."""
+        out = {}
+        for side in ("gained", "paid"):
+            out[side] = []
+            for i, row in enumerate(w.get("ledger", {}).get(side, [])):
+                where = f"{w['id']} ledger, {side} {i + 1}"
+                ev, level = borrowed(where, row, points)
+                sums(where, row.get("figure", ""), ev)
+                out[side].append({**{k: row[k] for k in ("figure", "name", "says", "point") if row.get(k)}, "ev": ev, "proof": level})
+            if not out[side]:
+                problems.append(f"{w['id']}: the ledger has nobody under {side}")
+        if w.get("ledger", {}).get("note"):
+            out["note"] = w["ledger"]["note"]
+        return out
+
     ids, webs = {w["id"] for w in data["webs"]} | {data["chain"]["id"]}, []
     for w in data["webs"]:
         points, strands = {}, []
@@ -364,11 +425,13 @@ def build_topics(check_only=False):
                     problems.append(f"{where}: used twice")
                 if p["kind"] not in kinds:
                     problems.append(f"{where}: unknown kind {p['kind']}")
+                if (p["kind"] == "unknown") != bool(p.get("gap")):
+                    problems.append(f"{where}: an unknown needs a gap (Sealed, Destroyed, Missing and so on), and only an unknown has one")
                 if p.get("web") and p["web"] not in ids:
                     problems.append(f"{where}: no web called {p['web']}")
                 if p.get("open") and p["open"] not in records:
                     problems.append(f"{where}: no record called {p['open']}")
-                out = {k: p[k] for k in ("id", "name", "kind", "when", "says", "web", "open", "usd", "amount") if p.get(k)}
+                out = {k: p[k] for k in ("id", "name", "kind", "when", "says", "web", "open", "usd", "amount", "gap", "recheck") if p.get(k)}
                 dated = re.search(r"\b(1[0-9]{3}|20[0-9]{2})", p.get("when", ""))
                 if dated:
                     out["year"] = int(dated.group(1))
@@ -391,7 +454,7 @@ def build_topics(check_only=False):
                 if shot:
                     out["pic"] = {k: shot[k] for k in ("src", "alt", "caption", "credit", "link")}
                 if p.get("amount") or p.get("usd"):  # the sum shown must be the sum quoted, and usd (in millions) must match it
-                    sum_ = re.search(r"\$([\d.,]+) (million|billion)", p.get("amount", ""))
+                    sum_ = re.search(r"[$€]([\d.,]+) (million|billion)", p.get("amount", ""))
                     words = " ".join(e["q"] for e in out["ev"]).replace("eight million dollars", "$8 million")
                     if not sum_ or sum_.group(0) not in words:
                         problems.append(f"{where}: the amount {p.get('amount')!r} is not in its evidence")
@@ -409,7 +472,7 @@ def build_topics(check_only=False):
             ties.append({"a": t["from"], "b": t["to"], "says": t["says"], "ev": found, "proof": proof(where, t, found)})
         if w.get("record") and w["record"] not in records:
             problems.append(f"{w['id']}: no record called {w['record']}")
-        webs.append({**{k: w[k] for k in ("id", "title", "when", "question", "short", "record", "left_out") if w.get(k)}, "strands": strands, "ties": ties})
+        webs.append({**{k: w[k] for k in ("id", "title", "when", "question", "short", "record", "left_out") if w.get(k)}, "strands": strands, "ties": ties, "flows": trails(w, points), "ledger": ledger(w, points)})
     chain = data["chain"]
     stops = [dict(h) for h in chain["hinges"]] + [{"id": w["id"], "name": w["title"], "when": w["when"], "year": int(w["when"][:4]), "web": w["id"]} for w in data["webs"] if w["id"] not in NOT_WARS]
     known = {s["id"] for s in stops}
