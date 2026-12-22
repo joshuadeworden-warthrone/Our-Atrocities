@@ -3261,7 +3261,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3282,6 +3282,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: U.S. role paragraph sourced: UN News report of the referral vote checked."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, how others failed to stop it, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "darfur-genocide",
@@ -3412,6 +3416,56 @@
         "archived_url": "https://web.archive.org/web/20250201084328/https://news.un.org/en/story/2005/04/133502",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "UN memos by Mukesh Kapila, December 2003 and March 2004",
+        "publisher": "PBS Frontline",
+        "url": "https://www.pbs.org/wgbh/pages/frontline/darfur/etc/memo.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Interview: Mukesh Kapila (June 11, 2007)",
+        "publisher": "PBS Frontline",
+        "url": "https://www.pbs.org/wgbh/pages/frontline/darfur/interviews/kapila.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Sudan’s President Denies Involvement in Darfur Violence (March 20, 2007)",
+        "publisher": "Voice of America, via GlobalSecurity.org",
+        "url": "https://www.globalsecurity.org/military/library/news/2007/03/mil-070320-voa01.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Ali Muhammad Ali Abd-Al-Rahman (“Ali Kushayb”) Sentenced to 20 Years of Imprisonment (December 9, 2025)",
+        "publisher": "International Criminal Court, via GlobalSecurity.org",
+        "url": "https://www.globalsecurity.org/military/library/news/2025/12/mil-251209-icc01.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "Sudan: Transfer War Crimes Suspects to ICC (November 18, 2026)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2026/11/18/sudan-transfer-war-crimes-suspects-to-icc",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -3426,12 +3480,105 @@
     "additions": [
       "Add a Sudanese government or al-Bashir statement (denial) for 'What those responsible said'. The 2004 State Department report in s2 says Khartoum claimed the international community exaggerated the crisis; quote it once the full text is checked."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "accountability": {
+      "warnings": [
+        {
+          "when": "December 2003 to March 2004",
+          "who": "Mukesh Kapila, the top UN aid official in Sudan",
+          "text": "Wrote to his superiors about Darfur. His March 2004 memo reported “ethnic cleansing” and “systematic forced displacement.” [s7]",
+          "then": "He said some UN colleagues accused him of being “unstable and hysterical.” The Security Council made its first statement only after he went to the news media. [s8]"
+        }
+      ],
+      "carried": {
+        "intro": "A UN commission found that government forces and militias attacked civilians together. It found crimes against humanity and war crimes, but not a government policy of genocide. [s5]",
+        "steps": [
+          {
+            "when": "From 2003",
+            "name": "Villages are attacked",
+            "text": "The commission reported “killing of civilians, torture, enforced disappearances,” along with rape, looting and the destruction of villages. [s5]"
+          },
+          {
+            "when": "2003 to 2004",
+            "name": "Soldiers take part",
+            "text": "U.S. investigators interviewed 1,136 people who had fled. About three-quarters said that Sudanese soldiers took part in the attacks. [s2]"
+          },
+          {
+            "when": "By 2008",
+            "name": "Millions are driven out",
+            "text": "The UN said more than 2.7 million people had been forced from their homes. [s3]"
+          }
+        ]
+      },
+      "failed": {
+        "title": "How others failed to stop it",
+        "intro": "Sudan’s government and the militias did the killing. Other governments knew about it early.",
+        "steps": [
+          {
+            "when": "2003 to 2004",
+            "name": "Foreign governments",
+            "had": "Warnings from Kapila, who says their ambassadors knew more than the UN did. [s8]",
+            "did": "He says officials often told him that “now was not the time to make a noise,” because of peace talks over a different war in Sudan. [s8]"
+          },
+          {
+            "when": "September 9, 2004",
+            "name": "The United States",
+            "had": "Its own finding that genocide had been committed. [s2]",
+            "did": "Secretary of State Colin Powell told the Senate that “no new action is dictated by this determination.” [s2]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "President Omar al-Bashir",
+          "when": "March 2007",
+          "said": "“Yes, there have been villages burned, but not to the extent you are talking about.” [s9]",
+          "record": "The UN commission found destroyed villages and mass displacement. [s5] He also denied that rape took place. The commission documented it. [s9][s5]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Ali Muhammad Ali Abd-Al-Rahman, known as Ali Kushayb",
+          "role": "Militia leader",
+          "outcome": "convicted",
+          "text": "The International Criminal Court found him guilty of 27 counts of war crimes and crimes against humanity on October 6, 2025. It sentenced him to 20 years. He appealed the conviction. [s10]"
+        },
+        {
+          "name": "Omar al-Bashir",
+          "role": "President of Sudan",
+          "outcome": "wanted",
+          "text": "The court issued warrants in 2009 and 2010, the second for genocide. [s1][s11] As of November 2026 he was under guard at a military hospital in Sudan and had not been handed over. A warrant is not a conviction. [s11]"
+        },
+        {
+          "name": "Ahmed Haroun",
+          "role": "Former interior minister",
+          "outcome": "wanted",
+          "text": "Wanted since 2007. Sudan’s army reportedly arrested him again on November 8, 2026. He has not been handed over. [s11]"
+        },
+        {
+          "name": "Abdelrahim Hussein",
+          "role": "Former defense minister",
+          "outcome": "wanted",
+          "text": "Wanted since 2012. In November 2026 Human Rights Watch said there was no information on where he was. [s11]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "March 31, 2005",
+            "text": "The UN Security Council sent the Darfur case to the International Criminal Court, 11 votes to none, with four abstentions. [s6]"
+          }
+        ],
+        "never": [
+          "Three men wanted by the court for crimes in Darfur have still not been handed over. [s11]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3452,6 +3599,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: U.S. role paragraph sourced: CEH conclusions paragraph 13 checked."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "guatemala-maya-genocide",
@@ -3554,6 +3705,106 @@
         "archived_url": "https://web.archive.org/web/20261117000406/https://www.govinfo.gov/content/pkg/PPP-1999-book1/html/PPP-1999-book1-doc-pg340.htm",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Declassified U.S. documents on Guatemala, 1982",
+        "publisher": "National Security Archive",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB11/docs/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "U.S. Embassy cable: possible massacre at Dos Erres (December 31, 1982)",
+        "publisher": "National Security Archive",
+        "url": "https://nsarchive.gwu.edu/document/33851-document-5-us-embassy-guatemala-possible-massacre-dos-rs-el-peten-december-31-1982",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Question-and-Answer Session With Reporters on the President’s Trip to Latin America (December 4, 1982)",
+        "publisher": "The American Presidency Project",
+        "url": "https://www.presidency.ucsb.edu/node/245958",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Rios Montt Addresses the Court, Declares Innocence (May 10, 2013)",
+        "publisher": "International Justice Monitor",
+        "url": "https://www.ijmonitor.org/2013/05/historic-genocide-trial-nears-end-rios-montt-addresses-the-court-declares-innocence/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "The Guatemala Genocide Ruling, Five Years Later (May 10, 2018)",
+        "publisher": "National Security Archive",
+        "url": "https://nsarchive.gwu.edu/briefing-book/guatemala/2018-05-10/guatemala-genocide-ruling-five-years-later",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Court Finds Guatemalan Army Committed Genocide, but Acquits Military Intelligence Chief (September 28, 2018)",
+        "publisher": "International Justice Monitor",
+        "url": "https://www.ijmonitor.org/2018/09/court-finds-guatemalan-army-committed-genocide-but-acquits-military-intelligence-chief/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Guatemala sentences ex-soldier to over 5,000 years in prison (November 22, 2018)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/amp/news/2018/11/22/guatemala-sentences-ex-soldier-to-over-5000-years-in-prison",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "Court annuls the Ixil genocide trial of Benedicto Lucas (in Spanish, June 24, 2025)",
+        "publisher": "Prensa Comunitaria",
+        "url": "https://prensacomunitaria.org/2025/06/cc-favorece-al-general-benedicto-lucas-y-anula-el-juicio-por-genocidio-ixil/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "Court moves Benedicto Lucas to house arrest (in Spanish, July 15, 2026)",
+        "publisher": "La Hora",
+        "url": "https://lahora.gt/nacionales/sosegueda/2026/07/15/despues-de-pasar-prision-preventiva-en-un-hospital-juzgado-otorga-medida-sustitutiva-a-benedicto-lucas/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "Guatemalan former soldiers sentenced to 6,060 years for massacre (August 3, 2011)",
+        "publisher": "Amnesty International",
+        "url": "https://www.amnesty.org/en/latest/press-release/2011/08/guatemalan-former-soldiers-sentenced-6060-years-massacre/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -3577,7 +3828,98 @@
         "how": "inquiry",
         "quote": "The UN-backed Commission for Historical Clarification (CEH) reported in 1999"
       }
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "February 1982",
+          "who": "The CIA",
+          "text": "Reported that the army believed the whole Ixil people sided with the rebels. The army could be expected “to give no quarter to combatants and non-combatants alike.” [s4]",
+          "then": "Late in 1982 a State Department report said the embassy did not yet see “sufficient evidence to link government troops” to reported massacres. [s4]"
+        },
+        {
+          "when": "December 31, 1982",
+          "who": "The U.S. Embassy in Guatemala",
+          "text": "Looked into the killings at the village of Dos Erres. It concluded that “the party most likely responsible for this incident is the Guatemalan Army.” [s5]",
+          "then": "Four soldiers were convicted in August 2011, almost 29 years later. [s13]"
+        }
+      ],
+      "carried": {
+        "intro": "The truth commission found that many massacres were not the work of soldiers out of control. They followed “a higher, strategically planned policy.” [s1]",
+        "steps": [
+          {
+            "when": "1981 to 1983",
+            "name": "Villages are destroyed",
+            "text": "In the Ixil region, 70 to 90 percent of villages were razed. [s1]"
+          },
+          {
+            "when": "1981 to 1983",
+            "name": "Whole communities are killed",
+            "text": "The commission registered 626 massacres by state forces. It described the killing of “defenceless children.” [s1]"
+          },
+          {
+            "when": "During the war",
+            "name": "The killers are protected",
+            "text": "The commission said “impenetrable impunity” helped keep people in terror. [s1]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "President Ronald Reagan, on Gen. Efraín Ríos Montt",
+          "when": "December 4, 1982",
+          "said": "“He is totally dedicated to democracy in Guatemala.” He said Guatemala’s government had been “getting a bum rap.” [s6]",
+          "record": "The truth commission found that the state committed acts of genocide between 1981 and 1983. [s1]"
+        },
+        {
+          "who": "Gen. Efraín Ríos Montt, at his trial",
+          "when": "May 9, 2013",
+          "said": "“I never authorized, I never proposed, I never ordered acts against any ethnic or religious group.” [s7]",
+          "record": "In 2018 a second court found that the army committed genocide against the Ixil while he ruled. He had died before it could rule on his own guilt. [s9][s8]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Gen. Efraín Ríos Montt",
+          "role": "Ruler of Guatemala, 1982 to 1983",
+          "outcome": "overturned",
+          "text": "Found guilty of genocide on May 10, 2013, and sentenced to 80 years. The top court threw out the verdict about ten days later. He died on April 1, 2018, during a new trial. [s8]"
+        },
+        {
+          "name": "José Mauricio Rodríguez Sánchez",
+          "role": "His military intelligence chief",
+          "outcome": "acquitted",
+          "text": "Found not guilty by two votes to one in September 2018. [s9]"
+        },
+        {
+          "name": "Gen. Benedicto Lucas García",
+          "role": "Army chief of staff until 1982",
+          "outcome": "no-verdict",
+          "text": "His genocide trial was stopped after 99 hearings, just before a verdict. In June 2025 the top court let that stand, so it must start again. [s11] In July 2026 he was moved to house arrest. In 2018 he was convicted in a separate case, over the forced disappearance of a boy. [s12]"
+        },
+        {
+          "name": "Santos López and other soldiers",
+          "role": "Dos Erres massacre",
+          "outcome": "convicted",
+          "text": "López was sentenced to 5,160 years in 2018 for 171 killings. A handful of others got more than 6,000 years each. The most anyone can serve is 50. [s10]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "February 1999",
+            "text": "The UN-backed truth commission published its findings. [s1]"
+          },
+          {
+            "when": "March 10, 1999",
+            "text": "President Bill Clinton said that U.S. support for forces that carried out such violence “was wrong.” [s3]"
+          }
+        ],
+        "never": [
+          "No conviction of a senior commander for genocide has stood. [s8][s9][s11]"
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -27403,6 +27745,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added the Nanjing memorial hall as a stronger source for the execution of Tani Hisao."
       }
     ],
     "id": "nanjing-massacre",
@@ -27559,6 +27905,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Account of the execution of Hisao Tani, April 26, 1947",
+        "publisher": "Memorial Hall of the Victims in Nanjing Massacre by Japanese Invaders",
+        "url": "https://test.nanjing.gov.cn/sylm/enlatestnews/202507/t20250724_5615037.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -27640,7 +27996,7 @@
           "name": "Lt. Gen. Tani Hisao",
           "role": "Division commander",
           "outcome": "convicted",
-          "text": "Convicted in a Chinese war crimes trial and shot outside the city’s gates on April 26, 1947. [s8]"
+          "text": "Convicted in a Chinese war crimes trial and shot outside the city’s gates on April 26, 1947. [s9][s8]"
         },
         {
           "name": "About 80 officers",
@@ -27673,7 +28029,7 @@
       "operation-paperclip",
       "us-human-radiation-experiments"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27690,6 +28046,14 @@
       {
         "date": "2026-12-18",
         "change": "Verified: U.S. role paragraph sourced: Tsuneishi (Asia-Pacific Journal) checked."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: how it was carried out, how the crimes went unpunished, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Corrected the note on Zhejiang 1942: the 10,000 casualties in the source were Japanese soldiers."
       }
     ],
     "id": "unit-731",
@@ -27726,7 +28090,7 @@
         "note": "Tsuneishi: 3,000 killed at Pingfang is the figure 'widely accepted among specialists'; field attacks killed more, and records were destroyed"
       },
       "affected": null,
-      "notes": "Field attacks: Ningbo 1940, 106 deaths; Zhejiang 1942, more than 10,000 casualties (Tsuneishi)."
+      "notes": "Field attacks: Ningbo 1940, 106 deaths; Zhejiang 1942, more than 10,000 casualties, all of them Japanese soldiers who entered areas their own army had contaminated (Tsuneishi)."
     },
     "evidence_strength": "established",
     "content_warning": true,
@@ -27784,6 +28148,56 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Select Documents on Japanese War Crimes and Japanese Biological Warfare, 1934–2006",
+        "publisher": "National Archives, Interagency Working Group",
+        "url": "https://www.archives.gov/iwg/japanese-war-crimes/select-documents.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Don’t look, don’t listen, don’t tell",
+        "publisher": "The Irish Times",
+        "url": "https://www.irishtimes.com/culture/don-t-look-don-t-listen-don-t-tell-1.1095754",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Unit 731",
+        "publisher": "EBSCO Research Starters",
+        "url": "https://ebsco.com/research-starters/history/unit-731",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "New details emerge about Japan’s notorious WWII germ warfare program (August 2025)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/transcripts/nx-s1-5497951",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Names of 3,607 members of Imperial Japanese Army’s Unit 731 released (April 16, 2018)",
+        "publisher": "The Japan Times",
+        "url": "https://japantimes.co.jp/news/2018/04/16/national/history/names-3607-members-imperial-japanese-armys-unit-731-released",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -27807,7 +28221,101 @@
         "how": "court",
         "quote": "the Tokyo District Court became the first court to recognize that Japan waged germ warfare in China"
       }
-    ]
+    ],
+    "accountability": {
+      "carried": {
+        "intro": "This was an official army program, set up with approval from the top. [s1]",
+        "steps": [
+          {
+            "when": "1932",
+            "name": "A laboratory opens in Tokyo",
+            "text": "Ishii Shiro set it up at the army’s medical school, with approval from army leaders. [s1]"
+          },
+          {
+            "when": "Fall 1933",
+            "name": "Experiments on people begin",
+            "text": "A secret unit started them near Harbin, in occupied China. [s1]"
+          },
+          {
+            "when": "1936",
+            "name": "The unit becomes official",
+            "text": "An army memo set it up, and Emperor Hirohito approved the plan. [s1]"
+          },
+          {
+            "when": "October 27, 1940",
+            "name": "Plague is dropped on a city",
+            "text": "Planes dropped fleas carrying plague on Ningbo. A Chinese survey counted 106 deaths. [s1]"
+          },
+          {
+            "when": "August 1945",
+            "name": "The evidence is destroyed",
+            "text": "Japanese authorities wrecked the research sites and destroyed military records. [s1]"
+          }
+        ]
+      },
+      "failed": {
+        "title": "How the crimes went unpunished",
+        "intro": "U.S. officials had evidence against the unit’s leaders. They chose the research data over a trial.",
+        "steps": [
+          {
+            "when": "1946 to 1947",
+            "name": "U.S. Army intelligence in Tokyo",
+            "had": "A war crimes case that listed Ishii by name. One report accused him of injecting people with plague. [s4]",
+            "did": "It stopped the prosecution and kept the case out of the news. It marked information about Ishii top secret. [s4]"
+          },
+          {
+            "when": "1947",
+            "name": "Officials in Washington",
+            "had": "A State Department warning that a deal could be “a source of serious embarrassment to the United States.” [s4]",
+            "did": "A committee of the State, War and Navy departments decided that the data was worth more than a trial. It pressed for immunity. [s4]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Japan’s government",
+          "when": "Until the 1980s",
+          "said": "Denied that Unit 731 had existed. [s6]",
+          "record": "In 2002 a Tokyo court found that the unit had waged germ warfare in China. [s3]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Lt. Gen. Ishii Shiro",
+          "role": "Founder of the unit",
+          "outcome": "immunity",
+          "text": "Never tried. [s6] U.S. officials protected the unit’s leaders in return for their data. He died in 1959. [s5]"
+        },
+        {
+          "name": "Other members who got back to Japan",
+          "role": "",
+          "outcome": "immunity",
+          "text": "None was tried as a war criminal. Many went on to careers in medicine and science. [s1]"
+        },
+        {
+          "name": "Twelve captives held by the Soviet Union",
+          "role": "",
+          "outcome": "convicted",
+          "text": "Tried at Khabarovsk in December 1949. [s1] Captured members were sent to prison. [s6]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "August 27, 2002",
+            "text": "A Tokyo court recognized for the first time that Japan had used germ warfare in China. [s3]"
+          },
+          {
+            "when": "April 2018",
+            "text": "Japan’s national archives released the names of 3,607 members. [s8]"
+          }
+        ],
+        "never": [
+          "The same court refused to order payments to the Chinese victims who sued. [s3]",
+          "Japan’s government has admitted that the unit existed, but has not apologized for what it did. [s7]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
@@ -31346,7 +31854,7 @@
       "vietnam-war",
       "bombing-of-cambodia"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -31355,6 +31863,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: names and toll checked (Kent State); commission quote moved to additions until the report text is opened"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "kent-state-shootings",
@@ -31421,6 +31933,66 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Commission Asks Ban on Live Ammo (October 5, 1970)",
+        "publisher": "The Harvard Crimson",
+        "url": "https://thecrimson.com/article/1970/10/5/commission-asks-ban-on-live-ammo",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Report on the campus unrest commission (October 6, 1970)",
+        "publisher": "The Michigan Daily",
+        "url": "https://digital.bentley.umich.edu/midaily/mdp.39015071754423/317/download_text",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The May 4 Shootings at Kent State University: The Search for Historical Accuracy",
+        "publisher": "Kent State University",
+        "url": "https://www.kent.edu/may-4-historical-accuracy",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Legal Chronology, May 5, 1970 to January 4, 1979",
+        "publisher": "Kent State University Libraries",
+        "url": "https://library.kent.edu/node/30900",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Kent State Massacre",
+        "publisher": "EBSCO Research Starters",
+        "url": "https://ebsco.com/research-starters/history/kent-state-massacre",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Kent State Shootings: A Timeline of the Tragedy",
+        "publisher": "History.com",
+        "url": "https://www.history.com/articles/kent-state-shootings-timeline",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -31431,7 +32003,66 @@
     "additions": [
       "Add the commission's text for its finding that the shooting was 'unnecessary, unwarranted, and inexcusable', and a source for the Cambodia-invasion trigger."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "accountability": {
+      "failed": {
+        "intro": "A presidential commission called the shooting “unnecessary, unwarranted and inexcusable.” [s4]",
+        "steps": [
+          {
+            "when": "May 3, 1970",
+            "name": "Gov. James Rhodes",
+            "had": "More than 1,000 Guard troops were already on campus. [s8]",
+            "did": "He called the protesters “the worst type of people that we harbor in America.” [s8]"
+          },
+          {
+            "when": "May 4, 1970",
+            "name": "The Ohio National Guard",
+            "had": "A rally that had been banned that day. The evidence conflicts on who made that decision. [s5]",
+            "did": "It moved in to break up the crowd. The commission called that “a serious error.” [s4]"
+          },
+          {
+            "when": "May 4, 1970",
+            "name": "The troops",
+            "had": "Loaded rifles, and no order to shoot, according to the commission. [s3]",
+            "did": "They fired at least 61 shots in 13 seconds. The commission said the danger did not call for “lethal force.” [s4][s8]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Officials, for the Guard",
+          "when": "May 1970",
+          "said": "Students had charged to within “three or four yards” of the troops, so they fired in self-defense. [s7]",
+          "record": "The nearest person hit was about 60 feet away. The four who died were about 270 to 390 feet away. [s5] Some writers still accept that the troops feared for their lives. [s5]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Eight former Guardsmen",
+          "role": "",
+          "outcome": "acquitted",
+          "text": "Charged in March 1974 with violating the students’ civil rights. A judge acquitted them all on November 8, 1974, without sending the case to the jury. [s6][s5]"
+        },
+        {
+          "name": "Gov. James Rhodes and 27 Guardsmen",
+          "role": "",
+          "outcome": "paid",
+          "text": "They won a civil trial in 1975, but a new one was ordered. [s5] In January 1979 Ohio paid the wounded and the families $675,000. The 28 signed a statement that the tragedy “should not have occurred.” [s6]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "October 1970",
+            "text": "The commission said Kent State “must surely mark the last time that loaded rifles are issued as a matter of course” to troops facing students. [s3]"
+          }
+        ],
+        "never": [
+          "No one was convicted for the shootings. [s7]",
+          "A state grand jury in October 1970 charged 25 people over the protests, and no Guardsmen. The state later dropped the charges against 20 of the 25. [s6]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
@@ -42974,7 +43605,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
@@ -42983,6 +43614,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: deaths, flow-rate figures and the obstruction plea checked against the DOJ release (January 29, 2013)"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "bp-deepwater-horizon",
@@ -43037,6 +43672,86 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Tests Showed Halliburton Cement Was Unstable Before BP Oil Spill, Panel Says (October 28, 2010)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/sections/thetwo-way/2010/10/28/130895866/tests-showed-halliburton-cement-was-unstable-before-bp-oil-spill-panel-says",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Halliburton Pleads Guilty to Destruction of Evidence (September 19, 2013)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/archives/opa/pr/halliburton-pleads-guilty-destruction-evidence-connection-deepwater-horizon-disaster-and",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Oil Spill Commission cites avoidable “management failure” as Macondo blowout cause (January 2011)",
+        "publisher": "University of Alaska Anchorage",
+        "url": "https://uaa.alaska.edu/news/archive/2011/01/oil-spill-commission-cites-avoidable-management-failure-as-macondo-blowout-cause.cshtml",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Transocean Agrees to Plead Guilty and Pay $1.4 Billion (January 3, 2013)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/opa/pr/2013/January/13-ag-004.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Deepwater Horizon Supervisor Gets Probation (April 2016)",
+        "publisher": "The Maritime Executive",
+        "url": "https://maritime-executive.com/article/deepwater-horizon-supervisor-gets-probation",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "U.S. and Five Gulf States Reach Historic Settlement with BP (October 5, 2015)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/archives/opa/pr/us-and-five-gulf-states-reach-historic-settlement-bp-resolve-civil-lawsuit-over-deepwater",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Interior Department Finalizes Well Control Rule (August 22, 2023)",
+        "publisher": "Bureau of Safety and Environmental Enforcement",
+        "url": "https://www.bsee.gov/newsroom/latest-news/statements-and-releases/press-releases/interior-department-finalizes-well",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Proposed revisions to the 2023 well control rule (February 23, 2026)",
+        "publisher": "Federal Register",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-23/pdf/2026-03476.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -43058,7 +43773,114 @@
         "how": "court",
         "quote": "BP pleaded guilty to obstructing Congress over what it told lawmakers about the flow"
       }
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "February and March 2010",
+          "who": "Halliburton’s own laboratory",
+          "text": "Two February tests of an earlier cement mix found it unstable. Halliburton sent one of the results to BP on March 8. [s2]",
+          "then": "A government investigator found no sign that Halliburton pointed out the problem or that BP asked about it. The well blew out on April 20. [s2]"
+        },
+        {
+          "when": "Before the blowout",
+          "who": "Halliburton",
+          "text": "Recommended using 21 devices called centralizers, which keep a well’s pipe in the middle of the hole. [s3]",
+          "then": "BP used six. [s3]"
+        }
+      ],
+      "failed": {
+        "intro": "A presidential commission found “a single overarching failure - a failure of management” at BP, Halliburton and Transocean. [s4]",
+        "steps": [
+          {
+            "when": "April 20, 2010",
+            "name": "The companies on the rig",
+            "had": "A pressure test of the cement seal that “identified problems.” [s4]",
+            "did": "They wrongly judged the test a success. [s4]"
+          },
+          {
+            "when": "April 20, 2010",
+            "name": "BP’s two supervisors on the rig",
+            "had": "“Clear indications that the Macondo well was not secure,” BP admitted. [s1]",
+            "did": "They “chose not to take obvious and appropriate steps to prevent the blowout,” BP admitted. [s1] Neither man was convicted over the deaths. [s6]"
+          },
+          {
+            "when": "Before 2010",
+            "name": "Government regulators",
+            "had": "The job of keeping offshore drilling safe.",
+            "did": "The commission’s co-chair said they lacked “the capacity and will to demand world class safety standards.” [s4]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "BP",
+          "when": "Spring 2010",
+          "said": "About 5,000 barrels of oil a day were leaking. [s1]",
+          "record": "BP’s own engineers had much higher estimates. A government team put it at more than 60,000 barrels a day. [s1]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "BP",
+          "role": "",
+          "outcome": "convicted",
+          "text": "Pleaded guilty to 14 crimes, including 11 counts of manslaughter, and paid $4 billion. [s1] In October 2015 it settled civil claims for $20.8 billion. [s7]"
+        },
+        {
+          "name": "Transocean",
+          "role": "Owner of the rig",
+          "outcome": "convicted",
+          "text": "Agreed in January 2013 to plead guilty to breaking the Clean Water Act and to pay $1.4 billion. [s5]"
+        },
+        {
+          "name": "Halliburton",
+          "role": "Cement contractor",
+          "outcome": "convicted",
+          "text": "Pleaded guilty to destroying evidence after the spill and got the largest fine the law allowed. [s3]"
+        },
+        {
+          "name": "Donald Vidrine",
+          "role": "BP rig supervisor",
+          "outcome": "mixed",
+          "text": "Manslaughter charges were dropped. He pleaded guilty to a pollution misdemeanor and got 10 months of probation. [s6]"
+        },
+        {
+          "name": "Robert Kaluza",
+          "role": "BP rig supervisor",
+          "outcome": "acquitted",
+          "text": "Manslaughter charges were dropped. A jury found him not guilty of the pollution charge in February 2016. [s6]"
+        },
+        {
+          "name": "David Rainey",
+          "role": "BP vice president",
+          "outcome": "acquitted",
+          "text": "A jury found him not guilty of lying to federal agents about the size of the spill. [s6]"
+        },
+        {
+          "name": "Kurt Mix",
+          "role": "BP engineer",
+          "outcome": "mixed",
+          "text": "His 2013 conviction for obstruction was overturned because of juror misconduct. He later pleaded guilty to a computer misdemeanor and got six months of probation. [s6]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "2016",
+            "text": "The government issued new rules for controlling offshore wells. [s8]"
+          },
+          {
+            "when": "August 2023",
+            "text": "It tightened them again, after changes in 2019 that it said had “weakened certain safety provisions.” [s8]"
+          }
+        ],
+        "never": [
+          "None of the four BP employees who were charged went to prison. [s6]"
+        ],
+        "today": "In February 2026 the government proposed easing parts of the 2023 rule. Companies would get 120 days instead of 90 to start looking into equipment failures. [s9]"
+      }
+    }
   },
   {
     "status": "published",
@@ -43629,7 +44451,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
@@ -43638,6 +44460,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: defect, concealment timeline and 15 deaths checked against the SDNY release (September 17, 2015)"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "gm-ignition-switch",
@@ -43702,6 +44528,56 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Safety agency mishandled GM recall, House panel says (September 16, 2014)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/safety-agency-mishandled-gm-recall-house-panel-says",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Internal Probe Decries GM’s “Incompetence And Neglect” (June 2014)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/transcripts/319222795",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Transportation Department: GM fined $35 million for ignition switch defects (May 16, 2014)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/nation/transportation-department-gm-fined-35-million-ignition-switch-defects",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "GM’s total recall cost and death toll (December 10, 2015)",
+        "publisher": "CNN Money",
+        "url": "https://money.cnn.com/2015/12/10/news/companies/gm-recall-ignition-switch-death-toll/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Government Ends Criminal Case Over GM Handling of Ignition Switch Defect (September 20, 2018)",
+        "publisher": "Insurance Journal",
+        "url": "https://www.insurancejournal.com/news/national/2018/09/20/501809.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -43714,8 +44590,7 @@
     "review_notes": [],
     "corporate": true,
     "additions": [
-      "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
-      "The compensation fund's final death count (124) needs its own source."
+      "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited."
     ],
     "verified_on": "2026-12-18",
     "came_out": [
@@ -43723,7 +44598,93 @@
         "how": "inquiry",
         "quote": "GM was charged with concealing material facts from NHTSA"
       }
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "2004 and 2005",
+          "who": "Drivers and testers",
+          "text": "Reported cars that stalled or shut off while moving. [s1]",
+          "then": "GM decided the switch was not a safety problem. It turned down a change to the key that cost less than a dollar a car. [s1]"
+        },
+        {
+          "when": "2007",
+          "who": "A Wisconsin state trooper",
+          "text": "Sent federal regulators a report on a crash that killed two teenage girls. It linked air bags that did not open to a switch that slipped out of “run.” [s2]",
+          "then": "No one at the agency put the facts together. The recall came seven years later. [s2]"
+        }
+      ],
+      "failed": {
+        "intro": "GM’s own investigation found “a pattern of incompetence and neglect,” its chief executive said. [s3]",
+        "steps": [
+          {
+            "when": "2002",
+            "name": "GM’s engineers",
+            "had": "Tests showing that the switch did not meet the company’s own standard. [s1]",
+            "did": "The engineer in charge approved it anyway. [s1]"
+          },
+          {
+            "when": "2007 onward",
+            "name": "The federal safety agency, NHTSA",
+            "had": "Years of complaints, the trooper’s report and two outside studies. [s2]",
+            "did": "It turned down a proposal to investigate. A House committee report said it should have found the defect seven years before the recall. [s2]"
+          },
+          {
+            "when": "Spring 2012 to February 2014",
+            "name": "GM",
+            "had": "Knowledge that the switch could turn off air bags, and that people had died. [s1]",
+            "did": "It took about 20 months to tell regulators and the public. Dealers went on selling used cars with the switch. [s1]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "General Motors",
+          "when": "June 2005",
+          "said": "The switch was not a safety concern. [s1]",
+          "record": "GM’s own fund later accepted claims for 124 deaths and 275 injuries. [s5]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "General Motors",
+          "role": "",
+          "outcome": "dismissed",
+          "text": "Charged in September 2015 with hiding the defect and with wire fraud. It gave up $900 million under a deal with prosecutors. [s1] A judge dismissed the case in September 2018 because GM had kept to the deal. [s6]"
+        },
+        {
+          "name": "Fifteen GM employees",
+          "role": "Most of them executives",
+          "outcome": "disciplined",
+          "text": "Dismissed in June 2014. Five others were disciplined. [s3]"
+        },
+        {
+          "name": "Individuals",
+          "role": "",
+          "outcome": "none",
+          "text": "No one was charged with a crime. [s6]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "February and March 2014",
+            "text": "GM recalled the cars, about 700,000 at first and then more than 2 million. [s1]"
+          },
+          {
+            "when": "May 16, 2014",
+            "text": "GM paid a $35 million penalty, the most the law allowed, and accepted closer government oversight. [s4]"
+          },
+          {
+            "when": "December 2015",
+            "text": "GM’s fund finished its work. It paid $594.5 million to injured people and to families of the dead. [s5]"
+          }
+        ],
+        "never": [
+          "The fund turned down about 91 percent of claims, including 349 for deaths. [s5]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
