@@ -18,7 +18,7 @@
         return '<li class="is-' + s.role + '"><button type="button" data-trail-step="' + i + '"><span class="tr-role">' + ROLES[s.role] + '</span><span class="tr-medal">' + kit.glyph(s.kind) + '</span><b>' + esc(s.name) + '</b>' + (s.amount ? '<strong>' + esc(s.amount) + '</strong>' : '') + '</button></li>'; }).join('') + '</ol></div>' +
       '<div class="tr-bar"><button type="button" class="btn" data-trail-move="-1">Back</button><button type="button" class="btn primary" id="tr-play">Play</button><button type="button" class="btn" data-trail-move="1">Next</button><span id="tr-count"></span></div>' +
       '<div class="tr-seat"><div class="tr-caption" id="tr-caption" aria-live="polite"></div></div>' +
-      '<p class="tr-note">The trail shows where records or reporting say the money went. It does not show that everyone along it knew how it would end.</p>' + sides(w);
+      '<p class="tr-note">The trail shows where records or reporting say the money went. It does not show that everyone along it knew how it would end.</p>' + charts(w) + sides(w);
     show(0); pipes(); threads(); onward = !!telling; if (telling) { window.scrollTo(0, 0); play(); document.getElementById('tr-play').focus({ preventScroll: true }); }
     if (window.ResizeObserver) { watcher = new ResizeObserver(function () { pipes(); threads(); }); watcher.observe(page.querySelector('.tr-stage')); watcher.observe(page.querySelector('.lg')); }
   }
@@ -72,6 +72,12 @@
   var AFTER = { tried: 'Put on trial', convicted: 'Convicted', fined: 'Paid a penalty', settled: 'Paid a settlement', repaid: 'Paid compensation', ordered: 'Ordered to stop', finding: 'Officially found', regret: 'Regret, no apology', pardoned: 'Pardoned', undone: 'Freed on appeal', nothing: 'Nobody punished', free: 'Nobody jailed', undecided: 'Not decided yet', unknown: 'Unknown' }; // the list is checked in scripts/build_web.py
   function proof(r) { return '<details><summary>' + { record: 'Official record', reported: 'Reported', alleged: 'Alleged, not decided' }[r.proof] + ': read the evidence</summary>' + kit.evidence(r.ev) + '</details>' + (r.point ? '<a class="tr-back" href="#web=' + web.id + '&amp;point=' + encodeURIComponent(r.point) + '">See it in the web</a>' : ''); }
   function rows(list) { return list.map(function (r) { return '<li>' + (r.figure ? '<strong>' + esc(r.figure) + '</strong>' : '') + '<b>' + esc(r.name) + '</b><p>' + esc(r.says) + '</p>' + proof(r) + '</li>'; }).join(''); }
+  function charts(w) { // the sums side by side; each bar opens its own evidence
+    return (w.charts || []).length ? '<section class="mc-all" aria-label="The money in charts">' + w.charts.map(function (c) {
+      var top = Math.max.apply(null, c.rows.map(function (r) { return r.usd; }));
+      return '<section class="mc" aria-labelledby="mc-' + c.id + '"><h3 id="mc-' + c.id + '">' + esc(c.title) + '</h3><p>' + esc(c.says) + '</p><ul>' + c.rows.map(function (r) {
+        return '<li><details><summary><span class="mc-name">' + esc(r.name) + (r.note ? '<small>' + esc(r.note) + '</small>' : '') + '</span><span class="mc-bar" aria-hidden="true"><i style="width:' + Math.max(.6, r.usd / top * 100).toFixed(1) + '%"></i></span><b>' + esc(r.figure) + '</b></summary><div class="mc-ev">' + kit.proofLine(r.proof) + kit.evidence(r.ev) + (r.point ? '<a class="tr-back" href="#web=' + web.id + '&amp;point=' + encodeURIComponent(r.point) + '">See it in the web</a>' : '') + '</div></details></li>'; }).join('') + '</ul></section>'; }).join('') + '</section>' : '';
+  }
   function sides(w) { // the same layout every time: one number, money on the left, people on the right, then what happened afterward
     var l = w.ledger, top = l[l.headline[0]][l.headline[1]];
     function rest(side) { return l[side].length > 1 ? l[side].filter(function (r) { return r !== top; }) : l[side]; }
@@ -84,7 +90,7 @@
   function toEnd(smooth) { var end = document.getElementById('lg-end'); end.focus({ preventScroll: true }); end.scrollIntoView({ block: 'start', behavior: smooth && !calm.matches ? 'smooth' : 'instant' }); }
   function ledger(w, telling) { // on a web with money trails this is the lower half of the same page
     if (w.flows.length) { trail(w, w.flows[0].id); toEnd(); return; }
-    close(); web = w; page.hidden = false; page.innerHTML = sides(w);
+    close(); web = w; page.hidden = false; page.innerHTML = charts(w) + sides(w);
     threads(); if (telling) toEnd(true); if (window.ResizeObserver) { watcher = new ResizeObserver(threads); watcher.observe(page.querySelector('.lg')); }
   }
   function threads() { // from the web in the middle to every row

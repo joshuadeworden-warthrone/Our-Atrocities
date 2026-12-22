@@ -34,7 +34,7 @@ def check_came_out(events):
     bad = [f"{e['id']}: {t.get('how')} tag has no matching sentence in the record" for e in events for t in e.get("came_out", []) if t.get("how") not in CAME_OUT or not any(t["quote"] in s for s in texts(e))]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261222r"
+ASSET_V = "20261222s"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -49,8 +49,8 @@ def cited(ev, text):
     """Escape text and turn inline markers like [s3] into numbered source references."""
     return re.sub(r"\s*\[(s\d+)\]", lambda m: ref(ev, m.group(1)), e_(text))
 
-NAV_LINKS = [("index.html", "Atlas of Humanity"), ("library.html", "Evidence Vault"), ("web.html", "Historical Web"), ("collections.html", "Collections"), ("people/index.html", "Human Cost")]
-MORE_LINKS = [("now.html", "Now · updates"), ("progress.html", "Acts of Humanity · progress &amp; repair"), ("history/index.html", "Country histories"),
+NAV_LINKS = [("index.html", "Atlas of Humanity"), ("library.html", "Evidence Vault"), ("web.html", "Historical Web"), ("people/index.html", "Human Cost")]
+MORE_LINKS = [("collections.html", "Collections"), ("now.html", "Now · updates"), ("progress.html", "Acts of Humanity · progress &amp; repair"), ("history/index.html", "Country histories"),
               ("transparency.html", "Transparency"), ("methodology.html", "Evidence standard"), ("research.html", "Research sources"), ("about.html", "About our mission")]
 
 def site_header(root):

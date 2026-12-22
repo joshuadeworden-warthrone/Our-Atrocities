@@ -408,6 +408,21 @@ def build_topics(check_only=False):
             out.append({"id": flow["id"], "title": flow["title"], "coin": flow["coin"], "steps": steps})
         return out
 
+    def charts(w, points):
+        """Bars on the money page. Every bar's figure must be in its evidence, and its length (usd, in millions) must match the figure."""
+        out = []
+        for c in w.get("charts", []):
+            rows = []
+            for i, r in enumerate(c["rows"]):
+                where = f"{w['id']} chart {c['id']}, bar {i + 1}"
+                ev, level = borrowed(where, {**r, "says": r.get("note", "")}, points)
+                sums(where, r["figure"], ev)
+                if not any(abs(value - r["usd"] * 1e6) < 1 for _, value in numbers(r["figure"])):
+                    problems.append(f"{where}: usd {r['usd']} does not match {r['figure']}")
+                rows.append({**{k: r[k] for k in ("name", "figure", "usd", "note", "point") if r.get(k)}, "ev": ev, "proof": level})
+            out.append({"id": c["id"], "title": c["title"], "says": c["says"], "rows": rows})
+        return out
+
     def standing(where, item, ev):
         """What a mention means: what a court, a regulator or the public record says about this person or company."""
         s = item["standing"]
@@ -541,7 +556,7 @@ def build_topics(check_only=False):
         words = len((w["short"] + " " + " ".join(b["says"] for b in brief)).split())
         if words > 115 or any(len(b["label"]) > 26 or len(b["says"].split()) > 19 for b in brief):
             problems.append(f"{w['id']}: the summary is too long to read in 30 seconds ({words} words)")
-        webs.append({**{k: w[k] for k in ("id", "title", "when", "question", "short", "record", "left_out", "brief") if w.get(k)}, **({"mentions": [{"name": m["name"], **standing(f"{w['id']} mention of {m['name']}", {"standing": m}, [])} for m in w["mentions"]], "paths": paths(w, points)} if w.get("mentions") else {}), "strands": strands, "ties": ties, "flows": trails(w, points), "ledger": ledger(w, points)})
+        webs.append({**{k: w[k] for k in ("id", "title", "when", "question", "short", "record", "left_out", "brief") if w.get(k)}, **({"mentions": [{"name": m["name"], **standing(f"{w['id']} mention of {m['name']}", {"standing": m}, [])} for m in w["mentions"]], "paths": paths(w, points)} if w.get("mentions") else {}), "strands": strands, "ties": ties, "flows": trails(w, points), "ledger": ledger(w, points), **({"charts": charts(w, points)} if w.get("charts") else {})})
     chain = data["chain"]
     stops = [dict(h) for h in chain["hinges"]] + [{"id": w["id"], "name": w["title"], "when": w["when"], "year": int(w["when"][:4]), "web": w["id"]} for w in data["webs"] if w["id"] not in NOT_WARS]
     known = {s["id"] for s in stops}
