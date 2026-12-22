@@ -53,10 +53,11 @@ function bindRecordImages(root){
 }
 function card(e){
  var c=countSources(e),kind=categoryName(e),current=e.current&&e.current.status;var description=window.OAResearch&&window.OAResearch.describeRecord?window.OAResearch.describeRecord(e):'Explore the historical context and supporting evidence.';
- return '<article class="record-card">'+recordImage(e)+'<div class="record-header"><div class="record-kind">'+esc(kind)+'</div><button class="save" data-save="'+esc(e.id)+'" aria-label="'+(saved.has(e.id)?'Remove saved record':'Save to research workspace')+'" title="Save or remove this record in your private research workspace on this device" aria-pressed="'+saved.has(e.id)+'">'+(saved.has(e.id)?'Saved ✓':'Save record')+'</button></div><div><h3><a href="'+eventURL(e)+'">'+esc(e.title)+'</a></h3><p class="record-summary" title="'+esc(description)+'">'+esc(description)+'</p><div class="record-date">'+esc((e.date||{}).display||'')+' · '+esc(country(e).join(', '))+'</div>'+(current?'<div class="current-meta">Recorded update: '+esc(e.current.as_of||'Date not recorded')+'</div>':'')+'</div><div class="record-bottom"><span class="chip '+(e.status==='published'?'published':'review')+'">'+status(e)+'</span><span class="chip '+(theory(e)?'claim':'')+'">'+esc(labels[e.evidence_strength]||'Not assessed')+'</span><span class="small">'+c.total+' citations · '+c.primary+' primary'+(c.archived?' · '+c.archived+' archived':'')+'</span></div><div class="record-actions"><a class="read-record" href="'+eventURL(e)+'">Read record ↗</a><a href="'+mapURL(e)+'">On globe</a><button class="citation-copy" data-citation="'+esc(e.id)+'" title="Copy formatted citation including the direct record link">Copy citation</button></div></article>';
+ return '<article class="record-card">'+recordImage(e)+'<div class="record-header"><div class="record-kind">'+esc(kind)+'</div><button class="save" data-save="'+esc(e.id)+'" aria-label="'+(saved.has(e.id)?'Remove saved record':'Save to research workspace')+'" title="Save or remove this record in your private research workspace on this device" aria-pressed="'+saved.has(e.id)+'">'+(saved.has(e.id)?'Saved ✓':'Save record')+'</button></div><div><h3><a href="'+eventURL(e)+'">'+esc(e.title)+'</a></h3><p class="record-summary" title="'+esc(description)+'">'+esc(description)+'</p><div class="record-date">'+esc((e.date||{}).display||'')+' · '+esc(country(e).join(', '))+'</div>'+(current?'<div class="current-meta">Recorded update: '+esc(e.current.as_of||'Date not recorded')+'</div>':'')+(e.came_out&&window.OAResearch?'<div class="oa-outs">'+OAResearch.outTags(e)+'</div>':'')+'</div><div class="record-bottom"><span class="chip '+(e.status==='published'?'published':'review')+'">'+status(e)+'</span><span class="chip '+(theory(e)?'claim':'')+'">'+esc(labels[e.evidence_strength]||'Not assessed')+'</span><span class="small">'+c.total+' citations · '+c.primary+' primary'+(c.archived?' · '+c.archived+' archived':'')+'</span></div><div class="record-actions"><a class="read-record" href="'+eventURL(e)+'">Read record ↗</a><a href="'+mapURL(e)+'">On globe</a><button class="citation-copy" data-citation="'+esc(e.id)+'" title="Copy formatted citation including the direct record link">Copy citation</button></div></article>';
 }
+function cameBy(e,how){return (e.came_out||[]).some(function(t){return t.how===how;});}
 function library(){
- var filters=['collection','category','country','period','evidence','status','source','saved'];
+ var filters=['collection','category','out','country','period','evidence','status','source','saved'];
  var R=window.OAResearch,tr=R?R.tr:function(en){return en;},top=document.querySelector('.library-top-tools');if(top){var work=document.createElement('a');work.className='btn';work.href='workspace.html';work.textContent=tr('Research workspace','Espacio de investigación');work.title=tr('Open your saved records, sources and research notes','Abrir registros, fuentes y notas guardados');top.appendChild(work);
  if(R){var language=document.createElement('label');language.className=page==='library'?'collection-language library-language-control':'collection-language';language.innerHTML=page==='library'?'<span class="library-language-label">'+tr('Language','Idioma')+'</span><span class="library-language-field"><select aria-label="'+tr('Research interface language','Idioma de la interfaz')+'"><option value="en">English</option><option value="es">Español</option></select><span class="library-language-chevron" aria-hidden="true"></span></span>':'Language / Idioma <select aria-label="Research interface language"><option value="en">English</option><option value="es">Español</option></select>';language.querySelector('select').value=R.lang();language.addEventListener('change',function(e){if(R.write(R.keys.lang,e.target.value))location.reload();});if(page==='library')top.insertBefore(language,$('copy-library-view'));else top.appendChild(language);}}
  if(R&&R.lang()==='es'){
@@ -67,6 +68,12 @@ function library(){
  }
 
  var defaults=page==='now'?'now':page==='progress'?'good':'';
+ // Secrets Exposed can be narrowed by how each secret came out.
+ var ways=R?R.cameOut:[],outBar=document.createElement('div'),outField=document.createElement('label');
+ outField.innerHTML='<span class="filter-caption">'+tr('How it came out','Cómo salió a la luz')+'</span><select id="filter-out"><option value="">'+tr('Any way','Cualquiera')+'</option>'+ways.map(function(w){return '<option value="'+w[0]+'">'+esc(w[1])+'</option>';}).join('')+'</select>';
+ $('filter-category').closest('label').after(outField);
+ outBar.className='library-out';outBar.id='library-out';outBar.setAttribute('role','group');outBar.setAttribute('aria-label',tr('How it came out','Cómo salió a la luz'));$('library-categories').after(outBar);
+ outBar.addEventListener('click',function(ev){var b=ev.target.closest('[data-out]');if(!b)return;$('filter-out').value=$('filter-out').value===b.dataset.out?'':b.dataset.out;render(true);});
  var index=new Map(evs.map(function(e){return [e.id,searchText(e)];}));
 
  collections.forEach(function(c){option($('filter-collection'),c.id,c.title);});
@@ -87,9 +94,12 @@ function library(){
   if(reset)currentPage=1;
   var q=normalize($('library-query').value.trim()),c=collections.find(function(x){return x.id===$('filter-collection').value;}),f={};
   filters.forEach(function(k){f[k]=$('filter-'+k).value;});
+  if(f.category!=='covert')f.out=$('filter-out').value='';
+  outField.hidden=outBar.hidden=f.category!=='covert';
+  outBar.innerHTML='<span>'+tr('How it came out','Cómo salió a la luz')+'</span>'+ways.map(function(w){return '<button type="button" data-out="'+w[0]+'" class="is-'+w[0]+'" aria-pressed="'+(f.out===w[0])+'" title="'+esc(w[2])+'">'+esc(w[1])+' <small>'+evs.filter(function(e){return categoryHas(e,'covert')&&cameBy(e,w[0]);}).length+'</small></button>';}).join('');
   var results=evs.filter(function(e){
    var hay=index.get(e.id),src=countSources(e);
-   return collectionHas(e,c)&&categoryHas(e,f.category)&&(!f.country||country(e).includes(f.country))&&periodHas(e,f.period)&&(!f.evidence||e.evidence_strength===f.evidence)&&(!f.status||(f.status==='published'?e.status==='published':e.status!=='published'))&&(!f.source||(f.source==='primary'?src.primary>0:f.source==='archived'?src.archived>0:src.total===0))&&(!f.saved||saved.has(e.id));
+   return collectionHas(e,c)&&categoryHas(e,f.category)&&(!f.out||cameBy(e,f.out))&&(!f.country||country(e).includes(f.country))&&periodHas(e,f.period)&&(!f.evidence||e.evidence_strength===f.evidence)&&(!f.status||(f.status==='published'?e.status==='published':e.status!=='published'))&&(!f.source||(f.source==='primary'?src.primary>0:f.source==='archived'?src.archived>0:src.total===0))&&(!f.saved||saved.has(e.id));
   });
   var searchRanks=new Map();
   if(q){

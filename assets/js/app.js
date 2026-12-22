@@ -88,7 +88,7 @@
   var DEFAULT_FROM = 1992;
 
   function defaultState() {
-    return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', region: '', has: [], killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
+    return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', region: '', has: [], killed: 0, evidence: [], out: [], event: '', color: 'type', covert: false, section: '' };
   }
 
   // How the United States relates to each event (Joshua, Dec 17: make the US-first lens explicit).
@@ -124,6 +124,7 @@
     return la < 12 && ln < 52 ? 'Sub-Saharan Africa' : 'Middle East & North Africa';
   }
   var hasChildren = {};
+  function outWays() { return window.OAResearch ? window.OAResearch.cameOut : []; } // how a secret came out
   function hasFeature(e, k) {
     if (k === 't1') return (e.sources || []).some(function (s) { return s.tier === 1; });
     if (k === 'dc') return !!(e.declassified && e.declassified.length);
@@ -185,6 +186,7 @@
     s.usrole = US_ROLE[p.get('us')] ? p.get('us') : '';
     s.region = REGIONS[p.get('region')] ? p.get('region') : '';
     s.has = (p.get('has') || '').split(',').filter(function (k) { return ['t1', 'dc', 'ps', 'sub'].indexOf(k) !== -1; });
+    s.out = (p.get('out') || '').split(',').filter(function (k) { return outWays().some(function (w) { return w[0] === k; }); });
     s.section = SECTIONS[p.get('section')] ? p.get('section') : '';
     s.covert = s.section === 'covert';
     return s;
@@ -208,6 +210,7 @@
     if (state.usrole) p.set('us', state.usrole);
     if (state.region) p.set('region', state.region);
     if (state.has.length) p.set('has', state.has.join(','));
+    if (state.out.length) p.set('out', state.out.join(','));
     if (state.section) p.set('section', state.section);
     var h = p.toString();
     history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
@@ -264,6 +267,7 @@
     if (state.usstate && e._state !== state.usstate) return false;
     if (state.usrole && usRole(e) !== state.usrole) return false;
     if (state.region && regionOf(e) !== state.region) return false;
+    if (state.out.length && !(e.came_out || []).some(function (t) { return state.out.indexOf(t.how) !== -1; })) return false;
     for (var hi = 0; hi < state.has.length; hi++) if (!hasFeature(e, state.has[hi])) return false;
     if (state.q) {
       var hay = [e.title, e.location && e.location.name, e.location && e.location.country,
@@ -293,7 +297,7 @@
     if (state.usstate) n++;
     if (state.usrole) n++;
     if (state.region) n++;
-    n += state.has.length;
+    n += state.has.length + state.out.length;
     if (state.killed) n++;
     if (state.evidence.length) n++;
     return n;
@@ -328,6 +332,7 @@
     var ev = {};
     events.filter(inSection).forEach(function (e) { ev[e.evidence_strength] = 1; });
     fillChecks($('f-evidence'), EVIDENCE.filter(function (x) { return ev[x[0]] && (state.section === 'claims' || THEORY_LEVELS.indexOf(x[0]) === -1); }), false);
+    $('f-out').parentNode.hidden = state.section !== 'covert'; if (state.section !== 'covert') state.out = [];
     state.types = state.types.filter(function (t) { return usedT[t]; });
     if (state.section !== 'claims') state.evidence = state.evidence.filter(function (x) { return THEORY_LEVELS.indexOf(x) === -1; });
     var reset = function (id, label, values, key) {
@@ -370,10 +375,12 @@
     syncTimeline();
     Array.prototype.forEach.call($('f-type').querySelectorAll('input'), function (i) { i.checked = state.types.indexOf(i.value) !== -1; });
     Array.prototype.forEach.call($('f-evidence').querySelectorAll('input'), function (i) { i.checked = state.evidence.indexOf(i.value) !== -1; });
+    Array.prototype.forEach.call($('f-out').querySelectorAll('input'), function (i) { i.checked = state.out.indexOf(i.value) !== -1; });
   }
   function setupFilters() {
     buildChecks($('f-type'), [], 'types', true);
     buildChecks($('f-evidence'), [], 'evidence', false);
+    buildChecks($('f-out'), outWays(), 'out', false);
     refreshFilterOptions();
     var partyCount = {};
     events.forEach(function (e) { parties(e).forEach(function (p) { partyCount[p] = (partyCount[p] || 0) + 1; }); });
@@ -938,8 +945,9 @@
       }).join('');
     }
     var dc = (e.declassified || []).filter(function (d) { return d.what; });
+    if (e.came_out && window.OAResearch) h += '<h3>How it came to light</h3><div class="oa-outs">' + OAResearch.outTags(e) + '</div>' + (dc.length ? '' : e.came_out.map(function (t) { return '<blockquote class="oa-out-line">' + esc(t.quote) + '</blockquote>'; }).join(''));
     if (dc.length) {
-      h += '<h3>How it came to light</h3><ol class="key-dates">' + dc.map(function (d) {
+      h += (e.came_out ? '' : '<h3>How it came to light</h3>') + '<ol class="key-dates">' + dc.map(function (d) {
         return '<li><b>' + esc(d.date) + '</b> ' + esc(d.what) + sourceRef(e, d.source_id) + '</li>';
       }).join('') + '</ol>';
     }

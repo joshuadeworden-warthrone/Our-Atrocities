@@ -421,3 +421,9 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .people-facets .facet[data-fi="5"]{grid-column:1/-1}
 /* Section names are longer than one word: fewer links in the bar on small screens, the rest under More */
 @media(max-width:780px){.site-nav>a:nth-of-type(n+3){display:none}}@media(max-width:350px){.site-nav>a[aria-current]{display:none!important}}
+
+/* How a secret came out */
+.oa-outs{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}.oa-out{padding:2px 9px;border:1px solid var(--o);border-radius:5px;color:var(--o)!important;font-size:12.5px;line-height:1.55;font-weight:600;text-decoration:none!important}.oa-out:hover{background:color-mix(in srgb,var(--o) 16%,transparent)}
+.is-declassified{--o:#9ec9e2}.is-leaked{--o:#f0b27a}.is-press{--o:#e8d79a}.is-inquiry{--o:#a9d5b5}.is-court{--o:#f0a797}
+.oa-out-line{margin:10px 0 0;padding:0 0 0 13px;border-left:2px solid #b89a68}
+.library-out{display:flex;flex-wrap:wrap;align-items:center;gap:7px;flex:1 1 100%}.library-out>span{font-size:13px;color:var(--muted);margin-right:4px}.library-out button{min-height:38px;padding:7px 12px;border:1px solid color-mix(in srgb,var(--o) 45%,#141b27);border-radius:7px;background:none;color:var(--o);font:600 13px var(--sans)}.library-out button small{opacity:.75;font-weight:500;margin-left:3px}.library-out button[aria-pressed=true]{background:var(--o);color:#11161e}

@@ -20,7 +20,21 @@ TYPE_LABELS = {
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
     "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
-ASSET_V = "20261222m"
+# How a secret came out (Secrets Exposed). Labels match cameOut in assets/js/research-tools.js.
+CAME_OUT = {"declassified": "Declassified", "leaked": "Leaked", "press": "Exposed by reporters", "inquiry": "Official inquiry", "court": "Proven in court"}
+def check_came_out(events):
+    """Every tag must quote a sentence that is in the record itself."""
+    def texts(x):
+        if isinstance(x, str): yield x
+        elif isinstance(x, list):
+            for y in x: yield from texts(y)
+        elif isinstance(x, dict):
+            for k, y in x.items():
+                if k not in ("came_out", "sources", "changelog", "review_notes"): yield from texts(y)
+    bad = [f"{e['id']}: {t.get('how')} tag has no matching sentence in the record" for e in events for t in e.get("came_out", []) if t.get("how") not in CAME_OUT or not any(t["quote"] in s for s in texts(e))]
+    if bad: raise SystemExit("\n".join(bad))
+
+ASSET_V = "20261222n"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -152,8 +166,11 @@ def event_page(ev):
                      + (f"<p>{cited(ev, x['what_they_did'])}</p>" if x.get("what_they_did") else "")
                      + (f"<p><b>What happened to them:</b> {cited(ev, x['what_happened_after'])}</p>" if x.get("what_happened_after") else ""))
     dc = [d for d in ev.get("declassified", []) if d.get("what")]
+    out = ev.get("came_out", [])
+    if out:
+        b.append("<h2>How it came to light</h2>" + "".join(f"<p><b>{e_(CAME_OUT[t['how']])}.</b> {e_(t['quote'])}</p>" for t in out))
     if dc:
-        b.append("<h2>How it came to light</h2><ol>" + "".join(f"<li><b>{e_(d.get('date'))}</b> {e_(d['what'])}{ref(ev, d.get('source_id'))}</li>" for d in dc) + "</ol>")
+        b.append(("" if out else "<h2>How it came to light</h2>") + "<ol>" + "".join(f"<li><b>{e_(d.get('date'))}</b> {e_(d['what'])}{ref(ev, d.get('source_id'))}</li>" for d in dc) + "</ol>")
     tl = [t for t in ev.get("timeline", []) if t.get("event")]
     if tl:
         b.append((f"<h2>{'Chronological development' if rec else 'Key dates'}</h2><ol>") + "".join(f"<li><b>{e_(t.get('date'))}</b> {cited(ev, t['event'])}{ref(ev, t.get('source_id'))}</li>" for t in tl) + "</ol>")
@@ -605,6 +622,7 @@ def leader_body(l, by_id, prev=None, nxt=None):
 
 def main():
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
+    check_came_out(events if isinstance(events, list) else events["events"])
     expansion_path = ROOT / "data" / "expansion.json"
     if expansion_path.exists():
         ids = {e["id"] for e in events}
