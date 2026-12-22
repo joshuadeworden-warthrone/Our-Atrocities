@@ -2135,15 +2135,16 @@
      }
     },
     {
-     "text": "Impeached in 1868; the Senate fell one vote short of convicting him.",
+     "text": "Impeached in 1868, mainly over removing Secretary of War Edwin Stanton without the Senate's consent, which the Tenure of Office Act forbade; the Senate fell one vote short of convicting him.",
      "sources": [
-      "s3"
+      "s3",
+      "s5"
      ],
      "check": {
       "status": "confirmed",
-      "quote": "By a margin of one vote, the Senate voted not to convict President Johnson",
-      "date": "2026-12-21",
-      "source": "s3"
+      "quote": "removing Secretary of War Edwin Stanton without the Senate's consent",
+      "date": "2026-12-22",
+      "source": "s5"
      }
     }
    ],
@@ -2168,6 +2169,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s5",
+     "tier": 1,
+     "title": "Impeaching the President (Constitution Annotated)",
+     "publisher": "Congressional Research Service, hosted by Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/constitution-conan/article-1/section-3/clause-6/impeaching-the-president",
+     "archived_url": "",
+     "checked": "2026-12-22",
+     "link_status": "opened and read 2026-12-22"
     }
    ],
    "status": "published",
@@ -2189,6 +2200,10 @@
     {
      "date": "2026-12-22",
      "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Impeachment line now says what the charges were."
     }
    ],
    "verified_on": "2026-12-21",
@@ -5374,15 +5389,16 @@
      }
     },
     {
-     "text": "Was impeached by the House in 1998; the Senate did not convict him.",
+     "text": "Was impeached by the House in 1998 for perjury to a grand jury and obstruction of justice; the Senate did not convict him.",
      "sources": [
-      "s3"
+      "s3",
+      "s5"
      ],
      "check": {
       "status": "confirmed",
-      "quote": "failed to convict Clinton on the impeachment charges",
-      "date": "2026-12-21",
-      "source": "s3"
+      "quote": "perjury to a grand jury and obstruction of justice",
+      "date": "2026-12-22",
+      "source": "s5"
      }
     }
    ],
@@ -5407,6 +5423,16 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s5",
+     "tier": 1,
+     "title": "Impeaching the President (Constitution Annotated)",
+     "publisher": "Congressional Research Service, hosted by Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/constitution-conan/article-1/section-3/clause-6/impeaching-the-president",
+     "archived_url": "",
+     "checked": "2026-12-22",
+     "link_status": "opened and read 2026-12-22"
     }
    ],
    "status": "published",
@@ -5424,6 +5450,10 @@
     {
      "date": "2026-12-22",
      "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Impeachment line now says what the charges were."
     }
    ],
    "verified_on": "2026-12-21",
@@ -5791,23 +5821,64 @@
       "date": "2026-12-21",
       "record": "national-guard-deployments-2025"
      }
+    },
+    {
+     "text": "Tried to overturn his 2020 election loss: a House select committee found that he pressured state officials, the Justice Department and Vice President Pence, and refused for hours to tell the supporters attacking the Capitol on January 6, 2021 to leave. More than 140 police officers were assaulted that day.",
+     "sources": [
+      "s9",
+      "s10"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "refused repeated requests",
+      "date": "2026-12-22",
+      "source": "s9"
+     }
     }
    ],
    "faults": [
     {
-     "text": "Impeached in December 2019 and again in January 2021; acquitted both times.",
+     "text": "Impeached in December 2019 for abuse of power and obstruction of the House, over pressing Ukraine to investigate a political opponent, and in January 2021 for incitement to insurrection; acquitted both times. The second Senate vote was 57 to 43 to convict, short of the two-thirds needed.",
      "sources": [
-      "s5"
+      "s5",
+      "s7",
+      "s8"
      ],
      "check": {
       "status": "confirmed",
-      "quote": "impeached him in December 2019",
-      "date": "2026-12-21",
-      "source": "s5"
+      "quote": "incitement to insurrection",
+      "date": "2026-12-22",
+      "source": "s7"
+     }
+    },
+    {
+     "text": "On January 20, 2025 pardoned about 1,500 January 6 defendants, including people convicted of assaulting police officers, and commuted 14 sentences.",
+     "sources": [
+      "s12",
+      "s13"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "grant a full, complete and unconditional pardon",
+      "date": "2026-12-22",
+      "source": "s12"
      }
     }
    ],
-   "disputed": [],
+   "disputed": [
+    {
+     "text": "Trump pleaded not guilty to federal charges over the 2020 election. The case was dismissed in November 2024, after he won reelection, because Justice Department policy bars prosecuting a sitting president; no trial decided the charges.",
+     "sources": [
+      "s11"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "policy bars prosecuting a sitting president",
+      "date": "2026-12-22",
+      "source": "s11"
+     }
+    }
+   ],
    "sources": [
     {
      "id": "s3",
@@ -5848,6 +5919,76 @@
      "archived_url": "",
      "checked": "2026-12-21",
      "link_status": "opened and read 2026-12-21"
+    },
+    {
+     "id": "s7",
+     "tier": 1,
+     "title": "Impeaching the President (Constitution Annotated)",
+     "publisher": "Congressional Research Service, hosted by Cornell Legal Information Institute",
+     "url": "https://www.law.cornell.edu/constitution-conan/article-1/section-3/clause-6/impeaching-the-president",
+     "archived_url": "",
+     "checked": "2026-12-22",
+     "link_status": "opened and read 2026-12-22"
+    },
+    {
+     "id": "s8",
+     "tier": 1,
+     "title": "Roll Call Vote No. 59, 117th Congress: Article of Impeachment Against Former President Donald John Trump",
+     "publisher": "U.S. Senate",
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1171/vote_117_1_00059.htm",
+     "archived_url": "",
+     "checked": "2026-12-22",
+     "link_status": "opened and read 2026-12-22"
+    },
+    {
+     "id": "s9",
+     "tier": 1,
+     "title": "Final Report of the Select Committee to Investigate the January 6th Attack on the United States Capitol: Executive Summary",
+     "publisher": "U.S. House of Representatives, via GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/GPO-J6-REPORT/html-submitted/es.html",
+     "archived_url": "",
+     "checked": "2026-12-22",
+     "link_status": "opened and read 2026-12-22"
+    },
+    {
+     "id": "s10",
+     "tier": 1,
+     "title": "48 Months Since the Jan. 6 Attack on U.S. Capitol",
+     "publisher": "U.S. Attorney's Office, District of Columbia",
+     "url": "https://www.justice.gov/usao-dc/48-months-jan-6-attack-us-capitol",
+     "archived_url": "",
+     "checked": "2026-12-22",
+     "link_status": "opened and read 2026-12-22"
+    },
+    {
+     "id": "s11",
+     "tier": 3,
+     "title": "Judge dismisses charges against Trump in D.C. election case after Jack Smith request",
+     "publisher": "CBS News",
+     "url": "https://www.cbsnews.com/news/jack-smith-dismiss-charges-trump-d-c-election-case",
+     "archived_url": "",
+     "checked": "2026-12-22",
+     "link_status": "opened and read 2026-12-22"
+    },
+    {
+     "id": "s12",
+     "tier": 1,
+     "title": "Granting Pardons and Commutation of Sentences for Certain Offenses Relating to the Events at or Near the United States Capitol on January 6, 2021",
+     "publisher": "The White House, via GovInfo",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-202500112/html/DCPD-202500112.htm",
+     "archived_url": "",
+     "checked": "2026-12-22",
+     "link_status": "opened and read 2026-12-22"
+    },
+    {
+     "id": "s13",
+     "tier": 3,
+     "title": "Trump pardons about 1,500 Jan. 6 defendants",
+     "publisher": "CBS News",
+     "url": "https://www.cbsnews.com/news/trump-jan-6-pardons",
+     "archived_url": "",
+     "checked": "2026-12-22",
+     "link_status": "opened and read 2026-12-22"
     }
    ],
    "status": "published",
@@ -5869,6 +6010,14 @@
     {
      "date": "2026-12-22",
      "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Impeachment line now says what the charges were."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Added sourced lines on January 6, the pardons that followed, and the federal case that ended without a trial."
     }
    ],
    "verified_on": "2026-12-21",
