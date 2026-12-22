@@ -188,7 +188,9 @@ try{
   await page.click('[data-grow="back"]');assert(await visible()<grownTo,'Back takes away the last ring');await page.click('[data-grow="all"]');assert.equal(await visible(),epPoints.length);
   await page.goto(base+'web.html#web=jeffrey-epstein&thread='+ep.ties.findIndex(t=>t.a==='black'));await page.reload();await page.waitForFunction(()=>/Page 10 of the document/.test(document.querySelector('#tw-body').textContent));
   await page.click('.tw-tabs a:has-text("What a mention means")');await page.waitForSelector('.cs-ladder');const ladder=await page.textContent('.cs-ladder');assert(named.filter(p=>p.standing.is!=='survivor').every(p=>ladder.includes(p.name)));assert(speakers.every(n=>!ladder.includes(n)),'survivors are not ranked with the others');
-  await page.click('.tw-tabs a:has-text("How the system failed")');await page.waitForSelector('.cs-chain');const fails=ep.paths.find(p=>p.kind==='failed').steps.length;assert.equal(await page.locator('.cs-fail').count(),fails);
+  // A move between tabs draws the page once. A second drawing would pull it out from under the reader.
+  await page.evaluate(()=>{window.drawn=0;new MutationObserver(m=>{for(const x of m)for(const n of x.addedNodes)if(n.className==='cs-chain')window.drawn++;}).observe(document.querySelector('#tw-page'),{childList:true});});
+  await page.click('.tw-tabs a:has-text("How the system failed")');await page.waitForSelector('.cs-chain');await page.waitForTimeout(400);assert.equal(await page.evaluate(()=>window.drawn),1,'one move draws the page once');const fails=ep.paths.find(p=>p.kind==='failed').steps.length;assert.equal(await page.locator('.cs-fail').count(),fails);
   const dots=await page.locator('.cs-strip button').evaluateAll(b=>b.map(x=>x.getBoundingClientRect().left));assert(dots.every((x,i)=>!i||x-dots[i-1]>=34),'numbers on the time line do not cover each other');await page.locator('.cs-strip button').last().click();await page.waitForFunction(i=>document.activeElement.id==='case-'+i,fails-1);
   await page.click('.tw-tabs a:has-text("Survivors first")');await page.waitForSelector('.cs-safe');assert.match(await page.textContent('.cs-help'),/800-656-4673/);assert.equal(await page.locator('.cs-voices img').count(),0);
   await page.goto(base+'web.html#web=civil-war');await page.waitForSelector('.is-seed');await page.locator('.tw-brief button').first().click();await page.waitForSelector('#tw-body blockquote');await page.click('[data-grow="start"]');await page.waitForSelector('.is-seed');assert.equal(await visible(),4,'back to the key points');assert.deepEqual(page.errors,[]);await page.close();
@@ -199,6 +201,15 @@ try{
   const wayCount=+(await page.textContent('[data-out="leaked"] small'));await page.click('[data-out="leaked"]');await page.waitForFunction(n=>document.querySelector('#library-count').textContent.startsWith(n+' '),wayCount);assert.match(page.url(),/out=leaked/);
   assert.equal(await page.locator('.record-card .oa-out.is-leaked').count(),wayCount);await page.reload();await page.waitForSelector('[data-out="leaked"][aria-pressed="true"]');
   await page.click('[data-library-category="history"]');await page.waitForFunction(()=>document.querySelector('#library-out').hidden&&!location.search.includes('out='));await page.close();
+  // The other main categories have tags too, and four records fit in a row on a computer.
+  page=await browser.newPage({viewport:{width:1440,height:1000}});page.errors=[];page.on('pageerror',e=>page.errors.push(e.message));
+  for(const [cat,key,tag] of [['history','justice','convicted'],['claims','topic','space-aliens'],['claims','label','contested'],['good','kind','rights-law']]){
+   await page.goto(base+'library.html?category='+cat);const chip=`[data-${key}="${tag}"]`;await page.waitForSelector(chip);assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('.result-list')).gridTemplateColumns.split(' ').length),4);
+   const n=+(await page.textContent(chip+' small'));assert(n>0);await page.click(chip);await page.waitForFunction(k=>document.querySelector('#library-count').textContent.startsWith(k+' '),n);
+   assert(page.url().includes(`${key}=${tag}`));await page.reload();await page.waitForSelector(chip+'[aria-pressed="true"]');
+  }
+  await page.goto(base+'library.html?category=history&justice=pardoned');await page.waitForSelector('.record-card .oa-out.is-pardoned');assert.match(await page.locator('.record-card .oa-out.is-pardoned').first().getAttribute('title'),/From the record: “/);
+  assert.equal(await page.locator('.library-out:visible').count(),1,'only the open category shows its tags');assert.deepEqual(page.errors,[]);await page.close();
   // The small web on an event page.
   page=await browser.newPage();await page.goto(base+'events/my-lai-massacre.html?view=text');await page.click('#ack');await page.waitForSelector('.oa-mini-node',{state:'attached'});
   assert.equal(await page.locator('.oa-mini-node').count(),near.near['my-lai-massacre'].p.length);assert.match(await page.locator('.oa-mini-guides a').first().getAttribute('href'),/web\.html#web=vietnam-war/);await page.close();
