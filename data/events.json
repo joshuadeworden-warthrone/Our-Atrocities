@@ -12303,7 +12303,7 @@
   {
     "id": "mlk-assassination-conspiracy",
     "title": "Martin Luther King Jr. assassination: conspiracy questions",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Lorraine Motel, Memphis, Tennessee",
       "country": "United States",
@@ -12336,9 +12336,9 @@
     "evidence_strength": "unproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "Martin Luther King Jr. was shot and killed on the balcony of the Lorraine Motel in Memphis on April 4, 1968. James Earl Ray, an escaped prisoner, was arrested in London and pleaded guilty in 1969, then took back his plea within days and maintained his innocence until his death in 1998. The King family came to believe Ray did not act alone.",
+      "what_happened": "Martin Luther King Jr. was shot and killed on the balcony of the Lorraine Motel in Memphis on April 4, 1968. James Earl Ray, an escaped prisoner, was arrested in London and pleaded guilty in 1969, then took back his plea within days and maintained his innocence. The King family came to believe Ray did not act alone [s1][s3].",
       "who_was_affected": "Martin Luther King Jr., his family and the civil rights movement.",
-      "what_the_records_show": "The House Select Committee on Assassinations (1979) found Ray fired the fatal shot and that there was a 'likelihood' of a conspiracy involving a St. Louis bounty offer, but no evidence of involvement by any government agency. In 1999 a civil jury in Memphis, in a lawsuit brought by the King family (King v. Jowers), found that local café owner Loyd Jowers and 'others, including governmental agencies' took part in a conspiracy, awarding $100. The case was largely uncontested by the defense. The Justice Department's 2000 investigation found Jowers' claims inconsistent and not credible and found no reliable evidence of a conspiracy. The FBI's earlier surveillance and harassment of King is separately documented (see COINTELPRO).",
+      "what_the_records_show": "The House Select Committee on Assassinations (1979) found that Ray fired the shot that killed King, that there was 'a likelihood' he acted 'as a result of a conspiracy,' and that 'No Federal, State or local government agency was involved' [s2]. In 1999 a civil jury in Memphis, in a wrongful-death suit brought by the King family, found that café owner Loyd Jowers and 'others - including governmental agencies' took part in a conspiracy, awarding a symbolic $100 [s3]. The Justice Department's 2000 investigation found Jowers' claims inconsistent and not credible and found no reliable evidence of a conspiracy [s1]. The FBI's earlier surveillance and harassment of King is separately documented (see COINTELPRO).",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -12374,14 +12374,24 @@
         "publisher": "U.S. National Archives",
         "url": "https://www.archives.gov/research/jfk/select-committee-report/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-22",
+        "link_status": "opened 2026-12-22: findings headings II.A-II.E read on the report index page"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Leland, M., \"King Assassination Verdict\" (Dec 9, 1999)",
+        "publisher": "Voice of America (FAS copy)",
+        "url": "https://irp.fas.org/news/1999/12/991209-mlk.htm",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "related": [
       "cointelpro"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -12390,38 +12400,148 @@
       {
         "date": "2026-12-17",
         "change": "DOJ report checked for the Jowers findings; HSCA and trial details still to confirm."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "Government agencies were involved in killing Martin Luther King Jr.",
-      "what_is_supported": [
+    "review_notes": [],
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "James Earl Ray shot Martin Luther King Jr.; Congress found a likely conspiracy but no government role, a 1999 civil jury disagreed, and the Justice Department found that jury's key evidence not credible.",
+      "background": "King was killed in Memphis on April 4, 1968; Ray pleaded guilty in 1969, then recanted within days [s1].",
+      "origins": "Ray's recantation, the FBI's documented campaign against King, and the King family's own doubts kept conspiracy questions alive [s1][s3].",
+      "documented_facts": [
         {
-          "text": "The FBI spied on and tried to discredit King for years.",
+          "text": "The House committee found Ray fired the fatal shot and found 'a likelihood' that he acted as a result of a conspiracy.",
           "sources_for": [
             "s2"
           ]
         },
         {
-          "text": "A civil jury in 1999 found a conspiracy including government agencies.",
+          "text": "The same committee found 'No Federal, State or local government agency was involved' and that the DOJ and FBI performed 'with varying degrees of competency and legality.'",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "A 1999 Memphis civil jury found Jowers and 'others - including governmental agencies' part of a conspiracy and awarded $100; Dexter King said the family sought 'truth from the jury, not money.'",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "The Justice Department's 2000 review found Jowers' allegations inconsistent and not credible.",
           "sources_for": [
             "s1"
           ]
         }
       ],
-      "what_is_not_supported": [
+      "proponent_evidence": [
         {
-          "text": "No criminal investigation has found reliable evidence that a government agency took part in the killing.",
+          "evidence": "The 1999 civil jury verdict.",
+          "reliability": "A real verdict, but in a civil case; the Justice Department later found the central witness not credible [s1][s3].",
           "sources_for": [
-            "s1"
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "evidence": "The FBI's campaign to spy on and discredit King.",
+          "reliability": "Documented, but evidence of harassment is not evidence of involvement in the killing [s2].",
+          "sources_for": [
+            "s2"
           ]
         }
-      ]
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Congress found no government agency involved, and the Justice Department found no reliable evidence for the Jowers conspiracy [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Ray fired the shot, possibly with help from private conspirators, as the House committee judged likely [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Who, if anyone, helped Ray has never been established in a criminal court [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "assessment": "Ray as the shooter is established [s2]. A private conspiracy is contested: Congress found it likely [s2]. Government involvement in the killing is unproven: a civil jury found it, but Congress and the Justice Department found no reliable evidence [s1][s2][s3].",
+      "last_reviewed": "2026-12-18"
     },
-    "review_notes": [
-      "The 1999 verdict wording, the $100 award and the HSCA's conspiracy/St. Louis bounty findings were not in the readable DOJ text; confirm from the HSCA report (s2, not yet opened) and a Tier 2 account of the trial.",
-      "Ray's 1998 death needs a source."
+    "claims": [
+      {
+        "claim": "James Earl Ray fired the shot that killed King.",
+        "believers_say": "",
+        "evidence": "Found by the House committee [s2].",
+        "label": "established",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "Ray acted as part of a conspiracy.",
+        "believers_say": "He could not have done it alone.",
+        "evidence": "The House committee found 'a likelihood' of conspiracy on circumstantial evidence [s2].",
+        "label": "contested",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "Government agencies took part in the killing.",
+        "believers_say": "A 1999 jury said so.",
+        "evidence": "The civil jury did; Congress found no agency involved and the Justice Department found the key witness not credible [s1][s2][s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
     ],
-    "verified_on": "2026-12-17"
+    "timeline": [
+      {
+        "date": "1968-04-04",
+        "event": "King is assassinated in Memphis.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1969",
+        "event": "Ray pleads guilty, then recants.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1979",
+        "event": "House committee findings on the King assassination.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1999-12-08",
+        "event": "Memphis civil jury verdict in the King family's suit.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2000",
+        "event": "Justice Department review rejects the Jowers allegations.",
+        "source_id": "s1"
+      }
+    ]
   },
   {
     "id": "havana-syndrome",
@@ -14053,7 +14173,7 @@
     "evidence_strength": "disproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 1998 Andrew Wakefield and colleagues published a paper in The Lancet on 12 children that suggested a link between the MMR (measles, mumps, rubella) vaccine and autism. Vaccination rates fell in Britain and elsewhere, and measles returned. A 2004 investigation by journalist Brian Deer found Wakefield had undisclosed financial conflicts and had manipulated data. The claim grew into a broader belief that health agencies hide vaccine harms.",
+      "what_happened": "In 1998 Andrew Wakefield and colleagues published a paper in The Lancet on 12 children that suggested a link between the MMR (measles, mumps, rubella) vaccine and autism [s1]. Journalist Brian Deer's investigation, published in the BMJ in 2011, found the study was an 'elaborate fraud' and that none of the 12 cases was 'free of misrepresentation or undisclosed alteration' [s4]. The claim grew into a broader belief that health agencies hide vaccine harms.",
       "who_was_affected": "Children who caught measles and other preventable diseases as vaccination rates fell, and families of autistic people who were given false explanations.",
       "what_the_records_show": "The Lancet retracted the paper in February 2010, after Britain's General Medical Council ruled that Wakefield had acted unethically. Large studies have found no link, including a 2019 Danish study of 657,461 children. In November 2025, under Health Secretary Robert F. Kennedy Jr., the CDC changed its website to say the statement that vaccines do not cause autism is 'not an evidence-based claim'; the American Academy of Pediatrics and autism research groups said the change contradicts the evidence.",
       "what_those_responsible_said": [
@@ -14110,10 +14230,32 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; November 2025 CDC page change and reactions confirmed 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Roos, R., \"Report says 1998 vaccine-autism study was fraud\" (Jan 6, 2011)",
+        "publisher": "CIDRAP, University of Minnesota",
+        "url": "https://www.cidrap.umn.edu/public-health/report-says-1998-vaccine-autism-study-was-fraud",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "CDC, \"Autism and Vaccines\" (page last updated July 22, 2026)",
+        "publisher": "U.S. Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/vaccine-safety/about/autism.html",
+        "archived_url": "",
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
-    "related": [],
-    "last_checked": "2026-12-17",
+    "related": [
+      "covid-vaccine-claims"
+    ],
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14122,32 +14264,152 @@
       {
         "date": "2026-12-17",
         "change": "Three sources checked; retraction source is a CMAJ news report, not the notice itself; GMC detail corrected (ruling on ethics, strike-off unsourced)."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "Vaccines cause autism and health agencies are hiding it.",
-      "what_is_supported": [
+    "review_notes": [
+      "Active story: recheck the CDC page on every review."
+    ],
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "The vaccines-autism claim began with a 1998 study later retracted and exposed as fraudulent; large studies find no link, though the CDC's website was changed in 2025 to call 'no link' unproven.",
+      "background": "MMR protects against measles, mumps and rubella; the 1998 Lancet paper studied 12 children [s1].",
+      "origins": "Deer reported the study 'was commissioned and funded for planned litigation,' with a solicitor paying Wakefield 'hundreds of thousands of pounds' [s4].",
+      "documented_facts": [
         {
-          "text": "The original 1998 paper was manipulated and has been retracted.",
+          "text": "The Lancet retracted the paper on February 2, 2010, after Britain's General Medical Council ruled Wakefield had acted unethically; he later lost his British medical license.",
           "sources_for": [
-            "s1"
+            "s1",
+            "s4"
+          ]
+        },
+        {
+          "text": "A 2019 Danish study of 657,461 children found no increased autism risk after MMR vaccination.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "In November 2025 the CDC changed its page to say 'Vaccines do not cause autism' is 'not an evidence-based claim'; medical groups said no new evidence supported the change.",
+          "sources_for": [
+            "s3",
+            "s5"
           ]
         }
       ],
-      "what_is_not_supported": [
+      "proponent_evidence": [
         {
-          "text": "That MMR or other vaccines cause autism. Large studies of hundreds of thousands of children found no link.",
+          "evidence": "The 1998 Lancet paper.",
+          "reliability": "Retracted, and shown to misrepresent or alter all 12 cases [s1][s4].",
+          "sources_for": [
+            "s1",
+            "s4"
+          ]
+        },
+        {
+          "evidence": "The CDC's 2025 page change.",
+          "reliability": "A change of official wording, not new evidence; the page says HHS is still assessing causes [s3][s5].",
+          "sources_for": [
+            "s3",
+            "s5"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Large studies, including 657,461 Danish children, found no link [s2].",
           "sources_for": [
             "s2"
           ]
         }
-      ]
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Autism is often recognized at the age children receive routine vaccines; that timing is not cause, and large cohort studies control for it [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "HHS says it is running a wider assessment of autism's causes and will update the CDC page with results [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        }
+      ],
+      "assessment": "Disproven for MMR: the founding study was fraudulent and large studies find no link [s1][s2][s4]. The CDC's 2025 wording change is documented but cites no new evidence [s3][s5].",
+      "last_reviewed": "2026-12-18"
     },
-    "review_notes": [
-      "Brian Deer's 2004 investigation and the GMC strike-off need sources.",
-      "Active story: recheck CDC page status."
+    "claims": [
+      {
+        "claim": "The MMR vaccine causes autism.",
+        "believers_say": "A Lancet study showed it.",
+        "evidence": "The study was retracted and exposed as fraud; 657,461 children studied showed no link [s1][s2][s4].",
+        "label": "disproven",
+        "sources_for": [
+          "s1",
+          "s2",
+          "s4"
+        ]
+      },
+      {
+        "claim": "The original study was manipulated.",
+        "believers_say": "",
+        "evidence": "Retracted in 2010; the BMJ called it an 'elaborate fraud' [s1][s4].",
+        "label": "established",
+        "sources_for": [
+          "s1",
+          "s4"
+        ]
+      },
+      {
+        "claim": "The CDC now says the 'no link' statement is not evidence-based.",
+        "believers_say": "",
+        "evidence": "True of its website since November 2025 [s3][s5].",
+        "label": "established",
+        "sources_for": [
+          "s3",
+          "s5"
+        ]
+      }
     ],
-    "verified_on": "2026-12-17"
+    "timeline": [
+      {
+        "date": "1998",
+        "event": "Wakefield's Lancet paper published.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2010-02-02",
+        "event": "The Lancet retracts the paper.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2011-01-05",
+        "event": "BMJ publishes Deer's fraud findings.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2019",
+        "event": "Danish study of 657,461 children finds no link.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2025-11",
+        "event": "CDC changes its autism-and-vaccines page.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2026-07-22",
+        "event": "CDC page last updated.",
+        "source_id": "s5"
+      }
+    ]
   },
   {
     "id": "operation-ajax-iran-1953",
@@ -14385,7 +14647,7 @@
   {
     "id": "deep-state-theory",
     "title": "The \"deep state\"",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -14418,7 +14680,7 @@
     "sections": {
       "what_happened": "'Deep state' comes from the Turkish 'derin devlet,' a term popularized by Turkey's 1996 Susurluk scandal, which exposed ties between security officials, politicians and organized crime. In the U.S. it spread in the late 2010s, used in Breitbart pieces in December 2016 and in President Trump's inner circle by early 2017, for the claim that unelected officials, especially in the FBI and CIA, secretly work together to run the government and overturn the choices of elected leaders. People across politics use it, with different targets.",
       "who_was_affected": "The claim targets federal employees as a group. Real abuses by agencies (below) did affect individuals and the public.",
-      "what_the_records_show": "The record does show agencies overstepping. The Church Committee in 1975 and 1976 documented decades of illegal spying and covert action hidden from Congress and presidents (see COINTELPRO and the domestic spying entries). In December 2019 the Justice Department Inspector General found 17 significant errors and omissions in the FBI's surveillance applications on a Trump campaign adviser, while finding the investigation itself was properly opened and finding no documentary evidence that political bias drove that decision. Officials leak, resist policies and sometimes act without authority. What no investigation has found is a single coordinated network that secretly controls the U.S. government.",
+      "what_the_records_show": "The record does show agencies overstepping. The Church Committee (1975-76) concluded that 'Intelligence agencies have undermined the constitutional rights of citizens,' documenting the FBI's COINTELPRO, NSA's SHAMROCK and MINARET programs and CIA misdeeds [s2]. In December 2019 the Justice Department Inspector General identified 'at least 17 significant errors or omissions' in the FBI's surveillance applications on a Trump campaign adviser, while finding the investigation was opened 'for an authorized investigative purpose and with sufficient factual predication' and finding no 'documentary or testimonial evidence that political bias or improper motivation' influenced the decision to open it [s1]. What no investigation has found is a single coordinated network that secretly controls the U.S. government.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -14440,22 +14702,22 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "Review of Four FISA Applications and Other Aspects of the FBI's Crossfire Hurricane Investigation (December 2019)",
-        "publisher": "U.S. Department of Justice, Office of the Inspector General",
-        "url": "https://live-doj.oversight.gov/sites/default/files/2020-08/2019-12-09.pdf",
+        "title": "Horowitz, M. E., Statement and report excerpts, \"Review of Four FISA Applications and Other Aspects of the FBI's Crossfire Hurricane Investigation\" (Senate hearing, Dec 18, 2019)",
+        "publisher": "U.S. Department of Justice, Office of the Inspector General (Senate HSGAC copy)",
+        "url": "https://www.hsgac.senate.gov/imo/media/doc/Testimony-Horowitz-2019-12-18.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened 2026-12-17: PDF and OIG landing page load, but text of findings not readable here; '17 significant errors' and predication findings still to confirm"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
         "tier": 1,
-        "title": "Final Report, Book III (Church Committee), 1976",
-        "publisher": "U.S. Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities",
-        "url": "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94755-iii.pdf",
+        "title": "\"Church Committee\" (Senate Historical Office)",
+        "publisher": "United States Senate",
+        "url": "https://www.senate.gov/about/powers-procedures/investigations/church-committee.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s3",
@@ -14474,7 +14736,7 @@
       "nsa-mass-surveillance-2013",
       "park-rangers-deep-state"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14483,44 +14745,139 @@
       {
         "date": "2026-12-17",
         "change": "Checked s3 (War on the Rocks, Gingeras): origin rewritten to Susurluk 1996 and the 2016-17 US spread as the source states. s1 findings could not be read here; left in review."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "A secret 'deep state' of unelected officials controls the U.S. government.",
-      "what_is_supported": [
+    "questions_to_consider": [
+      "What is the difference between showing that an agency broke the rules and showing that a secret group runs the country?",
+      "Who should oversee intelligence agencies, and how would you know if oversight is working?"
+    ],
+    "review_notes": [],
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "'Deep state' claims a hidden network of officials secretly runs the U.S.; agency abuses are well documented, but no inquiry has found one coordinated controlling network.",
+      "background": "'Deep state' comes from the Turkish 'derin devlet,' popularized by Turkey's 1996 Susurluk scandal [s3].",
+      "origins": "In the U.S. the term spread in the late 2010s, in Breitbart pieces in December 2016 and in President Trump's inner circle by early 2017 [s3].",
+      "documented_facts": [
         {
-          "text": "U.S. intelligence and law enforcement agencies have repeatedly broken laws and hidden actions from elected officials.",
+          "text": "The Church Committee found that intelligence agencies had undermined citizens' constitutional rights; reforms followed, including the Senate Intelligence Committee (1976) and FISA (1978).",
           "sources_for": [
             "s2"
           ]
         },
         {
-          "text": "The FBI made serious errors in surveillance applications against a 2016 campaign adviser.",
+          "text": "The Inspector General found at least 17 significant errors or omissions in the Carter Page FISA applications.",
           "sources_for": [
             "s1"
           ]
         }
       ],
-      "what_is_not_supported": [
+      "proponent_evidence": [
         {
-          "text": "That these cases are run by one coordinated group that secretly controls the government.",
+          "evidence": "Documented agency abuses, from COINTELPRO to FISA errors.",
+          "reliability": "Real and serious, but each case was exposed by official inquiries; they do not show one coordinated group controlling the government [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The Inspector General found the 2016 investigation properly predicated and found no evidence that political bias drove its opening [s1].",
           "sources_for": [
             "s1"
           ]
-        },
-        "That 'deep state' explains political outcomes in general; the claim is usually too vague to test."
-      ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Some scholars use 'deep state' for the lasting power of security agencies that elected officials struggle to oversee; others say the term turns specific misconduct into an untestable claim [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How much independent power large security agencies should have, and how to oversee them, is a continuing policy debate."
+      ],
+      "assessment": "Agency overreach is well documented [s1][s2]. A single secret network controlling the U.S. government is unproven [s1][s3].",
+      "last_reviewed": "2026-12-18"
     },
-    "questions_to_consider": [
-      "What is the difference between showing that an agency broke the rules and showing that a secret group runs the country?",
-      "Who should oversee intelligence agencies, and how would you know if oversight is working?"
+    "claims": [
+      {
+        "claim": "U.S. agencies have broken laws and hidden actions from elected officials.",
+        "believers_say": "",
+        "evidence": "Documented by the Church Committee [s2].",
+        "label": "well-documented",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "The FBI made serious errors in surveillance of a 2016 campaign adviser.",
+        "believers_say": "",
+        "evidence": "At least 17 significant errors or omissions [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The 2016 FBI investigation was opened out of political bias.",
+        "believers_say": "Officials disliked the candidate.",
+        "evidence": "The Inspector General found no documentary or testimonial evidence of this [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "A secret 'deep state' controls the U.S. government.",
+        "believers_say": "Abuses prove a hidden network.",
+        "evidence": "No investigation has found one coordinated controlling group [s1][s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s1",
+          "s3"
+        ]
+      }
     ],
-    "review_notes": [
-      "Confirm in s1 (OIG report, Executive Summary/Ch. 12) the '17 significant errors and omissions' wording, the finding that the investigation was opened with an authorized purpose and sufficient predication, and 'no documentary or testimonial evidence' of political bias. The PDF text could not be read from this environment.",
-      "Church Committee Book III (s2): intelligence.senate.gov PDF did not load; swap to the AARC copy and confirm.",
-      "Optional: add the 2023 Durham report as Tier 1."
-    ],
-    "verified_on": "2026-12-17"
+    "timeline": [
+      {
+        "date": "1975-01",
+        "event": "Senate creates the Church Committee.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1976-04-29",
+        "event": "Church Committee final report.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1978",
+        "event": "FISA signed.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1996",
+        "event": "Turkey's Susurluk scandal popularizes 'derin devlet.'",
+        "source_id": "s3"
+      },
+      {
+        "date": "2016-12",
+        "event": "'Deep state' spreads in U.S. politics.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2019-12-09",
+        "event": "Inspector General FISA report.",
+        "source_id": "s1"
+      }
+    ]
   },
   {
     "id": "israel-us-policy-influence",
@@ -14641,7 +14998,7 @@
     "related": [
       "rothschild-conspiracy-myth"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14650,45 +15007,12 @@
       {
         "date": "2026-12-17",
         "change": "Verified: opened all 6 sources. CRS aid figures and OpenSecrets/NPR UDP figures confirmed; cut the unsourced 'not registered as a foreign agent' line and the Iran-deal/settlements example; Pollard corrected to a 1987 guilty plea; Brookings critic named and position matched to the article."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "Israel controls the U.S. government.",
-      "what_is_supported": [
-        {
-          "text": "The U.S. gives Israel more military aid than any other country.",
-          "sources_for": [
-            "s1"
-          ]
-        },
-        {
-          "text": "Pro-Israel groups lobby openly and spend heavily in U.S. elections.",
-          "sources_for": [
-            "s2"
-          ]
-        },
-        {
-          "text": "Israel has spied on the United States.",
-          "sources_for": [
-            "s3"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "That Israel controls U.S. decisions. Influence through aid, lobbying and election spending is not control, and the lobby has lost major fights, such as over U.S. arms sales to Saudi Arabia.",
-          "sources_for": [
-            "s5"
-          ]
-        },
-        {
-          "text": "That Jews secretly control governments, media or banks. This is an antisemitic myth spread by the forged 'Protocols of the Elders of Zion' (1903).",
-          "sources_for": [
-            "s6"
-          ]
-        }
-      ]
-    },
     "questions_to_consider": [
       "How would you tell the difference between a lobby being influential and a country being controlled?",
       "Many interest groups lobby Congress. What would fair rules for lobbying and campaign spending look like for all of them?"
@@ -14697,7 +15021,158 @@
     "additions": [
       "Add an FEC page for United Democracy Project totals, a Pollard court record, and a source on U.S.-Israel disagreements (settlements, 2015 Iran deal) if that point is restored."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "U.S. aid to Israel and open pro-Israel lobbying are documented; the claim that Israel or Jews secretly control the U.S. is an antisemitic myth.",
+      "background": "Since 1948 the United States has been Israel's closest ally and largest source of military aid [s1].",
+      "origins": "Debate over the lobby's weight sharpened with Mearsheimer and Walt's 2006 essay; the older 'Jewish control' myth traces to the forged 'Protocols of the Elders of Zion' (1903) [s4][s6].",
+      "documented_facts": [
+        {
+          "text": "U.S. aid to Israel totals about $174 billion in current dollars since 1946, the most to any country since World War II; a 2016 agreement commits $38 billion for 2019 to 2028.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "AIPAC's super PAC, the United Democracy Project, spent about $26 million in 2022, $38 million in 2024 and about $62 million in 2026.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Navy analyst Jonathan Pollard pleaded guilty in 1987 to spying for Israel.",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Record aid and heavy election spending.",
+          "reliability": "Documented influence, but influence is not control; the lobby has lost major fights such as arms sales to Saudi Arabia [s5].",
+          "sources_for": [
+            "s1",
+            "s2",
+            "s5"
+          ]
+        },
+        {
+          "evidence": "Israeli espionage (Pollard).",
+          "reliability": "Real, but allies spying on each other does not show control of policy [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Scholars such as Itamar Rabinovich argue strategic interests drive major U.S. decisions and the lobby's power is modest [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Shared strategic interests, domestic politics and open lobbying, debated by political scientists [s4][s5].",
+          "sources_for": [
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "How much the lobby shapes U.S. policy is genuinely debated among scholars [s4][s5].",
+          "sources_for": [
+            "s4",
+            "s5"
+          ]
+        }
+      ],
+      "assessment": "Aid, lobbying and spending are established [s1][s2]. How much they shape policy is contested [s4][s5]. Control of the U.S. government is unproven, and the 'Jewish control' version is a disproven antisemitic myth [s5][s6].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The U.S. gives Israel more military aid than any other country.",
+        "believers_say": "",
+        "evidence": "Per the Congressional Research Service [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Pro-Israel groups lobby openly and spend heavily in elections.",
+        "believers_say": "",
+        "evidence": "Documented in OpenSecrets data reported by NPR [s2].",
+        "label": "established",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "The pro-Israel lobby pushes U.S. policy against U.S. interests.",
+        "believers_say": "Mearsheimer and Walt argue this.",
+        "evidence": "Debated: critics say strategic interests drive policy [s4][s5].",
+        "label": "contested",
+        "sources_for": [
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "claim": "Israel controls the U.S. government.",
+        "believers_say": "Aid and lobbying prove it.",
+        "evidence": "Influence is not control; the lobby has lost major fights [s5].",
+        "label": "unproven",
+        "sources_for": [
+          "s5"
+        ]
+      },
+      {
+        "claim": "Jews secretly control governments, media or banks.",
+        "believers_say": "",
+        "evidence": "An antisemitic myth spread by the forged Protocols [s6].",
+        "label": "disproven",
+        "sources_for": [
+          "s6"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1903",
+        "event": "The forged 'Protocols' appear.",
+        "source_id": "s6"
+      },
+      {
+        "date": "1946",
+        "event": "Start of the CRS tally of U.S. aid to Israel (about $174 billion since).",
+        "source_id": "s1"
+      },
+      {
+        "date": "1987",
+        "event": "Pollard pleads guilty.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2006-03-23",
+        "event": "Mearsheimer and Walt's 'The Israel Lobby' essay.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2016",
+        "event": "$38 billion aid agreement for 2019-2028.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2022",
+        "event": "AIPAC's super PAC begins spending.",
+        "source_id": "s2"
+      }
+    ]
   },
   {
     "id": "rothschild-conspiracy-myth",
@@ -34882,58 +35357,6 @@
         }
       ]
     },
-    "theory": {
-      "claim": "The Federal Reserve is a private bank owned by private stockholders that creates money from debt, keeps the interest, and uses the IRS to collect it from taxpayers; JFK tried to bypass it and was killed for it.",
-      "what_is_supported": [
-        {
-          "text": "The 1910 Jekyll Island meeting was real, secret, and drafted the blueprint for the Fed.",
-          "sources_for": [
-            "s1"
-          ]
-        },
-        {
-          "text": "Andrew Jackson vetoed the recharter of the Second Bank of the United States in 1832, and the bank's federal charter ended in 1836.",
-          "sources_for": [
-            "s7"
-          ]
-        },
-        {
-          "text": "Banks create most money when they lend.",
-          "sources_for": [
-            "s6"
-          ]
-        },
-        {
-          "text": "U.S. capital gains tax applies to nominal gains, so part of what is taxed can be inflation rather than real gain.",
-          "sources_for": [
-            "s12"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "That private shareholders own the Fed and keep its profits. Net earnings go to the Treasury by law.",
-          "sources_for": [
-            "s3",
-            "s4"
-          ]
-        },
-        {
-          "text": "Jefferson's 'homeless on the continent their fathers conquered' quote. It is not in his writings; part of it first appears in print in 1933, the full version in 1948.",
-          "sources_for": [
-            "s8"
-          ]
-        },
-        {
-          "text": "That JFK's Executive Order 11110 bypassed the Fed. It dealt with silver certificates while silver money was being phased out, and Reagan revoked it in 1987.",
-          "sources_for": [
-            "s9",
-            "s10",
-            "s11"
-          ]
-        }
-      ]
-    },
     "claims": [
       {
         "claim": "The Fed is a private bank, 'as federal as Federal Express,' owned by private stockholders.",
@@ -34942,7 +35365,8 @@
         "verdict": "Partly true",
         "sources_for": [
           "s3"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The Fed lends money to the government and keeps the interest, collected from taxpayers.",
@@ -34952,7 +35376,8 @@
         "sources_for": [
           "s3",
           "s4"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The IRS was created in 1913 to collect the Fed's interest.",
@@ -34961,7 +35386,8 @@
         "verdict": "Partly true",
         "sources_for": [
           "s13"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "Jefferson warned private banks would leave Americans 'homeless on the continent their fathers conquered.'",
@@ -34970,7 +35396,8 @@
         "verdict": "Misquoted",
         "sources_for": [
           "s8"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "Rothschild faked news of Waterloo to seize Britain's debt.",
@@ -34979,7 +35406,8 @@
         "verdict": "False",
         "sources_for": [
           "s14"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "JFK's Executive Order 11110 let the Treasury bypass the Fed, and LBJ reversed it after his death.",
@@ -34990,7 +35418,8 @@
           "s9",
           "s10",
           "s11"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "JFK's 'monolithic and ruthless conspiracy' speech was about the Fed.",
@@ -34999,7 +35428,8 @@
         "verdict": "Misquoted",
         "sources_for": [
           "s15"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "Banks create money out of debt.",
@@ -35008,7 +35438,8 @@
         "verdict": "Confirmed",
         "sources_for": [
           "s6"
-        ]
+        ],
+        "label": "established"
       },
       {
         "claim": "Inflation makes you pay capital gains tax on gains that aren't real.",
@@ -35017,7 +35448,8 @@
         "verdict": "Partly true",
         "sources_for": [
           "s12"
-        ]
+        ],
+        "label": "established"
       }
     ],
     "timeline": [
@@ -35243,12 +35675,93 @@
       {
         "date": "2026-12-18",
         "change": "Verified: second read of all 15 sources. Fixed: 2022 remittance wording, GAO 'reviews' (FAQ s5), Jefferson quote dating (1933 part, 1948 full), Rothschild 1846 pamphlet nuance. EO 12608 revoking Section 1(j) confirmed against both order texts."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
     "additions": [
       "Jackson's 'I killed the bank' and 'den of vipers and thieves' lines are left out: no reliable source for the attribution."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "The Fed's secret 1910 origins are real, but claims that private shareholders own it and pocket its profits, and the JFK and Jefferson stories, are false.",
+      "background": "In November 1910 Senator Nelson Aldrich and five financiers and officials met in secret at Jekyll Island and drafted a plan for a central 'Reserve Association' [s1].",
+      "origins": "The Federal Reserve Act, signed December 23, 1913, followed the Aldrich plan's technical design [s1][s2]. Videos such as 'The American Dream' retell this history and add claims about ownership, the Rothschilds, Jefferson and JFK.",
+      "documented_facts": [
+        {
+          "text": "The Jekyll Island meeting was real and secret; participants denied it for about twenty years.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Reserve Banks send net earnings to the Treasury by law; remittances topped $920 billion from 2011 to 2021 and paused from September 2022.",
+          "sources_for": [
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "text": "The GAO reviews Fed activities and outside auditors audit its financial statements.",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Commercial banks create most money by making loans.",
+          "sources_for": [
+            "s6"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Member banks hold Fed stock.",
+          "reliability": "A condition of membership, not ownership of a profit-making firm [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "evidence": "Jefferson's 'homeless' quote and JFK's EO 11110.",
+          "reliability": "The quote is spurious; the order concerned silver certificates and was revoked by Reagan in 1987 [s8][s9][s11].",
+          "sources_for": [
+            "s8",
+            "s9",
+            "s11"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "By law, Fed profits go to the Treasury, not shareholders [s3][s4].",
+          "sources_for": [
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Debate over the Fed's accountability is a real policy question, not evidence of secret ownership [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Whether a central bank this powerful should face more direct public control remains a policy debate [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        }
+      ],
+      "assessment": "The secret origins and bank money creation are established [s1][s6]. Private ownership and profit-taking, the IRS story, the Jefferson quote and the JFK claims are disproven [s3][s4][s8][s9][s11][s13][s15].",
+      "last_reviewed": "2026-12-18"
+    }
   },
   {
     "id": "operation-snow-white",
