@@ -12,7 +12,6 @@
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)'), narrow = window.matchMedia('(max-width: 1024px)');
   var PROOF = { record: ['Official record', 'A ruling, an official finding or an original document'], reported: ['Reported', 'Reporting, history writing or testimony'], alleged: ['Alleged', 'An accusation that has not been decided'] };
   var SIDES = { finding: 'Official finding', ruling: 'Court ruling', denial: 'Denial', response: 'Their answer' };
-  var FEATURED = 'americas-wars', LEADS = ['jeffrey-epstein', 'follow-the-money'];
   var gallery = $('tw-gallery'), view = $('tw-view'), stage = $('tw-stage'), panel = $('tw-panel'), archive = $('web-archive');
   var data, webs = {}, web = null, side = null, order = [], picked = null, trace = null, layer = null, off = {}, found = false, grown = null, places = {}, lines = [], size = [0, 0];
 
@@ -396,40 +395,6 @@
   $('tw-proofs').addEventListener('click', function (e) { var b = e.target.closest('[data-proof]'); if (!b) return; off[b.dataset.proof] = !off[b.dataset.proof]; b.setAttribute('aria-pressed', String(!off[b.dataset.proof])); if (picked || layer) pick(null); until(); });
   $('tw-sources').addEventListener('click', function () { if (layer) pick(null); else showLayer({}); });
   function showLayer(l, opened) { showAll(); layer = l; picked = trace = null; light(null); renderPanel(); save(!opened); }
-  /* ---------- gallery ---------- */
-  function mini(w, big) { // a small drawing of the same web; the featured one carries names
-    var W = big ? 900 : 320, H = big ? 560 : 190, plan, s = '';
-    if (w.chain) {
-      plan = winding(w, big ? W - 60 : W, big ? H - 30 : H - 24); Object.keys(plan.points).forEach(function (k) { plan.points[k][0] += big ? 30 : 0; plan.points[k][1] += big ? 14 : 32; });
-      s = w.ties.map(function (t, i) { return '<path d="' + bow(plan.points[t.a], plan.points[t.b], i % 2 ? .22 : -.22).d + '" stroke="#e3b873"/>'; }).join('') + w.strands[0].points.map(function (p) { var q = plan.points[p.id]; return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (p.hinge ? 3 : 5) * (big ? 1.7 : 1) + '" fill="' + (p.hinge ? '#a8b0bd' : '#f0dcb0') + '"/>' + (big ? '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 26).toFixed(1) + '">' + esc(p.name) + '</text><text class="is-when" x="' + q[0].toFixed(1) + '" y="' + (q[1] + 43).toFixed(1) + '">' + esc(p.when) + '</text>' : ''); }).join('');
-    } else {
-      plan = radial(w, W, H, function () { return [18, 14]; });
-      w.strands.forEach(function (st, i) { var k = plan.spokes[i]; s += '<path d="M160 95L' + k.x.toFixed(1) + ' ' + k.y.toFixed(1) + '" stroke="' + GOLD + '"/>' + st.points.map(function (p) { var q = plan.points[p.id].slice(); q[1] -= 20; return '<path d="' + bow([k.x, k.y], q, .1).d + '" stroke="' + COLOURS[p.kind] + '"/><circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="4.2" ' + (p.gap ? 'stroke-dasharray="2 1.5" stroke' : 'fill') + '="' + COLOURS[p.kind] + '"/>'; }).join(''); });
-      s += '<circle cx="160" cy="95" r="9" fill="#f0dcb0"/>';
-    }
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" fill="none" aria-hidden="true">' + s + '</svg>';
-  }
-  function card(w, cls) {
-    return '<a class="tw-card ' + cls + '" href="#web=' + w.id + '">' + mini(w, cls === 'is-feature') + '<span class="tw-card-text"><small>' + esc(w.when) + '</small><b>' + esc(w.title) + '</b><span>' + esc(w.question) + '</span><i>' + (w.chain ? w.ties.length + ' documented threads' : Object.keys(w.points).length + ' sourced points') + '</i></span></a>';
-  }
-  function photoCard(w) { // a credited picture, the years and one fact that opens its own evidence
-    var c = w.card, i = c.img;
-    return '<article class="tw-card is-photo"><figure><img src="' + esc(i.src.replace(/width=1200$/, 'width=500')) + '" alt="' + esc(i.alt) + '" loading="lazy" decoding="async"><details><summary aria-label="About this picture">i</summary><figcaption>' + esc(i.caption) + ' <a href="' + esc(i.link) + '" target="_blank" rel="noopener">' + esc(i.credit) + '</a></figcaption></details></figure><div class="tw-card-text"><small>' + esc(w.when) + '</small><h3><a href="#web=' + w.id + '">' + esc(w.title) + '</a></h3><p class="tw-fact">' + esc(c.says) + ' <a href="#web=' + w.id + '&point=' + encodeURIComponent(c.point) + '">' + esc(c.by.split(', copy hosted')[0]) + '</a></p></div></article>';
-  }
-  function drawGallery() {
-    var inChain = {}; webs['americas-wars'].strands[0].points.forEach(function (p) { if (p.web) inChain[p.web] = 1; });
-    var group = function (id, title, sub, ids, more) { return '<section class="tw-group" aria-labelledby="tw-g-' + id + '"><h2 id="tw-g-' + id + '">' + title + '</h2><p class="tw-sub">' + sub + '</p><div class="tw-cards">' + ids.map(function (k) { return photoCard(webs[k]); }).join('') + '</div>' + (more || '') + '</section>'; };
-    gallery.innerHTML = '<div class="tw-lead">' + card(webs[FEATURED], 'is-feature') + '<div>' + LEADS.map(function (id) { return card(webs[id], 'is-lead'); }).join('') + '</div></div>';
-    $('tw-rest').innerHTML = group('money', 'Money and power', 'Who owns the news and the markets, who changed sides, and where money hides.', ['who-owns-the-media', 'monopolies', 'revolving-door', 'europe-money']) +
-      '<div class="tw-halves">' + group('secrets', 'Secrets', 'What was hidden, and how it came out.', ['jeffrey-epstein', 'cia-coups']) + group('rights', 'Civil rights', 'The long fight over freedom at home.', ['slavery-to-jim-crow', 'civil-rights-movement']) + '</div>' +
-      group('wars', 'Wars', 'Why each one began, who was involved, what was done and what followed.', data.webs.filter(function (w) { return inChain[w.id]; }).map(function (w) { return w.id; })) +
-      '<div class="tw-ways"><a href="#web=all-webs"><b>How the webs link</b><span>All ' + data.webs.length + ' webs on one map, with ' + data.pairs.length + ' documented links between them.</span></a><a href="#compare=cia-coups,follow-the-money"><b>Compare two webs</b><span>Put any two side by side and see what they share.</span></a><a href="#web=follow-the-money&trail=opioids"><b>Trace a dollar</b><span>Press play and watch money move from the one who pays to the result.</span></a><a href="#web=iraq-war&ledger=1"><b>Who benefited, who paid</b><span>Every web ends with the gains on one side and the human cost on the other.</span></a></div>' +
-      '<h2>Recently updated</h2><ul class="tw-news">' + data.changes.slice(0, 3).map(function (c) { return '<li><a href="#web=' + c.web + '&point=' + encodeURIComponent(c.point) + '"><time datetime="' + c.date + '">' + day(c.date) + '</time><b>' + esc(webs[c.web].points[c.point].name) + '</b><span>' + esc(c.says) + '</span><small>' + esc(webs[c.web].title) + '</small></a></li>'; }).join('') + '</ul>';
-    // A picture that cannot load gives way to the drawing of the web.
-    $('tw-rest').querySelectorAll('figure img').forEach(function (img) { img.addEventListener('error', function () { var card = img.closest('.tw-card'), id = card.querySelector('h3 a').getAttribute('href').slice(5); card.querySelector('figure').outerHTML = mini(webs[id]); }); });
-    $('tw-asks').innerHTML = 'Try ' + data.front.examples.map(function (x) { return '<a href="#web=' + x.from.split('/')[0] + '&from=' + encodeURIComponent(x.from) + '&to=' + encodeURIComponent(x.to) + '">' + esc(x.ask) + '</a>'; }).join('');
-  }
-
   /* ---------- state in the address ---------- */
   function hash() { return '#web=' + web.id + (side ? side : trace ? '&from=' + encodeURIComponent(trace.from.ref) + (trace.to ? '&to=' + encodeURIComponent(trace.to.ref) : '') : layer ? '&source=' + (layer.doc === undefined ? 'all' : documents()[layer.doc].key) : picked ? picked.point ? '&point=' + encodeURIComponent(picked.point) : '&thread=' + picked.tie : ''); }
   function save(push) { history[push ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + hash()); }
@@ -504,7 +469,7 @@
     OAConnect.finder($('tw-find'), { label: 'Find in this web', hint: 'Ask Theia about this web', list: OAConnect.entries, home: function () { return web && web.id; },
       change: function (found) { if (!web || trace) return; var on = {}; found.forEach(function (e) { if (e.web === web.id) on[e.point] = 1; }); if (Object.keys(on).length) showAll(); light(Object.keys(on).length ? { many: on } : picked); }, choose: jump });
     OAConnect.finder($('tw-find-all'), { label: 'What do you want to connect?', hint: 'Type a person, company or event', list: OAConnect.entries, choose: jump });
-    drawGallery(); read(); document.documentElement.dataset.topics = 'ready';
+    read(); document.documentElement.classList.remove('wf-away'); document.documentElement.dataset.topics = 'ready';
     var redraw = function () { if (web && (narrow.matches || Math.abs(stage.clientWidth - size[0]) > 1 || Math.abs(stage.clientHeight - size[1]) > 1)) lay(); };
     if (window.ResizeObserver) new ResizeObserver(redraw).observe(stage); else window.addEventListener('resize', redraw);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (web) lay(); });

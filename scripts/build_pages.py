@@ -809,6 +809,8 @@ def main():
     import build_web
     web = build_web.build()
     topics = build_web.build_topics()
+    import build_web_front
+    build_web_front.write(topics, web)
     build_web.write_near(web, topics)
     build_web.write_lessons(web, topics)
     print(f"Wrote data/web.json: {len(web['nodes'])} entries, {len(web['links'])} links")
