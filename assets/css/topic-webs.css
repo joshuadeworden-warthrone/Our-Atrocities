@@ -321,3 +321,19 @@
 .tw-brief small{display:block;font-size:13px;color:var(--accent)}.tw-brief span{display:block;margin-top:1px;font:500 18px/1.35 var(--serif)}.tw-brief button:hover span{color:#f0cf93}
 .tw-about{margin-top:18px;border-top:1px solid #283341}.tw-about>summary{padding:12px 0;font-size:14px;color:#b9c0ca;cursor:pointer}
 @media(max-width:1024px){.is-opening .tw-foot,.is-opening .tw-stage{display:none}.is-opening .tw-grow{padding:0 0 30px}.is-opening .tw-grow .btn{flex:1 0 100%;min-height:48px}}
+
+/* the money in charts: one row per sum, and each row opens its evidence */
+.mc-all{display:grid;gap:22px;margin:34px 0 10px}
+.mc{border:1px solid #2f3a48;border-radius:12px;background:#0d141d;padding:22px 24px}
+.mc h3{margin:0 0 4px;font:500 23px/1.25 var(--serif,Georgia,serif);color:#f3f0e9}
+.mc>p{margin:0 0 14px;color:#b2bac5;max-width:68ch}
+.mc ul{list-style:none;margin:0;padding:0}
+.mc summary{display:grid;grid-template-columns:minmax(150px,250px) minmax(0,1fr) 132px;gap:16px;align-items:center;padding:7px 8px;border-radius:7px;cursor:pointer;list-style:none}
+.mc summary::-webkit-details-marker{display:none}
+.mc summary:hover,.mc details[open] summary{background:#ffffff08}
+.mc-name{color:#e7e1d6;font-size:14.5px;line-height:1.35}.mc-name small{display:block;color:#a3adba;font-size:12.5px}
+.mc-bar{display:block;height:18px;border-radius:4px;background:#ffffff08}
+.mc-bar i{display:block;height:100%;min-width:3px;border-radius:4px;background:linear-gradient(90deg,#8d6c39,#d1ae75)}
+.mc summary b{color:#f0d6a6;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.mc-ev{padding:6px 10px 16px}
+@media(max-width:760px){.mc{padding:18px 14px}.mc summary{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:9px 4px}.mc-bar{grid-column:1/-1;grid-row:2;height:12px}}
