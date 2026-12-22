@@ -12,9 +12,9 @@
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)'), narrow = window.matchMedia('(max-width: 1024px)');
   var PROOF = { record: ['Official record', 'A ruling, an official finding or an original document'], reported: ['Reported', 'Reporting, history writing or testimony'], alleged: ['Alleged', 'An accusation that has not been decided'] };
   var SIDES = { finding: 'Official finding', ruling: 'Court ruling', denial: 'Denial', response: 'Their answer' };
-  var LEADS = ['jeffrey-epstein', 'americas-wars', 'follow-the-money'];
+  var FEATURED = 'americas-wars', LEADS = ['jeffrey-epstein', 'follow-the-money'];
   var gallery = $('tw-gallery'), view = $('tw-view'), stage = $('tw-stage'), panel = $('tw-panel'), archive = $('web-archive');
-  var data, webs = {}, web = null, side = null, order = [], picked = null, trace = null, layer = null, off = {}, found = false, grown = null, raised = 0, places = {}, lines = [], size = [0, 0];
+  var data, webs = {}, web = null, side = null, order = [], picked = null, trace = null, layer = null, off = {}, found = false, grown = null, places = {}, lines = [], size = [0, 0];
 
   /* ---------- one shape for topic webs and for the chain of wars ---------- */
   function prepare(raw) {
@@ -111,10 +111,12 @@
   function touch(svg, d, what, id) { var p = el('path', { 'class': 'tw-touch', d: d }, svg); p.dataset[what] = id; } // a wide unseen line, so the thread itself can be clicked
   function girth(p) { return p.usd ? 2 + 2.1 * Math.log(Math.max(1, p.usd)) / Math.LN10 : 0; } // usd is in millions; each tenfold rise adds the same width
   function lay() {
-    if (!web || !stage.clientWidth) return; // hidden behind a money trail or the ledger
+    if (!web) return; var seed = opening(), was = view.classList.contains('is-opening'); view.classList.toggle('is-opening', seed);
+    if (!stage.clientWidth && !(narrow.matches && seed)) return; // hidden behind a money trail or the ledger
     var svg = $('tw-svg'), list = $('tw-points'); svg.textContent = ''; lines = [];
     list.querySelectorAll('.tw-knot').forEach(function (k) { k.remove(); });
     if (narrow.matches) { list.querySelectorAll('.tw-point,.tw-strand>h3').forEach(function (b) { b.style.left = b.style.top = ''; }); stage.style.minHeight = ''; until(); unfold(); return; }
+    if (seed) { layOpening(svg, list); return; }
     var W = stage.clientWidth, area = 0;
     list.querySelectorAll('.tw-point').forEach(function (b) { area += (b.offsetWidth + 10) * (b.offsetHeight + 8); });
     stage.style.minHeight = Math.round(web.chain ? (W > 760 ? 0 : 6 * 142) : (area + 60000) / .55 / W) + 'px'; // taller when the labels would not fit
@@ -150,55 +152,67 @@
       lines[lines.length - 1].tie = i; touch(svg, c.d, 'tie', i);
     });
     Object.keys(buttons).forEach(function (id) { buttons[id].style.left = places[id][0] + 'px'; buttons[id].style.top = places[id][1] + 'px'; });
+    if (was) { lines.forEach(function (l) { l.node.classList.add('is-unseen'); }); list.querySelectorAll('.tw-knot').forEach(function (k) { k.classList.add('is-unseen'); }); } // so that the whole web draws itself in
     light(picked); until(); unfold();
   }
 
-  /* ---------- click to grow: start with the middle, and draw one ring of links at a time ---------- */
-  function startGrowing() { grown = { root: false, strands: {}, points: {}, log: [] }; if (narrow.matches) grown.root = true; }
-  function open(what) { // {root, strands, points}: remembers only what was not open yet, so that Back can undo it
-    if (!grown) return; var add = { strands: (what.strands || []).filter(function (i) { return !grown.strands[i]; }), points: (what.points || []).filter(function (id) { return !grown.points[id]; }), root: !!what.root && !grown.root };
-    if (!add.root && !add.strands.length && !add.points.length) return;
-    grown.log.push(add); if (add.root) grown.root = true; add.strands.forEach(function (i) { grown.strands[i] = 1; }); add.points.forEach(function (id) { grown.points[id] = 1; }); stage.querySelectorAll('.is-fresh').forEach(function (n) { n.classList.remove('is-fresh'); }); unfold(); follow();
+  /* ---------- the opening view: the name in the middle and four key points. A click grows the rest of the web. ---------- */
+  function opening() { return !!(grown && !grown.root); }
+  function layOpening(svg, list) {
+    stage.style.minHeight = ''; var W = stage.clientWidth, H = stage.clientHeight, turn = Math.PI / 3; size = [W, H]; places = {};
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    silk(svg, { spokes: [0, 1, 2, 3, 4, 5].map(function (i) { return { from: i * turn, to: (i + 1) * turn }; }) }, W, H);
+    web.brief.forEach(function (b, i) {
+      var button = list.querySelector('[data-point="' + b.point + '"]'), side = W < 760 ? .17 : .2, at = [W * (i % 2 ? 1 - side : side), H * (i < 2 ? .19 : .665)], p = web.points[b.point], way = bow([W / 2, H / 2], at, (i === 0 || i === 3 ? 1 : -1) * .12);
+      places[b.point] = at; button.style.left = at[0] + 'px'; button.style.top = at[1] + 'px';
+      touch(svg, way.d, 'point', b.point); thread(svg, 'tw-thread is-key', way.d, COLOURS[p.kind], [b.point], 150 + i * 130);
+    });
+    light(picked); until(); unfold();
+  }
+  function startGrowing() { grown = { root: false, points: {}, log: [] }; web.brief.forEach(function (b) { grown.points[b.point] = 1; }); }
+  function redrawFrom(was) { if (was !== opening()) lay(); else unfold(); }
+  function open(ids) { // remembers only what was not open yet, so that Back can undo it
+    if (!grown) return; var was = opening(), add = { points: ids.filter(function (id) { return !grown.points[id]; }), root: was };
+    if (!add.root && !add.points.length) return;
+    grown.log.push(add); grown.root = true; add.points.forEach(function (id) { grown.points[id] = 1; }); stage.querySelectorAll('.is-fresh').forEach(function (n) { n.classList.remove('is-fresh'); }); redrawFrom(was); follow(was);
   }
   function openPoint(ids) { // a point, and everything a documented thread ties it to
-    var all = {}; ids.forEach(function (id) { all[id] = 1; tiesOf(id).forEach(function (t) { all[t.a] = all[t.b] = 1; }); });
-    open({ root: true, strands: ids.map(function (id) { return web.strands.indexOf(web.points[id].strand); }), points: Object.keys(all) });
+    var all = {}; ids.forEach(function (id) { all[id] = 1; tiesOf(id).forEach(function (t) { all[t.a] = all[t.b] = 1; }); }); open(Object.keys(all));
   }
-  function shrink() { var last = grown.log.pop(); if (!last) return; last.strands.forEach(function (i) { delete grown.strands[i]; }); last.points.forEach(function (id) { delete grown.points[id]; }); if (last.root) grown.root = false; if (picked) pick(null); unfold(); }
-  function showAll() { if (!grown) return; grown = null; unfold(); }
+  function shrink() { var last = grown.log.pop(); if (!last) return; last.points.forEach(function (id) { delete grown.points[id]; }); if (last.root) grown.root = false; if (picked) pick(null); redrawFrom(!last.root && opening()); if (last.root) toTop(); }
+  function showAll() { if (!grown) return; var was = opening(); grown = null; redrawFrom(was); }
+  function toTop() { var by = scroller(), top = view.getBoundingClientRect().top; if (top < 0) by.scrollBy({ top: top - 80, behavior: calm.matches ? 'auto' : 'smooth' }); }
   function unfold() { // show what is open, and draw the lines that have just appeared
-    var seen = function (id) { return !grown || !!grown.points[id]; }, set = function (n, on) { if (!on) n.classList.remove('is-fresh'); else if (n.classList.contains('is-unseen')) n.classList.add('is-fresh'); n.classList.toggle('is-unseen', !on); if (n.tagName === 'BUTTON') n.tabIndex = on ? 0 : -1; };
-    stage.classList.toggle('is-growing', !!grown); stage.classList.toggle('is-seed', !!grown && !grown.root);
-    stage.querySelectorAll('.tw-point').forEach(function (b) { var id = b.dataset.point, more = grown ? tiesOf(id).filter(function (t) { return !seen(t.a) || !seen(t.b); }).length : 0; set(b, seen(id)); if (more) b.dataset.left = '+' + more; else delete b.dataset.left; });
-    if (!web.chain) stage.querySelectorAll('.tw-strand>h3').forEach(function (h, i) { set(h, !grown || grown.root); var b = h.firstChild, left = grown && web.strands[i] ? web.strands[i].points.filter(function (p) { return !seen(p.id); }).length : 0; if (left) b.dataset.left = '+' + left; else delete b.dataset.left; });
-    lines.forEach(function (l) { set(l.node, l.tie !== undefined ? l.keys.every(seen) : l.spoke !== undefined ? !grown || grown.root : seen(l.keys[0]) && (!grown || !!grown.strands[web.strands.indexOf(web.points[l.keys[0]].strand)])); });
+    var seen = function (id) { return !grown || !!grown.points[id]; }, seed = opening(), set = function (n, on) { if (!on) n.classList.remove('is-fresh'); else if (n.classList.contains('is-unseen')) n.classList.add('is-fresh'); n.classList.toggle('is-unseen', !on); if (n.tagName === 'BUTTON') n.tabIndex = on ? 0 : -1; };
+    stage.classList.toggle('is-growing', !!grown); stage.classList.toggle('is-seed', seed);
+    stage.querySelectorAll('.tw-point').forEach(function (b) { var id = b.dataset.point, more = grown && !seed ? tiesOf(id).filter(function (t) { return !seen(t.a) || !seen(t.b); }).length : 0; set(b, seen(id)); if (more) b.dataset.left = '+' + more; else delete b.dataset.left; });
+    if (!web.chain) stage.querySelectorAll('.tw-strand>h3').forEach(function (h, i) { set(h, !seed); var b = h.firstChild, left = grown && web.strands[i] ? web.strands[i].points.filter(function (p) { return !seen(p.id); }).length : 0; if (left) b.dataset.left = '+' + left; else delete b.dataset.left; });
+    lines.forEach(function (l) { set(l.node, l.spoke !== undefined || l.keys.every(seen)); });
     stage.querySelectorAll('.tw-knot').forEach(function (k) { var t = web.ties[k.dataset.tie]; set(k, seen(t.a) && seen(t.b)); });
-    stage.querySelectorAll('.tw-touch').forEach(function (n) { var t = n.dataset.tie !== undefined && web.ties[n.dataset.tie]; n.classList.toggle('is-unseen', t ? !(seen(t.a) && seen(t.b)) : !seen(n.dataset.point) || !!grown && !grown.strands[web.strands.indexOf(web.points[n.dataset.point].strand)]); });
-    growBar(); lift();
+    stage.querySelectorAll('.tw-touch').forEach(function (n) { var t = n.dataset.tie !== undefined && web.ties[n.dataset.tie]; n.classList.toggle('is-unseen', t ? !(seen(t.a) && seen(t.b)) : !seen(n.dataset.point)); });
+    growBar();
   }
   function scroller() { return document.fullscreenElement || window; }
-  function lift() { // before the first part is open, slide the middle of a tall web up into view; page scrolling takes over from there
-    var was = raised, by = scroller(), top = stage.getBoundingClientRect().top + (by === window ? window.scrollY : by.scrollTop), room = Math.max(320, window.innerHeight - top) / 2;
-    raised = grown && !narrow.matches && !Object.keys(grown.points).length ? Math.max(0, Math.round(stage.clientHeight / 2 - room)) : 0;
-    if (raised === was) return; stage.style.setProperty('--lift', -raised + 'px'); if (was && !raised && grown) by.scrollBy({ top: was, behavior: 'instant' }); else if (raised && !was) by.scrollTo({ top: 0, behavior: 'instant' });
-  }
-  function follow() { // bring what has just been drawn into view
-    if (narrow.matches || !grown) return; var low = 0; stage.querySelectorAll('.tw-point.is-fresh:not(.is-unseen)').forEach(function (b) { low = Math.max(low, b.getBoundingClientRect().bottom); });
+  function follow(first) { // bring what has just been drawn into view
+    if (narrow.matches || !grown) return; var low = 0, mark = first && (picked && picked.point ? stage.querySelector('[data-point="' + picked.point + '"]') : $('tw-hub'));
+    if (mark) { var box = stage.getBoundingClientRect(), mid = box.top + (mark === $('tw-hub') ? stage.clientHeight / 2 : places[picked.point][1]); if (mid > window.innerHeight - 150 || mid < 150) scroller().scrollBy({ top: mid - window.innerHeight / 2, behavior: calm.matches ? 'auto' : 'smooth' }); return; }
+    stage.querySelectorAll('.tw-point.is-fresh:not(.is-unseen)').forEach(function (b) { low = Math.max(low, b.getBoundingClientRect().bottom); });
     if (low > window.innerHeight - 24) scroller().scrollBy({ top: low - window.innerHeight + 24, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   function growBar() {
-    var bar = $('tw-grow'), left = grown ? order.length - Object.keys(grown.points).length : 0; bar.hidden = !!(web.chain || web.index);
+    var bar = $('tw-grow'), left = grown ? order.length - Object.keys(grown.points).length : 0, button = function (what, text, main) { return '<button type="button" class="btn' + (main ? ' primary' : '') + '" data-grow="' + what + '">' + text + '</button>'; }; bar.hidden = !web.brief;
     if (grown && !left) { grown = null; unfold(); return; }
-    bar.innerHTML = !grown ? '<button type="button" class="btn" data-grow="start">Grow it from the center</button>' : '<button type="button" class="btn" data-grow="back"' + (grown.log.length ? '' : ' disabled') + '>Back</button><button type="button" class="btn" data-grow="all">Show everything</button><span>' + (!grown.root ? 'Click the name to begin.' : left === order.length ? 'Click a part of the story.' : left + ' still to find. Click any name to draw what it connects to.') + '</span>';
+    bar.innerHTML = !grown ? button('start', 'Back to the key points') : opening() ? button('all', 'Show the whole web', true) + '<span>' + (narrow.matches ? 'All ' + order.length + ' points, in order.' : 'Four key points of ' + order.length + '. Click one to grow the web.') + '</span>' : button('back', 'Undo') + button('start', 'Key points') + button('all', 'Show the whole web') + '<span>' + left + ' still to find. Click any name to draw what it connects to.</span>';
   }
   function medal(p) { return '<span class="tw-medal' + (p.face ? ' has-face' : '') + '">' + (p.face ? '<img src="' + esc(p.face) + '" alt="" loading="lazy">' : glyph(p.war ? 'war' : p.kind)) + '</span>'; }
   function drawWeb() {
+    var keys = {}; (web.brief || []).forEach(function (b) { keys[b.point] = b.label; });
     order = []; web.strands.forEach(function (s) { s.points.forEach(function (p) { order.push(p.id); }); });
     stage.classList.toggle('is-chain', !!web.chain);
     $('tw-hub').innerHTML = web.chain ? '' : '<button type="button" data-hub><b>' + esc(web.title) + '</b><span>' + esc(web.when) + '</span></button>'; $('tw-hub').hidden = !!web.chain;
     $('tw-points').innerHTML = web.strands.map(function (s) {
       return '<section class="tw-strand"><h3><button type="button" data-strand="' + web.strands.indexOf(s) + '">' + esc(s.name) + '</button></h3>' + s.points.map(function (p) {
-        return '<button type="button" class="tw-point' + (p.hinge ? ' is-hinge' : '') + (p.gap ? ' is-unknown' : '') + '" data-point="' + esc(p.id) + '" style="--k:' + (p.hinge ? '#a8b0bd' : p.war || web.index ? GOLD : COLOURS[p.kind]) + '" aria-pressed="false">' + medal(p) + (p.other ? '<i class="tw-side" title="Has another side"></i>' : '') + '<span class="tw-label"><b>' + esc(p.name) + '</b>' + (p.when ? '<small>' + esc(p.when) + '</small>' : '') + (p.gap ? '<small class="tw-gap">' + esc(p.gap) + '</small>' : '') + (fresh(p) ? '<small class="tw-new">New</small>' : '') + (p.hidden ? '<small class="tw-secret">Secret until ' + p.hidden.to + '</small>' : '') + (p.standing ? '<small class="tw-stand is-' + p.standing.is + '">' + esc(OAWebCase.short(p.standing.is)) + '</small>' : '') + (p.amount ? '<strong class="tw-sum">' + esc(p.amount) + '</strong>' : '') + (p.says ? '<em>' + esc(p.says) + '</em>' : '') + '</span></button>';
+        return '<button type="button" class="tw-point' + (p.hinge ? ' is-hinge' : '') + (p.gap ? ' is-unknown' : '') + '" data-point="' + esc(p.id) + '" style="--k:' + (p.hinge ? '#a8b0bd' : p.war || web.index ? GOLD : COLOURS[p.kind]) + '" aria-pressed="false">' + medal(p) + (p.other ? '<i class="tw-side" title="Has another side"></i>' : '') + '<span class="tw-label">' + (keys[p.id] ? '<small class="tw-key">' + esc(keys[p.id]) + '</small>' : '') + '<b>' + esc(p.name) + '</b>' + (p.when ? '<small>' + esc(p.when) + '</small>' : '') + (p.gap ? '<small class="tw-gap">' + esc(p.gap) + '</small>' : '') + (fresh(p) ? '<small class="tw-new">New</small>' : '') + (p.hidden ? '<small class="tw-secret">Secret until ' + p.hidden.to + '</small>' : '') + (p.standing ? '<small class="tw-stand is-' + p.standing.is + '">' + esc(OAWebCase.short(p.standing.is)) + '</small>' : '') + (p.amount ? '<strong class="tw-sum">' + esc(p.amount) + '</strong>' : '') + (p.says ? '<em>' + esc(p.says) + '</em>' : '') + '</span></button>';
       }).join('') + '</section>';
     }).join('');
     setTime(); stage.classList.remove('is-in'); growBar(); lay(); void stage.offsetWidth; stage.classList.add('is-in');
@@ -263,6 +277,7 @@
   }
   function steps() {
     var i = picked && picked.point ? order.indexOf(picked.point) : -1;
+    if (i < 0 && web.brief && !picked) return (web.record ? '<a class="btn primary" href="events/' + esc(web.record) + '.html?view=text">Read the full report</a>' : '<span>' + order.length + ' points</span>') + '<button type="button" class="btn" data-step="1">Walk through it</button>';
     return '<button type="button" class="btn" data-step="-1"' + (i < 1 ? ' disabled' : '') + '>Back</button><span>' + (i < 0 ? order.length + ' points' : (i + 1) + ' of ' + order.length) + '</span>' + (web.ledger && i === order.length - 1 ? '<a class="btn primary" href="#web=' + web.id + '&amp;ledger=1">Who paid?</a>' : '<button type="button" class="btn primary" data-step="1"' + (i === order.length - 1 ? ' disabled' : '') + '>' + (i < 0 ? 'Walk through it' : 'Next') + '</button>');
   }
   function suggest(name) { // opens a form on GitHub; nothing is published until a person checks it
@@ -301,10 +316,6 @@
     [trace.route.start].concat(trace.route.steps.map(function (s) { return s.node; })).forEach(function (k) { (OAConnect.node(k).refs || []).forEach(function (r) { if (r.indexOf(web.id + '/') === 0) on[r.slice(web.id.length + 1)] = 1; }); });
     return on;
   }
-  function doors() { // the way to the money trails and to both sides of the ledger
-    if (!web.ledger || web.mentions) return ''; // a web with its own set of pages has them in the tabs
-    return '<div class="tw-doors">' + (web.flows.length ? '<a href="#web=' + web.id + '&amp;trail=' + web.flows[0].id + '"><b>Trace a dollar</b><span>Press play and watch the money move.</span></a>' : '') + '<a href="#web=' + web.id + '&amp;ledger=1"><b>Who benefited, who paid</b><span>The gains on one side, the cost on the other.</span></a></div>';
-  }
   function renderPanel() {
     var h, body = $('tw-body');
     if (trace) h = traceHtml();
@@ -319,12 +330,13 @@
         (p.doc ? figure(p) : '') + (p.ev.length ? '<h3>' + (p.gap ? 'How we know it is missing' : 'The evidence') + '</h3>' + evidence(p.ev) : '') + otherSide(p) + secret(p) + threads(p.id) + (p.doc ? '' : figure(p)) + (p.credit ? '<p class="tw-credit">Portrait: ' + esc(p.credit) + '</p>' : '') + suggest(p.name);
     } else {
       var near = {}; order.forEach(function (id) { var w = web.points[id].web; if (w && !web.chain && !web.index) near[w] = 1; });
-      h = '<p class="tw-kind">' + esc(web.when) + '</p><h2>' + esc(web.question) + '</h2><p class="tw-says">' + esc(web.short) + '</p>' +
-        (web.record ? '<div class="tw-go"><a class="btn" href="events/' + esc(web.record) + '.html?view=text">Read the full record</a></div>' : '') + doors() +
+      h = '<p class="tw-kind">' + esc(web.when) + (web.brief ? ' · The story in 30 seconds' : '') + '</p><h2>' + esc(web.question) + '</h2><p class="tw-says">' + esc(web.short) + '</p>' +
+        (web.brief ? '<ul class="tw-brief">' + web.brief.map(function (b) { return '<li><button type="button" data-point="' + esc(b.point) + '"><small>' + esc(b.label) + '</small><span>' + esc(b.says) + '</span></button></li>'; }).join('') + '</ul>' : '') +
+        (web.record && !web.brief ? '<div class="tw-go"><a class="btn primary" href="events/' + esc(web.record) + '.html?view=text">Read the full report</a></div>' : '') + (web.brief ? '<details class="tw-about"><summary>About this web</summary>' : '') +
         (web.chain || web.index ? '<h3>Threads</h3><ul class="tw-ties">' + web.ties.map(function (t, i) { return '<li><button type="button" data-tie="' + i + '"><b>' + esc(web.points[t.a].name) + ' to ' + esc(web.points[t.b].name) + '</b><span>' + esc(t.says) + '</span></button></li>'; }).join('') + '</ul>' : '') +
         (Object.keys(near).length ? '<h3>This web leads to</h3><div class="tw-go">' + Object.keys(near).map(function (id) { return '<button type="button" class="web-linkbtn" data-web="' + id + '">' + esc(webs[id].title) + '</button>'; }).join('') + '</div>' : '') +
         (web.left_out ? '<h3>What is left out</h3><p>' + esc(web.left_out) + '</p>' : '') +
-        '<p class="tw-credit">' + (web.chain ? 'The faint line only shows time order. A war with no bright thread has no documented link here yet.' : 'The faint rings are decoration. Bright threads say only what their quoted evidence says.') + (web.index ? '' : ' A solid line is an official record, a dashed line was reported, and a dotted line is an accusation.') + (order.some(function (id) { return web.points[id].usd; }) ? ' A thicker thread means more money. Amounts are in the money of their own time and place.' : '') + ' A connection is not proof of guilt or conspiracy.</p>' + suggest('');
+        '<p class="tw-credit">' + (web.chain ? 'The faint line only shows time order. A war with no bright thread has no documented link here yet.' : 'The faint rings are decoration. Bright threads say only what their quoted evidence says.') + (web.index ? '' : ' A solid line is an official record, a dashed line was reported, and a dotted line is an accusation.') + (order.some(function (id) { return web.points[id].usd; }) ? ' A thicker thread means more money. Amounts are in the money of their own time and place.' : '') + ' A connection is not proof of guilt or conspiracy.</p>' + suggest('') + (web.brief ? '</details>' : '');
     }
     body.innerHTML = h; $('tw-steps').innerHTML = steps(); panel.scrollTop = 0; body.scrollTop = 0; panel.classList.toggle('is-open', !!(picked || trace || layer));
     $('tw-close').hidden = !(picked || trace || layer); $('tw-steps').hidden = !!(trace || layer); $('tw-sources').setAttribute('aria-pressed', String(!!layer));
@@ -365,26 +377,26 @@
   });
 
   /* ---------- gallery ---------- */
-  function mini(w) { // a small drawing of the same web
-    var W = 320, H = 190, plan, s = '';
+  function mini(w, big) { // a small drawing of the same web; the featured one carries names
+    var W = big ? 900 : 320, H = big ? 560 : 190, plan, s = '';
     if (w.chain) {
-      plan = winding(w, W, H - 24); Object.keys(plan.points).forEach(function (k) { plan.points[k][1] += 32; });
-      s = w.ties.map(function (t, i) { return '<path d="' + bow(plan.points[t.a], plan.points[t.b], i % 2 ? .22 : -.22).d + '" stroke="#e3b873"/>'; }).join('') + w.strands[0].points.map(function (p) { var q = plan.points[p.id]; return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (p.hinge ? 3 : 5) + '" fill="' + (p.hinge ? '#a8b0bd' : '#f0dcb0') + '"/>'; }).join('');
+      plan = winding(w, big ? W - 60 : W, big ? H - 30 : H - 24); Object.keys(plan.points).forEach(function (k) { plan.points[k][0] += big ? 30 : 0; plan.points[k][1] += big ? 14 : 32; });
+      s = w.ties.map(function (t, i) { return '<path d="' + bow(plan.points[t.a], plan.points[t.b], i % 2 ? .22 : -.22).d + '" stroke="#e3b873"/>'; }).join('') + w.strands[0].points.map(function (p) { var q = plan.points[p.id]; return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (p.hinge ? 3 : 5) * (big ? 1.7 : 1) + '" fill="' + (p.hinge ? '#a8b0bd' : '#f0dcb0') + '"/>' + (big ? '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 26).toFixed(1) + '">' + esc(p.name) + '</text><text class="is-when" x="' + q[0].toFixed(1) + '" y="' + (q[1] + 43).toFixed(1) + '">' + esc(p.when) + '</text>' : ''); }).join('');
     } else {
       plan = radial(w, W, H, function () { return [18, 14]; });
       w.strands.forEach(function (st, i) { var k = plan.spokes[i]; s += '<path d="M160 95L' + k.x.toFixed(1) + ' ' + k.y.toFixed(1) + '" stroke="' + GOLD + '"/>' + st.points.map(function (p) { var q = plan.points[p.id].slice(); q[1] -= 20; return '<path d="' + bow([k.x, k.y], q, .1).d + '" stroke="' + COLOURS[p.kind] + '"/><circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="4.2" ' + (p.gap ? 'stroke-dasharray="2 1.5" stroke' : 'fill') + '="' + COLOURS[p.kind] + '"/>'; }).join(''); });
       s += '<circle cx="160" cy="95" r="9" fill="#f0dcb0"/>';
     }
-    return '<svg viewBox="0 0 320 190" fill="none" aria-hidden="true">' + s + '</svg>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" fill="none" aria-hidden="true">' + s + '</svg>';
   }
   function card(w, cls) {
     var n = Object.keys(w.points).length;
-    return '<a class="tw-card ' + cls + '" href="#web=' + w.id + '">' + mini(w) + '<span class="tw-card-text"><small>' + esc(w.when) + '</small><b>' + esc(w.title) + '</b><span>' + esc(w.question) + '</span><i>' + (w.chain ? w.ties.length + ' documented threads' : n + ' sourced points') + '</i></span></a>';
+    return '<a class="tw-card ' + cls + '" href="#web=' + w.id + '">' + mini(w, cls === 'is-feature') + '<span class="tw-card-text"><small>' + esc(w.when) + '</small><b>' + esc(w.title) + '</b><span>' + esc(w.question) + '</span><i>' + (w.chain ? w.ties.length + ' documented threads' : n + ' sourced points') + '</i></span></a>';
   }
   function drawGallery() {
     var inChain = {}; webs['americas-wars'].strands[0].points.forEach(function (p) { if (p.web) inChain[p.web] = 1; });
     var wars = data.webs.filter(function (w) { return inChain[w.id]; }), pickOf = function (ids) { return ids.map(function (id) { return card(webs[id], ''); }).join(''); };
-    gallery.innerHTML = '<div class="tw-lead">' + LEADS.map(function (id) { return card(webs[id], 'is-lead'); }).join('') + '</div><div class="tw-ways"><a href="#web=all-webs"><b>How the webs link</b><span>All ' + data.webs.length + ' webs on one map, with ' + data.pairs.length + ' documented links between them.</span></a><a href="#compare=cia-coups,follow-the-money"><b>Compare two webs</b><span>Put any two side by side and see what they share.</span></a><a href="#web=follow-the-money&trail=opioids"><b>Trace a dollar</b><span>Press play and watch money move from the one who pays to the result.</span></a><a href="#web=iraq-war&ledger=1"><b>Who benefited, who paid</b><span>Every web ends with the gains on one side and the human cost on the other.</span></a></div>' +
+    gallery.innerHTML = '<div class="tw-lead">' + card(webs[FEATURED], 'is-feature') + '<div>' + LEADS.map(function (id) { return card(webs[id], 'is-lead'); }).join('') + '</div>' + '</div><div class="tw-ways"><a href="#web=all-webs"><b>How the webs link</b><span>All ' + data.webs.length + ' webs on one map, with ' + data.pairs.length + ' documented links between them.</span></a><a href="#compare=cia-coups,follow-the-money"><b>Compare two webs</b><span>Put any two side by side and see what they share.</span></a><a href="#web=follow-the-money&trail=opioids"><b>Trace a dollar</b><span>Press play and watch money move from the one who pays to the result.</span></a><a href="#web=iraq-war&ledger=1"><b>Who benefited, who paid</b><span>Every web ends with the gains on one side and the human cost on the other.</span></a></div>' +
       '<h2>What changed lately</h2><p class="tw-sub">New rulings, laws and releases, newest first.</p><ul class="tw-news">' + data.changes.slice(0, 6).map(function (c) { return '<li><a href="#web=' + c.web + '&point=' + encodeURIComponent(c.point) + '"><time datetime="' + c.date + '">' + day(c.date) + '</time><b>' + esc(webs[c.web].points[c.point].name) + '</b><span>' + esc(c.says) + '</span><small>' + esc(webs[c.web].title) + '</small></a></li>'; }).join('') + '</ul><h2>Money and power</h2><p class="tw-sub">Where money hides, who changed sides, who owns the news and who was removed in secret.</p><div class="tw-cards is-five">' + pickOf(['europe-money', 'revolving-door', 'who-owns-the-media', 'monopolies', 'cia-coups']) + '</div><h2>Freedom and rights</h2><p class="tw-sub">The long fight over freedom at home.</p><div class="tw-cards is-two">' + pickOf(['slavery-to-jim-crow', 'civil-rights-movement']) + '</div><h2>The major wars</h2><p class="tw-sub">Why each one began, who was involved, what was done and what followed.</p><div class="tw-cards">' + wars.map(function (w) { return card(w, ''); }).join('') + '</div>';
   }
 
@@ -410,7 +422,7 @@
     if (web.ledger) $('tw-tabs').innerHTML = [['', 'The web', !side]].concat((web.paths || []).map(function (p) { return ['&path=' + p.id, p.tab, side === '&path=' + p.id]; }), web.mentions ? [['&mention=1', 'What a mention means', side === '&mention=1']] : [], web.flows.length ? [['&trail=' + web.flows[0].id, web.mentions ? 'Follow the money' : 'Trace a dollar', /trail/.test(side)]] : [], [['&ledger=1', 'Who benefited, who paid', side === '&ledger=1']]).map(function (t) { return '<a href="#web=' + web.id + esc(t[0]) + '"' + (t[2] ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('');
     var tab = $('tw-tabs').querySelector('[aria-current]'); if (tab) $('tw-tabs').scrollLeft = tab.offsetLeft - $('tw-tabs').offsetLeft - 30; // keep the open tab in view on a phone
     OAWebTrail.close(); if (side) { stop(); if (side === '&ledger=1') OAWebTrail.ledger(web); else if (path) OAWebCase.path(web, path); else if (side === '&mention=1') OAWebCase.mentions(web); else OAWebTrail.trail(web, side.slice(7)); }
-    if (web !== had) { off = {}; found = false; $('tw-by').value = 'happened'; stage.classList.remove('is-found'); $('tw-sources').hidden = !!(web.chain || web.index); $('tw-list').hidden = !!web.index; $('tw-compare-go').hidden = !!web.chain; $('tw-compare-go').href = '#compare=' + (web.index ? 'cia-coups,follow-the-money' : web.id + ',' + OAWebMore.best(web.id)); $('tw-share').open = false; if (web.grow && !picked && !q.get('from') && !q.get('source')) startGrowing(); else grown = null; drawWeb(); window.scrollTo(0, 0); }
+    if (web !== had) { off = {}; found = false; $('tw-by').value = 'happened'; stage.classList.remove('is-found'); $('tw-sources').hidden = !!(web.chain || web.index); $('tw-list').hidden = !!web.index; $('tw-compare-go').hidden = !!web.chain; $('tw-compare-go').href = '#compare=' + (web.index ? 'cia-coups,follow-the-money' : web.id + ',' + OAWebMore.best(web.id)); $('tw-share').open = false; if (web.brief && !picked && !q.get('from') && !q.get('source')) startGrowing(); else grown = null; drawWeb(); window.scrollTo(0, 0); }
     if (q.get('from') && find(q.get('from'))) { light(null); connect(q.get('from'), q.get('to'), true); return; }
     if (q.get('source') && !web.chain && !web.index) { var n = documents().map(function (d) { return d.key; }).indexOf(q.get('source')); showLayer(n < 0 ? {} : { doc: n }, true); return; }
     if (picked && grown) openPoint(picked.point ? [picked.point] : [web.ties[picked.tie].a, web.ties[picked.tie].b]);
@@ -420,11 +432,11 @@
   document.addEventListener('click', function (e) {
     if (!web) return;
     var b = e.target.closest('[data-point],[data-tie],[data-strand],[data-hub],[data-grow],[data-web],[data-step],[data-connect],[data-doc],[data-sources],[data-zoom]'); if (!b || !view.contains(b)) { if (e.target === stage || e.target.closest('#tw-svg')) pick(null); return; }
-    if (b.dataset.grow === 'start') { pick(null); startGrowing(); unfold(); }
+    if (b.dataset.grow === 'start') { pick(null); stop(); year.value = year.max; startGrowing(); lay(); toTop(); }
     else if (b.dataset.grow === 'back') shrink();
     else if (b.dataset.grow === 'all') showAll();
-    else if (b.dataset.hub !== undefined) { if (grown && !grown.root) open({ root: true }); else pick(null); }
-    else if (b.dataset.strand !== undefined) { var strand = web.strands[b.dataset.strand], all = {}; if (web.chain) return; if (picked || trace || layer) pick(null); open({ root: true, strands: [+b.dataset.strand], points: strand.points.map(function (p) { return p.id; }) }); strand.points.forEach(function (p) { all[p.id] = 1; }); light({ many: all }); }
+    else if (b.dataset.hub !== undefined) { pick(null); if (opening()) open([]); }
+    else if (b.dataset.strand !== undefined) { var strand = web.strands[b.dataset.strand], all = {}; if (web.chain) return; if (picked || trace || layer) pick(null); open(strand.points.map(function (p) { return p.id; })); strand.points.forEach(function (p) { all[p.id] = 1; }); light({ many: all }); }
     else if (b.dataset.zoom !== undefined) zoom(b.querySelector('img'));
     else if (b.dataset.doc !== undefined) showLayer({ doc: +b.dataset.doc });
     else if (b.dataset.sources !== undefined) showLayer({});
@@ -435,8 +447,8 @@
   });
   function zoom(img) { var d = $('tw-zoom'), big = d.querySelector('img'); big.src = img.src; big.alt = img.alt; d.showModal(); }
   $('tw-zoom').addEventListener('click', function () { this.close(); });
-  stage.addEventListener('pointerover', function (e) { var b = e.target.closest('[data-point],[data-tie]'); if (b && e.pointerType === 'mouse') light(b.dataset.tie !== undefined ? { tie: +b.dataset.tie } : { point: b.dataset.point }); });
-  stage.addEventListener('pointerout', function (e) { if (e.pointerType === 'mouse') light(picked); });
+  [stage, panel].forEach(function (area) { area.addEventListener('pointerover', function (e) { var b = e.target.closest('[data-point],[data-tie]'); if (b && e.pointerType === 'mouse') light(b.dataset.tie !== undefined ? { tie: +b.dataset.tie } : { point: b.dataset.point }); });
+  area.addEventListener('pointerout', function (e) { if (e.pointerType === 'mouse' && web) light(picked); }); });
   $('tw-close').addEventListener('click', function () { var id = picked && picked.point; pick(null); var b = id && stage.querySelector('[data-point="' + id + '"]'); if (b) b.focus({ preventScroll: true }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && web && !side && !$('tw-zoom').open && !$('tw-share').open && (picked || trace || layer)) $('tw-close').click(); });
   $('tw-copy').addEventListener('click', function () {
@@ -445,7 +457,8 @@
   });
   function saver(id, run, label) { $(id).addEventListener('click', function () { var b = this; b.disabled = true; b.textContent = 'Saving…'; Promise.resolve().then(function () { return run(web); }).then(function () { b.textContent = 'Saved'; }, function (e) { console.error(e); b.textContent = 'Could not save'; }).then(function () { setTimeout(function () { b.disabled = false; b.textContent = label; }, 1800); }); }); }
   saver('tw-picture', OAWebMore.savePicture, 'Save as a picture'); saver('tw-list', OAWebMore.saveList, 'Save the source list');
-  document.addEventListener('click', function (e) { if (!e.target.closest('#tw-share')) $('tw-share').open = false; });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#tw-share') || e.target.closest('#tw-sources,#tw-full,#tw-compare-go')) $('tw-share').open = false; });
+  $('tw-share').addEventListener('keydown', function (e) { if (e.key === 'Escape' && this.open) { this.open = false; this.firstElementChild.focus(); e.stopPropagation(); } });
   $('tw-full').hidden = !document.fullscreenEnabled;
   $('tw-full').addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else view.requestFullscreen(); });
   document.addEventListener('fullscreenchange', function () { $('tw-full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
