@@ -1,0 +1,42 @@
+{
+  "dred-scott": {
+    "title": "Dred Scott v. Sandford (1857)",
+    "src": "assets/documents/dred-scott.jpg",
+    "alt": "Scanned first page of Dred Scott v. Sandford (1857)",
+    "caption": "First page of the Supreme Court’s decision, as printed in the official U.S. Reports. The case begins halfway down.",
+    "credit": "Library of Congress. No known restrictions on use or reproduction.",
+    "link": "https://www.loc.gov/item/usrep060393/"
+  },
+  "plessy": {
+    "title": "Plessy v. Ferguson (1896)",
+    "src": "assets/documents/plessy.jpg",
+    "alt": "Scanned first page of Plessy v. Ferguson (1896)",
+    "caption": "First page of the decision in the official U.S. Reports. The case begins near the bottom.",
+    "credit": "Library of Congress. No known restrictions on use or reproduction.",
+    "link": "https://www.loc.gov/item/usrep163537/"
+  },
+  "brown": {
+    "title": "Brown v. Board of Education (1954)",
+    "src": "assets/documents/brown.jpg",
+    "alt": "Scanned first page of Brown v. Board of Education (1954)",
+    "caption": "First page of the decision in the official U.S. Reports.",
+    "credit": "Library of Congress. No known restrictions on use or reproduction.",
+    "link": "https://www.loc.gov/item/usrep347483/"
+  },
+  "standard-oil": {
+    "title": "Standard Oil v. United States (1911)",
+    "src": "assets/documents/standard-oil.jpg",
+    "alt": "Scanned first page of Standard Oil v. United States (1911)",
+    "caption": "First page of the decision in the official U.S. Reports.",
+    "credit": "Library of Congress. No known restrictions on use or reproduction.",
+    "link": "https://www.loc.gov/item/usrep221001/"
+  },
+  "cruikshank": {
+    "title": "United States v. Cruikshank (1876)",
+    "src": "assets/documents/cruikshank.jpg",
+    "alt": "Scanned first page of United States v. Cruikshank (1876)",
+    "caption": "First page of the decision in the official U.S. Reports. It freed the men convicted after the Colfax killings.",
+    "credit": "Library of Congress. No known restrictions on use or reproduction.",
+    "link": "https://www.loc.gov/item/usrep092542/"
+  }
+}

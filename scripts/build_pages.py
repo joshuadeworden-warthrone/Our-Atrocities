@@ -20,7 +20,7 @@ TYPE_LABELS = {
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
     "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
-ASSET_V = "20261222e"
+ASSET_V = "20261222f"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}

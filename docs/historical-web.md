@@ -45,9 +45,29 @@ Every quote must appear in a published record, in a confirmed People line, or na
 
 **How are these connected?** `assets/js/web-connect.js` joins the archive's links, the threads and the records each point quotes, then finds the shortest route. Every step shows its own quote. A route never passes through a whole government, because sharing a country says nothing about two people.
 
+**Proof.** Every point and thread has a level, drawn as a line style. Readers can hide any level.
+
+| Level | Line | Use it for |
+|---|---|---|
+| `record` | Solid | A court ruling, an official finding or an original document |
+| `reported` | Dashed | Reporting, history writing or testimony |
+| `alleged` | Dotted | An accusation that no court or inquiry has decided |
+
+The build picks a level from the sources. Set `proof` by hand where it cannot tell. Wording such as "alleges" or "is accused of" must have a level set by hand, or the build fails.
+
+**The other side.** `other` holds court rulings, official findings and what the accused said on the record, each with its own quoted evidence. Media opinion never goes here.
+
+**Hidden, then revealed.** `hidden` has the year something happened (`from`), the year the public learned of it (`to`), `how`, and evidence that names the later year. The slider can run by either year.
+
+**Documents and pictures.** `data/web-documents.json` lists scans of original documents, shown at the top of a point. Other points show the picture already used on their record. Each has a caption, a credit and a link to the original.
+
+**Sources layer.** The Sources button lists every document in a web by how many points rest on it. A record that lists its sources together counts as itself.
+
+**Ownership and monopoly.** The media web shows documented ownership and votes. It never says that an owner ordered a story unless a source proves it. The word "monopoly" is used as fact only where a court or jury found one.
+
 **Reader suggestions.** "Suggest a link we missed" opens a GitHub form (`.github/ISSUE_TEMPLATE/suggest-link.yml`). Suggestions wait in the repository's issues with the label `Suggest a link`. To accept one, open the source, check the exact words, add the link here and close the issue. Nothing is added automatically.
 
-Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<number>`, or `&from=<web>/<point>&to=<web>/<point>` for a route.
+Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<number>` or `&source=<key>`, or `&from=<web>/<point>&to=<web>/<point>` for a route.
 
 ## The small web on each event page
 
