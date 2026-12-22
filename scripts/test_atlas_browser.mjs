@@ -145,6 +145,8 @@ try{
  await page.keyboard.press('Escape');await page.locator('#library-filters').waitFor({state:'hidden'});
  await page.waitForFunction(()=>document.querySelector('#mobile-filters').getAttribute('aria-expanded')==='false');
  assert.ok(await page.locator('.record-media').count()>0,'record cards include media or explicit fallback');
+ await page.locator('#library-query').fill('Peace Corps');
+ await page.waitForFunction(()=>Array.from(document.querySelectorAll('.record-card h3')).some(el=>el.textContent.toLowerCase().includes('peace corps')));
  assert.ok(await page.locator('.record-media-missing').count()>0,'uncatalogued media is labelled');
  await page.locator('#library-query').fill('Civil Rights Act of 1964');
  await page.waitForFunction(()=>document.querySelector('#library-count')?.textContent?.includes('record')&&Array.from(document.querySelectorAll('.record-card h3')).some(el=>el.textContent.toLowerCase().includes('civil rights act')));
