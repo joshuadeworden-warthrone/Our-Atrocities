@@ -1,5 +1,7 @@
 /* The landing page of the Historical Web. scripts/build_web_front.py writes its HTML. Loads after topic-webs.css. */
 .web-main{--edge:max(5vw,calc(50% - 760px));max-width:none;padding-inline:var(--edge)}
+/* An open web needs the room, so it keeps narrower margins. */
+.web-main:has(>#tw-view:not([hidden])){--edge:max(3vw,calc(50% - 796px))}
 /* The menu lines up with the page. */
 @media(min-width:651px){.site-header .header-inner{max-width:none;padding-inline:max(5vw,calc(50% - 760px))}}
 .wf-away :is(#tw-hero,#tw-gallery,#web-archive,#tw-rest){visibility:hidden}

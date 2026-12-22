@@ -162,8 +162,10 @@
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     silk(svg, { spokes: [0, 1, 2, 3, 4, 5].map(function (i) { return { from: i * turn, to: (i + 1) * turn }; }) }, W, H);
     web.brief.forEach(function (b, i) {
-      var button = list.querySelector('[data-point="' + b.point + '"]'), side = W < 760 ? .17 : .2, at = [W * (i % 2 ? 1 - side : side), H * (i < 2 ? .19 : .665)], p = web.points[b.point], way = bow([W / 2, H / 2], at, (i === 0 || i === 3 ? 1 : -1) * .12);
-      places[b.point] = at; button.style.left = at[0] + 'px'; button.style.top = at[1] + 'px';
+      var button = list.querySelector('[data-point="' + b.point + '"]'), side = W < 760 ? .17 : .2, at = [W * (i % 2 ? 1 - side : side), H * (i < 2 ? .19 : .665)], p = web.points[b.point], way, over;
+      button.style.left = at[0] + 'px'; button.style.top = at[1] + 'px';
+      over = button.getBoundingClientRect().bottom + 8 - stage.getBoundingClientRect().bottom; if (over > 0) { at[1] -= over; button.style.top = at[1] + 'px'; } // a long name stays inside
+      places[b.point] = at; way = bow([W / 2, H / 2], at, (i === 0 || i === 3 ? 1 : -1) * .12);
       touch(svg, way.d, 'point', b.point); thread(svg, 'tw-thread is-key', way.d, COLOURS[p.kind], [b.point], 150 + i * 130);
     });
     light(picked); until(); unfold();
