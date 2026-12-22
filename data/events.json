@@ -44089,7 +44089,7 @@
     }
   },
   {
-    "status": "published",
+    "status": "review",
     "related": [
       "great-leap-forward-famine",
       "tiananmen-square-protests"
@@ -44102,7 +44102,7 @@
       },
       {
         "date": "2026-12-22",
-        "change": "Verified: the 1981 party resolution (Tier 1) carries each cited sentence; death toll and wider history moved to additions."
+        "change": "checked against the 1981 party resolution; kept in review because the only account is from the side responsible."
       }
     ],
     "id": "cultural-revolution",
@@ -44166,7 +44166,10 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [],
+    "review_notes": [
+      "Only source is the Chinese Communist Party's own 1981 resolution. Needs independent sources on deaths and persecution (e.g. scholarly estimates by Andrew Walder or Yang Su, survivor and local-gazetteer records) before publishing.",
+      "'Who was affected' must describe the victims (persecuted officials, teachers, 'class enemies', those killed in rural massacres), not the party's losses."
+    ],
     "verified_on": "2026-12-22",
     "additions": [
       "Add a sourced death toll range (scholarly estimates vary widely) and Tier 2 history of the persecution, Red Guards and 'sent-down' youth."
