@@ -1111,13 +1111,33 @@
         "name": "Hugh Thompson Jr.",
         "role": "Army warrant officer and helicopter pilot",
         "what_they_did": "Landed his helicopter between advancing U.S. soldiers and Vietnamese civilians, got the soldiers to stand down while he gathered a group of women, children and elderly people, and reported what he saw when he returned to base [s7].",
-        "what_happened_after": "For years he faced criticism and ostracism and was called unpatriotic, especially after he testified. The Army awarded him the Soldier's Medal in 1998, 30 years later [s7]."
+        "what_happened_after": "For years he faced criticism and ostracism and was called unpatriotic, especially after he testified. The Army awarded him the Soldier's Medal in 1998, 30 years later [s7].",
+        "id": "hugh-thompson-jr",
+        "kind": "witness",
+        "year": "1968",
+        "headline": "Landed between U.S. soldiers and the villagers they were killing, and reported it.",
+        "cost": "Ostracized and called unpatriotic for years. Awarded the Soldier's Medal 30 years later.",
+        "themes": [
+          "war"
+        ]
       },
       {
         "name": "Ronald Ridenhour",
         "role": "Army veteran who heard accounts from soldiers who were there",
         "what_they_did": "Did not witness the killings but kept hearing about them from friends who did. On March 29, 1969, a year after the massacre, he wrote to several government officials, including President Nixon, asking Congress to \"launch an investigation immediately\" [s5][s6].",
-        "what_happened_after": "Seymour Hersh's reporting followed, and in fall 1969 Lt. William Calley was charged with murdering civilians, followed by charges against other soldiers and officers [s5]."
+        "what_happened_after": "Seymour Hersh's reporting followed, and in fall 1969 Lt. William Calley was charged with murdering civilians, followed by charges against other soldiers and officers [s5].",
+        "id": "ronald-ridenhour",
+        "kind": "insider",
+        "year": "1969",
+        "headline": "Wrote to the president and Congress about a massacre the Army had kept quiet.",
+        "cost": "Seymour Hersh's reporting and murder charges against Lt. William Calley followed.",
+        "themes": [
+          "war"
+        ],
+        "quote": {
+          "text": "launch an investigation immediately",
+          "source": "s5"
+        }
       }
     ],
     "accountability": {
@@ -1885,7 +1905,16 @@
         "name": "Joseph Darby",
         "role": "Army reservist (military police) at Abu Ghraib",
         "what_they_did": "Found the abuse photos on a CD that Charles Graner gave him, and alerted the Army's Criminal Investigation Division. He then cooperated with the prosecutions [s6].",
-        "what_happened_after": "His identity as the whistleblower was made public in May 2004, and when he returned to the United States he was placed in protective custody [s6]."
+        "what_happened_after": "His identity as the whistleblower was made public in May 2004, and when he returned to the United States he was placed in protective custody [s6].",
+        "id": "joseph-darby",
+        "kind": "insider",
+        "year": "2004",
+        "headline": "Found the abuse photographs and handed them to Army investigators.",
+        "cost": "His name was made public, and he came home to protective custody.",
+        "themes": [
+          "prison",
+          "war"
+        ]
       }
     ],
     "accountability": {
@@ -2034,6 +2063,14 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how it was carried out, how others failed to stop it, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Jan Karski."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Gerhart Riegner."
       }
     ],
     "id": "holocaust",
@@ -2298,6 +2335,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s21",
+        "tier": 2,
+        "title": "Jan Karski",
+        "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/jan-karski",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -2465,7 +2512,37 @@
           "Many perpetrators went back to their old jobs after the war. [s18]"
         ]
       }
-    }
+    },
+    "exposed_by": [
+      {
+        "id": "jan-karski",
+        "kind": "witness",
+        "year": "1942",
+        "name": "Jan Karski",
+        "role": "Courier for the Polish underground",
+        "headline": "Was smuggled into the Warsaw ghetto so he could tell Allied leaders what he saw.",
+        "what_they_did": "In late 1942 he was smuggled into the Warsaw ghetto and a transit ghetto at Izbica. He carried his account to Allied leaders, and met President Roosevelt in July 1943 [s21].",
+        "what_happened_after": "Allied leaders insisted that defeating Germany must come first. He was later named Righteous Among the Nations and an honorary citizen of Israel [s21].",
+        "cost": "Allied leaders heard him, and said that winning the war came first.",
+        "themes": [
+          "genocide"
+        ]
+      },
+      {
+        "id": "gerhart-riegner",
+        "kind": "witness",
+        "year": "1942",
+        "name": "Gerhart Riegner",
+        "role": "World Jewish Congress representative in Geneva",
+        "headline": "Sent the cable that warned the Allies of a plan to murder Europe's Jews.",
+        "what_they_did": "In August 1942 he sent a warning, through U.S. and British diplomats, that Germany planned to murder the Jews of Europe [s14].",
+        "what_happened_after": "The State Department decided not to pass the message to Rabbi Stephen Wise, for whom it was meant. The news became public in the United States in late November 1942 [s14].",
+        "cost": "The State Department sat on his message. The public learned three months later.",
+        "themes": [
+          "genocide"
+        ]
+      }
+    ]
   },
   {
     "status": "review",
@@ -2593,6 +2670,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how it was carried out, how other countries failed to stop it, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: François Ponchaud."
       }
     ],
     "id": "cambodia-khmer-rouge",
@@ -2914,7 +2995,27 @@
           "After 16 years and about $337 million, the court had convicted three people. [s4]"
         ]
       }
-    }
+    },
+    "exposed_by": [
+      {
+        "id": "francois-ponchaud",
+        "kind": "reporter",
+        "year": "1976",
+        "name": "François Ponchaud",
+        "role": "French Catholic priest who had lived in Cambodia",
+        "headline": "Gathered refugees' accounts when much of the world did not want to believe them.",
+        "what_they_did": "He collected the accounts of refugees, wrote in Le Monde in February 1976, and published Cambodia: Year Zero in 1977 [s6].",
+        "what_happened_after": "Critics said he was embellishing. He was later vindicated. He died on January 17, 2025 [s6].",
+        "cost": "Accused of embellishing, and later vindicated.",
+        "themes": [
+          "genocide"
+        ],
+        "quote": {
+          "text": "We cannot make use of the deaths of millions of Khmers to defend our own theories or projects for society.",
+          "source": "s6"
+        }
+      }
+    ]
   },
   {
     "status": "published",
@@ -3284,6 +3385,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how it was carried out, how others failed to stop it, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Mukesh Kapila."
       }
     ],
     "id": "darfur-genocide",
@@ -3571,7 +3676,27 @@
           "Three men wanted by the court for crimes in Darfur have still not been handed over. [s11]"
         ]
       }
-    }
+    },
+    "exposed_by": [
+      {
+        "id": "mukesh-kapila",
+        "kind": "insider",
+        "year": "2004",
+        "name": "Mukesh Kapila",
+        "role": "United Nations resident and humanitarian coordinator in Sudan",
+        "headline": "The UN's top official in Sudan went to the press when his warnings went nowhere.",
+        "what_they_did": "As the UN's resident coordinator in Sudan in 2003 and 2004, he went to Nairobi and told the world's media what was happening in Darfur [s8].",
+        "what_happened_after": "The UN withdrew him, and his mainstream UN career ended [s8].",
+        "cost": "The UN withdrew him, and his career there ended.",
+        "themes": [
+          "genocide"
+        ],
+        "quote": {
+          "text": "In not being able to prevent the worst of what happened in Darfur, I consider I failed.",
+          "source": "s8"
+        }
+      }
+    ]
   },
   {
     "status": "published",
@@ -5705,6 +5830,10 @@
       {
         "date": "2026-12-22",
         "change": "Rewrote against the University of Minnesota CHGS page and the 2015 demographic study: quotas, grain seizure, blacklisting, January 1933 directives, 2006 law. Unsourced Commission finding and Davies–Wheatcroft position moved to additions. Stays in review for a readable Tier 1 source."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Gareth Jones."
       }
     ],
     "id": "holodomor",
@@ -5814,6 +5943,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Reporting Ukraine 90 years ago: the Welsh journalist who helped uncover Stalin's genocide",
+        "publisher": "The Conversation",
+        "url": "https://theconversation.com/reporting-ukraine-90-years-ago-the-welsh-journalist-who-uncovered-stalins-genocide-200949",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "review_notes": [
@@ -5828,6 +5967,27 @@
       "Add the 1988 Commission's genocide finding with a quote once the report text opens.",
       "Add Davies and Wheatcroft, The Years of Hunger (2004), for the view that Stalin's policies caused the famine without aiming to destroy Ukrainians as a group.",
       "Add a source for famine in Kazakhstan, the Volga and the North Caucasus (see the Kazakh famine entry)."
+    ],
+    "exposed_by": [
+      {
+        "id": "gareth-jones",
+        "kind": "reporter",
+        "year": "1933",
+        "name": "Gareth Jones",
+        "role": "Welsh journalist",
+        "headline": "Walked through starving villages and reported the famine Moscow denied.",
+        "what_they_did": "In March 1933 he went undercover into Ukraine, walked through villages and collective farms, and reported what starving people told him [s5].",
+        "what_happened_after": "The Soviet authorities and Walter Duranty of the New York Times denounced his account, and he was banned from the Soviet Union. In August 1935, the day before his 30th birthday, he was found shot. Soviet involvement is suspected but has not been proven [s5].",
+        "cost": "Denounced in the New York Times, banned from the Soviet Union, and found shot at 29.",
+        "themes": [
+          "genocide"
+        ],
+        "quote": {
+          "text": "There is no bread. We are dying.",
+          "source": "s5",
+          "by": "What villagers told him, from his diary"
+        }
+      }
     ]
   },
   {
@@ -12939,6 +13099,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "After exposing FBI's agenda against left in '71, burglars leave the shadows",
+        "publisher": "WHYY",
+        "url": "https://whyy.org/articles/after-exposing-fbis-agenda-against-the-left-in-71-burglars-leave-the-shadows",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "related": [
@@ -12958,6 +13128,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: how it was carried out, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: John and Bonnie Raines, Keith Forsyth."
       }
     ],
     "theory": {
@@ -13117,7 +13291,29 @@
           }
         ]
       }
-    }
+    },
+    "exposed_by": [
+      {
+        "id": "media-burglars",
+        "kind": "witness",
+        "year": "1971",
+        "name": "John and Bonnie Raines, Keith Forsyth",
+        "role": "With five others, the burglars of the FBI office in Media, Pennsylvania",
+        "headline": "Broke into an FBI office and mailed out the files that led to COINTELPRO.",
+        "what_they_did": "On March 8, 1971, eight people broke into the FBI office in Media, Pennsylvania, and took its files. The Washington Post published the stolen documents, and leads in them later helped reporters expose COINTELPRO [s7].",
+        "what_happened_after": "None of them was caught. They kept the secret until 2014, when a book by Betty Medsger told their story, long after the statute of limitations had run out [s7].",
+        "cost": "Never caught. They lived with the secret for 43 years.",
+        "themes": [
+          "secrets",
+          "protest"
+        ],
+        "quote": {
+          "text": "In extraordinary times, when the ordinary business of government is not being done by government,",
+          "source": "s7",
+          "by": "John Raines"
+        }
+      }
+    ]
   },
   {
     "id": "tuskegee-syphilis-study",
@@ -13370,7 +13566,16 @@
         "name": "Peter Buxtun",
         "role": "U.S. Public Health Service employee in San Francisco",
         "what_they_did": "Raised ethical objections in a 1966 letter to CDC officials. In 1967 they called him to Atlanta and scolded him, and agency leaders kept rejecting his complaints. In 1972 he gave documents to the Associated Press; Jean Heller's story ran on July 25, 1972 [s4].",
-        "what_happened_after": "The story led to congressional hearings and a class-action lawsuit settled for $10 million, and the study was ended about four months later [s4]."
+        "what_happened_after": "The story led to congressional hearings and a class-action lawsuit settled for $10 million, and the study was ended about four months later [s4].",
+        "id": "peter-buxtun",
+        "kind": "insider",
+        "year": "1972",
+        "headline": "Objected for six years, then gave the documents to the Associated Press.",
+        "cost": "Scolded by the agency. After the story ran, the 40-year study was ended.",
+        "themes": [
+          "health",
+          "racism"
+        ]
       }
     ],
     "came_out": [
@@ -13727,6 +13932,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Tiny reporter at a small paper writes a big story",
+        "publisher": "High Country News",
+        "url": "https://www.hcn.org/issues/issue-2/tiny-reporter-at-a-small-paper-writes-a-big-story/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "related": [
@@ -13745,6 +13960,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: rebuilt from the ACHRE summary, Clinton's October 3, 1995 remarks and the 1997 White House response (all Tier 1); Fernald, prisoners and settlement amount moved to additions until sourced."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Eileen Welsome."
       }
     ],
     "declassified": [
@@ -13777,6 +13996,23 @@
     ],
     "additions": [
       "Source the Fernald School cereal studies, the Oregon and Washington prisoner experiments, Eileen Welsome's reporting and the 1998 Fernald settlement (ACHRE report chapters)."
+    ],
+    "exposed_by": [
+      {
+        "id": "eileen-welsome",
+        "kind": "reporter",
+        "year": "1993",
+        "name": "Eileen Welsome",
+        "role": "Neighborhoods reporter at the Albuquerque Tribune",
+        "headline": "Followed a footnote for years to name people who had been injected with plutonium.",
+        "what_they_did": "A footnote in a declassified document led her to 18 people who had been injected with plutonium. She identified five of them, found the family of Elmer Allen in 1992, and published a three-part series in November 1993 [s6].",
+        "what_happened_after": "The Energy Department acknowledged the experiments, and Secretary Hazel O'Leary pledged to seek compensation [s6].",
+        "cost": "The government admitted the experiments and pledged to seek compensation.",
+        "themes": [
+          "health",
+          "secrets"
+        ]
+      }
     ]
   },
   {
@@ -14953,6 +15189,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "U.S. appeals court ruling on NSA phone surveillance (September 3, 2020)",
+        "publisher": "RTÉ News",
+        "url": "https://www.rte.ie/news/2020/0903/1162900-us-nsa-snowden",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "related": [
@@ -14973,6 +15219,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: Clapper's testimony now cited to the March 12, 2013 hearing record (Tier 1); PCLOB findings rechecked; unsourced charges and the 2015 law moved to additions; each sentence cited."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Edward Snowden."
       }
     ],
     "declassified": [
@@ -15046,6 +15296,26 @@
     ],
     "additions": [
       "Source the USA FREEDOM Act of 2015 ending bulk collection, and the Espionage Act charges against Snowden, then restore the question of whether the leak was justified."
+    ],
+    "exposed_by": [
+      {
+        "id": "edward-snowden",
+        "kind": "insider",
+        "year": "2013",
+        "name": "Edward Snowden",
+        "role": "Former NSA contractor",
+        "headline": "Showed that the NSA was collecting records of Americans' phone calls in bulk.",
+        "what_they_did": "In 2013, through the Guardian, he disclosed that the NSA was collecting Americans' telephone records on a mass scale [s4].",
+        "what_happened_after": "He fled to Russia and, as of 2020, still faced U.S. espionage charges. That year a federal appeals court found that the program had violated the Foreign Intelligence Surveillance Act [s4].",
+        "cost": "Fled to Russia, facing espionage charges. A federal appeals court later found the program unlawful.",
+        "themes": [
+          "secrets"
+        ],
+        "quote": {
+          "text": "I never imagined that I would live to see our courts condemn the NSA's activities as unlawful.",
+          "source": "s4"
+        }
+      }
     ]
   },
   {
@@ -21179,6 +21449,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "W. Mark Felt, Watergate's 'Deep Throat,' Dies At 95",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2008/12/19/98494959/w-mark-felt-watergates-deep-throat-dies-at-95",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "related": [
@@ -21202,6 +21482,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how it was carried out, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Mark Felt."
       }
     ],
     "theory": {
@@ -21422,7 +21706,23 @@
           "The law that set up independent counsels after Watergate expired in 1999. [s11]"
         ]
       }
-    }
+    },
+    "exposed_by": [
+      {
+        "id": "mark-felt",
+        "kind": "insider",
+        "year": "1972",
+        "name": "Mark Felt",
+        "role": "Associate director of the FBI, known for decades only as \"Deep Throat\"",
+        "headline": "The FBI's second in command, he guided the Washington Post on Watergate.",
+        "what_they_did": "As the FBI's second in command, he leaked key information to The Washington Post during the Watergate scandal [s12].",
+        "what_happened_after": "He was publicly identified as \"Deep Throat\" in a 2005 Vanity Fair article, more than 30 years later. He died in 2008, aged 95 [s12].",
+        "cost": "Kept his part secret for more than 30 years.",
+        "themes": [
+          "secrets"
+        ]
+      }
+    ]
   },
   {
     "id": "big-tobacco-concealment",
@@ -21541,6 +21841,26 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Jeffrey Wigand timeline, Inside the Tobacco Deal",
+        "publisher": "PBS Frontline",
+        "url": "https://www.pbs.org/wgbh/pages/frontline/shows/settlement/timelines/wigand.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Battling Big Tobacco",
+        "publisher": "CBS News, 60 Minutes",
+        "url": "https://www.cbsnews.com/news/battling-big-tobacco",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "related": [],
@@ -21557,6 +21877,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: rebuilt on the 2006 final judgment and opinion (Tier 1, justice.gov): the 1953 Plaza Hotel meeting, the 1954 Frank Statement (448 newspapers), the RICO liability and the corrective statements; unconfirmed claims moved to additions; each sentence cited."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Jeffrey Wigand."
       }
     ],
     "theory": {
@@ -21667,6 +21991,27 @@
       "Quote Judge Kessler's finding that the companies 'lied, misrepresented, and deceived the American public' from the opinion (s5; the text past the first 100,000 characters wasn't read here).",
       "Restore the question of whether this counts as a government-backed wrong, with sources.",
       "Source the 'Doubt is our product' memo, the Master Settlement Agreement's estimated $206 billion over 25 years, the 1994 document leak and the start of corrective statements in 2017."
+    ],
+    "exposed_by": [
+      {
+        "id": "jeffrey-wigand",
+        "kind": "insider",
+        "year": "1995",
+        "name": "Jeffrey Wigand",
+        "role": "Former vice president of research at Brown & Williamson",
+        "headline": "A tobacco company's head of research, he told the public what it knew about nicotine.",
+        "what_they_did": "He was fired in 1993 and bound by a lifelong confidentiality agreement, but helped the Food and Drug Administration and then spoke publicly about the company on 60 Minutes [s8][s9].",
+        "what_happened_after": "The company sued him, and he needed bodyguards. By 1997 he was teaching high-school science for about $30,000 a year. The suit was dropped as part of the industry's settlement with the states [s8][s9].",
+        "cost": "Sued and placed under guard. He went on to teach high-school science.",
+        "themes": [
+          "health",
+          "secrets"
+        ],
+        "quote": {
+          "text": "We're in a nicotine delivery business",
+          "source": "s9"
+        }
+      }
     ]
   },
   {
@@ -28141,6 +28486,10 @@
       {
         "date": "2026-12-22",
         "change": "Added the Nanjing memorial hall as a stronger source for the execution of Tani Hisao."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: John Magee."
       }
     ],
     "id": "nanjing-massacre",
@@ -28307,6 +28656,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "John Magee, The Nanking Massacre Project",
+        "publisher": "Yale Divinity School Library",
+        "url": "https://divinity-adhoc.library.yale.edu/nanking/Magee.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -28412,7 +28771,23 @@
           "Japan’s government gives no number of its own for the dead. It says there are “numerous theories.” [s2]"
         ]
       }
-    }
+    },
+    "exposed_by": [
+      {
+        "id": "john-magee",
+        "kind": "witness",
+        "year": "1937",
+        "name": "John Magee",
+        "role": "American Episcopal missionary in Nanjing",
+        "headline": "Stayed in the city, helped run a refugee hospital, and filmed what he saw.",
+        "what_they_did": "He helped to set up a refugee hospital and chaired the city's branch of the International Red Cross. The films he made there, sent to the West, were among the first visual records of the massacre [s10].",
+        "what_happened_after": "After the war he was a witness at the Tokyo Trial [s10].",
+        "cost": "Testified at the Tokyo Trial after the war.",
+        "themes": [
+          "war"
+        ]
+      }
+    ]
   },
   {
     "status": "published",
@@ -30493,6 +30868,14 @@
       {
         "date": "2026-12-22",
         "change": "Verified: methods and the Commission of Inquiry now cited to the Breac study of the Casement report; Casement's population finding rechecked; U.S. role and 1908 annexation cited to the State Department (Tier 1); each sentence cited."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: E. D. Morel."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Roger Casement."
       }
     ],
     "id": "congo-free-state",
@@ -30617,6 +31000,26 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The men who exposed the horrors of Leopold's Congo",
+        "publisher": "The Brussels Times",
+        "url": "https://brusselstimes.com/1602653/the-men-who-exposed-the-horrors-of-leopolds-congo",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Morel, Edmund Dene",
+        "publisher": "1914-1918 Online, International Encyclopedia of the First World War",
+        "url": "https://encyclopedia.1914-1918-online.net/article/morel-edmund-dene/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -30631,7 +31034,41 @@
       "'Figures as high as 10 million are widely quoted but contested' was cut: not in the cited sources. Add Hochschild (1998) and a critique (Vansina, Vanthemsche).",
       "Source the Force Publique's role, the burning of villages, and the U.S. recognition of Leopold's association's flag on April 22, 1884 (FRUS 1885 documents)."
     ],
-    "verified_on": "2026-12-22"
+    "verified_on": "2026-12-22",
+    "exposed_by": [
+      {
+        "id": "ed-morel",
+        "kind": "insider",
+        "year": "1901",
+        "name": "E. D. Morel",
+        "role": "Clerk at a Liverpool shipping line",
+        "headline": "Saw rubber and ivory come out of Congo on ships that went back full of guns.",
+        "what_they_did": "Working for a Liverpool shipping company, he saw ships arrive from Congo full of rubber and ivory, and go back carrying mostly officers, guns and ammunition. He quit in 1901 to campaign, and in 1904 helped to found the Congo Reform Association [s6].",
+        "what_happened_after": "During the First World War he was sentenced to six months' hard labour for sending anti-war writing to a neutral country [s7].",
+        "cost": "Gave up his career. Later jailed for his writing against the First World War.",
+        "themes": [
+          "slavery"
+        ],
+        "quote": {
+          "text": "Nothing was going in to pay for what was coming out.",
+          "source": "s6"
+        }
+      },
+      {
+        "id": "roger-casement",
+        "kind": "insider",
+        "year": "1903",
+        "name": "Roger Casement",
+        "role": "British consul in Congo",
+        "headline": "Spent three months taking down survivors' testimony for an official report.",
+        "what_they_did": "As British consul he spent three months interviewing survivors, and wrote the official report that set out the abuses [s1][s6].",
+        "what_happened_after": "He was knighted, resigned in 1913 and joined the cause of Irish independence. Britain hanged him for high treason in 1916 [s6].",
+        "cost": "Knighted by Britain, then hanged by it in 1916 over Irish independence.",
+        "themes": [
+          "slavery"
+        ]
+      }
+    ]
   },
   {
     "status": "published",
@@ -31135,6 +31572,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: EJI count corrected from 4,400 to 4,084 plus 300+; public law checked on govinfo"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Ida B. Wells."
       }
     ],
     "id": "racial-terror-lynching",
@@ -31201,6 +31642,16 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened (govinfo; congress.gov blocks this fetcher) 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Ida B. Wells Honored with Posthumous Pulitzer",
+        "publisher": "Equal Justice Initiative",
+        "url": "https://eji.org/news/ida-b-wells-honored-with-posthumous-pulitzer/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "us_role": {
@@ -31211,7 +31662,23 @@
     "additions": [
       "'Congress failed to pass a federal anti-lynching law for more than a century' was cut: not in the sources opened."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "exposed_by": [
+      {
+        "id": "ida-b-wells",
+        "kind": "reporter",
+        "year": "1892",
+        "name": "Ida B. Wells",
+        "role": "Editor and part owner of the Free Speech and Headlight in Memphis",
+        "headline": "Reported on lynching when it could have cost her life, and kept publishing.",
+        "what_they_did": "After three of her friends were lynched in March 1892, she turned her reporting against lynching, and published the pamphlet Southern Horrors later that year [s3].",
+        "what_happened_after": "On May 27, 1892, while she was away, a white mob destroyed her newspaper's office and threatened her if she came back. She moved to New York. She was honored with a Pulitzer Prize citation long after her death [s3].",
+        "cost": "A mob destroyed her newspaper and threatened her if she came home.",
+        "themes": [
+          "racism"
+        ]
+      }
+    ]
   },
   {
     "status": "published",
@@ -33127,6 +33594,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: added the Inter-American Court's 2012 judgment (Tier 1) for dates, places, victim counts, exhumations and the U.S. role; each sentence cited."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Raymond Bonner, Alma Guillermoprieto and Susan Meiselas."
       }
     ],
     "id": "el-mozote-massacre",
@@ -33193,6 +33664,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The High Price of Doing Journalism in El Salvador",
+        "publisher": "PBS Frontline",
+        "url": "https://www.pbs.org/wgbh/frontline/article/el-mozote-massacre-journalism-el-salvador",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "us_role": {
@@ -33204,7 +33685,24 @@
     },
     "review_notes": [],
     "parent": "el-salvador-civil-war",
-    "verified_on": "2026-12-22"
+    "verified_on": "2026-12-22",
+    "exposed_by": [
+      {
+        "id": "el-mozote-reporters",
+        "kind": "reporter",
+        "year": "1982",
+        "name": "Raymond Bonner, Alma Guillermoprieto and Susan Meiselas",
+        "role": "Two reporters and a photographer",
+        "headline": "Crossed rebel territory to a village where almost no one was left to speak.",
+        "what_they_did": "They traveled through rebel-held territory to reach El Mozote, and reported and photographed what had been done there [s3].",
+        "what_happened_after": "The Reagan administration attacked the stories, and officials insisted there had been a firefight. Exhumations after the 1992 peace accords showed that the reporters had been right [s3].",
+        "cost": "Attacked by the Reagan administration. The exhumations proved them right.",
+        "themes": [
+          "war",
+          "children"
+        ]
+      }
+    ]
   },
   {
     "status": "review",
@@ -33220,6 +33718,10 @@
       {
         "date": "2026-12-18",
         "change": "NSA briefing book checked; Ford quote added; toll replaced with the estimates on the page (CAVR figure uncited). Stays in review: needs Tier 1."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Max Stahl and Saskia Kouwenberg."
       }
     ],
     "id": "east-timor-occupation",
@@ -33288,6 +33790,16 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Footage of a massacre that changed history of Timor-Leste",
+        "publisher": "The Irish Times",
+        "url": "https://www.irishtimes.com/news/world/asia-pacific/footage-of-a-massacre-that-changed-history-of-timor-leste-1.3286091",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "us_role": {
@@ -33297,7 +33809,29 @@
     "review_notes": [
       "Add the CAVR (Chega!) report as a Tier 1 source; s1 is Tier 2 (it reproduces the declassified meeting record)."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "exposed_by": [
+      {
+        "id": "max-stahl",
+        "kind": "reporter",
+        "year": "1991",
+        "name": "Max Stahl and Saskia Kouwenberg",
+        "role": "A filmmaker and a journalist",
+        "headline": "Filmed the Santa Cruz massacre, buried the film in a grave, and got it out.",
+        "what_they_did": "On November 12, 1991, Stahl filmed Indonesian soldiers shooting mourners at the Santa Cruz cemetery in Dili, and buried two rolls of film in a grave. Kouwenberg then carried the film out of the country hidden in her clothes [s2].",
+        "what_happened_after": "Stahl was arrested and interrogated for nine hours before he could go back for the film [s2].",
+        "cost": "Arrested and questioned for nine hours before he could go back for the film.",
+        "themes": [
+          "war",
+          "protest"
+        ],
+        "quote": {
+          "text": "They saw the camera, and they wanted the world to see.",
+          "source": "s2",
+          "by": "Max Stahl"
+        }
+      }
+    ]
   },
   {
     "status": "review",
@@ -38160,7 +38694,16 @@
         "name": "Daniel Ellsberg",
         "role": "RAND analyst who had worked on the study",
         "what_they_did": "With RAND colleague Anthony Russo, copied the roughly 7,000 pages of classified documents. He first showed them to a few senators who opposed the war, then gave them to New York Times reporter Neil Sheehan; the first story ran on June 13, 1971, and he shared another copy with The Washington Post [s4].",
-        "what_happened_after": "He was charged under the Espionage Act, with charges that together threatened 115 years in prison. Government operatives broke into his psychiatrist's office looking for his file, and when that and other illegal acts came to light, the judge dismissed the charges [s4]."
+        "what_happened_after": "He was charged under the Espionage Act, with charges that together threatened 115 years in prison. Government operatives broke into his psychiatrist's office looking for his file, and when that and other illegal acts came to light, the judge dismissed the charges [s4].",
+        "id": "daniel-ellsberg",
+        "kind": "insider",
+        "year": "1971",
+        "headline": "Copied 7,000 secret pages on how the public had been misled about Vietnam.",
+        "cost": "Faced 115 years in prison. The judge dismissed the case over government crimes against him.",
+        "themes": [
+          "war",
+          "secrets"
+        ]
       }
     ],
     "came_out": [
@@ -44443,6 +44986,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Ed Pierson."
       }
     ],
     "id": "boeing-737-max",
@@ -44557,6 +45104,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Former Boeing manager says he warned company of problems prior to 737 crashes",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/news/us-news/former-boeing-manager-says-he-warned-company-problems-prior-737-n1098536",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "us_role": {
@@ -44677,7 +45234,27 @@
         ],
         "today": "Since 2022 the FAA must approve each new Boeing or other company employee chosen to do safety checks on its behalf. [s7]"
       }
-    }
+    },
+    "exposed_by": [
+      {
+        "id": "ed-pierson",
+        "kind": "insider",
+        "year": "2018",
+        "name": "Ed Pierson",
+        "role": "Manager on Boeing's 737 MAX production team",
+        "headline": "Told his bosses to stop the production line before the first crash.",
+        "what_they_did": "On June 9, 2018, before the first crash, he emailed Boeing about conditions at the factory and recommended shutting down production. In February 2019, before the second crash, he wrote to the board. He later told his story to a House committee [s8].",
+        "what_happened_after": "Production was not stopped. Boeing said that any link between his concerns and the crashes \"is completely unfounded\" [s8].",
+        "cost": "His warning was not acted on. Boeing calls the link he drew to the crashes \"completely unfounded.\"",
+        "themes": [
+          "secrets"
+        ],
+        "quote": {
+          "text": "Frankly right now all my internal warning bells are going off",
+          "source": "s8"
+        }
+      }
+    ]
   },
   {
     "status": "published",
@@ -44691,6 +45268,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: PFOA reporting violations 1981–2004 checked against the EPA release (December 14, 2005)"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Wilbur Tennant and Rob Bilott."
       }
     ],
     "id": "dupont-pfoa",
@@ -44741,6 +45322,16 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Robert Bilott",
+        "publisher": "Right Livelihood",
+        "url": "https://rightlivelihood.org/?p=4708",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "us_role": {
@@ -44761,6 +45352,28 @@
       {
         "how": "inquiry",
         "quote": "The EPA charged that from as early as 1981 to as recently as 2004 DuPont failed to report information"
+      }
+    ],
+    "exposed_by": [
+      {
+        "id": "rob-bilott",
+        "kind": "insider",
+        "year": "1998",
+        "name": "Wilbur Tennant and Rob Bilott",
+        "role": "A cattle farmer near Parkersburg, West Virginia, and the lawyer he called",
+        "headline": "A farmer's dying cattle led a lawyer to what was in the water of 70,000 people.",
+        "what_they_did": "In 1998 Tennant, whose cattle were dying, contacted Bilott. Bilott sent the Environmental Protection Agency a 972-page submission, and in August 2001 filed a class action for almost 70,000 people [s2].",
+        "what_happened_after": "In 2017 DuPont agreed to settle about 3,500 cases for $671.7 million. Bilott received the Right Livelihood Award [s2].",
+        "cost": "It took 19 years to reach the $671.7 million settlement.",
+        "themes": [
+          "health",
+          "secrets"
+        ],
+        "quote": {
+          "text": "You shouldn't have to wait for people to get sick before you can prove a chemical shouldn't be on the market.",
+          "source": "s2",
+          "by": "Rob Bilott"
+        }
       }
     ]
   },
@@ -45781,6 +46394,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: added the Supreme Court of India's 2023 order (Tier 1) for the $470 million settlement and the government's 5,295 death figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Rajkumar Keswani."
       }
     ],
     "id": "bhopal-gas-disaster",
@@ -46042,7 +46659,23 @@
         ],
         "today": "In the United States, plants must tell local authorities about the hazardous chemicals they hold and about certain releases, and local committees must keep an emergency plan. [s6]"
       }
-    }
+    },
+    "exposed_by": [
+      {
+        "id": "rajkumar-keswani",
+        "kind": "reporter",
+        "year": "1982",
+        "name": "Rajkumar Keswani",
+        "role": "Journalist in Bhopal",
+        "headline": "Warned in print, two years before the gas leak, that the plant would kill.",
+        "what_they_did": "After a nine-month investigation of the Union Carbide plant, he published articles in 1982 and 1984 warning of a disaster [s2].",
+        "what_happened_after": "His warnings were not heeded. He received the B. D. Goenka Award in 1985 and died on May 21, 2021 [s2].",
+        "cost": "No one acted. The leak he had warned about came in December 1984.",
+        "themes": [
+          "health"
+        ]
+      }
+    ]
   },
   {
     "status": "published",
@@ -46143,6 +46776,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how it was carried out, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Dr. Peter Bryce."
       }
     ],
     "id": "canada-residential-schools",
@@ -46353,7 +46990,29 @@
           "The commission made 94 calls to action. By September 2025 about 13 were complete, by the count of the Assembly of First Nations. [s7]"
         ]
       }
-    }
+    },
+    "exposed_by": [
+      {
+        "id": "peter-bryce",
+        "kind": "doctor",
+        "year": "1907",
+        "name": "Dr. Peter Bryce",
+        "role": "Chief medical officer for Indian Affairs in Canada",
+        "headline": "Counted the children who were dying in residential schools, and told his government.",
+        "what_they_did": "His 1907 report found that in 15 schools with full records, 24 percent of all pupils were known to be dead [s3].",
+        "what_happened_after": "Duncan Campbell Scott, a senior official, blocked the release of his findings and halted his work. He was forced to retire in 1921, and published The Story of a National Crime himself in 1922 [s3].",
+        "cost": "His work was halted and he was forced to retire. He published it himself.",
+        "themes": [
+          "children",
+          "racism",
+          "health"
+        ],
+        "quote": {
+          "text": "this trail of disease and death has gone on almost unchecked by any serious efforts",
+          "source": "s3"
+        }
+      }
+    ]
   },
   {
     "status": "published",
@@ -46374,6 +47033,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: all sources opened Dec 22 with the accountability work; Tier 1 state reports carry the main text, which already cites each sentence. Death figures moved to additions."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Dr. Mona Hanna-Attisha."
       }
     ],
     "id": "flint-water-crisis",
@@ -46474,6 +47137,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Pediatrician Who Uncovered Flint Water Crisis Recounts Experience",
+        "publisher": "NIH Record",
+        "url": "https://nihrecord.nih.gov/2021/04/30/pediatrician-who-uncovered-flint-water-crisis-recounts-experience",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22"
       }
     ],
     "us_role": {
@@ -46601,6 +47274,27 @@
     },
     "additions": [
       "Add lead and Legionnaires' death figures, each with a source (e.g., EPA OIG)."
+    ],
+    "exposed_by": [
+      {
+        "id": "mona-hanna-attisha",
+        "kind": "doctor",
+        "year": "2015",
+        "name": "Dr. Mona Hanna-Attisha",
+        "role": "Pediatrician in Flint",
+        "headline": "Compared children's blood tests and showed that lead was rising with the new water.",
+        "what_they_did": "She reviewed the blood tests of Flint children under five, found lead levels rising after the water was switched, and announced it at a press conference [s7].",
+        "what_happened_after": "State officials accused her of \"slicing and dicing\" the data and of \"causing near hysteria.\" The state then found that its own research agreed with hers [s7].",
+        "cost": "Accused by the state of \"causing near hysteria.\" Its own data then agreed with hers.",
+        "themes": [
+          "health",
+          "children"
+        ],
+        "quote": {
+          "text": "I don't want to be vindicated. I just want the kids to be protected.",
+          "source": "s7"
+        }
+      }
     ]
   },
   {
@@ -47507,6 +48201,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: read-through done; Japan's Ministry of the Environment summary (Tier 1) carries each cited sentence."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added who exposed it: Dr. Hajime Hosokawa."
       }
     ],
     "id": "minamata-disease",
@@ -47714,7 +48412,24 @@
         ],
         "today": "The treaty requires its member countries to ban new mercury mines and to control mercury in products, factories and power plants. [s6]"
       }
-    }
+    },
+    "exposed_by": [
+      {
+        "id": "hajime-hosokawa",
+        "kind": "doctor",
+        "year": "1959",
+        "name": "Dr. Hajime Hosokawa",
+        "role": "Director of the Chisso company's own hospital",
+        "headline": "Found that his own company's waste caused the disease.",
+        "what_they_did": "He fed the factory's waste to cats. On October 7, 1959, cat 400 developed the disease. The company kept the finding secret and prohibited further studies [s2].",
+        "what_happened_after": "He resigned in April 1962. In 1970 he testified against the company from his hospital bed, and died later that year [s2].",
+        "cost": "Silenced by the company. He testified from his hospital bed in the year he died.",
+        "themes": [
+          "health",
+          "secrets"
+        ]
+      }
+    ]
   },
   {
     "status": "published",
