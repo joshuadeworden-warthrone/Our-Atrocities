@@ -508,7 +508,64 @@
     }, true);
   }
 
-  window.Theia = { parse: function (q) { return load().then(function () { return parse(q); }); }, edit: function () { if (box) expand(); },
+  /* ---------- Finding things in any other list: web points, people, terms, histories ---------- */
+  // items: [{ name, find }]. Returns { items, read } best first, where read says what a typo or another name was read as.
+  // Needs no data file, so every search bar can use it straight away.
+  var listTerms = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function termsOf(item) {
+    var had = listTerms && listTerms.get(item); if (had) return had;
+    var uniq = function (s) { var on = {}; return tokens(s).filter(function (t) { return on[t] ? false : (on[t] = 1); }); };
+    had = { name: uniq(item.name), all: uniq(item.name + ' ' + (item.find || '')), norm: norm(item.name) }; if (listTerms) listTerms.set(item, had); return had;
+  }
+  function wordScore(d, t) {
+    // One and two letters ("us", "uk") must be whole words; longer ones may still be being typed.
+    var hit = function (w) { return w === t ? 2 : t.length > 2 && w.indexOf(t) === 0 ? 1 : 0; }, best = 0, i;
+    for (i = 0; i < d.name.length; i++) best = Math.max(best, hit(d.name[i]) * 7);
+    if (!best) for (i = 0; i < d.all.length; i++) best = Math.max(best, hit(d.all[i]) * 2);
+    return best;
+  }
+  function rankList(q, items, bonus) {
+    var whole = norm(q), empty = { items: [], read: '' }; if (!whole) return empty;
+    var ds = items.map(termsOf);
+    function done(rows, read) { return { read: read || '', items: rows.sort(function (a, b) { return b[0] - a[0] || String(a[1].name).localeCompare(String(b[1].name)); }).map(function (r) { return r[1]; }) }; }
+    function run(terms, share) {
+      if (!terms.length) return [];
+      var weight = terms.map(function (t) { var n = 0; ds.forEach(function (d) { if (wordScore(d, t)) n++; }); return Math.log(1 + ds.length / (n + 0.5)); }), total = weight.reduce(function (a, b) { return a + b; }, 0), rows = [];
+      items.forEach(function (it, i) {
+        var got = 0, score = 0; terms.forEach(function (t, j) { var s = wordScore(ds[i], t); /* a loose match counts whole words only (14 in the name, 4 in the text) */ if (share < 1 && s !== 14 && s !== 4) s = 0; if (s) { got += weight[j]; score += s; } });
+        if (got < total * share - 1e-9 || !got) return;
+        if (ds[i].norm === whole) score += 60; else if (ds[i].norm.indexOf(whole) === 0) score += 30;
+        rows.push([score + (share < 1 ? got * 10 : 0) + (bonus ? bonus(it) : 0), it]);
+      });
+      return rows;
+    }
+    var terms = tokens(q);
+    // A name made only of small words ("The Who", "Time") is looked for as it was typed.
+    if (!terms.length) return done(items.filter(function (it, i) { return (' ' + ds[i].norm).indexOf(' ' + whole) !== -1; }).map(function (it) { return [bonus ? bonus(it) : 0, it]; }));
+    var rows = run(terms, 1); if (rows.length) return done(rows);
+    // Written apart or together: "JP Morgan" is JPMorgan.
+    var joined = whole.replace(/ /g, ''); if (joined !== whole) { rows = run([joined], 1); if (rows.length) return done(rows); }
+    // Another name for the same thing: "Tamerlane" is Timur, "Britain" is the United Kingdom.
+    var other = expandAliases(whole).split(' ').map(function (w) { return ENTITY_ALIASES[w] ? norm(ENTITY_ALIASES[w]) : w; }).join(' ');
+    if (other !== whole) { rows = run(tokens(other), 1); if (rows.length) return done(rows, other); }
+    // A typo: swap each unknown word for the closest word in this list.
+    var vocab = {}; ds.forEach(function (d) { d.all.forEach(function (t) { vocab[t] = (vocab[t] || 0) + 1; }); });
+    var words = Object.keys(vocab), swaps = {}, fix = function (t) {
+      if (t.length < 4 || /^\d+$/.test(t) || df[t] || words.some(function (w) { return w.indexOf(t) === 0; })) return t;
+      var max = t.length >= 7 ? 2 : 1, best = null; words.forEach(function (w) { var d = editDistance(t, w, max); if (d <= max && (!best || d < best[0] || (d === best[0] && vocab[w] > vocab[best[1]]))) best = [d, w]; });
+      if (best) swaps[t] = best[1]; return best ? best[1] : t;
+    }, fixed = terms.map(fix);
+    var read = Object.keys(swaps).length ? String(q).trim().split(/\s+/).map(function (w) { return swaps[stem(norm(w))] || w; }).join(' ') : '';
+    if (read) { rows = run(fixed, 1); if (rows.length) return done(rows, read); }
+    if (joined !== whole && joined.length < 16 && !rows.length) { var one = fix(joined); if (one !== joined) { rows = run([one], 1); if (rows.length) return done(rows, one); } }
+    // A question: keep what matches most of it, with rare words counting for more.
+    return fixed.length > 1 ? done(run(fixed, 0.6), read) : empty;
+  }
+
+  window.Theia = { rankList: rankList, warm: load,
+    // The records that answer a question, for lists whose entries quote records.
+    records: function (q, n) { return load().then(function () { return answer(q).r.filter(function (r) { return !isPerson(r.e); }).slice(0, n || 4).map(function (r) { return { id: r.e.id, title: r.e.title }; }); }); },
+    parse: function (q) { return load().then(function () { return parse(q); }); }, edit: function () { if (box) expand(); },
     search: function (q) { return load().then(function () { return answer(q).r.map(function (r) { return r.e.id; }); }); },
     // Run the same parser and index ranking inside the visible result set, not a separate keyword engine.
     searchScoped: function(q, ids) { return load().then(function(){

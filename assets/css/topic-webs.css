@@ -32,6 +32,9 @@
 .web-main #tw-find-all input{height:50px;font-size:16px}
 .tw-found{position:absolute;z-index:12;top:calc(100% + 4px);left:0;right:0;min-width:260px;margin:0;padding:6px;list-style:none;background:#131b27;border:1px solid #6f6147;border-radius:8px;max-height:340px;overflow:auto;box-shadow:0 18px 44px #000b}
 .tw-found li{margin:0;padding:9px 11px;border-radius:5px;cursor:pointer}.tw-found li small{display:block;color:var(--muted);font-size:12px}
+.tw-found .tw-note{cursor:default;color:var(--muted);font-size:13px}
+.tw-found.is-up{top:auto;bottom:calc(100% + 4px)}
+.tw-found li:has(>svg){display:grid;grid-template-columns:16px 1fr;column-gap:10px;align-items:baseline}.tw-found li>svg{width:13px;height:13px}.tw-found li>svg~small{grid-column:2}
 .tw-found li[aria-selected=true],.tw-found li[data-i]:hover{background:#d1ae7524}
 .tw-layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:max(765px,calc(100vh - 190px));border:1px solid #35404d;border-radius:12px;overflow:hidden}
 .tw-main{display:flex;flex-direction:column;min-width:0;min-height:0;background:#080b12}

@@ -108,3 +108,9 @@ The Epstein web sets the pattern. Any web can use the same fields in `data/topic
 - **Survivors are named only if they chose to speak in public under their own name.** They get no portrait. Quote only words they said on the record. Never name someone because a release, a lawsuit or another site exposed them, and never link to a raw file that could show a name.
 - **`page`** on a quote is the page number printed in the document. **`dated`** on a source is the date of the document.
 - Sites that collect the files, such as epsteinnetwork.org, are for leads only. Cite the official record.
+
+## Trace a connection
+Two Theia boxes (or two points chosen on the map) give one plain sentence, the path lit on the map and the quoted steps beside it. A path that runs through a whole government is labelled a weak link. Suggestion lists show at most seven entries and open upward when there is more room above.
+
+## Theia in the search bars
+Every search bar on the site uses Theia. On this page `OAConnect.wire` connects a box to her: `Theia.rankList` matches names, other names, typos and most of a question without loading anything, and when fewer than five entries match, `Theia.records` finds the records that answer the question and offers the entries that quote them, naming the record. A guess at a typo is always shown ("Theia read this as"). A new search bar needs the eye (`.theia-input-wrap` with `.theia-eye`) and one of these two functions, never its own matcher.

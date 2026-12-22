@@ -453,9 +453,9 @@
 
   fetch('data/topics.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (raw) {
     data = raw; prepare(raw); OAConnect.learn(webs);
-    OAConnect.finder($('tw-find'), { label: 'Find in this web', hint: 'Find in this web', list: OAConnect.entries, home: function () { return web && web.id; },
+    OAConnect.finder($('tw-find'), { label: 'Find in this web', hint: 'Ask Theia about this web', list: OAConnect.entries, home: function () { return web && web.id; },
       change: function (found) { if (!web || trace) return; var on = {}; found.forEach(function (e) { if (e.web === web.id) on[e.point] = 1; }); if (Object.keys(on).length) showAll(); light(Object.keys(on).length ? { many: on } : picked); }, choose: jump });
-    OAConnect.finder($('tw-find-all'), { label: 'Search every web', hint: 'Try Kissinger, Selma or oil', list: OAConnect.entries, choose: jump });
+    OAConnect.finder($('tw-find-all'), { label: 'Search every web', hint: 'Try Kissinger, or who funded the contras', list: OAConnect.entries, choose: jump });
     drawGallery(); read(); document.documentElement.dataset.topics = 'ready';
     var redraw = function () { if (web && (narrow.matches || Math.abs(stage.clientWidth - size[0]) > 1 || Math.abs(stage.clientHeight - size[1]) > 1)) lay(); };
     if (window.ResizeObserver) new ResizeObserver(redraw).observe(stage); else window.addEventListener('resize', redraw);

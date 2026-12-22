@@ -24,6 +24,8 @@
   var stage = $('web-stage'), canvas = $('web-canvas'), ctx = canvas.getContext('2d'), panel = $('web-panel'), tip = $('web-tip');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var graph, byId = {}, touching = {}, off = {}, showReview = false, focusId = null, trail = null, hover = null;
+  var path = null, picking = null; // path: the traced route, lit on the map. picking: the ends chosen so far on the map
+  var EXAMPLES = [['martin-luther-king-jr', 'church-committee-and-fisa', 'Martin Luther King Jr. and the Church Committee'], ['vladimir-putin', 'omar-al-bashir', 'Vladimir Putin and Omar al-Bashir'], ['hiroshima-nagasaki', 'brown-v-board-and-little-rock', 'Hiroshima and Little Rock']];
   var shown = [], shownLinks = [], cam = { x: 0, y: 0, k: 1 }, home = { x: 0, y: 0, k: 1 }, W = 0, H = 0, ratio = 1, frame = 0, tween = null, hidden = 0;
 
   function linkOn(l) { return (showReview || !l.review) && !off[byId[l.a].kind] && !off[byId[l.b].kind]; }
@@ -137,11 +139,12 @@
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, W, H);
     var near = {}, lit = hover || (focusId && byId[focusId]);
     if (hover) { near[hover.id] = 1; shownLinks.forEach(function (l) { if (l.a === hover.id) near[l.b] = 1; if (l.b === hover.id) near[l.a] = 1; }); }
+    var lane = path && !focusId && !hover ? path : null; if (lane) near = lane.on;
     shownLinks.forEach(function (l) {
-      var a = byId[l.a], b = byId[l.b], x1 = sx(a.x), y1 = sy(a.y), x2 = sx(b.x), y2 = sy(b.y), own = lit && (l.a === lit.id || l.b === lit.id);
+      var a = byId[l.a], b = byId[l.b], x1 = sx(a.x), y1 = sy(a.y), x2 = sx(b.x), y2 = sy(b.y), own = lane ? lane.links.indexOf(l) !== -1 : lit && (l.a === lit.id || l.b === lit.id);
       var spoke = focusId && (l.a === focusId || l.b === focusId);
-      ctx.globalAlpha = own ? .95 : hover ? .1 : focusId ? (spoke ? .6 : .2) : .5;
-      ctx.strokeStyle = own ? '#ecc987' : '#b0905c'; ctx.lineWidth = own ? 1.5 : (l.level === 'statement' || l.level === 'checked') ? 1 : .65;
+      ctx.globalAlpha = own ? .95 : lane ? .08 : hover ? .1 : focusId ? (spoke ? .6 : .2) : .5;
+      ctx.strokeStyle = own ? '#ecc987' : '#b0905c'; ctx.lineWidth = own ? (lane ? 2.6 : 1.5) : (l.level === 'statement' || l.level === 'checked') ? 1 : .65;
       ctx.setLineDash(l.review ? [4, 4] : l.level === 'archive' ? [1, 4] : []);
       var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, bend = .11;
       ctx.beginPath(); ctx.moveTo(x1, y1);
@@ -152,16 +155,16 @@
     });
     ctx.setLineDash([]);
     shown.forEach(function (n) {
-      var x = sx(n.x), y = sy(n.y), r = radius(n), col = KINDS[n.kind][2], dim = hover && !near[n.id];
+      var x = sx(n.x), y = sy(n.y), r = radius(n), col = KINDS[n.kind][2], dim = (hover || lane) && !near[n.id];
       if (x < -40 || y < -40 || x > W + 40 || y > H + 40) return;
-      if (!dim && (r > 6 || n === hover)) { ctx.globalAlpha = n === hover || n.id === focusId ? .3 : .13; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r * 2.1, 0, 7); ctx.fill(); }
+      if (!dim && (r > 6 || n === hover || lane)) { ctx.globalAlpha = n === hover || n.id === focusId ? .3 : .13; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r * 2.1, 0, 7); ctx.fill(); }
       ctx.globalAlpha = dim ? .22 : 1; shapePath(ctx, n.kind, x, y, r);
       if (n.kind === 'person') { ctx.fillStyle = '#0a0e15'; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.2, r * .36); ctx.stroke(); }
       else { ctx.fillStyle = col; ctx.fill(); }
     });
-    labels(near); ctx.globalAlpha = 1;
+    labels(near, lane); ctx.globalAlpha = 1;
   }
-  function labels(near) {
+  function labels(near, lane) {
     ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#070a10';
     var write = function (text, x, y, align, alpha) { ctx.textAlign = align; ctx.globalAlpha = alpha * .9; ctx.lineWidth = 4; ctx.strokeText(text, x, y); ctx.globalAlpha = alpha; ctx.fillStyle = '#f3f0e9'; ctx.fillText(text, x, y); };
     if (focusId) {
@@ -179,8 +182,9 @@
     }
     var used = [], pick = shown.slice().sort(function (a, b) { return (b === hover) - (a === hover) || !!near[b.id] - !!near[a.id] || b.d - a.d; });
     var limit = hover ? 40 : Math.round(20 * Math.min(6, cam.k / home.k) * Math.min(1, W / 800));
+    if (lane) limit = 40;
     for (var i = 0, count = 0; i < pick.length && count < limit; i++) {
-      var n = pick[i]; if (hover && !near[n.id]) break;
+      var n = pick[i]; if ((hover || lane) && !near[n.id]) break;
       var x = sx(n.x), y = sy(n.y), size = Math.min(16, 11.5 + n.r * .3); if (x < 0 || x > W || y < 0 || y > H) continue;
       ctx.font = '500 ' + size + 'px "Source Serif 4",Georgia,serif';
       var text = clip(n.name, 210), w = ctx.measureText(text).width, r = radius(n), flip = x + r + 6 + w > W - 4, left = flip ? x - r - 6 - w : x + r + 6;
@@ -194,7 +198,7 @@
     var r = canvas.getBoundingClientRect(); if (!r.width || !r.height || (Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1)) return;
     W = r.width; H = r.height; ratio = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
     if (!graph) return;
-    if (focusId) relayout(false); else { fitCamera(); cam = { x: home.x, y: home.y, k: home.k }; draw(); }
+    if (focusId) relayout(false); else { fitCamera(); cam = { x: home.x, y: home.y, k: home.k }; if (path) lookAt(shown.filter(function (n) { return path.on[n.id]; })); draw(); }
   }
 
   /* ---------- pointer ---------- */
@@ -225,7 +229,7 @@
     tip.hidden = false; var top = canvas.offsetTop;
     tip.style.left = Math.max(6, Math.min(W - tip.offsetWidth - 6, p[0] + 16)) + 'px'; tip.style.top = Math.max(top + 4, Math.min(top + H - tip.offsetHeight - 6, top + p[1] + 16)) + 'px';
   });
-  function release(e) { var d = drag, one = Object.keys(touches).length === 1; delete touches[e.pointerId]; canvas.classList.remove('is-drag'); drag = null; pinch = 0; if (e.type === 'pointerup' && d && one && !d.moved) { var n = hit(d.x, d.y); if (n && n.id !== focusId) open(n.id, true); } }
+  function release(e) { var d = drag, one = Object.keys(touches).length === 1; delete touches[e.pointerId]; canvas.classList.remove('is-drag'); drag = null; pinch = 0; if (e.type === 'pointerup' && d && one && !d.moved) { var n = hit(d.x, d.y); if (n && picking) pickEnd(n.id); else if (n && n.id !== focusId) open(n.id, true); } }
   canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('pointerleave', function () { if (!drag && hover) { hover = null; draw(); } tip.hidden = true; });
   // Plain scrolling moves the page; Ctrl or Command with the wheel (and trackpad pinch) zooms.
@@ -233,12 +237,12 @@
   $('web-in').addEventListener('click', function () { zoomAt(1.45, W / 2, H / 2); });
   $('web-out').addEventListener('click', function () { zoomAt(1 / 1.45, W / 2, H / 2); });
   $('web-fit').addEventListener('click', function () { cam = { x: home.x, y: home.y, k: home.k }; draw(); });
-  $('web-back').addEventListener('click', function () { open(null); });
+  $('web-back').addEventListener('click', function () { if (!focusId) clearPath(); open(null); });
 
   /* ---------- evidence panel ---------- */
   function phrase(l) { return l.level === 'checked' ? l.ev[0].q : byId[l.a].name + ' ' + l.rel + ' ' + byId[l.b].name; }
   function sentence(l, id) { // the entry being read is plain; the entry it leads to is bold
-    if (l.level === 'checked') { var t = l.ev[0].q, o = l.a === id ? l.b : l.a; return '<b>' + esc(byId[o].name) + '</b>' + (id ? '' : ' <span>and</span> <b>' + esc(byId[l.a].name) + '</b>') + '<span>: ' + esc(t.length > 130 ? t.slice(0, 126).replace(/\s+\S*$/, '') + '…' : t) + '</span>'; }
+    if (l.level === 'checked') { var t = l.ev[0].q; if (!id) return '<span>' + esc(t) + '</span>'; var o = l.a === id ? l.b : l.a; return '<b>' + esc(byId[o].name) + '</b>' + '<span>: ' + esc(t.length > 130 ? t.slice(0, 126).replace(/\s+\S*$/, '') + '…' : t) + '</span>'; }
     var name = function (x) { return x === id ? '<span>' + esc(byId[x].name) + '</span>' : '<b>' + esc(byId[x].name) + '</b>'; };
     return name(l.a) + ' <span>' + esc(l.rel) + '</span> ' + name(l.b);
   }
@@ -265,6 +269,7 @@
     }).join('');
   }
   function renderPanel() {
+    if (!focusId && path) { panel.innerHTML = '<h2>The path, step by step</h2><p class="web-about">Open any step to read its quote and sources.</p>' + chain(trail[0], path.steps); panel.scrollTop = 0; return; }
     if (!focusId) {
       panel.innerHTML = '<h2>Start with a story</h2><p class="web-about">Or select any point in the web. Threads from records still under review stay off until you turn them on, and are drawn dashed.</p><ul class="web-starts">' + STARTS.filter(function (s) { return byId[s[0]]; }).map(function (s) { return '<li><button type="button" data-open="' + s[0] + '"><b>' + esc(byId[s[0]].name) + '</b><span>' + esc(s[1]) + '</span></button></li>'; }).join('') + '</ul>'; return;
     }
@@ -276,13 +281,15 @@
     panel.scrollTop = 0;
   }
   function heading() {
-    $('web-back').hidden = !focusId;
+    $('web-back').hidden = !focusId && !path;
+    if (picking) { $('web-heading').textContent = picking.length ? 'From ' + byId[picking[0]].name + '. Now choose the second point.' : 'Choose the first point.'; return; }
+    if (path && !focusId) { $('web-heading').textContent = 'The path you traced'; return; }
     $('web-heading').textContent = focusId ? (hidden ? 'Showing ' + (shown.length - 1) + ' of ' + (shown.length - 1 + hidden) + ' connected entries. The panel lists all.' : plural(shown.length - 1, 'connected entry', 'connected entries')) : plural(shown.length, 'entry', 'entries') + ', ' + plural(shownLinks.length, 'sourced connection', 'sourced connections');
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-open],[data-trace],[data-more],[data-review]'); if (!b) return;
     if (b.dataset.open) { open(b.dataset.open, true); if (!b.closest('.web-layout')) stage.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); panel.focus({ preventScroll: true }); }
-    else if (b.dataset.trace) { $('web-from').value = byId[b.dataset.trace].name; $('web-trace').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); $('web-to').focus({ preventScroll: true }); }
+    else if (b.dataset.trace) { $('web-from').value = byId[b.dataset.trace].name; $('web-to').value = ''; $('web-trace').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); $('web-to').focus({ preventScroll: true }); }
     else if (b.dataset.more) { var k = b.dataset.more, box = b.previousElementSibling, rows = linksOf(focusId).filter(function (l) { return other(l, focusId).kind === k; }).sort(function (a, c) { return other(a, focusId).name.localeCompare(other(c, focusId).name); }); box.innerHTML = rows.map(function (l) { return linkRow(l, focusId); }).join(''); b.remove(); var first = box.querySelector('summary'); if (first) first.focus(); }
     else setReview(true);
   });
@@ -300,7 +307,7 @@
     var q = new URLSearchParams(location.hash.slice(1)); if (q.get('web')) return; // a topic web is open: assets/js/topic-webs.js
     var id = q.get('node'); showReview = q.get('review') === '1'; trail = byId[q.get('from')] && byId[q.get('to')] ? [q.get('from'), q.get('to')] : null;
     focusId = byId[id] ? id : null; if (focusId && !linksOf(focusId).length) showReview = true;
-    legend(); index(); relayout(!first); renderPanel();
+    path = null; legend(); index(); relayout(!first); renderPanel();
     if (trail) { $('web-from').value = byId[trail[0]].name; $('web-to').value = byId[trail[1]].name; trace(); }
   }
   window.addEventListener('popstate', function () { readAddress(false); });
@@ -313,27 +320,15 @@
     var b = e.target.closest('button'); if (!b) return; var k = b.dataset.kind;
     if (k) { off[k] = !off[k]; legend(); index(); relayout(true); renderPanel(); $('web-legend').querySelector('[data-kind="' + k + '"]').focus(); } else { setReview(!showReview); $('web-legend').querySelector('.web-review').focus(); }
   });
-  function match(text) {
-    var words = fold(text).split(/[^a-z0-9]+/).filter(Boolean); if (!words.length) return [];
-    return graph.nodes.map(function (n) { var name = fold(n.name), all = name + ' ' + fold(n.about); if (!words.every(function (w) { return all.indexOf(w) !== -1; })) return null; var s = (name === fold(text) ? 90 : 0) + (name.indexOf(words.join(' ')) === 0 ? 40 : 0) + words.filter(function (w) { return name.indexOf(w) !== -1; }).length * 12 + Math.min(10, touching[n.id].length); return [s, n]; })
-      .filter(Boolean).sort(function (a, b) { return b[0] - a[0] || a[1].name.localeCompare(b[1].name); }).map(function (x) { return x[1]; });
+  // Theia runs all three boxes here: find an entry, and the two ends of a trace.
+  var entries = [];
+  function entry(text) { return window.Theia.rankList(text, entries, function (e) { return Math.min(10, touching[e.ref].length); }).items[0]; }
+  function wireBoxes() {
+    entries = graph.nodes.map(function (n) { return { ref: n.id, name: n.name, find: n.about || '', kind: n.kind }; });
+    var opt = function (choose) { return { list: function () { return entries; }, max: 6, icon: function (e) { return icon(e.kind); }, small: function (e) { return KINDS[e.kind][1]; }, choose: choose }; };
+    OAConnect.wire($('web-query'), $('web-suggest'), opt(function (e) { open(e.ref, true); panel.focus({ preventScroll: true }); }));
+    [['web-from', 'web-to'], ['web-to', null]].forEach(function (x) { OAConnect.wire($(x[0]), $(x[0] + '-list'), opt(function (e) { var from = $('web-from'), to = $('web-to'); $(x[0]).value = e.name; if (x[1] && !to.value) to.focus(); else if (from.value && to.value) { var a = chosen(from), b = chosen(to); if (a && b && a !== b) follow(a.id, b.id); } })); });
   }
-  var query = $('web-query'), box = $('web-suggest'), cursor = -1;
-  function suggest() {
-    var list = match(query.value).slice(0, 9); cursor = -1; query.removeAttribute('aria-activedescendant');
-    box.innerHTML = list.map(function (n, i) { return '<li role="option" id="web-s' + i + '" aria-selected="false" data-id="' + esc(n.id) + '"><span>' + esc(n.name) + '</span><small>' + KINDS[n.kind][1] + '</small></li>'; }).join('') || (query.value.trim() ? '<li role="option" aria-disabled="true" aria-selected="false">Nothing in the web matches. Try the Library for every record.</li>' : '');
-    box.hidden = !box.innerHTML; query.setAttribute('aria-expanded', String(!box.hidden));
-  }
-  function closeBox() { box.hidden = true; query.setAttribute('aria-expanded', 'false'); }
-  function choose(id) { closeBox(); query.value = ''; open(id, true); }
-  query.addEventListener('input', suggest); query.addEventListener('blur', function () { setTimeout(closeBox, 150); });
-  query.addEventListener('keydown', function (e) {
-    var items = box.querySelectorAll('[data-id]');
-    if (e.key === 'Escape') closeBox();
-    else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && items.length) { e.preventDefault(); if (cursor >= 0) items[cursor].setAttribute('aria-selected', 'false'); cursor = (cursor + (e.key === 'ArrowDown' ? 1 : items.length - (cursor < 0 ? 0 : 1))) % items.length; items[cursor].setAttribute('aria-selected', 'true'); items[cursor].scrollIntoView({ block: 'nearest' }); query.setAttribute('aria-activedescendant', items[cursor].id); }
-    else if (e.key === 'Enter' && items.length) { e.preventDefault(); choose(items[Math.max(0, cursor)].dataset.id); panel.focus({ preventScroll: true }); }
-  });
-  box.addEventListener('pointerdown', function (e) { var li = e.target.closest('[data-id]'); if (li) { e.preventDefault(); choose(li.dataset.id); } });
   function index() {
     var list = graph.nodes.filter(function (n) { return linksOf(n.id).length; });
     $('web-index').innerHTML = ORDER.map(function (k) { var set = list.filter(function (n) { return n.kind === k; }).sort(function (a, b) { return a.name.localeCompare(b.name); }); return set.length ? '<h3>' + KINDS[k][0] + '</h3><ul>' + set.map(function (n) { return '<li><button type="button" class="web-linkbtn" data-open="' + esc(n.id) + '">' + esc(n.name) + '</button> <span class="muted">' + linksOf(n.id).length + '</span></li>'; }).join('') + '</ul>' : ''; }).join('');
@@ -350,24 +345,57 @@
     if (cost[to] === undefined) return null;
     var steps = [], at = to; while (at !== from) { steps.unshift([via[at], at]); at = other(via[at], at).id; } return steps;
   }
-  function trace() {
-    var from = trail[0], to = trail[1], out = $('web-trace-result'), steps = route(from, to);
-    if (!steps) { out.innerHTML = '<p>No documented route joins these two in the published records' + (showReview ? '' : '. <button type="button" class="web-linkbtn" data-review>Include records under review</button> and trace again') + '. That can mean the archive has a gap; it is not evidence that no connection exists.</p>'; return; }
-    out.innerHTML = '<ol class="web-chain"><li><button type="button" class="web-linkbtn" data-open="' + esc(from) + '">' + esc(byId[from].name) + '</button>' + steps.map(function (s) { return linkRow(s[0], null) + '</li><li><button type="button" class="web-linkbtn" data-open="' + esc(s[1]) + '">' + esc(byId[s[1]].name) + '</button>'; }).join('') + '</li></ol><p class="muted">' + plural(steps.length, 'documented step', 'documented steps') + '. Each step stands on its own. A chain of steps does not show that the two ends knew of, helped or caused each other.</p>';
+  function chain(from, steps) {
+    return '<ol class="web-chain"><li><button type="button" class="web-linkbtn" data-open="' + esc(from) + '">' + esc(byId[from].name) + '</button>' + steps.map(function (s) { return linkRow(s[0], null) + '</li><li><button type="button" class="web-linkbtn" data-open="' + esc(s[1]) + '">' + esc(byId[s[1]].name) + '</button>'; }).join('') + '</li></ol>';
   }
+  function through(steps) { // the entries between the two ends, as words
+    var mid = steps.slice(0, -1).map(function (s) { return byId[s[1]].name; });
+    return mid.length ? ' through ' + (mid.length > 1 ? mid.slice(0, -1).join(', ') + ' and ' : '') + mid[mid.length - 1] : ' directly';
+  }
+  function trace() {
+    var from = trail[0], to = trail[1], out = $('web-trace-result'), steps = route(from, to), names = esc(byId[from].name) + ' and ' + esc(byId[to].name);
+    picking = null; $('web-pick').setAttribute('aria-pressed', 'false'); path = null;
+    if (!steps) { out.innerHTML = '<p class="web-answer">No documented route joins ' + names + '.</p><p class="muted">' + (showReview ? '' : '<button type="button" class="web-linkbtn" data-review>Include records under review</button> and trace again. ') + 'The archive may have a gap. This is not evidence that no connection exists.</p>'; draw(); heading(); return; }
+    var on = {}; on[from] = 1; steps.forEach(function (s) { on[s[1]] = 1; }); path = { on: on, links: steps.map(function (s) { return s[0]; }), steps: steps };
+    var broad = steps.slice(0, -1).filter(function (s) { return byId[s[1]].kind === 'government'; })[0];
+    out.innerHTML = '<p class="web-answer">The records link <b>' + esc(byId[from].name) + '</b> and <b>' + esc(byId[to].name) + '</b>' + esc(through(steps)) + '.</p>' + (broad ? '<p class="web-weak">This is a weak link: it runs through ' + esc(byId[broad[1]].name) + ', which connects to almost everything.</p>' : '') +
+      '<p class="muted">' + plural(steps.length, 'documented step', 'documented steps') + '. Each step stands on its own. A chain of steps does not show that the two ends knew of, helped or caused each other. <button type="button" class="web-linkbtn" id="web-clear">Clear the path</button></p>';
+    if (!focusId) { var kept = shown.filter(function (n) { return on[n.id]; }); if (kept.length) lookAt(kept); renderPanel(); }
+    draw(); heading();
+  }
+  function lookAt(list) { // move the map so these entries fill it
+    var xs = list.map(function (n) { return n.tx; }), ys = list.map(function (n) { return n.ty; }), x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
+    cam = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k: Math.max(home.k, Math.min(home.k * 5, (W - Math.min(320, W * .4)) / Math.max(1, x1 - x0), (H - 120) / Math.max(1, y1 - y0))) };
+  }
+  function clearPath() { trail = path = null; $('web-from').value = $('web-to').value = ''; $('web-trace-result').innerHTML = ''; renderPanel(); cam = { x: home.x, y: home.y, k: home.k }; draw(); heading(); record(false); }
+  function follow(a, b) { // trace two entries, and light the path on the whole map
+    trail = [a, b]; $('web-from').value = byId[a].name; $('web-to').value = byId[b].name; if (focusId) { focusId = null; relayout(false); renderPanel(); }
+    trace(); record(true);
+  }
+  function pickEnd(id) {
+    if (!picking.length) { picking = [id]; $('web-from').value = byId[id].name; heading(); }
+    else if (picking[0] !== id) follow(picking[0], id);
+  }
+  $('web-pick').addEventListener('click', function () {
+    var on = !picking; if (on) { clearPath(); if (focusId) open(null); } picking = on ? [] : null; this.setAttribute('aria-pressed', String(on)); heading();
+    if (on) { stage.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); }
+  });
+  $('web-swap').addEventListener('click', function () { var a = $('web-from').value; $('web-from').value = $('web-to').value; $('web-to').value = a; if (trail) follow(trail[1], trail[0]); });
+  $('web-examples').addEventListener('click', function (e) { var b = e.target.closest('[data-ex]'); if (b) { var x = EXAMPLES[+b.dataset.ex]; follow(x[0], x[1]); } });
+  $('web-trace-result').addEventListener('click', function (e) { if (e.target.id === 'web-clear') { clearPath(); $('web-from').focus({ preventScroll: true }); } });
+  function chosen(input) { var exact = graph.nodes.find(function (n) { return fold(n.name) === fold(input.value.trim()); }) || byId[(entry(input.value) || {}).ref]; if (exact) input.value = exact.name; return exact; }
   $('web-trace-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var pick = function (input) { var exact = graph.nodes.find(function (n) { return fold(n.name) === fold(input.value.trim()); }) || match(input.value)[0]; if (exact) input.value = exact.name; return exact; };
-    var a = pick($('web-from')), b = pick($('web-to')), out = $('web-trace-result');
+    var a = chosen($('web-from')), b = chosen($('web-to')), out = $('web-trace-result');
     if (!a || !b) { out.innerHTML = '<p>No entry matches “' + esc((a ? $('web-to') : $('web-from')).value) + '”. Choose a name from the suggestions.</p>'; return; }
     if (a === b) { out.innerHTML = '<p>Choose two different entries.</p>'; return; }
-    trail = [a.id, b.id]; trace(); record(false);
+    follow(a.id, b.id);
   });
 
   fetch('data/web.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (g) {
     graph = g; g.nodes.forEach(function (n) { byId[n.id] = n; touching[n.id] = []; });
     g.links.forEach(function (l) { touching[l.a].push(l); touching[l.b].push(l); });
-    $('web-names').innerHTML = g.nodes.map(function (n) { return '<option value="' + esc(n.name) + '">'; }).join('');
+    wireBoxes(); $('web-examples').innerHTML = 'Or try ' + EXAMPLES.map(function (x, i) { return byId[x[0]] && byId[x[1]] ? '<button type="button" data-ex="' + i + '">' + esc(x[2]) + '</button>' : ''; }).join('');
     legend(); resize(); readAddress(true); stage.dataset.ready = 'true';
     if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas); else window.addEventListener('resize', resize);
     window.OAWeb = { route: route, graph: g, at: function (id) { var n = byId[id], r = canvas.getBoundingClientRect(); return [r.left + sx(n.tx), r.top + sy(n.ty)]; } };
