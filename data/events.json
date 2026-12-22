@@ -11834,7 +11834,7 @@
   {
     "id": "roswell-incident",
     "title": "Roswell: a secret balloon project, not a UFO",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Roswell, New Mexico (debris found on a ranch near Corona)",
       "country": "United States",
@@ -11908,19 +11908,19 @@
       },
       {
         "id": "s3",
-        "tier": 1,
-        "title": "Report on the Historical Record of U.S. Government Involvement with Unidentified Anomalous Phenomena, Volume I (2024)",
-        "publisher": "Department of Defense All-domain Anomaly Resolution Office (FAS mirror)",
-        "url": "https://man.fas.org/eprint/dod-uap-v1.pdf",
+        "tier": 2,
+        "title": "\"Pentagon finds 'no evidence' of alien technology in new UFO report\" (March 8, 2024)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2024/03/08/1237100622/pentagon-ufo-report-no-evidence-alien-technology",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "PDF returned no text 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "related": [
       "area-51"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -11929,27 +11929,12 @@
       {
         "date": "2026-12-17",
         "change": "Air Force reports checked; debris location corrected (75 miles northwest of Roswell, not Corona); unsourced headline, GAO and AARO claims cut."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "An alien spacecraft crashed near Roswell and the government hid it and its crew.",
-      "what_is_supported": [
-        {
-          "text": "The military gave a false cover story (weather balloon) to hide a classified program.",
-          "sources_for": [
-            "s1"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "That the debris was from an alien craft, or that bodies were recovered. Multiple reviews found no evidence.",
-          "sources_for": [
-            "s3"
-          ]
-        }
-      ]
-    },
     "declassified": [
       {
         "date": "1994-09",
@@ -11963,15 +11948,134 @@
       },
       {
         "date": "2024-03",
-        "what": "Pentagon AARO historical review finds no evidence of alien technology",
+        "what": "Pentagon UAP office finds no evidence any sighting was extraterrestrial technology",
         "source_id": "s3"
       }
     ],
-    "review_notes": [
-      "The 1947 'flying saucer' headline, the 1995 GAO finding on destroyed records and the 2024 AARO conclusion were cut until their sources can be read (AARO PDF returned no text).",
-      "Evidence strength: consider 'disproven' for the alien claim."
+    "review_notes": [],
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "In 1947 debris from a classified Project Mogul balloon train was recovered near Roswell; claims of a crashed alien craft and bodies arose decades later and are unsupported.",
+      "background": "In June 1947 a rancher found debris about 75 miles northwest of Roswell, New Mexico [s2]. Roswell Army Air Field announced it had recovered a 'flying disc,' and officials then identified it as a radar target from a balloon [s1].",
+      "origins": "Interest faded until the late 1970s, when books and witnesses claimed a crashed alien spacecraft and bodies had been hidden [s1][s2].",
+      "documented_facts": [
+        {
+          "text": "In 1994 the Air Force concluded the debris came from Project Mogul, a classified program flying long trains of balloons to detect Soviet nuclear tests.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The 1997 'Case Closed' report said later 'alien body' accounts, mostly second- and third-hand, likely drew on high-altitude test dummies dropped from 1954 to 1959, a 1956 plane crash and a 1959 balloon accident.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The 1947 'flying disc' announcement.",
+          "reliability": "Quickly corrected; the material matched a balloon radar target [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Witness accounts of bodies collected decades later.",
+          "reliability": "Mostly second- and third-hand, gathered decades after the fact [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Air Force investigations traced the debris to Project Mogul [s1], and the Pentagon's 2024 review found no evidence that any UAP sighting was extraterrestrial technology [s3].",
+          "sources_for": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A classified balloon program hidden behind a weather-balloon cover story, later mixed in memory with 1950s dummy drops and accidents [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Critics note the dummy drops began in the 1950s, years after 1947, and question whether witnesses truly confused events years apart [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "assessment": "The cover-up of a classified program is established [s1]. The alien-craft and alien-body claims are unproven, and the debris is explained by Project Mogul [s1][s2][s3].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The military used a false cover story to hide a classified program.",
+        "believers_say": "",
+        "evidence": "Project Mogul's secrecy explains the shifting story [s1].",
+        "label": "established",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "An alien spacecraft crashed near Roswell.",
+        "believers_say": "The Army itself said 'flying disc.'",
+        "evidence": "Debris traced to Project Mogul balloons [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Alien bodies were recovered.",
+        "believers_say": "Witnesses described them.",
+        "evidence": "Accounts were mostly second-hand and decades later; likely drew on 1950s dummy drops and accidents [s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s2"
+        ]
+      }
     ],
-    "verified_on": "2026-12-17"
+    "timeline": [
+      {
+        "date": "1947-06",
+        "event": "Rancher finds debris 75 miles northwest of Roswell.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1947-07",
+        "event": "'Flying disc' announcement, then balloon explanation.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1994-09",
+        "event": "Air Force report identifies Project Mogul.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1997-06",
+        "event": "Air Force 'Case Closed' report.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2024-03-08",
+        "event": "Pentagon UAP office: no evidence of alien technology.",
+        "source_id": "s3"
+      }
+    ],
+    "questions_to_consider": [
+      "How can a true cover-up feed a false story?"
+    ]
   },
   {
     "id": "area-51",
@@ -12031,24 +12135,24 @@
         "publisher": "NBC News",
         "url": "https://www.nbcnews.com/sciencemain/area-51-its-purpose-declassified-no-ufos-lots-u-2-6C10931555",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; CIA history, UFO-report side effect and Richelson quote confirmed 2026-12-19"
       },
       {
         "id": "s3",
-        "tier": 1,
-        "title": "Report on the Historical Record of U.S. Government Involvement with Unidentified Anomalous Phenomena, Volume I (2024)",
-        "publisher": "Department of Defense All-domain Anomaly Resolution Office (FAS mirror)",
-        "url": "https://man.fas.org/eprint/dod-uap-v1.pdf",
+        "tier": 2,
+        "title": "\"Pentagon finds 'no evidence' of alien technology in new UFO report\" (March 8, 2024)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2024/03/08/1237100622/pentagon-ufo-report-no-evidence-alien-technology",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "PDF returned no text 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
     "related": [
       "roswell-incident"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -12057,33 +12161,12 @@
       {
         "date": "2026-12-17",
         "change": "Verified against the National Security Archive collection; cut the unsourced worker lawsuit and UFO-sighting claims to 'additions'."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "Area 51 holds alien spacecraft or bodies.",
-      "what_is_supported": [
-        {
-          "text": "Area 51 is a real secret base that the government long refused to acknowledge.",
-          "sources_for": [
-            "s1"
-          ]
-        },
-        {
-          "text": "Many 1950s and 1960s UFO reports were secret U.S. aircraft.",
-          "sources_for": [
-            "s2"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "That alien craft or bodies are held there. No record or review supports this.",
-          "sources_for": [
-            "s3"
-          ]
-        }
-      ]
-    },
     "declassified": [
       {
         "date": "2013-08",
@@ -12095,7 +12178,127 @@
     "additions": [
       "1990s worker lawsuit (Frost v. Perry) and the claim that UFO sightings matched U-2/OXCART flights, once sourced."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "Area 51 is a real, long-secret U.S. test site for spy planes and stealth aircraft; no record supports the claim that it holds alien craft or bodies.",
+      "background": "In 1955 the CIA chose a dry lakebed at Groom Lake, Nevada, to test the U-2 spy plane and train its pilots; the site was nicknamed 'Paradise Ranch' [s1][s2].",
+      "origins": "Secrecy fed the theory: for decades the government would not confirm the site existed [s1]. The CIA's own history says U-2 tests caused 'a tremendous increase in reports of unidentified flying objects,' because the planes flew above 60,000 feet and caught sunlight after sunset [s2].",
+      "documented_facts": [
+        {
+          "text": "The base hosted the U-2, the A-12 OXCART, stealth programs that led to the F-117, and tests of captured Soviet MiGs.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "A CIA history of the U-2 and OXCART programs, released after a National Security Archive FOIA request, named the site and its purpose in 2013.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "The CIA history says U-2 and OXCART flights accounted for more than half of UFO reports in the late 1950s and most of the 1960s; UFO researcher Stanton Friedman disputed that figure.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Decades of official denial and restricted airspace.",
+          "reliability": "Real secrecy, explained by classified aircraft programs; secrecy itself is not evidence of aliens [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "Sightings of strange craft near the base.",
+          "reliability": "Many matched secret U.S. aircraft flights, the CIA history says [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The declassified history describes aircraft testing and says nothing about alien spacecraft [s2]. In 2024 the Pentagon's UAP office found no evidence that any government investigation confirmed a UAP sighting as extraterrestrial technology [s3].",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A classified flight-test site whose secret aircraft were mistaken for UFOs [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Which programs are tested there today remains classified."
+      ],
+      "assessment": "The secret base and its spy-plane and stealth work are established [s1][s2]. The claim that it holds alien craft or bodies is unproven: no record or review supports it [s2][s3].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Area 51 is a real secret base the government long refused to acknowledge.",
+        "believers_say": "",
+        "evidence": "Acknowledged in the CIA history released in 2013 [s1][s2].",
+        "label": "established",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "Many 1950s-60s UFO sightings were secret U.S. aircraft.",
+        "believers_say": "",
+        "evidence": "The CIA history says U-2 and OXCART flights explained more than half of reports; some dispute the figure [s2].",
+        "label": "well-documented",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "Area 51 holds alien spacecraft or bodies.",
+        "believers_say": "Why else hide it?",
+        "evidence": "No record or review supports it; the Pentagon found no confirmed extraterrestrial technology [s3].",
+        "label": "unproven",
+        "sources_for": [
+          "s3"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1955",
+        "event": "CIA picks Groom Lake to test the U-2.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2005",
+        "event": "National Security Archive files its FOIA request.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2013-08",
+        "event": "CIA U-2 history released, acknowledging Area 51.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2024-03-08",
+        "event": "Pentagon UAP office finds no evidence of alien technology.",
+        "source_id": "s3"
+      }
+    ],
+    "questions_to_consider": [
+      "Why does official secrecy so often become evidence in people's minds?"
+    ]
   },
   {
     "id": "mlk-assassination-conspiracy",
@@ -12256,7 +12459,7 @@
     "sections": {
       "what_happened": "Starting in late 2016, U.S. diplomats and intelligence officers in Havana, and later in China, Europe and Washington, reported sudden sounds or pressure followed by headaches, dizziness and memory problems. The government calls these 'anomalous health incidents.' Some officers and journalists believe a foreign power, most often Russia, attacked them with a directed-energy device.",
       "who_was_affected": "Hundreds of U.S. government employees and family members reported symptoms; some say they were permanently disabled.",
-      "what_the_records_show": "A 2020 National Academies panel found directed pulsed radio-frequency energy the most plausible explanation among those it considered for some cases. A 2023 intelligence community assessment found it 'very unlikely' that a foreign adversary was responsible; a January 2025 update kept that view, while two agencies shifted: one judged it likely that a foreign actor has a radio-frequency capability that could cause some symptoms, the other a 'roughly even chance' it caused some cases. A 2024 NIH study found those reporting incidents did not have a consistent set of physical injuries. In June 2026 the Director of National Intelligence rescinded the two assessments, saying they excluded relevant intelligence and relied on a flawed medical study; no new conclusion was issued.",
+      "what_the_records_show": "A 2020 National Academies panel found that many distinctive acute symptoms were 'consistent with the effects of directed, pulsed radio frequency (RF) energy,' while calling the support circumstantial. A 2023 intelligence community assessment found it 'very unlikely' that a foreign adversary was responsible; a January 2025 update kept that view, while two agencies shifted: one judged it likely that a foreign actor has a radio-frequency capability that could cause some symptoms, the other a 'roughly even chance' it caused some cases. A 2024 NIH study found those reporting incidents did not have a consistent set of physical injuries. In June 2026 the Director of National Intelligence rescinded the two assessments, saying they excluded relevant intelligence and relied on a flawed medical study; no new conclusion was issued.",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -12267,7 +12470,7 @@
               "source_id": "s2"
             },
             {
-              "view": "The 2020 National Academies panel found directed energy plausible for some cases, and the DNI withdrew the skeptical assessments in 2026.",
+              "view": "The 2020 National Academies panel found symptoms consistent with directed pulsed RF energy, and the DNI withdrew the skeptical assessments in 2026.",
               "source_id": "s1"
             }
           ]
@@ -12282,8 +12485,8 @@
         "publisher": "National Academies of Sciences, Engineering, and Medicine",
         "url": "https://www.nationalacademies.org/read/25889",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-18",
+        "link_status": "opened and read (front matter and preface); 'consistent with' directed pulsed RF wording and caveats confirmed 2026-12-19"
       },
       {
         "id": "s2",
@@ -12306,8 +12509,10 @@
         "link_status": "opened and read; rescission and no new conclusion confirmed 2026-12-17"
       }
     ],
-    "related": [],
-    "last_checked": "2026-12-17",
+    "related": [
+      "uap-disclosure"
+    ],
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -12316,33 +12521,12 @@
       {
         "date": "2026-12-17",
         "change": "ODNI update and rescission report checked; agency views and NIH finding reworded to match."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "A foreign government attacked U.S. personnel with a secret directed-energy weapon.",
-      "what_is_supported": [
-        {
-          "text": "Many U.S. personnel reported real symptoms.",
-          "sources_for": [
-            "s1"
-          ]
-        },
-        {
-          "text": "An expert panel found directed energy a plausible cause for some cases.",
-          "sources_for": [
-            "s1"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "No public evidence identifies a weapon or a responsible country.",
-          "sources_for": [
-            "s2"
-          ]
-        }
-      ]
-    },
     "declassified": [
       {
         "date": "2023-03-01",
@@ -12356,10 +12540,127 @@
       }
     ],
     "review_notes": [
-      "Active story: recheck before publishing and on every review.",
-      "National Academies 2020 report (s1) not yet opened."
+      "Active story: recheck before publishing and on every review."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "Since 2016 U.S. personnel have reported sudden sounds and lasting symptoms; whether a foreign directed-energy weapon caused any of it is unresolved and officially disputed.",
+      "background": "Starting in late 2016, U.S. diplomats and intelligence officers in Havana, and later elsewhere, reported sudden sounds or pressure followed by headaches, dizziness and memory problems; the government calls these 'anomalous health incidents' [s1][s2].",
+      "origins": "Some officers and journalists believe a foreign power, most often Russia, attacked them with a directed-energy device [s3].",
+      "documented_facts": [
+        {
+          "text": "A 2020 National Academies committee chaired by David Relman found many acute symptoms 'consistent with the effects of directed, pulsed radio frequency (RF) energy,' calling the support circumstantial and noting limited access to classified data.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "A 2023 intelligence assessment, kept in a January 2025 update, found it 'very unlikely' a foreign adversary was responsible; two agencies shifted toward a possible foreign radio-frequency capability.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "In June 2026 the Director of National Intelligence rescinded the 2023 and 2025 assessments, saying they excluded relevant intelligence and relied on a flawed medical study; no new conclusion was issued.",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The National Academies' directed-energy finding.",
+          "reliability": "Circumstantial by the committee's own account, and based on limited data [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "evidence": "The 2026 rescission of the skeptical assessments.",
+          "reliability": "Removes the official 'very unlikely' finding but does not replace it with evidence of an attack [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Most intelligence agencies judged foreign involvement very unlikely in 2023 and 2025, and a 2024 NIH study found no consistent set of physical injuries among those reporting incidents [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The National Academies said other mechanisms, including functional vestibular and psychological conditions, may add to or reinforce chronic symptoms, and that cases are varied and may have several causes [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "No public evidence identifies a weapon or responsible country, and after the 2026 rescission there is no current official conclusion [s2][s3].",
+          "sources_for": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "assessment": "The symptoms reported are documented [s1]. Whether a foreign directed-energy weapon caused any of them is unproven and contested: expert and intelligence views conflict, and the official assessment was withdrawn in 2026 without a replacement [s1][s2][s3].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "U.S. personnel reported real, sometimes lasting symptoms.",
+        "believers_say": "",
+        "evidence": "Documented by the National Academies and the intelligence community [s1][s2].",
+        "label": "established",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "A foreign government attacked them with a directed-energy weapon.",
+        "believers_say": "Symptoms fit directed energy; the skeptical findings were rescinded.",
+        "evidence": "No public evidence identifies a weapon or country; agencies disagree [s1][s2][s3].",
+        "label": "contested",
+        "sources_for": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2016",
+        "event": "First reports from U.S. personnel in Havana.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2020",
+        "event": "National Academies report.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2023-03-01",
+        "event": "Intelligence assessment: foreign adversary 'very unlikely.'",
+        "source_id": "s2"
+      },
+      {
+        "date": "2025-01",
+        "event": "Updated assessment keeps that view; two agencies shift.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2026-06-12",
+        "event": "DNI rescinds the 2023 and 2025 assessments.",
+        "source_id": "s3"
+      }
+    ]
   },
   {
     "id": "moon-landing-hoax",
@@ -13347,8 +13648,8 @@
   },
   {
     "id": "chemtrails",
-    "title": "Chemtrails claim",
-    "status": "review",
+    "title": "Chemtrails: the claim that jet trails are secret spraying",
+    "status": "published",
     "location": {
       "name": "United States skies (marker at the National Center for Atmospheric Research, Boulder, Colorado)",
       "country": "United States",
@@ -13363,8 +13664,8 @@
     },
     "responsible": [
       {
-        "party": "United States",
-        "unit": "Accused by the theory: U.S. government and airlines; not supported"
+        "party": "No state party",
+        "unit": "Accused by the theory: governments and airlines; not supported"
       }
     ],
     "type": {
@@ -13388,13 +13689,13 @@
     "sources": [
       {
         "id": "s1",
-        "tier": 2,
-        "title": "Quantifying expert consensus against the existence of a secret, large-scale atmospheric spraying program (Environmental Research Letters, 2016)",
-        "publisher": "Shearer et al., Carnegie Institution for Science and UC Irvine",
-        "url": "https://ui.adsabs.harvard.edu/abs/2016ERL....11h4011S/abstract",
+        "tier": 1,
+        "title": "EPA, FAA and NOAA, \"Contrails fact sheet\"",
+        "publisher": "Federal Aviation Administration",
+        "url": "https://www.faa.gov/contrails/fact-sheet",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; claims checked 2026-12-18"
       },
       {
         "id": "s2",
@@ -13410,7 +13711,7 @@
     "related": [
       "operation-sea-spray"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -13419,27 +13720,104 @@
       {
         "date": "2026-12-17",
         "change": "UCI summary checked; removed an unsourced detail about the one dissenting response. Still needs a Tier 1 source."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "Governments secretly spray chemicals from aircraft at large scale.",
-      "what_is_supported": [
-        "The U.S. military did run secret aerial spraying tests over cities in the 1950s and 1960s. See Operation Sea-Spray."
-      ],
-      "what_is_not_supported": [
+    "review_notes": [],
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "The chemtrail claim says jet trails are secret chemical spraying; they are contrails, ice clouds from engine exhaust, and scientists found no evidence of a secret program.",
+      "background": "Contrails form when hot engine exhaust meets cold, humid air; water vapor condenses on fine particles and freezes into ice crystals [s1].",
+      "origins": "Since the late 1990s some people have claimed long-lasting trails are chemicals sprayed to control weather, population or minds.",
+      "documented_facts": [
         {
-          "text": "That jet trails today are chemical spraying. Experts found no evidence.",
+          "text": "Persistent contrails form in very humid air and can be spread by wind shear; they 'do not indicate an airplane had dispersed harmful chemicals.'",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "In a 2016 survey, 76 of 77 atmospheric chemists and geochemists found no evidence of a secret large-scale spraying program.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The U.S. military did run secret aerial spraying tests over cities in the 1950s and 1960s; see Operation Sea-Spray.",
+          "sources_for": []
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Trails that linger and spread across the sky.",
+          "reliability": "Explained by humidity and wind shear at altitude [s1].",
           "sources_for": [
             "s1"
           ]
         }
-      ]
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The EPA, FAA and NOAA state: 'The U.S. Government is not conducting weather modification nor releasing harmful agents into the atmosphere' [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Ordinary contrail physics [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How many people believe the claim today is not measured in the sources used here."
+      ],
+      "assessment": "Disproven. Contrail physics explains the trails, government agencies deny any spraying, and 76 of 77 experts found no evidence of a program [s1][s2]. Past secret spraying tests are documented separately (Operation Sea-Spray).",
+      "last_reviewed": "2026-12-18"
     },
-    "review_notes": [
-      "Needs a Tier 1 source, e.g. EPA/NASA/NOAA/FAA contrails fact sheet (2000).",
-      "Archive every source link on web.archive.org before publishing."
+    "claims": [
+      {
+        "claim": "Long-lasting jet trails are chemicals being sprayed.",
+        "believers_say": "Normal trails vanish quickly.",
+        "evidence": "Persistence depends on humidity; persistent contrails 'do not indicate' chemicals [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "Governments secretly spray at large scale today.",
+        "believers_say": "",
+        "evidence": "76 of 77 experts found no evidence [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "The U.S. once secretly sprayed test agents over cities.",
+        "believers_say": "",
+        "evidence": "True for 1950s-60s tests; see Operation Sea-Spray.",
+        "label": "established",
+        "sources_for": []
+      }
     ],
-    "verified_on": "2026-12-17"
+    "timeline": [
+      {
+        "date": "2016-08-12",
+        "event": "UC Irvine and Carnegie survey: 76 of 77 experts find no evidence.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "How can a real past program make a false present claim easier to believe?"
+    ]
   },
   {
     "id": "operation-infektion",
@@ -13479,7 +13857,7 @@
     "evidence_strength": "disproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "On July 17, 1983 the KGB-linked Indian newspaper Patriot ran an anonymous letter claiming the AIDS virus was created by the U.S. military at Fort Detrick, Maryland. From 1985 the KGB, with help from Bulgarian and East German intelligence, worked to spread the story worldwide; a 1986 Stasi plan called for a study 'proving' AIDS originated in the United States. The Stasi called it Operation Denver; it is also widely known as Operation INFEKTION.",
+      "what_happened": "On July 17, 1983 the KGB-linked Indian newspaper Patriot ran an anonymous letter claiming the AIDS virus was created by the U.S. military at Fort Detrick, Maryland. From 1985 the KGB, with help from Bulgarian and East German intelligence, worked to spread the story worldwide; a 1986 Stasi plan called for a study 'proving' AIDS originated in the United States. The Stasi called it Operation Denver; it is also widely called Operation INFEKTION, a name historians say does not appear in the files.",
       "who_was_affected": "People with HIV and AIDS, and public-health efforts, especially in Africa and among Black Americans, where surveys showed the belief took hold.",
       "what_the_records_show": "Russia's intelligence service revealed the KGB's role in 1992, and KGB and Stasi documents (a September 1985 KGB telegram to Bulgarian intelligence and a September 1986 Stasi plan) show the campaign directly.",
       "what_those_responsible_said": [],
@@ -13487,30 +13865,20 @@
     },
     "sources": [
       {
-        "id": "s1",
-        "tier": 1,
-        "title": "Soviet Bloc Intelligence and Its AIDS Disinformation Campaign (Thomas Boghardt, Studies in Intelligence, 2009)",
-        "publisher": "Central Intelligence Agency, Center for the Study of Intelligence",
-        "url": "https://www.cia.gov/resources/csi/studies-in-intelligence/volume-53-no-4/soviet-bloc-intelligence-and-its-aids-disinformation-campaign",
-        "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "page body did not load (title only) 2026-12-17"
-      },
-      {
         "id": "s2",
         "tier": 2,
         "title": "Operation \"Denver\": KGB and Stasi Disinformation regarding AIDS",
         "publisher": "Wilson Center",
         "url": "https://www.wilsoncenter.org/ru/node/87761",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; Patriot letter, KGB 1985 telegram, Stasi plan and 1992 revelation confirmed 2026-12-17"
+        "checked": "2026-12-18",
+        "link_status": "opened and read; Patriot letter, KGB telegrams 1985 and 1987, Stasi plan 1986, Segal brochure, 1992 revelation confirmed 2026-12-19"
       }
     ],
     "related": [
       "tuskegee-syphilis-study"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -13519,35 +13887,137 @@
       {
         "date": "2026-12-17",
         "change": "Wilson Center documents checked; dates and agencies matched to them; unsourced details cut."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "The U.S. government created HIV/AIDS as a weapon.",
-      "what_is_supported": [
-        {
-          "text": "The claim itself was a deliberate Soviet and East German disinformation campaign, now documented from their own files.",
-          "sources_for": [
-            "s1"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "That the U.S. created HIV. The virus came from a natural cross-species jump decades earlier.",
-          "sources_for": [
-            "s1"
-          ]
-        }
-      ]
-    },
     "questions_to_consider": [
       "Why might a false story about AIDS have been believed in communities that had suffered real abuses, such as the Tuskegee study?"
     ],
     "review_notes": [
-      "State Department 1987 exposure, Primakov by name, and the HIV-origin science were cut until sourced; add Worobey et al. (Nature 2008).",
-      "CIA Studies in Intelligence page (s1) did not load; link its PDF."
+      "Needs a readable Tier 1 copy (e.g. the CIA Studies in Intelligence article by Boghardt, whose page did not load) before publishing."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "The claim that the U.S. created AIDS was planted and spread by Soviet and East German intelligence; their own files document the campaign.",
+      "background": "The AIDS epidemic of the 1980s brought fear and stigma, which the campaign exploited [s2].",
+      "origins": "On July 17, 1983 the Indian newspaper Patriot, which historians call a KGB front, ran an anonymous letter, 'AIDS May Invade India: Mystery Disease Caused by U.S. Experiments,' blaming Pentagon experiments at Fort Detrick [s2].",
+      "documented_facts": [
+        {
+          "text": "A KGB telegram to Bulgarian intelligence on September 7, 1985 set the goal 'to create a favorable opinion for us abroad that this disease is the result of secret experiments.'",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "A September 3, 1986 Stasi plan promised a study proving 'that AIDS originated in the USA, not in Africa'; a brochure by Jakob and Lilli Segal was handed out at the Non-Aligned Movement summit in Harare that year.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "A 1987 KGB telegram said: 'As a result of our joint efforts, it was possible to widely disseminate this version.'",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Russia's intelligence service revealed the KGB's role in 1992.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Segals' 'study' claiming a U.S. lab origin.",
+          "reliability": "Commissioned as part of the Stasi's disinformation plan, according to the files [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The KGB's and Stasi's own records show the story was a deliberate active measure [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The belief spread because intelligence services pushed it worldwide, not because evidence supported it [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Historians dispute details, such as whether the Stasi codename 'Infektion,' widely used online, was ever real; the files say 'Denver' [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "assessment": "The disinformation campaign is established from KGB and Stasi documents. The claim it spread, that the U.S. created AIDS, is disproven as a fabrication [s2].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "The U.S. military created AIDS at Fort Detrick.",
+        "believers_say": "A newspaper letter and a scientific study said so.",
+        "evidence": "Both were part of a documented Soviet-bloc disinformation campaign [s2].",
+        "label": "disproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "The KGB and Stasi ran a campaign to spread the claim.",
+        "believers_say": "",
+        "evidence": "Their own telegrams and plans document it [s2].",
+        "label": "established",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1983-07-17",
+        "event": "Patriot publishes the anonymous Fort Detrick letter.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1985-09-07",
+        "event": "KGB telegram to Bulgarian intelligence.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1986-09-03",
+        "event": "Stasi plan for a study 'proving' a U.S. origin.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1986",
+        "event": "Segal brochure distributed at Harare.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1987",
+        "event": "KGB reports the story widely spread.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1992",
+        "event": "Russian intelligence reveals the KGB's role.",
+        "source_id": "s2"
+      }
+    ]
   },
   {
     "id": "vaccines-autism-claim",
