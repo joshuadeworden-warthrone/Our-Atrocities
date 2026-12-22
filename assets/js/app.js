@@ -873,6 +873,8 @@
     (e.context || []).filter(function (c) { return c.title && c.text; }).forEach(function (c) {
       h += '<h3>' + esc(c.title) + '</h3><p>' + cited(e, c.text) + '</p>';
     });
+    var account = window.OAAccountability ? OAAccountability.html(e, cited, esc) : { story: '', said: '', end: '' };
+    h += account.story;
     var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote || q.summary; });
     if (said.length) {
       h += '<h3>' + title('what_those_responsible_said') + '</h3>';
@@ -882,6 +884,7 @@
         h += q.quote ? '<blockquote data-claim-said="' + s.what_those_responsible_said.indexOf(q) + '">“' + esc(q.quote) + '”' + cite + '</blockquote>' : '<blockquote class="summary">' + cited(e, q.summary) + cite + '</blockquote>';
       });
     }
+    h += account.said + account.end;
     var disp = (s.what_is_disputed || []).filter(function (d) { return d.question; });
     if (disp.length) {
       h += '<h3>' + title('what_is_disputed') + '</h3>';
