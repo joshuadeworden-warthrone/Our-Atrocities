@@ -44,8 +44,17 @@ try{
   // A route between two entries, each step with evidence; and an honest answer when there is none.
   page=await open('#from=vladimir-putin&to=omar-al-bashir');
   assert.equal(await page.locator('.web-chain > li').count(),5);assert.match(await page.textContent('#web-trace-result'),/does not show that the two ends/);
-  await page.fill('#web-from','Boeing Company');await page.fill('#web-to','Mao Zedong');await page.click('#web-trace-form button');
+  await page.fill('#web-from','Boeing Company');await page.fill('#web-to','Mao Zedong');await page.click('#web-trace-form .primary');
   assert.match(await page.textContent('#web-trace-result'),/No documented route/);await page.close();
+  // Trace a connection: suggestions stay on screen, choosing both ends draws the path, examples and swap work, and two points can be picked by keyboard-free clicks on the map.
+  for(const height of [900,560]){page=await browser.newPage({viewport:{width:height===900?1280:390,height}});await page.goto(base+'web.html');await page.waitForSelector('html[data-topics]');await page.waitForSelector('[data-ready]');
+   for(const block of ['start','center','end']){await page.evaluate(b=>document.querySelector('#web-from').scrollIntoView({block:b,behavior:'instant'}),block);await page.fill('#web-from','united');await page.waitForTimeout(150);const at=await page.evaluate(()=>{const r=document.querySelector('#web-from-list').getBoundingClientRect();return [r.top,r.bottom,innerHeight,document.querySelectorAll('#web-from-list [data-i]').length];});assert(at[0]>=0&&at[1]<=at[2]+1&&at[3]>0&&at[3]<=6,`the list stays on screen: ${at}`);}
+   await page.fill('#web-from','king jr');await page.keyboard.press('Enter');await page.fill('#web-to','church committee');await page.keyboard.press('Enter');await page.waitForSelector('.web-answer');
+   assert.match(await page.textContent('.web-answer'),/Martin Luther King Jr\. and Church Committee.* through COINTELPRO/);assert.match(page.url(),/from=martin-luther-king-jr&to=church/);
+   await page.click('#web-swap');assert.match(await page.textContent('.web-answer'),/Church Committee.* and Martin/);await page.click('#web-clear');assert.equal(await page.locator('.web-answer').count(),0);
+   await page.click('[data-ex="1"]');assert.match(await page.textContent('.web-answer'),/Criminal Court/);await page.click('#web-pick');assert.match(await page.textContent('#web-heading'),/first point/);
+   if(height===900){const pt=id=>page.evaluate(i=>OAWeb.at(i),id);await page.evaluate(()=>document.querySelector('#web-stage').scrollIntoView({block:'center',behavior:'instant'}));await page.waitForTimeout(700);await page.mouse.click(...await pt('mkultra'));assert.match(await page.textContent('#web-heading'),/From .*second point/);await page.mouse.click(...await pt('united-states'));assert.equal(await page.locator('.web-answer').count(),1);}
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.close();}
   // A record whose only links are under review still opens from its story page.
   page=await open('#node=bhopal-gas-disaster');assert(await page.locator('.web-link').count()>0);await page.close();console.log('Passed traced routes and deep links.');
   for(const [width,height] of [[1000,800],[768,900],[390,844],[320,640]]){
@@ -77,6 +86,13 @@ try{
   // Search, "How are these connected?", money and suggestions.
   page=await open('',{width:1440,height:900});
   await page.fill('#tw-find-all input','selma');await page.keyboard.press('Enter');await page.waitForFunction(()=>location.hash.includes('civil-rights-movement'));assert.equal(await page.textContent('#tw-body h2'),'Selma');
+  // Theia runs every search bar: typos, questions answered from the records, and an honest empty answer.
+  assert.equal(await page.locator('.web-main input[type=search]').count(),await page.locator('.web-main .theia-input-wrap .theia-eye').count(),'every search bar has Theia');
+  await page.goto(base+'web.html');await page.waitForSelector('html[data-topics]');
+  await page.fill('#tw-find-all input','kisinger');await page.waitForFunction(()=>/read this as “kissinger”.*Henry Kissinger/s.test(document.querySelector('#tw-find-all ul').textContent));
+  await page.fill('#tw-find-all input','who funded the contras');await page.waitForFunction(()=>/Iran–Contra.*Found in the record/s.test(document.querySelector('#tw-find-all ul').textContent));
+  await page.fill('#tw-find-all input','zzqqx');await page.waitForFunction(()=>/Nothing matches/.test(document.querySelector('#tw-find-all ul').textContent));
+  await page.fill('#tw-find-all input','selma');await page.keyboard.press('Enter');await page.waitForFunction(()=>location.hash.includes('civil-rights-movement'));
   await page.fill('#tw-find input','king');await page.waitForSelector('#tw-stage.is-lit');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');assert.equal(await page.textContent('#tw-body h2'),'Martin Luther King Jr.');
   await page.click('[data-connect]');await page.waitForFunction(()=>window.OAConnect.key('richard-nixon'));await page.fill('#tw-second input','salvador allende');await page.keyboard.press('Enter');await page.waitForSelector('.tw-route');
   const hops=await page.locator('.tw-route>li').count();assert(hops>1&&await page.locator('.tw-route blockquote').count()>=hops-1,'every step of a route has its quote');assert.match(await page.textContent('#tw-body'),/does not show that the two ends/);

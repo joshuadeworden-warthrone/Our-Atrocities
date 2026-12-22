@@ -170,8 +170,9 @@ function showCollections(){
    $('collection-match-count').textContent=list.length+' published records'+(list.length>12?' · previewing 12':'');g.className='result-list';g.innerHTML=list.slice(0,12).map(function(e){return '<article class="record-card"><div class="record-kind">'+esc(categoryName(e))+'</div><h3><a href="'+eventURL(e)+'">'+esc(e.title)+'</a></h3><div class="record-date">'+esc(e.date.display)+' · '+esc(country(e).join(', '))+'</div><div class="record-bottom"><span class="chip published">Published</span><span class="chip">'+esc(labels[e.evidence_strength]||'Not assessed')+'</span></div><div class="record-actions"><a href="'+eventURL(e)+'">Read record ↗</a><a href="'+mapURL(e)+'">On globe</a></div></article>';}).join('')||'<p class="empty">No published records match this search. Open the full library to explore records under review.</p>';
    return;
   }
+  var named={};if(q)window.Theia.rankList(q,collections.map(function(c){return {name:c.title,find:c.description,id:c.id};})).items.forEach(function(x){named[x.id]=1;});
   var count=0;g.className='collection-sections';g.innerHTML=groups.filter(function(group){return !activeGroup||activeGroup===group.key;}).map(function(group){
-   var list=collections.filter(function(c){return group.ids.includes(c.id)&&(!q||(window.Theia&&window.Theia.matchText?window.Theia.matchText(q,c.title+' '+c.description):normalize(c.title+' '+c.description).includes(normalize(q)))||(ids&&members.get(c.id).some(function(e){return ids.has(e.id);})));});
+   var list=collections.filter(function(c){return group.ids.includes(c.id)&&(!q||named[c.id]||(ids&&members.get(c.id).some(function(e){return ids.has(e.id);})));});
    if(!list.length)return '';count+=list.length;return '<section class="collection-group"><h2>'+esc(group.title)+'</h2><div class="section-grid">'+list.map(function(c){return tile(c,group);}).join('')+'</div></section>';
   }).join('')||'<p class="empty">No matching collection.</p>';
   $('collection-match-count').textContent=count+' collections';
@@ -181,7 +182,6 @@ function showCollections(){
 function showPeople(){
  var leaders=asArray(window.__oaLeaders,'leaders'),TAGS=window.__oaPeopleTags||{groups:[],assign:{},sources:{}};
  var hay=function(p){return [p.name,p.role,p.office,p.party,p.term,p.life,p.summary,p.country].concat((p.good||[]).concat(p.bad||[],p.disputed||[]).map(function(x){return x.text;})).join(' ');};
- var match=function(q,p){return !q||(window.Theia&&window.Theia.matchText?window.Theia.matchText(q,hay(p)):normalize(hay(p)).includes(q));};
  var partyOf=function(l){var p=l.party||'';return /Democratic-Republican/.test(p)?'Democratic-Republican':/Whig/.test(p)?'Whig':/Federalist/.test(p)?'Federalist':/^Democratic|\/ Democratic/.test(p)?'Democratic':/Republican/.test(p)?'Republican':'Other';};
  var ERAS=[[1789,1828,'Founding (1789–1828)'],[1829,1860,'Expansion and slavery (1829–1860)'],[1861,1876,'Civil War and Reconstruction (1861–1876)'],[1877,1920,'Gilded Age and Progressive Era (1877–1920)'],[1921,1952,'Depression and World War II (1921–1952)'],[1953,1990,'Cold War (1953–1990)'],[1991,9999,'Since 1991']];
  var NOW=new Date().getFullYear();
@@ -220,8 +220,10 @@ function showPeople(){
   var legacy=u.get('filter');if(legacy){var m={presidents:['role','president'],figures:['role','figure'],justices:['role','justice'],officials:['role','cabinet'],world:['role','world'],stories:['role','story'],portrait:['has','portrait'],published:['status','published'],review:['status','review']}[legacy];if(m)state.sel[m[0]].push(m[1]);}})();
  $('people-query').value=state.q;$('people-sort').value=state.sort;
  function syncURL(){var u=new URLSearchParams();if(state.q)u.set('q',state.q);KEYS.forEach(function(k){if(state.sel[k].length)u.set(k,state.sel[k].join(','));});if(state.sort)u.set('sort',state.sort);var s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
+ var foundFor=null,foundIds={},listed=all.map(function(x){return {name:x.p.name,find:hay(x.p),p:x.p};});
+ function found(p){if(foundFor!==state.q){foundFor=state.q;foundIds={};window.Theia.rankList(state.q,listed).items.forEach(function(x){foundIds[x.p.id]=1;});}return foundIds[p.id];}
  // Personal stories carry no record tags, so any facet they lack hides them rather than guessing.
- function ok(x,skip){if(state.q&&!match(normalize(state.q),x.p))return false;
+ function ok(x,skip){if(state.q&&!found(x.p))return false;
   for(var i=0;i<KEYS.length;i++){var k=KEYS[i],want=state.sel[k];if(k===skip||!want.length)continue;
    if(k==='tag'){if(!want.every(function(t){return x.f.tag.indexOf(t)>-1;}))return false;continue;}
    if(!want.some(function(v){return x.f[k].indexOf(v)>-1;}))return false;}

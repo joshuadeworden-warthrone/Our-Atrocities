@@ -20,7 +20,7 @@ TYPE_LABELS = {
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
     "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
-ASSET_V = "20261222j"
+ASSET_V = "20261222k"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -425,10 +425,11 @@ def history_index(hist, states, events):
     body.append("<p class='hist-empty muted' hidden>No history matches. Try another name or event.</p>")
     script = """<script>
 (function(){var q=document.getElementById('hist-query'),tiles=[].slice.call(document.querySelectorAll('.hist-tile')),count=document.getElementById('hist-count');
-function run(){var v=q.value.trim().toLowerCase(),words=v.split(/\\s+/).filter(Boolean),shown=0;tiles.forEach(function(t){var ok=words.every(function(w){return t.dataset.terms.indexOf(w)>-1;});t.hidden=!ok;if(ok)shown++;});
+var items=tiles.map(function(t){return {name:t.querySelector('h3').textContent,find:t.dataset.terms,tile:t};});
+function run(){var v=q.value.trim(),hit=v?Theia.rankList(v,items).items:items,shown=hit.length;tiles.forEach(function(t){t.hidden=true;});hit.forEach(function(x){x.tile.hidden=false;});
 document.querySelectorAll('[data-group]').forEach(function(g){g.hidden=!g.querySelector('.hist-tile:not([hidden])');});document.querySelector('.hist-empty').hidden=shown>0;count.textContent=v?shown+(shown===1?' history matches':' histories match'):'';}
-q.addEventListener('input',run);if(location.hash.length>1){q.value=decodeURIComponent(location.hash.slice(1));run();}})();
-</script>"""
+q.addEventListener('input',run);document.addEventListener('DOMContentLoaded',function(){if(location.hash.length>1){q.value=decodeURIComponent(location.hash.slice(1));run();}});})();
+</script><script defer src="../assets/js/theia.js?v=""" + ASSET_V + """"></script>"""
     return "\n".join(body), script
 
 def ordinal(n):
