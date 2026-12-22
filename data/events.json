@@ -13055,8 +13055,10 @@
         "link_status": "opened and read 2026-12-17"
       }
     ],
-    "related": [],
-    "last_checked": "2026-12-17",
+    "related": [
+      "flat-earth"
+    ],
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -13077,37 +13079,12 @@
       {
         "date": "2026-12-17",
         "change": "Moved from disproven to unproven at the site editor's decision. Claim card verdicts unchanged. Added 'Why this is listed as unproven' and 'What is missing from the record'."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "The Apollo Moon landings were staged on Earth.",
-      "what_is_supported": [
-        {
-          "text": "Some viral clips appear to show astronauts admitting it, but they are edited or misdescribed.",
-          "sources_for": [
-            "s5",
-            "s6"
-          ]
-        },
-        "NASA did erase and reuse some original Apollo 11 broadcast tapes in the 1970s and 1980s, which hoax believers point to. The broadcast copies, film and photos survive."
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "Orbiters from the U.S., India and Japan have photographed or detected the landing sites.",
-          "sources_for": [
-            "s1",
-            "s4"
-          ]
-        },
-        {
-          "text": "Moon samples, working laser reflectors and Soviet tracking all confirm the landings.",
-          "sources_for": [
-            "s3",
-            "s8"
-          ]
-        }
-      ]
-    },
     "timeline": [
       {
         "date": "1961-05-25",
@@ -13123,26 +13100,6 @@
         "date": "1969-08-01",
         "event": "Astronomers at Lick Observatory in California detect a laser signal returned from the Apollo 11 reflector.",
         "source_id": "s8"
-      },
-      {
-        "date": "1972-12",
-        "event": "Apollo 17, the last landing; 382 kg of samples have been returned in total.",
-        "source_id": "s6"
-      },
-      {
-        "date": "1976",
-        "event": "Bill Kaysing self-publishes 'We Never Went to the Moon,' starting the hoax theory.",
-        "source_id": "s3"
-      },
-      {
-        "date": "2001-02",
-        "event": "Fox airs 'Conspiracy Theory: Did We Land on the Moon?'",
-        "source_id": "s3"
-      },
-      {
-        "date": "2002-09",
-        "event": "Bart Sibrel confronts Buzz Aldrin, who punches him; no charges are filed.",
-        "source_id": "s6"
       },
       {
         "date": "2008",
@@ -13189,7 +13146,8 @@
         "verdict": "Explained",
         "sources_for": [
           "s3"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "There are no stars in the photos.",
@@ -13198,7 +13156,8 @@
         "verdict": "Explained",
         "sources_for": [
           "s3"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "Shadows point in different directions, so there were multiple studio lights.",
@@ -13207,7 +13166,8 @@
         "verdict": "Explained",
         "sources_for": [
           "s3"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The astronauts could not have survived the Van Allen radiation belts.",
@@ -13216,7 +13176,8 @@
         "verdict": "Explained",
         "sources_for": [
           "s3"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "An astronaut admitted it was fake when a child asked.",
@@ -13226,7 +13187,8 @@
         "sources_for": [
           "s5",
           "s6"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The landing engine left no blast crater, and there is no dust on the lander's feet.",
@@ -13236,7 +13198,8 @@
         "sources_for": [
           "s1",
           "s13"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "1960s computers were too weak to get to the Moon.",
@@ -13245,7 +13208,8 @@
         "verdict": "Explained",
         "sources_for": [
           "s3"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "If we went in 1969, why did no one go back for over 50 years?",
@@ -13254,7 +13218,8 @@
         "verdict": "Explained",
         "sources_for": [
           "s7"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "Hundreds of thousands of people could have been fooled or kept silent.",
@@ -13264,7 +13229,8 @@
         "sources_for": [
           "s3",
           "s4"
-        ]
+        ],
+        "label": "unproven"
       },
       {
         "claim": "Armstrong hinted at a cover-up when he spoke of 'truth's protective layers'.",
@@ -13273,7 +13239,8 @@
         "verdict": "Misquoted",
         "sources_for": [
           "s9"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "Armstrong admitted the landing was 'a bit of a sham'.",
@@ -13282,7 +13249,8 @@
         "verdict": "Misquoted",
         "sources_for": [
           "s10"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "NASA erased the original Apollo 11 tapes to hide tampering.",
@@ -13291,7 +13259,8 @@
         "verdict": "Explained",
         "sources_for": [
           "s3"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The camera film would have melted in the lunar heat.",
@@ -13301,7 +13270,8 @@
         "sources_for": [
           "s3",
           "s12"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "A rock in an Apollo 16 photo has a letter 'C' on it, so it was a studio prop.",
@@ -13310,10 +13280,11 @@
         "verdict": "False",
         "sources_for": [
           "s11"
-        ]
+        ],
+        "label": "disproven"
       }
     ],
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-18",
     "context": [
       {
         "title": "Why this is listed as unproven",
@@ -13323,7 +13294,83 @@
         "title": "What is missing from the record",
         "text": "NASA's original slow-scan videotapes of the Apollo 11 moonwalk are gone: they were among the data tapes wiped and reused during a tape shortage in the 1970s and 1980s. Copies of the live broadcast survive, and NASA released restored footage in 2009. [s3]"
       }
-    ]
+    ],
+    "record": {
+      "description": "Twelve astronauts walked on the Moon in 1969-72; hoax claims persist, but orbiters from several countries have photographed the landing sites.",
+      "background": "Between July 1969 and December 1972, NASA's Apollo program landed 12 astronauts on the Moon in six missions [s3].",
+      "origins": "Believers argue the U.S. faked the landings to beat the Soviet Union, pointing to photos, video and gaps in the record [s3].",
+      "documented_facts": [
+        {
+          "text": "NASA's Lunar Reconnaissance Orbiter images of the Apollo 12, 14 and 17 sites show descent stages, equipment and astronauts' paths.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "India's Chandrayaan-2 and Japanese and Chinese missions have imaged Apollo sites too.",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "Lick Observatory detected a laser signal returned from the Apollo 11 reflector on August 1, 1969.",
+          "sources_for": [
+            "s8"
+          ]
+        },
+        {
+          "text": "NASA's original Apollo 11 slow-scan tapes were wiped and reused; copies of the broadcast survive and restored footage was released in 2009.",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Photo anomalies: waving flag, no stars, odd shadows.",
+          "reliability": "Each has an ordinary photographic or physical explanation [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "evidence": "Clips of astronauts 'admitting' a hoax.",
+          "reliability": "Edited or misdescribed, fact-checkers found [s5][s6].",
+          "sources_for": [
+            "s5",
+            "s6"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Independent orbiters from other nations have imaged the landing sites [s1][s4][s13].",
+          "sources_for": [
+            "s1",
+            "s4",
+            "s13"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The landings happened; gaps such as the erased tapes reflect 1970s record-keeping, not a cover-up [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "The original slow-scan tapes cannot be recovered [s3].",
+          "sources_for": [
+            "s3"
+          ]
+        }
+      ],
+      "assessment": "Listed as Unproven (Joshua's decision): no investigation or independent study has found the landings were staged, and each claim card keeps its own evidence label [s1][s3][s4].",
+      "last_reviewed": "2026-12-18"
+    }
   },
   {
     "id": "nine-eleven-inside-job",
@@ -13579,7 +13626,7 @@
       "nine-eleven-unresolved-questions",
       "operation-northwoods"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -13604,58 +13651,12 @@
       {
         "date": "2026-12-17",
         "change": "Moved from disproven to unproven at the site editor's decision. Claim card verdicts unchanged. Added 'Why this is listed as unproven' and 'What is still unknown or withheld' with sources copied from the unresolved-questions entry (s17-s19)."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "The U.S. government planned 9/11 and destroyed the towers with explosives.",
-      "what_is_supported": [
-        {
-          "text": "U.S. agencies had warnings and failed to act on them; see the separate entry on the unresolved questions.",
-          "sources_for": [
-            "s1"
-          ]
-        },
-        {
-          "text": "WTC 7 fell at free-fall speed for about 2.25 seconds, which NIST confirmed and explains by buckling.",
-          "sources_for": [
-            "s2"
-          ]
-        },
-        {
-          "text": "Five Israelis were arrested on 9/11 after a witness saw them photographing the burning towers and appearing happy.",
-          "sources_for": [
-            "s6"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "That the government planned or knowingly allowed the attacks.",
-          "sources_for": [
-            "s13"
-          ]
-        },
-        {
-          "text": "That explosives or thermite brought down the towers or WTC 7.",
-          "sources_for": [
-            "s2",
-            "s3"
-          ]
-        },
-        {
-          "text": "That anyone traded stocks on advance knowledge.",
-          "sources_for": [
-            "s4"
-          ]
-        },
-        {
-          "text": "That the five Israelis knew about the attacks in advance; the FBI said it had not identified anyone in the U.S. with foreknowledge.",
-          "sources_for": [
-            "s6"
-          ]
-        }
-      ]
-    },
     "timeline": [
       {
         "date": "2001-09-11",
@@ -13711,7 +13712,8 @@
         "sources_for": [
           "s2",
           "s5"
-        ]
+        ],
+        "label": "unproven"
       },
       {
         "claim": "Thermite was found in the dust and molten metal in the rubble proves it.",
@@ -13720,7 +13722,8 @@
         "verdict": "Not supported",
         "sources_for": [
           "s2"
-        ]
+        ],
+        "label": "unproven"
       },
       {
         "claim": "People heard explosions.",
@@ -13729,7 +13732,8 @@
         "verdict": "Explained",
         "sources_for": [
           "s2"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "Insiders bet on the airlines' stock falling (the 'put options').",
@@ -13740,7 +13744,8 @@
           "s4",
           "s10",
           "s8"
-        ]
+        ],
+        "label": "unproven"
       },
       {
         "claim": "The government knew it was coming and let it happen.",
@@ -13750,7 +13755,8 @@
         "sources_for": [
           "s11",
           "s13"
-        ]
+        ],
+        "label": "contested"
       },
       {
         "claim": "The 'dancing Israelis' had advance knowledge.",
@@ -13761,7 +13767,8 @@
           "s6",
           "s7",
           "s15"
-        ]
+        ],
+        "label": "contested"
       },
       {
         "claim": "No plane hit the Pentagon; it was a missile.",
@@ -13771,7 +13778,8 @@
         "sources_for": [
           "s9",
           "s12"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "The U.S. military was told to stand down.",
@@ -13780,7 +13788,8 @@
         "verdict": "Not supported",
         "sources_for": [
           "s9"
-        ]
+        ],
+        "label": "unproven"
       },
       {
         "claim": "Jet fuel can't melt steel beams.",
@@ -13790,7 +13799,8 @@
         "sources_for": [
           "s3",
           "s14"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "Orange molten metal poured from the South Tower, and molten metal was found in the rubble, so thermite was used.",
@@ -13800,7 +13810,8 @@
         "sources_for": [
           "s3",
           "s14"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "Puffs of debris shot out of windows below the collapse, like demolition charges ('squibs').",
@@ -13810,7 +13821,8 @@
         "sources_for": [
           "s3",
           "s14"
-        ]
+        ],
+        "label": "disproven"
       },
       {
         "claim": "A 2009 study found unreacted nano-thermite in the World Trade Center dust.",
@@ -13819,14 +13831,16 @@
         "verdict": "Not supported",
         "sources_for": [
           "s3"
-        ]
+        ],
+        "label": "unproven"
       },
       {
         "claim": "A think tank wanted 'a new Pearl Harbor' a year before 9/11.",
         "believers_say": "A September 2000 report by the Project for the New American Century said military transformation would be slow without 'some catastrophic and catalyzing event, like a new Pearl Harbor', which shows motive.",
         "evidence": "The quote is real. The report, Rebuilding America's Defenses, argued for higher defense spending and said change would be slow without such an event. It is a public policy paper; no investigation has found it linked to planning the attacks. Motive is not evidence that someone carried out an act.",
         "verdict": "Partly true, overstated",
-        "sources_for": []
+        "sources_for": [],
+        "label": "contested"
       },
       {
         "claim": "A painting of Bush playing with paper planes and two toppled towers hung in Jeffrey Epstein's house as a 9/11 clue.",
@@ -13835,13 +13849,14 @@
         "verdict": "False",
         "sources_for": [
           "s16"
-        ]
+        ],
+        "label": "disproven"
       }
     ],
     "additions": [
       "Add the Commission's Chapter 5 note on put options as Tier 1, the FBI FOIA file on the five Israelis, Harrit et al. (2009) for the thermite claim, and sources for the Silverstein 'pull it' and BBC early-report claims if the entry covers them."
     ],
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-18",
     "context": [
       {
         "title": "Why this is listed as unproven",
@@ -13851,7 +13866,88 @@
         "title": "What is still unknown or withheld",
         "text": "U.S. agencies had warnings and failed to act on them before the attacks. [s11] The 2002 congressional inquiry's '28 pages' on possible Saudi support for the hijackers were kept classified for more than 13 years, until July 2016. [s17] An FBI memo from 'Operation Encore' describing support for two hijackers was declassified only in September 2021, with names redacted. [s18] The victims' families' lawsuit against Saudi Arabia is still in court after an August 2025 ruling let it go forward. [s19] The separate entry on the unresolved questions covers these in detail."
       }
-    ]
+    ],
+    "record": {
+      "description": "The '9/11 Truth' claim says the U.S. government planned the attacks or demolished the towers; official investigations traced the plot to al-Qaeda and found no explosives.",
+      "background": "On September 11, 2001, 19 al-Qaeda hijackers took over four jets; the 9/11 Commission counted 2,973 people killed [s12].",
+      "origins": "WTC 7, which no plane hit, collapsed at 5:21 p.m. that day; its collapse and documented intelligence failures became the core of the 'inside job' claims [s2][s12].",
+      "documented_facts": [
+        {
+          "text": "The 9/11 Commission named Khalid Sheikh Mohammed as the plot's principal architect and described failures 'in imagination, policy, capabilities, and management.'",
+          "sources_for": [
+            "s10",
+            "s13"
+          ]
+        },
+        {
+          "text": "NIST found WTC 7 fell after almost seven hours of fire caused a girder to lose its connection to a key column, and that no blast sounds were recorded; it confirmed about 2.25 seconds of free fall.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The SEC examined more than 9.5 million transactions and found no one traded on advance knowledge.",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "Five Israelis were arrested on 9/11 after a witness reported them filming and celebrating; the FBI said it found no one in the U.S. with foreknowledge.",
+          "sources_for": [
+            "s6",
+            "s7"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "WTC 7's free-fall period.",
+          "reliability": "Confirmed by NIST and explained by structural buckling; a 2020 study funded by a pro-demolition group disputes NIST [s2][s5].",
+          "sources_for": [
+            "s2",
+            "s5"
+          ]
+        },
+        {
+          "evidence": "Documented warnings ignored before the attacks.",
+          "reliability": "Real failures, covered in the separate unresolved-questions entry; not evidence of planning [s11][s13].",
+          "sources_for": [
+            "s11",
+            "s13"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "No investigation found that the government planned or allowed the attacks or that explosives brought down the towers [s2][s13].",
+          "sources_for": [
+            "s2",
+            "s13"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "An al-Qaeda plot that agencies failed to stop, as the 9/11 Commission found [s10][s13].",
+          "sources_for": [
+            "s10",
+            "s13"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Records on possible Saudi support stayed secret for years; the families' lawsuit continues [s17][s18][s19].",
+          "sources_for": [
+            "s17",
+            "s18",
+            "s19"
+          ]
+        }
+      ],
+      "assessment": "Listed as Unproven (Joshua's decision) because key records stayed secret and some remain redacted. Each claim card keeps its own evidence label: no investigation has found government planning or controlled demolition [s1][s2].",
+      "last_reviewed": "2026-12-18"
+    }
   },
   {
     "id": "chemtrails",
@@ -16336,7 +16432,7 @@
   {
     "id": "jfk-assassination-conspiracy",
     "title": "JFK assassination: what the records show",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Dealey Plaza, Dallas, Texas",
       "country": "United States",
@@ -16367,20 +16463,20 @@
     "evidence_strength": "unproven",
     "content_warning": false,
     "sections": {
-      "what_happened": "President John F. Kennedy was shot and killed while riding in a motorcade through Dealey Plaza in Dallas at 12:30 p.m. on November 22, 1963. Lee Harvey Oswald, a former Marine who had defected to the Soviet Union in 1959 and returned in 1962, was arrested that afternoon after killing Dallas police officer J.D. Tippit. Investigators said he fired three shots from the sixth floor of the Texas School Book Depository, where he worked. Two days later nightclub owner Jack Ruby shot Oswald dead in the Dallas police basement on live television, so Oswald never stood trial. Polls have long shown that most Americans believe more than one person was involved.",
+      "what_happened": "President John F. Kennedy was shot and killed while riding in a motorcade through Dealey Plaza in Dallas at 12:30 p.m. on November 22, 1963. Lee Harvey Oswald, a former Marine who had defected to the Soviet Union in 1959 and returned in 1962, was arrested that afternoon after killing Dallas police officer J.D. Tippit. Investigators said he fired three shots from the sixth floor of the Texas School Book Depository, where he worked. Two days later nightclub owner Jack Ruby shot Oswald dead in the Dallas police basement on live television, so Oswald never stood trial.",
       "who_was_affected": "President Kennedy; Texas Governor John Connally, who was seriously wounded; officer J.D. Tippit, killed by Oswald according to the Warren Commission; and the nation, which lost a president and, many argue, trust in its government.",
-      "what_the_records_show": "Four official reviews reached different conclusions. The Warren Commission (1964) found Oswald acted alone and that one bullet wounded both Kennedy and Connally. The House Select Committee on Assassinations (1979) agreed Oswald fired the fatal shots but said Kennedy was 'probably assassinated as a result of a conspiracy,' based mainly on a police radio recording it read as showing a fourth shot from the grassy knoll. A 1982 National Academy of Sciences panel found that recording was made about a minute after the shooting, and the Justice Department in 1988 found no persuasive evidence of a conspiracy. The 1992 JFK Records Act required release of all records; large releases followed in 2017, 2022 and 2023, and in March 2025 the National Archives released more than 77,000 more pages. Historians said those pages added detail on CIA covert operations, especially in Cuba and Mexico, but did not appear to contradict the finding that Oswald acted alone. In November 2026 a House Oversight task force reported that the CIA had gathered about 180 pages on Oswald before the assassination, that its later description of him as an 'unknown quantity' served as a cover story, and that three CIA officials, Richard Helms, James Angleton and George Joannides, gave false or misleading accounts. The report says it 'does not, and cannot, solve the crime' and does not address conspiracy theories.",
+      "what_the_records_show": "The Warren Commission (1964) found the shots were 'fired by Lee Harvey Oswald' from the Depository's sixth floor, cited 'very persuasive evidence' that one bullet hit both Kennedy and Connally, and found 'no evidence that either Lee Harvey Oswald or Jack Ruby was part of any conspiracy' [s1]. The House Select Committee on Assassinations (1979) agreed Oswald fired three shots, but found that acoustical evidence established 'a high probability that two gunmen fired' and that Kennedy 'was probably assassinated as a result of a conspiracy'; it 'was unable to identify the other gunmen or the extent of the conspiracy' [s2]. In March 2025 the National Archives released more than 77,000 more pages; historians said they added detail on CIA covert operations but did not appear to contradict the finding that Oswald acted alone [s5]. In November 2026 a House Oversight task force reported that the CIA had gathered about 180 pages on Oswald before the assassination, that its later description of him as an 'unknown quantity' served as a cover story, and that Richard Helms, James Angleton and George Joannides gave false or misleading accounts; the report says it 'does not, and cannot, solve the crime' [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Did anyone act with Oswald?",
           "positions": [
             {
-              "view": "The Warren Commission and the Justice Department found no credible evidence of a second shooter.",
+              "view": "The Warren Commission found no evidence that Oswald or Ruby was part of any conspiracy.",
               "source_id": "s1"
             },
             {
-              "view": "The House Select Committee concluded a conspiracy was probable, though its main evidence was later undermined.",
+              "view": "The House Select Committee concluded a conspiracy was probable, based on acoustical evidence.",
               "source_id": "s2"
             }
           ]
@@ -16402,12 +16498,12 @@
           "question": "Could one bullet have wounded both Kennedy and Connally (the 'single bullet')?",
           "positions": [
             {
-              "view": "The Warren Commission and the House committee's experts said yes.",
+              "view": "The Warren Commission cited 'very persuasive evidence' that it did.",
               "source_id": "s1"
             },
             {
-              "view": "Critics, including some commission members at the time, doubted it.",
-              "source_id": "s2"
+              "view": "The Commission itself noted some disagreement, including Connally's own testimony.",
+              "source_id": "s1"
             }
           ]
         }
@@ -16417,12 +16513,12 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "Report of the President's Commission on the Assassination of President Kennedy (Warren Commission), 1964",
+        "title": "Report of the President's Commission on the Assassination of President Kennedy (Warren Commission), 1964, Chapter 1: Summary and Conclusions",
         "publisher": "U.S. National Archives",
-        "url": "https://www.archives.gov/research/jfk/warren-commission-report/",
+        "url": "https://www.archives.gov/research/jfk/warren-commission-report/chapter-1.html",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; conclusions quoted 2026-12-22"
       },
       {
         "id": "s2",
@@ -16431,18 +16527,8 @@
         "publisher": "U.S. National Archives",
         "url": "https://www.archives.gov/research/jfk/select-committee-report/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
-      },
-      {
-        "id": "s3",
-        "tier": 1,
-        "title": "JFK Assassination Records Collection",
-        "publisher": "U.S. Government Publishing Office",
-        "url": "https://www.govinfo.gov/features/jfk-assassination-records-collection",
-        "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-22",
+        "link_status": "opened 2026-12-22; JFK findings I.A-I.D read from the report's contents page"
       },
       {
         "id": "s4",
@@ -16469,7 +16555,7 @@
       "cia-assassination-plots",
       "lincoln-assassination"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -16478,52 +16564,13 @@
       {
         "date": "2026-12-17",
         "change": "House task force report and Harvard Gazette checked; wording aligned to them."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "Kennedy was killed by a conspiracy, possibly involving U.S. agencies.",
-      "what_is_supported": [
-        {
-          "text": "The CIA watched Oswald closely before the assassination and hid how much it knew.",
-          "sources_for": [
-            "s4"
-          ]
-        },
-        {
-          "text": "CIA officials gave false or misleading accounts to later investigators.",
-          "sources_for": [
-            "s4"
-          ]
-        },
-        {
-          "text": "A congressional committee concluded a conspiracy was probable in 1979.",
-          "sources_for": [
-            "s2"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "The acoustic evidence for a second gunman was discredited in 1982.",
-          "sources_for": [
-            "s2"
-          ]
-        },
-        {
-          "text": "No released record shows that a U.S. agency planned or carried out the assassination.",
-          "sources_for": [
-            "s5"
-          ]
-        },
-        "Specific named second shooters (for example on the grassy knoll) have never been identified with evidence."
-      ]
-    },
     "declassified": [
-      {
-        "date": "1992",
-        "what": "JFK Assassination Records Collection Act requires release of all records",
-        "source_id": "s3"
-      },
       {
         "date": "2017 to 2023",
         "what": "Large releases of withheld files; about 15% of the collection still redacted in 2017",
@@ -16548,7 +16595,7 @@
       },
       {
         "date": "1963-09",
-        "event": "Oswald visits the Cuban and Soviet embassies in Mexico City; the CIA monitors the visits.",
+        "event": "Oswald visits the Cuban and Soviet embassies in Mexico City (September 26 to October 3).",
         "source_id": "s1"
       },
       {
@@ -16572,11 +16619,6 @@
         "source_id": "s2"
       },
       {
-        "date": "1982",
-        "event": "National Academy of Sciences rejects the acoustic evidence for a fourth shot.",
-        "source_id": "s2"
-      },
-      {
         "date": "2025-03-18",
         "event": "More than 77,000 pages released.",
         "source_id": "s5"
@@ -16591,11 +16633,124 @@
       "If an agency hid information but did not commit the crime, why might people still conclude it was involved?",
       "Oswald was killed before trial. How does the lack of a trial change what we can know?"
     ],
-    "review_notes": [
-      "Warren Commission and HSCA findings (s1, s2) and the 1982 NAS and 1988 DOJ conclusions still need to be opened.",
-      "Add Executive Order 14176 (January 2025) as the basis for the 2025 release."
-    ],
-    "verified_on": "2026-12-17"
+    "review_notes": [],
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "Oswald shot Kennedy; the Warren Commission found no conspiracy, a 1979 House committee found one probable, and released records show the CIA misled investigators but do not show it planned the killing.",
+      "background": "Kennedy was shot in Dealey Plaza, Dallas, on November 22, 1963; Oswald, who had lived in the Soviet Union from 1959 to 1962, was arrested that day and killed by Jack Ruby two days later [s1].",
+      "origins": "Oswald's death before trial, conflicting official findings and decades of withheld files fed conspiracy theories [s1][s2][s4].",
+      "documented_facts": [
+        {
+          "text": "The Warren Commission found Oswald fired the shots from the sixth floor and found no evidence that Oswald or Ruby was part of a conspiracy.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "The House committee found Kennedy 'was probably assassinated as a result of a conspiracy' but could not identify other gunmen.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "The CIA gathered about 180 pages on Oswald before the assassination, and three CIA officials gave investigators false or misleading accounts.",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "More than 77,000 pages were released in March 2025.",
+          "sources_for": [
+            "s5"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The House committee's acoustical evidence of a second gunman.",
+          "reliability": "An official finding at the time, but no other gunman was ever identified [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "CIA concealment about Oswald.",
+          "reliability": "Documented, but the task force found the evidence does not establish CIA foreknowledge of or role in a plot [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Historians say the 2025 releases do not appear to contradict the lone-gunman finding [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Oswald acted alone, as the Warren Commission found, while agencies later hid embarrassing knowledge of him [s1][s4].",
+          "sources_for": [
+            "s1",
+            "s4"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Whether anyone acted with Oswald: Congress found a conspiracy probable but could not identify anyone, and the 2026 task force says it 'cannot solve the crime' [s2][s4].",
+          "sources_for": [
+            "s2",
+            "s4"
+          ]
+        }
+      ],
+      "assessment": "Oswald as the shooter is established [s1][s2]. A conspiracy is contested between official bodies [s1][s2]. CIA concealment is well documented, but CIA involvement in the killing is unproven [s4][s5].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "Lee Harvey Oswald fired the shots that killed Kennedy.",
+        "believers_say": "",
+        "evidence": "Found by the Warren Commission and the House committee [s1][s2].",
+        "label": "established",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "Kennedy was killed by a conspiracy.",
+        "believers_say": "A second gunman fired from the grassy knoll.",
+        "evidence": "The House committee found it probable; the Warren Commission found no evidence; no other gunman has been identified [s1][s2].",
+        "label": "contested",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "The CIA hid what it knew about Oswald and misled investigators.",
+        "believers_say": "",
+        "evidence": "Found by the 2026 House task force [s4].",
+        "label": "well-documented",
+        "sources_for": [
+          "s4"
+        ]
+      },
+      {
+        "claim": "The CIA or another U.S. agency planned the assassination.",
+        "believers_say": "Its concealment proves guilt.",
+        "evidence": "No released record shows this; the task force says its evidence does not establish it [s4][s5].",
+        "label": "unproven",
+        "sources_for": [
+          "s4",
+          "s5"
+        ]
+      }
+    ]
   },
   {
     "id": "lincoln-assassination",
@@ -19552,7 +19707,7 @@
     "related": [
       "nine-eleven-inside-job"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-18",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -19561,40 +19716,12 @@
       {
         "date": "2026-12-17",
         "change": "Verified: opened s1, s2, s4, s5 and Commission chapters 5 and 8 (added as s6, s7); removed the unopened Black Vault mirror. Fixed: Bayoumi's employment ('ghost employee', not 'paid through a contractor'), watch-list date (Aug 24, 2001), 28-pages caveat, 2005 memo scope, the judge's finding wording; cut the unsourced 10,000-plaintiff figure, Feb 2000 meeting date and JASTA veto date."
+      },
+      {
+        "date": "2026-12-18",
+        "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
       }
     ],
-    "theory": {
-      "claim": "Saudi government officials helped the 9/11 hijackers, and the U.S. government covered it up.",
-      "what_is_supported": [
-        {
-          "text": "A Saudi-paid man and a Saudi diplomat gave the hijackers practical help in 2000.",
-          "sources_for": [
-            "s4"
-          ]
-        },
-        {
-          "text": "The '28 pages' were kept classified for more than 13 years, to protect intelligence sources and methods.",
-          "sources_for": [
-            "s2"
-          ]
-        },
-        {
-          "text": "A federal judge found enough evidence in 2025 for the families' case to go forward.",
-          "sources_for": [
-            "s5"
-          ]
-        }
-      ],
-      "what_is_not_supported": [
-        {
-          "text": "That senior Saudi leaders ordered or funded the plot. No investigation has found that.",
-          "sources_for": [
-            "s7"
-          ]
-        },
-        "That the U.S. government kept the records secret to protect a plot; the stated reason was protecting intelligence sources and methods."
-      ]
-    },
     "declassified": [
       {
         "date": "2016-07-15",
@@ -19668,7 +19795,121 @@
     "additions": [
       "Recheck the Saudi lawsuit (In re Terrorist Attacks on September 11, 2001, S.D.N.Y.) for appeal or trial. Add the FBI's own EO 14040 release, the 2005 FBI-CIA memo and the 28 pages PDF as Tier 1."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-18",
+    "record": {
+      "description": "Documented 9/11 intelligence failures, and the still-litigated question of whether Saudi officials helped two hijackers.",
+      "background": "In January 2000 future hijackers Nawaf al-Hazmi and Khalid al-Mihdhar arrived in Los Angeles after an al-Qaeda meeting in Kuala Lumpur [s6].",
+      "origins": "Help given to the two by Omar al-Bayoumi, on a Saudi aviation company's books, and contact with Saudi diplomat Fahad al-Thumairy raised the question of Saudi official involvement [s4].",
+      "documented_facts": [
+        {
+          "text": "The two were not added to the watch list until August 24, 2001; the July 2001 Phoenix memo went unheeded; the August 6, 2001 President's Daily Brief warned 'Bin Ladin Determined to Strike in US.'",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "The 9/11 Commission found 'no evidence that the Saudi government as an institution or senior Saudi officials individually funded' al-Qaeda.",
+          "sources_for": [
+            "s1",
+            "s7"
+          ]
+        },
+        {
+          "text": "The '28 pages' were released in July 2016 after more than 13 years.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "A 2016 FBI 'Operation Encore' memo, declassified in September 2021, described 'significant logistic support' for the two hijackers.",
+          "sources_for": [
+            "s4"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The Operation Encore memo.",
+          "reliability": "An FBI investigative document; names redacted, and Saudi Arabia denies any role [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "evidence": "The August 2025 ruling letting the families' suit proceed.",
+          "reliability": "A finding of reasonable inference at the dismissal stage, not a verdict [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The 9/11 Commission found no evidence of institutional Saudi funding of al-Qaeda, and the 28 pages rested on raw, unvetted material according to the Commission's leaders [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Bayoumi and Thumairy acted on their own, not for the Saudi state; the court case will test this [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        {
+          "text": "Whether Saudi employees helped the hijackers within the scope of their official jobs is before the federal court [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        }
+      ],
+      "assessment": "The intelligence failures are established [s6]. Saudi officials' help to the hijackers is contested and in court [s4][s5]. That senior Saudi leaders ordered or funded the plot is unproven [s7].",
+      "last_reviewed": "2026-12-18"
+    },
+    "claims": [
+      {
+        "claim": "U.S. agencies had warnings and failed to act.",
+        "believers_say": "",
+        "evidence": "Documented by the 9/11 Commission [s6].",
+        "label": "established",
+        "sources_for": [
+          "s6"
+        ]
+      },
+      {
+        "claim": "Saudi employees gave the two hijackers practical help.",
+        "believers_say": "",
+        "evidence": "Described by the FBI's Operation Encore memo; a judge found a reasonable inference in 2025 [s4][s5].",
+        "label": "contested",
+        "sources_for": [
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "claim": "Senior Saudi leaders ordered or funded the plot.",
+        "believers_say": "",
+        "evidence": "No investigation has found that [s7].",
+        "label": "unproven",
+        "sources_for": [
+          "s7"
+        ]
+      },
+      {
+        "claim": "The '28 pages' were kept secret for over 13 years.",
+        "believers_say": "",
+        "evidence": "Released July 2016 [s2].",
+        "label": "established",
+        "sources_for": [
+          "s2"
+        ]
+      }
+    ]
   },
   {
     "status": "review",
