@@ -20,7 +20,7 @@ TYPE_LABELS = {
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
     "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
-ASSET_V = "20261222g"
+ASSET_V = "20261222h"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -675,6 +675,7 @@ def main():
     web = build_web.build()
     topics = build_web.build_topics()
     build_web.write_near(web, topics)
+    build_web.write_lessons(web, topics)
     print(f"Wrote data/web.json: {len(web['nodes'])} entries, {len(web['links'])} links")
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")
 

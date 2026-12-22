@@ -10,7 +10,7 @@
   /* ---------- search ---------- */
   function learn(webs) {
     entries = [];
-    Object.keys(webs).forEach(function (w) { Object.keys(webs[w].points).forEach(function (id) { var p = webs[w].points[id]; if (!webs[w].chain) entries.push({ ref: w + '/' + id, web: w, point: id, name: p.name, kind: p.kind, where: webs[w].title, open: p.open, person: p.person, ev: p.ev, says: p.says, find: fold(p.name) + ' ' + fold(p.says) }); }); });
+    Object.keys(webs).forEach(function (w) { Object.keys(webs[w].points).forEach(function (id) { var p = webs[w].points[id]; if (!webs[w].chain && !webs[w].index) entries.push({ ref: w + '/' + id, web: w, point: id, name: p.name, kind: p.kind, where: webs[w].title, open: p.open, person: p.person, ev: p.ev, says: p.says, find: fold(p.name) + ' ' + fold(p.says) }); }); });
   }
   function match(text, list, home) {
     var words = fold(text).split(' ').filter(Boolean); if (!words.length) return [];
@@ -63,7 +63,7 @@
         join(key, to, { a: key, b: to, says: v.from === 'record' ? 'The record “' + v.name + '” is quoted for “' + e.name + '”.' : 'A checked line about ' + nodes[to].name + ' is quoted for “' + e.name + '”.', ev: [v], quoted: 1 });
       });
     });
-    Object.keys(webs).forEach(function (w) { webs[w].ties.forEach(function (t) { var a = keyOf[w + '/' + t.a], b = keyOf[w + '/' + t.b]; if (a && b) join(a, b, { a: a, b: b, says: t.says, ev: t.ev, tie: 1 }); }); });
+    Object.keys(webs).forEach(function (w) { if (!webs[w].index) webs[w].ties.forEach(function (t) { var a = keyOf[w + '/' + t.a], b = keyOf[w + '/' + t.b]; if (a && b) join(a, b, { a: a, b: b, says: t.says, ev: t.ev, tie: 1 }); }); });
     archive = g.nodes.map(function (n) { return { ref: n.id, name: n.name, kind: n.kind, where: 'Whole archive', find: fold(n.name) }; });
   }
   function broad(n) { return n.out.length > 45 || (n.kind === 'government' && !n.refs && n.out.length > 3); }
