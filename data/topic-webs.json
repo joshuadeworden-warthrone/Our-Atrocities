@@ -1569,6 +1569,54 @@
    "checked": "2026-12-22",
    "dated": "June 12, 2023",
    "archived_url": ""
+  },
+  "nhhcmaine": {
+   "title": "Battleship Maine",
+   "publisher": "U.S. Naval History and Heritage Command",
+   "url": "https://history.navy.mil/browse-by-topic/ships/ships-of-steam/uss-maine.html",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "archived_url": ""
+  },
+  "tecgrave": {
+   "title": "Tecumseh, Shawnee leader (Lost Tombs)",
+   "publisher": "Archaeology Magazine",
+   "url": "https://archaeology.org/issues/july-august-2013/collection/tecumseh-shawnee-battle-thames-ontario/lost-tombs/",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "archived_url": ""
+  },
+  "shipcrypt": {
+   "title": "The grisly history of Brooklyn’s Revolutionary War martyrs",
+   "publisher": "Smithsonian Magazine",
+   "url": "https://www.smithsonianmag.com/history/grisly-history-brooklyns-revolutionary-war-martyrs-180962508/",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "archived_url": ""
+  },
+  "mxcem": {
+   "title": "Discover the history of Mexico City National Cemetery",
+   "publisher": "American Battle Monuments Commission",
+   "url": "https://www.abmc.gov/history/discover-the-history-of-mexico-city-national-cemetery",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "archived_url": ""
+  },
+  "tomb": {
+   "title": "The Tomb of the Unknown Soldier",
+   "publisher": "Arlington National Cemetery",
+   "url": "https://arlingtoncemetery.mil/Explore/Tomb-of-the-Unknown-Soldier",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "archived_url": ""
+  },
+  "gseal": {
+   "title": "New York Times pushes for improved public access in Google monopoly remedy trial",
+   "publisher": "Courthouse News Service",
+   "url": "https://www.courthousenews.com/new-york-times-pushes-for-improved-public-access-in-google-monopoly-remedy-trial/",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "archived_url": ""
   }
  },
  "chain": {
@@ -3039,6 +3087,39 @@
        "quote": "concerns about the liquidity of assets in Epstein's estate"
       }
      ]
+    },
+    {
+     "from": "house",
+     "to": "deutsche",
+     "says": "The report faults the bank for keeping him as a client after his conviction.",
+     "evidence": [
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "faults JPMorgan Chase and Deutsche Bank"
+      }
+     ]
+    },
+    {
+     "from": "maxwell",
+     "to": "homes",
+     "says": "Some of the abuse took place at her home in London.",
+     "evidence": [
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "The abuse took place at his homes"
+      }
+     ]
+    },
+    {
+     "from": "islands",
+     "to": "estate",
+     "says": "His estate settled the islands’ case for more than $105 million, without admitting wrongdoing.",
+     "evidence": [
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "his estate settled that case"
+      }
+     ]
     }
    ],
    "left_out": "Unproven claims, such as a “client list”, murder or intelligence work, are not drawn. Nobody is shown only because their name is in the files, and no survivor is named unless they chose to speak in public.",
@@ -3996,6 +4077,25 @@
        "open": "northwest-ordinance"
       }
      ]
+    },
+    {
+     "name": "What we still don’t know",
+     "points": [
+      {
+       "id": "crypt",
+       "name": "The bones in the crypt",
+       "kind": "unknown",
+       "when": "1776 to 1783",
+       "says": "Bones of prison ship dead lie in a crypt in Brooklyn. Nobody is certain whose they are, or how many people they came from.",
+       "gap": "Not known",
+       "evidence": [
+        {
+         "source": "shipcrypt",
+         "quote": "But no one can be certain of the names associated with the crypt remains—or even how many there are."
+        }
+       ]
+      }
+     ]
     }
    ],
    "ties": [
@@ -4018,6 +4118,61 @@
       {
        "source": "fr",
        "quote": "French assistance was crucial in securing the British surrender at Yorktown in 1781."
+      }
+     ]
+    },
+    {
+     "from": "debts",
+     "to": "stamp",
+     "says": "Britain wanted taxes and tighter control of western lands to pay for its last war.",
+     "evidence": [
+      {
+       "source": "ohio",
+       "quote": "recoup some of the enormous cost of that war through taxes and tighter control of the western lands"
+      }
+     ]
+    },
+    {
+     "from": "franklin",
+     "to": "france",
+     "says": "He was popular in France, and that helped win French support.",
+     "evidence": [
+      {
+       "source": "fr",
+       "quote": "Benjamin Franklin's popularity in France bolstered French support for the American cause."
+      }
+     ]
+    },
+    {
+     "from": "franklin",
+     "to": "peace",
+     "says": "In the peace talks he insisted that Britain recognize independence.",
+     "evidence": [
+      {
+       "source": "paris",
+       "quote": "insisted on British recognition of American independence"
+      }
+     ]
+    },
+    {
+     "from": "peace",
+     "to": "land",
+     "says": "The outcome of the war sped up the loss of Native land.",
+     "evidence": [
+      {
+       "source": "ohio",
+       "quote": "The outcome sped up tribal displacement, led to the creation of the Northwest Territory"
+      }
+     ]
+    },
+    {
+     "from": "ships",
+     "to": "crypt",
+     "says": "The crypt holds bones of people who died on the prison ships.",
+     "evidence": [
+      {
+       "source": "shipcrypt",
+       "quote": "But no one can be certain of the names associated with the crypt remains—or even how many there are."
       }
      ]
     }
@@ -4243,9 +4398,100 @@
        "open": "trail-of-tears"
       }
      ]
+    },
+    {
+     "name": "What we still don’t know",
+     "points": [
+      {
+       "id": "grave",
+       "name": "Tecumseh’s grave",
+       "kind": "unknown",
+       "when": "1813",
+       "says": "His warriors carried his body away and buried it near the battlefield. No record says where.",
+       "gap": "Never recorded",
+       "evidence": [
+        {
+         "source": "tecgrave",
+         "quote": "No record exists of the exact location of Tecumseh's grave."
+        },
+        {
+         "source": "tecgrave",
+         "quote": "Tecumseh's slain body was taken up by his warriors, who buried him close to the battlefield."
+        }
+       ]
+      }
+     ]
     }
    ],
-   "ties": [],
+   "ties": [
+    {
+     "from": "impress",
+     "to": "madison",
+     "says": "The seizing of sailors was one of the reasons for war.",
+     "evidence": [
+      {
+       "record": "war-of-1812",
+       "quote": "the impressment of American sailors"
+      },
+      {
+       "source": "w12",
+       "quote": "asked Congress for a declaration of War on Great Britain on June 1, 1812"
+      }
+     ]
+    },
+    {
+     "from": "trade",
+     "to": "madison",
+     "says": "Britain’s trade restrictions were another reason for war.",
+     "evidence": [
+      {
+       "record": "war-of-1812",
+       "quote": "over British trade restrictions"
+      },
+      {
+       "source": "w12",
+       "quote": "asked Congress for a declaration of War on Great Britain on June 1, 1812"
+      }
+     ]
+    },
+    {
+     "from": "madison",
+     "to": "ghent",
+     "says": "The war he asked for ended in a draw, with no U.S. goal met.",
+     "evidence": [
+      {
+       "person": "james-madison",
+       "quote": "Asked Congress for war in 1812"
+      }
+     ]
+    },
+    {
+     "from": "creek",
+     "to": "removal",
+     "says": "The Creek lost land in 1814, and were later among the nations removed.",
+     "evidence": [
+      {
+       "source": "jackson",
+       "quote": "the Creek Nation ceded nearly 22 million acres to the United States."
+      },
+      {
+       "record": "trail-of-tears",
+       "quote": "who were removed under the same policy"
+      }
+     ]
+    },
+    {
+     "from": "tecumseh",
+     "to": "grave",
+     "says": "Where he was buried was never written down.",
+     "evidence": [
+      {
+       "source": "tecgrave",
+       "quote": "No record exists of the exact location of Tecumseh's grave."
+      }
+     ]
+    }
+   ],
    "ledger": {
     "headline": "paid:1",
     "gained": [
@@ -4450,6 +4696,29 @@
        "web": "civil-war"
       }
      ]
+    },
+    {
+     "name": "What we still don’t know",
+     "points": [
+      {
+       "id": "unnamed",
+       "name": "The 750 without names",
+       "kind": "unknown",
+       "when": "1846 to 1848",
+       "says": "The bones of 750 Americans were gathered into one grave in Mexico City. None was identified.",
+       "gap": "Never identified",
+       "evidence": [
+        {
+         "source": "mxcem",
+         "quote": "To the honored memory of 750 Americans known but to God whose bones collected by their country's order are here buried."
+        },
+        {
+         "source": "mxcem",
+         "quote": "were not identified so they are classified as unknown soldiers."
+        }
+       ]
+      }
+     ]
     }
    ],
    "ties": [
@@ -4472,6 +4741,39 @@
       {
        "source": "tex",
        "quote": "neither slavery nor involuntary servitude shall ever exist"
+      }
+     ]
+    },
+    {
+     "from": "texas",
+     "to": "border",
+     "says": "Mexico and the United States did not agree on where Texas ended.",
+     "evidence": [
+      {
+       "source": "tex",
+       "quote": "The Mexicans, however, argued that the border only extended to the Nueces River, north of the Rio Grande."
+      }
+     ]
+    },
+    {
+     "from": "offer",
+     "to": "border",
+     "says": "The offer was to buy the land they disagreed about.",
+     "evidence": [
+      {
+       "source": "tex",
+       "quote": "negotiate the purchase of the disputed areas along the Texas-Mexican border"
+      }
+     ]
+    },
+    {
+     "from": "polk",
+     "to": "treaty",
+     "says": "He sent the troops, and the treaty gave the United States nearly half of Mexico.",
+     "evidence": [
+      {
+       "person": "james-k-polk",
+       "quote": "Sent troops into land disputed with Mexico"
       }
      ]
     }
@@ -4793,6 +5095,61 @@
        "quote": "met Lincoln to press for equal pay"
       }
      ]
+    },
+    {
+     "from": "slavery",
+     "to": "sumter",
+     "says": "Eleven states left to preserve slavery, and war began at Fort Sumter.",
+     "evidence": [
+      {
+       "record": "american-civil-war",
+       "quote": "war began when Confederate forces fired on Fort Sumter"
+      }
+     ]
+    },
+    {
+     "from": "mississippi",
+     "to": "slavery",
+     "says": "Mississippi gave slavery as its reason for leaving.",
+     "evidence": [
+      {
+       "source": "miss",
+       "quote": "Our position is thoroughly identified with the institution of slavery"
+      }
+     ]
+    },
+    {
+     "from": "lincoln",
+     "to": "emancipation",
+     "says": "Lincoln made the declaration in the middle of the war.",
+     "evidence": [
+      {
+       "record": "emancipation-proclamation",
+       "quote": "declared that enslaved people in the states"
+      }
+     ]
+    },
+    {
+     "from": "soldiers",
+     "to": "pillow",
+     "says": "Black Union soldiers were killed there, some after they surrendered, by survivors’ accounts.",
+     "evidence": [
+      {
+       "record": "american-civil-war",
+       "quote": "At Fort Pillow, Tennessee"
+      }
+     ]
+    },
+    {
+     "from": "slavery",
+     "to": "amendments",
+     "says": "The 13th Amendment abolished it, except as a punishment for crime.",
+     "evidence": [
+      {
+       "record": "reconstruction-amendments",
+       "quote": "abolished slavery except as punishment for a crime"
+      }
+     ]
     }
    ],
    "ledger": {
@@ -5112,6 +5469,41 @@
        ]
       }
      ]
+    },
+    {
+     "name": "What we still don’t know",
+     "points": [
+      {
+       "id": "mainecause",
+       "name": "What sank the Maine",
+       "kind": "unknown",
+       "when": "1898 to 1976",
+       "says": "Navy boards blamed a mine in 1898 and 1911. A 1976 study found that a coal fire on board was more likely. The Navy’s historians say no answer is certain.",
+       "gap": "Never settled",
+       "evidence": [
+        {
+         "source": "nhhcmaine",
+         "quote": "a definitive explanation for the sinking of Maine remains elusive."
+        },
+        {
+         "source": "nhhcmaine",
+         "quote": "In the end, they concluded that a mine had detonated under the ship."
+        },
+        {
+         "source": "nhhcmaine",
+         "quote": "the 1911 board concluded that a mine had detonated under the magazine"
+        },
+        {
+         "source": "nhhcmaine",
+         "quote": "The most likely cause, they speculated, was spontaneous combustion of coal in the bunker next to the magazine."
+        },
+        {
+         "source": "nhhcmaine",
+         "quote": "the damage caused to the ship was inconsistent with the external explosion of a mine."
+        }
+       ]
+      }
+     ]
     }
    ],
    "ties": [
@@ -5134,6 +5526,72 @@
       {
        "record": "philippine-american-war",
        "quote": "two days before the U.S. Senate ratified the treaty"
+      }
+     ]
+    },
+    {
+     "from": "cuba",
+     "to": "camps",
+     "says": "Spain set up the camps to cut the Cuban rebels off from support.",
+     "evidence": [
+      {
+       "record": "spanish-american-war",
+       "quote": "forced rural Cubans into fortified towns and camps"
+      }
+     ]
+    },
+    {
+     "from": "cuba",
+     "to": "mckinley",
+     "says": "He asked Congress for authority to end the fighting in Cuba.",
+     "evidence": [
+      {
+       "source": "sp",
+       "quote": "asked Congress for authorization to end the fighting in Cuba"
+      }
+     ]
+    },
+    {
+     "from": "mckinley",
+     "to": "hawaii",
+     "says": "His administration used the war as a pretext to take Hawaii.",
+     "evidence": [
+      {
+       "source": "sp",
+       "quote": "The McKinley Administration also used the war as a pretext to annex the independent state of Hawaii."
+      }
+     ]
+    },
+    {
+     "from": "mckinley",
+     "to": "ph-war",
+     "says": "He took control of the Philippines, and the war there followed.",
+     "evidence": [
+      {
+       "person": "william-mckinley",
+       "quote": "Took control of the Philippines"
+      }
+     ]
+    },
+    {
+     "from": "aguinaldo",
+     "to": "ph-war",
+     "says": "He led the Filipino side.",
+     "evidence": [
+      {
+       "source": "ph",
+       "quote": "fighting broke out between American forces and Filipino nationalists led by Emilio Aguinaldo"
+      }
+     ]
+    },
+    {
+     "from": "maine",
+     "to": "mainecause",
+     "says": "More than a century later, the cause is still not certain.",
+     "evidence": [
+      {
+       "source": "nhhcmaine",
+       "quote": "a definitive explanation for the sinking of Maine remains elusive."
       }
      ]
     }
@@ -5432,6 +5890,25 @@
        "web": "world-war-ii"
       }
      ]
+    },
+    {
+     "name": "What we still don’t know",
+     "points": [
+      {
+       "id": "unknownsoldier",
+       "name": "The Unknown Soldier",
+       "kind": "unknown",
+       "when": "1921",
+       "says": "Four Americans nobody could name were taken from graves in France. One was buried at Arlington to stand for the rest.",
+       "gap": "Never identified",
+       "evidence": [
+        {
+         "source": "tomb",
+         "quote": "four bodies of unidentified U.S. military personnel were exhumed"
+        }
+       ]
+      }
+     ]
     }
    ],
    "ties": [
@@ -5465,6 +5942,54 @@
       {
        "source": "ver",
        "quote": "Germans grew to resent the harsh conditions imposed by the Treaty of Versailles."
+      }
+     ]
+    },
+    {
+     "from": "archduke",
+     "to": "alliances",
+     "says": "Austria-Hungary suspected Serbia, and used the murder as its moment to act.",
+     "evidence": [
+      {
+       "source": "iwm",
+       "quote": "Suspecting Serbian backing for the assassination"
+      },
+      {
+       "source": "iwm",
+       "quote": "determined to use the royal murder to crush the Serbian threat once and for all"
+      }
+     ]
+    },
+    {
+     "from": "alliances",
+     "to": "belgium",
+     "says": "Germany’s plan for war with France and Russia ran through Belgium.",
+     "evidence": [
+      {
+       "source": "iwm",
+       "quote": "The plan required German troops invade Belgium to get to France."
+      }
+     ]
+    },
+    {
+     "from": "belgium",
+     "to": "civilians",
+     "says": "The killings followed the invasion.",
+     "evidence": [
+      {
+       "record": "world-war-i",
+       "quote": "killed some 6,500 Belgian and French civilians"
+      }
+     ]
+    },
+    {
+     "from": "versailles",
+     "to": "league",
+     "says": "The Senate rejected the treaty, and with it a place in the League.",
+     "evidence": [
+      {
+       "source": "ver",
+       "quote": "In a final vote on March 19, 1920, the Treaty of Versailles fell short of ratification by seven votes."
       }
      ]
     }
@@ -5846,6 +6371,43 @@
       {
        "person": "franklin-d-roosevelt",
        "quote": "Signed Executive Order 9066"
+      }
+     ]
+    },
+    {
+     "from": "china",
+     "to": "nanjing",
+     "says": "Nanjing was China’s capital when Japan took it.",
+     "evidence": [
+      {
+       "record": "nanjing-massacre",
+       "quote": "Japanese troops entered Nanjing, then China's capital, on the morning of December 13, 1937."
+      }
+     ]
+    },
+    {
+     "from": "fdr",
+     "to": "lendlease",
+     "says": "He proposed it.",
+     "evidence": [
+      {
+       "source": "ll",
+       "quote": "On December 17, President Roosevelt proposed a new initiative that would be known as Lend-Lease"
+      }
+     ]
+    },
+    {
+     "from": "embargo",
+     "to": "pearl",
+     "says": "The embargo left Japan short of supplies. It attacked in December 1941.",
+     "evidence": [
+      {
+       "source": "pearl",
+       "quote": "Faced with serious shortages as a result of the embargo"
+      },
+      {
+       "source": "pearl",
+       "quote": "Japanese planes bombed the U.S. fleet at Pearl Harbor on December 7, 1941"
       }
      ]
     }
@@ -6250,6 +6812,43 @@
       {
        "record": "korean-war",
        "quote": "confirmed 4,934 executions of National Guidance League members"
+      }
+     ]
+    },
+    {
+     "from": "split",
+     "to": "rhee",
+     "says": "The United States backed him in the south.",
+     "evidence": [
+      {
+       "source": "kor",
+       "quote": "the United States backed Syngman Rhee in the Republic of Korea in the south."
+      }
+     ]
+    },
+    {
+     "from": "split",
+     "to": "kim",
+     "says": "The Soviet Union backed him in the north.",
+     "evidence": [
+      {
+       "source": "kor",
+       "quote": "The Soviets supported Kim Il Song in the Democratic People's Republic of Korea in the north"
+      }
+     ]
+    },
+    {
+     "from": "kim",
+     "to": "un",
+     "says": "The Security Council called his attack a breach of the peace.",
+     "evidence": [
+      {
+       "source": "kor",
+       "quote": "Kim's army attacked the South in June 1950 almost conquering the entire peninsula."
+      },
+      {
+       "record": "korean-war",
+       "quote": "with the Soviet Union absent"
       }
      ]
     }
@@ -6731,6 +7330,17 @@
        "quote": "with at least 2,000 more unaccounted for."
       }
      ]
+    },
+    {
+     "from": "tet",
+     "to": "hue",
+     "says": "At least 3,000 people were killed in Huế during the offensive.",
+     "evidence": [
+      {
+       "record": "vietnam-war",
+       "quote": "at least 3,000 people were killed in Huế"
+      }
+     ]
     }
    ],
    "ledger": {
@@ -7114,6 +7724,62 @@
        "quote": "President George H.W. Bush and members of Congress repeated the story"
       }
      ]
+    },
+    {
+     "from": "oil",
+     "to": "kuwait",
+     "says": "Iraq accused Kuwait of taking oil from a field on their border.",
+     "evidence": [
+      {
+       "source": "gulf",
+       "quote": "stealing oil from the Rumayla oil field that straddled the Iraq-Kuwait border"
+      }
+     ],
+     "proof": "alleged"
+    },
+    {
+     "from": "kuwait",
+     "to": "sanctions",
+     "says": "The UN imposed sanctions after the invasion.",
+     "evidence": [
+      {
+       "record": "iraq-sanctions-1990s",
+       "quote": "imposed economic sanctions on Iraq"
+      }
+     ]
+    },
+    {
+     "from": "kuwait",
+     "to": "res",
+     "says": "The resolution allowed force to make Iraq leave.",
+     "evidence": [
+      {
+       "source": "gulf",
+       "quote": "Resolution 678, which authorized the use of force to compel Iraq to withdraw from Kuwait."
+      }
+     ]
+    },
+    {
+     "from": "bush",
+     "to": "kuwait",
+     "says": "He led the coalition that forced Iraq out.",
+     "evidence": [
+      {
+       "person": "george-h-w-bush",
+       "quote": "Led the international coalition in the 1991 Gulf War"
+      }
+     ]
+    },
+    {
+     "from": "saudi",
+     "to": "binladin",
+     "says": "He spoke against the U.S. troops in Saudi Arabia.",
+     "evidence": [
+      {
+       "source": "e911",
+       "quote": "He inveighed against the presence of U.S. troops in Saudi Arabia."
+      }
+     ]
     }
    ],
    "ledger": {
@@ -7469,6 +8135,39 @@
       {
        "source": "tapes",
        "quote": "The CIA destroyed 92 videotapes showing interrogation of terror suspects using water-boarding and other"
+      }
+     ]
+    },
+    {
+     "from": "nine",
+     "to": "invasion",
+     "says": "The invasion came after the attacks.",
+     "evidence": [
+      {
+       "record": "afghanistan-war",
+       "quote": "overthrew the Taliban government"
+      }
+     ]
+    },
+    {
+     "from": "nine",
+     "to": "cia",
+     "says": "The CIA’s secret prisons began after the attacks.",
+     "evidence": [
+      {
+       "record": "cia-detention-interrogation",
+       "quote": "including waterboarding"
+      }
+     ]
+    },
+    {
+     "from": "kabul",
+     "to": "return",
+     "says": "The strike came during the U.S. withdrawal.",
+     "evidence": [
+      {
+       "record": "afghanistan-war",
+       "quote": "killed up to 10 civilians"
       }
      ]
     }
@@ -7912,6 +8611,39 @@
        "quote": "making it al-Qaeda in Iraq (AQI)."
       }
      ]
+    },
+    {
+     "from": "bush",
+     "to": "wmd",
+     "says": "He invaded over banned weapons. None were found.",
+     "evidence": [
+      {
+       "person": "george-w-bush",
+       "quote": "Invaded Iraq in 2003 over weapons of mass destruction"
+      }
+     ]
+    },
+    {
+     "from": "wmd",
+     "to": "senate",
+     "says": "The Senate committee found that the key claims were overstated or unsupported.",
+     "evidence": [
+      {
+       "record": "iraq-wmd-claims",
+       "quote": "overstated, or were not supported by"
+      }
+     ]
+    },
+    {
+     "from": "congress",
+     "to": "qaeda",
+     "says": "Congress named al-Qaeda in its vote for war.",
+     "evidence": [
+      {
+       "source": "iraq",
+       "quote": "Whereas members of al Qaida, an organization bearing responsibility for attacks on the United States"
+      }
+     ]
     }
    ],
    "ledger": {
@@ -8093,11 +8825,13 @@
        "evidence": [
         {
          "source": "sigar",
-         "quote": "the United States appropriated $148.2 billion for Afghanistan reconstruction"
+         "quote": "the United States appropriated $148.2 billion for Afghanistan reconstruction",
+         "page": "5"
         },
         {
          "source": "sigar",
-         "quote": "SIGAR identified 1,327 instances of waste, fraud, and abuse totaling between $26.0 billion and $29.2 billion."
+         "quote": "SIGAR identified 1,327 instances of waste, fraud, and abuse totaling between $26.0 billion and $29.2 billion.",
+         "page": "V"
         }
        ],
        "web": "afghanistan-war",
@@ -8910,7 +9644,8 @@
      "evidence": [
       {
        "source": "sigar",
-       "quote": "SIGAR identified 1,327 instances of waste, fraud, and abuse totaling between $26.0 billion and $29.2 billion."
+       "quote": "SIGAR identified 1,327 instances of waste, fraud, and abuse totaling between $26.0 billion and $29.2 billion.",
+       "page": "V"
       },
       {
        "source": "waste",
@@ -9456,7 +10191,8 @@
        "evidence": [
         {
          "source": "comcast",
-         "quote": "had sole voting power over 33 1/3% of the combined voting power of our two classes of voting common stock"
+         "quote": "had sole voting power over 33 1/3% of the combined voting power of our two classes of voting common stock",
+         "page": "15"
         }
        ]
       },
@@ -9486,7 +10222,8 @@
        "evidence": [
         {
          "source": "meta10k",
-         "quote": "control of a majority of the voting power of our outstanding capital stock by our founder"
+         "quote": "control of a majority of the voting power of our outstanding capital stock by our founder",
+         "page": "13"
         }
        ]
       },
@@ -9668,7 +10405,8 @@
        "evidence": [
         {
          "source": "nexstar",
-         "quote": "control of 228 broadcast stations reaching 80 percent of television households"
+         "quote": "control of 228 broadcast stations reaching 80 percent of television households",
+         "page": "4"
         },
         {
          "source": "nexstar",
@@ -9846,15 +10584,18 @@
        "evidence": [
         {
          "source": "nexstar",
-         "quote": "more than 39 percent of U.S. television households"
+         "quote": "more than 39 percent of U.S. television households",
+         "page": "7"
         },
         {
          "source": "nexstar",
-         "quote": "54.5 percent of the national audience through this merger"
+         "quote": "54.5 percent of the national audience through this merger",
+         "page": "7"
         },
         {
          "source": "nexstar",
-         "quote": "granting Nexstar's requested waivers and green-lighting the acquisition"
+         "quote": "granting Nexstar's requested waivers and green-lighting the acquisition",
+         "page": "8"
         }
        ]
       }
@@ -10083,6 +10824,25 @@
        ]
       }
      ]
+    },
+    {
+     "name": "What we still don’t know",
+     "points": [
+      {
+       "id": "cianames",
+       "name": "The reporters’ names",
+       "kind": "unknown",
+       "when": "1976",
+       "says": "The CIA would not tell even the Senate committee which news companies its journalists worked for.",
+       "gap": "Withheld",
+       "evidence": [
+        {
+         "source": "ciapress",
+         "quote": "has refused to make public or even available to the Senate committee the names of affiliations"
+        }
+       ]
+      }
+     ]
     }
    ],
    "ties": [
@@ -10167,7 +10927,8 @@
      "evidence": [
       {
        "source": "nexstar",
-       "quote": "granting Nexstar's requested waivers and green-lighting the acquisition"
+       "quote": "granting Nexstar's requested waivers and green-lighting the acquisition",
+       "page": "8"
       }
      ]
     },
@@ -10201,6 +10962,32 @@
       {
        "source": "dominion",
        "quote": "the court's rulings finding certain claims about Dominion to be false."
+      }
+     ]
+    },
+    {
+     "from": "cbs16",
+     "to": "abc15",
+     "says": "Two network owners settled lawsuits by Donald Trump within a year.",
+     "evidence": [
+      {
+       "source": "settle",
+       "quote": "Paramount Global decided to pay Trump $16 million to settle a lawsuit"
+      },
+      {
+       "source": "settle",
+       "quote": "ABC News agreed to pay $15 million toward Trump's presidential library"
+      }
+     ]
+    },
+    {
+     "from": "cia",
+     "to": "cianames",
+     "says": "The committee never learned who they worked for.",
+     "evidence": [
+      {
+       "source": "ciapress",
+       "quote": "has refused to make public or even available to the Senate committee the names of affiliations"
       }
      ]
     }
@@ -10793,6 +11580,25 @@
        "amount": "$280 million"
       }
      ]
+    },
+    {
+     "name": "What we still don’t know",
+     "points": [
+      {
+       "id": "sealed",
+       "name": "What the Google trial hid",
+       "kind": "unknown",
+       "when": "2023 to 2025",
+       "says": "Parts of the trial were held behind closed doors, and documents were blacked out.",
+       "gap": "Sealed",
+       "evidence": [
+        {
+         "source": "gseal",
+         "quote": "marred by sealed testimony, redacted documents and closed hearings."
+        }
+       ]
+      }
+     ]
     }
    ],
    "ties": [
@@ -10859,6 +11665,17 @@
       {
        "source": "gpaid",
        "quote": "around $18 billion"
+      }
+     ]
+    },
+    {
+     "from": "gsearch",
+     "to": "sealed",
+     "says": "Parts of the search trial were closed to the public.",
+     "evidence": [
+      {
+       "source": "gseal",
+       "quote": "marred by sealed testimony, redacted documents and closed hearings."
       }
      ]
     }
@@ -11512,6 +12329,87 @@
        "quote": "Had the FBI wiretap Martin Luther King Jr."
       }
      ]
+    },
+    {
+     "from": "brown",
+     "to": "littlerock",
+     "says": "Paratroopers were sent to enforce the court’s order.",
+     "evidence": [
+      {
+       "record": "brown-v-board-and-little-rock",
+       "quote": "sent 1,000 paratroopers of the 101st Airborne"
+      }
+     ]
+    },
+    {
+     "from": "king",
+     "to": "washington",
+     "says": "He gave his “I Have a Dream” speech there.",
+     "evidence": [
+      {
+       "record": "march-on-washington-and-selma",
+       "quote": "more than 250,000 people gathered at the Lincoln Memorial"
+      }
+     ]
+    },
+    {
+     "from": "lewis",
+     "to": "washington",
+     "says": "He spoke there as chairman of SNCC.",
+     "evidence": [
+      {
+       "person": "john-lewis",
+       "quote": "left him with a fractured skull"
+      }
+     ]
+    },
+    {
+     "from": "king",
+     "to": "selma",
+     "says": "He led the 1965 march.",
+     "evidence": [
+      {
+       "person": "martin-luther-king-jr",
+       "quote": "Led the 1965 Selma march"
+      }
+     ]
+    },
+    {
+     "from": "hoover",
+     "to": "cointelpro",
+     "says": "He ran it.",
+     "evidence": [
+      {
+       "person": "j-edgar-hoover",
+       "quote": "Ran COINTELPRO (1956–71)"
+      }
+     ]
+    },
+    {
+     "from": "cointelpro",
+     "to": "hampton",
+     "says": "An FBI informant drew the floor plan of Hampton’s apartment before the raid.",
+     "evidence": [
+      {
+       "record": "cointelpro",
+       "quote": "an FBI informant had drawn the floor plan of his apartment"
+      }
+     ]
+    },
+    {
+     "from": "birmingham",
+     "to": "act64",
+     "says": "After the violence in Birmingham, Kennedy sent Congress a civil rights bill.",
+     "evidence": [
+      {
+       "source": "cre",
+       "quote": "The bombings and riots in Birmingham, Alabama, on May 11, 1963, compelled Kennedy to call in federal troops."
+      },
+      {
+       "source": "cre",
+       "quote": "On June 19, 1963, the president sent a comprehensive civil rights bill to Congress."
+      }
+     ]
     }
    ],
    "ledger": {
@@ -12151,6 +13049,113 @@
        "quote": "The original CIA cables relating to the implementation of the covert action TPAJAX no longer exist."
       }
      ]
+    },
+    {
+     "from": "ajax",
+     "to": "shah",
+     "says": "The coup returned him to power.",
+     "evidence": [
+      {
+       "record": "operation-ajax-iran-1953",
+       "quote": "the Shah returned with greater power, ruling until the 1979 revolution"
+      }
+     ]
+    },
+    {
+     "from": "arbenz",
+     "to": "pbsuccess",
+     "says": "The CIA’s force drove him from office.",
+     "evidence": [
+      {
+       "record": "operation-pbsuccess-guatemala-1954",
+       "quote": "The CIA organized, armed and trained a small rebel force"
+      },
+      {
+       "record": "operation-pbsuccess-guatemala-1954",
+       "quote": "Árbenz resigned on June 27, 1954"
+      }
+     ]
+    },
+    {
+     "from": "pbsuccess",
+     "to": "genocide",
+     "says": "Military rule and civil war followed the coup. State forces later committed genocide.",
+     "evidence": [
+      {
+       "record": "operation-pbsuccess-guatemala-1954",
+       "quote": "The coup began decades of military rule and the civil war"
+      }
+     ]
+    },
+    {
+     "from": "castro",
+     "to": "pigs",
+     "says": "The invasion was meant to overthrow him.",
+     "evidence": [
+      {
+       "record": "bay-of-pigs-and-operation-mongoose",
+       "quote": "CIA-trained Cuban exiles landed at the Bay of Pigs"
+      }
+     ]
+    },
+    {
+     "from": "allende",
+     "to": "pinochet",
+     "says": "The armed forces overthrew his elected government.",
+     "evidence": [
+      {
+       "record": "chile-coup-1973",
+       "quote": "overthrew the elected government of Salvador Allende"
+      }
+     ]
+    },
+    {
+     "from": "kissinger",
+     "to": "pinochet",
+     "says": "He backed the forces behind the coup, and later said “we helped them”.",
+     "evidence": [
+      {
+       "person": "henry-kissinger",
+       "quote": "Backed the forces behind Chile's 1973 coup"
+      }
+     ]
+    },
+    {
+     "from": "church",
+     "to": "pinochet",
+     "says": "The committee found no hard evidence of direct U.S. help to the coup itself.",
+     "evidence": [
+      {
+       "record": "chile-coup-1973",
+       "quote": "'no hard evidence of direct U.S. assistance to the coup' itself"
+      }
+     ]
+    },
+    {
+     "from": "church",
+     "to": "lumumba",
+     "says": "The committee looked into the poison plot. It found no U.S. part in his killing.",
+     "evidence": [
+      {
+       "record": "cia-assassination-plots",
+       "quote": "a CIA scientist carried poison to the Congo in 1960"
+      }
+     ]
+    },
+    {
+     "from": "church",
+     "to": "castro",
+     "says": "The committee’s report is the main record of the plots to kill him.",
+     "evidence": [
+      {
+       "record": "cia-assassination-plots",
+       "quote": "The Church Committee's November 1975 interim report"
+      },
+      {
+       "record": "cia-assassination-plots",
+       "quote": "U.S. personnel plotted to kill Castro from 1960 to 1965"
+      }
+     ]
     }
    ],
    "ledger": {
@@ -12729,6 +13734,54 @@
       {
        "source": "idab",
        "quote": "risked her own life traveling the south to gather information on other lynchings."
+      }
+     ]
+    },
+    {
+     "from": "hereditary",
+     "to": "war",
+     "says": "Eleven states left the Union to preserve slavery.",
+     "evidence": [
+      {
+       "record": "american-civil-war",
+       "quote": "Eleven slave states seceded to preserve slavery"
+      }
+     ]
+    },
+    {
+     "from": "war",
+     "to": "emancipation",
+     "says": "The declaration came in the middle of the war.",
+     "evidence": [
+      {
+       "record": "emancipation-proclamation",
+       "quote": "enslaved people in the states and parts of states still in rebellion were free"
+      }
+     ]
+    },
+    {
+     "from": "hereditary",
+     "to": "names",
+     "says": "The census counted enslaved people, usually without a name.",
+     "evidence": [
+      {
+       "source": "census",
+       "quote": "From 1790 to 1860, slaves were usually not named in the census, and only free African Americans would have been named."
+      }
+     ]
+    },
+    {
+     "from": "plessy",
+     "to": "end",
+     "says": "The law of 1964 ended the separation the court had allowed.",
+     "evidence": [
+      {
+       "record": "jim-crow-segregation",
+       "quote": "endorsing 'separate but equal'"
+      },
+      {
+       "record": "jim-crow-segregation",
+       "quote": "ended segregation in public places"
       }
      ]
     }
