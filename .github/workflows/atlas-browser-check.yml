@@ -7,7 +7,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,6 +33,11 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-4.log 2>&1 &
           sleep 1
           node scripts/test_vault_front.mjs
+      - name: Exercise the Evidence Vault record pages
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-5.log 2>&1 &
+          sleep 1
+          node scripts/test_record_pages.mjs
       - name: Exercise the Historical Web
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-3.log 2>&1 &
