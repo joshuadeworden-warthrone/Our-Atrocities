@@ -71,6 +71,8 @@ The build picks a level from the sources. Set `proof` by hand where it cannot te
 
 **Who benefited, who paid.** Every web has a `ledger` with `gained` and `paid`. A row has `name`, `says`, maybe a large `figure`, and evidence or a point. The build fails if either side is empty or a number is not in the quoted words. Do not put a harm next to a gain in a way that suggests a cause no source supports. `note` adds a sentence under the lists.
 
+The money trail and this panel share one page: every trail ends on the panel, and a web with no `flows` shows only the panel. `headline` picks the one large number at the top, as `paid:0` or `gained:1`, and that row must have a `figure`. `after` lists what happened afterward. Each row has `is` (tried, convicted, fined, settled, repaid, ordered, finding, regret, pardoned, undone, nothing, free, undecided or unknown), `name`, `says` and evidence or a point, and any number in it must be in the quoted words. Use `unknown` when a source says the answer is missing. If `after` is empty, the page says plainly that the records do not say.
+
 **What we still don't know.** Points of kind `unknown` are drawn hollow. Each needs `gap` (such as Sealed, Destroyed, Missing or Never counted) and a source that says the record is missing. Never fill the gap with a guess.
 
 **The revolving door.** Name a person only with a record of both jobs. Add their answer, recusal or clearance in `other` when there is one. A legal move is not proof of a favor.
@@ -85,7 +87,7 @@ The build picks a level from the sources. Set `proof` by hand where it cannot te
 
 **Reader suggestions.** "Suggest a link we missed" opens a GitHub form (`.github/ISSUE_TEMPLATE/suggest-link.yml`). Suggestions wait in the repository's issues with the label `Suggest a link`. To accept one, open the source, check the exact words, add the link here and close the issue. Nothing is added automatically.
 
-Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<number>` or `&source=<key>` or `&trail=<id>` or `&ledger=1`, or `&from=<web>/<point>&to=<web>/<point>` for a route.
+Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<number>` or `&source=<key>` or `&trail=<id>` or `&ledger=1` (opens the page at the panel), or `&from=<web>/<point>&to=<web>/<point>` for a route.
 
 ## The small web on each event page
 

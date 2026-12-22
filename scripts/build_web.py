@@ -256,6 +256,8 @@ def record_passages(ev):
             yield f"{row['speaker']}: \"{row['quote']}\"", [row["source_id"]], row.get("date")
 
 
+# What happened afterward, in "Who benefited, who paid". The words the reader sees are in web-trail.js.
+AFTERWARD = {"tried", "convicted", "fined", "settled", "repaid", "ordered", "finding", "regret", "pardoned", "undone", "nothing", "free", "undecided", "unknown"}
 STANDINGS = ("convicted", "finding", "charged", "investigated", "settled", "testified", "business", "survivor")  # the words shown for each are in assets/js/web-case.js
 ALLEGED = re.compile(r"\b(alleg|reportedly|accus|claim(ed|s) that|government says|contend)", re.I)
 
@@ -450,6 +452,20 @@ def build_topics(check_only=False):
                 out[side].append({**{k: row[k] for k in ("figure", "name", "says", "point") if row.get(k)}, "ev": ev, "proof": level})
             if not out[side]:
                 problems.append(f"{w['id']}: the ledger has nobody under {side}")
+        side, _, i = w.get("ledger", {}).get("headline", "").partition(":")
+        if side not in out or not i.isdigit() or int(i) >= len(out[side]) or not out[side][int(i)].get("figure"):
+            problems.append(f"{w['id']}: the ledger needs a headline that names a row with a figure, such as paid:0")
+        else:
+            out["headline"] = [side, int(i)]
+        out["after"] = []
+        for i, row in enumerate(w.get("ledger", {}).get("after", [])):
+            where = f"{w['id']} ledger, afterward {i + 1}"
+            if row["is"] not in AFTERWARD:
+                problems.append(f"{where}: unknown outcome {row['is']}")
+            ev, level = borrowed(where, row, points)
+            for part in re.findall(r"\$?\d[\d,.]*\d(?: (?:million|billion))?", row["says"]):
+                sums(where, part, ev)
+            out["after"].append({**{k: row[k] for k in ("is", "name", "says", "point") if row.get(k)}, "ev": ev, "proof": level})
         if w.get("ledger", {}).get("note"):
             out["note"] = w["ledger"]["note"]
         return out
