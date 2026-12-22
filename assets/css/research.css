@@ -380,7 +380,7 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .theia-input-wrap input{display:block;width:100%;padding-inline-start:49px!important}
 .theia-input-wrap:focus-within .theia-eye{box-shadow:0 0 13px 2px rgba(247,215,122,.75)}
 @media(max-width:650px){.theia-input-wrap input{padding-inline-start:44px!important}.theia-input-wrap .theia-eye{left:13px;width:21px;height:12px}}
-/* People page groups: presidents, political figures, personal stories. */
+/* Human Cost and Power and Accountability: groups of people. */
 .people-jump{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:13px;font-weight:600}.people-jump a{text-decoration:none}
 .people-group{margin:8px 0 40px;scroll-margin-top:90px}.people-group-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:16px}.people-group-head p{margin:0;max-width:560px}
 .leader-card{padding-top:17px}.leader-number{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
@@ -427,3 +427,14 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .is-declassified{--o:#9ec9e2}.is-leaked{--o:#f0b27a}.is-press{--o:#e8d79a}.is-inquiry{--o:#a9d5b5}.is-court{--o:#f0a797}
 .oa-out-line{margin:10px 0 0;padding:0 0 0 13px;border-left:2px solid #b89a68}
 .library-out{display:flex;flex-wrap:wrap;align-items:center;gap:7px;flex:1 1 100%}.library-out>span{font-size:13px;color:var(--muted);margin-right:4px}.library-out button{min-height:38px;padding:7px 12px;border:1px solid color-mix(in srgb,var(--o) 45%,#141b27);border-radius:7px;background:none;color:var(--o);font:600 13px var(--sans)}.library-out button small{opacity:.75;font-weight:500;margin-left:3px}.library-out button[aria-pressed=true]{background:var(--o);color:#11161e}
+
+/* Human Cost: story cards lead with the person, with a tag for the event. */
+.story-card.no-portrait{padding-top:17px}
+.story-card .person-summary{margin:0;font-size:14px;line-height:1.55}
+.story-event{display:block;margin-bottom:8px;font:600 11px/1.35 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.show-all{text-align:center;margin:-16px 0 40px}
+.exposed-list{list-style:none;margin:0;padding:0}
+.exposed-list li{display:grid;grid-template-columns:minmax(150px,1fr) 2fr minmax(180px,1.2fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px}
+.exposed-list span{color:#c1c8d1}
+@media(max-width:650px){.exposed-list li{grid-template-columns:1fr}.story-card .person-heading h3{font-size:22px}.story-card .role{margin-top:6px}}
+.story-card .person-portrait{min-height:0}.story-card .person-portrait img,.story-card .person-portrait .portrait-missing{height:170px;min-height:0}

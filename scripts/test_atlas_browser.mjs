@@ -210,10 +210,25 @@ try{
  await page.locator('#glossary-query').fill('fuente primaria');await page.waitForFunction(()=>document.querySelector('#glossary-results')?.innerText.includes('Fuente primaria'));
  await page.locator('#desk-language').selectOption('en');await page.waitForFunction(()=>document.documentElement.lang==='en');
  console.log('Exhibitions, primary-source viewer, timeline, saved workspace, citation download and bilingual glossary passed.');
+ // Human Cost: survivors and victims come first, then those who spoke up; no office holders.
+ const readData=n=>JSON.parse(fs.readFileSync('data/'+n+'.json','utf8')),stories=readData('people').people,allLeaders=readData('leaders').leaders,voices=allLeaders.filter(l=>l.spoke_up);
  await open('people/index.html');await visible('.person');
+ assert.equal(await page.locator('#people-grid > section').first().getAttribute('id'),'stories');
+ assert.equal(await page.locator('#stories .person').count(),stories.length);
+ assert.equal(await page.locator('#voices .person').count(),voices.length);
+ assert.equal(await page.locator('.person').count(),stories.length+voices.length);
+ await page.locator('[data-facet="theme"][data-value="genocide"]').click();
+ assert.equal(await page.locator('.person').count(),stories.filter(p=>p.themes.includes('genocide')).length);
+ assert.ok(page.url().includes('theme=genocide'));
  assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav');const primary=Array.from(n.children).filter(e=>e.tagName==='A'&&getComputedStyle(e).display!=='none').map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>primary.includes(e.href)).length;}),0,'More has no visible primary-link duplicates');
- const portraitCount=Object.keys(JSON.parse(fs.readFileSync('data/portraits.json','utf8'))).length;
- assert.equal(await page.locator('.person-portrait img').count(),portraitCount);
+ const portraitIds=Object.keys(readData('portraits')),portraitCount=allLeaders.filter(l=>portraitIds.includes(l.id)).length;
+ // Links made before the split still open the right people, with their filters.
+ for(const [old,want] of [['#presidents','#presidents'],['?role=president,world&sort=bad','role=president%2Cworld'],['?filter=justices','role=justice'],['?has=portrait','has=portrait']]){
+  await open('people/index.html'+old);await page.waitForURL(u=>u.pathname.endsWith('/power.html'));await visible('.person');assert.ok(page.url().includes(want),old+' became '+page.url());
+ }
+ await open('people/index.html?role=story');await visible('.person');assert.ok(page.url().includes('people/index.html'));
+ await open('power.html');await visible('.person');
+ assert.equal(await page.locator('.person').count(),allLeaders.length-voices.length);
  const hasFacet=page.locator('#people-filters details.facet').filter({has:page.locator('[data-facet="has"]')});
  await hasFacet.locator('summary').click();
  await page.locator('[data-facet="has"][data-value="portrait"]').click();
@@ -244,7 +259,7 @@ try{
  await open('progress.html');await visible('.record-card');
  assert.equal(await page.locator('#filter-category').inputValue(),'good');
  await page.setViewportSize({width:390,height:844});
- for (const route of ['about.html','library.html','collections.html','collections.html?collection=rights','people/index.html','now.html','progress.html','workspace.html','glossary.html']){
+ for (const route of ['about.html','library.html','collections.html','collections.html?collection=rights','people/index.html','power.html','now.html','progress.html','workspace.html','glossary.html']){
   await open(route);await page.waitForFunction(()=>document.querySelector('main')&&document.querySelector('main').innerText.length>30);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' has horizontal overflow');
  }

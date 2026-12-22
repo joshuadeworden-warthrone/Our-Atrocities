@@ -189,7 +189,23 @@ function showCollections(){
  }
  var timer;query.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(render,140);});render();
 }
+// Two pages share this code. Human Cost (people/index.html) holds survivors, victims and those who spoke up.
+// Power and Accountability (power.html) holds presidents, officials, justices and world leaders.
+// Until Dec 22 2026 everyone was on Human Cost, so links that asked it for leaders are sent on with their filters intact.
+function sendLeaderLinksOn(){
+ if(page!=='people')return false;
+ var u=new URLSearchParams(location.search),hash=location.hash.slice(1),go=false;
+ var LEAD=['president','figure','justice','cabinet','world'],role=(u.get('role')||'').split(',').filter(Boolean);
+ if(['presidents','justices','officials','world'].indexOf(hash)>-1)go=true;
+ if(['country','era','party','tag','ev','has'].some(function(k){return u.get(k);}))go=true;
+ if(['bad','good','records'].indexOf(u.get('sort'))>-1)go=true;
+ if(u.get('filter')&&['stories','published','review'].indexOf(u.get('filter'))<0)go=true;
+ if(role.some(function(r){return LEAD.indexOf(r)>-1;})){go=true;role=role.filter(function(r){return r!=='story';});if(role.indexOf('figure')>-1)role.push('voice');u.set('role',role.join(','));}
+ if(!go)return false;
+ var q=u.toString();location.replace(new URL('power.html'+(q?'?'+q:'')+(hash?'#'+hash:''),document.baseURI).href);return true;
+}
 function showPeople(){
+ var POWER=page==='power';
  var leaders=asArray(window.__oaLeaders,'leaders'),TAGS=window.__oaPeopleTags||{groups:[],assign:{},sources:{}};
  var hay=function(p){return [p.name,p.role,p.office,p.party,p.term,p.life,p.summary,p.country].concat((p.good||[]).concat(p.bad||[],p.disputed||[]).map(function(x){return x.text;})).join(' ');};
  var partyOf=function(l){var p=l.party||'';return /Democratic-Republican/.test(p)?'Democratic-Republican':/Whig/.test(p)?'Whig':/Federalist/.test(p)?'Federalist':/^Democratic|\/ Democratic/.test(p)?'Democratic':/Republican/.test(p)?'Republican':'Other';};
@@ -197,6 +213,9 @@ function showPeople(){
  var NOW=new Date().getFullYear();
  function years(s){return (String(s||'').match(/\b(1[6-9]\d\d|20\d\d)\b/g)||[]).map(Number);}
  function active(l){var y=years(l.kind==='president'?l.term:l.office);if(!y.length)y=years(l.life).map(function(v,i){return i?v:v+20;});if(!y.length)return null;return [Math.min.apply(null,y),y.length>1&&!/[–-]\s*$|present/.test(String(l.kind==='president'?l.term:l.office||''))?Math.max.apply(null,y):NOW];}
+ var TIMES=[[0,1899,'Before 1900'],[1900,1945,'1900 to 1945'],[1946,1990,'1946 to 1990'],[1991,9999,'Since 1991']];
+ var THEMES=[['genocide','Genocide'],['war','War and massacres'],['prison','Prison, torture and disappearance'],['slavery','Slavery and forced labor'],['children','Children taken from home'],['health','Experiments and poisoning'],['racism','Racism and segregation'],['protest','Protest and speaking out']];
+ function timeOf(y){return TIMES.filter(function(t){return y>=t[0]&&y<=t[1];}).map(function(t){return String(t[0]);});}
  var ROLE={president:['president','Presidents'],figure:['figure','Political figures'],justice:['justice','Supreme Court justices'],cabinet:['cabinet','Cabinet and officials'],world:['world','World leaders']};
  var byId={};evs.forEach(function(e){byId[e.id]=e;});
  var tagLabel={},tagGroup={};(TAGS.groups||[]).forEach(function(g){g.tags.forEach(function(t){tagLabel[t.id]=t.label;tagGroup[t.id]=g.id;});});
@@ -206,12 +225,16 @@ function showPeople(){
  var all=leaders.map(function(l){var a=active(l),tg=(TAGS.assign||{})[l.id]||{},ev={};
   (l.bad||[]).forEach(function(it){(it.records||[]).forEach(function(r){var e=byId[r];if(e&&e.evidence_strength&&labels[e.evidence_strength])ev[e.evidence_strength]=1;});});
   var recs={};['good','bad','disputed'].forEach(function(k){(l[k]||[]).forEach(function(it){(it.records||[]).forEach(function(r){recs[r]=1;});});});(l.records||[]).forEach(function(r){recs[r]=1;});
-  return {p:l,story:false,id:l.id,name:l.name,last:l.name.split(' ').pop(),f:{role:[ROLE[l.kind]?ROLE[l.kind][0]:'figure'],country:[l.kind==='world'?(l.country||'Other'):'United States'],era:a?ERAS.filter(function(e){return a[0]<=e[1]&&a[1]>=e[0];}).map(function(e){return String(e[0]);}):[],party:l.kind==='president'?[partyOf(l)]:[],tag:Object.keys(tg),ev:Object.keys(ev).length?Object.keys(ev):['none'],has:[portraits[l.id]?'portrait':'',(l.quotes||[]).length?'quote':'',(l.disputed||[]).length?'disputed':''].filter(Boolean),status:[l.status==='published'?'published':'review']},
+  return {p:l,story:false,id:l.id,name:l.name,last:l.name.split(' ').pop(),f:{role:[l.spoke_up?'voice':ROLE[l.kind]?ROLE[l.kind][0]:'figure'],theme:l.spoke_up?['protest']:[],place:['United States'],time:a?timeOf(a[0]):[],country:[l.kind==='world'?(l.country||'Other'):'United States'],era:a?ERAS.filter(function(e){return a[0]<=e[1]&&a[1]>=e[0];}).map(function(e){return String(e[0]);}):[],party:l.kind==='president'?[partyOf(l)]:[],tag:Object.keys(tg),ev:Object.keys(ev).length?Object.keys(ev):['none'],has:[portraits[l.id]?'portrait':'',(l.quotes||[]).length?'quote':'',(l.disputed||[]).length?'disputed':''].filter(Boolean),status:[l.status==='published'?'published':'review']},
    start:a?a[0]:9999,good:(l.good||[]).length,bad:(l.bad||[]).length,recs:Object.keys(recs).length,tags:tg};});
- people.forEach(function(p){all.push({p:p,story:true,id:p.id,name:p.name,last:p.name.split(' ').pop(),f:{role:['story'],country:[],era:[],party:[],tag:[],ev:[],has:[portraits[p.id]?'portrait':''].filter(Boolean),status:[p.status==='published'?'published':'review']},start:(years(p.life)[0]||9999)+20,good:0,bad:0,recs:0,tags:{}});});
+ // Human Cost lists stories by when the event began. Power and Accountability has no stories.
+ if(POWER)all.forEach(function(x){x.f.theme=[];});
+ else{all=all.filter(function(x){return x.f.role[0]==='voice';});
+  people.forEach(function(p){var e=byId[p.event],y=e&&e.date?+(String(e.date.start).match(/\d{3,4}/)||[9999])[0]:9999;
+   all.push({p:p,story:true,id:p.id,name:p.name,last:p.name.split(' ').pop(),f:{role:['story'],theme:p.themes||[],place:e&&e.location&&e.location.country?e.location.country.split(';').map(function(c){return c.trim();}):[],time:timeOf(y),status:[p.status==='published'?'published':'review']},start:y,good:0,bad:0,recs:0,tags:{}});});}
  var EVL={established:'Established',contested:'Contested','well-documented':'Well documented',none:'No map record linked'};
  var FACETS=[
-  {k:'role',label:'Role',opts:[['president','Presidents'],['figure','Political figures'],['justice','Supreme Court justices'],['cabinet','Cabinet and officials'],['world','World leaders'],['story','Personal stories']]},
+  {k:'role',label:'Role',opts:[['president','Presidents'],['figure','Political figures'],['justice','Supreme Court justices'],['cabinet','Cabinet and officials'],['world','World leaders'],['voice','Those who spoke up']]},
   {k:'country',label:'Country',opts:null,collapsed:true},
   {k:'era',label:'Era in public life',collapsed:true,opts:ERAS.map(function(e){return [String(e[0]),e[2]];})},
   {k:'party',label:'Party (presidents)',collapsed:true,opts:[['Federalist','Federalist'],['Democratic-Republican','Democratic-Republican'],['Whig','Whig'],['Democratic','Democratic'],['Republican','Republican']]},
@@ -220,19 +243,25 @@ function showPeople(){
   {k:'ev',label:'Evidence behind the bad',collapsed:true,hint:'Evidence label of the map records their bad lines link to',opts:Object.keys(EVL).map(function(k){return [k,EVL[k]];})},
   {k:'has',label:'On their page',collapsed:true,opts:[['portrait','A portrait'],['quote','A quote in their own words'],['disputed','Disputed lines']]},
   {k:'status',label:'Status',collapsed:true,opts:[['published','Published'],['review','Under review']]}];
- var countries={};all.forEach(function(x){x.f.country.forEach(function(c){countries[c]=1;});});
- FACETS[1].opts=Object.keys(countries).sort(function(a,b){return a==='United States'?-1:b==='United States'?1:a.localeCompare(b);}).map(function(c){return [c,c];});
+ if(!POWER)FACETS=[
+  {k:'theme',label:'What happened',collapsed:window.matchMedia('(max-width:650px)').matches,opts:THEMES},
+  {k:'time',label:'When',collapsed:true,opts:TIMES.map(function(t){return [String(t[0]),t[2]];})},
+  {k:'place',label:'Where',opts:null,collapsed:true},
+  {k:'role',label:'Who',collapsed:true,opts:[['story','Survivors and victims'],['voice','Those who spoke up']]},
+  {k:'status',label:'Status',collapsed:true,opts:[['published','Published'],['review','Under review']]}];
+ var PLACE=POWER?'country':'place';
+ var countries={};all.forEach(function(x){x.f[PLACE].forEach(function(c){countries[c]=1;});});
+ FACETS.find(function(F){return F.k===PLACE;}).opts=Object.keys(countries).sort(function(a,b){return a==='United States'?-1:b==='United States'?1:a.localeCompare(b);}).map(function(c){return [c,c];});
  FACETS.forEach(function(F){if(F.k==='tag'){var g=(TAGS.groups||[]).find(function(x){return x.id===F.group;});F.opts=g?g.tags.map(function(t){return [t.id,t.label];}):[];}});
- var KEYS=['role','country','era','party','tag','ev','has','status'];
+ var KEYS=POWER?['role','country','era','party','tag','ev','has','status']:['role','theme','time','place','status'];
  var state={q:'',sort:'',sel:{}};KEYS.forEach(function(k){state.sel[k]=[];});
  // Shareable links: every choice lives in the address, e.g. people/index.html?role=world&tag=nobel&sort=bad
  (function(){var u=new URLSearchParams(location.search);KEYS.forEach(function(k){var v=u.get(k);if(v)state.sel[k]=v.split(',').filter(Boolean);});state.q=u.get('q')||'';state.sort=u.get('sort')||'';
-  var legacy=u.get('filter');if(legacy){var m={presidents:['role','president'],figures:['role','figure'],justices:['role','justice'],officials:['role','cabinet'],world:['role','world'],stories:['role','story'],portrait:['has','portrait'],published:['status','published'],review:['status','review']}[legacy];if(m)state.sel[m[0]].push(m[1]);}})();
+  var legacy=u.get('filter');if(legacy){if(legacy==='figures'&&POWER)state.sel.role.push('voice');var m={presidents:['role','president'],figures:['role','figure'],justices:['role','justice'],officials:['role','cabinet'],world:['role','world'],stories:['role','story'],portrait:['has','portrait'],published:['status','published'],review:['status','review']}[legacy];if(m&&state.sel[m[0]])state.sel[m[0]].push(m[1]);}})();
  $('people-query').value=state.q;$('people-sort').value=state.sort;
  function syncURL(){var u=new URLSearchParams();if(state.q)u.set('q',state.q);KEYS.forEach(function(k){if(state.sel[k].length)u.set(k,state.sel[k].join(','));});if(state.sort)u.set('sort',state.sort);var s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
  var foundFor=null,foundIds={},listed=all.map(function(x){return {name:x.p.name,find:hay(x.p),p:x.p};});
  function found(p){if(foundFor!==state.q){foundFor=state.q;foundIds={};window.Theia.rankList(state.q,listed).items.forEach(function(x){foundIds[x.p.id]=1;});}return foundIds[p.id];}
- // Personal stories carry no record tags, so any facet they lack hides them rather than guessing.
  function ok(x,skip){if(state.q&&!found(x.p))return false;
   for(var i=0;i<KEYS.length;i++){var k=KEYS[i],want=state.sel[k];if(k===skip||!want.length)continue;
    if(k==='tag'){if(!want.every(function(t){return x.f.tag.indexOf(t)>-1;}))return false;continue;}
@@ -255,18 +284,29 @@ function showPeople(){
  function tagRow(x){var ids=Object.keys(x.tags).sort(function(a,b){return (tagGroup[a]==='milestones'?0:1)-(tagGroup[b]==='milestones'?0:1);});if(!ids.length)return '';var shown=ids.slice(0,4);
   return '<div class="person-tags">'+shown.map(function(t){return '<button type="button" class="tag-chip'+(tagGroup[t]==='milestones'?' milestone':'')+'" data-facet="tag" data-value="'+esc(t)+'" title="'+esc(why(x.p,x.tags[t][0]))+'">'+esc(tagLabel[t]||t)+'</button>';}).join('')+(ids.length>4?'<span class="small">+'+(ids.length-4)+' more</span>':'')+'</div>';}
  function leaderCard(x){var l=x.p,pres=l.kind==='president',url='people/'+encodeURIComponent(l.id)+'.html';
-  return '<article class="person leader-card">'+(portraits[l.id]?picture(l):'')+'<div class="person-heading">'+(pres?'<span class="leader-number">'+(l.number||[]).map(ord).join(' &amp; ')+' president</span>':'')+'<h3><a href="'+url+'">'+esc(l.name)+'</a></h3><div class="person-life">'+esc(pres?[l.term,l.party].join(' · '):[l.life,l.kind==='world'?l.country:''].filter(Boolean).join(' · '))+'</div><div class="role">'+esc(pres?'Lived '+(l.life||''):l.office||'')+'</div></div><p class="person-summary">'+esc(l.summary||'')+'</p>'+tagRow(x)+'<div class="record-bottom"><span class="chip ledger-chip good">'+x.good+' good</span><span class="chip ledger-chip bad">'+x.bad+' bad</span>'+((l.disputed||[]).length?'<span class="chip">'+l.disputed.length+' disputed</span>':'')+'<span class="chip '+(l.status==='published'?'published':'review')+'">'+status(l)+'</span></div><div class="record-actions"><a class="read-record" href="'+url+'">See the good and the bad ↗</a><button type="button" class="save compare-toggle" data-compare="'+esc(l.id)+'" aria-pressed="'+(picked.indexOf(l.id)>-1)+'">'+(picked.indexOf(l.id)>-1?'✓ Comparing':'+ Compare')+'</button></div></article>';}
- function storyCard(x){var p=x.p,e=evs.find(function(e){return e.id===p.event||(p.events||[]).includes(e.id);});return '<article class="person">'+picture(p)+'<div class="person-heading"><h3><a href="people/'+encodeURIComponent(p.id)+'.html?view=text">'+esc(p.name)+'</a></h3><div class="person-life">'+esc(p.life||'')+'</div><div class="role">'+esc(p.role||'Personal story')+'</div></div><div class="record-bottom"><span class="chip '+(p.status==='published'?'published':'review')+'">'+status(p)+'</span><span class="small">'+(p.sources||[]).length+' source citations</span></div><div class="record-actions"><a class="read-record" href="people/'+encodeURIComponent(p.id)+'.html?view=text">Read story ↗</a>'+(e?'<a href="'+eventURL(e)+'">Related record</a>':'')+'</div></article>';}
+  return '<article class="person leader-card">'+(portraits[l.id]?picture(l):'')+'<div class="person-heading">'+(pres?'<span class="leader-number">'+(l.number||[]).map(ord).join(' &amp; ')+' president</span>':'')+'<h3><a href="'+url+'">'+esc(l.name)+'</a></h3><div class="person-life">'+esc(pres?[l.term,l.party].join(' · '):[l.life,l.kind==='world'?l.country:''].filter(Boolean).join(' · '))+'</div><div class="role">'+esc(pres?'Lived '+(l.life||''):l.office||'')+'</div></div><p class="person-summary">'+esc(l.summary||'')+'</p>'+tagRow(x)+'<div class="record-bottom"><span class="chip ledger-chip good">'+x.good+' good</span><span class="chip ledger-chip bad">'+x.bad+' bad</span>'+((l.disputed||[]).length?'<span class="chip">'+l.disputed.length+' disputed</span>':'')+'<span class="chip '+(l.status==='published'?'published':'review')+'">'+status(l)+'</span></div><div class="record-actions"><a class="read-record" href="'+url+'">See the good and the bad ↗</a>'+(!POWER?'':'<button type="button" class="save compare-toggle" data-compare="'+esc(l.id)+'" aria-pressed="'+(picked.indexOf(l.id)>-1)+'">'+(picked.indexOf(l.id)>-1?'✓ Comparing':'+ Compare')+'</button>')+'</div></article>';}
+ function storyCard(x){var p=x.p,e=byId[p.event],url='people/'+encodeURIComponent(p.id)+'.html?view=text';
+  return '<article class="person story-card'+(portraits[p.id]?'':' no-portrait')+'">'+(portraits[p.id]?picture(p):'')+'<div class="person-heading">'+(e?'<a class="story-event" href="'+eventURL(e)+'">'+esc(e.title)+'</a>':'')+'<h3><a href="'+url+'">'+esc(p.name)+'</a></h3><div class="person-life">'+esc(p.life||'')+'</div><div class="role">'+esc(p.role||'Personal story')+'</div></div><p class="person-summary">'+esc(p.summary||'')+'</p><div class="record-actions"><a class="read-record" href="'+url+'">Read their story ↗</a>'+(p.status==='published'?'':'<span class="chip review">'+status(p)+'</span>')+'</div></article>';}
+ function exposedHTML(){var list=[];evs.forEach(function(e){(e.exposed_by||[]).forEach(function(b){list.push({b:b,e:e});});});if(!list.length)return '';
+  return '<section class="people-group" id="exposed"><div class="people-group-head"><h2>They exposed it <span class="group-n">'+list.length+'</span></h2><p class="small">Insiders who brought the truth out. Their part is told on each record.</p></div><ul class="exposed-list">'+list.map(function(x){return '<li><b>'+esc(x.b.name)+'</b><span>'+esc(x.b.role)+'</span><a href="'+eventURL(x.e)+'">'+esc(x.e.title)+'</a></li>';}).join('')+'</ul></section>';}
+ var small=window.matchMedia('(max-width:650px)'),showAll=false,FIRST=10;
  function card(x){return x.story?storyCard(x):leaderCard(x);}
  function group(id,title,note,list){return list.length?'<section class="people-group" id="'+id+'"><div class="people-group-head"><h2>'+title+' <span class="group-n">'+list.length+'</span></h2><p class="small">'+note+'</p></div><div class="people-grid">'+list.map(card).join('')+'</div></section>':'';}
  var SORTS={name:function(a,b){return a.last.localeCompare(b.last)||a.name.localeCompare(b.name);},early:function(a,b){return a.start-b.start||a.last.localeCompare(b.last);},late:function(a,b){return b.start-a.start||a.last.localeCompare(b.last);},bad:function(a,b){return b.bad-a.bad||b.good-a.good||a.last.localeCompare(b.last);},good:function(a,b){return b.good-a.good||a.bad-b.bad||a.last.localeCompare(b.last);},records:function(a,b){return b.recs-a.recs||a.last.localeCompare(b.last);}};
- function render(){chips();var list=all.filter(function(x){return ok(x,null);});
-  var n=function(r){return list.filter(function(x){return x.f.role[0]===r;}).length;},parts=[['president','president','presidents'],['figure','political figure','political figures'],['justice','justice','justices'],['cabinet','official','officials'],['world','world leader','world leaders'],['story','personal story','personal stories']].map(function(r){var c=n(r[0]);return c?c+' '+(c===1?r[1]:r[2]):'';}).filter(Boolean);
+ function active2(){return !!(state.q||state.sort||KEYS.some(function(k){return state.sel[k].length;}));}
+ function render(){chips();var on=active2(),list=all.filter(function(x){return ok(x,null)&&(!POWER||on||x.f.role[0]!=='voice');});
+  var n=function(r){return list.filter(function(x){return x.f.role[0]===r;}).length;},parts=[['story','survivor or victim','survivors and victims'],['president','president','presidents'],['figure','political figure','political figures'],['justice','justice','justices'],['cabinet','official','officials'],['world','world leader','world leaders'],['voice','person who spoke up','people who spoke up']].map(function(r){var c=n(r[0]);return c?c+' '+(c===1?r[1]:r[2]):'';}).filter(Boolean);
   $('people-count').textContent=list.length?(list.length+(list.length===1?' person':' people')+' · '+parts.join(' · ')):'No one matches these filters.';
+  if(!POWER&&state.q){var others=leaders.filter(function(l){return !l.spoke_up;}).map(function(l){return {name:l.name,find:hay(l),p:l};}),hits=window.Theia.rankList(state.q,others).items.length;
+   if(hits)$('people-count').insertAdjacentHTML('beforeend',' <a href="power.html?q='+encodeURIComponent(state.q)+'">'+hits+(hits===1?' match':' matches')+' in Power and Accountability</a>');}
   var html;
   if(state.sort&&SORTS[state.sort]){html='<section class="people-group" id="results"><div class="people-group-head"><h2>'+esc($('people-sort').selectedOptions[0].textContent)+'</h2><p class="small">Everyone who matches, in one list.</p></div><div class="people-grid">'+list.slice().sort(SORTS[state.sort]).map(card).join('')+'</div></section>';}
   else{var by=function(r){return list.filter(function(x){return x.f.role[0]===r;});};
-   html=group('presidents','U.S. presidents','In order of office. Grover Cleveland and Donald Trump each served two non-consecutive terms, so 47 presidencies are held by 45 people.',by('president').sort(function(a,b){return a.p.number[0]-b.p.number[0];}))+group('figures','Political figures','Leaders, activists and officials who shaped U.S. history, for better and worse.',by('figure').sort(SORTS.name))+group('justices','Supreme Court justices','Justices whose rulings and votes changed people\'s rights, for better and worse.',by('justice').sort(SORTS.name))+group('officials','Cabinet and officials','Secretaries and officials who carried out U.S. policy.',by('cabinet').sort(SORTS.name))+group('world','World leaders','Heads of government and leaders outside the United States, measured by the same evidence standard.',by('world').sort(SORTS.name))+group('stories','Personal stories','Named people whose lives were changed by the events on the map.',by('story').sort(function(a,b){return a.name.localeCompare(b.name);}));}
+   if(POWER)html=group('presidents','U.S. presidents','In order of office. Grover Cleveland and Donald Trump each served two non-consecutive terms, so 47 presidencies are held by 45 people.',by('president').sort(function(a,b){return a.p.number[0]-b.p.number[0];}))+group('officials','Cabinet and officials','Secretaries and officials who carried out U.S. policy.',by('cabinet').sort(SORTS.name))+group('justices','Supreme Court justices','Justices whose rulings and votes changed people\'s rights, for better and worse.',by('justice').sort(SORTS.name))+group('figures','Political figures','Others who used public office, for better and worse.',by('figure').sort(SORTS.name))+group('world','World leaders','Heads of government and leaders outside the United States, measured by the same evidence standard.',by('world').sort(SORTS.name))+group('voices','Those who spoke up','Activists and reformers. They are also on the <a href="people/index.html#voices">Human Cost</a> page.',by('voice').sort(SORTS.name));
+   else{var st=by('story').sort(SORTS.early),cut=small.matches&&!showAll&&!on&&st.length>FIRST+2;
+    html=group('stories','Survivors and victims','In the order the events began.',cut?st.slice(0,FIRST):st);
+    if(cut)html=html.replace('<span class="group-n">'+FIRST+'<','<span class="group-n">'+st.length+'<')+'<p class="show-all"><button type="button" class="btn primary" data-show-all>Show all '+st.length+' stories</button></p>';
+    html+=group('voices','Those who spoke up','People who fought for rights, often at great cost, with their full record.',by('voice').sort(SORTS.name))+(on?'':exposedHTML());}}
   $('people-grid').innerHTML=html||'<p class="empty">No one matches these filters. <button type="button" class="btn" data-clear-all>Clear filters</button></p>';
   syncURL();}
  function toggle(k,v){var a=state.sel[k],i=a.indexOf(v);if(i>-1)a.splice(i,1);else a.push(v);render();}
@@ -275,14 +315,15 @@ function showPeople(){
  $('people-active').addEventListener('click',function(ev){var b=ev.target.closest('[data-facet]');if(b){toggle(b.dataset.facet,b.dataset.value);return;}
   if(ev.target.id==='people-clear')clearAll();
   if(ev.target.id==='people-link'){var t=ev.target,done=function(){t.textContent='Link copied';setTimeout(function(){t.textContent='Copy link to this view';},1800);};if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(done,function(){prompt('Copy this link',location.href);});else prompt('Copy this link',location.href);}});
- function bar(){var b=$('compare-bar');b.hidden=!picked.length;$('compare-count').textContent=picked.length+' of 3 chosen'+(picked.length<2?' · pick at least 2':'');$('compare-open').disabled=picked.length<2;try{sessionStorage.setItem('oa-compare',JSON.stringify(picked));}catch(e){}}
+ function bar(){var b=$('compare-bar');if(!b)return;b.hidden=!picked.length;$('compare-count').textContent=picked.length+' of 3 chosen'+(picked.length<2?' · pick at least 2':'');$('compare-open').disabled=picked.length<2;try{sessionStorage.setItem('oa-compare',JSON.stringify(picked));}catch(e){}}
  function lst(items){return items&&items.length?'<ul>'+items.map(function(x){return '<li>'+esc(x.text)+'</li>';}).join('')+'</ul>':'<p class="small">Nothing recorded.</p>';}
  function compare(){var ls=picked.map(function(id){return leaders.find(function(l){return l.id===id;});}).filter(Boolean),c=$('people-compare');
   c.innerHTML='<div class="people-group-head"><h2>Side by side</h2><button type="button" class="btn" id="compare-close">Close</button></div><div class="compare-grid" style="--cols:'+ls.length+'">'+ls.map(function(l){return '<article class="compare-col"><h3><a href="people/'+encodeURIComponent(l.id)+'.html">'+esc(l.name)+'</a></h3><p class="small">'+esc(l.kind==='president'?[l.term,l.party].join(' · '):l.office)+'</p><p class="compare-summary">'+esc(l.summary)+'</p><h4 class="cg">The good ('+(l.good||[]).length+')</h4>'+lst(l.good)+'<h4 class="cb">The bad ('+(l.bad||[]).length+')</h4>'+lst(l.bad)+((l.disputed||[]).length?'<h4>Disputed</h4>'+lst(l.disputed):'')+'</article>';}).join('')+'</div>';
   c.hidden=false;c.scrollIntoView({behavior:'smooth'});$('compare-close').addEventListener('click',function(){c.hidden=true;});}
  $('people-grid').addEventListener('click',function(ev){var f=ev.target.closest('[data-facet]');if(f){toggle(f.dataset.facet,f.dataset.value);$('people-filters').scrollIntoView({block:'nearest'});return;}if(ev.target.closest('[data-clear-all]')){clearAll();return;}
+  if(ev.target.closest('[data-show-all]')){showAll=true;render();var c=document.querySelectorAll('#stories .person h3 a')[FIRST];if(c)c.focus();return;}
   var t=ev.target.closest('[data-compare]');if(!t)return;var id=t.getAttribute('data-compare'),i=picked.indexOf(id);if(i>-1)picked.splice(i,1);else{if(picked.length>=3)picked.shift();picked.push(id);}render();bar();});
- $('compare-open').addEventListener('click',compare);$('compare-clear').addEventListener('click',function(){picked=[];render();bar();$('people-compare').hidden=true;});
+ if($('compare-open'))$('compare-open').addEventListener('click',compare);if($('compare-clear'))$('compare-clear').addEventListener('click',function(){picked=[];render();bar();$('people-compare').hidden=true;});
  var qt;$('people-query').addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){state.q=$('people-query').value.trim();render();},120);});
  $('people-sort').addEventListener('change',function(){state.sort=$('people-sort').value;render();});
  render();bar();
@@ -306,10 +347,10 @@ function transparency(){
  $('transparency-content').innerHTML=h;
  $('research-queue').innerHTML='<p class="small">'+queue.length+' proposed research subjects. None is presented as a verified new record until separately researched.</p>'+queue.map(function(q){return '<div class="queue-row"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.scope)+(q.source_lead?' · <a href="'+esc(q.source_lead)+'" target="_blank" rel="noopener">Source lead ↗</a>':' · Source discovery needed')+'</p></div><aside>'+esc(q.region)+'</aside></div>';}).join('');
 }
-Promise.all([get('data/events.json',true),get('data/good.json',true),get('data/expansion.json'),get('data/people.json'),get('data/collections.json'),get('data/research-queue.json'),get('data/current-patches.json'),get('data/portraits.json'),get('data/collection-guides.json'),['library','collections','now','progress','transparency'].includes(page)?get('data/media.json'):Promise.resolve(null),page==='people'?get('data/leaders.json'):Promise.resolve(null),page==='people'?get('data/people-tags.json'):Promise.resolve(null)]).then(function(r){
+if(!sendLeaderLinksOn())Promise.all([get('data/events.json',true),get('data/good.json',true),get('data/expansion.json'),get('data/people.json'),get('data/collections.json'),get('data/research-queue.json'),get('data/current-patches.json'),get('data/portraits.json'),get('data/collection-guides.json'),['library','collections','now','progress','transparency'].includes(page)?get('data/media.json'):Promise.resolve(null),['people','power'].includes(page)?get('data/leaders.json'):Promise.resolve(null),['people','power'].includes(page)?get('data/people-tags.json'):Promise.resolve(null)]).then(function(r){
  var seen=new Set();evs=asArray(r[0],'events').concat(asArray(r[1],'events'),asArray(r[2],'events')).filter(function(e){if(!e||!e.id||!e.type||seen.has(e.id))return false;seen.add(e.id);return true;});
  var patches=r[6]&&(r[6].patches||r[6])||{};evs.forEach(function(e){var p=patches[e.id];if(!p)return;if(p.current)e.current=p.current;if(p.court)e.court=p.court;if(p.sources_add){e.sources=e.sources||[];p.sources_add.forEach(function(s){if(!e.sources.some(function(x){return x.id===s.id;}))e.sources.push(s);});}});
  people=asArray(r[3],'people');collections=asArray(r[4],'collections');queue=asArray(r[5],'queue');portraits=r[7]||{};guides=r[8]||{};media=(r[9]&&r[9].events)||{};window.__oaLeaders=r[10];window.__oaPeopleTags=r[11];
- if(['library','now','progress'].includes(page))library();else if(page==='collections')showCollections();else if(page==='people')showPeople();else if(page==='transparency')transparency();
+ if(['library','now','progress'].includes(page))library();else if(page==='collections')showCollections();else if(page==='people'||page==='power')showPeople();else if(page==='transparency')transparency();
 }).catch(function(e){var target=$('library-results')||$('collection-grid')||$('people-grid')||$('transparency-content');if(target)target.innerHTML='<p class="empty">Archive data could not be loaded. <a href="events/index.html">Open the original text index</a> or try refreshing.</p>';console.error(e);});
 })();
