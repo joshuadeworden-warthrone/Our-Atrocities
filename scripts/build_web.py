@@ -518,7 +518,14 @@ def build_topics(check_only=False):
             ties.append({"a": t["from"], "b": t["to"], "says": t["says"], "ev": found, "proof": proof(where, t, found)})
         if w.get("record") and w["record"] not in records:
             problems.append(f"{w['id']}: no record called {w['record']}")
-        webs.append({**{k: w[k] for k in ("id", "title", "when", "question", "short", "record", "left_out", "grow") if w.get(k)}, **({"mentions": [{"name": m["name"], **standing(f"{w['id']} mention of {m['name']}", {"standing": m}, [])} for m in w["mentions"]], "paths": paths(w, points)} if w.get("mentions") else {}), "strands": strands, "ties": ties, "flows": trails(w, points), "ledger": ledger(w, points)})
+        # The opening view: a summary short enough to read in 30 seconds, and four key points that each open their own evidence.
+        brief, here = w.get("brief", []), {p["id"] for st in w["strands"] for p in st["points"]}
+        if len(brief) != 4 or len({b["point"] for b in brief}) != 4 or not {b["point"] for b in brief} <= here:
+            problems.append(f"{w['id']}: brief needs four different points of this web")
+        words = len((w["short"] + " " + " ".join(b["says"] for b in brief)).split())
+        if words > 115 or any(len(b["label"]) > 26 or len(b["says"].split()) > 19 for b in brief):
+            problems.append(f"{w['id']}: the summary is too long to read in 30 seconds ({words} words)")
+        webs.append({**{k: w[k] for k in ("id", "title", "when", "question", "short", "record", "left_out", "brief") if w.get(k)}, **({"mentions": [{"name": m["name"], **standing(f"{w['id']} mention of {m['name']}", {"standing": m}, [])} for m in w["mentions"]], "paths": paths(w, points)} if w.get("mentions") else {}), "strands": strands, "ties": ties, "flows": trails(w, points), "ledger": ledger(w, points)})
     chain = data["chain"]
     stops = [dict(h) for h in chain["hinges"]] + [{"id": w["id"], "name": w["title"], "when": w["when"], "year": int(w["when"][:4]), "web": w["id"]} for w in data["webs"] if w["id"] not in NOT_WARS]
     known = {s["id"] for s in stops}

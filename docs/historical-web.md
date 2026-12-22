@@ -101,7 +101,7 @@ Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<nu
 
 The Epstein web sets the pattern. Any web can use the same fields in `data/topic-webs.json`.
 
-- **`grow: true`** opens the web with only its middle. Each click draws the next ring of links. Every other web has the same view behind "Grow it from the center".
+- **`brief`** is the opening view: exactly four key points, each `{label, point, says}`. `short` plus the four lines may not pass 115 words, about 30 seconds of reading, and each line must say only what its point's evidence says. A click on a key point, or on the name, grows the rest of the web.
 - **`mentions`** turns on "What a mention means". Every person and company in that web then needs a `standing`: `convicted`, `finding`, `charged`, `investigated`, `settled`, `testified`, `business` or `survivor`, with one sentence and its own evidence where the point's evidence does not cover it. The build stops without it. Use the strongest label that the record supports today, and add the person's denial under `other`.
 - **Nobody is added because their name is in the files.** A flight log, a contact book, a photo, an email or a tip is not enough.
 - **`paths`** adds pages. `kind: "failed"` lists what each institution had, what happened, and its answer. `kind: "voices"` is for survivors.

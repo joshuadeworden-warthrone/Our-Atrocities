@@ -1806,6 +1806,28 @@
    "when": "1994 to today",
    "question": "How did it go on for so long, and who let it?",
    "short": "Epstein abused girls for years with paid help. A secret 2007 deal shielded him from federal charges in southern Florida. Survivors, a newspaper and new prosecutors reopened the case, and Congress later forced the files into the open.",
+   "brief": [
+    {
+     "label": "What happened",
+     "point": "recruiting",
+     "says": "He paid staff to find girls, and paid some victims to bring others."
+    },
+    {
+     "label": "Who was convicted",
+     "point": "maxwell",
+     "says": "A jury found Ghislaine Maxwell guilty. She is serving 20 years."
+    },
+    {
+     "label": "How it was allowed",
+     "point": "npa",
+     "says": "A secret 2007 deal protected him from federal charges in southern Florida."
+    },
+    {
+     "label": "What’s still hidden",
+     "point": "withheld",
+     "says": "The Justice Department held back nearly 3 million pages."
+    }
+   ],
    "record": "jeffrey-epstein-case",
    "strands": [
     {
@@ -3079,7 +3101,6 @@
      }
     ]
    },
-   "grow": true,
    "mentions": [
     {
      "name": "Jeffrey Epstein",
@@ -3751,6 +3772,28 @@
    "when": "1775 to 1783",
    "question": "Why did the colonies go to war with Britain?",
    "short": "Britain came out of the Seven Years’ War in debt and taxed its colonies. Colonists said Parliament had no right to. Protest led to punishment, and punishment to war. French help made victory possible, and Native nations paid for the peace with their land.",
+   "brief": [
+    {
+     "label": "What started it",
+     "point": "debts",
+     "says": "Britain was deep in debt and looked to the colonies for money."
+    },
+    {
+     "label": "What broke the peace",
+     "point": "intolerable",
+     "says": "Parliament answered protest by trying to put Massachusetts under direct control."
+    },
+    {
+     "label": "What turned it",
+     "point": "france",
+     "says": "French help was crucial to the win at Yorktown."
+    },
+    {
+     "label": "Who paid",
+     "point": "land",
+     "says": "Peace sped up the loss of Native land."
+    }
+   ],
    "record": "american-revolutionary-war",
    "strands": [
     {
@@ -3992,6 +4035,28 @@
    "when": "1812 to 1815",
    "question": "Why did the United States declare war on Britain?",
    "short": "The stated reasons were trade limits and the seizing of American sailors. Many supporters also wanted land. The border ended where it began, and Native nations lost the most.",
+   "brief": [
+    {
+     "label": "What started it",
+     "point": "impress",
+     "says": "Britain seized American sailors at sea."
+    },
+    {
+     "label": "Who decided",
+     "point": "madison",
+     "says": "President Madison asked for war. He met none of his goals."
+    },
+    {
+     "label": "How it ended",
+     "point": "ghent",
+     "says": "The peace put the borders back where they had been."
+    },
+    {
+     "label": "Who paid",
+     "point": "creek",
+     "says": "The Creek Nation lost nearly 22 million acres."
+    }
+   ],
    "record": "war-of-1812",
    "strands": [
     {
@@ -4194,6 +4259,28 @@
    "when": "1846 to 1848",
    "question": "Why did the United States invade Mexico?",
    "short": "President Polk wanted land from Texas to California. When Mexico would not sell, he sent troops into disputed ground, and a clash there became the reason for war. The land won reopened the fight over slavery.",
+   "brief": [
+    {
+     "label": "What started it",
+     "point": "border",
+     "says": "Both countries claimed the same strip of land."
+    },
+    {
+     "label": "Who decided",
+     "point": "polk",
+     "says": "President Polk sent troops there, then asked for war after a clash."
+    },
+    {
+     "label": "What was done",
+     "point": "huamantla",
+     "says": "The Army’s own history records murder and rape by U.S. troops."
+    },
+    {
+     "label": "What changed",
+     "point": "treaty",
+     "says": "Nearly half of Mexico went to the United States for $15 million."
+    }
+   ],
    "record": "mexican-american-war",
    "strands": [
     {
@@ -4404,6 +4491,28 @@
    "when": "1861 to 1865",
    "question": "What was the Civil War fought over?",
    "short": "Eleven states left the Union to preserve slavery, and said so in their own words. The war ended slavery in law. It was the deadliest war in U.S. history.",
+   "brief": [
+    {
+     "label": "What it was about",
+     "point": "mississippi",
+     "says": "Mississippi said its cause was “the institution of slavery.”"
+    },
+    {
+     "label": "How it began",
+     "point": "sumter",
+     "says": "Confederate forces opened fire on Fort Sumter."
+    },
+    {
+     "label": "Who fought for freedom",
+     "point": "soldiers",
+     "says": "Almost 200,000 Black soldiers and sailors served the Union."
+    },
+    {
+     "label": "What changed",
+     "point": "amendments",
+     "says": "Three amendments ended slavery and promised equal protection."
+    }
+   ],
    "record": "american-civil-war",
    "strands": [
     {
@@ -4716,6 +4825,28 @@
    "when": "1898 to 1902",
    "question": "How did a war to free Cuba become a war in the Philippines?",
    "short": "Spain’s cruelty in Cuba was real, and a ship’s mysterious explosion turned anger into war. Within months the United States held Puerto Rico, Guam, Hawaii and the Philippines. Filipinos who wanted independence then fought the United States.",
+   "brief": [
+    {
+     "label": "What started it",
+     "point": "maine",
+     "says": "A U.S. battleship blew up in Havana. The cause was a mystery."
+    },
+    {
+     "label": "Who decided",
+     "point": "mckinley",
+     "says": "President McKinley went to war over Cuba, then took the Philippines."
+    },
+    {
+     "label": "Who paid",
+     "point": "ph-war",
+     "says": "As many as 200,000 Filipino civilians died in the war that followed."
+    },
+    {
+     "label": "What changed",
+     "point": "empire",
+     "says": "Spain gave up Guam and Puerto Rico and sold the Philippines."
+    }
+   ],
    "record": "spanish-american-war",
    "strands": [
     {
@@ -5001,6 +5132,28 @@
    "when": "1914 to 1918",
    "question": "Why did the United States join a European war?",
    "short": "A murder in 1914 set off a chain of alliances. The United States stayed out until 1917, when German submarines attacked its shipping and Germany offered Mexico an alliance. The peace treaty left Germans with a lasting grievance.",
+   "brief": [
+    {
+     "label": "What started it",
+     "point": "archduke",
+     "says": "The heir to Austria-Hungary’s throne was assassinated."
+    },
+    {
+     "label": "Why America joined",
+     "point": "subs",
+     "says": "German submarines attacked passenger and merchant ships."
+    },
+    {
+     "label": "What was done",
+     "point": "armenians",
+     "says": "The Ottoman government killed and deported Armenians during the war."
+    },
+    {
+     "label": "What it left behind",
+     "point": "grievance",
+     "says": "The Nazis won support by promising to undo the peace treaty."
+    }
+   ],
    "record": "world-war-i",
    "strands": [
     {
@@ -5313,6 +5466,28 @@
    "when": "1939 to 1945",
    "question": "Why did America fight, and what did the war leave behind?",
    "short": "Germany and Japan went to war for conquest. The United States first sent aid, then fought after Pearl Harbor. The war ended the Nazi and Japanese empires. It also left the atomic bomb, trials that refused to accept rank as an excuse, and a divided Korea.",
+   "brief": [
+    {
+     "label": "What started it",
+     "point": "poland",
+     "says": "Germany invaded Poland."
+    },
+    {
+     "label": "Why America joined",
+     "point": "pearl",
+     "says": "Japan bombed the U.S. fleet at Pearl Harbor."
+    },
+    {
+     "label": "What was done",
+     "point": "holocaust",
+     "says": "Nazi Germany murdered six million Jews."
+    },
+    {
+     "label": "Who answered for it",
+     "point": "nuremberg",
+     "says": "Nazi leaders were tried, and high office was no defense."
+    }
+   ],
    "record": "world-war-ii",
    "strands": [
     {
@@ -5679,6 +5854,28 @@
    "when": "1950 to 1953",
    "question": "Why did Americans fight in Korea?",
    "short": "Korea was split after World War II, and each side had a powerful backer. When the North invaded, President Truman saw world communism on the march. Three years of fighting ended near where it started, and no peace treaty has been signed.",
+   "brief": [
+    {
+     "label": "What started it",
+     "point": "kim",
+     "says": "The North’s army, backed by the Soviet Union, invaded the South."
+    },
+    {
+     "label": "Who decided",
+     "point": "truman",
+     "says": "President Truman sent U.S. air and sea forces."
+    },
+    {
+     "label": "What was done",
+     "point": "napalm",
+     "says": "Bombing leveled the North’s cities and towns."
+    },
+    {
+     "label": "How it ended",
+     "point": "armistice",
+     "says": "The fighting stopped. No peace treaty was ever signed."
+    }
+   ],
    "record": "korean-war",
    "strands": [
     {
@@ -6014,6 +6211,28 @@
    "when": "1954 to 1975",
    "question": "How did America get into Vietnam, and what was the public told?",
    "short": "The United States backed France, then a new government in the South, to stop communism spreading. A reported attack that did not happen helped win Congress’s approval for wider war. Leaked papers later showed how the decisions were made.",
+   "brief": [
+    {
+     "label": "What started it",
+     "point": "domino",
+     "says": "President Eisenhower argued that if one country fell to communism, the rest would follow."
+    },
+    {
+     "label": "What the public was told",
+     "point": "tonkin",
+     "says": "Congress gave war powers after a reported attack that did not happen."
+    },
+    {
+     "label": "What was done",
+     "point": "mylai",
+     "says": "U.S. soldiers killed unarmed villagers, and commanders covered it up."
+    },
+    {
+     "label": "How the truth came out",
+     "point": "papers",
+     "says": "Leaked papers set what presidents said beside their own documents."
+    }
+   ],
    "record": "vietnam-war",
    "strands": [
     {
@@ -6450,6 +6669,28 @@
    "when": "1990 to 1991",
    "question": "Why did the United States go to war over Kuwait?",
    "short": "Iraq owed billions after its war with Iran, quarreled with Kuwait over oil and invaded. A coalition with UN approval drove it out. A false story helped sell the war, and the fighting left behind sanctions, weapons inspections and a grievance that al-Qaeda used.",
+   "brief": [
+    {
+     "label": "What started it",
+     "point": "kuwait",
+     "says": "Iraqi troops overran Kuwait in hours."
+    },
+    {
+     "label": "What the public was told",
+     "point": "nayirah",
+     "says": "Investigators found no evidence for a story about babies left to die."
+    },
+    {
+     "label": "What was done",
+     "point": "power",
+     "says": "Bombing virtually destroyed Iraq’s electrical system."
+    },
+    {
+     "label": "What it left behind",
+     "point": "sanctions",
+     "says": "The UN’s sanctions on Iraq lasted until 2003."
+    }
+   ],
    "record": "gulf-war",
    "strands": [
     {
@@ -6781,6 +7022,28 @@
    "when": "2001 to 2021",
    "question": "Why did the United States invade Afghanistan, and how did it end?",
    "short": "Al-Qaeda planned the September 11 attacks from Afghanistan, where the Taliban sheltered it. The United States invaded within weeks. Twenty years later the Taliban returned to power.",
+   "brief": [
+    {
+     "label": "What started it",
+     "point": "nine",
+     "says": "The September 11 attacks killed 2,977 people."
+    },
+    {
+     "label": "Who decided",
+     "point": "aumf",
+     "says": "A law let the president use force against those he judged responsible."
+    },
+    {
+     "label": "What was done",
+     "point": "cia",
+     "says": "The CIA held at least 119 people in secret prisons."
+    },
+    {
+     "label": "How it ended",
+     "point": "return",
+     "says": "After twenty years, the Taliban took power again."
+    }
+   ],
    "record": "afghanistan-war",
    "strands": [
     {
@@ -7124,6 +7387,28 @@
    "when": "2003 to 2011",
    "question": "Why did the United States invade Iraq?",
    "short": "The main public reason was banned weapons. Inspectors found no stockpiles. The law for war also mentioned al-Qaeda, but the 9/11 Commission’s staff found no working relationship. The Islamic State later grew out of the war’s aftermath.",
+   "brief": [
+    {
+     "label": "What the public was told",
+     "point": "wmd",
+     "says": "Officials said Iraq had stockpiles of banned weapons."
+    },
+    {
+     "label": "What was found",
+     "point": "isg",
+     "says": "Inspectors found no evidence of stockpiles before the war."
+    },
+    {
+     "label": "Who decided",
+     "point": "bush",
+     "says": "President George W. Bush ordered the invasion."
+    },
+    {
+     "label": "Who paid",
+     "point": "dead",
+     "says": "At least 186,694 Iraqi civilian deaths are documented."
+    }
+   ],
    "record": "iraq-war",
    "strands": [
     {
@@ -7519,6 +7804,28 @@
    "when": "1839 to 2026",
    "question": "Who paid, who profited, and what was kept secret?",
    "short": "Wars, coups and cover-ups cost money, and some people made money from them. This web follows contracts, secret spending, bribes, land and settlements. A payment shows that money moved. It does not prove a motive.",
+   "brief": [
+    {
+     "label": "Who got the most",
+     "point": "five",
+     "says": "Five weapons companies received $771 billion in Pentagon contracts."
+    },
+    {
+     "label": "What was wasted",
+     "point": "waste",
+     "says": "At least $31 billion paid to wartime contractors was lost."
+    },
+    {
+     "label": "What was kept secret",
+     "point": "contra",
+     "says": "Officials sold arms to Iran and secretly paid rebels in Nicaragua."
+    },
+    {
+     "label": "What’s still hidden",
+     "point": "dark",
+     "says": "Groups that hide their donors put $1.9 billion into one election."
+    }
+   ],
    "record": null,
    "strands": [
     {
@@ -8872,6 +9179,28 @@
    "question": "Who controls what America reads, watches and scrolls?",
    "record": null,
    "short": "A few families, billionaires and funds control much of the news. This web follows the voting shares, using company filings where they exist. Owning a news company is a fact shown here. Telling its reporters what to say is a separate claim, and it needs its own proof.",
+   "brief": [
+    {
+     "label": "Who owns the most",
+     "point": "skydance",
+     "says": "One company now owns both CBS News and CNN."
+    },
+    {
+     "label": "What rule changed",
+     "point": "telecom",
+     "says": "A 1996 law ended the national limit on radio stations."
+    },
+    {
+     "label": "What was lost",
+     "point": "deserts",
+     "says": "About 50 million Americans have little or no local news."
+    },
+    {
+     "label": "When the news was wrong",
+     "point": "dominion",
+     "says": "Fox paid about $787 million over false election claims."
+    }
+   ],
    "left_out": "This is not a list of every outlet. A claim that an owner ordered a story, or that owners act together in secret, is left out unless a document shows it.",
    "strands": [
     {
@@ -9758,6 +10087,28 @@
    "question": "Which companies face little real competition, and who says so?",
    "record": null,
    "short": "“Monopoly” is a legal finding, so this web uses the word only where a court or jury made it. Cases still being fought are marked as accusations. Markets where a few firms hold most of the business are shown with the government’s own numbers.",
+   "brief": [
+    {
+     "label": "What a judge found",
+     "point": "gsearch",
+     "says": "A federal judge ruled that Google is a monopolist."
+    },
+    {
+     "label": "What a jury found",
+     "point": "live",
+     "says": "Live Nation and Ticketmaster operated as a monopoly."
+    },
+    {
+     "label": "What’s still undecided",
+     "point": "amazon",
+     "says": "The government’s case against Amazon goes to trial in 2027."
+    },
+    {
+     "label": "What it looks like",
+     "point": "beef",
+     "says": "Four companies buy 85% of the cattle raised for steak and roasts."
+    }
+   ],
    "left_out": "Being big is not illegal by itself. Industries with no court case and no official market figure are left out, even when they look concentrated.",
    "strands": [
     {
@@ -10383,6 +10734,28 @@
    "when": "1941 to 1968",
    "question": "How did a movement change the law, and who tried to stop it?",
    "short": "Court cases, boycotts, sit-ins and marches pushed presidents and Congress to act. People were killed for it. At the same time the FBI ran a secret program against the movement’s leaders.",
+   "brief": [
+    {
+     "label": "What started it",
+     "point": "brown",
+     "says": "The Supreme Court ruled segregated schools unconstitutional."
+    },
+    {
+     "label": "Who stood up",
+     "point": "boycott",
+     "says": "Black residents of Montgomery stayed off the buses for over a year."
+    },
+    {
+     "label": "Who tried to stop it",
+     "point": "cointelpro",
+     "says": "The FBI told its offices to “neutralize” Black leaders."
+    },
+    {
+     "label": "What changed",
+     "point": "vote65",
+     "says": "The Voting Rights Act outlawed literacy tests."
+    }
+   ],
    "record": "civil-rights-act-1964",
    "left_out": "Theories about who else was involved in Dr. King’s killing are not drawn. The archive covers them in a separate record.",
    "strands": [
@@ -10938,6 +11311,28 @@
    "when": "1951 to 1990",
    "question": "Which governments did the CIA try to remove, and what do the records prove?",
    "short": "U.S. records show that the CIA helped overthrow governments in Iran and Guatemala, plotted to kill leaders in Cuba and the Congo, and tried to start a coup in Chile. They also show where the evidence stops.",
+   "brief": [
+    {
+     "label": "Where it began",
+     "point": "ajax",
+     "says": "The CIA and British intelligence paid for a coup in Iran."
+    },
+    {
+     "label": "How far it went",
+     "point": "castro",
+     "says": "U.S. personnel plotted to kill Fidel Castro."
+    },
+    {
+     "label": "How it came out",
+     "point": "church",
+     "says": "A Senate inquiry reported on the murder plots."
+    },
+    {
+     "label": "What’s still hidden",
+     "point": "cables",
+     "says": "The CIA’s own cables on the Iran coup were destroyed."
+    }
+   ],
    "record": null,
    "left_out": "Claims that go past the released records are not drawn. The Church Committee found no U.S. role in Lumumba’s killing and no hard evidence of direct help with Chile’s 1973 coup.",
    "strands": [
@@ -11568,6 +11963,28 @@
    "when": "1619 to 1965",
    "question": "How did slavery end, and what replaced it?",
    "short": "Slavery was legal for more than 200 years and protected by the Constitution. War and three amendments ended it. Then Southern states used new laws, prison labor and mob violence to take back much of what freed people had won.",
+   "brief": [
+    {
+     "label": "What happened",
+     "point": "hereditary",
+     "says": "By 1860 nearly 4 million people were enslaved in the United States."
+    },
+    {
+     "label": "How it ended",
+     "point": "amendments",
+     "says": "Three amendments ended slavery, except as punishment for a crime."
+    },
+    {
+     "label": "What replaced it",
+     "point": "leasing",
+     "says": "States made it a crime to be out of work, then rented out prisoners."
+    },
+    {
+     "label": "Who paid",
+     "point": "lynching",
+     "says": "4,084 racial terror lynchings are documented in twelve Southern states."
+    }
+   ],
    "record": "slavery-united-states",
    "left_out": "This web covers the United States. The slave trades in Brazil, the Caribbean and across the Sahara have their own records.",
    "strands": [
@@ -12085,6 +12502,28 @@
    "when": "1998 to 2026",
    "question": "Where does Europe’s hidden money come from, and who pays for it?",
    "short": "Dirty banks, stolen taxes, Russian money and spies for hire. The leads came from Europe’s investigative newsrooms, among them Follow the Money. Court rulings and official records are cited wherever we found them.",
+   "brief": [
+    {
+     "label": "What happened",
+     "point": "danske",
+     "says": "One small bank branch moved $160 billion through U.S. banks."
+    },
+    {
+     "label": "What was stolen",
+     "point": "moby",
+     "says": "Companies sold goods without paying the sales tax, and others claimed it back."
+    },
+    {
+     "label": "Who was punished",
+     "point": "berger",
+     "says": "The lawyer called the mastermind of a tax fraud got eight years."
+    },
+    {
+     "label": "What’s still hidden",
+     "point": "mastermind",
+     "says": "A jury cleared the man accused of ordering a reporter’s murder."
+    }
+   ],
    "left_out": "Many of these cases are still open. Where no court has ruled, the point is marked as reported or alleged. Several of the investigations are behind paywalls, so only what we could open is quoted.",
    "strands": [
     {
@@ -12974,6 +13413,28 @@
    "when": "1993 to 2026",
    "question": "Who moved between government and the companies they watched over?",
    "short": "Generals, regulators, ministers and bankers who changed sides, and what the rules said about it. Most of these moves were legal. The web shows where people went and what was checked.",
+   "brief": [
+    {
+     "label": "How common it is",
+     "point": "gao",
+     "says": "1,700 recent defense officials worked for 14 weapons companies."
+    },
+    {
+     "label": "The clearest case",
+     "point": "druyun",
+     "says": "An Air Force official made a job deal with Boeing while handling its contracts."
+    },
+    {
+     "label": "Not only the Pentagon",
+     "point": "mckinsey",
+     "says": "At least 22 consultants worked for both the drug regulator and opioid makers."
+    },
+    {
+     "label": "What’s still hidden",
+     "point": "calls",
+     "says": "Nobody has published what was said on dozens of calls during the bank crisis."
+    }
+   ],
    "left_out": "Moving to a company you once dealt with is usually legal, and it does not prove a favor. Only the points that cite a conviction or a settlement describe a proven wrong. Many more people belong here. We added the ones with an official record or an on-record answer.",
    "strands": [
     {
