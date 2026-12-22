@@ -266,6 +266,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: added the Census Bureau (1860 count) and S.Con.Res. 26 text; inline citations added; uncited 'hereditary in every colony' and 'grew mainly by birth' lines replaced with sourced wording."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, what happened to those responsible, and what changed."
       }
     ],
     "id": "slavery-united-states",
@@ -389,6 +393,106 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Germantown Friends’ protest against slavery, 1688",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/articles/000/inde-germantown-friends-protest-slavery-1688.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Struggle over Slavery: The “Gag” Rule (Treasures of Congress)",
+        "publisher": "National Archives",
+        "url": "https://www.archives.gov/exhibits/treasures_of_congress/text/page10_text.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "“Negro womens children to serve according to the condition of the mother” (1662)",
+        "publisher": "Encyclopedia Virginia",
+        "url": "https://encyclopediavirginia.org/primary-documents/negro-womens-children-to-serve-according-to-the-condition-of-the-mother-1662/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Fugitive Slave Act of 1850, full text",
+        "publisher": "University of Minnesota Human Rights Library",
+        "url": "https://hrlibrary.umn.edu/education/slaveact1850.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "Dred Scott v. Sandford (1857)",
+        "publisher": "National Archives",
+        "url": "https://www.archives.gov/milestone-documents/dred-scott-v-sandford",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s12",
+        "tier": 1,
+        "title": "The District of Columbia Emancipation Act (1862)",
+        "publisher": "National Archives",
+        "url": "https://www.archives.gov/exhibits/featured-documents/dc-emancipation-act",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "The trial of Jefferson Davis cancelled, February 15, 1869",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/rich/learn/historyculture/the-trial-of-jefferson-davis-cancelled-february-15-1869.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "Alexander Stephens",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/people/alexander-stephens.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s15",
+        "tier": 2,
+        "title": "Sherman’s Field Order No. 15",
+        "publisher": "New Georgia Encyclopedia",
+        "url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/shermans-field-order-no-15/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s16",
+        "tier": 1,
+        "title": "The “Corner Stone” Speech, Alexander Stephens (March 21, 1861)",
+        "publisher": "Teaching American History",
+        "url": "https://teachingamericanhistory.org/document/cornerstone-speech/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -399,7 +503,90 @@
     "verified_on": "2026-12-22",
     "additions": [
       "Scope: may work better as an overview linked to specific events (slave codes, Fugitive Slave Acts, Dred Scott)."
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "1688",
+          "who": "Four settlers in Germantown, Pennsylvania",
+          "text": "Sent their Quaker meeting a written protest against slavery. It asked that “we shall doe to all men like as we will be done ourselves.” [s7]",
+          "then": "It was passed up through three Quaker meetings. The last voted not to take a stand for or against slavery. [s7]"
+        },
+        {
+          "when": "1836 to 1844",
+          "who": "Abolitionists across the country",
+          "text": "Flooded Congress with petitions, more than 130,000 of them in 1837 and 1838 alone. [s8]",
+          "then": "The House passed a “gag rule” in May 1836 that set aside every petition on slavery without a hearing. It lasted until 1844. [s8]"
+        }
+      ],
+      "carried": {
+        "intro": "Slavery was built and protected by law, by colonies and states first and then by the federal government.",
+        "steps": [
+          {
+            "when": "1662",
+            "name": "Slavery is made hereditary",
+            "text": "A Virginia law said that all children would be “bond or free only according to the condition of the mother.” [s9]"
+          },
+          {
+            "when": "1850",
+            "name": "The whole country must help",
+            "text": "The Fugitive Slave Act said that “all good citizens are hereby commanded to aid” in catching people who had escaped. It barred the accused from testifying. The official who decided earned $10 for sending someone into slavery and $5 for refusing. [s10]"
+          },
+          {
+            "when": "March 6, 1857",
+            "name": "The Supreme Court agrees",
+            "text": "In Dred Scott v. Sandford the Court ruled that “enslaved people were not citizens of the United States.” [s11]"
+          },
+          {
+            "when": "March 21, 1861",
+            "name": "A new government is founded on it",
+            "text": "Alexander Stephens, vice president of the Confederacy, said its “corner-stone rests, upon the great truth that the negro is not equal to the white man.” [s16]"
+          }
+        ]
+      },
+      "fates": [
+        {
+          "name": "Enslavers in Washington, D.C.",
+          "role": "",
+          "outcome": "compensated",
+          "text": "When slavery ended there in 1862, the government paid owners who were loyal to the Union up to $300 for each person freed. Claims covering 2,989 people were approved. [s12]"
+        },
+        {
+          "name": "Jefferson Davis",
+          "role": "President of the Confederacy",
+          "outcome": "dropped",
+          "text": "Charged with treason, not over slavery. The case was dropped in February 1869. [s13]"
+        },
+        {
+          "name": "Alexander Stephens",
+          "role": "Vice president of the Confederacy",
+          "outcome": "released",
+          "text": "Held for about five months in 1865. He later returned to Congress and became governor of Georgia. [s14]"
+        },
+        {
+          "name": "Other Confederates",
+          "role": "",
+          "outcome": "pardoned",
+          "text": "President Andrew Johnson issued a mass pardon at Christmas in 1868. [s13]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "December 6, 1865",
+            "text": "The Thirteenth Amendment ended slavery. [s2]"
+          },
+          {
+            "when": "2008 and 2009",
+            "text": "The House and then the Senate apologized for slavery and Jim Crow. [s3][s6]"
+          }
+        ],
+        "never": [
+          "In January 1865 about 400,000 acres were set aside for freed families, and about 40,000 people settled there. That fall President Johnson reversed the order, and most of the land went back to the planters. [s15]",
+          "The Senate’s apology says that nothing in it “authorizes or supports any claim against the United States.” [s6]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
@@ -3504,6 +3691,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: ICJ press release, MSF survey, Khaosod/AP report and HRW checked. Fixed: ICJ ordered investigation and prosecution 'if warranted'; MSF all-cause range 9,425–13,759; inline citations added."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, how others failed to stop it, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "rohingya-genocide",
@@ -3612,6 +3803,76 @@
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22",
         "archived_url": "https://web.archive.org/web/20261122080637/https://www.hrw.org/news/2022/03/21/myanmar-us-recognizes-genocide-against-rohingya"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Report of the independent international fact-finding mission on Myanmar, A/HRC/39/64 (2018)",
+        "publisher": "UN Human Rights Council, via GlobalSecurity.org",
+        "url": "https://www.globalsecurity.org/military/library/report/2018/a-hrc-39-64.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "As Facebook addresses its role in Myanmar violence, a look back at early warnings (November 2018)",
+        "publisher": "PBS Frontline",
+        "url": "https://www.pbs.org/wgbh/frontline/article/as-facebook-addresses-role-in-myanmar-violence-look-back-at-early-warnings",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "An independent assessment of the human rights impact of Facebook in Myanmar (November 2018)",
+        "publisher": "Facebook (now Meta)",
+        "url": "https://about.fb.com/news/2018/11/myanmar-hria/?noamp=mobile",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Report on the UN’s failures in Myanmar (2019)",
+        "publisher": "CBC News",
+        "url": "https://www.cbc.ca/1.5179479",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Burma: Army report whitewashes ethnic cleansing (November 14, 2017)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2017/11/14/burma-army-report-whitewashes-ethnic-cleansing",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Myanmar soldiers jailed for Rohingya village killings serve less than a year (May 27, 2019)",
+        "publisher": "Radio Free Asia",
+        "url": "https://www.rfa.org/english/news/myanmar/inndin-soldiers-05272019183125.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "International Court of Justice judgment in Myanmar genocide case (November 3, 2026)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2026/11/03/international-court-of-justice-judgment-in-myanmar-genocide-case",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -3624,7 +3885,100 @@
       "Add Myanmar's earlier position (Aung San Suu Kyi at the ICJ, December 2019).",
       "Violence began in October 2016; the ICJ finding concerns the 2017 operations. Source the 2016 start."
     ],
-    "verified_on": "2026-12-22"
+    "verified_on": "2026-12-22",
+    "accountability": {
+      "warnings": [
+        {
+          "when": "May 2015",
+          "who": "David Madden, a technology entrepreneur in Myanmar",
+          "text": "Told Facebook at its headquarters that hate speech there was targeting Muslims. He said it risked being “in Myanmar what radios were in Rwanda.” [s6]",
+          "then": "He got an email saying that his concerns had been shared. He and others warned the company again in early 2017, and said a promised answer never came. [s6]"
+        },
+        {
+          "when": "February 2017",
+          "who": "The UN human rights office",
+          "text": "Reported that attacks on the Rohingya “very likely” amounted to crimes against humanity. [s9]",
+          "then": "The main military operations began six months later, on August 25. [s2]"
+        }
+      ],
+      "carried": {
+        "intro": "UN investigators found that the attacks of August 2017 “were foreseeable and planned.” [s5]",
+        "steps": [
+          {
+            "when": "Before August 2017",
+            "name": "Hatred is allowed to spread",
+            "text": "The authorities fostered “a climate in which hate speech thrives.” [s5]"
+          },
+          {
+            "when": "Before August 25, 2017",
+            "name": "Troops move in",
+            "text": "Soldiers were sent to Rakhine State in a build-up that took time and planning. [s5]"
+          },
+          {
+            "when": "From August 25, 2017",
+            "name": "Villages are attacked",
+            "text": "At least 6,700 Rohingya were killed by violence in the first month. [s2] Satellite images showed more than 288 villages largely or completely destroyed. [s9]"
+          }
+        ]
+      },
+      "failed": {
+        "title": "How others failed to stop it",
+        "intro": "Two organizations with a presence in Myanmar later accepted that they had not done enough, or were found to have failed.",
+        "steps": [
+          {
+            "when": "2010s",
+            "name": "The United Nations",
+            "had": "Staff in the country and a duty to speak up for human rights.",
+            "did": "A review ordered by the UN’s secretary-general found “systemic and structural failures” and “unseemly infighting.” [s8]"
+          },
+          {
+            "when": "2015 to 2018",
+            "name": "Facebook",
+            "had": "Warnings from people in Myanmar. [s6]",
+            "did": "It agreed in 2018 that “we weren’t doing enough” to keep it from being used to “incite offline violence.” [s7]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Myanmar’s army, after investigating itself",
+          "when": "November 13, 2017",
+          "said": "There were “no deaths of innocent people.” [s9]",
+          "record": "Doctors Without Borders estimated that at least 730 children under five were killed in the first month. [s2] In 2026 the International Court of Justice ruled that Myanmar committed genocide. [s1]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Min Aung Hlaing",
+          "role": "Commander of the armed forces in 2017, now president",
+          "outcome": "wanted",
+          "text": "A court in Argentina issued a warrant for him and 24 others in February 2025. The International Criminal Court’s prosecutor asked for one in November 2024. Its judges had made no public decision by early November 2026. [s11]"
+        },
+        {
+          "name": "Seven soldiers",
+          "role": "Killed ten Rohingya men at Inn Din village",
+          "outcome": "convicted",
+          "text": "Sentenced to ten years, and freed after less than one. Two reporters who exposed the killings spent longer in jail. [s10]"
+        },
+        {
+          "name": "Myanmar",
+          "role": "",
+          "outcome": "ordered",
+          "text": "The International Court of Justice ordered it to investigate suspects, allow a safe return, and pay compensation. The amount comes later. [s1]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "November 19, 2026",
+            "text": "The International Court of Justice ruled, 9 to 6, that Myanmar committed genocide. [s1]"
+          }
+        ],
+        "never": [
+          "Myanmar called the ruling “unfair.” About 1.2 million Rohingya refugees are still in Bangladesh. [s3]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
@@ -3646,6 +4000,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: policy question settled: Joshua decided on Dec 17 that non-state perpetrators are allowed. Claims were already checked."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "sudan-rsf-genocide",
@@ -3743,6 +4101,76 @@
         "archived_url": "https://web.archive.org/web/20261221071747/https://news.un.org/en/story/2026/02/1166997",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Humanitarian Research Lab responds as violence escalates in Sudan",
+        "publisher": "Yale School of Medicine",
+        "url": "https://medicine.yale.edu/news-article/yales-humanitarian-research-lab-responds-as-violence-escalates-in-sudan/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Security Council demands end to siege of El Fasher in Sudan (June 13, 2024)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/feed/view/en/story/2024/06/1151031",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Hemedti denies foreign backing, responsibility for El Fasher killings (December 11, 2026)",
+        "publisher": "Radio Tamazuj, citing the Associated Press",
+        "url": "https://www.radiotamazuj.org/en/news/article/hemedti-denies-foreign-backing-responsibility-for-el-fasher-killings",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Treasury sanctions RSF commanders over El Fasher (February 19, 2026)",
+        "publisher": "U.S. Department of the Treasury",
+        "url": "https://home.treasury.gov/news/press-releases/sb0399",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "RSF commander “Abu Lulu” must be removed from the battlefield (May 19, 2026)",
+        "publisher": "Amnesty International",
+        "url": "https://www.amnesty.org/en/latest/news/2026/05/sudan-rsf-commander-abu-lulu-must-be-removed-from-battlefield-immediately-amid-war-crimes-allegations/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "ICC deputy prosecutor: investigations into El Geneina and El Fasher “have made progress” (July 16, 2026)",
+        "publisher": "Dabanga, via allAfrica",
+        "url": "https://allafrica.com/stories/202607170005.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "ICC deputy prosecutor says “breakthrough” achieved in Darfur investigation (July 9, 2026)",
+        "publisher": "Middle East Eye",
+        "url": "https://www.middleeasteye.net/news/icc-deputy-prosecutor-says-breakthrough-achieved-darfur-investigation",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -3752,10 +4180,79 @@
     },
     "additions": [
       "Source the 2023 mass killings of Masalit in El Geneina, West Darfur (cut, not in these sources).",
-      "Quote the RSF denial directly with a date; Al Jazeera only paraphrases it.",
       "Add an overall death range once a credible estimate exists."
     ],
-    "verified_on": "2026-12-22"
+    "verified_on": "2026-12-22",
+    "accountability": {
+      "warnings": [
+        {
+          "when": "October 2023",
+          "who": "Yale’s Humanitarian Research Lab",
+          "text": "Saw defenses going up around El Fasher in satellite images. It briefed U.S. officials and Security Council members, and called for a protected zone around the city. [s5]",
+          "then": "The city was besieged for 18 months. [s1]"
+        },
+        {
+          "when": "June 13, 2024",
+          "who": "The UN Security Council",
+          "text": "Voted 14 to 0, with Russia abstaining, to demand that the RSF end its siege. [s6]",
+          "then": "The siege went on until the city fell in October 2025. UN investigators said that despite the warnings, “no effective measures were taken by any party to protect the civilian population.” [s4]"
+        }
+      ],
+      "carried": {
+        "intro": "UN investigators called the attack on El Fasher “a planned and organized operation.” [s4]",
+        "steps": [
+          {
+            "when": "Months before",
+            "name": "The city is starved",
+            "text": "The RSF systematically cut off food, water and medical supplies. [s1] The siege “weakened the targeted population through starvation, deprivation, trauma and confinement.” [s4]"
+          },
+          {
+            "when": "Late October 2025",
+            "name": "The city falls",
+            "text": "Fighters killed people because of their ethnicity, and raped, tortured and abducted others. Survivors heard them say, “We want to eliminate anything black from Darfur.” [s4]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Mohamed Hamdan Dagalo, known as Hemedti, leader of the RSF",
+          "when": "December 2026",
+          "said": "He denied responsibility for the killings and said that fighters who committed abuses had been punished. [s7]",
+          "record": "UN investigators said in February 2026 that the crimes bore “the defining characteristics of genocide.” [s4]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Elfateh Abdullah Idris Adam, known as Abu Lulu",
+          "role": "RSF brigadier general",
+          "outcome": "sanctioned",
+          "text": "The U.S. Treasury said he “filmed himself in El-Fasher killing unarmed civilians.” [s8] The RSF arrested him in October 2025. Reuters reported that he was back in battle by March 2026. [s9] Hemedti says he is in jail. [s7]"
+        },
+        {
+          "name": "Gedo Hamdan Ahmed Mohamed and Tijani Ibrahim Moussa Mohamed",
+          "role": "RSF commanders",
+          "outcome": "sanctioned",
+          "text": "Put under U.S. sanctions in February 2026 for their roles as leaders. Sanctions are not a trial or a conviction. [s8]"
+        },
+        {
+          "name": "RSF leaders",
+          "role": "",
+          "outcome": "uncharged",
+          "text": "As of July 2026, the International Criminal Court had issued no arrest warrants over El Fasher or El Geneina. [s10][s11]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "July 2026",
+            "text": "The International Criminal Court’s deputy prosecutor said the office had “concrete evidence” linking the crimes to people in leadership. [s11]"
+          }
+        ],
+        "never": [
+          "The war is not over, and the RSF has not answered the court’s requests to cooperate. [s10]"
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -6029,6 +6526,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: added Tier 1 sources (DOJ Nisur Square release, Taguba report) and Iraq Body Count's current range; Haditha, pardon and UN quote checked; Costs of War figure corrected to what its page says."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "related": [
@@ -6166,6 +6667,86 @@
         "link_status": "opened and read under abu-ghraib; abuse findings checked 2026-12-22",
         "archived_url": "",
         "checked": "2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "What analysts got right, wrong on invasion (May 2007)",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/news/amp/wbna18873612",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "How could such smart people get so much wrong? (July 13, 2003)",
+        "publisher": "Dawn",
+        "url": "https://www.dawn.com/news/110956",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Military failure to secure Iraq after invasion (December 10, 2008)",
+        "publisher": "Center for Public Integrity",
+        "url": "https://publicintegrity.org/politics/military-failure-to-secure-iraq-after-invasion/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Prime Minister’s statement on the Iraq Inquiry (July 6, 2016)",
+        "publisher": "UK Government (GOV.UK)",
+        "url": "https://www.gov.uk/government/speeches/pm-statement-on-the-iraq-inquiry-6-july-2016",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "Chilcot report: summary of main findings (July 2016)",
+        "publisher": "The Irish Times",
+        "url": "https://www.irishtimes.com/news/world/uk/chilcot-report-summary-of-main-findings-1.2712364",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "Timeline: Investigating Haditha (May 2007)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2007/05/08/5473735/timeline-investigating-haditha",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "Haditha Killings Fast Facts",
+        "publisher": "CNN, via WRAL",
+        "url": "https://www.wral.com/haditha-killings-fast-facts/17412276/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "Repeal of the Iraq war authorizations becomes law (December 23, 2025)",
+        "publisher": "The Ripon Advance",
+        "url": "https://riponadvance.com/stories/youngs-amendment-to-ndaa-becomes-law-repeals-military-force-against-iraq",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -6176,7 +6757,95 @@
     "verified_on": "2026-12-22",
     "additions": [
       "Add the survey-based estimates (Lancet 2006, Iraq Family Health Survey 2008) under 'How many Iraqis died?', with sources."
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "January 2003",
+          "who": "U.S. intelligence analysts",
+          "text": "Told senior officials that building a democracy in Iraq would be “a long, difficult and probably turbulent challenge,” and that groups inside the country could turn on each other. [s7]",
+          "then": "The assessments went to senior officials at the White House, the State Department and the Pentagon. The invasion began two months later. [s7]"
+        },
+        {
+          "when": "Early 2003",
+          "who": "Gen. Eric Shinseki, Army chief of staff",
+          "text": "Estimated that more than 200,000 troops would be needed after the war. [s8]",
+          "then": "Deputy Defense Secretary Paul Wolfowitz called the estimate “wildly off the mark.” [s8] About 148,000 troops were assigned. [s9]"
+        }
+      ],
+      "failed": {
+        "intro": "Officials on both sides of the Atlantic later said that the plans for after the invasion were not good enough.",
+        "steps": [
+          {
+            "when": "2003",
+            "name": "The Pentagon",
+            "had": "Warnings that a large force would be needed.",
+            "did": "In 2006 the defense secretary, Robert Gates, said there were “clearly insufficient troops in Iraq after the initial invasion.” [s9]"
+          },
+          {
+            "when": "2003",
+            "name": "The British government",
+            "had": "Risks such as internal fighting, flagged before the invasion. [s11]",
+            "did": "Britain’s official inquiry found that its planning was “wholly inadequate.” [s11] It also found that military action “was not a last resort.” [s10]"
+          },
+          {
+            "when": "November 2005",
+            "name": "The Marine Corps",
+            "had": "Twenty-four civilians killed by its own troops in Haditha. [s2]",
+            "did": "Its first report said that a roadside bomb had killed 15 Iraqis. [s12]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Vice President Dick Cheney",
+          "when": "March 2003",
+          "said": "“My belief is we will, in fact, be greeted as liberators.” [s9]",
+          "record": "Iraq Body Count has documented more than 200,000 civilian deaths from violence by all sides since 2003. [s4]"
+        },
+        {
+          "who": "The Marine Corps, on Haditha",
+          "when": "November 20, 2005",
+          "said": "A roadside bomb killed 15 Iraqis and one Marine. [s12]",
+          "record": "A Marine squad killed 24 Iraqi civilians there. [s2]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Staff Sgt. Frank Wuterich",
+          "role": "Squad leader at Haditha",
+          "outcome": "convicted",
+          "text": "Pleaded guilty in January 2012 to one count of negligent dereliction of duty. He was demoted and served no time. [s2][s13]"
+        },
+        {
+          "name": "Seven other Marines",
+          "role": "Charged over Haditha",
+          "outcome": "mixed",
+          "text": "Charges against six were dropped. The seventh was found not guilty. [s13]"
+        },
+        {
+          "name": "Nicholas Slatten, Paul Slough, Evan Liberty and Dustin Heard",
+          "role": "Blackwater guards at Nisur Square",
+          "outcome": "pardoned",
+          "text": "They were in prison for the killings when President Trump pardoned them on December 22, 2020. [s3]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "July 2016",
+            "text": "Britain’s inquiry published its findings. [s10]"
+          },
+          {
+            "when": "December 18, 2025",
+            "text": "The United States repealed the laws from 1991 and 2002 that had authorized war against Iraq. [s14]"
+          }
+        ],
+        "never": [
+          "The UN human rights office said that the Blackwater pardons contribute “to impunity.” [s3]"
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -19108,6 +19777,46 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "The President’s News Conference (August 29, 1972)",
+        "publisher": "The American Presidency Project",
+        "url": "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-90",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "The Watergate Investigation (April 2025)",
+        "publisher": "Carl Levin Center for Oversight and Democracy",
+        "url": "https://levin-center.org/wp-content/uploads/2025/04/The-Watergate-Investigation.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Watergate Fast Facts",
+        "publisher": "CNN, via WRAL",
+        "url": "https://www.wral.com/watergate-fast-facts/17597604/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "Watergate-era reforms, 50 years later",
+        "publisher": "Harvard Law Today",
+        "url": "https://hls.harvard.edu/today/watergate-era-reforms-50-years-later",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
@@ -19127,6 +19836,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: Miller Center pages, Proclamation 4311, the LII opinion and the 1973 Q&A transcript checked. Fixed the 'not a crook' wording and venue; cut unsourced convictions, articles count, reforms and disputes to additions."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "theory": {
@@ -19249,9 +19962,105 @@
       }
     ],
     "additions": [
-      "Add sources for the convictions of Mitchell, Haldeman and Ehrlichman, the House Judiciary Committee's three articles, and the post-Watergate reforms.",
+      "Add the House Judiciary Committee’s three articles of impeachment, with a source.",
       "Add a sourced dispute on who approved the break-in, and on Ford's pardon (Ford's 'long national nightmare' line was from his August 9 swearing-in, not the pardon)."
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "March 21, 1973",
+          "who": "John Dean, White House counsel",
+          "text": "Told Nixon there was “a cancer—within—close to the presidency.” He warned of “continued blackmail” by the burglars. Dean had taken part in the cover-up himself. [s1]",
+          "then": "They discussed paying the burglars off. A tape recorded the conversation. [s9]"
+        }
+      ],
+      "carried": {
+        "intro": "The cover-up began within days of the break-in, and it reached the president.",
+        "steps": [
+          {
+            "when": "June 17, 1972",
+            "name": "The break-in",
+            "text": "Five men were arrested inside the Democratic Party’s offices. [s1]"
+          },
+          {
+            "when": "June 23, 1972",
+            "name": "Using the CIA to stop the FBI",
+            "text": "Nixon agreed to a plan to have the CIA ask the FBI to end its investigation. [s2]"
+          },
+          {
+            "when": "October 20, 1973",
+            "name": "Firing the prosecutor",
+            "text": "Nixon ordered the special prosecutor, Archibald Cox, fired. The attorney general and his deputy resigned rather than do it. The third man asked did it. [s1][s9]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "President Nixon",
+          "when": "August 29, 1972",
+          "said": "“… no one in the White House Staff, no one in this Administration, presently employed, was involved.” [s8]",
+          "record": "Nixon’s own tape from June 23, two months earlier, shows him agreeing to use the CIA to block the FBI. [s2] His chief of staff was later convicted. [s10]"
+        },
+        {
+          "who": "President Nixon",
+          "when": "August 29, 1972",
+          "said": "“What really hurts is if you try to cover it up.” [s8]",
+          "record": "He had been part of the cover-up since June. [s2]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "President Richard Nixon",
+          "role": "",
+          "outcome": "pardoned",
+          "text": "Resigned on August 9, 1974. President Ford pardoned him a month later. [s5]"
+        },
+        {
+          "name": "John Mitchell",
+          "role": "Former attorney general",
+          "outcome": "convicted",
+          "text": "Conspiracy, obstruction of justice and perjury. He served 19 months. [s10]"
+        },
+        {
+          "name": "H.R. Haldeman and John Ehrlichman",
+          "role": "Nixon’s top two aides",
+          "outcome": "convicted",
+          "text": "Conspiracy and obstruction of justice, and perjury for Ehrlichman. Each served 18 months. [s10]"
+        },
+        {
+          "name": "John Dean and Charles Colson",
+          "role": "White House counsel and special counsel",
+          "outcome": "convicted",
+          "text": "Both pleaded guilty to obstruction of justice. Dean served four months and Colson seven. [s10]"
+        },
+        {
+          "name": "G. Gordon Liddy",
+          "role": "Helped plan the break-in",
+          "outcome": "convicted",
+          "text": "Burglary, conspiracy and wiretapping. He served four and a half years. [s10]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "July 24, 1974",
+            "text": "The Supreme Court ruled that the president had to hand over the tapes. [s6]"
+          },
+          {
+            "when": "1974",
+            "text": "A new law put Nixon’s tapes in the care of the National Archives. [s9]"
+          },
+          {
+            "when": "1978",
+            "text": "The Presidential Records Act and the Ethics in Government Act became law. [s9]"
+          }
+        ],
+        "never": [
+          "The pardon covered every federal offense Nixon committed, or may have committed, as president. [s5]",
+          "The law that set up independent counsels after Watergate expired in 1999. [s11]"
+        ]
+      }
+    }
   },
   {
     "id": "big-tobacco-concealment",
@@ -31111,6 +31920,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: OHCHR assessment wording ('Vocational Educational and Training Centres', 'may constitute international crimes, in particular crimes against humanity', no genocide finding) checked via UN News."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "xinjiang-uyghur-detention",
@@ -31208,6 +32021,66 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Beijing denies accusations of rights abuse at Xinjiang camps (August 13, 2018)",
+        "publisher": "China Digital Times",
+        "url": "https://chinadigitaltimes.net/2018/08/beijing-denies-accusations-of-rights-abuse-at-xinjiang-camps/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "OHCHR assessment, full text (August 31, 2022)",
+        "publisher": "UN Human Rights Office, via ecoi.net",
+        "url": "https://www.ecoi.net/en/file/local/2078213/22-08-31-final-assesment.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "China claims all Xinjiang detainees have “graduated” (December 9, 2019)",
+        "publisher": "Radio Free Asia",
+        "url": "https://www.rfa.org/english/news/uyghur/graduation-12092019154443.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Treasury sanctions Chinese entity and officials (July 9, 2020)",
+        "publisher": "U.S. Department of the Treasury",
+        "url": "https://home.treasury.gov/news/press-releases/sm1055",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "UN Human Rights Council rejects debate on treatment of Uighurs (October 7, 2022)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2022/10/7/un-human-rights-council-rejects-debate-on-treatment-of-uighurs",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Former Xinjiang party chief charged with bribery (November 5, 2026)",
+        "publisher": "Uyghur Times",
+        "url": "https://uyghurtimes.com/china-arrests-ma-xingrui-former-politburo-member-bribery/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -31218,7 +32091,75 @@
     "verified_on": "2026-12-22",
     "additions": [
       "Add an independent estimate of the number detained (the US determination cites 'more than one million')."
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "August 10, 2018",
+          "who": "A UN committee on racial discrimination",
+          "text": "Its vice-chair, Gay McDougall, said it was “deeply concerned” by “numerous and credible reports” of mass detention. [s5]",
+          "then": "China denied that the centers existed. [s5] The UN human rights office later found that large-scale detention went on until at least 2019. [s6]"
+        }
+      ],
+      "carried": {
+        "intro": "The UN human rights office studied China’s own laws and documents, and interviewed people who had been held.",
+        "steps": [
+          {
+            "when": "2014 to 2018",
+            "name": "The rules are written",
+            "text": "China launched a “Strike Hard” campaign in 2014. Most of the laws and rules behind the system were passed or revised in the next four years. [s6]"
+          },
+          {
+            "when": "2017 to 2019",
+            "name": "People are locked up",
+            "text": "The UN office found “a pattern of large-scale arbitrary detention” in what China called training centers. [s6]"
+          },
+          {
+            "when": "Inside the centers",
+            "name": "No one can leave",
+            "text": "Not one former detainee it interviewed had been able to leave or go home for a visit. [s6] It found the accounts of torture credible. [s4]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Hu Lianhe, Chinese official, at the UN",
+          "when": "August 13, 2018",
+          "said": "“There is no such thing as re-education centres in Xinjiang.” [s5]",
+          "record": "The UN human rights office documented mass detention in the centers from 2017. [s6]"
+        },
+        {
+          "who": "Shohrat Zakir, chairman of the Xinjiang government",
+          "when": "December 9, 2019",
+          "said": "The trainees “have all graduated.” [s7]",
+          "record": "The UN office said in 2022 that it could not confirm this, for lack of official information and access. [s6]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Chen Quanguo, Zhu Hailun, Wang Mingshan and Huo Liujun",
+          "role": "Xinjiang’s party chief, his former deputy, and two police leaders",
+          "outcome": "sanctioned",
+          "text": "The U.S. Treasury put all four under sanctions in July 2020 for serious human rights abuse. Sanctions are not a trial or a conviction. [s8]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "December 2021",
+            "text": "The United States passed the Uyghur Forced Labor Prevention Act. [s3]"
+          },
+          {
+            "when": "August 31, 2022",
+            "text": "The UN human rights office published its findings and called for everyone held arbitrarily to be released. [s4]"
+          }
+        ],
+        "never": [
+          "In October 2022 the UN Human Rights Council voted 19 to 17 against even holding a debate on the findings. [s9]",
+          "In November 2026 a later party chief of Xinjiang was charged with bribery. The charges say nothing about the detentions. [s10]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
