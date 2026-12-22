@@ -101,7 +101,8 @@ OUTCOMES = {"convicted": "Convicted", "fined": "Fined", "paid": "Paid", "admitte
             "acquitted": "Acquitted", "none": "Never charged", "promoted": "Promoted", "no-verdict": "No verdict",
             "dropped": "Charges dismissed", "overturned": "Verdict overturned", "honored": "Later honored",
             "pardoned": "Pardoned", "immunity": "Given immunity", "refused": "Refused to pay",
-            "sanctioned": "Under sanctions", "wanted": "Arrest warrant issued", "ordered": "Ordered to pay", "compensated": "Were paid instead", "released": "Held, then released", "uncharged": "No charges yet"}
+            "sanctioned": "Under sanctions", "wanted": "Arrest warrant issued", "ordered": "Ordered to pay", "compensated": "Were paid instead", "released": "Held, then released", "uncharged": "No charges yet",
+            "absentia": "Sentenced, but had fled", "toolate": "Died before a ruling", "unpunished": "Not punished"}
 
 def accountability_html(ev):
     """The `accountability` object as plain HTML, in the same three places app.js puts it."""
