@@ -6047,7 +6047,7 @@
       "evidence": [
        {
         "record": "american-civil-war",
-        "quote": "more than 300 Black soldiers were reported killed."
+        "quote": "more than 300 Black soldiers were reported killed"
        }
       ]
      }
@@ -8478,11 +8478,11 @@
        "name": "Iraqi missiles",
        "kind": "event",
        "when": "1991",
-       "says": "Iraq fired Scud missiles at cities in Israel and Saudi Arabia.",
+       "says": "Iraq launched missile attacks on Israel and on coalition bases in Saudi Arabia.",
        "evidence": [
         {
          "record": "gulf-war",
-         "quote": "Iraq fired Scud missiles at cities"
+         "quote": "Iraq launched missile attacks on Israel and on coalition bases in Saudi Arabia"
         }
        ]
       },
@@ -9138,7 +9138,7 @@
    "title": "Iraq War",
    "when": "2003 to 2011",
    "question": "Why did the United States invade Iraq?",
-   "short": "The main public reason was banned weapons. Inspectors found no stockpiles. The law for war also mentioned al-Qaeda, but the 9/11 Commission’s staff found no working relationship. The Islamic State later grew out of the war’s aftermath.",
+   "short": "Officials said Iraq had banned weapons. Inspectors found no stockpiles. The law for war also mentioned al-Qaeda, but the 9/11 Commission’s staff found no working relationship. The Islamic State later grew out of the war’s aftermath.",
    "brief": [
     {
      "label": "What the public was told",
@@ -9171,11 +9171,11 @@
        "name": "Banned weapons",
        "kind": "event",
        "when": "2002 to 2003",
-       "says": "Officials said Iraq had stockpiles. That was the main public reason for the invasion.",
+       "says": "Officials said Iraq had stockpiles. The invasion followed in March 2003.",
        "evidence": [
         {
          "record": "iraq-wmd-claims",
-         "quote": "These claims were the main public reason for the March 2003 invasion"
+         "quote": "The U.S.-led invasion followed in March 2003"
         }
        ],
        "open": "iraq-wmd-claims"
@@ -9797,7 +9797,7 @@
         },
         {
          "record": "iran-contra-affair",
-         "quote": "diverted part of the proceeds to the Contra rebels"
+         "quote": "Money from the sales was used to resupply the Contra rebels"
         }
        ],
        "open": "iran-contra-affair",
@@ -9808,7 +9808,7 @@
         "evidence": [
          {
           "record": "iran-contra-affair",
-          "quote": "The scheme was exposed in November 1986"
+          "quote": "The sales were exposed on November 3, 1986"
          }
         ]
        },
@@ -10993,11 +10993,11 @@
        "role": "payer",
        "name": "Iran",
        "kind": "government",
-       "says": "Iran paid for American weapons, although a U.S. embargo banned the sale.",
+       "says": "Iran bought American weapons in secret sales.",
        "evidence": [
         {
          "record": "iran-contra-affair",
-         "quote": "secretly arranged arms sales to Iran, then under an arms embargo"
+         "quote": "secretly arranged arms sales to Iran"
         }
        ]
       },
@@ -11009,7 +11009,7 @@
        "evidence": [
         {
          "record": "iran-contra-affair",
-         "quote": "diverted part of the proceeds to the Contra rebels"
+         "quote": "Money from the sales was used to resupply the Contra rebels"
         }
        ]
       },
@@ -11022,19 +11022,7 @@
        "evidence": [
         {
          "record": "iran-contra-affair",
-         "quote": "even though Congress had banned such aid in the Boland Amendment."
-        }
-       ]
-      },
-      {
-       "role": "result",
-       "name": "Tens of thousands dead",
-       "kind": "event",
-       "says": "The war the money supported killed tens of thousands of people in Nicaragua.",
-       "evidence": [
-        {
-         "record": "iran-contra-affair",
-         "quote": "The Contra war in Nicaragua, which the funds supported, killed tens of thousands"
+         "quote": "even though Congress had banned such aid in the Boland Amendment"
         }
        ]
       },
