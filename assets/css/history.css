@@ -113,9 +113,12 @@
 .ledger-col{border:1px solid #2f3a48;border-radius:10px;padding:18px 20px;background:#101721;border-top-width:3px}
 .ledger-good{border-top-color:#6fa784}
 .ledger-bad{border-top-color:#c0675a}
+.ledger-faults{border-top-color:#8a7a55;margin-top:18px}
 .ledger-col h2{font:500 26px/1.15 var(--serif);margin:0 0 10px}
 .ledger-good h2{color:#a6d4b4}
 .ledger-bad h2{color:#eba79c}
+.ledger-faults h2{color:#d8c79c;font-size:22px}
+.ledger-faults>p{margin:0 0 6px;font-size:14px}
 .ledger-list{list-style:none;margin:0;padding:0}
 .ledger-list li{padding:11px 0;border-top:1px solid #253040;line-height:1.6;font-size:15px}
 .ledger-list li:first-child{border-top:0}

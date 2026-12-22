@@ -24,6 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+LEDGER = ("good", "bad", "faults", "disputed")  # the lists of lines on a leader's page
 # Different spellings of one government. Different states (German Empire, Nazi Germany) stay apart.
 PARTY_ALIASES = {"Great Britain": "United Kingdom", "Islamic State (ISIS)": "Islamic State", "Empire of Japan": "Japan", "Government of Eritrea": "Eritrea", "People's Republic of China": "China"}
 PARTY_NAMES = {"United Kingdom": "United Kingdom and Great Britain"}
@@ -195,10 +196,10 @@ def build(check_only=False):
     for person in leaders:
         sids = {s["id"]: s for s in person["sources"]}
         for rid in excluded.get(person["id"], []):
-            if not any(rid in item.get("records", []) for part in ("good", "bad", "disputed") for item in person[part]):
+            if not any(rid in item.get("records", []) for part in LEDGER for item in person.get(part, [])):
                 problems.append(f"{person['id']}: excluded link {rid} is no longer on the People page")
-        for part in ("good", "bad", "disputed"):
-            for item in person[part]:
+        for part in LEDGER:
+            for item in person.get(part, []):
                 check = item.get("check") or {}
                 if check.get("status") != "confirmed" or person["status"] != "published":
                     continue
@@ -309,7 +310,7 @@ def build_topics(check_only=False):
             return out
         if "person" in ev:
             person = leaders.get(ev["person"])
-            lines = [i for part in ("good", "bad", "disputed") for i in person[part] if quote in i["text"] and (i.get("check") or {}).get("status") == "confirmed"] if person else []
+            lines = [i for part in LEDGER for i in person.get(part, []) if quote in i["text"] and (i.get("check") or {}).get("status") == "confirmed"] if person else []
             if not lines:
                 problems.append(f"{where}: no checked line about {ev['person']} says \"{quote}\"")
                 return None

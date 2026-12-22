@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261225a"
+ASSET_V = "20261225b"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -596,6 +596,8 @@ def portrait_of(pid):
     return _PORTRAITS.get(pid)
 
 _PEOPLE_TAGS = None
+# Line references: b2 is the third line of The bad. The rule for bad or faults is docs/evidence-standard.md, section 14.
+LINE_PART = {"g": "good", "b": "bad", "f": "faults", "d": "disputed"}
 def people_tags():
     """data/people-tags.json, checked: every tag on a person must point to a real line on their page or a listed source."""
     global _PEOPLE_TAGS
@@ -614,7 +616,7 @@ def people_tags():
                     if r.startswith("src:"):
                         ok = r[4:] in _PEOPLE_TAGS["sources"]
                     else:
-                        lst = leaders[pid].get({"g": "good", "b": "bad", "d": "disputed"}.get(r[:1], ""), [])
+                        lst = leaders[pid].get(LINE_PART.get(r[:1], ""), [])
                         ok = r[1:].isdigit() and int(r[1:]) < len(lst)
                     if not ok:
                         bad.append(f"{pid}/{tag}/{r}")
@@ -634,7 +636,7 @@ def leader_tags(l):
         if r.startswith("src:"):
             s = T["sources"][r[4:]]
             return f"Source: {s['title']} ({s['publisher']})"
-        it = l[{"g": "good", "b": "bad", "d": "disputed"}[r[0]]][int(r[1:])]
+        it = l[LINE_PART[r[0]]][int(r[1:])]
         return "From this page: " + it["text"]
     chips = []
     for tid in order:
@@ -645,7 +647,7 @@ def leader_tags(l):
     return "<div class='leader-tags'><span class='small'>Filed under</span>" + "".join(chips) + "</div>"
 
 def leader_body(l, by_id, prev=None, nxt=None):
-    """people/<id>.html for a president or political figure: the good, the bad and what is disputed, each line cited."""
+    """people/<id>.html for a president or political figure: the good, the bad, criticism and faults, and what is disputed, each line cited."""
     num = {s["id"]: i + 1 for i, s in enumerate(l.get("sources", []))}
     def cite(ids):
         return "".join(f"<sup><a href='#src-{num[i]}' aria-label='Source {num[i]}'>[{num[i]}]</a></sup>" for i in ids if i in num)
@@ -671,7 +673,7 @@ def leader_body(l, by_id, prev=None, nxt=None):
         eyebrow = "Spoke up for rights" if l.get("spoke_up") else KIND_LABEL.get(l.get("kind"), ("Political figure", ""))[0]
         meta = [l.get("office", ""), l.get("country", "") if l.get("kind") == "world" else "", l.get("life", "")]
     st = "Published" if l.get("status") == "published" else "Under review"
-    g, b, d = l.get("good", []), l.get("bad", []), l.get("disputed", [])
+    g, b, f, d = l.get("good", []), l.get("bad", []), l.get("faults", []), l.get("disputed", [])
     pm = portrait_of(l["id"])
     fig = ""
     if pm:
@@ -685,14 +687,16 @@ def leader_body(l, by_id, prev=None, nxt=None):
     out = [f"<nav class='hist-crumbs' aria-label='Breadcrumb'><a href='{home}'>{home_name}</a><span aria-hidden='true'>›</span><a href='{home}#{anchor}'>{group_name}</a><span aria-hidden='true'>›</span><span aria-current='page'>{e_(l['name'])}</span></nav>",
            f"<section class='hist-hero leader-hero{' has-portrait' if pm else ''}'>{fig}<span class='eyebrow'>{e_(eyebrow)}</span><h1>{e_(l['name'])}</h1>"
            f"<p class='leader-meta'>{' · '.join(e_(m) for m in meta if m)}</p><p class='hist-summary'>{e_(l.get('summary', ''))}</p>"
-           f"<div class='hist-bar'><dl class='hist-stats'><div><dt>good</dt><dd>{len(g)}</dd></div><div><dt>bad</dt><dd>{len(b)}</dd></div><div><dt>disputed</dt><dd>{len(d)}</dd></div></dl>"
+           f"<div class='hist-bar'><dl class='hist-stats'><div><dt>good</dt><dd>{len(g)}</dd></div><div><dt>bad</dt><dd>{len(b)}</dd></div>{f'<div><dt>criticism and faults</dt><dd>{len(f)}</dd></div>' if f else ''}<div><dt>disputed</dt><dd>{len(d)}</dd></div></dl>"
            f"<span class='chip {'published' if st == 'Published' else 'review'}'>{st}</span></div>{leader_tags(l)}</section>",
-           "<p class='leader-method muted'>Good and bad sort documented actions by their effect on people's lives and rights, under our <a href='../methodology.html'>evidence standard</a>. They are not a party verdict, and a long list on either side does not make someone a hero or a villain. Every line cites its source; lines linked to the map open the full record.</p>",
+           "<p class='leader-method muted'>Good and bad sort documented actions by their effect on people's lives and rights, under our <a href='../methodology.html'>evidence standard</a>. <a href='../methodology.html#bad-or-faults'>The bad</a> is kept for serious harm or abuse of power, and everything milder goes under Criticism and faults, by one rule for everyone. They are not a party verdict, and a long list on either side does not make someone a hero or a villain. Every line cites its source; lines linked to the map open the full record.</p>",
            *([f"<section class='leader-quotes' aria-labelledby='h-words'><h2 id='h-words'>In their own words</h2>" + "".join(f"<figure class='leader-quote'><blockquote><p>{e_(q['text'])}</p></blockquote><figcaption>{e_(q.get('occasion', ''))}, {e_(fmt_date(q.get('date', '')))}{cite(q.get('sources', []))}</figcaption></figure>" for q in l.get('quotes', [])) + "</section>"] if l.get("quotes") else []),
            "<div class='ledger'>",
            f"<section class='ledger-col ledger-good' id='good' aria-labelledby='h-good'><h2 id='h-good'>The good</h2>{ledger(g, 'Nothing recorded yet.', 'g')}</section>",
            f"<section class='ledger-col ledger-bad' id='bad' aria-labelledby='h-bad'><h2 id='h-bad'>The bad</h2>{ledger(b, 'No serious harm found in our sources so far.', 'b')}</section>",
            "</div>"]
+    if f:
+        out.append(f"<section class='ledger-col ledger-faults' id='faults' aria-labelledby='h-faults'><h2 id='h-faults'>Criticism and faults</h2><p class='muted'>Milder than serious harm or abuse of power: personal failings, policies that went badly, charges that did not end in a finding, and what critics objected to.</p>{ledger(f, '', 'f')}</section>")
     if d:
         out.append(f"<section class='hist-section' id='disputed'><div class='hist-section-head'><h2>Disputed or unresolved</h2><p class='muted'>Where the record is contested.</p></div>{ledger(d, '', 'd')}</section>")
     if pres:
