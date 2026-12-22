@@ -11,7 +11,8 @@
     dismissed: ['Paid, then case dropped', 'part'], moved: ['Moved to another post', 'part'],
     acquitted: ['Acquitted', 'open'], none: ['Never charged', 'free'], promoted: ['Promoted', 'free'], 'no-verdict': ['No verdict', 'open'],
     dropped: ['Charges dismissed', 'open'], overturned: ['Verdict overturned', 'open'], honored: ['Later honored', 'free'],
-    pardoned: ['Pardoned', 'free'], immunity: ['Given immunity', 'free'], refused: ['Refused to pay', 'free']
+    pardoned: ['Pardoned', 'free'], immunity: ['Given immunity', 'free'], refused: ['Refused to pay', 'free'],
+    sanctioned: ['Under sanctions', 'part'], wanted: ['Arrest warrant issued', 'open'], ordered: ['Ordered to pay', 'held'], compensated: ['Were paid instead', 'free'], released: ['Held, then released', 'free'], uncharged: ['No charges yet', 'free']
   };
   function html(e, cited, esc) {
     var a = e.accountability; if (!a) return { story: '', said: '', end: '' };
