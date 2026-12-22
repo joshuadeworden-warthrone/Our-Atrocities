@@ -10298,18 +10298,18 @@
      "points": [
       {
        "id": "opium",
-       "name": "East India Company",
+       "name": "British opium traders",
        "kind": "corporation",
        "when": "1839",
-       "says": "It and other merchants smuggled opium into China to pay for Chinese goods. The seizure of opium sparked a war.",
+       "says": "British traders smuggled opium into southern China. After Chinese authorities seized it in 1839, war followed, and the peace treaty made China pay 6 million dollars for the opium.",
        "evidence": [
         {
          "record": "opium-wars",
-         "quote": "the East India Company and other merchants smuggled Indian opium into China"
+         "quote": "British traders had found a large market in southern China for smuggled opium"
         },
         {
          "record": "opium-wars",
-         "quote": "hand over opium for destruction, which sparked war"
+         "quote": "including 6 million for the opium surrendered in 1839"
         }
        ],
        "open": "opium-wars"
@@ -10319,15 +10319,15 @@
        "name": "King Leopold’s Congo",
        "kind": "government",
        "when": "1890s",
-       "says": "The state and private companies forced villages to collect rubber, with killings and hostage-taking.",
+       "says": "King Leopold’s state and concession companies forced Congolese to collect wild rubber for their profit, taking families hostage when quotas were missed.",
        "evidence": [
         {
          "record": "congo-free-state",
-         "quote": "To profit from the rubber boom of the 1890s"
+         "quote": "forced Africans to extract rubber from wild vines for the profit of the state or the concessionaires"
         },
         {
          "record": "congo-free-state",
-         "quote": "enforced the quotas with hostage-taking"
+         "quote": "Families were taken hostage when men did not meet their rubber quotas"
         }
        ],
        "open": "congo-free-state"
