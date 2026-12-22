@@ -14,7 +14,7 @@
   var SIDES = { finding: 'Official finding', ruling: 'Court ruling', denial: 'Denial', response: 'Their answer' };
   var LEADS = ['jeffrey-epstein', 'americas-wars', 'follow-the-money'];
   var gallery = $('tw-gallery'), view = $('tw-view'), stage = $('tw-stage'), panel = $('tw-panel'), archive = $('web-archive');
-  var data, webs = {}, web = null, order = [], picked = null, trace = null, layer = null, off = {}, found = false, places = {}, lines = [], size = [0, 0];
+  var data, webs = {}, web = null, side = null, order = [], picked = null, trace = null, layer = null, off = {}, found = false, places = {}, lines = [], size = [0, 0];
 
   /* ---------- one shape for topic webs and for the chain of wars ---------- */
   function prepare(raw) {
@@ -29,6 +29,7 @@
     webs[c.id] = c;
     raw.changes.forEach(function (x) { webs[x.web].points[x.point].changed = x; });
     OAWebMore.start({ esc: esc, data: raw, webs: webs, radial: radial, winding: winding, bow: bow, girth: girth, glyph: glyph, evidence: evidence, documents: documents, proof: PROOF });
+    OAWebTrail.start({ esc: esc, glyph: glyph, evidence: evidence, proofLine: proofLine });
     var all = OAWebMore.index(); all.points = {}; all.strands.forEach(function (s) { s.points.forEach(function (p) { p.strand = s; all.points[p.id] = p; }); }); webs[all.id] = all;
   }
   function day(d) { var m = 'January February March April May June July August September October November December'.split(' ')[+d.slice(5, 7) - 1]; return m + (d.length > 7 ? ' ' + +d.slice(8) + ',' : '') + ' ' + d.slice(0, 4); }
@@ -109,7 +110,7 @@
   }
   function girth(p) { return p.usd ? 2 + 2.1 * Math.log(Math.max(1, p.usd)) / Math.LN10 : 0; } // usd is in millions; each tenfold rise adds the same width
   function lay() {
-    if (!web) return;
+    if (!web || !stage.clientWidth) return; // hidden behind a money trail or the ledger
     var svg = $('tw-svg'), list = $('tw-points'); svg.textContent = ''; lines = [];
     list.querySelectorAll('.tw-knot').forEach(function (k) { k.remove(); });
     if (narrow.matches) { list.querySelectorAll('.tw-point,.tw-strand>h3').forEach(function (b) { b.style.left = b.style.top = ''; }); stage.style.minHeight = ''; until(); return; }
@@ -157,7 +158,7 @@
     $('tw-hub').innerHTML = web.chain ? '' : '<b>' + esc(web.title) + '</b><span>' + esc(web.when) + '</span>'; $('tw-hub').hidden = !!web.chain;
     $('tw-points').innerHTML = web.strands.map(function (s) {
       return '<section class="tw-strand"><h3>' + esc(s.name) + '</h3>' + s.points.map(function (p) {
-        return '<button type="button" class="tw-point' + (p.hinge ? ' is-hinge' : '') + '" data-point="' + esc(p.id) + '" style="--k:' + (p.hinge ? '#a8b0bd' : p.war || web.index ? GOLD : COLOURS[p.kind]) + '" aria-pressed="false">' + medal(p) + (p.other ? '<i class="tw-side" title="Has another side"></i>' : '') + '<span class="tw-label"><b>' + esc(p.name) + '</b>' + (p.when ? '<small>' + esc(p.when) + '</small>' : '') + (fresh(p) ? '<small class="tw-new">New</small>' : '') + (p.hidden ? '<small class="tw-secret">Secret until ' + p.hidden.to + '</small>' : '') + (p.amount ? '<strong class="tw-sum">' + esc(p.amount) + '</strong>' : '') + (p.says ? '<em>' + esc(p.says) + '</em>' : '') + '</span></button>';
+        return '<button type="button" class="tw-point' + (p.hinge ? ' is-hinge' : '') + (p.gap ? ' is-unknown' : '') + '" data-point="' + esc(p.id) + '" style="--k:' + (p.hinge ? '#a8b0bd' : p.war || web.index ? GOLD : COLOURS[p.kind]) + '" aria-pressed="false">' + medal(p) + (p.other ? '<i class="tw-side" title="Has another side"></i>' : '') + '<span class="tw-label"><b>' + esc(p.name) + '</b>' + (p.when ? '<small>' + esc(p.when) + '</small>' : '') + (p.gap ? '<small class="tw-gap">' + esc(p.gap) + '</small>' : '') + (fresh(p) ? '<small class="tw-new">New</small>' : '') + (p.hidden ? '<small class="tw-secret">Secret until ' + p.hidden.to + '</small>' : '') + (p.amount ? '<strong class="tw-sum">' + esc(p.amount) + '</strong>' : '') + (p.says ? '<em>' + esc(p.says) + '</em>' : '') + '</span></button>';
       }).join('') + '</section>';
     }).join('');
     setTime(); stage.classList.remove('is-in'); lay(); void stage.offsetWidth; stage.classList.add('is-in');
@@ -222,7 +223,7 @@
   }
   function steps() {
     var i = picked && picked.point ? order.indexOf(picked.point) : -1;
-    return '<button type="button" class="btn" data-step="-1"' + (i < 1 ? ' disabled' : '') + '>Back</button><span>' + (i < 0 ? order.length + ' points' : (i + 1) + ' of ' + order.length) + '</span><button type="button" class="btn primary" data-step="1"' + (i === order.length - 1 ? ' disabled' : '') + '>' + (i < 0 ? 'Walk through it' : 'Next') + '</button>';
+    return '<button type="button" class="btn" data-step="-1"' + (i < 1 ? ' disabled' : '') + '>Back</button><span>' + (i < 0 ? order.length + ' points' : (i + 1) + ' of ' + order.length) + '</span>' + (web.ledger && i === order.length - 1 ? '<a class="btn primary" href="#web=' + web.id + '&amp;ledger=1">Who paid?</a>' : '<button type="button" class="btn primary" data-step="1"' + (i === order.length - 1 ? ' disabled' : '') + '>' + (i < 0 ? 'Walk through it' : 'Next') + '</button>');
   }
   function suggest(name) { // opens a form on GitHub; nothing is published until a person checks it
     return '<p class="tw-suggest"><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-link.yml&web=' + encodeURIComponent(web.title) + (name ? '&from=' + encodeURIComponent(name) : '') + '" target="_blank" rel="noopener">Suggest a link we missed</a> It needs a source, and a person checks it first.</p>';
@@ -260,6 +261,10 @@
     [trace.route.start].concat(trace.route.steps.map(function (s) { return s.node; })).forEach(function (k) { (OAConnect.node(k).refs || []).forEach(function (r) { if (r.indexOf(web.id + '/') === 0) on[r.slice(web.id.length + 1)] = 1; }); });
     return on;
   }
+  function doors() { // the way to the money trails and to both sides of the ledger
+    if (!web.ledger) return '';
+    return '<div class="tw-doors">' + (web.flows.length ? '<a href="#web=' + web.id + '&amp;trail=' + web.flows[0].id + '"><b>Trace a dollar</b><span>Press play and watch the money move.</span></a>' : '') + '<a href="#web=' + web.id + '&amp;ledger=1"><b>Who benefited, who paid</b><span>The gains on one side, the cost on the other.</span></a></div>';
+  }
   function renderPanel() {
     var h, body = $('tw-body');
     if (trace) h = traceHtml();
@@ -269,17 +274,17 @@
       h = '<p class="tw-kind">Thread</p><h2>' + esc(a.name) + ' <span>to</span> ' + esc(b.name) + '</h2><p class="tw-says">' + esc(t.says) + '</p>' + (t.proof ? proofLine(t.proof) : '') + (t.pair ? '<div class="tw-go"><a class="btn primary" href="#compare=' + t.a + ',' + t.b + '">Compare these two webs</a></div>' : '') + evidence(t.ev) + '<div class="tw-go">' + [a, b].map(function (p) { return '<button type="button" class="web-linkbtn" data-point="' + esc(p.id) + '">' + esc(p.name) + '</button>'; }).join('') + '</div>';
     } else if (picked) {
       var p = web.points[picked.point], other = p.web && webs[p.web];
-      h = '<p class="tw-kind">' + (web.index ? 'Web' : web.chain ? (p.hinge ? 'Turning point' : 'War') : esc(p.strand.name) + ' · ' + KINDS[p.kind]) + '</p>' + (p.face ? '<img class="tw-face" src="' + esc(p.face) + '" alt="Portrait of ' + esc(p.name) + '">' : '') + '<h2>' + esc(p.name) + '</h2>' + (p.when ? '<p class="tw-when">' + esc(p.when) + '</p>' : '') + (p.amount ? '<p class="tw-amount">' + esc(p.amount) + '</p>' : '') +
-        '<p class="tw-says">' + esc(p.says || (other ? other.short : '')) + '</p>' + (p.proof ? proofLine(p.proof) : '') + (p.changed ? '<div class="tw-changed"><b>What changed, ' + day(p.changed.date) + '</b><p>' + esc(p.changed.says) + '</p></div>' : '') + '<div class="tw-go">' + (other ? '<button type="button" class="btn primary" data-web="' + esc(other.id) + '">Open the web: ' + esc(other.title) + '</button>' : '') + (p.open ? '<a class="btn" href="events/' + esc(p.open) + '.html?view=text">Read the record</a>' : '') + (p.person ? '<a class="btn" href="people/' + esc(p.person) + '.html">Read about them</a>' : '') + (web.chain || web.index ? '' : '<button type="button" class="btn" data-connect>How is this connected to…</button>') + '</div>' +
-        (p.doc ? figure(p) : '') + (p.ev.length ? '<h3>The evidence</h3>' + evidence(p.ev) : '') + otherSide(p) + secret(p) + threads(p.id) + (p.doc ? '' : figure(p)) + (p.credit ? '<p class="tw-credit">Portrait: ' + esc(p.credit) + '</p>' : '') + suggest(p.name);
+      h = '<p class="tw-kind">' + (web.index ? 'Web' : web.chain ? (p.hinge ? 'Turning point' : 'War') : esc(p.strand.name) + ' · ' + (p.gap ? esc(p.gap) : KINDS[p.kind])) + '</p>' + (p.face ? '<img class="tw-face" src="' + esc(p.face) + '" alt="Portrait of ' + esc(p.name) + '">' : '') + '<h2>' + esc(p.name) + '</h2>' + (p.when ? '<p class="tw-when">' + esc(p.when) + '</p>' : '') + (p.amount ? '<p class="tw-amount">' + esc(p.amount) + '</p>' : '') +
+        '<p class="tw-says">' + esc(p.says || (other ? other.short : '')) + '</p>' + (p.proof ? proofLine(p.proof) : '') + (p.changed ? '<div class="tw-changed"><b>What changed, ' + day(p.changed.date) + '</b><p>' + esc(p.changed.says) + '</p></div>' : '') + (p.recheck ? '<div class="tw-changed"><b>Date to watch: ' + day(p.recheck.date) + '</b><p>' + esc(p.recheck.why) + '</p></div>' : '') + '<div class="tw-go">' + (other ? '<button type="button" class="btn primary" data-web="' + esc(other.id) + '">Open the web: ' + esc(other.title) + '</button>' : '') + (p.open ? '<a class="btn" href="events/' + esc(p.open) + '.html?view=text">Read the record</a>' : '') + (p.person ? '<a class="btn" href="people/' + esc(p.person) + '.html">Read about them</a>' : '') + (web.chain || web.index ? '' : '<button type="button" class="btn" data-connect>How is this connected to…</button>') + '</div>' +
+        (p.doc ? figure(p) : '') + (p.ev.length ? '<h3>' + (p.gap ? 'How we know it is missing' : 'The evidence') + '</h3>' + evidence(p.ev) : '') + otherSide(p) + secret(p) + threads(p.id) + (p.doc ? '' : figure(p)) + (p.credit ? '<p class="tw-credit">Portrait: ' + esc(p.credit) + '</p>' : '') + suggest(p.name);
     } else {
       var near = {}; order.forEach(function (id) { var w = web.points[id].web; if (w && !web.chain && !web.index) near[w] = 1; });
       h = '<p class="tw-kind">' + esc(web.when) + '</p><h2>' + esc(web.question) + '</h2><p class="tw-says">' + esc(web.short) + '</p>' +
-        (web.record ? '<div class="tw-go"><a class="btn" href="events/' + esc(web.record) + '.html?view=text">Read the full record</a></div>' : '') +
+        (web.record ? '<div class="tw-go"><a class="btn" href="events/' + esc(web.record) + '.html?view=text">Read the full record</a></div>' : '') + doors() +
         (web.chain || web.index ? '<h3>Threads</h3><ul class="tw-ties">' + web.ties.map(function (t, i) { return '<li><button type="button" data-tie="' + i + '"><b>' + esc(web.points[t.a].name) + ' to ' + esc(web.points[t.b].name) + '</b><span>' + esc(t.says) + '</span></button></li>'; }).join('') + '</ul>' : '') +
         (Object.keys(near).length ? '<h3>This web leads to</h3><div class="tw-go">' + Object.keys(near).map(function (id) { return '<button type="button" class="web-linkbtn" data-web="' + id + '">' + esc(webs[id].title) + '</button>'; }).join('') + '</div>' : '') +
         (web.left_out ? '<h3>What is left out</h3><p>' + esc(web.left_out) + '</p>' : '') +
-        '<p class="tw-credit">' + (web.chain ? 'The faint line only shows time order. A war with no bright thread has no documented link here yet.' : 'The faint rings are decoration. Bright threads say only what their quoted evidence says.') + (web.index ? '' : ' A solid line is an official record, a dashed line was reported, and a dotted line is an accusation.') + (order.some(function (id) { return web.points[id].usd; }) ? ' A thicker thread means more money. Amounts are in dollars of their own time.' : '') + ' A connection is not proof of guilt or conspiracy.</p>' + suggest('');
+        '<p class="tw-credit">' + (web.chain ? 'The faint line only shows time order. A war with no bright thread has no documented link here yet.' : 'The faint rings are decoration. Bright threads say only what their quoted evidence says.') + (web.index ? '' : ' A solid line is an official record, a dashed line was reported, and a dotted line is an accusation.') + (order.some(function (id) { return web.points[id].usd; }) ? ' A thicker thread means more money. Amounts are in the money of their own time and place.' : '') + ' A connection is not proof of guilt or conspiracy.</p>' + suggest('');
     }
     body.innerHTML = h; $('tw-steps').innerHTML = steps(); panel.scrollTop = 0; body.scrollTop = 0; panel.classList.toggle('is-open', !!(picked || trace || layer));
     $('tw-close').hidden = !(picked || trace || layer); $('tw-steps').hidden = !!(trace || layer); $('tw-sources').setAttribute('aria-pressed', String(!!layer));
@@ -327,7 +332,7 @@
       s = w.ties.map(function (t, i) { return '<path d="' + bow(plan.points[t.a], plan.points[t.b], i % 2 ? .22 : -.22).d + '" stroke="#e3b873"/>'; }).join('') + w.strands[0].points.map(function (p) { var q = plan.points[p.id]; return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (p.hinge ? 3 : 5) + '" fill="' + (p.hinge ? '#a8b0bd' : '#f0dcb0') + '"/>'; }).join('');
     } else {
       plan = radial(w, W, H, function () { return [18, 14]; });
-      w.strands.forEach(function (st, i) { var k = plan.spokes[i]; s += '<path d="M160 95L' + k.x.toFixed(1) + ' ' + k.y.toFixed(1) + '" stroke="' + GOLD + '"/>' + st.points.map(function (p) { var q = plan.points[p.id].slice(); q[1] -= 20; return '<path d="' + bow([k.x, k.y], q, .1).d + '" stroke="' + COLOURS[p.kind] + '"/><circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="4.2" fill="' + COLOURS[p.kind] + '"/>'; }).join(''); });
+      w.strands.forEach(function (st, i) { var k = plan.spokes[i]; s += '<path d="M160 95L' + k.x.toFixed(1) + ' ' + k.y.toFixed(1) + '" stroke="' + GOLD + '"/>' + st.points.map(function (p) { var q = plan.points[p.id].slice(); q[1] -= 20; return '<path d="' + bow([k.x, k.y], q, .1).d + '" stroke="' + COLOURS[p.kind] + '"/><circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="4.2" ' + (p.gap ? 'stroke-dasharray="2 1.5" stroke' : 'fill') + '="' + COLOURS[p.kind] + '"/>'; }).join(''); });
       s += '<circle cx="160" cy="95" r="9" fill="#f0dcb0"/>';
     }
     return '<svg viewBox="0 0 320 190" fill="none" aria-hidden="true">' + s + '</svg>';
@@ -339,12 +344,12 @@
   function drawGallery() {
     var inChain = {}; webs['americas-wars'].strands[0].points.forEach(function (p) { if (p.web) inChain[p.web] = 1; });
     var wars = data.webs.filter(function (w) { return inChain[w.id]; }), pickOf = function (ids) { return ids.map(function (id) { return card(webs[id], ''); }).join(''); };
-    gallery.innerHTML = '<div class="tw-lead">' + LEADS.map(function (id) { return card(webs[id], 'is-lead'); }).join('') + '</div><div class="tw-ways"><a href="#web=all-webs"><b>How the webs link</b><span>All ' + data.webs.length + ' webs on one map, with ' + data.pairs.length + ' documented links between them.</span></a><a href="#compare=cia-coups,follow-the-money"><b>Compare two webs</b><span>Put any two side by side and see what they share.</span></a></div>' +
-      '<h2>What changed lately</h2><p class="tw-sub">New rulings, laws and releases, newest first.</p><ul class="tw-news">' + data.changes.slice(0, 6).map(function (c) { return '<li><a href="#web=' + c.web + '&point=' + encodeURIComponent(c.point) + '"><time datetime="' + c.date + '">' + day(c.date) + '</time><b>' + esc(webs[c.web].points[c.point].name) + '</b><span>' + esc(c.says) + '</span><small>' + esc(webs[c.web].title) + '</small></a></li>'; }).join('') + '</ul><h2>Money and power</h2><p class="tw-sub">Who owns the news, who corners the market, and who was removed in secret.</p><div class="tw-cards is-three">' + pickOf(['who-owns-the-media', 'monopolies', 'cia-coups']) + '</div><h2>Freedom and rights</h2><p class="tw-sub">The long fight over freedom at home.</p><div class="tw-cards is-two">' + pickOf(['slavery-to-jim-crow', 'civil-rights-movement']) + '</div><h2>The major wars</h2><p class="tw-sub">Why each one began, who was involved, what was done and what followed.</p><div class="tw-cards">' + wars.map(function (w) { return card(w, ''); }).join('') + '</div>';
+    gallery.innerHTML = '<div class="tw-lead">' + LEADS.map(function (id) { return card(webs[id], 'is-lead'); }).join('') + '</div><div class="tw-ways"><a href="#web=all-webs"><b>How the webs link</b><span>All ' + data.webs.length + ' webs on one map, with ' + data.pairs.length + ' documented links between them.</span></a><a href="#compare=cia-coups,follow-the-money"><b>Compare two webs</b><span>Put any two side by side and see what they share.</span></a><a href="#web=follow-the-money&trail=opioids"><b>Trace a dollar</b><span>Press play and watch money move from the one who pays to the result.</span></a><a href="#web=iraq-war&ledger=1"><b>Who benefited, who paid</b><span>Every web ends with the gains on one side and the human cost on the other.</span></a></div>' +
+      '<h2>What changed lately</h2><p class="tw-sub">New rulings, laws and releases, newest first.</p><ul class="tw-news">' + data.changes.slice(0, 6).map(function (c) { return '<li><a href="#web=' + c.web + '&point=' + encodeURIComponent(c.point) + '"><time datetime="' + c.date + '">' + day(c.date) + '</time><b>' + esc(webs[c.web].points[c.point].name) + '</b><span>' + esc(c.says) + '</span><small>' + esc(webs[c.web].title) + '</small></a></li>'; }).join('') + '</ul><h2>Money and power</h2><p class="tw-sub">Where money hides, who changed sides, who owns the news and who was removed in secret.</p><div class="tw-cards is-five">' + pickOf(['europe-money', 'revolving-door', 'who-owns-the-media', 'monopolies', 'cia-coups']) + '</div><h2>Freedom and rights</h2><p class="tw-sub">The long fight over freedom at home.</p><div class="tw-cards is-two">' + pickOf(['slavery-to-jim-crow', 'civil-rights-movement']) + '</div><h2>The major wars</h2><p class="tw-sub">Why each one began, who was involved, what was done and what followed.</p><div class="tw-cards">' + wars.map(function (w) { return card(w, ''); }).join('') + '</div>';
   }
 
   /* ---------- state in the address ---------- */
-  function hash() { return '#web=' + web.id + (trace ? '&from=' + encodeURIComponent(trace.from.ref) + (trace.to ? '&to=' + encodeURIComponent(trace.to.ref) : '') : layer ? '&source=' + (layer.doc === undefined ? 'all' : documents()[layer.doc].key) : picked ? picked.point ? '&point=' + encodeURIComponent(picked.point) : '&thread=' + picked.tie : ''); }
+  function hash() { return '#web=' + web.id + (side ? side : trace ? '&from=' + encodeURIComponent(trace.from.ref) + (trace.to ? '&to=' + encodeURIComponent(trace.to.ref) : '') : layer ? '&source=' + (layer.doc === undefined ? 'all' : documents()[layer.doc].key) : picked ? picked.point ? '&point=' + encodeURIComponent(picked.point) : '&thread=' + picked.tie : ''); }
   function save(push) { history[push ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + hash()); }
   function pick(sel, push) { picked = sel; trace = layer = null; if (sel && (sel.point ? [sel.point] : [web.ties[sel.tie].a, web.ties[sel.tie].b]).some(function (id) { return off[web.points[id].proof]; })) { off = {}; $('tw-proofs').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', 'true'); }); until(); } if (sel && +year.value < +year.max) { var ids = sel.point ? [sel.point] : [web.ties[sel.tie].a, web.ties[sel.tie].b]; if (ids.some(function (id) { return yearOf(id) > +year.value; })) { stop(); year.value = year.max; until(); } } light(sel); renderPanel(); save(push); }
   function jump(e) { if (web && e.web === web.id) { pick({ point: e.point }); if (narrow.matches) return; panel.focus({ preventScroll: true }); } else location.hash = '#web=' + e.web + '&point=' + encodeURIComponent(e.point); }
@@ -353,12 +358,16 @@
     var q = new URLSearchParams(location.hash.slice(1)), next = webs[q.get('web')] || null, had = web;
     var point = next && next.points[q.get('point')] ? { point: q.get('point') } : null, tie = q.get('thread');
     picked = point || (next && tie !== null && next.ties[+tie] ? { tie: +tie } : null); web = next; trace = layer = null;
-    var two = q.get('compare'); if (two) { web = null; stop(); }
+    var two = q.get('compare'); if (two) { web = null; stop(); } if (!web) { side = null; OAWebTrail.close(); }
     gallery.hidden = !!(web || two); view.hidden = !web; archive.hidden = !!(web || two); $('tw-hero').hidden = !!(web || two); $('tw-compare').hidden = !two;
     document.title = (web ? web.title + ' | ' : '') + 'Historical Web | Our Atrocities';
     if (two) { two = two.split(','); OAWebMore.compare(two[0], two[1]); window.scrollTo(0, 0); return; }
     if (!web) { if (had) window.scrollTo(0, 0); return; }
     $('tw-title').textContent = web.title;
+    side = !web.ledger ? null : q.get('ledger') ? '&ledger=1' : q.get('trail') && web.flows.length ? '&trail=' + (web.flows.filter(function (f) { return f.id === q.get('trail'); })[0] || web.flows[0]).id : null;
+    view.classList.toggle('has-page', !!side); $('tw-tabs').hidden = !web.ledger;
+    if (web.ledger) $('tw-tabs').innerHTML = [['', 'The web', !side]].concat(web.flows.length ? [['&trail=' + web.flows[0].id, 'Trace a dollar', /trail/.test(side)]] : [], [['&ledger=1', 'Who benefited, who paid', side === '&ledger=1']]).map(function (t) { return '<a href="#web=' + web.id + esc(t[0]) + '"' + (t[2] ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('');
+    OAWebTrail.close(); if (side) { stop(); if (side === '&ledger=1') OAWebTrail.ledger(web); else OAWebTrail.trail(web, side.slice(7)); }
     if (web !== had) { off = {}; found = false; $('tw-by').value = 'happened'; stage.classList.remove('is-found'); $('tw-sources').hidden = !!(web.chain || web.index); $('tw-list').hidden = !!web.index; $('tw-compare-go').hidden = !!web.chain; $('tw-compare-go').href = '#compare=' + (web.index ? 'cia-coups,follow-the-money' : web.id + ',' + OAWebMore.best(web.id)); $('tw-share').open = false; drawWeb(); window.scrollTo(0, 0); }
     if (q.get('from') && find(q.get('from'))) { light(null); connect(q.get('from'), q.get('to'), true); return; }
     if (q.get('source') && !web.chain && !web.index) { var n = documents().map(function (d) { return d.key; }).indexOf(q.get('source')); showLayer(n < 0 ? {} : { doc: n }, true); return; }
@@ -381,7 +390,7 @@
   stage.addEventListener('pointerover', function (e) { var b = e.target.closest('[data-point],[data-tie]'); if (b && e.pointerType === 'mouse') light(b.dataset.tie !== undefined ? { tie: +b.dataset.tie } : { point: b.dataset.point }); });
   stage.addEventListener('pointerout', function (e) { if (e.pointerType === 'mouse') light(picked); });
   $('tw-close').addEventListener('click', function () { var id = picked && picked.point; pick(null); var b = id && stage.querySelector('[data-point="' + id + '"]'); if (b) b.focus({ preventScroll: true }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && web && !$('tw-zoom').open && !$('tw-share').open && (picked || trace || layer)) $('tw-close').click(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && web && !side && !$('tw-zoom').open && !$('tw-share').open && (picked || trace || layer)) $('tw-close').click(); });
   $('tw-copy').addEventListener('click', function () {
     var b = this, done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy link'; }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { done('Copied'); }, function () { done('Copy failed'); }); else done('Copy from the address bar');

@@ -6,7 +6,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var SHORE = 'https://joshuadeworden-warthrone.github.io/Our-Atrocities/';
 
-  var ICONS = { 'follow-the-money': 'corporation', monopolies: 'corporation', 'who-owns-the-media': 'organization', 'jeffrey-epstein': 'investigation', 'cia-coups': 'government', 'slavery-to-jim-crow': 'law', 'civil-rights-movement': 'movement' };
+  var ICONS = { 'follow-the-money': 'corporation', monopolies: 'corporation', 'who-owns-the-media': 'organization', 'jeffrey-epstein': 'investigation', 'cia-coups': 'government', 'slavery-to-jim-crow': 'law', 'civil-rights-movement': 'movement', 'europe-money': 'corporation', 'revolving-door': 'person' };
 
   /* ---------- the index: every web as a point ---------- */
   function group(w, war) { return !war ? (/slavery|rights/.test(w.id) ? 'Freedom and rights' : 'Money and power') : war < 1900 ? 'Early wars' : war < 1954 ? 'World wars and Korea' : 'Vietnam to Iraq'; }
