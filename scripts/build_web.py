@@ -27,7 +27,7 @@ DATA = ROOT / "data"
 # Different spellings of one government. Different states (German Empire, Nazi Germany) stay apart.
 PARTY_ALIASES = {"Great Britain": "United Kingdom", "Islamic State (ISIS)": "Islamic State", "Empire of Japan": "Japan", "Government of Eritrea": "Eritrea", "People's Republic of China": "China"}
 PARTY_NAMES = {"United Kingdom": "United Kingdom and Great Britain"}
-NOT_WARS = {"jeffrey-epstein", "follow-the-money", "civil-rights-movement", "cia-coups", "slavery-to-jim-crow"}  # topic webs that are not a step in the chain of wars
+NOT_WARS = {"jeffrey-epstein", "follow-the-money", "civil-rights-movement", "cia-coups", "slavery-to-jim-crow", "who-owns-the-media", "monopolies"}  # topic webs that are not a step in the chain of wars
 SKIP_PARTIES = {"No state party", "Disputed", "Various"}
 NOT_GOVERNMENTS = {
     "Hamas", "Hezbollah", "Taliban", "Islamic State", "al-Qaeda", "National Liberation Front", "FMLN", "Biafra",
@@ -237,22 +237,36 @@ def build(check_only=False):
 
 
 def record_passages(ev):
-    """Every citable passage of a record as (text, source ids)."""
+    """Every citable passage of a record as (text, source ids, date or None)."""
     sections = ev["sections"]
     for text in [sections.get(k) or "" for k in ("what_happened", "who_was_affected", "what_the_records_show")] + [c["text"] for c in ev.get("context", [])]:
         for s in sentences(text):
-            yield s, re.findall(r"\[(s\d+)\]", s)
+            yield s, re.findall(r"\[(s\d+)\]", s), None
     for claim in ev.get("claims", []):
         if claim.get("label") in ("established", "well-documented"):
             for s in sentences(claim["evidence"]):
-                yield s, re.findall(r"\[(s\d+)\]", s)
+                yield s, re.findall(r"\[(s\d+)\]", s), None
     for row in ev.get("timeline", []):
-        yield row["event"], [row["source_id"]]
+        yield row["event"], [row["source_id"]], row["date"]
     for row in ev.get("declassified", []):
-        yield row["what"], [row["source_id"]]
+        yield row["what"], [row["source_id"]], row["date"]
     for row in sections.get("what_those_responsible_said") or []:
         if row.get("quote") and row.get("source_id"):
-            yield f"{row['speaker']}: \"{row['quote']}\"", [row["source_id"]]
+            yield f"{row['speaker']}: \"{row['quote']}\"", [row["source_id"]], row.get("date")
+
+
+ALLEGED = re.compile(r"\b(alleg|reportedly|accus|claim(ed|s) that|government says|contend)", re.I)
+
+
+def proof_of(item, ev):
+    """How strong the proof is: "record" (a ruling, official finding or original document), "reported" or "alleged".
+
+    A hand-set `proof` wins. Otherwise only evidence that cites primary sources, in a published record, counts as "record"."""
+    if item.get("proof"):
+        return item["proof"]
+    if any(not e.get("review") and e["s"] and (all if e.get("whole") else any)(s.get("r") == 1 for s in e["s"]) for e in ev):
+        return "record"
+    return "record" if item.get("kind") == "law" and ev else "reported"
 
 
 def build_topics(check_only=False):
@@ -266,6 +280,7 @@ def build_topics(check_only=False):
     extra = load("web-portraits.json")  # portraits of people with no page of their own
     faces = {**{re.sub(r"[^a-z]", "", p["name"].lower()): i for i, p in extra.items()}, **faces}
     portraits = {**extra, **portraits}
+    documents, pictures = load("web-documents.json"), load("media.json")["events"]
 
     def src(s):
         row = {"t": s.get("title"), "p": s.get("publisher"), "u": s.get("url"), "r": s.get("tier")}
@@ -295,12 +310,14 @@ def build_topics(check_only=False):
         if not rec or is_theory(rec):
             problems.append(f"{where}: record {ev['record']} is missing, or is an unproven claim")
             return None
-        for text, cited in record_passages(rec):
+        for text, cited, date in record_passages(rec):
             if quote in text:
                 out = {"q": re.sub(r"\s*\[s\d+\]", "", text), "from": "record", "rec": rec["id"], "name": rec["title"],
                        "s": [src(s) for s in rec["sources"] if not cited or s["id"] in cited]}
                 if not cited:
                     out["whole"] = True
+                if date:
+                    out["date"] = date
                 if rec["status"] != "published":
                     out["review"] = True
                 return out
@@ -310,6 +327,30 @@ def build_topics(check_only=False):
         if not item["evidence"]:
             problems.append(f"{where}: no evidence")
         return [e for e in (resolve(where, ev) for ev in item["evidence"]) if e]
+
+    def proof(where, item, ev):
+        if item.get("proof") not in (None, "record", "reported", "alleged"):
+            problems.append(f"{where}: unknown proof {item['proof']}")
+        if not item.get("proof") and ALLEGED.search(item["says"]):
+            problems.append(f"{where}: the text sounds like an allegation, so set proof by hand (record, reported or alleged)")
+        return proof_of(item, ev)
+
+    def other_side(where, item):
+        """Rulings, official findings, and what the accused said on the record. Opinion does not belong here."""
+        out = []
+        for i, o in enumerate(item.get("other", [])):
+            if o["kind"] not in ("finding", "ruling", "denial", "response"):
+                problems.append(f"{where}: the other side must be a finding, ruling, denial or response")
+            out.append({"kind": o["kind"], "says": o["says"], "ev": evidence(f"{where} (other side {i + 1})", o)})
+        return out
+
+    def hidden(where, item):
+        """When it happened and when the public found out. The year it came out must be in the quoted evidence."""
+        h = item["hidden"]
+        ev = evidence(f"{where} (hidden)", h)
+        if not any(str(h["to"]) in e["q"] + (e.get("date") or "") for e in ev) or h["from"] >= h["to"]:
+            problems.append(f"{where}: the year it came out, {h['to']}, is not in the quoted evidence")
+        return {"from": h["from"], "to": h["to"], "how": h["how"], "ev": ev}
 
     ids, webs = {w["id"] for w in data["webs"]} | {data["chain"]["id"]}, []
     for w in data["webs"]:
@@ -335,6 +376,19 @@ def build_topics(check_only=False):
                     shot = portraits[face]
                     out["face"], out["credit"], out["person"] = shot["src"], f"{shot['credit']}. {shot['license']}.", face if face in leaders else None
                 out["ev"] = evidence(where, p)
+                out["proof"] = proof(where, p, out["ev"])
+                if p.get("other"):
+                    out["other"] = other_side(where, p)
+                if p.get("hidden"):
+                    out["hidden"] = hidden(where, p)
+                if p.get("doc"):
+                    if p["doc"] not in documents:
+                        problems.append(f"{where}: no document called {p['doc']}")
+                    else:
+                        out["doc"] = documents[p["doc"]]
+                shot = (pictures.get(p.get("open")) or [None])[0]
+                if shot:
+                    out["pic"] = {k: shot[k] for k in ("src", "alt", "caption", "credit", "link")}
                 if p.get("amount") or p.get("usd"):  # the sum shown must be the sum quoted, and usd (in millions) must match it
                     sum_ = re.search(r"\$([\d.,]+) (million|billion)", p.get("amount", ""))
                     words = " ".join(e["q"] for e in out["ev"]).replace("eight million dollars", "$8 million")
@@ -350,7 +404,8 @@ def build_topics(check_only=False):
             where = f"{w['id']}/{t['from']}-{t['to']}"
             if t["from"] not in points or t["to"] not in points:
                 problems.append(f"{where}: joins an unknown point")
-            ties.append({"a": t["from"], "b": t["to"], "says": t["says"], "ev": evidence(where, t)})
+            found = evidence(where, t)
+            ties.append({"a": t["from"], "b": t["to"], "says": t["says"], "ev": found, "proof": proof(where, t, found)})
         if w.get("record") and w["record"] not in records:
             problems.append(f"{w['id']}: no record called {w['record']}")
         webs.append({**{k: w[k] for k in ("id", "title", "when", "question", "short", "record", "left_out") if w.get(k)}, "strands": strands, "ties": ties})
@@ -362,7 +417,8 @@ def build_topics(check_only=False):
         where = f"{chain['id']}/{t['from']}-{t['to']}"
         if t["from"] not in known or t["to"] not in known:
             problems.append(f"{where}: joins an unknown war")
-        threads.append({"a": t["from"], "b": t["to"], "says": t["says"], "ev": evidence(where, t)})
+        found = evidence(where, t)
+        threads.append({"a": t["from"], "b": t["to"], "says": t["says"], "ev": found, "proof": proof(where, t, found)})
     if problems:
         raise SystemExit("Topic web problems:\n  " + "\n  ".join(problems) + "\nFix data/topic-webs.json, then run scripts/build_web.py again.")
     out = {"_note": "Generated by scripts/build_web.py from data/topic-webs.json. Do not edit by hand.", "webs": webs,

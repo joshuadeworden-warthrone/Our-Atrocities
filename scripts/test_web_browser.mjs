@@ -72,7 +72,7 @@ try{
   await page.click('.tw-bar a');await page.waitForSelector('#tw-gallery:not([hidden])');assert(await page.locator('#web-canvas').evaluate(c=>c.width>300),'the archive map redraws');
   assert.deepEqual(page.errors,[]);await page.close();
   page=await browser.newPage();await page.goto(shared);await page.waitForSelector('#tw-body h2');await page.waitForFunction(h=>document.querySelector('#tw-body h2').textContent===h,heading);await page.close();
-  for(const width of [1100,1000,768,390,320]){page=await browser.newPage({viewport:{width,height:844}});for(const id of ['americas-wars','follow-the-money']){await page.goto(base+'web.html#web='+id);await page.waitForSelector('.tw-point');await page.waitForTimeout(300);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${id} at ${width}px has no sideways scroll`);}await page.close();}
+  for(const width of [1100,1000,768,390,320]){page=await browser.newPage({viewport:{width,height:844}});for(const id of ['americas-wars','follow-the-money','who-owns-the-media']){await page.goto(base+'web.html#web='+id);await page.waitForSelector('.tw-point');await page.waitForTimeout(300);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${id} at ${width}px has no sideways scroll`);}await page.close();}
   // Search, "How are these connected?", money and suggestions.
   page=await open('',{width:1440,height:900});
   await page.fill('#tw-find-all input','selma');await page.keyboard.press('Enter');await page.waitForFunction(()=>location.hash.includes('civil-rights-movement'));assert.equal(await page.textContent('#tw-body h2'),'Selma');
@@ -85,6 +85,22 @@ try{
   assert.match(await page.locator('.tw-suggest a').count()?await page.locator('.tw-suggest a').getAttribute('href'):'template=suggest-link.yml',/template=suggest-link\.yml/);
   await page.goto(base+'web.html#web=follow-the-money');await page.waitForSelector('.tw-thread.is-money');
   const wide=await page.evaluate(()=>[...document.querySelectorAll('.tw-thread.is-money')].map(l=>parseFloat(l.style.strokeWidth)));assert(Math.max(...wide)>Math.min(...wide)*2,'larger sums are thicker');assert((await page.locator('.tw-sum').allTextContents()).includes('$771 billion'));
+  assert.deepEqual(page.errors,[]);await page.close();
+  // Proof, the sources layer, documents, the other side and what was hidden.
+  const topics=JSON.parse(readFileSync(new URL('../data/topics.json',import.meta.url))).webs,pointsOf=w=>w.strands.flatMap(s=>s.points),flat=topics.flatMap(w=>pointsOf(w).map(p=>({...p,web:w.id})));
+  assert(flat.every(p=>['record','reported','alleged'].includes(p.proof)),'every point says how strong its proof is');
+  page=await open('',{width:1440,height:900});await page.goto(base+'web.html#web=monopolies');await page.waitForSelector('.tw-thread.is-alleged');
+  const mono=topics.find(w=>w.id==='monopolies'),shown=()=>page.locator('.tw-point:not(:disabled)').count();
+  assert.equal(await shown(),pointsOf(mono).length);await page.click('[data-proof="alleged"]');assert.equal(await shown(),pointsOf(mono).filter(p=>p.proof!=='alleged').length,'accusations can be hidden');await page.click('[data-proof="alleged"]');
+  await page.click('.tw-point[data-point="standard"]');assert.match(await page.textContent('.tw-proof'),/Official record/);await page.waitForFunction(()=>document.querySelector('.tw-figure.is-doc img').naturalWidth>300);
+  await page.click('[data-zoom]');assert(await page.locator('#tw-zoom').evaluate(d=>d.open));await page.keyboard.press('Escape');assert.equal(await page.textContent('#tw-body h2'),'Standard Oil','Escape closes only the picture');
+  await page.click('#tw-sources');assert(await page.locator('.tw-docs li').count()>10);await page.locator('.tw-docs button').first().click();
+  const rests=await page.locator('.tw-ties li').count();assert(rests>1);assert.equal(await page.locator('.tw-point.is-on').count(),rests,'the points that rest on a source light up');
+  const layerUrl=page.url(),layerName=await page.textContent('#tw-body h2');await page.goto(layerUrl);await page.reload();await page.waitForSelector('.tw-ties li');assert.equal(await page.textContent('#tw-body h2'),layerName,'a source view can be shared');
+  const side=flat.find(p=>p.other);await page.goto(base+`web.html#web=${side.web}&point=${side.id}`);await page.waitForSelector('.tw-other blockquote',{state:'attached'});
+  const kept=flat.find(p=>p.hidden&&p.web==='cia-coups');await page.goto(base+`web.html#web=cia-coups&point=${kept.id}`);await page.waitForSelector('.tw-hidden');assert.match(await page.textContent('.tw-hidden'),new RegExp(kept.hidden.from+'.*'+kept.hidden.to));
+  await page.selectOption('#tw-by','found');await page.evaluate(y=>{const r=document.querySelector('#tw-year');r.value=y;r.dispatchEvent(new Event('input',{bubbles:true}));},kept.hidden.to-1);
+  assert(await page.locator(`.tw-point[data-point="${kept.id}"]`).isDisabled(),'a secret stays hidden until the year it came out');
   assert.deepEqual(page.errors,[]);await page.close();
   // The small web on an event page.
   page=await browser.newPage();await page.goto(base+'events/my-lai-massacre.html?view=text');await page.click('#ack');await page.waitForSelector('.oa-mini-node',{state:'attached'});
