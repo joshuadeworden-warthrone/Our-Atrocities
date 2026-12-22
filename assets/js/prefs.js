@@ -156,7 +156,7 @@
     'Protections today': 'Protecciones actuales', 'Convicted': 'Condenado', 'Fined': 'Multado', 'Paid': 'Pagó', 'Admitted wrong': 'Admitió su culpa', 'Mixed': 'Resultados mixtos',
     'Disciplined, not tried': 'Sancionado, sin juicio', 'Honors removed': 'Honores retirados', 'Paid, then case dropped': 'Pagó y se archivó el caso',
     'Moved to another post': 'Trasladado a otro puesto', 'Acquitted': 'Absuelto', 'Never charged': 'Nunca acusado', 'Promoted': 'Ascendido', 'No verdict': 'Sin veredicto',
-    'Charges dismissed': 'Cargos desestimados', 'Verdict overturned': 'Veredicto anulado', 'Later honored': 'Honrado después', 'Pardoned': 'Indultado', 'Given immunity': 'Recibió inmunidad',
+    'Charges dismissed': 'Cargos desestimados', 'Verdict overturned': 'Veredicto anulado', 'Later honored': 'Honrado después', 'Pardoned': 'Indultado', 'Given immunity': 'Recibió inmunidad', 'Refused to pay': 'Se negó a pagar',
     'What was done about it': 'Qué se hizo al respecto', 'Updates': 'Actualizaciones', 'In the courts': 'En los tribunales', 'Courts': 'Tribunales',
     'Correct': 'Correcto', 'Not quite.': 'No exactamente.', 'Correct.': 'Correcto.', 'Nothing matches these filters.': 'Nada coincide con estos filtros.',
     'Globe showing event locations. Every event also has a text page, listed at events/index.html.': 'Globo con la ubicación de los eventos. Cada evento también tiene una página de texto, en events/index.html.',
