@@ -484,7 +484,10 @@
   $('tw-full').hidden = !document.fullscreenEnabled;
   $('tw-full').addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else view.requestFullscreen(); });
   document.addEventListener('fullscreenchange', function () { $('tw-full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
-  window.addEventListener('hashchange', read); window.addEventListener('popstate', read);
+  // Browsers send both events for one move between addresses. Drawing twice would replace a page the reader is already using.
+  var moved = '';
+  window.addEventListener('popstate', function () { moved = location.href; read(); });
+  window.addEventListener('hashchange', function () { if (moved !== location.href) read(); moved = ''; });
 
   fetch('data/topics.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (raw) {
     data = raw; prepare(raw); OAConnect.learn(webs);
