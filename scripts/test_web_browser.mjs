@@ -31,8 +31,11 @@ try{
   assert.match(await row.locator('blockquote').first().textContent(),/Book III documented the program/);
   assert(await row.locator('.web-ev a[href^="https://"]').count()>0,'evidence links to its sources');
   // Click a point in the drawing.
-  await page.waitForTimeout(800);
-  const [x,y]=await page.evaluate(()=>window.OAWeb.at('fbi'));await page.mouse.click(x,y);
+  // Wait until the drawing has stopped and the point keeps its place on the screen; a fixed pause is too short on a busy machine.
+  const [x,y]=await page.evaluate(async()=>{let last='',same=0;for(let i=0;i<600&&same<12;i++){await new Promise(requestAnimationFrame);const now=window.OAWeb.at('fbi').join();same=window.OAWeb.still()&&now===last?same+1:0;last=now;}return window.OAWeb.at('fbi');});
+  await page.evaluate(()=>{window.taps=[];for(const t of ['pointerdown','pointerup','pointercancel'])document.addEventListener(t,e=>window.taps.push([t,e.target.id||e.target.className||e.target.tagName,Math.round(e.clientX),Math.round(e.clientY),Math.round(scrollY)].join(' ')),true);});
+  await page.mouse.click(x,y);
+  assert.match(await page.textContent('#web-panel h2'),/Federal Bureau of Investigation/,`a click on the point at ${Math.round(x)}, ${Math.round(y)} opens it: `+await page.evaluate(()=>[...window.taps,'now at '+window.OAWeb.at('fbi').map(Math.round),'scroll '+Math.round(scrollY)].join('; ')));
   assert.match(await page.textContent('#web-panel h2'),/Federal Bureau of Investigation/);assert.match(page.url(),/node=fbi/);
   await page.goBack();await page.waitForFunction(()=>document.querySelector('#web-panel h2').textContent.startsWith('COINTELPRO'));
   await page.click('#web-back');assert.match(await page.textContent('#web-panel h2'),/Start with a story/);

@@ -398,6 +398,6 @@
     wireBoxes(); $('web-examples').innerHTML = 'Or try ' + EXAMPLES.map(function (x, i) { return byId[x[0]] && byId[x[1]] ? '<button type="button" data-ex="' + i + '">' + esc(x[2]) + '</button>' : ''; }).join('');
     legend(); resize(); readAddress(true); stage.dataset.ready = 'true';
     if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas); else window.addEventListener('resize', resize);
-    window.OAWeb = { route: route, graph: g, at: function (id) { var n = byId[id], r = canvas.getBoundingClientRect(); return [r.left + sx(n.tx), r.top + sy(n.ty)]; } };
+    window.OAWeb = { route: route, graph: g, still: function () { return tween === null && !frame; }, at: function (id) { var n = byId[id], r = canvas.getBoundingClientRect(); return [r.left + sx(n.tx), r.top + sy(n.ty)]; } };
   }).catch(function (e) { console.error(e); $('web-heading').textContent = 'The web could not load.'; panel.innerHTML = '<h2>The web could not load</h2><p class="web-about">Check your connection and reload the page. Every record is still in the <a href="index.html">Evidence Vault</a>.</p>'; });
 })();
