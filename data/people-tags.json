@@ -1,5 +1,5 @@
 {
- "_note": "Tags for the People page filters. Every tag on a person must point to a cited line on their page (g0 = first good line, b1 = second bad line, d0 = first disputed line) or to a source listed here (src:key). Checked by scripts/build_pages.py.",
+ "_note": "Tags for the People page filters. Every tag on a person must point to a cited line on their page (g0 = first good line, b1 = second bad line, f0 = first line of Criticism and faults, d0 = first disputed line) or to a source listed here (src:key). Checked by scripts/build_pages.py.",
  "groups": [
   {
    "id": "milestones",
@@ -210,18 +210,18 @@
     "b2"
    ],
    "scandal": [
-    "b3"
+    "f0"
    ]
   },
   "andrew-johnson": {
    "impeached": [
-    "b2"
+    "f1"
    ],
    "civil-rights-rollback": [
     "b0"
    ],
    "scandal": [
-    "b1"
+    "f0"
    ]
   },
   "barack-obama": {
@@ -261,7 +261,7 @@
   },
   "bill-clinton": {
    "impeached": [
-    "b2"
+    "f1"
    ],
    "redress": [
     "g1"
@@ -311,18 +311,18 @@
   },
   "donald-trump": {
    "impeached": [
-    "b1"
+    "f0"
    ],
    "war": [
-    "b3"
+    "b2"
    ],
    "detention": [
     "b0",
-    "b2"
+    "b1"
    ],
    "immigration": [
     "b0",
-    "b2"
+    "b1"
    ],
    "redress": [
     "g0"
@@ -398,13 +398,13 @@
   "george-h-w-bush": {
    "war": [
     "b0",
-    "b1"
+    "f0"
    ],
    "welfare": [
     "g0"
    ],
    "scandal": [
-    "b2"
+    "f1"
    ]
   },
   "george-w-bush": {
@@ -437,7 +437,7 @@
   },
   "gerald-ford": {
    "abroad": [
-    "b1"
+    "b0"
    ],
    "peace": [
     "g0"
@@ -446,7 +446,7 @@
     "g1"
    ],
    "scandal": [
-    "b0"
+    "f0"
    ]
   },
   "grover-cleveland": {
@@ -512,10 +512,10 @@
   },
   "herbert-hoover": {
    "detention": [
-    "b2"
+    "b1"
    ],
    "immigration": [
-    "b2"
+    "b1"
    ]
   },
   "j-edgar-hoover": {
@@ -626,7 +626,7 @@
     "g0"
    ],
    "scandal": [
-    "b0"
+    "f0"
    ]
   },
   "john-tyler": {
@@ -722,7 +722,7 @@
     "b0"
    ],
    "immigration": [
-    "b1"
+    "f0"
    ]
   },
   "nelson-mandela": {
@@ -792,7 +792,7 @@
     "b1"
    ],
    "labor": [
-    "b3"
+    "f0"
    ],
    "peace": [
     "g0"
@@ -836,7 +836,7 @@
    ],
    "abroad": [
     "b0",
-    "b1"
+    "f0"
    ],
    "welfare": [
     "g0"
@@ -874,7 +874,7 @@
     "g2"
    ],
    "scandal": [
-    "b0"
+    "f0"
    ]
   },
   "vladimir-putin": {
@@ -928,20 +928,20 @@
   },
   "winston-churchill": {
    "resigned": [
-    "b0"
+    "f0"
    ],
    "nobel": [
     "g3"
    ],
    "war": [
     "g0",
-    "b0"
+    "f0"
    ],
    "mass-deaths": [
-    "b1"
+    "b0"
    ],
    "abroad": [
-    "b2"
+    "b1"
    ]
   },
   "woodrow-wilson": {

@@ -211,3 +211,24 @@ Rules:
 - "Never charged" and "no one was tried" need a source that says so. Silence in the records is not a source.
 - Say "ignored" only when an inquiry found it, or when the record shows the reply.
 - Later honors, promotions and pardons are recorded as plainly as punishments.
+
+## 14. "The bad" or "Criticism and faults" on leaders' pages (Joshua, Dec 22 2026)
+
+Lines in `data/leaders.json` sit in `good`, `bad`, `faults` or `disputed`. One rule decides between `bad` and `faults` for every person, whatever their party, cause or reputation.
+
+A line belongs in **The bad** when the person did, ordered, approved or knowingly backed one of these:
+1. **Serious harm.** It cost people their lives, freedom, homes, land or basic rights. This includes enslaving people or helping slavery spread, starting or widening a war, occupations and coups, forced removal, segregation and other unequal treatment by law, and shutting people out because of race or origin.
+2. **Abuse of power.** Public office was used to break the law, spy on or punish critics, take bribes, mislead the public into war, or hide wrongdoing. A court ruling or a formal censure for it counts.
+
+Everything else that is critical goes in **Criticism and faults**: personal failings, policies that went badly, failed campaigns in a war already under way, offensive words, what critics or allies objected to, and lawful acts that were widely disputed.
+
+How to apply it:
+- **Judge the act the line records**, not the person. If the sources show something worse than the line says, rewrite the line from the source first, then sort it.
+- **Acts done under their authority count** when the line names a specific act by their government. A general remark that an administration was corrupt does not.
+- **Not acting** is The bad only when people were dying or losing their rights on a large scale and the person had the power to help. Economic policy that failed is a fault.
+- **Words** are The bad when an official used them to cause or justify harm to people. Words that offended are a fault.
+- **Activists are held to the same rule.** Campaigning to deny a group a basic right, or to have people deported, is The bad.
+- **Pardons and impeachments** are treated alike for every president. A lawful pardon is a fault unless the record shows it hid the president's own wrongdoing. An impeachment that ended without a conviction is a charge, so it is a fault; the conduct behind it gets its own line, sorted on its own facts.
+- **Something that merely happened to a person** is not a fault and is not listed.
+
+Nothing is left out because it is mild. When a line moves, its references in `data/people-tags.json` move too (`b1` is the second line of The bad, `f0` the first of Criticism and faults).

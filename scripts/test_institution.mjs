@@ -69,6 +69,11 @@ for(const [id,p] of Object.entries(portraits)){
  const local=p.src.startsWith('assets/portraits/');
  assert.ok((p.src.startsWith('https://')||(local&&fs.existsSync(path.join(base,p.src))))&&p.link.startsWith('https://')&&p.alt&&p.credit&&p.license,'portrait provenance');
 }
+for(const l of leaders){ // each line sits under one heading only, and every tag points at a line that exists
+ const lists={g:l.good,b:l.bad,f:l.faults||[],d:l.disputed||[]},texts=Object.values(lists).flat().map(x=>x.text);
+ assert.equal(new Set(texts).size,texts.length,l.id+' repeats a line');
+ for(const refs of Object.values(data('people-tags').assign[l.id]||{}))for(const r of refs)assert.ok(r.startsWith('src:')||lists[r[0]]?.[+r.slice(1)],l.id+' tag '+r);
+}
 for(const name of ['now.html','progress.html','index.html','atlas.html','library.html','people/index.html','power.html','collections.html'])assert.ok(fs.existsSync(path.join(base,name)));
 console.log('Passed marker hit priority, suppression expiry, pointer propagation and portrait rights metadata checks.');
 
