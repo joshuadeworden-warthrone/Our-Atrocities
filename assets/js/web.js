@@ -14,7 +14,7 @@
   };
   var ORDER = Object.keys(KINDS), SHORT = { event: 'Events', person: 'People', government: 'Governments', military: 'Military', organization: 'Organizations', corporation: 'Companies', movement: 'Movements', law: 'Laws', investigation: 'Courts and inquiries', outcome: 'Redress' };
   var LEVELS = {
-    statement: 'Quoted from the archive record', checked: 'Checked statement from the Human Cost page',
+    statement: 'Quoted from the archive record', checked: 'Checked statement from a page about a person',
     record: 'From the record’s own entry; its sources are listed together', archive: 'Editorial grouping, not a historical claim'
   };
   var STARTS = [['church-committee-and-fisa', 'One Senate inquiry and the secret programs it documented', 'The Church Committee'], ['srebrenica-genocide', 'A genocide, two international courts and the men convicted'],
@@ -399,5 +399,5 @@
     legend(); resize(); readAddress(true); stage.dataset.ready = 'true';
     if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas); else window.addEventListener('resize', resize);
     window.OAWeb = { route: route, graph: g, at: function (id) { var n = byId[id], r = canvas.getBoundingClientRect(); return [r.left + sx(n.tx), r.top + sy(n.ty)]; } };
-  }).catch(function (e) { console.error(e); $('web-heading').textContent = 'The web could not load.'; panel.innerHTML = '<h2>The web could not load</h2><p class="web-about">Check your connection and reload the page. Every record is still in the <a href="library.html">Evidence Vault</a>.</p>'; });
+  }).catch(function (e) { console.error(e); $('web-heading').textContent = 'The web could not load.'; panel.innerHTML = '<h2>The web could not load</h2><p class="web-about">Check your connection and reload the page. Every record is still in the <a href="index.html">Evidence Vault</a>.</p>'; });
 })();

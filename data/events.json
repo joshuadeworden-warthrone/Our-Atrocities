@@ -24180,7 +24180,8 @@
   {
     "status": "review",
     "related": [
-      "ice-detention-deaths-2025"
+      "ice-detention-deaths-2025",
+      "student-protester-deportations-2025"
     ],
     "last_checked": "2026-12-17",
     "changelog": [
@@ -24191,6 +24192,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (HRW) and s2 (NPR). Fixed: 'most with no criminal conviction' replaced by HRW's figures (about half no criminal history; 3% violent convictions); court order wording; 137 and turn-around order flagged."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Linked the related event on arrests of pro-Palestinian students"
       }
     ],
     "id": "cecot-deportations-2025",
@@ -24317,6 +24322,362 @@
       "text": "The United States is listed as responsible: Department of Homeland Security; deportations under the Alien Enemies Act."
     },
     "verified_on": "2026-12-17"
+  },
+  {
+    "status": "review",
+    "related": [
+      "cecot-deportations-2025",
+      "ice-detention-deaths-2025",
+      "no-kings-protests"
+    ],
+    "last_checked": "2026-12-22",
+    "changelog": [
+      {
+        "date": "2026-12-22",
+        "change": "Created at Joshua's request from court records, as its own event linked to the CECOT deportations"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Read the full ruling and the government's appeal brief; added what the judge did not find, the government's own arguments and a photo"
+      }
+    ],
+    "id": "student-protester-deportations-2025",
+    "title": "Arrests and Deportation Cases Against Pro-Palestinian Students",
+    "location": {
+      "name": "New York City, where the first arrest was made; others in Massachusetts, Virginia and Vermont",
+      "country": "United States",
+      "state": "New York",
+      "lat": 40.8075,
+      "lng": -73.9626,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2025-03-08",
+      "end": "2026",
+      "display": "March 2025 to present (appeals pending)"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Department of Homeland Security (Homeland Security Investigations and ICE) and Department of State"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": "Five students and scholars examined at trial; investigators wrote roughly 100 to 200 reports on student protesters",
+      "notes": "No official count of people arrested or stripped of visas over protest was found. In March 2025 Secretary Rubio said more than 300 visas had been revoked, but not all of those are shown to involve protest."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": false,
+    "summary": "In 2025 the U.S. government arrested noncitizen students and scholars over pro-Palestinian speech and tried to deport them. A federal judge ruled that targeting them for their views was unconstitutional, and the government has appealed.",
+    "sections": {
+      "what_happened": "In March 2025 federal agents began arresting noncitizen students and scholars who had spoken or protested in support of Palestinians, and the government moved to deport them [s1]. Mahmoud Khalil, a lawful permanent resident, was arrested in the lobby of his New York apartment building on March 8 [s1]. Badar Khan Suri, a scholar at Georgetown University, was arrested outside his Virginia home on March 17 [s9]. Rümeysa Öztürk, a Tufts University student who had co-written an opinion article, was arrested by plainclothes officers in Somerville, Massachusetts, on March 25 [s1]. Mohsen Mahdawi was detained in April and held for 16 days [s14]. A court order stopped the government from detaining a fifth person, Yunseo Chung, before any arrest [s1].\n\nGroups representing professors and Middle East scholars sued. On September 30, 2025, after a trial, Judge William Young ruled that the government had acted to chill protected speech, in violation of the First Amendment [s1]. The government has appealed [s5].",
+      "who_was_affected": "The five people whose cases were examined at trial: Khalil, Chung and Mahdawi, who were lawful permanent residents, and Khan Suri and Öztürk, who held visas [s1]. Khalil was released on June 20, 2025, after more than three months [s6]. Khan Suri was released on May 14, 2025 [s9], and Öztürk was released that month after more than six weeks [s11]. The judge found that the officials acted to chill the speech of noncitizen members of the groups that sued [s1].",
+      "what_the_records_show": "How people were chosen. An official of Homeland Security Investigations testified that he was told to review names on Canary Mission, a website with a database of more than 5,000 people [s1]. The court found that its list \"made up the bulk of the sources\" for the investigations [s1]. Reports were prepared on less than 5 percent of those names, and about 100 to 200 reports were written on student protests in all [s1]. The judge made no finding on whether the website's content is true [s1].\n\nWhat the files said. The report on Khalil noted no criminal history [s1]. A State Department memo on Öztürk said Homeland Security had not \"provided any evidence showing that Öztürk has engaged in any antisemitic activity\", yet her visa was revoked the same day [s1]. The judge found no evidence that she had done anything but co-write the article [s1].\n\nThe ruling. The court found \"by clear and convincing evidence\" that Homeland Security Secretary Kristi Noem and Secretary of State Marco Rubio, with their subordinates, acted \"intentionally to chill the rights to freedom of speech and peacefully to assemble\" [s1]. He found no plan to deport every pro-Palestinian noncitizen. \"There was no ideological deportation policy,\" he wrote; the intent was \"to target a few for speaking out\" and frighten others into silence [s1]. He also ruled that the change broke administrative law, because the agencies dropped earlier guidance protecting speech without explaining why [s1].\n\nWhat the judge did not find. He rejected a separate claim that officials ran an unlawful campaign of threats, because the threats were not aimed at the groups' own members [s1]. He did not find that the White House ordered the arrests, but found that President Trump \"wholeheartedly supported\" them once they began [s1].\n\nThe remedy. On January 22, 2026, it declared the enforcement policy unlawful and set it aside [s2]. It also gave eligible members of the two groups extra protection against changes to their immigration status, which the court called a sanction [s2].\n\nWhere the appeal stands. The government asks the First Circuit to reverse the ruling and have the case dismissed [s15]. As of December 22, 2026, that court had not ruled. Written arguments are complete and no hearing date is listed [s5]. In April 2026 the First Circuit paused the extra protection for members, and the plaintiffs did not oppose that pause [s4]. The trial judge refused to pause the rest of the judgment [s3].\n\nThe individual cases have gone different ways:\n\nKhalil. A federal appeals court ordered his detention challenge dismissed on January 15, 2026, saying such claims belong in the immigration appeal process [s6]. The Board of Immigration Appeals upheld his removal on April 9, 2026 [s6]. He remained free as of November 2026 [s6]. The Supreme Court is due to consider at its January 8, 2027 conference whether to take his case [s7].\n\nMahdawi. On December 4, 2026, the Board of Immigration Appeals upheld an order for his removal to Jordan [s8][s12]. The full Second Circuit reheard his detention case that month and had not ruled [s12].\n\nKhan Suri. The Fourth Circuit upheld his release on July 23, 2026 [s9]. An immigration judge ruled on November 28, 2026 that he can be deported, and he has until December 28 to appeal [s10].\n\nÖztürk. An immigration judge blocked her deportation in January 2026. In April she settled with the government and returned to Turkey [s11].",
+      "what_those_responsible_said": [
+        {
+          "date": "2025-03",
+          "speaker": "Tricia McLaughlin, Homeland Security spokesperson, on Badar Khan Suri",
+          "quote": "actively spreading Hamas propaganda and promoting antisemitism on social media",
+          "source_id": "s1"
+        },
+        {
+          "date": "2025-03-27",
+          "speaker": "Marco Rubio, U.S. Secretary of State",
+          "quote": "Every time I find one of these lunatics, I take away their visa.",
+          "source_id": "s13"
+        },
+        {
+          "date": "2026-04-17",
+          "speaker": "U.S. Department of Homeland Security, on Rümeysa Öztürk",
+          "quote": "Visas provided to foreign students to live, study, and work, in the United States are a privilege, not a right",
+          "source_id": "s11"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Does the First Amendment protect noncitizens from deportation over political speech?",
+          "positions": [
+            {
+              "view": "The trial court held that noncitizens lawfully in the country have the same free speech rights as citizens.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The government argues on appeal that green card holders have some free speech rights, but not the same rights as citizens, and that courts must accept a deportation decision if the reason given is legitimate on its face.",
+              "source_id": "s15"
+            },
+            {
+              "view": "The Board of Immigration Appeals, part of the Justice Department, ruled that the foreign policy deportation law was not unconstitutional as applied to Mahdawi.",
+              "source_id": "s8"
+            }
+          ]
+        },
+        {
+          "question": "Was there a policy at all?",
+          "positions": [
+            {
+              "view": "The government denies it. It says each case was justified on its own, and points to the judge's sentence that there was no ideological deportation policy.",
+              "source_id": "s15"
+            },
+            {
+              "view": "The judge found a deliberate way of enforcing the law that singled out a few people for their views in order to silence others, and ruled that it violated the First Amendment.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Can a regular federal court release someone held in one of these cases?",
+          "positions": [
+            {
+              "view": "The Fourth Circuit said yes in Khan Suri's case.",
+              "source_id": "s9"
+            },
+            {
+              "view": "The government says such claims must wait for the immigration appeal process, and the Third Circuit agreed in Khalil's case.",
+              "source_id": "s6"
+            }
+          ]
+        },
+        {
+          "question": "Was Khalil's case only about speech?",
+          "positions": [
+            {
+              "view": "The government also accuses him of leaving information off his green card application, including his role with the UN agency for Palestinian refugees. It added that charge on March 17, 2025, after his arrest.",
+              "source_id": "s6"
+            },
+            {
+              "view": "The trial court found that the report behind his case relied on articles and posts about his criticism of Israel and his part in demonstrations.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "date": "2025-03-08",
+        "event": "Mahmoud Khalil is arrested in New York [s1]."
+      },
+      {
+        "date": "2025-03-17",
+        "event": "Badar Khan Suri is arrested in Virginia [s9]."
+      },
+      {
+        "date": "2025-03-25",
+        "event": "Rümeysa Öztürk is arrested in Somerville, Massachusetts [s1]."
+      },
+      {
+        "date": "2025-09-30",
+        "event": "Judge Young rules that officials acted to chill protected speech [s1]."
+      },
+      {
+        "date": "2026-01-22",
+        "event": "The court declares the policy unlawful and sets it aside [s2]."
+      },
+      {
+        "date": "2026-04-07",
+        "event": "The First Circuit pauses the extra protection for members of the groups that sued [s4]."
+      },
+      {
+        "date": "2026-12-04",
+        "event": "The Board of Immigration Appeals upholds Mahdawi's removal order [s8]."
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "AAUP v. Rubio, No. 25-cv-10685, findings of fact and rulings of law (September 30, 2025)",
+        "publisher": "U.S. District Court for the District of Massachusetts, via Knight First Amendment Institute",
+        "url": "https://cdn.knightcolumbia.org/media/documents/Opinion-2.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened; all 161 pages read, claims checked 2026-12-22"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "AAUP v. Rubio, annotated judgment (January 22, 2026)",
+        "publisher": "U.S. District Court for the District of Massachusetts, via Knight First Amendment Institute",
+        "url": "https://cdn.knightcolumbia.org/media/documents/judgment.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "AAUP v. Rubio, opinion on motion for a stay (March 11, 2026)",
+        "publisher": "U.S. District Court for the District of Massachusetts, via Knight First Amendment Institute",
+        "url": "https://cdn.knightcolumbia.org/media/documents/-AAUP-v-Rubio--2026.03.11-OPINION-on-stay-motion.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "AAUP v. Rubio, Nos. 26-1141 and 26-1195, order (April 7, 2026)",
+        "publisher": "U.S. Court of Appeals for the First Circuit, via Knight First Amendment Institute",
+        "url": "https://cdn.knightcolumbia.org/media/documents/Document-32.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "AAUP v. Rubio case page",
+        "publisher": "Knight First Amendment Institute (lawyers for the plaintiffs)",
+        "url": "https://knightcolumbia.org/cases/aaup-v-rubio",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22; used for case status only"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Khalil v. Trump, No. 26-530, brief for the federal respondents (November 20, 2026)",
+        "publisher": "U.S. Department of Justice, via Supreme Court of the United States",
+        "url": "https://www.supremecourt.gov/DocketPDF/26/26-530/433479/20261120155422874_26-530%20Khalil.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Docket for No. 26-530, Khalil v. Trump",
+        "publisher": "Supreme Court of the United States",
+        "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-530.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Matter of M-K-M-, 30 I&N Dec. 267 (BIA, December 4, 2026)",
+        "publisher": "Board of Immigration Appeals, U.S. Department of Justice",
+        "url": "https://www.justice.gov/eoir/media/1475696/dl?inline=",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Suri v. Trump, No. 25-1560 (July 23, 2026)",
+        "publisher": "U.S. Court of Appeals for the Fourth Circuit, via CourtListener",
+        "url": "https://www.courtlistener.com/opinion/10934874/badar-suri-v-donald-trump/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Khan Suri Loses Bid to Remain in the United States",
+        "publisher": "The Hoya",
+        "url": "https://thehoya.com/news/khan-suri-loses-bid-to-remain-in-the-united-states/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "Rümeysa Öztürk settles with US government and returns to Turkey (April 17, 2026)",
+        "publisher": "Vermont Public",
+        "url": "https://www.vermontpublic.org/local-news/2026-04-17/rumeysa-ozturk-settles-with-us-government-and-returns-to-turkey",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "In rare appellate hearing, Palestinian activist Mohsen Mahdawi looks to stay out of ICE jail (December 16, 2026)",
+        "publisher": "Courthouse News Service",
+        "url": "https://www.courthousenews.com/in-rare-appellate-hearing-palestinian-activist-mohsen-mahdawi-looks-to-stay-out-of-ice-jail",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "Rubio says State Department has revoked more than 300 student visas (March 27, 2025)",
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2025/03/27/rubio-state-department-more-than-300-visas",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "Fighting for home: Palestinian activist Mohsen Mahdawi returns to US court (December 16, 2026)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/16/fighting-for-home-palestinian-activist-mohsen-mahdawi-returns-to-us-court",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s15",
+        "tier": 1,
+        "title": "AAUP v. Rubio, Nos. 26-1141 and 26-1195, brief for the government (July 6, 2026)",
+        "publisher": "U.S. Department of Justice, via Knight First Amendment Institute",
+        "url": "https://cdn.knightcolumbia.org/foia/AAUP-v-Rubio-2026.07.06-1st-Cir-Government-Opening-brief-on-appeal_2026-11-13-205951_wuly.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened; claims checked 2026-12-22"
+      }
+    ],
+    "current": {
+      "status": "in-court",
+      "as_of": "2026-12-22",
+      "updates": [
+        {
+          "date": "2026-11-28",
+          "text": "An immigration judge rules that Badar Khan Suri can be deported.",
+          "source_id": "s10"
+        },
+        {
+          "date": "2026-12-04",
+          "text": "The Board of Immigration Appeals upholds Mohsen Mahdawi's removal order.",
+          "source_id": "s8"
+        },
+        {
+          "date": "2026-12-09",
+          "text": "The Supreme Court schedules Khalil's petition for its January 8, 2027 conference.",
+          "source_id": "s7"
+        }
+      ]
+    },
+    "court": [
+      {
+        "body": "U.S. Court of Appeals for the First Circuit",
+        "case": "AAUP v. Rubio",
+        "stage": "appeal",
+        "date": "2026-12-22",
+        "summary": "The government is appealing the ruling that the policy is unconstitutional. Written arguments are complete and no hearing date is listed.",
+        "source_id": "s5"
+      }
+    ],
+    "review_notes": [
+      "Recheck before publishing: Khan Suri's December 28 appeal deadline, the Supreme Court's January 8, 2027 conference, and any First or Second Circuit ruling."
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "U.S. agencies made the arrests and brought the deportation cases, and a U.S. court found that officials acted to chill protected speech. [s1]"
+    },
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -25946,7 +26307,7 @@
     "sections": {
       "what_happened": "Israel's war in Gaza was fought largely with weapons from abroad. From 2020 to 2024, 66% of Israel's major arms imports came from the United States and 33% from Germany, according to SIPRI. After October 7, 2023, the United States sent at least $21.7 billion in military aid in two years, on top of the $3.8 billion a year it already gives under a 2016 agreement. Israel flies U.S.-made F-15, F-16 and F-35 jets and Apache helicopters, and since January 2025 the U.S. has notified further sales of MK-84 and BLU-109 bombs, JDAM guidance kits, Hellfire missiles and Small Diameter Bombs. The Trump administration lifted a suspension on MK-84 and BLU-109 bombs. Germany halted exports usable in Gaza in August 2025, and the UK suspended about 30 licences in September 2024. In July 2025 the UN Special Rapporteur on the occupied Palestinian territories named companies she said profit from or enable the war. In the United States, pro-Israel lobby groups spent heavily in elections against members of Congress who criticized the war.",
       "who_was_affected": "Palestinians in Gaza, on whom the weapons were used. US and European taxpayers, whose governments paid for or licensed the arms. Members of Congress targeted by election spending.",
-      "what_the_records_show": "US aid. The Congressional Research Service reports that the 2016 agreement commits $38 billion for 2019 to 2028 ($33 billion in Foreign Military Financing and $5 billion for missile defense), and that the US has approved tens of billions of dollars in new sales since October 7. A Brown University Costs of War study by William Hartung counts at least $21.7 billion in military aid from October 7, 2023 to September 2025: $17.9 billion in the first year and $3.8 billion in the second. That includes $8.1 billion in Foreign Military Financing, $6.2 billion for missile defense, $4.4 billion to replace US stocks sent to Israel and $2 billion for offshore procurement. The study counts a further $9.65 to $12.07 billion for US military operations in the region.\n\nUS government finding. In May 2024 the State Department's report under National Security Memorandum 20 said it was \"reasonable to assess\" that US weapons had been used in ways inconsistent with international humanitarian law, but found no single case it could confirm and kept supplying arms.\n\nOther suppliers. SIPRI reports that Germany halted exports usable in Gaza in August 2025, Italy says it grants no new licences, and the UK suspended about 30 licences in September 2024 but excluded F-35 components unless sent directly to Israel. The UK High Court dismissed a challenge to that exception on June 30, 2025, saying it was a matter for the executive.\n\nCompanies. The UN Special Rapporteur Francesca Albanese's July 2025 report (A/HRC/59/23) names weapons makers (Lockheed Martin, Leonardo, FANUC), technology firms (Microsoft, Alphabet, Amazon, IBM, Palantir), heavy machinery makers whose equipment is used in demolitions (Caterpillar, HD Hyundai, Volvo), and banks, insurers and asset managers (BNP Paribas, Barclays, BlackRock, Vanguard, Allianz, AXA). These are the rapporteur's allegations, not court findings.\n\nElection spending. AIPAC's super PAC, United Democracy Project, and allied groups reportedly spent $14.5 million against Representative Jamaal Bowman ahead of the June 2024 primary, and at least $1.5 million against Representative Cori Bush ahead of hers.",
+      "what_the_records_show": "US aid. The Congressional Research Service reports that the 2016 agreement commits $38 billion for 2019 to 2028 ($33 billion in Foreign Military Financing and $5 billion for missile defense), and that the US has approved tens of billions of dollars in new sales since October 7. A Brown University Costs of War study by William Hartung counts at least $21.7 billion in military aid from October 7, 2023 to September 2025: $17.9 billion in the first year and $3.8 billion in the second. That includes $8.1 billion in Foreign Military Financing, $6.2 billion for missile defense, $4.4 billion to replace US stocks sent to Israel and $2 billion for offshore procurement. The study counts a further $9.65 to $12.07 billion for US military operations in the region.\n\nUS government finding. In May 2024 the State Department's report under National Security Memorandum 20 said it was \"reasonable to assess\" that US weapons had been used in ways inconsistent with international humanitarian law, but found no single case it could confirm and kept supplying arms.\n\nOther suppliers. SIPRI reports that Germany halted exports usable in Gaza in August 2025, Italy says it grants no new licences, and the UK suspended about 30 licences in September 2024 but excluded F-35 components unless sent directly to Israel. The UK High Court dismissed a challenge to that exception on June 30, 2025, saying it was a matter for the executive.\n\nCompanies. The UN Special Rapporteur Francesca Albanese's July 2025 report (A/HRC/59/23) names weapons makers (Lockheed Martin, Leonardo, FANUC), technology firms (Microsoft, Alphabet, Amazon, IBM, Palantir), heavy machinery makers whose equipment is used in demolitions (Caterpillar, HD Hyundai, Volvo), and banks, insurers and asset managers (BNP Paribas, Barclays, BlackRock, Vanguard, Allianz, AXA). These are the rapporteur's allegations, not court findings.\n\nElection spending. Filings with the Federal Election Commission show that AIPAC's super PAC, United Democracy Project, raised $87.2 million in 2023 and 2024 [s8] and $113.9 million from January 2025 to November 23, 2026 [s9]. In the 2023 to 2024 cycle it reported $9.9 million opposing Representative Jamaal Bowman and $4.6 million supporting George Latimer, his opponent, or about $14.5 million in that race [s8]. It reported $5.2 million opposing Representative Cori Bush and $3.4 million supporting Wesley Bell, her opponent [s8]. Its largest reported sum in the next cycle, through September 30, 2026, was $20.1 million opposing Abdul El-Sayed [s9]. These figures cover one committee, and the filings do not give a reason for the spending.",
       "what_those_responsible_said": [
         {
           "date": "2024-06",
@@ -25970,19 +26331,6 @@
             {
               "view": "A UK court dismissed the challenge to F-35 parts exports, finding that it was a matter for the executive.",
               "source_id": "s3"
-            }
-          ]
-        },
-        {
-          "question": "How much lobby money went into US elections?",
-          "positions": [
-            {
-              "view": "The advocacy site whofundedgenocide.com says 44 pro-Israel PACs raised about $564 million in 2022 to 2026. It is anonymous, and it says its own member scorecard is hand-compiled and not checked against FEC records. Not citable until checked against FEC filings.",
-              "source_id": "s7"
-            },
-            {
-              "view": "News reports from FEC filings put spending by AIPAC's super PAC and allies against Bowman at about $14.5 million in 2024.",
-              "source_id": "s5"
             }
           ]
         }
@@ -26050,14 +26398,24 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
-        "id": "s7",
-        "tier": 3,
-        "title": "Who Funded Genocide (anonymous advocacy site by the Archive Genocide team)",
-        "publisher": "whofundedgenocide.com",
-        "url": "https://whofundedgenocide.com/",
+        "id": "s8",
+        "tier": 1,
+        "title": "United Democracy Project ('UDP'), committee C00799031: 2023-2024 financial summary and independent expenditures",
+        "publisher": "Federal Election Commission",
+        "url": "https://www.fec.gov/data/committee/C00799031/?tab=spending&cycle=2024",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "United Democracy Project ('UDP'), committee C00799031: 2025-2026 financial summary and independent expenditures",
+        "publisher": "Federal Election Commission",
+        "url": "https://www.fec.gov/data/committee/C00799031/?tab=spending&cycle=2026",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
@@ -26065,7 +26423,7 @@
       "october-7-attack",
       "gaza-famine-starvation"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -26078,15 +26436,18 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (s1, s2)."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Corrected the election spending from Federal Election Commission filings. The $14.5 million in the Bowman race was $9.9 million against him and $4.6 million for his opponent, not all spent against him; the Bush figure is $5.2 million, not $1.5 million. Removed the $564 million total from whofundedgenocide.com, an anonymous advocacy site: about a fifth of it was a committee focused on the presidential race."
       }
     ],
     "review_notes": [
       "Schema stretch: this records suppliers and funders, not an incident. Typed war-crime (the arms supply was open, not covert); a 'support' or 'complicity' type may be better.",
       "Cite the NSM-20 report itself (state.gov) and the UN report A/HRC/59/23 itself instead of news coverage once those hosts can be reached.",
       "Companies named by the Special Rapporteur have not been given a right of reply here; add their responses where public.",
-      "whofundedgenocide.com is Tier 3 and anonymous; it is shown only to explain where the larger figure comes from. Its 'manufactured consensus' page would not load.",
-      "Verify UDP 2024 totals and Cori Bush spending in FEC filings (committee C00799031), and add primary results with a source.",
-      "May 2024 Biden pause on 2,000-pound bombs and 2025 emergency sales without congressional review were cut until sourced."
+      "May 2024 Biden pause on 2,000-pound bombs and 2025 emergency sales without congressional review were cut until sourced.",
+      "Add the results of the Bowman and Bush primaries with a source. The FEC's 2025-2026 figures will change as later reports are filed."
     ],
     "us_role": {
       "bucket": "backed",

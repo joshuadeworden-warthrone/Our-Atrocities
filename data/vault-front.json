@@ -1,0 +1,11 @@
+{
+  "_note": "What the Evidence Vault front page shows. scripts/build_pages.py writes it into index.html. Records and people must be published. A photo must be one kept in assets/cards (data/card-photos.json), never one on that file's skip list. One record and one person show each day, in this order.",
+  "records": ["march-on-washington-and-selma", "federal-indian-boarding-schools", "mexican-repatriation-1930s", "canada-residential-schools", "kent-state-shootings", "agent-orange", "east-st-louis-massacre-1917", "stolen-generations", "convict-leasing", "marshall-islands-nuclear-testing", "mau-mau-emergency", "bp-deepwater-horizon"],
+  "people": [
+    {"id": "viola-fletcher", "photo_of": "tulsa-race-massacre"},
+    {"id": "fred-korematsu", "photo": "assets/portraits/fred-korematsu.jpg", "focus": "50% 5%"},
+    {"id": "charles-pollard", "photo_of": "tuskegee-syphilis-study"}
+  ],
+  "lesson": {"id": "slavery-race", "photo_of": "jim-crow-segregation"},
+  "searches": ["Tuskegee", "Japanese American incarceration", "CIA mind control", "Agent Orange"]
+}
