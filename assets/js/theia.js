@@ -116,13 +116,13 @@
   // Presidents and political figures (data/leaders.json) are people too; they open their own page, people/<id>.html.
   function leaderDoc(l) {
     var recs = [];
-    (l.good || []).concat(l.bad || [], l.disputed || []).forEach(function (x) { (x.records || []).forEach(function (r) { if (recs.indexOf(r) === -1) recs.push(r); }); });
+    (l.good || []).concat(l.bad || [], l.faults || [], l.disputed || []).forEach(function (x) { (x.records || []).forEach(function (r) { if (recs.indexOf(r) === -1) recs.push(r); }); });
     (l.records || []).forEach(function (r) { if (recs.indexOf(r) === -1) recs.push(r); });
     var line = function (x) { return x.text; };
     return { id: 'person:' + l.id, personId: l.id, leader: l.kind || 'figure', kind: 'person', title: l.name, type: { primary: 'person', secondary: [] },
       date: { display: l.kind === 'president' ? (l.term || '') : (l.life || '') }, location: { name: '', country: '' },
       evidence_strength: 'established', status: l.status, role: l.kind === 'president' ? 'President of the United States' + (l.party ? ' · ' + l.party : '') : (l.office || ''),
-      events: recs, sections: { what_happened: l.summary || '', who_was_affected: 'Good: ' + (l.good || []).map(line).join(' ') + ' Bad: ' + (l.bad || []).map(line).join(' ') }, sources: l.sources || [] };
+      events: recs, sections: { what_happened: l.summary || '', who_was_affected: 'Good: ' + (l.good || []).map(line).join(' ') + ' Bad: ' + (l.bad || []).map(line).join(' ') + ((l.faults || []).length ? ' Criticism and faults: ' + l.faults.map(line).join(' ') : '') }, sources: l.sources || [] };
   }
   function load() {
     if (ready) return ready;

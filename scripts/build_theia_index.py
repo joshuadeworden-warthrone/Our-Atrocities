@@ -94,7 +94,7 @@ def build():
         "version": 1,
         "events": [slim_event(e) for e in events if e.get("id") and e.get("title") and e.get("type")],
         "people": [slim_person(p) for p in people if p.get("id") and p.get("name")],
-        "leaders": [pick(l, ["id", "name", "kind", "number", "office", "term", "party", "life", "summary", "good", "bad", "disputed", "records", "status"]) | {"sources": [slim_source(x) for x in l.get("sources") or [] if x.get("url")]} for l in leaders],
+        "leaders": [pick(l, ["id", "name", "kind", "number", "office", "term", "party", "life", "summary", "good", "bad", "faults", "disputed", "records", "status"]) | {"sources": [slim_source(x) for x in l.get("sources") or [] if x.get("url")]} for l in leaders],
         "states": sorted((places.get("states") or {}).keys()),
         "aliases": load("theia-aliases.json", {}).get("aliases", {}),
     }

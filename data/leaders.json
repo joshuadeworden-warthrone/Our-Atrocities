@@ -1,5 +1,5 @@
 {
- "_note": "Presidents and political figures for the People page. Each line in good, bad and disputed cites source ids from this record's sources list and may link map records by id (records). 'Good' and 'bad' sort documented actions by their effect on people's lives and rights under the evidence standard; they are not party verdicts. Status 'review' until each line is checked against its source.",
+ "_note": "Presidents and political figures for the People page. Each line in good, bad, faults and disputed cites source ids from this record's sources list and may link map records by id (records). 'Good' and 'bad' sort documented actions by their effect on people's lives and rights under the evidence standard; they are not party verdicts. 'Bad' holds serious harm or abuse of power only; 'faults' (Criticism and faults) holds milder lines. The rule is docs/evidence-standard.md, section 14. Status 'review' until each line is checked against its source.",
  "leaders": [
   {
    "id": "george-washington",
@@ -94,7 +94,9 @@
       "date": "2026-12-21",
       "source": "s3"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Called out the militias of four states to put down the Whiskey Rebellion.",
      "sources": [
@@ -176,6 +178,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 1 map link that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -401,7 +407,9 @@
       "date": "2026-12-21",
       "source": "s3"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "His embargo on trade with Britain and France devastated the American economy.",
      "sources": [
@@ -469,6 +477,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -772,7 +784,8 @@
      }
     }
    ],
-   "bad": [
+   "bad": [],
+   "faults": [
     {
      "text": "Won the presidency in the House with Henry Clay's support, then named Clay secretary of state, which Jackson called a 'corrupt bargain'.",
      "sources": [
@@ -820,6 +833,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -910,7 +927,9 @@
       "date": "2026-12-21",
       "source": "s3"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Condemned antislavery agitation and replaced many government officials on partisan grounds (the 'spoils system').",
      "sources": [
@@ -958,6 +977,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -1045,7 +1068,9 @@
       "date": "2026-12-21",
       "source": "s3"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "His opponents attacked his weak response to the depression that began in 1837.",
      "sources": [
@@ -1093,6 +1118,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -1579,7 +1608,9 @@
       "date": "2026-12-21",
       "source": "s3"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Ran in 1856 as the candidate of a fusion with the anti-immigrant 'Know-Nothing' party.",
      "sources": [
@@ -1627,6 +1658,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -1770,7 +1805,9 @@
       "date": "2026-12-21",
       "source": "s3"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Took no action to stop secession, saying he lacked the power.",
      "sources": [
@@ -1821,6 +1858,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -1955,7 +1996,9 @@
       "date": "2026-12-21",
       "source": "s3"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Supported the colonization of freed Black Americans abroad, and as president funded projects in Central America and Haiti.",
      "sources": [
@@ -2023,6 +2066,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -2069,7 +2116,9 @@
       "date": "2026-12-21",
       "source": "s3"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Handed out thousands of pardons to former Confederates in routine fashion.",
      "sources": [
@@ -2136,6 +2185,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 2 map links that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -2211,7 +2264,8 @@
      }
     }
    ],
-   "bad": [
+   "bad": [],
+   "faults": [
     {
      "text": "Parts of his administration suffered from incompetence and corruption.",
      "sources": [
@@ -2259,6 +2313,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -2416,20 +2474,7 @@
      }
     }
    ],
-   "bad": [
-    {
-     "text": "Was shot four months into his term, leaving few lasting actions.",
-     "sources": [
-      "s3"
-     ],
-     "check": {
-      "status": "confirmed",
-      "quote": "struck down four months into his term",
-      "date": "2026-12-21",
-      "source": "s3"
-     }
-    }
-   ],
+   "bad": [],
    "disputed": [],
    "sources": [
     {
@@ -2464,6 +2509,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Removed a line from 'The bad' that recorded no act or fault of theirs."
     }
    ],
    "verified_on": "2026-12-21",
@@ -2652,7 +2701,9 @@
       "date": "2026-12-21",
       "source": "s3"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Failed to deal with the depression that began in 1893.",
      "sources": [
@@ -2700,6 +2751,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -3019,7 +3074,9 @@
       "date": "2026-12-21",
       "record": "bud-dajo-massacre"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Led the effort to secure the rights to build the Panama Canal.",
      "sources": [
@@ -3071,6 +3128,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 3 map links that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -3544,7 +3605,9 @@
       "date": "2026-12-21",
       "record": "us-occupation-nicaragua"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Did not try to stop the feverish stock-market speculation before the 1929 crash.",
      "sources": [
@@ -3592,6 +3655,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -3651,18 +3718,6 @@
    ],
    "bad": [
     {
-     "text": "Largely refused direct federal relief to millions of unemployed people.",
-     "sources": [
-      "s3"
-     ],
-     "check": {
-      "status": "confirmed",
-      "quote": "Hoover largely refused to extend such assistance to millions",
-      "date": "2026-12-21",
-      "source": "s3"
-     }
-    },
-    {
      "text": "Troops cleared the Bonus Army veterans' camp in 1932 with tear gas and burned their shacks; General MacArthur went beyond Hoover's orders.",
      "sources": [
       "s3"
@@ -3685,6 +3740,20 @@
       "quote": "about 1.2 million of them born in the United States",
       "date": "2026-12-21",
       "record": "mexican-repatriation-1930s"
+     }
+    }
+   ],
+   "faults": [
+    {
+     "text": "Largely refused direct federal relief to millions of unemployed people.",
+     "sources": [
+      "s3"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "Hoover largely refused to extend such assistance to millions",
+      "date": "2026-12-21",
+      "source": "s3"
      }
     },
     {
@@ -3738,6 +3807,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 1 map link that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -4694,6 +4767,21 @@
    ],
    "bad": [
     {
+     "text": "Met Indonesia's President Suharto the day before Indonesia invaded East Timor in December 1975 and assured him the U.S. would not oppose it.",
+     "sources": [],
+     "records": [
+      "east-timor-occupation"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "the day after President Ford and Secretary of State Kissinger met President Suharto in Jakarta and assured him they would not oppose it",
+      "date": "2026-12-21",
+      "record": "east-timor-occupation"
+     }
+    }
+   ],
+   "faults": [
+    {
      "text": "Pardoned former President Nixon in September 1974.",
      "sources": [
       "s3"
@@ -4707,19 +4795,6 @@
       "date": "2026-12-21",
       "source": "s3",
       "record": "watergate-cover-up"
-     }
-    },
-    {
-     "text": "Met Indonesia's President Suharto the day before Indonesia invaded East Timor in December 1975 and assured him the U.S. would not oppose it.",
-     "sources": [],
-     "records": [
-      "east-timor-occupation"
-     ],
-     "check": {
-      "status": "confirmed",
-      "quote": "the day after President Ford and Secretary of State Kissinger met President Suharto in Jakarta and assured him they would not oppose it",
-      "date": "2026-12-21",
-      "record": "east-timor-occupation"
      }
     }
    ],
@@ -4761,6 +4836,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 1 map link that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -4817,7 +4896,8 @@
      }
     }
    ],
-   "bad": [
+   "bad": [],
+   "faults": [
     {
      "text": "Let the deposed Shah of Iran into the United States, which angered Iran's new government before the hostage crisis.",
      "sources": [
@@ -4870,6 +4950,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 1 map link that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -4970,7 +5054,9 @@
       "date": "2026-12-21",
       "source": "s4"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Fired the striking air traffic controllers of the PATCO union in 1981.",
      "sources": [
@@ -5033,6 +5119,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 4 map links that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -5104,7 +5194,9 @@
       "date": "2026-12-21",
       "record": "panama-invasion-1989"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Led the international coalition in the 1991 Gulf War that forced Iraq out of Kuwait.",
      "sources": [
@@ -5172,6 +5264,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 4 map links that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -5262,7 +5358,9 @@
       "source": "s3",
       "record": "rwanda-genocide-tutsi"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Made tough crime laws a focus of his agenda.",
      "sources": [
@@ -5322,6 +5420,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -5649,18 +5751,6 @@
      }
     },
     {
-     "text": "Impeached in December 2019 and again in January 2021; acquitted both times.",
-     "sources": [
-      "s5"
-     ],
-     "check": {
-      "status": "confirmed",
-      "quote": "impeached him in December 2019",
-      "date": "2026-12-21",
-      "source": "s5"
-     }
-    },
-    {
      "text": "Second term: sent Venezuelan men to El Salvador's CECOT prison despite a judge's order to turn the flights around; deaths in immigration detention reached a record.",
      "sources": [],
      "records": [
@@ -5700,6 +5790,20 @@
       "quote": "the president federalized National Guard units, over the objections of California's and Illinois's governors",
       "date": "2026-12-21",
       "record": "national-guard-deployments-2025"
+     }
+    }
+   ],
+   "faults": [
+    {
+     "text": "Impeached in December 2019 and again in January 2021; acquitted both times.",
+     "sources": [
+      "s5"
+     ],
+     "check": {
+      "status": "confirmed",
+      "quote": "impeached him in December 2019",
+      "date": "2026-12-21",
+      "source": "s5"
      }
     }
    ],
@@ -5761,6 +5865,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 3 map links that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -5845,7 +5953,9 @@
       "date": "2026-12-21",
       "record": "gaza-war-arms-and-funding"
      }
-    },
+    }
+   ],
+   "faults": [
     {
      "text": "Faced rising inflation.",
      "sources": [
@@ -5907,6 +6017,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 2 map links that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -5926,7 +6040,8 @@
    ]
   },
   {
-   "id": "martin-luther-king-jr", "spoke_up": true,
+   "id": "martin-luther-king-jr",
+   "spoke_up": true,
    "name": "Martin Luther King Jr.",
    "kind": "figure",
    "office": "Baptist minister and leader of the civil rights movement",
@@ -5995,7 +6110,8 @@
      }
     }
    ],
-   "bad": [
+   "bad": [],
+   "faults": [
     {
      "text": "His academic papers, including his doctoral dissertation, were later found to contain extensive plagiarism.",
      "sources": [
@@ -6104,6 +6220,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "records": [
@@ -6130,7 +6250,8 @@
    ]
   },
   {
-   "id": "malcolm-x", "spoke_up": true,
+   "id": "malcolm-x",
+   "spoke_up": true,
    "name": "Malcolm X",
    "kind": "figure",
    "office": "Minister, Nation of Islam spokesman and human rights advocate",
@@ -6176,7 +6297,8 @@
      }
     }
    ],
-   "bad": [
+   "bad": [],
+   "faults": [
     {
      "text": "As a Nation of Islam minister, preached its doctrine that white people were 'devils' and urged Black Americans to separate from whites.",
      "sources": [
@@ -6299,6 +6421,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 1 map link that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "records": [
@@ -6321,7 +6447,8 @@
    ]
   },
   {
-   "id": "frederick-douglass", "spoke_up": true,
+   "id": "frederick-douglass",
+   "spoke_up": true,
    "name": "Frederick Douglass",
    "kind": "figure",
    "office": "Abolitionist, writer and diplomat",
@@ -6375,7 +6502,8 @@
      }
     }
    ],
-   "bad": [
+   "bad": [],
+   "faults": [
     {
      "text": "Served as assistant secretary of the Santo Domingo Commission, which studied President Grant's plan to annex the Dominican Republic.",
      "sources": [
@@ -6462,6 +6590,10 @@
     {
      "date": "2026-12-21",
      "change": "Removed 1 map link that the line's text does not mention."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -6481,7 +6613,8 @@
    ]
   },
   {
-   "id": "harriet-tubman", "spoke_up": true,
+   "id": "harriet-tubman",
+   "spoke_up": true,
    "name": "Harriet Tubman",
    "kind": "figure",
    "office": "Underground Railroad conductor, Union scout and suffragist",
@@ -6577,7 +6710,8 @@
    "verified_on": "2026-12-21"
   },
   {
-   "id": "susan-b-anthony", "spoke_up": true,
+   "id": "susan-b-anthony",
+   "spoke_up": true,
    "name": "Susan B. Anthony",
    "kind": "figure",
    "office": "Suffragist and abolitionist",
@@ -6693,7 +6827,8 @@
    ]
   },
   {
-   "id": "rosa-parks", "spoke_up": true,
+   "id": "rosa-parks",
+   "spoke_up": true,
    "name": "Rosa Parks",
    "kind": "figure",
    "office": "Civil rights activist",
@@ -6809,7 +6944,8 @@
    ]
   },
   {
-   "id": "john-lewis", "spoke_up": true,
+   "id": "john-lewis",
+   "spoke_up": true,
    "name": "John Lewis",
    "kind": "figure",
    "office": "SNCC chairman and U.S. congressman from Georgia",
@@ -6901,7 +7037,8 @@
    "verified_on": "2026-12-21"
   },
   {
-   "id": "fannie-lou-hamer", "spoke_up": true,
+   "id": "fannie-lou-hamer",
+   "spoke_up": true,
    "name": "Fannie Lou Hamer",
    "kind": "figure",
    "office": "Voting rights organizer and co-founder of the Mississippi Freedom Democratic Party",
@@ -7043,7 +7180,8 @@
      }
     }
    ],
-   "bad": [
+   "bad": [],
+   "faults": [
     {
      "text": "Disagreed with King about breaking the law in protests, preferring court cases: 'I used to have a lot of fights with Martin about his theory about disobeying the law.'",
      "sources": [
@@ -7091,6 +7229,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "verified_on": "2026-12-21",
@@ -7110,7 +7252,8 @@
    ]
   },
   {
-   "id": "cesar-chavez", "spoke_up": true,
+   "id": "cesar-chavez",
+   "spoke_up": true,
    "name": "César Chávez",
    "kind": "figure",
    "office": "Farmworker organizer and co-founder of the United Farm Workers",
@@ -7231,7 +7374,8 @@
    ]
   },
   {
-   "id": "eleanor-roosevelt", "spoke_up": true,
+   "id": "eleanor-roosevelt",
+   "spoke_up": true,
    "name": "Eleanor Roosevelt",
    "kind": "figure",
    "office": "First Lady, diplomat and human rights advocate",
@@ -7323,7 +7467,8 @@
    "verified_on": "2026-12-21"
   },
   {
-   "id": "harvey-milk", "spoke_up": true,
+   "id": "harvey-milk",
+   "spoke_up": true,
    "name": "Harvey Milk",
    "kind": "figure",
    "office": "San Francisco supervisor and gay rights leader",
@@ -7988,19 +8133,6 @@
    ],
    "bad": [
     {
-     "text": "As First Lord of the Admiralty he created the disastrous 1915 Gallipoli campaign, and resigned after heavy criticism.",
-     "sources": [
-      "s1"
-     ],
-     "records": [],
-     "check": {
-      "status": "confirmed",
-      "quote": "disastrous Gallipoli campaign, which he created",
-      "date": "2026-12-21",
-      "source": "s1"
-     }
-    },
-    {
      "text": "During the 1943 Bengal famine his War Cabinet offered only a token wheat shipment, and India Secretary Leo Amery recorded Churchill meeting a plea for help with talk of 'Indians breeding like rabbits'.",
      "sources": [],
      "records": [
@@ -8022,6 +8154,21 @@
      "check": {
       "status": "confirmed",
       "quote": "firm opposition to Indian Independence",
+      "date": "2026-12-21",
+      "source": "s1"
+     }
+    }
+   ],
+   "faults": [
+    {
+     "text": "As First Lord of the Admiralty he created the disastrous 1915 Gallipoli campaign, and resigned after heavy criticism.",
+     "sources": [
+      "s1"
+     ],
+     "records": [],
+     "check": {
+      "status": "confirmed",
+      "quote": "disastrous Gallipoli campaign, which he created",
       "date": "2026-12-21",
       "source": "s1"
      }
@@ -8065,6 +8212,10 @@
     {
      "date": "2026-12-21",
      "change": "Verified: each line checked against an opened source or a published map record; lines rewritten to what the source says, unsupported lines cut."
+    },
+    {
+     "date": "2026-12-22",
+     "change": "Sorted under one rule for everyone: 'The bad' is kept for serious harm or abuse of power; other lines moved to 'Criticism and faults'."
     }
    ],
    "records": [
