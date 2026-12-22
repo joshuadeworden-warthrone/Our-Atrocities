@@ -20,7 +20,7 @@ TYPE_LABELS = {
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
     "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
-ASSET_V = "20261222c"
+ASSET_V = "20261222d"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -475,6 +475,55 @@ def portrait_of(pid):
         _PORTRAITS = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     return _PORTRAITS.get(pid)
 
+_PEOPLE_TAGS = None
+def people_tags():
+    """data/people-tags.json, checked: every tag on a person must point to a real line on their page or a listed source."""
+    global _PEOPLE_TAGS
+    if _PEOPLE_TAGS is None:
+        path = ROOT / "data" / "people-tags.json"
+        _PEOPLE_TAGS = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"groups": [], "assign": {}, "sources": {}}
+        leaders = {l["id"]: l for l in json.loads((ROOT / "data" / "leaders.json").read_text(encoding="utf-8"))["leaders"]}
+        known = {t["id"] for g in _PEOPLE_TAGS["groups"] for t in g["tags"]}
+        bad = []
+        for pid, tags in _PEOPLE_TAGS["assign"].items():
+            for tag, refs in tags.items():
+                if pid not in leaders or tag not in known or not refs:
+                    bad.append(f"{pid}/{tag}")
+                    continue
+                for r in refs:
+                    if r.startswith("src:"):
+                        ok = r[4:] in _PEOPLE_TAGS["sources"]
+                    else:
+                        lst = leaders[pid].get({"g": "good", "b": "bad", "d": "disputed"}.get(r[:1], ""), [])
+                        ok = r[1:].isdigit() and int(r[1:]) < len(lst)
+                    if not ok:
+                        bad.append(f"{pid}/{tag}/{r}")
+        if bad:
+            raise SystemExit("data/people-tags.json points to missing lines or sources: " + ", ".join(bad))
+    return _PEOPLE_TAGS
+
+def leader_tags(l):
+    """'Filed under' chips on a leader page; each links to the People filter and names the line or source behind it."""
+    T = people_tags()
+    mine = T["assign"].get(l["id"], {})
+    if not mine:
+        return ""
+    label = {t["id"]: (t["label"], g["id"]) for g in T["groups"] for t in g["tags"]}
+    order = [t["id"] for g in T["groups"] for t in g["tags"] if t["id"] in mine]
+    def why(r):
+        if r.startswith("src:"):
+            s = T["sources"][r[4:]]
+            return f"Source: {s['title']} ({s['publisher']})"
+        it = l[{"g": "good", "b": "bad", "d": "disputed"}[r[0]]][int(r[1:])]
+        return "From this page: " + it["text"]
+    chips = []
+    for tid in order:
+        r = mine[tid][0]
+        tip = e_(why(r))
+        ref = f" <a class='small' href='#line-{e_(r)}' aria-label='See the line behind {e_(label[tid][0])}'>see line</a>" if not r.startswith("src:") else f" <a class='small' href='{e_(T['sources'][r[4:]]['url'])}' rel='noopener'>source</a>"
+        chips.append(f"<span><a class='tag-chip{' milestone' if label[tid][1] == 'milestones' else ''}' href='index.html?tag={e_(tid)}' title='{tip}'>{e_(label[tid][0])}</a>{ref}</span>")
+    return "<div class='leader-tags'><span class='small'>Filed under</span>" + "".join(chips) + "</div>"
+
 def leader_body(l, by_id, prev=None, nxt=None):
     """people/<id>.html for a president or political figure: the good, the bad and what is disputed, each line cited."""
     num = {s["id"]: i + 1 for i, s in enumerate(l.get("sources", []))}
@@ -490,10 +539,10 @@ def leader_body(l, by_id, prev=None, nxt=None):
         if c.get("status") == "unconfirmed":
             return "<span class='ledger-check open'>not yet confirmed</span>"
         return ""
-    def ledger(items, empty):
+    def ledger(items, empty, pre=""):
         if not items:
             return f"<p class='muted ledger-empty'>{empty}</p>"
-        return "<ul class='ledger-list'>" + "".join(f"<li><span>{e_(it['text'])}{cite(it.get('sources', []))}{mark(it)}</span>{recs(it.get('records'))}</li>" for it in items) + "</ul>"
+        return "<ul class='ledger-list'>" + "".join(f"<li id='line-{pre}{i}'><span>{e_(it['text'])}{cite(it.get('sources', []))}{mark(it)}</span>{recs(it.get('records'))}</li>" for i, it in enumerate(items)) + "</ul>"
     pres = l.get("kind") == "president"
     if pres:
         eyebrow = " and ".join(ordinal(n) for n in l.get("number", [])) + " President of the United States"
@@ -514,15 +563,15 @@ def leader_body(l, by_id, prev=None, nxt=None):
            f"<section class='hist-hero leader-hero{' has-portrait' if pm else ''}'>{fig}<span class='eyebrow'>{e_(eyebrow)}</span><h1>{e_(l['name'])}</h1>"
            f"<p class='leader-meta'>{' · '.join(e_(m) for m in meta if m)}</p><p class='hist-summary'>{e_(l.get('summary', ''))}</p>"
            f"<div class='hist-bar'><dl class='hist-stats'><div><dt>good</dt><dd>{len(g)}</dd></div><div><dt>bad</dt><dd>{len(b)}</dd></div><div><dt>disputed</dt><dd>{len(d)}</dd></div></dl>"
-           f"<span class='chip {'published' if st == 'Published' else 'review'}'>{st}</span></div></section>",
+           f"<span class='chip {'published' if st == 'Published' else 'review'}'>{st}</span></div>{leader_tags(l)}</section>",
            "<p class='leader-method muted'>Good and bad sort documented actions by their effect on people's lives and rights, under our <a href='../methodology.html'>evidence standard</a>. They are not a party verdict, and a long list on either side does not make someone a hero or a villain. Every line cites its source; lines linked to the map open the full record.</p>",
            *([f"<section class='leader-quotes' aria-labelledby='h-words'><h2 id='h-words'>In their own words</h2>" + "".join(f"<figure class='leader-quote'><blockquote><p>{e_(q['text'])}</p></blockquote><figcaption>{e_(q.get('occasion', ''))}, {e_(fmt_date(q.get('date', '')))}{cite(q.get('sources', []))}</figcaption></figure>" for q in l.get('quotes', [])) + "</section>"] if l.get("quotes") else []),
            "<div class='ledger'>",
-           f"<section class='ledger-col ledger-good' id='good' aria-labelledby='h-good'><h2 id='h-good'>The good</h2>{ledger(g, 'Nothing recorded yet.')}</section>",
-           f"<section class='ledger-col ledger-bad' id='bad' aria-labelledby='h-bad'><h2 id='h-bad'>The bad</h2>{ledger(b, 'No serious harm found in our sources so far.')}</section>",
+           f"<section class='ledger-col ledger-good' id='good' aria-labelledby='h-good'><h2 id='h-good'>The good</h2>{ledger(g, 'Nothing recorded yet.', 'g')}</section>",
+           f"<section class='ledger-col ledger-bad' id='bad' aria-labelledby='h-bad'><h2 id='h-bad'>The bad</h2>{ledger(b, 'No serious harm found in our sources so far.', 'b')}</section>",
            "</div>"]
     if d:
-        out.append(f"<section class='hist-section' id='disputed'><div class='hist-section-head'><h2>Disputed or unresolved</h2><p class='muted'>Where the record is contested.</p></div>{ledger(d, '')}</section>")
+        out.append(f"<section class='hist-section' id='disputed'><div class='hist-section-head'><h2>Disputed or unresolved</h2><p class='muted'>Where the record is contested.</p></div>{ledger(d, '', 'd')}</section>")
     if pres:
         tl = in_office_events(l, by_id)
         if tl:
