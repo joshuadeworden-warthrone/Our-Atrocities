@@ -120,3 +120,11 @@ Two Theia boxes (or two points chosen on the map) give one plain sentence, the p
 
 ## Theia in the search bars
 Every search bar on the site uses Theia. On this page `OAConnect.wire` connects a box to her: `Theia.rankList` matches names, other names, typos and most of a question without loading anything, and when fewer than five entries match, `Theia.records` finds the records that answer the question and offers the entries that quote them, naming the record. A guess at a typo is always shown ("Theia read this as"). A new search bar needs the eye (`.theia-input-wrap` with `.theia-eye`) and one of these two functions, never its own matcher.
+
+## The front page
+
+The order is fixed: Theia with three examples, the featured webs, the map of the whole archive, then every web by topic in rows of four.
+
+- `front.examples` in `data/topic-webs.json` are the examples under the search box: `ask` is the text, `from` and `to` are points written as `web/point`. A browser test fails if an example has no documented route.
+- `card` on a web is what its photo card shows. `point` is the point its fact comes from, and the card links to that evidence. `says` is under 125 characters, and every figure in it must be on that point. `photo` is a record id, which reuses the first credited picture of that record in `data/media.json`, or an object with `src`, `alt`, `caption`, `credit` and `link` for a file in `assets/webs/`.
+- Use real, licensed pictures. When a picture is older than the story, or is a cartoon, the caption says so. If a picture cannot load, the card shows the drawing of the web.

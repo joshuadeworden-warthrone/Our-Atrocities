@@ -31,8 +31,13 @@ try{
   assert.match(await row.locator('blockquote').first().textContent(),/Book III documented the program/);
   assert(await row.locator('.web-ev a[href^="https://"]').count()>0,'evidence links to its sources');
   // Click a point in the drawing.
-  await page.waitForTimeout(800);
-  const [x,y]=await page.evaluate(()=>window.OAWeb.at('fbi'));await page.mouse.click(x,y);
+  // Opening the evidence can leave the page scrolled so that the fixed header covers this part of the map. Bring the map back into view, as a reader would.
+  await page.evaluate(()=>document.querySelector('#web-stage canvas').scrollIntoView({block:'center',behavior:'instant'}));
+  // Wait until the drawing has stopped and the point keeps its place on the screen; a fixed pause is too short on a busy machine.
+  const [x,y]=await page.evaluate(async()=>{let last='',same=0;for(let i=0;i<600&&same<12;i++){await new Promise(requestAnimationFrame);const now=window.OAWeb.at('fbi').join();same=window.OAWeb.still()&&now===last?same+1:0;last=now;}return window.OAWeb.at('fbi');});
+  await page.evaluate(()=>{window.taps=[];for(const t of ['pointerdown','pointerup','pointercancel'])document.addEventListener(t,e=>window.taps.push([t,e.target.id||e.target.className||e.target.tagName,Math.round(e.clientX),Math.round(e.clientY),Math.round(scrollY)].join(' ')),true);});
+  await page.mouse.click(x,y);
+  assert.match(await page.textContent('#web-panel h2'),/Federal Bureau of Investigation/,`a click on the point at ${Math.round(x)}, ${Math.round(y)} opens it: `+await page.evaluate(()=>[...window.taps,'now at '+window.OAWeb.at('fbi').map(Math.round),'scroll '+Math.round(scrollY)].join('; ')));
   assert.match(await page.textContent('#web-panel h2'),/Federal Bureau of Investigation/);assert.match(page.url(),/node=fbi/);
   await page.goBack();await page.waitForFunction(()=>document.querySelector('#web-panel h2').textContent.startsWith('COINTELPRO'));
   await page.click('#web-back');assert.match(await page.textContent('#web-panel h2'),/Start with a story/);
@@ -75,7 +80,13 @@ try{
   }
   // Topic webs: gallery, a point, a thread, the walk, the time slider, sharing and Back.
   page=await open('',{width:1440,height:900});
-  assert.equal(await page.locator('#tw-gallery .tw-card').count(),Object.keys(near.webs).length+1,'every web plus the chain of wars');
+  // The front page: Theia first, the archive map right under the featured webs, then the topic groups.
+  const front=await page.evaluate(()=>{const y=q=>document.querySelector(q).getBoundingClientRect().top,ids=[...document.querySelectorAll('#tw-gallery a[href^="#web="],#tw-rest h3 a')].map(a=>a.getAttribute('href').slice(5)),row=[...document.querySelectorAll('#tw-rest [aria-labelledby="tw-g-wars"] .tw-card')].map(c=>Math.round(c.getBoundingClientRect().top));
+   return {order:[y('#tw-find-all'),y('#tw-gallery'),y('#web-archive'),y('#tw-rest')],webs:new Set(ids).size,perRow:row.filter(t=>t===row[0]).length,bare:[...document.querySelectorAll('.is-photo')].filter(c=>!c.querySelector('.tw-fact a')||(c.querySelector('img')&&(!c.querySelector('img').alt||!c.querySelector('figcaption a').textContent))).length};});
+  assert.deepEqual(front.order,[...front.order].sort((a,b)=>a-b));assert.equal(front.webs,Object.keys(near.webs).length+1,'every web plus the chain of wars');assert.equal(front.perRow,4,'four cards in a row');assert.equal(front.bare,0,'every card has a sourced fact, and every picture a credit');
+  const asks=await page.locator('.tw-asks a').count();assert.equal(asks,3);
+  for(let i=0;i<asks;i++){await page.locator('.tw-asks a').nth(i).click();await page.waitForFunction(()=>/documented step|No documented route/.test(document.querySelector('#tw-body').textContent));assert.match(await page.textContent('#tw-body'),/\d+ documented step/,'each example has an answer');await page.goto(base+'web.html');await page.waitForSelector('.tw-asks a');}
+  await page.locator('.tw-fact a').first().click();await page.waitForSelector('#tw-body blockquote',{state:'attached'});await page.goto(base+'web.html');await page.waitForSelector('#tw-gallery .tw-card');
   await page.click('#tw-gallery a[href="#web=jeffrey-epstein"]');await page.waitForSelector('#tw-view:not([hidden]) .tw-point',{state:'attached'});
   assert.equal(await page.textContent('#tw-title'),'Jeffrey Epstein');
   assert.equal(await page.locator('.tw-point:visible').count(),4,'a web opens on four key points');assert.equal(await page.locator('.tw-brief li').count(),4);assert(await page.locator('.tw-foot').isHidden(),'the opening view keeps the other tools away');
@@ -132,7 +143,7 @@ try{
   assert.deepEqual(page.errors,[]);await page.close();
   // The index of webs, comparing, what changed, and saving.
   const all=JSON.parse(readFileSync(new URL('../data/topics.json',import.meta.url)));
-  page=await open('',{width:1440,height:900});assert.equal(await page.locator('.tw-news li').count(),6);assert(all.changes.every((c,i)=>!i||c.date<=all.changes[i-1].date),'newest change first');
+  page=await open('',{width:1440,height:900});assert.equal(await page.locator('.tw-news li').count(),3);assert(all.changes.every((c,i)=>!i||c.date<=all.changes[i-1].date),'newest change first');
   await page.locator('.tw-news a').first().click();await page.waitForSelector('.tw-changed');
   await page.goto(base+'web.html#web=all-webs');await page.waitForFunction(()=>document.querySelector('#tw-title').textContent==='How the webs link');
   assert.equal(await page.locator('.tw-point').count(),all.webs.length);assert.equal(await page.locator('.tw-knot').count(),all.pairs.length);
