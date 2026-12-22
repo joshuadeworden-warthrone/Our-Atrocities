@@ -27,7 +27,7 @@ const inView=async(p,sel)=>p.$eval(sel,el=>{const r=el.getBoundingClientRect();c
 const which=process.argv[2]||'all';
 // Desktop atlas
 if(which==='all'||which==='desktop'){
-const {ctx,p}=await open('desktop',1280,800,'index.html#event=federal-indian-boarding-schools');
+const {ctx,p}=await open('desktop',1280,800,'atlas.html#event=federal-indian-boarding-schools');
 check((await p.$$('.oa-claim')).length===7,'desktop: 7 statements linked');
 const sameLine=await p.$eval('.oa-claim[data-claim="c1"]',a=>{const r=a.getClientRects();const last=r[r.length-1];const ref=a.nextElementSibling.getBoundingClientRect();return Math.abs(ref.top-last.top)<8;});
 check(sameLine,'desktop: citation numbers stay on the sentence line');
@@ -75,7 +75,7 @@ await shot(p,'.oa-proof',out+'desktop-panel-quote.png');
 check(p.errs.length===0,'desktop: no page errors '+p.errs.join('|'));
 await ctx.close();}
 if(which==='all'||which==='phone'){
-for(const [path,tag] of [['events/federal-indian-boarding-schools.html?view=text','phone-text'],['index.html#event=federal-indian-boarding-schools','phone-atlas']]){
+for(const [path,tag] of [['events/federal-indian-boarding-schools.html?view=text','phone-text'],['atlas.html#event=federal-indian-boarding-schools','phone-atlas']]){
 const {ctx,p}=await open(tag,390,844,path,{touch:true,prefs:{quality:'lite'}});
 check((await p.$$('.oa-claim')).length===7,tag+': 7 statements');
 await (await p.$('.oa-claim-intro')).scrollIntoViewIfNeeded();await p.waitForTimeout(300);
@@ -98,12 +98,12 @@ check(!!(await p.$('#proof-federal-indian-boarding-schools-c4')),'deep link open
 check(!(await p.$('.oa-proof.is-entering')),'reduced motion: no entrance animation');
 if(out)await p.screenshot({path:out+'deeplink.png',timeout:15000}).catch(()=>console.log('     (screenshot skipped)'));
 await ctx.close();
-const es=await open('es',1280,800,'index.html#event=federal-indian-boarding-schools',{prefs:{lang:'es'}});
+const es=await open('es',1280,800,'atlas.html#event=federal-indian-boarding-schools',{prefs:{lang:'es'}});
 await es.p.click('.oa-claim[data-claim="c1"]');await es.p.waitForTimeout(800);
 check(/Pruebas de esta afirmación/.test(await es.p.$eval('.oa-proof',el=>el.textContent)),'Spanish: label headings translated');
 await shot(es.p,'.oa-proof',out+'es-panel.png');
 await es.ctx.close();
-const hc=await open('hc',1280,800,'index.html#event=federal-indian-boarding-schools',{prefs:{contrast:'on',text:'large'}});
+const hc=await open('hc',1280,800,'atlas.html#event=federal-indian-boarding-schools',{prefs:{contrast:'on',text:'large'}});
 await hc.p.click('.oa-claim[data-claim="c4"]');await hc.p.waitForTimeout(800);
 await shot(hc.p,'.oa-proof',out+'contrast-large-panel.png');
 check(hc.p.errs.length===0,'contrast: no errors');

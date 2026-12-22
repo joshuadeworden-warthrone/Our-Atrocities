@@ -77,10 +77,10 @@
   var TEXT_VIEW = /[?&]view=text\b/.test(location.search);
   if (TEXT_VIEW) document.documentElement.classList.add('text-view');
   // A browser refresh always starts fresh: no story open, camera over the U.S. On an event page
-  // (events/<id>.html) the address returns to the home page, so the reload doesn't reopen that story.
+  // (events/<id>.html) the address returns to the Atlas, so the reload doesn't reopen that story.
   var NAV = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
   if (NAV.type === 'reload' && !TEXT_VIEW) {
-    if (window.OA_START) { window.OA_START = null; try { history.replaceState(null, '', document.baseURI); } catch (e) {} }
+    if (window.OA_START) { window.OA_START = null; try { history.replaceState(null, '', new URL('atlas.html', document.baseURI)); } catch (e) {} }
     else if (/(^|[#&])(event|person)=/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   }
   // The timeline opens on 1992 to today (Joshua, Dec 18; was 1900). Older events (such as the Mongol conquests) appear when the
@@ -848,7 +848,7 @@
     var sources=e.sources||[],primary=sources.filter(function(x){return x.tier===1;}).length,archived=sources.filter(function(x){return !!x.archived_url;}).length;
     h += '<div class="oa-provenance"><div><strong>'+sources.length+'</strong><span>Source citations</span></div><div><strong>'+primary+'</strong><span>Primary records</span></div><div><strong>'+archived+'</strong><span>Archived links</span></div></div><p class="oa-provenance-note">'+(e.last_checked?'Recorded review date: '+esc(e.last_checked)+'. ':'No recorded review date. ')+'Source counts are not a measure of certainty.</p>';
 
-    h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="library.html">Evidence Vault</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
+    h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="index.html">Evidence Vault</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
     return h;
   }
   function storyHtml(e) {
@@ -1835,7 +1835,7 @@
       if (ws) { openWorksheet(ws.getAttribute('data-worksheet')); return; }
       var b = ev.target.closest('[data-lesson]'), r = ev.target.closest('[data-restart]');
       var ln = ev.target.closest('[data-lesson-link]');
-      if (ln) { copyText(siteBase() + '#lesson=' + ln.getAttribute('data-lesson-link'), ln, 'Link copied'); return; }
+      if (ln) { copyText(siteBase() + 'atlas.html#lesson=' + ln.getAttribute('data-lesson-link'), ln, 'Link copied'); return; }
       if (r) { resetLesson(r.getAttribute('data-restart')); startTour(r.getAttribute('data-restart'), false); }
       else if (b) startTour(b.getAttribute('data-lesson'), true);
     });
@@ -2288,7 +2288,7 @@
     var label = state.ask && askCache.corrected || query;
     chip.innerHTML = '<span class="theia-eye" aria-hidden="true"></span><button type="button" class="ask-q" data-ask-edit title="Change this search">' + esc(label) + '</button>' +
       '<span class="ask-n">' + (!ready ? 'Looking\u2026' : shown.length ? shown.length + ' on the globe' : 'Nothing on the globe') + '</span>' +
-      '<a class="ask-lib" href="library.html?q=' + encodeURIComponent(label) + '">Evidence Vault</a>' +
+      '<a class="ask-lib" href="index.html?q=' + encodeURIComponent(label) + '">Evidence Vault</a>' +
       '<button type="button" class="ask-clear" data-ask-clear aria-label="Clear the search from the globe">Clear</button>';
   }
   function update() {
@@ -2359,7 +2359,7 @@
       } catch (err) {
         globe = null; console.warn('Globe unavailable:', err);
         if(window.OAAtlas) window.OAAtlas.fail('WebGL could not initialize. You can still use the 2D map or records list.');
-        else $('globe').innerHTML = '<p class="noscript">The globe is unavailable. <a href="library.html">Open the Evidence Vault</a>.</p>';
+        else $('globe').innerHTML = '<p class="noscript">The globe is unavailable. <a href="index.html">Open the Evidence Vault</a>.</p>';
         if(window.topojson && window.OAAtlas)Promise.all([getJson('assets/vendor/countries-110m.json'),getJson('assets/vendor/us-states-10m.json').catch(function(){return null;})]).then(function(res){
           var f=topojson.feature(res[0],res[0].objects.countries).features,st=res[1]?topojson.feature(res[1],res[1].objects.states).features:[];
           f.forEach(function(x){x.properties.kind='country';});st.forEach(function(x){x.properties.kind='state';});

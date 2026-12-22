@@ -22,7 +22,7 @@ const server = http.createServer((req, res) => {
   // The cards come from the reading view, which has the same data but no 3D globe to slow it down.
   const drawers = await Promise.all([0, 1, 2].map(openPage));
   await Promise.all(drawers.map(async (page) => {
-    await page.goto(`http://localhost:${port}/index.html?view=text`);
+    await page.goto(`http://localhost:${port}/atlas.html?view=text`);
     await page.waitForFunction(() => window.OACards && window.topojson && window.OurAtrocities && window.OurAtrocities.ids().events.length, null, { timeout: 60000 });
   }));
   const all = await drawers[0].evaluate(() => { const x = window.OurAtrocities.ids(); return x.events.concat(x.people); });
@@ -37,7 +37,7 @@ const server = http.createServer((req, res) => {
   }));
   if (process.argv.includes('--cards-only')) { console.log(`Wrote ${n} preview images`); await b.close(); server.close(); return; }
   const p = await openPage();
-  await p.goto(`http://localhost:${port}/`, { waitUntil: 'networkidle' }); await p.waitForTimeout(4000);
+  await p.goto(`http://localhost:${port}/atlas.html`, { waitUntil: 'networkidle' }); await p.waitForTimeout(4000);
   // Home page preview: the globe with the title.
   await p.evaluate(() => { document.getElementById('topics').hidden = true; document.querySelectorAll('.legend,.timeline,.foot,.otd-btn,#topics-open,.views,#theia').forEach(el => el.style.display = 'none');
     const t = document.createElement('div'); t.style.cssText = 'position:fixed;left:60px;bottom:70px;z-index:99;font:400 64px Georgia,serif;color:#fff;text-shadow:0 2px 20px #000';
