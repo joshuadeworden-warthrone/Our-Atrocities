@@ -6064,7 +6064,13 @@
    "card": {
     "point": "nameless",
     "says": "At least half of the soldiers who died were never identified.",
-    "photo": "american-civil-war"
+    "photo": {
+     "src": "assets/webs/civil-war.jpg",
+     "alt": "Crowded prison stockade at Andersonville with makeshift shelters",
+     "caption": "Andersonville Prison, Georgia, photographed from the stockade by A. J. Riddle, August 17, 1864. Cropped to the photograph.",
+     "credit": "Library of Congress, no known restrictions",
+     "link": "https://www.loc.gov/item/2017650848/"
+    }
    }
   },
   {
