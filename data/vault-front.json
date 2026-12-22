@@ -1,11 +1,136 @@
 {
-  "_note": "What the Evidence Vault front page shows. scripts/build_pages.py writes it into index.html. Records and people must be published. A photo must be one kept in assets/cards (data/card-photos.json), never one on that file's skip list. One record and one person show each day, in this order.",
-  "records": ["march-on-washington-and-selma", "federal-indian-boarding-schools", "mexican-repatriation-1930s", "canada-residential-schools", "kent-state-shootings", "agent-orange", "east-st-louis-massacre-1917", "stolen-generations", "convict-leasing", "marshall-islands-nuclear-testing", "mau-mau-emergency", "bp-deepwater-horizon"],
-  "people": [
-    {"id": "viola-fletcher", "photo_of": "tulsa-race-massacre"},
-    {"id": "fred-korematsu", "photo": "assets/portraits/fred-korematsu.jpg", "focus": "50% 5%"},
-    {"id": "charles-pollard", "photo_of": "tuskegee-syphilis-study"}
+  "_note": "What the Evidence Vault front page shows. scripts/build_pages.py writes it into index.html, and scripts/build_vault_wall.py makes the two pictures from the wall and human_cost lists. Records and people must be published. A photo must be one kept in assets/cards (data/card-photos.json), never one on that file's skip list. One record and one person show each day, in this order. scripts/test_vault_front.mjs checks that each question finds its record first.",
+  "records": [
+    "march-on-washington-and-selma",
+    "federal-indian-boarding-schools",
+    "mexican-repatriation-1930s",
+    "canada-residential-schools",
+    "kent-state-shootings",
+    "agent-orange",
+    "east-st-louis-massacre-1917",
+    "stolen-generations",
+    "convict-leasing",
+    "marshall-islands-nuclear-testing",
+    "mau-mau-emergency",
+    "bp-deepwater-horizon"
   ],
-  "lesson": {"id": "slavery-race", "photo_of": "jim-crow-segregation"},
-  "searches": ["Tuskegee", "Japanese American incarceration", "CIA mind control", "Agent Orange"]
+  "people": [
+    {
+      "id": "viola-fletcher",
+      "photo_of": "tulsa-race-massacre"
+    },
+    {
+      "id": "fred-korematsu",
+      "photo": "assets/portraits/fred-korematsu.jpg",
+      "focus": "50% 5%"
+    },
+    {
+      "id": "charles-pollard",
+      "photo_of": "tuskegee-syphilis-study"
+    }
+  ],
+  "lesson": {
+    "id": "slavery-race",
+    "photo_of": "jim-crow-segregation"
+  },
+  "searches": [
+    {
+      "ask": "Who exposed the Tuskegee study?",
+      "es": "¿Quién denunció el estudio de Tuskegee?",
+      "finds": "tuskegee-syphilis-study"
+    },
+    {
+      "ask": "What was Operation Northwoods?",
+      "es": "¿Qué fue la Operación Northwoods?",
+      "finds": "operation-northwoods"
+    },
+    {
+      "ask": "Who was taken to Indian boarding schools?",
+      "es": "¿A quiénes llevaron a los internados indígenas?",
+      "finds": "federal-indian-boarding-schools"
+    },
+    {
+      "ask": "How did Purdue Pharma sell OxyContin?",
+      "es": "¿Cómo vendió Purdue Pharma el OxyContin?",
+      "finds": "purdue-pharma-oxycontin"
+    },
+    {
+      "ask": "Who lived near the Nevada nuclear tests?",
+      "es": "¿Quiénes vivían cerca de las pruebas nucleares de Nevada?",
+      "finds": "nevada-test-site-downwinders"
+    },
+    {
+      "ask": "What did Agent Orange do to people?",
+      "es": "¿Qué le hizo el Agente Naranja a la gente?",
+      "finds": "agent-orange"
+    }
+  ],
+  "wall": {
+    "_note": "Public-domain documents only. Names are files in assets/documents or records in assets/cards.",
+    "columns": [
+      [
+        "nine-eleven-unresolved-questions",
+        "brown"
+      ],
+      [
+        "operation-northwoods",
+        "dawes-act-allotment"
+      ],
+      [
+        "dred-scott",
+        "colonization-of-the-americas"
+      ],
+      [
+        "california-genocide",
+        "plessy",
+        "standard-oil"
+      ],
+      [
+        "cia-contras-crack",
+        "figueiredo-report-indigenous-abuses"
+      ],
+      [
+        "operation-chaos-shamrock-minaret",
+        "big-tobacco-concealment"
+      ],
+      [
+        "operation-snow-white",
+        "cruikshank"
+      ]
+    ]
+  },
+  "human_cost": {
+    "portraits": [
+      {
+        "id": "anne-frank",
+        "x": 0.5,
+        "y": 0.2,
+        "width": 0.36
+      },
+      {
+        "id": "zitkala-sa",
+        "x": 0.47,
+        "y": 0.2,
+        "width": 0.42
+      },
+      {
+        "id": "settela-steinbach",
+        "x": 0.4,
+        "y": 0.3,
+        "width": 0.23
+      },
+      {
+        "id": "vann-nath",
+        "x": 0.62,
+        "y": 0.16,
+        "width": 0.46
+      },
+      {
+        "id": "fred-korematsu",
+        "x": 0.48,
+        "y": 0.2,
+        "width": 0.48
+      }
+    ]
+  }
 }

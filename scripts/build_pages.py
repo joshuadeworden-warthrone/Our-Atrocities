@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261225d"
+ASSET_V = "20261225e"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -299,7 +299,7 @@ def vault_front(page_html, events, people):
     read = lambda name: json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
     cfg, cards, media, tours = read("vault-front.json"), read("card-photos.json"), read("media.json")["events"], read("tours.json")
     by_id, folk = {e["id"]: e for e in events}, {p["id"]: p for p in people}
-    bad = [i for i in cfg["records"] if by_id.get(i, {}).get("status") != "published"] + [p["id"] for p in cfg["people"] if folk.get(p["id"], {}).get("status") != "published"]
+    bad = [i for i in cfg["records"] if by_id.get(i, {}).get("status") != "published"] + [q["finds"] for q in cfg["searches"] if by_id.get(q["finds"], {}).get("status") != "published"] + [p["id"] for p in cfg["people"] + cfg["human_cost"]["portraits"] if folk.get(p["id"], {}).get("status") != "published"]
     if bad: raise SystemExit("data/vault-front.json may only show published entries: " + ", ".join(bad))
     def photo(eid):
         card = cards["photos"].get(eid)
@@ -323,14 +323,25 @@ def vault_front(page_html, events, people):
         else:
             m = portrait_of(p["id"])
             img, credit = f'<img src="{e_(c["photo"])}" alt="{e_(m["alt"])}" loading="lazy" style="object-position:{e_(c["focus"])}">', f'<a href="{e_(m["link"])}" target="_blank" rel="noopener">{e_(m["credit"])}</a>, {e_(m["license"])}'
-        persons.append(f'<article class="vault-door vault-person" hidden>{img}<h3><a href="people/{e_(p["id"])}.html?view=text"><span data-es="Lee la historia de una persona">Read one person\'s story</span></a></h3>'
+        persons.append(f'<article class="vault-side vault-person" hidden>{img}<h3><a href="people/{e_(p["id"])}.html?view=text"><span data-es="Lee la historia de una persona">Read one person\'s story</span></a></h3>'
                        f'<p><b>{e_(p["name"])}.</b> {e_(p["role"])}.</p><p class="vault-credit">{credit}</p></article>')
     lesson = tours[cfg["lesson"]["id"]]
     img, credit = photo(cfg["lesson"]["photo_of"])
     stops = len(lesson["steps"])
+    link = lambda x: f'<a href="{e_(x["link"])}" target="_blank" rel="noopener">{e_(x["credit"].rstrip("."))}</a>'
+    papers, documents = read("web-documents.json"), []
+    for name in dict.fromkeys(n for column in cfg["wall"]["columns"] for n in column):
+        if name in papers: documents.append(f'<li>{e_(papers[name]["title"])}. {link(papers[name])}</li>')
+        else: documents.append(f"<li>{photo(name)[1]}</li>")
+    for q in cfg["searches"]: documents.append(f'<li>{photo(q["finds"])[1]}</li>')
+    faces = [(folk[f["id"]]["name"], portrait_of(f["id"])) for f in cfg["human_cost"]["portraits"]]
+    licence = lambda m: f', <a href="{e_(m["license_url"])}" target="_blank" rel="noopener">{e_(m["license"])}</a>' if m.get("license_url") else f', {e_(m["license"].lower())}'
     parts = {
         "counts": f'<b>{len(events):,}</b> <span data-es="registros">records</span> · <b>{sum(len(e.get("sources", [])) for e in events):,}</b> <span data-es="citas de fuentes">source citations</span> · <b>{sum(1 for e in events if e.get("status") == "published"):,}</b> <span data-es="publicados; los demás siguen en revisión">published, the rest still under review</span>',
-        "searches": "".join(f'<a href="index.html?q={quote(q)}">{e_(q)}</a>' for q in cfg["searches"]),
+        "searches": "".join(f'<li><a href="index.html?q={quote(q["ask"])}" data-finds="{e_(q["finds"])}"><img src="assets/img/vault-ask/{e_(q["finds"])}.webp" alt="" width="176" height="176"><span data-es="{e_(q["es"])}">{e_(q["ask"])}</span></a></li>' for q in cfg["searches"]),
+        "documents": "".join(dict.fromkeys(documents)),
+        "human-cost": f'<b data-es="El costo humano.">Human Cost.</b> <span data-es="{sum(p["status"] == "published" for p in people)} historias publicadas de personas detrás de los registros.">{sum(p["status"] == "published" for p in people)} published life stories of the people behind the records.</span>',
+        "faces": "".join(f"<li>{e_(n)}. {link(m)}{licence(m)}</li>" for n, m in faces),
         "days": "".join(days),
         "people": "".join(persons),
         "lesson": f'{img}<h3><a href="atlas.html#lesson={e_(cfg["lesson"]["id"])}"><span data-es="Haz una lección corta">Take a short lesson</span></a></h3><p><b>{e_(lesson["title"])}.</b> {stops} <span data-es="paradas en el globo, a tu ritmo.">stops on the globe, at your own pace.</span></p><p class="vault-credit">{credit}</p>',
