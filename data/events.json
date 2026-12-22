@@ -1319,7 +1319,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1332,6 +1332,10 @@
       {
         "date": "2026-12-22",
         "change": "Added 'Who exposed it' (Darby) with a new source"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "abu-ghraib",
@@ -1460,6 +1464,76 @@
         "url": "https://www.npr.org/2006/08/15/5651609/abu-ghraib-whistleblower-speaks-out",
         "archived_url": "",
         "checked": "2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "ICRC statement on its visits to detainees in Iraq (2004)",
+        "publisher": "International Committee of the Red Cross",
+        "url": "https://www.icrc.org/eng/resources/documents/news-release/2009-and-earlier/5yrl67.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Red Cross report on the treatment of detainees in Iraq (May 2004)",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/id/wbna4944094",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Officer’s Abu Ghraib conviction thrown out (January 2008)",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/id/wbna22594842",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "General demoted over Abu Ghraib (May 2005)",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/id/wbna7752395",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "Colonel fined and reprimanded over Abu Ghraib (May 2005)",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/news/amp/wbna7820741",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "Fourth Circuit overturns Abu Ghraib verdict against CACI (September 29, 2026)",
+        "publisher": "Virginia Lawyers Weekly",
+        "url": "https://valawyersweekly.com/2026/09/29/fourth-circuit-overturns-abu-ghraib-verdict-caci/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s13",
+        "tier": 1,
+        "title": "42 U.S. Code § 2000dd-2: Limitation on interrogation techniques",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "url": "https://www.law.cornell.edu/uscode/text/42/2000dd-2",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -1475,7 +1549,120 @@
         "what_they_did": "Found the abuse photos on a CD that Charles Graner gave him, and alerted the Army's Criminal Investigation Division. He then cooperated with the prosecutions [s6].",
         "what_happened_after": "His identity as the whistleblower was made public in May 2004, and when he returned to the United States he was placed in protective custody [s6]."
       }
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "March to November 2003",
+          "who": "The International Committee of the Red Cross",
+          "text": "Its delegates made 29 visits to 14 places of detention in Iraq between March 31 and October 24, 2003, and made “repeated requests to the coalition authorities that they take corrective action.” [s7]",
+          "then": "It told U.S. officials in person and in writing from March to November 2003, and gave them a full report in February 2004. The photographs became public that April. [s8]"
+        },
+        {
+          "when": "October 2003",
+          "who": "Red Cross visitors inside Abu Ghraib",
+          "text": "They saw detainees held “completely naked in totally empty concrete cells and in total darkness.” [s8]",
+          "then": "The officer in charge told them it was “part of the process.” [s8]"
+        }
+      ],
+      "failed": {
+        "intro": "The Army’s own inquiry, led by Maj. Gen. Antonio Taguba, found failures of training, command and honesty before the photographs were public.",
+        "steps": [
+          {
+            "when": "Before the abuse",
+            "name": "Training",
+            "had": "Military police units sent to guard thousands of detainees.",
+            "did": "The inquiry found that they “had received no training in detention/internee operations.” [s1]"
+          },
+          {
+            "when": "After May 2003",
+            "name": "The 800th Military Police Brigade",
+            "had": "Abuse of detainees at another prison, Camp Bucca, in May 2003.",
+            "did": "The inquiry found no evidence that the commander “ever directed corrective training” afterward. [s1]"
+          },
+          {
+            "when": "2003",
+            "name": "Hidden detainees",
+            "had": "A duty to record every person held.",
+            "did": "Some were held “without accounting for them” and moved around the prison to avoid a visiting Red Cross team. The inquiry called this “contrary to Army Doctrine, and in violation of international law.” [s1]"
+          },
+          {
+            "when": "From December 2002",
+            "name": "Senior officials",
+            "had": "The power to say which interrogation methods were allowed.",
+            "did": "Aggressive techniques approved for Guantanamo spread to Iraq. A Senate committee tied the abuse to policies that senior officials approved. [s2][s5]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Paul Wolfowitz, Deputy Secretary of Defense",
+          "when": "May 2004",
+          "said": "He blamed a few “bad apples.” [s5]",
+          "record": "The Senate Armed Services Committee found in 2008 that the abuse “was not simply the result of a few soldiers acting on their own.” [s5]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Spc. Charles Graner",
+          "role": "Military police guard",
+          "outcome": "convicted",
+          "text": "Sentenced to ten years in January 2005. [s4]"
+        },
+        {
+          "name": "Lower-ranking soldiers",
+          "role": "",
+          "outcome": "convicted",
+          "text": "Eleven were convicted. As of January 2008, no officer or civilian leader had been held criminally responsible. [s9]"
+        },
+        {
+          "name": "Lt. Col. Steven Jordan",
+          "role": "Head of the interrogation center",
+          "outcome": "acquitted",
+          "text": "The only officer court-martialed. He was acquitted of failing to supervise the soldiers, and his one conviction, for disobeying an order, was thrown out in January 2008. [s9]"
+        },
+        {
+          "name": "Col. Thomas Pappas",
+          "role": "Military intelligence commander",
+          "outcome": "disciplined",
+          "text": "Fined $8,000 and reprimanded, but not charged. [s11]"
+        },
+        {
+          "name": "Brig. Gen. Janis Karpinski",
+          "role": "Commander of the 800th Military Police Brigade",
+          "outcome": "disciplined",
+          "text": "Relieved of command, reprimanded and demoted to colonel. The review substantiated dereliction of duty. [s10]"
+        },
+        {
+          "name": "Lt. Gen. Ricardo Sanchez",
+          "role": "Top U.S. commander in Iraq",
+          "outcome": "none",
+          "text": "Cleared by the Army’s review. Only one officer was court-martialed, Lt. Col. Jordan. [s9][s10]"
+        },
+        {
+          "name": "CACI",
+          "role": "Contractor that supplied interrogators",
+          "outcome": "overturned",
+          "text": "A jury awarded former detainees $42 million in 2024. An appeals court upheld that in March 2026, then overturned it in August 2026 after a Supreme Court ruling in another case. [s12]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "January 2005",
+            "text": "The first long prison sentence for the abuse was handed down. [s4]"
+          },
+          {
+            "when": "December 2008",
+            "text": "The Senate Armed Services Committee traced the abuse to policy, not only to the guards. [s5]"
+          }
+        ],
+        "never": [
+          "The detainees who won $42 million in court lost the award on appeal. [s12]"
+        ],
+        "today": "U.S. law limits interrogators to the methods in the Army Field Manual and requires that the Red Cross get “notification of, and prompt access to” detainees held in armed conflict. The interrogation limit does not cover the FBI, Homeland Security or other federal law enforcement. [s13]"
+      }
+    }
   },
   {
     "status": "published",
@@ -2922,7 +3109,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -2939,6 +3126,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: U.S. role paragraph rewritten to the NATO operations page; US brokering and ICTY claims moved to additions."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: how it was carried out, how the world failed to stop it, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "srebrenica-genocide",
@@ -3059,6 +3250,66 @@
         "archived_url": "https://web.archive.org/web/20261213093340/https://www.nato.int/en/what-we-do/operations-and-missions/peace-support-operations-in-bosnia-and-herzegovina-1995-2004",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The Fall of Srebrenica and the Failure of U.N. Peacekeeping (October 15, 1995)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/reports/1995/10/15/fall-srebrenica-and-failure-un-peacekeeping",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Report on the UN Secretary-General’s 1999 review of Srebrenica",
+        "publisher": "Institute for War and Peace Reporting",
+        "url": "https://iwpr.net/jn8y5hz1",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Secretary-General’s message on the tenth anniversary of the Srebrenica massacre (2005)",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/sg/en/node/189336",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Dutch State bears very limited liability in Mothers of Srebrenica case (July 2019)",
+        "publisher": "Supreme Court of the Netherlands",
+        "url": "https://www.hogeraad.nl/actueel/nieuwsoverzicht/2019/juli/dutch-state-bears-very-limited-liability-mothers-srebrenica-case",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Dutch government resigns over Srebrenica report (April 17, 2002)",
+        "publisher": "Radio Free Europe/Radio Liberty",
+        "url": "https://www.rferl.org/a/1099435.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "Speech by the Netherlands Minister of Defence at the Srebrenica commemoration in Potočari (July 11, 2022)",
+        "publisher": "Ministry of Defence of the Netherlands",
+        "url": "https://www.ministryofdefence.nl/documents/2022/07/11/speech-by-the-netherlands-minister-of-defence-kajsa-ollongren-at-the-srebrenica-commemoration-in-potocari",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [],
@@ -3075,7 +3326,136 @@
       "Add the 2021 IRMCT appeal judgment date for Mladić's life sentence.",
       "Add sources for the US brokering the Dayton talks (Holbrooke) and US backing of the ICTY."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "accountability": {
+      "carried": {
+        "intro": "The killing was organized. The tribunal’s judgements set out the steps.",
+        "steps": [
+          {
+            "when": "July 11, 1995",
+            "name": "The enclave is taken",
+            "text": "Bosnian Serb forces captured the town, which the UN had declared a “safe area.” [s2]"
+          },
+          {
+            "when": "From July 12",
+            "name": "Families are divided",
+            "text": "Soldiers “systematically separated” the men and boys from the women and children. [s3]"
+          },
+          {
+            "when": "The same days",
+            "name": "Women and children are removed",
+            "text": "About 25,000 people were moved out “in convoys of buses and trucks.” [s3]"
+          },
+          {
+            "when": "From July 13",
+            "name": "The men are killed",
+            "text": "They were “bussed to various execution sites.” [s3] Between seven and eight thousand were killed. [s1]"
+          }
+        ]
+      },
+      "failed": {
+        "title": "How the world failed to stop it",
+        "intro": "Srebrenica was under UN protection, with Dutch peacekeepers inside it.",
+        "steps": [
+          {
+            "when": "Early July 1995",
+            "name": "UN officials",
+            "had": "Signs of a Bosnian Serb advance on the enclave.",
+            "did": "Human Rights Watch found that “instead of heeding these warning signals, U.N. officials initially brushed off the Bosnian Serb incursions.” [s6]"
+          },
+          {
+            "when": "July 8 to 11, 1995",
+            "name": "UN commanders",
+            "had": "Requests for air support to hold back the attack.",
+            "did": "A request on July 8 was reportedly turned down. On July 11 “the request was again denied by Gen. Bernard Janvier,” the UN force commander. [s6]"
+          },
+          {
+            "when": "July 13, 1995",
+            "name": "The Dutch battalion",
+            "had": "About 350 men sheltering inside its compound.",
+            "did": "The Dutch Supreme Court found that it “failed to offer these 350 male refugees the choice to stay where they were.” [s9]"
+          },
+          {
+            "when": "1995",
+            "name": "Serbia",
+            "had": "A duty under the Genocide Convention to prevent genocide.",
+            "did": "The International Court of Justice ruled that it violated that duty. [s2]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "What the women were told about the men",
+          "when": "July 1995",
+          "said": "The men “would follow later.” [s3]",
+          "record": "The judges wrote: “They never followed.” [s3]"
+        },
+        {
+          "who": "What captured men were told",
+          "when": "July 13, 1995",
+          "said": "That they would be taken to Bratunac to be exchanged. [s3]",
+          "record": "The tribunal called these “misleading assurances.” The men were taken to be killed. [s3]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Ratko Mladić",
+          "role": "Commander of the Bosnian Serb army",
+          "outcome": "convicted",
+          "text": "Convicted of genocide in 2017 and sentenced to life in prison. [s3][s4]"
+        },
+        {
+          "name": "Radovan Karadžić",
+          "role": "Bosnian Serb president",
+          "outcome": "convicted",
+          "text": "Sentenced to 40 years, raised to life in prison on appeal in March 2019. [s4]"
+        },
+        {
+          "name": "Radislav Krstić",
+          "role": "Commander of the Drina Corps",
+          "outcome": "convicted",
+          "text": "Sentenced to 35 years. His appeal judgement “calls the massacre at Srebrenica by its proper name: genocide.” [s1]"
+        },
+        {
+          "name": "Vujadin Popović and Ljubiša Beara",
+          "role": "Bosnian Serb army security officers",
+          "outcome": "convicted",
+          "text": "Both sentenced to life in prison. [s4]"
+        },
+        {
+          "name": "All those tried by the tribunal",
+          "role": "",
+          "outcome": "mixed",
+          "text": "Twenty people were tried for crimes at Srebrenica. Eighteen were convicted, seven of them of genocide. [s4]"
+        },
+        {
+          "name": "The Dutch State",
+          "role": "",
+          "outcome": "paid",
+          "text": "Held liable in 2019 for 10 percent of the damages suffered by the families of about 350 men. [s9]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "1999",
+            "text": "A UN review admitted failure “through error, misjudgement and an inability to recognise the scope of the evil confronting us.” [s7]"
+          },
+          {
+            "when": "April 2002",
+            "text": "The Dutch government resigned after a five-year study of its role. [s10]"
+          },
+          {
+            "when": "2005",
+            "text": "UN Secretary-General Kofi Annan said, “we cannot evade our own share of responsibility.” [s8]"
+          },
+          {
+            "when": "July 2022",
+            "text": "The Dutch defense minister told survivors, “we offer our deepest apologies.” [s11]"
+          }
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -10495,13 +10875,23 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "The FBI’s Compliance with the Attorney General’s Investigative Guidelines, chapter 2 (September 2005)",
+        "publisher": "Office of the Inspector General, U.S. Department of Justice",
+        "url": "https://oig.justice.gov/special/0509/chapter2.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
       "mlk-assassination-conspiracy",
       "operation-chaos-shamrock-minaret"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -10510,6 +10900,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified: Book III read (Senate copy would not load; AARC copy used). King letter and Hampton facts given their own sources; dropped an unsourced 'later operations' position."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: how it was carried out, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "theory": {
@@ -10605,7 +10999,71 @@
         "how": "inquiry",
         "quote": "Church Committee publishes Book III on domestic intelligence abuses"
       }
-    ]
+    ],
+    "accountability": {
+      "carried": {
+        "intro": "These were planned operations, approved on paper. The Church Committee called them “a sophisticated vigilante operation.” [s1]",
+        "steps": [
+          {
+            "when": "From 1956",
+            "name": "Proposals go up to headquarters",
+            "text": "Field offices suggested actions. They were often approved by “one of the top three men in the Bureau.” [s1]"
+          },
+          {
+            "when": "1956 to 1971",
+            "name": "More than 2,000 operations",
+            "text": "Agents wrote anonymous letters, fed stories to reporters, and contacted employers to get people fired. [s1][s6]"
+          },
+          {
+            "when": "The risk",
+            "name": "Danger to the targets",
+            "text": "Some actions “involved risk of serious bodily injury or death to the targets.” [s1]"
+          },
+          {
+            "when": "The law",
+            "name": "Nobody asked",
+            "text": "Asked whether anyone had discussed if it was legal, an FBI official answered, “No, we never gave it a thought.” [s1]"
+          },
+          {
+            "when": "Oversight",
+            "name": "Who outside the FBI knew",
+            "text": "The Bureau could not show that anyone outside it knew of the programs against the Socialist Workers Party, Black groups or the New Left. [s1]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "FBI files on the Southern Christian Leadership Conference",
+          "when": "1967 onward",
+          "said": "Listed it as a Black Nationalist “Hate Group.” [s1]",
+          "record": "The committee called the group nonviolent, and noted that the Bureau itself concedes Martin Luther King Jr. “was an advocate of nonviolence.” [s1]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "The Chicago police raid that killed Fred Hampton",
+          "role": "City of Chicago, Cook County and the federal government",
+          "outcome": "paid",
+          "text": "They paid $1.85 million to survivors. No one in the raid was convicted. [s5]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "April 27, 1971",
+            "text": "The FBI ended the programs “for security reasons,” after files taken from one of its offices reached newspapers. [s1]"
+          },
+          {
+            "when": "April 6, 1976",
+            "text": "New Justice Department rules said the FBI needed “specific and articulable facts giving reason to believe” before a full domestic security investigation. [s6]"
+          },
+          {
+            "when": "1983 and 2002",
+            "text": "The rules were loosened to a “reasonable indication” in 1983, and revised again in May 2002. [s6]"
+          }
+        ]
+      }
+    }
   },
   {
     "id": "tuskegee-syphilis-study",
@@ -12392,7 +12850,7 @@
             },
             {
               "view": "A 2008 Senate Intelligence Committee report found officials' public statements went beyond what the intelligence supported, especially on links to al-Qaeda.",
-              "source_id": "s1"
+              "source_id": "s5"
             }
           ]
         }
@@ -12428,12 +12886,62 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; no stockpiles and no reconstituted nuclear program confirmed (October 6, 2004) 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Report of the WMD Commission (March 31, 2005)",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/GPO-WMD/pdf/GPO-WMD-1-6.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Senate Intelligence Committee chairman on the Phase II reports (June 5, 2008)",
+        "publisher": "Sen. John D. Rockefeller IV, via Federation of American Scientists",
+        "url": "https://irp.fas.org/news/2008/06/rock060508.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Remarks on presenting the Presidential Medal of Freedom (December 14, 2004)",
+        "publisher": "Public Papers of the Presidents, U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/PPP-2004-book3/html/PPP-2004-book3-doc-pg3071.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Analysts behind Iraq intelligence were rewarded",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/intel-failures-analysts-rewarded/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "IRTPA and the transforming of analysis",
+        "publisher": "Center for the Study of Intelligence, CIA",
+        "url": "https://www.cia.gov/resources/csi/static/4-IRTPA-Transforming-Analysis.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
       "iraq-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -12442,11 +12950,14 @@
       {
         "date": "2026-12-17",
         "change": "Senate report and Duelfer hearing checked; ISG finding reworded to match the testimony."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "review_notes": [
       "WMD Commission PDF returned no text; confirm its 'major intelligence failure' finding from another copy.",
-      "Add the 2008 Senate Phase II report as its own source for the second dispute position.",
       "Powell quote: confirm against the UN transcript."
     ],
     "us_role": {
@@ -12459,7 +12970,96 @@
         "how": "inquiry",
         "quote": "The Senate Intelligence Committee's 2004 report found"
       }
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "October 2002",
+          "who": "Intelligence experts at the State Department",
+          "text": "Wrote that the evidence “does not add up to a compelling case for reconstitution” of a nuclear program. [s1]",
+          "then": "Their view was recorded as a dissent. The estimate’s main judgment said the opposite. [s1]"
+        },
+        {
+          "when": "2002",
+          "who": "Nuclear experts at the Energy Department",
+          "text": "Disagreed that Iraq’s aluminum tubes were for a nuclear program. The tubes were “more likely for use in tactical rockets.” [s4]",
+          "then": "The estimate noted their dissent and kept its judgment. The Senate later found that the tubes were for “an Iraqi conventional rocket program and not a nuclear program.” [s1]"
+        },
+        {
+          "when": "Before February 2003",
+          "who": "Officers who doubted the source called Curveball",
+          "text": "“Serious doubts became known within the Intelligence Community about Curveball,” a main source on mobile weapons labs. [s4]",
+          "then": "“These doubts never found their way to Secretary Powell.” The source was withdrawn as a fabricator in May 2004. [s4]"
+        }
+      ],
+      "failed": {
+        "intro": "Two official inquiries traced how weak evidence was presented as firm. The WMD Commission’s verdict was, “These assessments were all wrong.” [s4]",
+        "steps": [
+          {
+            "when": "October 2002",
+            "name": "The National Intelligence Estimate",
+            "had": "Reports from many agencies, some with doubts attached.",
+            "did": "Most key judgments were “either overstated, or were not supported by, the underlying intelligence reporting.” [s1]"
+          },
+          {
+            "when": "February 2003",
+            "name": "The CIA",
+            "had": "The job of checking Secretary Powell’s speech to the United Nations.",
+            "did": "Much of what it supplied or cleared “was overstated, misleading, or incorrect.” [s1]"
+          },
+          {
+            "when": "2002 and 2003",
+            "name": "Administration officials",
+            "had": "Intelligence that did not support a tie between Iraq and al-Qaeda.",
+            "did": "A Senate report in 2008 found that their claims of a partnership were not substantiated. [s5]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Colin Powell, Secretary of State",
+          "when": "February 5, 2003",
+          "said": "“There can be no doubt that Saddam Hussein has biological weapons” [s1]",
+          "record": "Inspectors found no stockpiles after the invasion. [s3]"
+        },
+        {
+          "who": "Administration officials",
+          "when": "2002 and 2003",
+          "said": "That Saddam Hussein was ready to give weapons to terrorists. [s5]",
+          "record": "The Senate report found this was “contradicted by available intelligence information.” [s5]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "George Tenet",
+          "role": "Director of the CIA",
+          "outcome": "honored",
+          "text": "Received the Presidential Medal of Freedom on December 14, 2004. [s6]"
+        },
+        {
+          "name": "Army analysts of the aluminum tubes",
+          "role": "",
+          "outcome": "honored",
+          "text": "Two received job-performance awards in each of three years, although the commission called their agency’s assessment of the tubes a “gross failure.” The Pentagon said the awards were for their overall work. [s7]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "2004",
+            "text": "Congress passed a law setting standards for intelligence analysis, with a yearly report to Congress on how well they are met. [s8]"
+          },
+          {
+            "when": "2005",
+            "text": "The WMD Commission published its findings on what went wrong. [s4]"
+          },
+          {
+            "when": "2008",
+            "text": "The Senate compared officials’ public statements with the intelligence they had. [s5]"
+          }
+        ]
+      }
+    }
   },
   {
     "id": "operation-mockingbird",
@@ -40132,7 +40732,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
@@ -40141,6 +40741,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: guilty-plea counts checked against the DOJ release (October 21, 2020)"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "purdue-pharma-oxycontin",
@@ -40191,6 +40795,56 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Purdue Frederick Company and top executives plead guilty to misbranding OxyContin (May 10, 2007)",
+        "publisher": "U.S. Attorney’s Office, Western District of Virginia",
+        "url": "https://media.defense.gov/2007/May/10/2001711223/-1/-1/1/purdue_frederick_1.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Prescription Drugs: OxyContin Abuse and Diversion and Efforts to Address the Problem, GAO-04-110 (December 2003)",
+        "publisher": "U.S. General Accounting Office",
+        "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-04-110/html/GAOREPORTS-GAO-04-110.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "OxyContin maker Purdue Pharma set to dissolve after judge approves its criminal sentence (April 28, 2026)",
+        "publisher": "Oregon Public Broadcasting",
+        "url": "https://www.opb.org/article/2026/04/28/oxycontin-maker-purdue-pharma-set-to-dissolve-after-judge-approves-its-criminal-sentence/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Opioid Manufacturer Purdue Pharma Sentenced for Fraud and Kickback Conspiracies (April 28, 2026)",
+        "publisher": "Office of Inspector General, U.S. Department of Health and Human Services",
+        "url": "https://www.oig.hhs.gov/fraud/enforcement/opioid-manufacturer-purdue-pharma-sentenced-for-fraud-and-kickback-conspiracies/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Attorney General James Announces Shutdown of Opioid Manufacturer Purdue Pharma (May 1, 2026)",
+        "publisher": "New York State Attorney General",
+        "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-announces-shutdown-opioid-manufacturer-purdue-pharma",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -40212,7 +40866,97 @@
         "how": "court",
         "quote": "agreed in October 2020 to plead guilty to a conspiracy to defraud the United States"
       }
-    ]
+    ],
+    "accountability": {
+      "failed": {
+        "intro": "Purdue companies pleaded guilty in 2007 and again in 2020. These are points where the harm could have been cut short.",
+        "steps": [
+          {
+            "when": "1995",
+            "name": "The Food and Drug Administration",
+            "had": "The power to approve or refuse the words on the label.",
+            "did": "It approved a label saying the drug’s slow release was “believed to reduce its potential for abuse.” FDA officials later called the wording “unfortunate” but said it matched what was known then. [s3]"
+          },
+          {
+            "when": "1998",
+            "name": "Checks on advertising",
+            "had": "A rule that companies send promotional material to the FDA.",
+            "did": "Purdue gave doctors a promotional video that it had not submitted. [s3]"
+          },
+          {
+            "when": "2000",
+            "name": "Purdue Pharma",
+            "had": "Reports of OxyContin abuse in Maine.",
+            "did": "It formed a response team and sent doctors brochures on preventing abuse. In January 2003 the FDA warned that its ads “minimized its risks and overstated its efficacy.” [s3]"
+          },
+          {
+            "when": "2007",
+            "name": "The first criminal case",
+            "had": "A guilty plea from the company and three top executives. [s2]",
+            "did": "Purdue later admitted to a new conspiracy that began the same month, May 2007, and ran until 2017. It kept marketing to “more than 100 health care providers” it had good reason to believe were diverting opioids. [s1]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Purdue’s marketing",
+          "when": "1995 onward",
+          "said": "That OxyContin was “less addictive, less subject to abuse, and less likely to cause withdrawal.” [s2]",
+          "record": "Its affiliate Purdue Frederick pleaded guilty in 2007 to misbranding the drug with claims like these. [s2]"
+        },
+        {
+          "who": "The original label",
+          "when": "1995 to 2001",
+          "said": "Slow release was “believed to reduce its potential for abuse.” [s3]",
+          "record": "In 2001 the label got a boxed warning that the drug has “an abuse liability similar to morphine.” [s3]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Purdue Frederick",
+          "role": "Purdue’s affiliate",
+          "outcome": "convicted",
+          "text": "Pleaded guilty to a felony in 2007. The company and its executives paid $634.5 million. [s2]"
+        },
+        {
+          "name": "Michael Friedman, Howard Udell and Paul Goldenheim",
+          "role": "President, top lawyer and former medical chief",
+          "outcome": "convicted",
+          "text": "Pleaded guilty to misdemeanors in 2007 and paid $19 million, $8 million and $7.5 million. [s2]"
+        },
+        {
+          "name": "Purdue Pharma",
+          "role": "",
+          "outcome": "convicted",
+          "text": "Sentenced on April 28, 2026 to more than $5 billion in criminal penalties. [s5] The government agreed to collect $225 million. [s4]"
+        },
+        {
+          "name": "Members of the Sackler family",
+          "role": "Owners",
+          "outcome": "paid",
+          "text": "Only the company was charged, not its owners. [s4] They paid $225 million in a 2020 civil deal, with no finding of liability [s1], and agreed to the $7.4 billion settlement that closed the company. [s6]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "2001",
+            "text": "The label got the FDA’s strongest type of warning. [s3]"
+          },
+          {
+            "when": "May 1, 2026",
+            "text": "Purdue shut down. A new company, Knoa Pharma, took its place, and its extra revenue goes to fighting the opioid crisis. [s6]"
+          },
+          {
+            "when": "May 2026",
+            "text": "Sackler family members “are barred from selling opioids in the United States.” [s6]"
+          }
+        ],
+        "never": [
+          "At sentencing the judge said, “It is not lost on me that those who started the epidemic will not serve a sentence.” [s4]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
@@ -40862,11 +41606,15 @@
       "dupont-pfoa",
       "jim-crow-segregation"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "flint-water-crisis",
@@ -40917,6 +41665,56 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Flint Water Advisory Task Force Final Report (March 2016)",
+        "publisher": "Office of the Governor, State of Michigan",
+        "url": "https://www.michigan.gov/documents/snyder/FWATF_FINAL_REPORT_21March2016_517805_7.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "What state officials said about lead in Flint’s water (2015)",
+        "publisher": "Bridge Michigan",
+        "url": "https://bridgemi.com/?p=10174",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "No convictions as attorney general ends Flint water crisis prosecutions",
+        "publisher": "Bridge Michigan",
+        "url": "https://bridgemi.com/michigan-environment-watch/no-convictions-flint-attorney-general-ends-water-crisis-prosecutions/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Flint finishes lead pipe replacement, a historic milestone (July 2025)",
+        "publisher": "ACLU of Michigan",
+        "url": "https://www.aclumich.org/press-releases/flint-finishes-lead-pipe-replacement-historic-milestone/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "American Water Works Association v. EPA (Lead and Copper Rule Improvements)",
+        "publisher": "Natural Resources Defense Council, a party in the case",
+        "url": "https://www.nrdc.org/court-battles/american-water-works-association-et-v-epa-lead-and-copper-rule-improvements",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -40924,9 +41722,126 @@
       "text": "State-appointed officials in Michigan made the decisions; the federal EPA was involved in the warnings [s1]."
     },
     "review_notes": [
-      "Add the switch date (April 25, 2014), lead and Legionnaires' death figures, and criminal charges, each with a source (e.g., Flint Water Advisory Task Force final report, EPA OIG)."
+      "Add lead and Legionnaires' death figures, each with a source (e.g., EPA OIG). The switch (April 2014) and the criminal charges are now sourced in the accountability sections."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "accountability": {
+      "warnings": [
+        {
+          "when": "October 2014",
+          "who": "General Motors",
+          "text": "Stopped using the city’s water “due to corrosion concerns.” [s2]",
+          "then": "The governor’s staff suggested going back to Detroit’s water. That “was disregarded, however, because of cost considerations and repeated assurances that the water was safe.” [s2]"
+        },
+        {
+          "when": "April to June 2015",
+          "who": "Miguel Del Toral, water expert at the EPA",
+          "text": "Called the lack of corrosion control “very concerning given the likelihood of lead service lines in the city,” and in June sent a report titled “High Lead Levels in Flint, Michigan.” [s2]",
+          "then": "The state environment department’s talking points said he “acted outside of his authority.” [s2]"
+        },
+        {
+          "when": "September 2015",
+          "who": "Dr. Mona Hanna-Attisha, pediatrician",
+          "text": "Reported that more children had high lead levels in their blood since the switch, and had asked the state for its data. [s2]",
+          "then": "The state health department first stressed how its own figures differed. It confirmed her findings on October 1. [s2]"
+        }
+      ],
+      "failed": {
+        "intro": "The governor’s own task force called it “a story of government failure, intransigence, unpreparedness, delay,” among other things. [s2]",
+        "steps": [
+          {
+            "when": "April 2014",
+            "name": "The emergency managers",
+            "had": "State-given control of the city in place of its elected leaders.",
+            "did": "“Emergency managers, not locally elected officials, made the decision to switch to the Flint River.” [s2]"
+          },
+          {
+            "when": "2014 and 2015",
+            "name": "The state environment department",
+            "had": "The job of enforcing the drinking water rules, which called for corrosion control.",
+            "did": "It did not require it. The task force found “no justification” for that, and said the department “bears primary responsibility for the water contamination in Flint.” [s2]"
+          },
+          {
+            "when": "2014 and 2015",
+            "name": "The state health department",
+            "had": "Its own data on lead in children’s blood.",
+            "did": "The task force found a “lack of timely analysis and understanding of its own data.” [s2]"
+          },
+          {
+            "when": "2015",
+            "name": "The Environmental Protection Agency",
+            "had": "Its own expert’s warnings, and power over state regulators.",
+            "did": "It “was hesitant and slow to insist on proper corrosion control measures in Flint.” [s2]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Brad Wurfel, spokesman for the state environment department",
+          "when": "July 13, 2015",
+          "said": "“anyone who is concerned about lead in the drinking water in Flint can relax” [s3]",
+          "record": "The EPA’s expert had already reported high lead levels in Flint, in June 2015. [s2]"
+        },
+        {
+          "who": "Brad Wurfel",
+          "when": "September 28, 2015",
+          "said": "“Flint’s drinking water is safe in that it’s meeting state and federal standards” [s3]",
+          "record": "Three days later the state confirmed that lead in children’s blood had risen. [s2]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Gov. Rick Snyder",
+          "role": "Governor of Michigan",
+          "outcome": "dropped",
+          "text": "Charged in 2021. The case was dismissed on procedural grounds without a trial. [s4]"
+        },
+        {
+          "name": "Nick Lyon",
+          "role": "Director of the state health department",
+          "outcome": "dropped",
+          "text": "Charged in 2021. The case was dismissed on procedural grounds without a trial. [s4]"
+        },
+        {
+          "name": "Darnell Earley and Gerald Ambrose",
+          "role": "Emergency managers",
+          "outcome": "dropped",
+          "text": "Charged in 2021. The cases were dismissed on procedural grounds without a trial. [s4]"
+        },
+        {
+          "name": "All nine people charged in 2021",
+          "role": "",
+          "outcome": "dropped",
+          "text": "Courts rejected the way they were indicted, by a one-person grand jury. The prosecutions ended with no convictions. A few people had taken misdemeanor plea deals in an earlier round. [s4]"
+        },
+        {
+          "name": "The State of Michigan and others",
+          "role": "",
+          "outcome": "paid",
+          "text": "A $626 million settlement for residents. [s4]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "October 16, 2015",
+            "text": "Flint went back to Detroit’s water. [s1]"
+          },
+          {
+            "when": "March 2017",
+            "text": "A court settlement required the city to replace its lead pipes. [s5]"
+          },
+          {
+            "when": "July 1, 2025",
+            "text": "The work was finished, with nearly 11,000 lead pipes replaced. The residents’ side had to go back to court six times. [s5]"
+          }
+        ],
+        "never": [
+          "No one was convicted at trial. [s4]"
+        ],
+        "today": "An EPA rule from October 2024 tells almost all water systems to replace their lead pipes within ten years. Water utilities challenged it, the EPA has defended it, and the court heard the case on September 30, 2026. [s6]"
+      }
+    }
   },
   {
     "status": "review",

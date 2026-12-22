@@ -34,7 +34,7 @@ def check_came_out(events):
     bad = [f"{e['id']}: {t.get('how')} tag has no matching sentence in the record" for e in events for t in e.get("came_out", []) if t.get("how") not in CAME_OUT or not any(t["quote"] in s for s in texts(e))]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261222w"
+ASSET_V = "20261222x"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -91,7 +91,8 @@ def ref(ev, sid):
 # Keep in step with OUTCOMES in assets/js/accountability.js (scripts/check_accountability.py compares them).
 OUTCOMES = {"convicted": "Convicted", "fined": "Fined", "paid": "Paid", "admitted": "Admitted wrong", "disciplined": "Disciplined, not tried",
             "honor-removed": "Honors removed", "mixed": "Mixed", "dismissed": "Paid, then case dropped", "moved": "Moved to another post",
-            "acquitted": "Acquitted", "none": "Never charged", "promoted": "Promoted", "no-verdict": "No verdict"}
+            "acquitted": "Acquitted", "none": "Never charged", "promoted": "Promoted", "no-verdict": "No verdict",
+            "dropped": "Charges dismissed", "overturned": "Verdict overturned", "honored": "Later honored"}
 
 def accountability_html(ev):
     """The `accountability` object as plain HTML, in the same three places app.js puts it."""
