@@ -410,14 +410,24 @@
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" fill="none" aria-hidden="true">' + s + '</svg>';
   }
   function card(w, cls) {
-    var n = Object.keys(w.points).length;
-    return '<a class="tw-card ' + cls + '" href="#web=' + w.id + '">' + mini(w, cls === 'is-feature') + '<span class="tw-card-text"><small>' + esc(w.when) + '</small><b>' + esc(w.title) + '</b><span>' + esc(w.question) + '</span><i>' + (w.chain ? w.ties.length + ' documented threads' : n + ' sourced points') + '</i></span></a>';
+    return '<a class="tw-card ' + cls + '" href="#web=' + w.id + '">' + mini(w, cls === 'is-feature') + '<span class="tw-card-text"><small>' + esc(w.when) + '</small><b>' + esc(w.title) + '</b><span>' + esc(w.question) + '</span><i>' + (w.chain ? w.ties.length + ' documented threads' : Object.keys(w.points).length + ' sourced points') + '</i></span></a>';
+  }
+  function photoCard(w) { // a credited picture, the years and one fact that opens its own evidence
+    var c = w.card, i = c.img;
+    return '<article class="tw-card is-photo"><figure><img src="' + esc(i.src.replace(/width=1200$/, 'width=500')) + '" alt="' + esc(i.alt) + '" loading="lazy" decoding="async"><details><summary aria-label="About this picture">i</summary><figcaption>' + esc(i.caption) + ' <a href="' + esc(i.link) + '" target="_blank" rel="noopener">' + esc(i.credit) + '</a></figcaption></details></figure><div class="tw-card-text"><small>' + esc(w.when) + '</small><h3><a href="#web=' + w.id + '">' + esc(w.title) + '</a></h3><p class="tw-fact">' + esc(c.says) + ' <a href="#web=' + w.id + '&point=' + encodeURIComponent(c.point) + '">' + esc(c.by.split(', copy hosted')[0]) + '</a></p></div></article>';
   }
   function drawGallery() {
     var inChain = {}; webs['americas-wars'].strands[0].points.forEach(function (p) { if (p.web) inChain[p.web] = 1; });
-    var wars = data.webs.filter(function (w) { return inChain[w.id]; }), pickOf = function (ids) { return ids.map(function (id) { return card(webs[id], ''); }).join(''); };
-    gallery.innerHTML = '<div class="tw-lead">' + card(webs[FEATURED], 'is-feature') + '<div>' + LEADS.map(function (id) { return card(webs[id], 'is-lead'); }).join('') + '</div>' + '</div><div class="tw-ways"><a href="#web=all-webs"><b>How the webs link</b><span>All ' + data.webs.length + ' webs on one map, with ' + data.pairs.length + ' documented links between them.</span></a><a href="#compare=cia-coups,follow-the-money"><b>Compare two webs</b><span>Put any two side by side and see what they share.</span></a><a href="#web=follow-the-money&trail=opioids"><b>Trace a dollar</b><span>Press play and watch money move from the one who pays to the result.</span></a><a href="#web=iraq-war&ledger=1"><b>Who benefited, who paid</b><span>Every web ends with the gains on one side and the human cost on the other.</span></a></div>' +
-      '<h2>What changed lately</h2><p class="tw-sub">New rulings, laws and releases, newest first.</p><ul class="tw-news">' + data.changes.slice(0, 6).map(function (c) { return '<li><a href="#web=' + c.web + '&point=' + encodeURIComponent(c.point) + '"><time datetime="' + c.date + '">' + day(c.date) + '</time><b>' + esc(webs[c.web].points[c.point].name) + '</b><span>' + esc(c.says) + '</span><small>' + esc(webs[c.web].title) + '</small></a></li>'; }).join('') + '</ul><h2>Money and power</h2><p class="tw-sub">Where money hides, who changed sides, who owns the news and who was removed in secret.</p><div class="tw-cards is-five">' + pickOf(['europe-money', 'revolving-door', 'who-owns-the-media', 'monopolies', 'cia-coups']) + '</div><h2>Freedom and rights</h2><p class="tw-sub">The long fight over freedom at home.</p><div class="tw-cards is-two">' + pickOf(['slavery-to-jim-crow', 'civil-rights-movement']) + '</div><h2>The major wars</h2><p class="tw-sub">Why each one began, who was involved, what was done and what followed.</p><div class="tw-cards">' + wars.map(function (w) { return card(w, ''); }).join('') + '</div>';
+    var group = function (id, title, sub, ids, more) { return '<section class="tw-group" aria-labelledby="tw-g-' + id + '"><h2 id="tw-g-' + id + '">' + title + '</h2><p class="tw-sub">' + sub + '</p><div class="tw-cards">' + ids.map(function (k) { return photoCard(webs[k]); }).join('') + '</div>' + (more || '') + '</section>'; };
+    gallery.innerHTML = '<div class="tw-lead">' + card(webs[FEATURED], 'is-feature') + '<div>' + LEADS.map(function (id) { return card(webs[id], 'is-lead'); }).join('') + '</div></div>';
+    $('tw-rest').innerHTML = group('money', 'Money and power', 'Who owns the news and the markets, who changed sides, and where money hides.', ['who-owns-the-media', 'monopolies', 'revolving-door', 'europe-money']) +
+      '<div class="tw-halves">' + group('secrets', 'Secrets', 'What was hidden, and how it came out.', ['jeffrey-epstein', 'cia-coups']) + group('rights', 'Civil rights', 'The long fight over freedom at home.', ['slavery-to-jim-crow', 'civil-rights-movement']) + '</div>' +
+      group('wars', 'Wars', 'Why each one began, who was involved, what was done and what followed.', data.webs.filter(function (w) { return inChain[w.id]; }).map(function (w) { return w.id; })) +
+      '<div class="tw-ways"><a href="#web=all-webs"><b>How the webs link</b><span>All ' + data.webs.length + ' webs on one map, with ' + data.pairs.length + ' documented links between them.</span></a><a href="#compare=cia-coups,follow-the-money"><b>Compare two webs</b><span>Put any two side by side and see what they share.</span></a><a href="#web=follow-the-money&trail=opioids"><b>Trace a dollar</b><span>Press play and watch money move from the one who pays to the result.</span></a><a href="#web=iraq-war&ledger=1"><b>Who benefited, who paid</b><span>Every web ends with the gains on one side and the human cost on the other.</span></a></div>' +
+      '<h2>Recently updated</h2><ul class="tw-news">' + data.changes.slice(0, 3).map(function (c) { return '<li><a href="#web=' + c.web + '&point=' + encodeURIComponent(c.point) + '"><time datetime="' + c.date + '">' + day(c.date) + '</time><b>' + esc(webs[c.web].points[c.point].name) + '</b><span>' + esc(c.says) + '</span><small>' + esc(webs[c.web].title) + '</small></a></li>'; }).join('') + '</ul>';
+    // A picture that cannot load gives way to the drawing of the web.
+    $('tw-rest').querySelectorAll('figure img').forEach(function (img) { img.addEventListener('error', function () { var card = img.closest('.tw-card'), id = card.querySelector('h3 a').getAttribute('href').slice(5); card.querySelector('figure').outerHTML = mini(webs[id]); }); });
+    $('tw-asks').innerHTML = 'Try ' + data.front.examples.map(function (x) { return '<a href="#web=' + x.from.split('/')[0] + '&from=' + encodeURIComponent(x.from) + '&to=' + encodeURIComponent(x.to) + '">' + esc(x.ask) + '</a>'; }).join('');
   }
 
   /* ---------- state in the address ---------- */
@@ -431,7 +441,7 @@
     var point = next && next.points[q.get('point')] ? { point: q.get('point') } : null, tie = q.get('thread');
     picked = point || (next && tie !== null && next.ties[+tie] ? { tie: +tie } : null); web = next; trace = layer = null;
     var two = q.get('compare'); if (two) { web = null; stop(); } if (!web) { side = null; OAWebTrail.close(); }
-    gallery.hidden = !!(web || two); view.hidden = !web; archive.hidden = !!(web || two); $('tw-hero').hidden = !!(web || two); $('tw-compare').hidden = !two;
+    gallery.hidden = $('tw-rest').hidden = !!(web || two); view.hidden = !web; archive.hidden = !!(web || two); $('tw-hero').hidden = !!(web || two); $('tw-compare').hidden = !two;
     document.title = (web ? web.title + ' | ' : '') + 'Historical Web | Our Atrocities';
     if (two) { two = two.split(','); OAWebMore.compare(two[0], two[1]); window.scrollTo(0, 0); return; }
     if (!web) { if (had) window.scrollTo(0, 0); return; }
@@ -493,7 +503,7 @@
     data = raw; prepare(raw); OAConnect.learn(webs);
     OAConnect.finder($('tw-find'), { label: 'Find in this web', hint: 'Ask Theia about this web', list: OAConnect.entries, home: function () { return web && web.id; },
       change: function (found) { if (!web || trace) return; var on = {}; found.forEach(function (e) { if (e.web === web.id) on[e.point] = 1; }); if (Object.keys(on).length) showAll(); light(Object.keys(on).length ? { many: on } : picked); }, choose: jump });
-    OAConnect.finder($('tw-find-all'), { label: 'Search every web', hint: 'Try Kissinger, or who funded the contras', list: OAConnect.entries, choose: jump });
+    OAConnect.finder($('tw-find-all'), { label: 'What do you want to connect?', hint: 'Type a person, company or event', list: OAConnect.entries, choose: jump });
     drawGallery(); read(); document.documentElement.dataset.topics = 'ready';
     var redraw = function () { if (web && (narrow.matches || Math.abs(stage.clientWidth - size[0]) > 1 || Math.abs(stage.clientHeight - size[1]) > 1)) lay(); };
     if (window.ResizeObserver) new ResizeObserver(redraw).observe(stage); else window.addEventListener('resize', redraw);

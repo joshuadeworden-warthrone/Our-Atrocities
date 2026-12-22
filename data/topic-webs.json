@@ -4696,7 +4696,12 @@
       }
      ]
     }
-   ]
+   ],
+   "card": {
+    "point": "fbi96",
+    "says": "A complaint about him reached the FBI ten years before the first charges.",
+    "photo": "jeffrey-epstein-case"
+   }
   },
   {
    "id": "american-revolution",
@@ -5035,6 +5040,11 @@
      }
     ],
     "after": []
+   },
+   "card": {
+    "point": "ships",
+    "says": "More Americans died on British prison ships than were recorded killed in battle.",
+    "photo": "american-revolutionary-war"
    }
   },
   {
@@ -5352,6 +5362,11 @@
      }
     ],
     "after": []
+   },
+   "card": {
+    "point": "creek",
+    "says": "One treaty took nearly 22 million acres from the Creek Nation.",
+    "photo": "war-of-1812"
    }
   },
   {
@@ -5642,6 +5657,11 @@
      }
     ],
     "after": []
+   },
+   "card": {
+    "point": "treaty",
+    "says": "Nearly half of Mexico went to the United States, for $15 million.",
+    "photo": "mexican-american-war"
    }
   },
   {
@@ -6040,6 +6060,17 @@
       "point": "andersonville"
      }
     ]
+   },
+   "card": {
+    "point": "nameless",
+    "says": "At least half of the soldiers who died were never identified.",
+    "photo": {
+     "src": "assets/webs/civil-war.jpg",
+     "alt": "Crowded prison stockade at Andersonville with makeshift shelters",
+     "caption": "Andersonville Prison, Georgia, photographed from the stockade by A. J. Riddle, August 17, 1864. Cropped to the photograph.",
+     "credit": "Library of Congress, no known restrictions",
+     "link": "https://www.loc.gov/item/2017650848/"
+    }
    }
   },
   {
@@ -6457,6 +6488,11 @@
       "point": "samar"
      }
     ]
+   },
+   "card": {
+    "point": "mainecause",
+    "says": "The Navy blamed a mine for sinking the Maine. A 1976 study found a fire on board more likely.",
+    "photo": "spanish-american-war"
    }
   },
   {
@@ -6878,6 +6914,11 @@
       ]
      }
     ]
+   },
+   "card": {
+    "point": "civilians",
+    "says": "The German army killed some 6,500 Belgian and French civilians.",
+    "photo": "world-war-i"
    }
   },
   {
@@ -7329,6 +7370,11 @@
       "point": "unit731"
      }
     ]
+   },
+   "card": {
+    "point": "unit731",
+    "says": "Japan’s germ warfare unit tested weapons on prisoners, then destroyed its files.",
+    "photo": "world-war-ii"
    }
   },
   {
@@ -7743,6 +7789,11 @@
       "point": "log"
      }
     ]
+   },
+   "card": {
+    "point": "napalm",
+    "says": "The air war dropped 386,037 tons of bombs and leveled cities and towns.",
+    "photo": "korean-war"
    }
   },
   {
@@ -8241,6 +8292,11 @@
       ]
      }
     ]
+   },
+   "card": {
+    "point": "mcnamara",
+    "says": "The defense secretary who oversaw the escalation ordered the secret study that became the Pentagon Papers.",
+    "photo": "vietnam-war"
    }
   },
   {
@@ -8652,6 +8708,11 @@
      }
     ],
     "after": []
+   },
+   "card": {
+    "point": "logs",
+    "says": "U.S. commanders logged possible chemical attacks. Only about a quarter of that log turned up.",
+    "photo": "gulf-war"
    }
   },
   {
@@ -9065,6 +9126,11 @@
       "point": "tapes"
      }
     ]
+   },
+   "card": {
+    "point": "tapes",
+    "says": "The CIA filmed its interrogations, then destroyed 92 of the tapes.",
+    "photo": "afghanistan-war"
    }
   },
   {
@@ -9530,6 +9596,11 @@
       "point": "nisour"
      }
     ]
+   },
+   "card": {
+    "point": "dfi",
+    "says": "Auditors could not show where $8.8 billion of Iraq’s own money went.",
+    "photo": "iraq-war"
    }
   },
   {
@@ -12289,6 +12360,17 @@
       "point": "dominion"
      }
     ]
+   },
+   "card": {
+    "point": "cia",
+    "says": "A Senate committee found the CIA had secret ties to about 50 people in American news organizations.",
+    "photo": {
+     "src": "assets/webs/who-owns-the-media.jpg",
+     "alt": "A boy in a cap stands at a large carved door holding a stack of newspapers, with more papers on the step",
+     "caption": "A newsboy selling papers, about 1913. Photo by Lewis W. Hine.",
+     "credit": "Library of Congress, National Child Labor Committee Collection, no known restrictions",
+     "link": "https://www.loc.gov/item/2018674797/"
+    }
    }
   },
   {
@@ -12992,6 +13074,17 @@
       "point": "amazon"
      }
     ]
+   },
+   "card": {
+    "point": "beef",
+    "says": "Four companies buy 85% of the cattle raised for steak and roasts.",
+    "photo": {
+     "src": "assets/webs/monopolies.jpg",
+     "alt": "Cartoon of the U.S. Senate with huge money-bag men, each labeled as a trust, standing over the seated senators",
+     "caption": "“The Bosses of the Senate”, an 1889 cartoon by Joseph Keppler with the great trusts standing over the senators.",
+     "credit": "Library of Congress, from Puck, January 23, 1889, no known restrictions",
+     "link": "https://www.loc.gov/item/2002718861/"
+    }
    }
   },
   {
@@ -13665,6 +13758,11 @@
       "point": "kingtapes"
      }
     ]
+   },
+   "card": {
+    "point": "kingtapes",
+    "says": "A court locked away what the FBI recorded of Martin Luther King Jr. for 50 years.",
+    "photo": "march-on-washington-and-selma"
    }
   },
   {
@@ -14439,6 +14537,11 @@
       "point": "mkultra"
      }
     ]
+   },
+   "card": {
+    "point": "lumumba",
+    "says": "A CIA scientist carried poison to the Congo to kill the elected prime minister. It was never used.",
+    "photo": "operation-ajax-iran-1953"
    }
   },
   {
@@ -15043,6 +15146,11 @@
       "point": "names"
      }
     ]
+   },
+   "card": {
+    "point": "cotton",
+    "says": "By 1840 Southern cotton earned more than all other U.S. exports combined.",
+    "photo": "slavery-united-states"
    }
   },
   {
@@ -15975,6 +16083,17 @@
       "point": "mastermind"
      }
     ]
+   },
+   "card": {
+    "point": "danske",
+    "says": "One small bank branch in Estonia moved $160 billion through U.S. banks.",
+    "photo": {
+     "src": "assets/webs/europe-money.jpg",
+     "alt": "The columned front of the Brussels stock exchange with people and a horse tram in the street",
+     "caption": "The Brussels stock exchange, about 1890 to 1906, long before the cases in this web.",
+     "credit": "Library of Congress, Photochrom Print Collection, no known restrictions",
+     "link": "https://www.loc.gov/item/2017659134/"
+    }
    }
   },
   {
@@ -16608,6 +16727,17 @@
       "point": "boeing"
      }
     ]
+   },
+   "card": {
+    "point": "tauzin",
+    "says": "Billy Tauzin helped write a drug law in Congress. The day after he left, he started running the drug industry’s lobby.",
+    "photo": {
+     "src": "assets/webs/revolving-door.jpg",
+     "alt": "The Pentagon seen from the air on a clear day",
+     "caption": "The Pentagon from the air, between 1980 and 2006. Photo by Carol M. Highsmith.",
+     "credit": "Library of Congress, Carol M. Highsmith Archive, no known restrictions",
+     "link": "https://www.loc.gov/item/2011632609/"
+    }
    }
   }
  ],
@@ -16708,5 +16838,24 @@
    "point": "andrew",
    "says": "A British court threw out the warrants used to search his homes. The police investigation goes on."
   }
- ]
+ ],
+ "front": {
+  "examples": [
+   {
+    "ask": "Henry Kissinger and the coup in Chile",
+    "from": "cia-coups/kissinger",
+    "to": "cia-coups/pinochet"
+   },
+   {
+    "ask": "J. Edgar Hoover and Fred Hampton",
+    "from": "civil-rights-movement/hoover",
+    "to": "civil-rights-movement/hampton"
+   },
+   {
+    "ask": "George W. Bush and the Islamic State",
+    "from": "iraq-war/bush",
+    "to": "iraq-war/isis"
+   }
+  ]
+ }
 }
