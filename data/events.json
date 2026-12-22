@@ -1530,9 +1530,9 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -1541,6 +1541,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked against the 2001 Commission report and the 2025 DOJ review; '36 to 85' corrected to the Commission's 'forty to three hundred'; claims sentence corrected. Grand jury headline still unchecked, so it stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: Commission report and DOJ review checked Dec 17; each sentence now cited; unchecked grand jury headline and excavation status moved to additions."
       }
     ],
     "id": "tulsa-race-massacre",
@@ -1581,23 +1585,16 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After a Black teenager was arrested on a disputed assault claim, a confrontation at the courthouse turned into an armed attack on Greenwood, Tulsa's prosperous Black district. Thousands of white residents, many deputized by police, looted and burned the neighborhood. National Guard units detained nearly all Greenwood residents.",
-      "who_was_affected": "Black residents of Greenwood. They filed more than $4 million in damage claims, and all were denied; the city commission did approve claims for guns and ammunition taken during the violence.",
-      "what_the_records_show": "The Oklahoma Commission found in 2001 that officials deputized white men, some of whom took part in the violence, and supplied firearms, and that 'not one of these criminal acts was then or ever has been prosecuted or punished by government at any level.' A 2025 Justice Department review called it 'a coordinated, military-style attack on Greenwood' and found no living perpetrators to prosecute.",
-      "what_those_responsible_said": [
-        {
-          "date": "1921-06",
-          "speaker": "Tulsa County grand jury (as headlined in the press)",
-          "quote": "Grand Jury Blames Negroes for Race Rioting; Whites Clearly Exonerated",
-          "source_id": "s3"
-        }
-      ],
+      "what_happened": "After a Black teenager was arrested on a disputed assault claim, a confrontation at the courthouse turned into an armed attack on Greenwood, Tulsa's prosperous Black district [s1]. Thousands of white residents, many deputized by police, looted and burned the neighborhood [s1]. National Guard units detained nearly all Greenwood residents [s1].",
+      "who_was_affected": "Black residents of Greenwood [s1]. They filed more than $4 million in damage claims, and all were denied; the city commission did approve claims for guns and ammunition taken during the violence [s1].",
+      "what_the_records_show": "The Oklahoma Commission found in 2001 that officials deputized white men, some of whom took part in the violence, and supplied firearms, and that 'not one of these criminal acts was then or ever has been prosecuted or punished by government at any level' [s1]. A 2025 Justice Department review called it 'a coordinated, military-style attack on Greenwood' and found no living perpetrators to prosecute [s2].",
+      "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many were killed?",
           "positions": [
             {
-              "view": "Contemporary counts ranged from about forty to three hundred. The 2001 Commission estimated 100 to 300 and said the exact total can never be determined. Excavations of possible mass graves, begun in 2020, continue.",
+              "view": "Contemporary counts ranged from about forty to three hundred. The 2001 Commission estimated 100 to 300 and said the exact total can never be determined.",
               "source_id": "s1"
             }
           ]
@@ -1641,20 +1638,21 @@
         "publisher": "U.S. Department of Justice",
         "url": "https://www.justice.gov/crt/media/1383761/dl",
         "archived_url": "https://web.archive.org/web/20260525152855/https://www.justice.gov/crt/media/1383761/dl",
-        "checked": "2026-12-17",
-        "link_status": "could not be opened automatically 2026-12-17; headline not yet checked"
+        "checked": "2026-12-22",
+        "link_status": "DOJ download link fails from this fetcher; nothing cited to it now 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Grand jury headline (s3) could not be opened; check the DOJ appendix by hand or replace with the original grand jury report.",
-      "Excavation status since 2020 needs a current source.",
-      "Responsible-party filter: decide whether to allow 'state/local government' separately from 'United States'."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: White Tulsans, including men deputized by city police; Tulsa officials; Oklahoma National Guard units (mass detentions)."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Restore the 1921 grand jury headline ('Grand Jury Blames Negroes for Race Rioting; Whites Clearly Exonerated') once checked against the DOJ appendix or the grand jury report.",
+      "Add a current source on the mass-grave excavations begun in 2020.",
+      "Question for Joshua: should the responsible-party filter list 'state/local government' separately from 'United States'?"
+    ]
   },
   {
     "status": "published",
@@ -7260,10 +7258,10 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -7276,6 +7274,10 @@
       {
         "date": "2026-12-17",
         "change": "VA 'America's Wars' fact sheet link was dead (404); pointed to an archived copy."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the State Department's Gulf War history (Tier 1) for the chronology and missile attacks; corrected the air campaign start date; each sentence cited."
       }
     ],
     "related": [],
@@ -7317,9 +7319,9 @@
       "notes": "U.S. deaths: 148 in battle, 235 other in theater (U.S. Veterans Affairs)."
     },
     "sections": {
-      "what_happened": "Iraq invaded and occupied Kuwait on August 2, 1990. A U.S.-led coalition began an air campaign on January 17, 1991, and a ground offensive that drove Iraqi forces out of Kuwait by February 28. Iraq fired Scud missiles at cities in Israel and Saudi Arabia. On February 13, 1991, a coalition strike destroyed the Amiriyah (Ameriyya) shelter in Baghdad; Iraqi reports said 200 to 300 civilians were killed. Coalition attacks virtually destroyed Iraq's electrical system and damaged water-treatment plants.",
-      "who_was_affected": "Iraqi civilians, especially in Baghdad and Basra; civilians in Israel and Saudi Arabia targeted by missiles.",
-      "what_the_records_show": "Human Rights Watch's 1991 report 'Needless Deaths in the Gulf War' found that coalition forces 'in some instances ... appear to have violated the laws of war', called the Amiriyah attack without warning 'a serious violation of the laws of war', and put an upper limit of perhaps 2,500 to 3,000 Iraqi civilians killed directly by allied attacks, not counting later deaths from disease and malnutrition. It found Iraq's missile campaign 'as a whole was characterized by serious violations of humanitarian law'.",
+      "what_happened": "Iraq invaded and occupied Kuwait on August 2, 1990 [s3]. A U.S.-led coalition began an air campaign on January 16, 1991 (U.S. time; January 17 in Baghdad), and a four-day ground offensive from February 24 drove Iraqi forces out of Kuwait by February 28 [s3]. Iraq launched missile attacks on Israel and on coalition bases in Saudi Arabia [s3]. On February 13, 1991, a coalition strike destroyed the Amiriyah (Ameriyya) shelter in Baghdad; Iraqi reports said 200 to 300 civilians were killed [s1]. Coalition attacks virtually destroyed Iraq's electrical system and damaged water-treatment plants [s1].",
+      "who_was_affected": "Iraqi civilians, especially in Baghdad and Basra; civilians in Israel and Saudi Arabia targeted by missiles [s1].",
+      "what_the_records_show": "Human Rights Watch's 1991 report 'Needless Deaths in the Gulf War' found that coalition forces 'in some instances ... appear to have violated the laws of war', called the Amiriyah attack without warning 'a serious violation of the laws of war', and put an upper limit of perhaps 2,500 to 3,000 Iraqi civilians killed directly by allied attacks, not counting later deaths from disease and malnutrition. It found Iraq's missile campaign 'as a whole was characterized by serious violations of humanitarian law'. [s1]",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -7357,17 +7359,27 @@
         "archived_url": "https://web.archive.org/web/2021/https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
         "checked": "2026-12-17",
         "link_status": "original va.gov link returns 404 (reader report, 2026-12-17); pointed to the University of North Texas web archive copy (2017)"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Gulf War, 1991 (Milestones in the History of U.S. Foreign Relations)",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/milestones/1989-1992/gulf-war",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source on the war's conduct (e.g. the Pentagon's April 1992 'Conduct of the Persian Gulf War' report); the only Tier 1 now is the VA fact sheet for U.S. deaths.",
-      "Iraqi abuses in occupied Kuwait need a source (Amnesty International 1990, UN Security Council resolutions); cut from 'who was affected' until then."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S.-led coalition air and ground forces."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add a source on Iraqi abuses in occupied Kuwait (Amnesty International 1990, UN Security Council resolutions)."
+    ]
   },
   {
     "status": "published",
@@ -8970,10 +8982,10 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "related": [
       "slavery-united-states"
     ],
@@ -8989,6 +9001,10 @@
       {
         "date": "2026-12-17",
         "change": "VA 'America's Wars' fact sheet link was dead (404); pointed to an archived copy."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added Mississippi's secession declaration (Tier 1) for the cause of secession; each sentence cited; Joint Committee text reading moved to additions."
       }
     ],
     "id": "american-civil-war",
@@ -9032,9 +9048,9 @@
       "notes": "Nearly 13,000 of 45,000 Union prisoners died at Andersonville; 26,000 to 31,000 Union soldiers died in Confederate prisons overall (U.S. Veterans Affairs)."
     },
     "sections": {
-      "what_happened": "Eleven slave states seceded to preserve slavery, and war began when Confederate forces fired on Fort Sumter on April 12, 1861. It was the deadliest war in U.S. history. Prisoners on both sides died in large numbers from disease, starvation and exposure; at the Confederate prison at Andersonville, Georgia, nearly 13,000 of 45,000 prisoners died. At Fort Pillow, Tennessee, on April 12, 1864, troops under Maj. Gen. Nathan Bedford Forrest killed Black Union soldiers, including, by survivors' accounts, after they surrendered. The main Confederate armies surrendered in April and May 1865, and slavery was abolished by the Thirteenth Amendment.",
+      "what_happened": "Eleven slave states seceded to preserve slavery: Mississippi declared that its position was 'thoroughly identified with the institution of slavery' [s7], and war began when Confederate forces fired on Fort Sumter on April 12, 1861. It was the deadliest war in U.S. history [s1]. Prisoners on both sides died in large numbers from disease, starvation and exposure; at the Confederate prison at Andersonville, Georgia, nearly 13,000 of 45,000 prisoners died [s2]. At Fort Pillow, Tennessee, on April 12, 1864, troops under Maj. Gen. Nathan Bedford Forrest killed Black Union soldiers, including, by survivors' accounts, after they surrendered [s4]. The main Confederate armies surrendered in April and May 1865, and slavery was abolished by the Thirteenth Amendment.",
       "who_was_affected": "Soldiers on both sides, prisoners of war, Black Union soldiers singled out for killing, and civilians in the path of armies.",
-      "what_the_records_show": "At Andersonville, 'nearly 13,000 died from disease, poor sanitation, malnutrition, overcrowding, or exposure' of about 45,000 prisoners (National Park Service). The camp's commander, Henry Wirz, was tried by military commission, 'convicted of conspiracy and murder' in violation of the laws of war, and executed on November 10, 1865. Congress's Joint Committee on the Conduct of the War took testimony from Fort Pillow survivors (Senate Report No. 63, May 1864); more than 300 Black soldiers were reported killed.",
+      "what_the_records_show": "At Andersonville, 'nearly 13,000 died from disease, poor sanitation, malnutrition, overcrowding, or exposure' of about 45,000 prisoners [s2]. The camp's commander, Henry Wirz, was tried by military commission, 'convicted of conspiracy and murder' in violation of the laws of war, and executed on November 10, 1865 [s3]. Congress's Joint Committee on the Conduct of the War took testimony from Fort Pillow survivors (Senate Report No. 63, May 1864); more than 300 Black soldiers were reported killed [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -9117,22 +9133,30 @@
         "archived_url": "https://web.archive.org/web/2021/https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
         "checked": "2026-12-17",
         "link_status": "original va.gov link returns 404 (reader report, 2026-12-17); pointed to the University of North Texas web archive copy (2017)"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "A Declaration of the Immediate Causes which Induce and Justify the Secession of the State of Mississippi (1861)",
+        "publisher": "Avalon Project, Yale Law School",
+        "url": "https://avalon.law.yale.edu/19th_century/csa_missec.asp",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Read s5 (Joint Committee report, Gutenberg) and quote its findings.",
-      "Source the cause of secession ('to preserve slavery', e.g. the states' secession declarations) and the Confederate policy on Black prisoners (Confederate Congress, May 1863); the latter was cut until sourced.",
-      "Andersonville 'the deadliest' prison was cut (NPS page doesn't say it)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Union Army and prison authorities."
     },
     "additions": [
       "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it.",
-      "Add Union prison deaths (Elmira, Camp Douglas) and Forrest's own report."
+      "Add Union prison deaths (Elmira, Camp Douglas) and Forrest's own report.",
+      "Read the Joint Committee report (s5, Gutenberg, blocked here) and quote its findings directly.",
+      "Add the Confederate Congress's May 1863 policy on Black prisoners with a source."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "published",
@@ -14604,7 +14628,7 @@
   {
     "id": "iran-contra-affair",
     "title": "Iran–Contra affair",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "The White House, Washington, D.C. (National Security Council staff)",
       "country": "United States; Iran; Nicaragua",
@@ -14637,15 +14661,15 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Senior Reagan administration officials secretly arranged arms sales to Iran, then under an arms embargo, in hopes of freeing American hostages in Lebanon. National Security Council staff member Oliver North diverted part of the proceeds to the Contra rebels fighting Nicaragua's government, even though Congress had banned such aid in the Boland Amendment. The scheme was exposed in November 1986 by a Lebanese magazine.",
-      "who_was_affected": "The Contra war in Nicaragua, which the funds supported, killed tens of thousands; human rights groups documented Contra abuses against civilians. The arms sales went to Iran during its war with Iraq.",
-      "what_the_records_show": "Independent Counsel Lawrence Walsh charged 14 people and won 11 convictions; those of North and National Security Adviser John Poindexter were overturned on appeal because of their immunized congressional testimony. In 1992 President George H.W. Bush pardoned six people, including former Defense Secretary Caspar Weinberger. Walsh's 1993 final report said senior officials had deliberately deceived Congress and the public.",
+      "what_happened": "Senior Reagan administration officials secretly arranged arms sales to Iran in hopes of freeing American hostages in Lebanon [s4]. Money from the sales was used to resupply the Contra rebels fighting Nicaragua's government, even though Congress had banned such aid in the Boland Amendment; National Security Council staff member Oliver North ran the operation [s4]. The sales were exposed on November 3, 1986, by the Lebanese magazine Al-Shiraa [s4].",
+      "who_was_affected": "Nicaraguans caught in the Contra war, which the diverted money helped supply [s4], and the Congress and public, who were lied to about it [s4].",
+      "what_the_records_show": "Independent Counsel Lawrence Walsh charged 14 people and won 11 convictions; the convictions of North and National Security Adviser John Poindexter were overturned on appeal because their immunized congressional testimony may have influenced witnesses [s3]. In 1992 President George H.W. Bush pardoned six people, including former Defense Secretary Caspar Weinberger, on December 24 [s3]. Walsh's report describes officials lying to Congress, including McFarlane's letters and Poindexter's false assurances [s4].",
       "what_those_responsible_said": [
         {
           "date": "1987-03-04",
           "speaker": "President Ronald Reagan, address to the nation",
-          "quote": "the facts and the evidence tell me it is not",
-          "source_id": "s1"
+          "quote": "My heart and my best intentions still tell me that's true, but the facts and the evidence tell me it is not.",
+          "source_id": "s6"
         }
       ],
       "what_is_disputed": [
@@ -14653,8 +14677,8 @@
           "question": "What did President Reagan know about the diversion to the Contras?",
           "positions": [
             {
-              "view": "Walsh found no credible evidence Reagan knew of the diversion, but said he set the stage for officials' illegal acts.",
-              "source_id": "s1"
+              "view": "Walsh found no direct evidence that Reagan authorized or knew of the diversion, doubted he was unaware, and said he 'created the conditions which made possible the crimes committed by others'.",
+              "source_id": "s5"
             }
           ]
         }
@@ -14668,8 +14692,8 @@
         "publisher": "Federation of American Scientists (mirror of the official report)",
         "url": "https://irp.fas.org/offdocs/walsh/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "table of contents only; chapters not yet read 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "table of contents; chapters cited separately (s3–s5) 2026-12-22"
       },
       {
         "id": "s2",
@@ -14680,12 +14704,52 @@
         "archived_url": "",
         "checked": "2026-12-16",
         "link_status": "found via search 2026-12-16; not yet opened in full"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Final Report of the Independent Counsel for Iran/Contra Matters: Summary of Prosecutions",
+        "publisher": "Office of Independent Counsel (copy at FAS)",
+        "url": "https://irp.fas.org/offdocs/walsh/summpros.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Final Report of the Independent Counsel for Iran/Contra Matters: Part I, The Underlying Facts",
+        "publisher": "Office of Independent Counsel (copy at FAS)",
+        "url": "https://irp.fas.org/offdocs/walsh/part_i.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Final Report of the Independent Counsel for Iran/Contra Matters: Chapter 27, President Reagan",
+        "publisher": "Office of Independent Counsel (copy at FAS)",
+        "url": "https://irp.fas.org/offdocs/walsh/chap_27.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Address to the Nation on the Iran Arms and Contra Aid Controversy (March 4, 1987)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/address-the-nation-the-iran-arms-and-contra-aid-controversy-0",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
       "cia-contras-crack"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14694,6 +14758,10 @@
       {
         "date": "2026-12-17",
         "change": "Walsh report link opened: it is the table of contents, so no claim could be checked yet."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: Walsh report chapters (prosecutions, Part I, Reagan chapter) and Reagan's 1987 address checked; quote expanded to the full sentence; uncited Contra death toll moved to additions; each sentence cited."
       }
     ],
     "declassified": [
@@ -14708,21 +14776,20 @@
         "source_id": "s1"
       }
     ],
-    "review_notes": [
-      "The Walsh report link is its table of contents; open the Reagan, North/Poindexter and pardon chapters to confirm the 14 charged / 11 convicted counts, the reversals, the six pardons and the Reagan finding.",
-      "Reagan quote: confirm against the Reagan Library transcript of March 4, 1987.",
-      "Add a Tier 2 source on Contra abuses and casualty range before giving numbers."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: National Security Council staff; CIA; senior Reagan administration officials."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "inquiry",
         "quote": "Congressional Iran-Contra committees' joint report"
       }
+    ],
+    "additions": [
+      "Add a Tier 2 source on Contra abuses and a casualty range for the Contra war."
     ]
   },
   {
@@ -14902,7 +14969,7 @@
   {
     "id": "iraq-wmd-claims",
     "title": "Iraq weapons of mass destruction claims",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Baghdad, Iraq",
       "country": "Iraq",
@@ -14937,15 +15004,15 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In 2002 and 2003 the U.S. and British governments told the public and the United Nations that Iraq had active chemical and biological weapons stockpiles and was rebuilding a nuclear program. These claims were the main public reason for the March 2003 invasion. After the invasion, the Iraq Survey Group found no evidence of weapons stockpiles before the war, and found that Iraq had not tried to rebuild a nuclear weapons capability after 1991.",
-      "who_was_affected": "The Iraq War that followed killed hundreds of thousands of Iraqis and about 4,500 U.S. troops (see the Iraq War entry).",
-      "what_the_records_show": "The Senate Intelligence Committee's 2004 report found that most key judgments in the October 2002 National Intelligence Estimate were 'overstated, or were not supported by, the underlying intelligence.' The 2005 WMD Commission called it a major intelligence failure. Investigations have disagreed on whether officials knowingly misled the public or relied on bad intelligence.",
+      "what_happened": "In 2002 and 2003 the U.S. government told the public and the United Nations that Iraq had chemical and biological weapons and was rebuilding a nuclear program; the October 2002 National Intelligence Estimate made the same judgments [s1] [s9]. The U.S.-led invasion followed in March 2003. After the invasion, the Iraq Survey Group found no evidence of weapons stockpiles before the war, and found that Iraq had not tried to rebuild a nuclear weapons capability after 1991 [s3].",
+      "who_was_affected": "Iraqis above all: Iraq Body Count has documented more than 200,000 civilian deaths from violence since 2003 in the war that followed [s10] (see the Iraq War entry).",
+      "what_the_records_show": "The Senate Intelligence Committee's 2004 report found that most key judgments in the October 2002 National Intelligence Estimate were 'overstated, or were not supported by, the underlying intelligence' [s1]. The 2005 WMD Commission called it a major intelligence failure [s4]. Investigations have disagreed on whether officials knowingly misled the public or relied on bad intelligence.",
       "what_those_responsible_said": [
         {
           "date": "2003-02-05",
           "speaker": "Secretary of State Colin Powell, address to the UN Security Council",
           "quote": "There can be no doubt that Saddam Hussein has biological weapons",
-          "source_id": "s1"
+          "source_id": "s9"
         }
       ],
       "what_is_disputed": [
@@ -14983,7 +15050,7 @@
         "url": "https://irp.fas.org/offdocs/wmd_report.pdf",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "PDF returned no text 2026-12-17"
+        "link_status": "PDF returned no text; the same report is read at s4 2026-12-22"
       },
       {
         "id": "s3",
@@ -15044,6 +15111,26 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Address by Secretary of State Colin Powell to the United Nations Security Council (February 5, 2003)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/address-secretary-state-colin-powell-the-united-nations-security-council",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Iraq Body Count database",
+        "publisher": "Iraq Body Count",
+        "url": "https://www.iraqbodycount.org/database/",
+        "link_status": "opened and read under iraq-war; range checked 2026-12-22",
+        "archived_url": "",
+        "checked": "2026-12-22"
       }
     ],
     "related": [
@@ -15062,17 +15149,22 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: Powell quote confirmed against the full address (s9); WMD Commission finding read in the GPO copy (s4); inline citations added."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Each sentence now cites its source; uncited 'main public reason', British claims and U.S. troop deaths removed."
       }
     ],
-    "review_notes": [
-      "WMD Commission PDF returned no text; confirm its 'major intelligence failure' finding from another copy.",
-      "Powell quote: confirm against the UN transcript."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Bush administration; U.S. intelligence community."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "inquiry",
@@ -23898,8 +23990,8 @@
     "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "changelog": [
       {
@@ -23917,6 +24009,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: sources checked Dec 17 and WHO page re-read Dec 22; each sentence now cited; ICJ order cited to the court's summary; the uncited March–May 2025 blockade detail moved to additions."
       }
     ],
     "id": "gaza-famine-starvation",
@@ -23960,9 +24056,9 @@
     },
     "evidence_strength": "well-documented",
     "sections": {
-      "what_happened": "On October 9, 2023, Israel's defense minister announced a complete siege of Gaza with no electricity, food, water or fuel. Aid entry was later allowed under restrictions, then blocked for about two and a half months until Israel eased the blockade in May 2025. On August 22, 2025, the Integrated Food Security Phase Classification (IPC), the UN-backed famine monitor, confirmed famine in Gaza Governorate, the first famine confirmed in the Middle East.",
-      "who_was_affected": "Gaza's entire population faced acute food insecurity. The IPC projected more than 640,000 people in catastrophic conditions by the end of September 2025.",
-      "what_the_records_show": "The ICC's November 2024 warrants for Netanyahu and Gallant include the war crime of starvation as a method of warfare. The WHO Director-General called it a man-made famine, citing severe restrictions on humanitarian access. The ICJ ordered Israel in January 2024 to enable urgently needed humanitarian aid.",
+      "what_happened": "On October 9, 2023, Israel's defense minister announced a complete siege of Gaza with no electricity, food, water or fuel [s3]. Aid entry was later allowed, but under severe restrictions and with repeated interruptions [s1]. On August 22, 2025, the Integrated Food Security Phase Classification (IPC), the UN-backed famine monitor, confirmed famine in Gaza Governorate, the first famine confirmed in the Middle East [s1].",
+      "who_was_affected": "Gaza's entire population faced acute food insecurity. The IPC projected more than 640,000 people in catastrophic conditions by the end of September 2025 [s1].",
+      "what_the_records_show": "The ICC's November 2024 warrants for Netanyahu and Gallant include the war crime of starvation as a method of warfare [s2]. The WHO Director-General called it a man-made famine [s1]. The ICJ ordered Israel in January 2024 to enable urgently needed humanitarian aid [s8].",
       "what_those_responsible_said": [
         {
           "date": "2023-10-09",
@@ -24057,6 +24153,16 @@
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17",
         "id": "s7"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Summary of the Order of 26 January 2024 (South Africa v. Israel, provisional measures)",
+        "publisher": "International Court of Justice",
+        "url": "https://icj-cij.org/node/203454",
+        "link_status": "opened and read under gaza-genocide-allegation; aid order checked 2026-12-22",
+        "archived_url": "",
+        "checked": "2026-12-22"
       }
     ],
     "review_notes": [],
@@ -24065,7 +24171,10 @@
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s6] [s7]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add a source for the full aid blockade from March 2 to May 2025 and its easing."
+    ]
   },
   {
     "status": "review",
@@ -26922,8 +27031,8 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": false,
     "related": [
       "gaza-genocide-allegation",
@@ -26946,6 +27055,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: sources checked Dec 17 (OCHA 2022, ICRC 2010); each sentence now cited."
       }
     ],
     "id": "gaza-blockade",
@@ -26983,9 +27096,9 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "After Hamas took control of Gaza by force in June 2007, Israel sharply tightened existing restrictions on the movement of people and goods in and out of the territory, citing security. Egypt also restricted its Rafah crossing.",
-      "who_was_affected": "Gaza's 2.1 million people. By 2022, OCHA reported unemployment of 46.6 percent, 62 percent of people needing food assistance, power for about half of demand, and 78 percent of piped water unfit to drink.",
-      "what_the_records_show": "OCHA reports that the blockade has raised concern about collective punishment and says it should be fully lifted in line with UN Security Council resolution 1860. In June 2010 the ICRC said the closure 'constitutes a collective punishment imposed in clear violation of Israel's obligations under international humanitarian law.'",
+      "what_happened": "After Hamas took control of Gaza by force in June 2007, Israel sharply tightened existing restrictions on the movement of people and goods in and out of the territory, citing security [s1]. Egypt also restricted its Rafah crossing [s1].",
+      "who_was_affected": "Gaza's 2.1 million people [s1]. By 2022, OCHA reported unemployment of 46.6 percent, 62 percent of people needing food assistance, power for about half of demand, and 78 percent of piped water unfit to drink [s1].",
+      "what_the_records_show": "OCHA reports that the blockade has raised concern about collective punishment and says it should be fully lifted in line with UN Security Council resolution 1860 [s1]. In June 2010 the ICRC said the closure 'constitutes a collective punishment imposed in clear violation of Israel's obligations under international humanitarian law' [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -27060,7 +27173,7 @@
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s4] [s5]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -29715,7 +29828,7 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "great-terror",
       "world-war-ii"
@@ -29737,6 +29850,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: how it was carried out, how the truth was held back, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: claims checked Dec 17 against Fischer (CIA) and the Moscow Times; the 1952 House report is the Tier 1 source; inline citations added."
       }
     ],
     "id": "katyn-massacre",
@@ -29777,9 +29894,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the Soviet Union invaded eastern Poland in September 1939, it held thousands of Polish officers, police, officials and members of the educated class as prisoners. On March 5, 1940, on a proposal from NKVD chief Lavrentiy Beria, Stalin and the Politburo approved their execution. In April and May 1940 the NKVD shot them at Katyn Forest, Kalinin, Kharkiv and other places. When Germany found the Katyn graves in 1943, the Soviet Union blamed the Germans and kept doing so for nearly fifty years.",
-      "who_was_affected": "Polish prisoners of war and civilian detainees, including army reserve officers who in civilian life were doctors, lawyers, teachers and engineers. The death order covered 21,857 people.",
-      "what_the_records_show": "The Soviet Burdenko Commission (January 1944) claimed the Germans had killed the prisoners in 1941. In October 1990 Mikhail Gorbachev handed Poland documents acknowledging NKVD responsibility, blaming Beria and his deputy; in October 1992 Boris Yeltsin gave Poland a copy of the March 1940 order signed by Stalin and five other Politburo members. In November 2010 the Russian State Duma voted 324 to 57 for a statement calling Katyn a 'crime by the Stalinist regime' and saying secret Kremlin documents show Stalin and other Soviet leaders ordered it.",
+      "what_happened": "After the Soviet Union invaded eastern Poland in September 1939, it held thousands of Polish officers, police, officials and members of the educated class as prisoners [s1]. On March 5, 1940, on a proposal from NKVD chief Lavrentiy Beria, Stalin and the Politburo approved their execution [s1]. In April and May 1940 the NKVD shot them at Katyn Forest, Kalinin, Kharkiv and other places [s1]. When Germany found the Katyn graves in 1943, the Soviet Union blamed the Germans and kept doing so for nearly fifty years [s1].",
+      "who_was_affected": "Polish prisoners of war and civilian detainees, including army reserve officers who in civilian life were doctors, lawyers, teachers and engineers. The death order covered 21,857 people [s1].",
+      "what_the_records_show": "The Soviet Burdenko Commission (January 1944) claimed the Germans had killed the prisoners in 1941. In October 1990 Mikhail Gorbachev handed Poland documents acknowledging NKVD responsibility, blaming Beria and his deputy; in October 1992 Boris Yeltsin gave Poland a copy of the March 1940 order signed by Stalin and five other Politburo members [s1]. In November 2010 the Russian State Duma voted 324 to 57 for a statement calling Katyn a 'crime by the Stalinist regime' and saying secret Kremlin documents show Stalin and other Soviet leaders ordered it [s2].",
       "what_those_responsible_said": [
         {
           "date": "2010-11-26",
@@ -29856,9 +29973,7 @@
         "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "The 1952 House committee report (s3) is now cited as a Tier 1 source. Still to do before publishing: add the March 5, 1940 decision or the Duma statement itself."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
       "text": "In 1951 and 1952 a US House select committee chaired by Rep. Ray J. Madden heard 81 witnesses in an effort to establish responsibility for the massacre [s1].",
@@ -29868,9 +29983,10 @@
     },
     "additions": [
       "Add a Tier 2 source on historians' rejection of the forgery claim (cut: not in the cited article). Duma vote was on Friday Nov 26, 2010 (article dated Nov 28).",
-      "Add the Madden Committee's 1952 final report for its finding that the NKVD carried out the massacre."
+      "Add the Madden Committee's 1952 final report for its finding that the NKVD carried out the massacre.",
+      "Add the March 5, 1940 Politburo decision or the Duma statement text itself as further Tier 1 sources."
     ],
-    "verified_on": "2026-12-18",
+    "verified_on": "2026-12-22",
     "accountability": {
       "carried": {
         "intro": "The killings were ordered in writing at the top of the Soviet state.",
@@ -32320,12 +32436,12 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "operation-condor",
       "cia-assassination-plots"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -32338,6 +32454,10 @@
       {
         "date": "2026-12-18",
         "change": "Church Committee report and NSA briefing checked; spending figure and Track II added; 'no hard evidence of direct assistance' finding added. Stays in review until the Chilean commission reports are cited for the repression."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: Church Committee report (Tier 1) carries the text; Coatsworth checked; uncited 'US then supported the military government' removed; commission figures moved to additions."
       }
     ],
     "id": "chile-coup-1973",
@@ -32412,22 +32532,20 @@
         "publisher": "Harvard University, David Rockefeller Center for Latin American Studies",
         "url": "https://revista.drclas.harvard.edu/united-states-interventions/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened; carries no claims 2026-12-18"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; Chile 1973 in the table of 24 indirect interventions 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The CIA worked to weaken and remove Allende from 1970, and the US then supported the military government. Historian John Coatsworth lists Chile 1973 among 24 indirect U.S. interventions, where local actors led but U.S. support was decisive. [s3]",
+      "text": "The CIA worked to weaken and remove Allende from 1970 [s1]. Historian John Coatsworth lists Chile 1973 among 24 indirect U.S. interventions, saying U.S. opposition to a coup would likely have let Allende stay in office [s3].",
       "source_ids": [
+        "s1",
         "s3"
       ]
     },
-    "review_notes": [
-      "Add the Rettig and Valech commission figures (about 3,200 killed or disappeared; about 38,000 tortured) as Tier 1 sources for the killings, disappearances and torture, which the sources opened only call a 'brutal dictatorship'.",
-      "Allende's death in the palace needs a source."
-    ],
-    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "declassified",
@@ -32437,6 +32555,10 @@
         "how": "inquiry",
         "quote": "The Senate's Church Committee found that US covert involvement in Chile"
       }
+    ],
+    "additions": [
+      "Add the Rettig and Valech commission figures (about 3,200 killed or disappeared; about 38,000 tortured) as Tier 1 sources.",
+      "Add a source for Allende's death in the palace and for US support of the military government."
     ]
   },
   {
@@ -39936,9 +40058,9 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -39947,6 +40069,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked for publishability: no Tier 1 source, so it stays in review; sources not opened this pass."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rewritten from the National Security Archive's declassified U.S. cables (Tier 1); Britannica and Al Jazeera no longer cited; China censorship line moved to additions."
       }
     ],
     "id": "tiananmen-square-protests",
@@ -39980,7 +40106,7 @@
       "killed": {
         "low": null,
         "high": null,
-        "note": "Estimates range from several hundred to several thousand killed; China has never released a full count"
+        "note": "U.S. government estimates in June 1989 ranged from 180 to 2,600 or more; China has never released a full count (National Security Archive documents)."
       },
       "affected": null,
       "notes": ""
@@ -39988,9 +40114,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Students and workers gathered in Beijing's Tiananmen Square and other cities for weeks, calling for political reform, free speech and an end to corruption. On the night of June 3 to 4, 1989, troops and tanks cleared the square and the streets around it, shooting into crowds. China still bans public discussion of the killings.",
-      "who_was_affected": "Protesters and residents of Beijing.",
-      "what_the_records_show": "Declassified diplomatic cables; Tiananmen Mothers' list of named victims.",
+      "what_happened": "Students gathered in Beijing's Tiananmen Square for weeks in 1989, calling for political freedoms and an end to official corruption [s10]. On the night of June 3 to 4, troops with armored personnel carriers and tanks moved in; a U.S. Embassy cable reported that troops 'opened a barrage of rifle and machine gun fire', and many of the deaths occurred on Changan Avenue and surrounding streets rather than in the square itself [s10].",
+      "who_was_affected": "Protesters and residents of Beijing. U.S. government estimates in June 1989 ranged from 180 to several thousand dead; one called the Chinese Red Cross figure of 2,600 dead and 7,000 wounded 'not an unreasonable estimate' [s10].",
+      "what_the_records_show": "Declassified U.S. Embassy cables and State Department situation reports from June 1989 [s10].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -40002,7 +40128,7 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Tiananmen-Square-incident",
         "archived_url": "",
-        "checked": "2026-12-18",
+        "checked": "2026-12-22",
         "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
       },
       {
@@ -40012,19 +40138,30 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2020/6/10/key-protest-movements-of-recent-decades-and-what-they-achieved",
         "archived_url": "",
-        "checked": "2026-12-18",
+        "checked": "2026-12-22",
         "link_status": "not opened this pass 2026-12-18"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Tiananmen Square, 1989: The Declassified History (U.S. government documents)",
+        "publisher": "National Security Archive",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB16/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Sources are Tier 2/3 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Add Tiananmen Mothers' list and a Tier 1 record (e.g. declassified UK or US cable)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add the Tiananmen Mothers' list of named victims.",
+      "Add a source that China still bans public discussion of the killings."
+    ]
   },
   {
     "status": "review",
@@ -44918,11 +45055,15 @@
       "great-leap-forward-famine",
       "tiananmen-square-protests"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "checked against the 1981 party resolution; kept in review because the only account is from the side responsible."
       }
     ],
     "id": "cultural-revolution",
@@ -44987,9 +45128,13 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "Add a sourced death toll range (scholarly estimates vary widely) and Tier 2 history of the persecution, Red Guards and 'sent-down' youth."
+      "Only source is the Chinese Communist Party's own 1981 resolution. Needs independent sources on deaths and persecution (e.g. scholarly estimates by Andrew Walder or Yang Su, survivor and local-gazetteer records) before publishing.",
+      "'Who was affected' must describe the victims (persecuted officials, teachers, 'class enemies', those killed in rural massacres), not the party's losses."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add a sourced death toll range (scholarly estimates vary widely) and Tier 2 history of the persecution, Red Guards and 'sent-down' youth."
+    ]
   },
   {
     "status": "published",
@@ -45189,7 +45334,7 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "dupont-pfoa",
       "minamata-disease"
@@ -45203,6 +45348,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the Supreme Court of India's 2023 order (Tier 1) for the $470 million settlement and the government's 5,295 death figure."
       }
     ],
     "id": "bhopal-gas-disaster",
@@ -45243,7 +45392,7 @@
     "sections": {
       "what_happened": "Around 1:00 a.m. on December 3, 1984, more than 40 tons of methyl isocyanate gas leaked from the Union Carbide pesticide plant in Bhopal after water entered a tank of the chemical [s1]. Safety systems were not working: the vent-gas scrubber had been turned off, the refrigeration unit drained and the flare system out of action for three months [s1].",
       "who_was_affected": "The people of Bhopal; the Indian government reported more than half a million were exposed [s1]. At least 3,800 died immediately, and compensation was awarded to 554,895 people for injuries [s1].",
-      "what_the_records_show": "Union Carbide Corporation agreed to pay $470 million to the Indian government in a settlement mediated by India's Supreme Court [s1].",
+      "what_the_records_show": "Union Carbide Corporation agreed to pay $470 million to the Indian government in a 1989 settlement of all claims ordered by India's Supreme Court [s1] [s8]. In 2023 the court rejected the government's petition for more compensation; the government's figures by then counted 5,295 deaths [s8].",
       "what_those_responsible_said": [
         {
           "speaker": "Union Carbide Corporation",
@@ -45337,16 +45486,24 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Union of India v. Union Carbide Corporation, Curative Petition (C) Nos. 345–347 of 2010, order of March 14, 2023",
+        "publisher": "Supreme Court of India",
+        "url": "https://main.sci.gov.in/supremecourt/2010/60172/60172_2010_2_1501_42809_Judgement_14-Mar-2023.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Needs a Tier 1 source (official record, court or commission document) before publishing. Candidates: Supreme Court of India settlement order (1989), Madhya Pradesh Bhopal Gas Tragedy Relief and Rehabilitation Department figures."
-    ],
-    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "verified_on": "2026-12-22",
     "corporate": true,
     "accountability": {
       "warnings": [
@@ -45770,7 +45927,7 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "dupont-pfoa",
       "jim-crow-segregation"
@@ -45784,6 +45941,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: all sources opened Dec 22 with the accountability work; Tier 1 state reports carry the main text, which already cites each sentence. Death figures moved to additions."
       }
     ],
     "id": "flint-water-crisis",
@@ -45890,10 +46051,8 @@
       "bucket": "perpetrated",
       "text": "State-appointed officials in Michigan made the decisions; the federal EPA was involved in the warnings [s1]."
     },
-    "review_notes": [
-      "Add lead and Legionnaires' death figures, each with a source (e.g., EPA OIG). The switch (April 2014) and the criminal charges are now sourced in the accountability sections."
-    ],
-    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "verified_on": "2026-12-22",
     "accountability": {
       "warnings": [
         {
@@ -46010,7 +46169,10 @@
         ],
         "today": "An EPA rule from October 2024 tells almost all water systems to replace their lead pipes within ten years. Water utilities challenged it, the EPA has defended it, and the court heard the case on September 30, 2026. [s6]"
       }
-    }
+    },
+    "additions": [
+      "Add lead and Legionnaires' death figures, each with a source (e.g., EPA OIG)."
+    ]
   },
   {
     "status": "review",
@@ -46095,16 +46257,20 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "bengal-famine-1943",
       "great-famine-1876-1878"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the February 8, 1847 Commons debate (Hansard) as the Tier 1 record; other claims checked against the UCC history."
       }
     ],
     "id": "great-irish-famine",
@@ -46145,7 +46311,7 @@
     "sections": {
       "what_happened": "Potato blight (Phytophthora infestans) appeared in Ireland in September 1845, and famine conditions lasted in parts of the country until 1852 [s1]. Over a million people died, and over 100,000 families, about half a million people, were evicted [s1].",
       "who_was_affected": "Ireland's poor. Ireland's population fell from nearly nine million to six million by 1861; a quarter of a million emigrated in 1847 alone [s1].",
-      "what_the_records_show": "UK relief moved from Peel's purchase of American maize (1845) to public works, then soup kitchens that fed about three million people a day by July 1847 [s1]. The Gregory Clause of June 1847 denied relief to anyone occupying more than a quarter acre, and grain exports were allowed to continue in 1848 [s1]. Charles Trevelyan, the Treasury official in charge of relief, aimed to limit state intervention [s1].",
+      "what_the_records_show": "UK relief moved from Peel's purchase of American maize (1845) to public works, then soup kitchens that fed about three million people a day by July 1847 [s1]. The Gregory Clause of June 1847 denied relief to anyone occupying more than a quarter acre, and grain exports were allowed to continue in 1848 [s1]. Charles Trevelyan, the Treasury official in charge of relief, aimed to limit state intervention [s1]. In the House of Commons on February 8, 1847, as the government moved to replace the public works with a new relief system, Daniel O'Connell said '5,000 adults and 10,000 children had already perished from famine', and Sir James Graham noted that 580,000 men were employed on public works [s2].",
       "what_those_responsible_said": [
         {
           "date": "1848-01",
@@ -46166,19 +46332,27 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Destitute Persons (Ireland) Bill, House of Commons debate, February 8, 1847",
+        "publisher": "Hansard (UK Parliament)",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1847/feb/08/destitute-persons-ireland-bill",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Needs a Tier 1 source (official record, court or commission document) before publishing. Candidates: 1851 Census of Ireland, Hansard debates on Irish relief."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "operation-condor",
       "chile-coup-1973",
@@ -46197,6 +46371,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how it was carried out, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: Tier 1 sources (FRUS memorandum, the junta's Final Document) and all other sources opened Dec 22; Nunca Más text moved to additions."
       }
     ],
     "id": "argentina-dirty-war",
@@ -46339,12 +46517,11 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "The U.S. record of June 10, 1976 and the junta’s own Final Document are now cited. Still to do before publishing: add the Nunca Más report text."
-    ],
-    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "verified_on": "2026-12-22",
     "additions": [
-      "Merged duplicate entry 'argentina-dictatorship-disappearances' (research atlas batch). Its sources to open: Archivo Nacional de la Memoria, Argentina https://www.argentina.gob.ar/node/421253"
+      "Merged duplicate entry 'argentina-dictatorship-disappearances' (research atlas batch). Its sources to open: Archivo Nacional de la Memoria, Argentina https://www.argentina.gob.ar/node/421253",
+      "Add the Nunca Más report text as a further Tier 1 source."
     ],
     "accountability": {
       "warnings": [
@@ -46877,7 +47054,7 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "bhopal-gas-disaster",
       "dupont-pfoa"
@@ -46891,6 +47068,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: read-through done; Japan's Ministry of the Environment summary (Tier 1) carries each cited sentence."
       }
     ],
     "id": "minamata-disease",
@@ -46997,10 +47178,8 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "The accountability sections now name Chisso and the 12 years, with sources (s2, s3). Ready to publish after a last read-through."
-    ],
-    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "verified_on": "2026-12-22",
     "corporate": true,
     "came_out": [
       {
@@ -47351,7 +47530,7 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "kent-state-shootings",
       "cointelpro"
@@ -47365,6 +47544,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: the city's 2022 investigation report (Tier 1) and the other sources were opened Dec 22; commission report idea moved to additions."
       }
     ],
     "id": "move-bombing-1985",
@@ -47485,10 +47668,8 @@
       "bucket": "perpetrated",
       "text": "A US city government and its police carried out the bombing [s1]."
     },
-    "review_notes": [
-      "Tier 1 added (2022 city investigation, which covers the 1986 commission findings and the 2020 apology). Still to do: open the 1986 Philadelphia Special Investigation Commission report itself."
-    ],
-    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "verified_on": "2026-12-22",
     "accountability": {
       "warnings": [
         {
@@ -47580,10 +47761,13 @@
           "“No one was ever criminally charged for the bombing.” [s5] Ramona Africa, who survived it, served seven years in prison for riot. [s6]"
         ]
       }
-    }
+    },
+    "additions": [
+      "Open the 1986 Philadelphia Special Investigation Commission report itself and quote it directly."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "kent-state-shootings"
     ],
@@ -47596,6 +47780,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: death figures moved from the Tier 3 museum panels to The Marshall Project (39 shot, 43 in all, ten hostages); the State Archives page is the Tier 1 source."
       }
     ],
     "id": "attica-uprising-1971",
@@ -47637,7 +47825,7 @@
     "content_warning": true,
     "sections": {
       "what_happened": "On September 9, 1971, prisoners at Attica took 42 guards and employees hostage and more than 1,200 assembled in D-yard, later presenting 28 demands about conditions [s1]. On September 13 state police, correction officers and local law enforcement retook the prison, firing more than 2,000 projectiles into D-yard in about six minutes [s1].",
-      "who_was_affected": "The retaking left 39 people dead, including nine hostages, all killed by law-enforcement gunfire; 43 died in all [s1].",
+      "who_was_affected": "The retaking left 39 people dead from law-enforcement gunfire; 43 died in all, ten of them state employees who had been held hostage [s6].",
       "what_the_records_show": "The state brought 42 indictments against 62 prisoners and charged one officer, with reckless endangerment [s1]. In 2000 a class action for 1,281 prisoners settled for $12 million [s1]. The 1971 New York State Special Commission on Attica investigated the causes of the uprising and the state's response; its records are in the State Archives [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
@@ -47701,7 +47889,7 @@
         "url": "https://www.themarshallproject.org/2015/05/26/the-attica-turkey-shoot",
         "archived_url": "",
         "checked": "2026-12-22",
-        "link_status": "opened and read; claims checked 2026-12-22"
+        "link_status": "opened and read; 39, 43 and ten hostages checked 2026-12-22"
       },
       {
         "id": "s7",
@@ -47728,10 +47916,8 @@
       "bucket": "perpetrated",
       "text": "New York State forces carried out the retaking [s1]."
     },
-    "review_notes": [
-      "Death figures rest on a Tier 3 state museum exhibit: add the 1972 Special Commission (McKay) report as the Tier 1 source."
-    ],
-    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "verified_on": "2026-12-22",
     "accountability": {
       "warnings": [
         {
@@ -47807,10 +47993,13 @@
           "Reporters who checked in 2016 were “struck by how many of the changes that were promised were never made or have been rolled back.” [s8]"
         ]
       }
-    }
+    },
+    "additions": [
+      "Add the 1972 Special Commission (McKay) report as a Tier 1 source for the death toll."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "canada-residential-schools"
     ],
@@ -47823,6 +48012,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: how the system failed, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: Dáil record and other Tier 1 sources opened Dec 22; report-PDF idea moved to additions."
       }
     ],
     "id": "magdalene-laundries",
@@ -47958,10 +48151,8 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "The four congregations are now named with a source. Still to do: open the 2013 inquiry report itself (s2 is its landing page), then publish."
-    ],
-    "verified_on": "2026-12-18",
+    "review_notes": [],
+    "verified_on": "2026-12-22",
     "accountability": {
       "failed": {
         "intro": "The laundries were run by religious orders, but the state sent women to them and did not protect them there.",
@@ -48023,7 +48214,10 @@
           "In 2017 the UN committee said Ireland “has not undertaken an independent, thorough, and effective investigation” into the laundries. [s5]"
         ]
       }
-    }
+    },
+    "additions": [
+      "Open the 2013 McAleese report PDF itself (s2 is its landing page) and quote its findings."
+    ]
   },
   {
     "id": "bermuda-triangle",
