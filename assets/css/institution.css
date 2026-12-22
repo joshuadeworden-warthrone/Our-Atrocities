@@ -499,3 +499,28 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-outs{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}.oa-out{padding:2px 9px;border:1px solid var(--o);border-radius:5px;color:var(--o)!important;font-size:12.5px;line-height:1.55;font-weight:600;text-decoration:none!important}.oa-out:hover{background:color-mix(in srgb,var(--o) 16%,transparent)}
 .is-declassified{--o:#9ec9e2}.is-leaked{--o:#f0b27a}.is-press{--o:#e8d79a}.is-inquiry{--o:#a9d5b5}.is-court{--o:#f0a797}
 .oa-out-line{margin:10px 0 0;padding:0 0 0 13px;border-left:2px solid #b89a68}
+
+/* First paint. The Atlas frame is in the page itself, so nothing here waits for a script. */
+.oa-institution .brand-mark:not(.logo-3d){--logo:26px;width:var(--logo);height:var(--logo);clip-path:none;filter:none;background:url(../img/logo-spin.webp) 0 0/calc(var(--logo)*48) var(--logo) no-repeat;animation:oa-mark-turn 2.86s steps(48) infinite}
+@keyframes oa-mark-turn{to{background-position:calc(var(--logo)*-48) 0}}
+.oa-reduce-motion .brand-mark:not(.logo-3d){animation:none!important;background-position:calc(var(--logo)*-8) 0!important}
+.oa-nav-dup{display:none!important}
+.oa-institution .timeline.is-loading>*{visibility:hidden}
+.oa-fresh .static-story{display:none}
+.oa-js .static-story.gated>.warning~*{display:none}
+.static-story:not(.gated)>.warning,html:not(.oa-js) .static-story>.warning button{display:none}
+.oa-institution .static-story h1{font:500 31px/1.12 var(--oa-serif);letter-spacing:-.035em;margin:9px 0 13px}
+.oa-institution .static-story h2{font:600 22px/1.22 var(--oa-serif);letter-spacing:normal;border-top:1px solid var(--line);margin:29px 0 13px;padding-top:18px}
+.oa-institution.text-view .static-story h1{font-size:clamp(30px,4vw,48px);margin-top:10px}
+.oa-institution.text-view .static-story h2{font-size:22px}
+.oa-institution body.story-open .oa-loader{left:calc((100% - min(515px,100vw - 48px) - 24px)/2);width:min(380px,calc(100% - 590px))}
+.oa-failed .oa-canvas-tools,.oa-failed .oa-atlas-status,.oa-failed .timeline,.oa-basic .oa-canvas-tools,.oa-basic .oa-atlas-status,.oa-basic .oa-loader{display:none!important}
+.oa-failed .oa-loader a{margin:10px 9px 0}
+@media(max-width:900px){
+ .oa-institution-nav:not([data-overflow-ready]) .oa-nav-dup{display:block!important}
+ .oa-institution body.story-open .oa-loader{display:none}
+}
+@media(max-width:650px){
+ .oa-institution .brand-mark:not(.logo-3d){--logo:20px}
+ .oa-institution .static-story h1{font-size:28px}
+}
