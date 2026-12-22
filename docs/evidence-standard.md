@@ -188,3 +188,22 @@ Based on the Government Accountability Project's guides for journalists and publ
 - Never post original leaked documents or photos of them. Printers leave tracking marks and metadata can identify the source. Link to where a court, Congress, an archive or a major outlet with named reporters already published them, and quote from that copy.
 - Never solicit or publish classified material that has not already been officially released or widely published by major outlets.
 - Our GitHub issue forms are public. They must tell readers not to post insider information there, and point them to the Government Accountability Project instead. We do not run a confidential tip line until we have a lawyer, secure channels (Signal or SecureDrop) and a written intake policy.
+
+## 13. Accountability sections (Joshua, Dec 22 2026)
+
+Optional `accountability` object on an event. Each part appears only where the records support it; leave out any part that is thin. `scripts/check_accountability.py` checks citations and labels.
+
+| Part | Heading on the page | Use it for |
+|---|---|---|
+| `warnings` | Warning signs ignored | Someone said so beforehand, on the record: `when`, `who`, `text`, and `then` (what came of it) |
+| `failed` | How the system failed | Bodies that could have stopped it: `had` (what they knew or could do) and `did`. `title` can change the heading, as for Rwanda ("How the world failed to stop it") |
+| `carried` | How it was carried out | Harm that was the plan. A government that did what it meant to do did not "fail". An event may have both parts when one body planned it and others let it happen |
+| `said` | What they said, and what the records show | One statement beside the record that answers it. Both sides cited |
+| `fates` | What happened to those responsible | `outcome` is one of the labels in `assets/js/accountability.js` |
+| `after` | What changed afterward | `changed` (dated), `never` (what was not put right) and `today` (which protections exist now). No predictions |
+
+Rules:
+- The naming rule in section 6 applies. Someone acquitted is shown as acquitted, and is never described as guilty.
+- "Never charged" and "no one was tried" need a source that says so. Silence in the records is not a source.
+- Say "ignored" only when an inquiry found it, or when the record shows the reply.
+- Later honors, promotions and pardons are recorded as plainly as punishments.

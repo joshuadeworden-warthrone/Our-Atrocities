@@ -34,7 +34,7 @@ def check_came_out(events):
     bad = [f"{e['id']}: {t.get('how')} tag has no matching sentence in the record" for e in events for t in e.get("came_out", []) if t.get("how") not in CAME_OUT or not any(t["quote"] in s for s in texts(e))]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261222r"
+ASSET_V = "20261222w"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -88,6 +88,35 @@ def ref(ev, sid):
     ids = [s["id"] for s in ev.get("sources", [])]
     return f' <sup class="ref">[{ids.index(sid) + 1}]</sup>' if sid in ids else ""
 
+# Keep in step with OUTCOMES in assets/js/accountability.js (scripts/check_accountability.py compares them).
+OUTCOMES = {"convicted": "Convicted", "fined": "Fined", "paid": "Paid", "admitted": "Admitted wrong", "disciplined": "Disciplined, not tried",
+            "honor-removed": "Honors removed", "mixed": "Mixed", "dismissed": "Paid, then case dropped", "moved": "Moved to another post",
+            "acquitted": "Acquitted", "none": "Never charged", "promoted": "Promoted", "no-verdict": "No verdict"}
+
+def accountability_html(ev):
+    """The `accountability` object as plain HTML, in the same three places app.js puts it."""
+    a = ev.get("accountability") or {}
+    c = lambda t: cited(ev, t)
+    when = lambda x: f"<b>{e_(x['when'])}.</b> " if x.get("when") else ""
+    out = {"story": [], "said": [], "end": []}
+    if a.get("warnings"):
+        out["story"].append("<h2>Warning signs ignored</h2><ol>" + "".join(f"<li>{when(x)}<b>{e_(x['who'])}.</b> {c(x['text'])} <b>What came of it:</b> {c(x['then'])}</li>" for x in a["warnings"]) + "</ol>")
+    if a.get("carried"):
+        out["story"].append(f"<h2>How it was carried out</h2><p>{c(a['carried']['intro'])}</p><ol>" + "".join(f"<li>{when(x)}<b>{e_(x['name'])}.</b> {c(x['text'])}</li>" for x in a["carried"]["steps"]) + "</ol>")
+    if a.get("failed"):
+        f = a["failed"]
+        out["story"].append(f"<h2>{e_(f.get('title') or 'How the system failed')}</h2><p>{c(f['intro'])}</p><ol>" + "".join(f"<li>{when(x)}<b>{e_(x['name'])}.</b> <b>What they had:</b> {c(x['had'])} <b>What they did:</b> {c(x['did'])}</li>" for x in f["steps"]) + "</ol>")
+    if a.get("said"):
+        out["said"].append("<h2>What they said, and what the records show</h2>" + "".join(f"<blockquote>{c(x['said'])}<br><span class='note'>{e_(x['who'])}{', ' + e_(x['when']) if x.get('when') else ''}</span></blockquote><p><b>The records show:</b> {c(x['record'])}</p>" for x in a["said"]))
+    if a.get("fates"):
+        out["end"].append("<h2>What happened to those responsible</h2><ul>" + "".join(f"<li><b>{e_(x['name'])}</b>{', ' + e_(x['role']) if x.get('role') else ''}. <b>{OUTCOMES[x['outcome']]}.</b> {c(x['text'])}</li>" for x in a["fates"]) + "</ul>")
+    if a.get("after"):
+        t = a["after"]
+        out["end"].append("<h2>What changed afterward</h2><ol>" + "".join(f"<li>{when(x)}{c(x['text'])}</li>" for x in t["changed"]) + "</ol>"
+                          + "".join(f"<p><b>What was never put right:</b> {c(x)}</p>" for x in t.get("never", []))
+                          + (f"<p><b>Protections today:</b> {c(t['today'])}</p>" if t.get("today") else ""))
+    return out
+
 def event_page(ev):
     s = ev.get("sections", {})
     types = [ev["type"]["primary"]] + ev["type"].get("secondary", [])
@@ -106,12 +135,15 @@ def event_page(ev):
         if s.get(key): b.append(f"<h2>{title}</h2><p>{cited(ev, s[key])}</p>")
     for c in ev.get("context") or []:
         if c.get("title") and c.get("text"): b.append(f"<h2>{e_(c['title'])}</h2><p>{cited(ev, c['text'])}</p>")
+    acc = accountability_html(ev)
+    b.extend(acc["story"])
     said = [q for q in s.get("what_those_responsible_said", []) if q.get("quote") or q.get("summary")]
     if said:
         b.append("<h2>What those responsible said</h2>")
         for q in said:
             body_ = f"“{e_(q['quote'])}”" if q.get("quote") else cited(ev, q["summary"])
             b.append(f"<blockquote>{body_}<br><span class='note'>{e_(q['speaker'])}, {e_(q.get('date'))}{ref(ev, q.get('source_id'))}</span></blockquote>")
+    b.extend(acc["said"] + acc["end"])
     disp = [d for d in s.get("what_is_disputed", []) if d.get("question")]
     if disp:
         b.append("<h2>What is disputed</h2>")
