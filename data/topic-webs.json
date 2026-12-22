@@ -1335,7 +1335,8 @@
    "url": "https://abcnews.com/Politics/epstein-victims-sue-new-law-rep-garcia-demands/story?id=139040339",
    "tier": 2,
    "checked": "2026-12-22",
-   "archived_url": ""
+   "archived_url": "",
+   "dated": "December 18, 2026"
   },
   "cwdead": {
    "title": "Death and dying",
@@ -1351,6 +1352,222 @@
    "url": "https://costsofwar.watson.brown.edu/costs/human/civilians-killed-displaced",
    "tier": 2,
    "checked": "2026-12-22",
+   "archived_url": ""
+  },
+  "epwyden": {
+   "title": "Wall Street and Jeffrey Epstein: report of Senator Ron Wyden’s investigative staff",
+   "publisher": "U.S. Senate Committee on Finance, ranking member",
+   "url": "https://www.finance.senate.gov/imo/media/doc/wyden_wall_street_epstein_report.pdf",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "dated": "August 4, 2026",
+   "archived_url": ""
+  },
+  "epopr": {
+   "title": "Report on the 2006 to 2008 federal investigation of Jeffrey Epstein",
+   "publisher": "U.S. Department of Justice, Office of Professional Responsibility",
+   "url": "https://www.justice.gov/opr/page/file/1336471/dl",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "dated": "November 2020",
+   "archived_url": ""
+  },
+  "epwild": {
+   "title": "In re Courtney Wild, No. 19-13843",
+   "publisher": "U.S. Court of Appeals for the Eleventh Circuit",
+   "url": "https://media.ca11.uscourts.gov/opinions/pub/files/201913843.enb.pdf",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "dated": "April 15, 2021",
+   "archived_url": ""
+  },
+  "epmax": {
+   "title": "United States v. Maxwell, No. 22-1426",
+   "publisher": "U.S. Court of Appeals for the Second Circuit",
+   "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ca2-22-01426/pdf/USCOURTS-ca2-22-01426-0.pdf",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "dated": "September 17, 2024",
+   "archived_url": ""
+  },
+  "epoig": {
+   "title": "Inspector General’s announcement of the report on Epstein’s custody",
+   "publisher": "U.S. Department of Justice, Office of the Inspector General",
+   "url": "https://oig.justice.gov/sites/default/files/2023-06/6-27-2023_0.pdf",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "dated": "June 27, 2023",
+   "archived_url": ""
+  },
+  "ephouse": {
+   "title": "A Review of the Federal Government’s Mishandling of the Epstein and Maxwell Investigations (majority staff)",
+   "publisher": "U.S. House Committee on Oversight",
+   "url": "https://oversight.house.gov/wp-content/uploads/2026/11/A-Review-of-the-Federal-Governments-Mishandling-of-the-Jeffrey-Epstein-and-Ghislaine-Maxwell-Criminal-Investigations_OGR-Maj-Report.pdf",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "dated": "November 10, 2026",
+   "archived_url": ""
+  },
+  "epdfs": {
+   "title": "Deutsche Bank agrees to pay $150 million in penalties",
+   "publisher": "New York State Department of Financial Services",
+   "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202007071",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "dated": "July 7, 2020",
+   "archived_url": ""
+  },
+  "epfca": {
+   "title": "Upper Tribunal upholds Jes Staley ban",
+   "publisher": "Financial Conduct Authority (UK)",
+   "url": "https://www.fca.org.uk/news/press-releases/upper-tribunal-upholds-jes-staley-ban",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "dated": "June 26, 2025",
+   "archived_url": ""
+  },
+  "epdechert": {
+   "title": "Memorandum of the independent review for Apollo’s board",
+   "publisher": "Dechert LLP, filed with the U.S. Securities and Exchange Commission",
+   "url": "https://www.sec.gov/Archives/edgar/data/1411494/000119312521016405/d118102dex991.htm",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "January 2021",
+   "archived_url": ""
+  },
+  "epbofa": {
+   "title": "Judge approves Bank of America’s $72 million settlement with Epstein accusers",
+   "publisher": "ABC News",
+   "url": "https://abcnews.com/US/judge-final-approval-bank-americas-72-million-settlement/story?id=136002279",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "August 27, 2026",
+   "archived_url": ""
+  },
+  "epestate": {
+   "title": "Epstein estate reaches settlement of up to $35 million with survivors",
+   "publisher": "CNN, via KCRA",
+   "url": "https://www.kcra.com/article/epstein-estate-settlement-survivors/70436876",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "February 20, 2026",
+   "archived_url": ""
+  },
+  "epwexner": {
+   "title": "Leslie Wexner, in deposition, claims he had no knowledge of Epstein’s criminal activity",
+   "publisher": "ABC News",
+   "url": "https://abcnews.com/US/house-oversight-committee-set-depose-former-epstein-associate/story?id=130242950",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "February 18, 2026",
+   "archived_url": ""
+  },
+  "epbrunel": {
+   "title": "Modeling agent close to Epstein found dead in French jail",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2022/2/19/modeling-agent-close-to-epstein-found-dead-in-french-jail",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "February 19, 2022",
+   "archived_url": ""
+  },
+  "epandrew": {
+   "title": "5 things to know about Andrew Mountbatten-Windsor’s arrest and release",
+   "publisher": "PBS NewsHour",
+   "url": "https://www.pbs.org/newshour/world/5-things-to-know-about-the-arrest-of-andrew-mountbatten-windsor",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "February 19, 2026",
+   "archived_url": ""
+  },
+  "epquash": {
+   "title": "Search warrants used in Andrew Mountbatten-Windsor investigation quashed",
+   "publisher": "Police Professional",
+   "url": "https://policeprofessional.com/news/search-warrants-used-in-andrew-mountbatten-windsor-investigation-quashed/",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "October 8, 2026",
+   "archived_url": ""
+  },
+  "epgiuffre": {
+   "title": "How Virginia Giuffre became a key voice",
+   "publisher": "Axios",
+   "url": "https://www.axios.com/2026/02/19/prince-andrew-virginia-giuffre-epstein",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "February 19, 2026",
+   "archived_url": ""
+  },
+  "epwords": {
+   "title": "Virginia Giuffre in her own words",
+   "publisher": "CBS News",
+   "url": "https://www.cbsnews.com/news/jeffrey-epstein-survivor-virginia-giuffre-in-her-own-words",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "2025",
+   "archived_url": ""
+  },
+  "epannie": {
+   "title": "Prosecution rests in Ghislaine Maxwell sex-trafficking trial",
+   "publisher": "Courthouse News Service",
+   "url": "https://www.courthousenews.com/prosecution-rests-in-ghislaine-maxwell-sex-trafficking-trial/",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "December 2021",
+   "archived_url": ""
+  },
+  "epcrec": {
+   "title": "Congressional Record, page E489: written testimony of survivors",
+   "publisher": "U.S. Congress, via GovInfo",
+   "url": "https://www.govinfo.gov/link/crec/172/e/489",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "dated": "May 26, 2026",
+   "archived_url": ""
+  },
+  "epsora": {
+   "title": "Manhattan DA’s office asked judge to lower Epstein’s sex offender status in 2011",
+   "publisher": "CNN, via KXLF",
+   "url": "https://www.kxlf.com/cnn-national/2019/07/09/manhattan-das-office-asked-judge-to-lower-jeffrey-epsteins-sex-offender-status-in-2011/",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "July 9, 2019",
+   "archived_url": ""
+  },
+  "epsoract": {
+   "title": "People v Epstein, 2011 NY Slip Op 08293",
+   "publisher": "New York Supreme Court, Appellate Division, First Department",
+   "url": "https://www.nycourts.gov/REPORTER/3dseries/2011/2011_08293.htm",
+   "tier": 1,
+   "checked": "2026-12-22",
+   "dated": "November 17, 2011",
+   "archived_url": ""
+  },
+  "epredact": {
+   "title": "Justice Department says it took down several thousand Epstein documents",
+   "publisher": "ABC News",
+   "url": "https://abcnews.com/US/epstein-files-doj-thousand-documents-mistakenly-identified-victims/story?id=129787942",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "February 2, 2026",
+   "archived_url": ""
+  },
+  "epfund": {
+   "title": "Epstein victims’ fund ends claims process after awarding $125m",
+   "publisher": "Al Jazeera",
+   "url": "https://www.aljazeera.com/economy/2021/8/9/epstein-victims-fund-ends-claims-process-after-awarding-125m",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "August 9, 2021",
+   "archived_url": ""
+  },
+  "epjpm": {
+   "title": "Epstein survivors secure a $290 million settlement with JPMorgan Chase",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/2023/06/12/1181675580/epstein-jane-doe-1-290-million-settlement-jpmorgan-chase",
+   "tier": 2,
+   "checked": "2026-12-22",
+   "dated": "June 12, 2023",
    "archived_url": ""
   }
  },
@@ -1592,55 +1809,7 @@
    "record": "jeffrey-epstein-case",
    "strands": [
     {
-     "name": "The network",
-     "points": [
-      {
-       "id": "maxwell",
-       "name": "Ghislaine Maxwell",
-       "kind": "person",
-       "when": "convicted 2021",
-       "says": "Convicted of helping Epstein recruit, groom and abuse girls. She is serving 20 years.",
-       "evidence": [
-        {
-         "record": "jeffrey-epstein-case",
-         "quote": "was convicted of helping him recruit, groom and abuse girls"
-        },
-        {
-         "record": "jeffrey-epstein-case",
-         "quote": "Maxwell was convicted in December 2021 and sentenced to 20 years"
-        }
-       ]
-      },
-      {
-       "id": "recruiting",
-       "name": "Paid recruiters",
-       "kind": "event",
-       "when": "1999 to 2007",
-       "says": "Epstein paid employees to find girls and paid some victims to recruit others, an appeals court wrote.",
-       "evidence": [
-        {
-         "record": "jeffrey-epstein-case",
-         "quote": "Epstein paid employees to find girls"
-        }
-       ]
-      },
-      {
-       "id": "homes",
-       "name": "Homes in four places",
-       "kind": "event",
-       "when": "",
-       "says": "The abuse took place at his homes in New York, Florida and New Mexico and at Maxwell’s home in London.",
-       "evidence": [
-        {
-         "record": "jeffrey-epstein-case",
-         "quote": "The abuse took place at his homes"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "The survivors",
+     "name": "Survivors",
      "points": [
       {
        "id": "farmer",
@@ -1668,6 +1837,16 @@
           "quote": "released in December 2025, describes a complaint"
          }
         ]
+       },
+       "standing": {
+        "is": "survivor",
+        "says": "Her lawyer confirmed in public that the 1996 complaint was hers.",
+        "evidence": [
+         {
+          "record": "jeffrey-epstein-case",
+          "quote": "Her lawyer confirmed that the complainant was Farmer."
+         }
+        ]
        }
       },
       {
@@ -1684,6 +1863,97 @@
         {
          "record": "jeffrey-epstein-case",
          "quote": "victims were left \"in the dark\""
+        },
+        {
+         "source": "epwild",
+         "quote": "it wasn't until July 2008—during the course of this litigation—that Ms. Wild learned of the NPA's existence",
+         "page": "6 to 7"
+        }
+       ],
+       "standing": {
+        "is": "survivor",
+        "says": "She sued under her own name and testified to Congress.",
+        "evidence": [
+         {
+          "record": "jeffrey-epstein-case",
+          "quote": "Courtney Wild sues over the secret deal"
+         },
+         {
+          "source": "epcrec",
+          "quote": "I came here today to ask for one simple thing: Make sure this never happens again."
+         }
+        ]
+       }
+      },
+      {
+       "id": "giuffre",
+       "name": "Virginia Giuffre",
+       "kind": "person",
+       "when": "2011 to 2025",
+       "says": "She went public in 2011, and became one of the best-known voices against Epstein and Maxwell. She died in 2025.",
+       "standing": {
+        "is": "survivor",
+        "says": "She came forward publicly in 2011.",
+        "evidence": [
+         {
+          "source": "epgiuffre",
+          "quote": "Giuffre came forward publicly in a March 2011 interview with the British tabloid Mail on Sunday"
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "epgiuffre",
+         "quote": "Giuffre came forward publicly in a March 2011 interview with the British tabloid Mail on Sunday"
+        },
+        {
+         "source": "epgiuffre",
+         "quote": "a fierce warrior in the fight against sexual abuse and sex trafficking."
+        }
+       ]
+      },
+      {
+       "id": "annie",
+       "name": "Annie Farmer",
+       "kind": "person",
+       "when": "2021",
+       "says": "She testified against Maxwell in court, and was the only accuser there to use her full name.",
+       "standing": {
+        "is": "survivor",
+        "says": "She testified in open court under her full name."
+       },
+       "proof": "reported",
+       "evidence": [
+        {
+         "source": "epannie",
+         "quote": "the only accuser to testify using her full name"
+        }
+       ]
+      },
+      {
+       "id": "bensky",
+       "name": "Dani Bensky",
+       "kind": "person",
+       "when": "2026",
+       "says": "She gave written testimony to Congress. In December 2026 she and two others asked a judge to stop new releases until a court-appointed expert checks what is blacked out.",
+       "standing": {
+        "is": "survivor",
+        "says": "She testified to Congress and sued under her own name.",
+        "evidence": [
+         {
+          "source": "epcrec",
+          "quote": "It is time to reform our system to protect our survivors, not perpetrators."
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "epcrec",
+         "quote": "It is time to reform our system to protect our survivors, not perpetrators."
+        },
+        {
+         "source": "epabc",
+         "quote": "until the court appoints a special master to oversee the redaction process."
         }
        ]
       },
@@ -1707,6 +1977,85 @@
      ]
     },
     {
+     "name": "The crimes",
+     "points": [
+      {
+       "id": "maxwell",
+       "name": "Ghislaine Maxwell",
+       "kind": "person",
+       "when": "convicted 2021",
+       "says": "Convicted of helping Epstein recruit, groom and abuse girls. She is serving 20 years.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "was convicted of helping him recruit, groom and abuse girls"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "Maxwell was convicted in December 2021 and sentenced to 20 years"
+        },
+        {
+         "source": "epmax",
+         "quote": "coordinated, facilitated, and contributed to Jeffrey Epstein's sexual abuse of women and underage girls.",
+         "page": "5"
+        }
+       ],
+       "standing": {
+        "is": "convicted",
+        "says": "A jury found her guilty on five counts in 2021. The appeals court upheld it.",
+        "evidence": [
+         {
+          "source": "epmax",
+          "quote": "The jury found Maxwell guilty on Counts One, Three, Four, Five, and Six.",
+          "page": "7"
+         },
+         {
+          "source": "epmax",
+          "quote": "we AFFIRM the District Court's June 29, 2022, judgment of conviction.",
+          "page": "2"
+         }
+        ]
+       }
+      },
+      {
+       "id": "recruiting",
+       "name": "Paid recruiters",
+       "kind": "event",
+       "when": "1999 to 2007",
+       "says": "Epstein paid employees to find girls and paid some victims to recruit others, an appeals court wrote.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "Epstein paid employees to find girls"
+        },
+        {
+         "source": "epwild",
+         "quote": "paid his employees to find girls and deliver them to him",
+         "page": "3"
+        },
+        {
+         "source": "epwild",
+         "quote": "Epstein, in turn, paid bounties to some of his victims to recruit others into his ring",
+         "page": "3"
+        }
+       ]
+      },
+      {
+       "id": "homes",
+       "name": "Homes in four places",
+       "kind": "event",
+       "when": "",
+       "says": "The abuse took place at his homes in New York, Florida and New Mexico and at Maxwell’s home in London.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "The abuse took place at his homes"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "name": "The deal",
      "points": [
       {
@@ -1723,6 +2072,11 @@
         {
          "record": "jeffrey-epstein-case",
          "quote": "signed an agreement not to prosecute him federally"
+        },
+        {
+         "source": "epopr",
+         "quote": "In May 2007, the AUSA submitted to her supervisors a draft 60-count indictment outlining charges against Epstein.",
+         "page": "i"
         }
        ]
       },
@@ -1736,6 +2090,16 @@
         {
          "record": "jeffrey-epstein-case",
          "quote": "protected Epstein, four named co-conspirators"
+        },
+        {
+         "source": "epopr",
+         "quote": "culminated in the signing of the NPA on September 24, 2007.",
+         "page": "i"
+        },
+        {
+         "source": "epopr",
+         "quote": "Victims were not informed of, or consulted about, a potential state resolution or the NPA prior to its signing.",
+         "page": "ii"
         }
        ],
        "hidden": {
@@ -1776,8 +2140,29 @@
         {
          "record": "jeffrey-epstein-case",
          "quote": "used \"poor judgment\""
+        },
+        {
+         "source": "epopr",
+         "quote": "OPR concludes that Acosta's decision to resolve the federal investigation through the NPA constitutes poor judgment.",
+         "page": "x"
         }
-       ]
+       ],
+       "standing": {
+        "is": "finding",
+        "says": "The Justice Department’s own review found “poor judgment”. It found no professional misconduct.",
+        "evidence": [
+         {
+          "source": "epopr",
+          "quote": "OPR concludes that Acosta's decision to resolve the federal investigation through the NPA constitutes poor judgment.",
+          "page": "x"
+         },
+         {
+          "source": "epopr",
+          "quote": "OPR concludes that the subjects did not commit professional misconduct with respect to the development",
+          "page": "ix"
+         }
+        ]
+       }
       }
      ]
     },
@@ -1785,11 +2170,59 @@
      "name": "The money",
      "points": [
       {
+       "id": "black",
+       "name": "Leon Black",
+       "kind": "person",
+       "when": "2012 to 2017",
+       "says": "The investor who paid Epstein more than anyone else shown here. The payments were described as fees for tax and estate advice.",
+       "standing": {
+        "is": "business",
+        "says": "He paid Epstein about $170 million, Senate staff found. A law firm hired for his company’s board put it at $158 million, and saw no evidence that he took part in the crimes.",
+        "evidence": [
+         {
+          "source": "epwyden",
+          "quote": "Leon Black paid Epstein $170 million for purported tax advice and estate planning services.",
+          "page": "9"
+         },
+         {
+          "source": "epdechert",
+          "quote": "Those payments for work performed over the period 2012 through 2017 totaled $158 million."
+         },
+         {
+          "source": "epdechert",
+          "quote": "Dechert has seen no evidence that Black or any employee of the Family Office or Apollo was involved in any way"
+         }
+        ]
+       },
+       "usd": 170,
+       "amount": "$170 million",
+       "proof": "record",
+       "other": [
+        {
+         "kind": "response",
+         "says": "A law firm hired for the board of his company, Apollo, found no evidence that he was involved in Epstein’s crimes.",
+         "evidence": [
+          {
+           "source": "epdechert",
+           "quote": "Dechert has seen no evidence that Black or any employee of the Family Office or Apollo was involved in any way"
+          }
+         ]
+        }
+       ],
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "Leon Black paid Epstein $170 million for purported tax advice and estate planning services.",
+         "page": "9"
+        }
+       ]
+      },
+      {
        "id": "jpmorgan",
        "name": "JPMorgan Chase",
        "kind": "corporation",
-       "when": "2023",
-       "says": "Paid survivors $290 million. The House report faults the bank for keeping Epstein as a client after his 2008 conviction.",
+       "when": "1998 to 2013",
+       "says": "Epstein’s main bank for 15 years. Its own compliance staff tried to end the relationship. In 2023 it paid survivors $290 million.",
        "evidence": [
         {
          "record": "jeffrey-epstein-case",
@@ -1798,6 +2231,16 @@
         {
          "record": "jeffrey-epstein-case",
          "quote": "faults JPMorgan Chase and Deutsche Bank"
+        },
+        {
+         "source": "epwyden",
+         "quote": "Epstein primarily banked at JPMC from 1998 to 2013.",
+         "page": "6"
+        },
+        {
+         "source": "epwyden",
+         "quote": "tried for years to terminate Epstein over human trafficking concerns but was overruled by senior JPMC leadership.",
+         "page": "30"
         }
        ],
        "usd": 290,
@@ -1813,14 +2256,29 @@
           }
          ]
         }
-       ]
+       ],
+       "proof": "record",
+       "standing": {
+        "is": "settled",
+        "says": "It agreed to pay survivors $290 million in 2023. It said it would not have kept him had it believed he was using the bank for his crimes.",
+        "evidence": [
+         {
+          "source": "epjpm",
+          "quote": "The bank will pay $290 million as part of the settlement, according to David Boies, attorney for the plaintiffs."
+         },
+         {
+          "source": "epjpm",
+          "quote": "We would never have continued to do business with him if we believed he was using our bank"
+         }
+        ]
+       }
       },
       {
        "id": "deutsche",
        "name": "Deutsche Bank",
        "kind": "corporation",
-       "when": "2023",
-       "says": "Paid survivors $75 million, and is faulted in the same House report.",
+       "when": "2013 to 2019",
+       "says": "Took him on after JPMorgan let him go. A regulator fined it $150 million, a penalty that also covered other clients. It paid survivors $75 million.",
        "evidence": [
         {
          "record": "jeffrey-epstein-case",
@@ -1829,10 +2287,154 @@
         {
          "record": "jeffrey-epstein-case",
          "quote": "faults JPMorgan Chase and Deutsche Bank"
+        },
+        {
+         "source": "epwyden",
+         "quote": "where he was a major client from 2013 until his death in 2019.",
+         "page": "6"
+        },
+        {
+         "source": "epdfs",
+         "quote": "the Bank inexcusably failed to detect or prevent millions of dollars of suspicious transactions."
         }
        ],
        "usd": 75,
-       "amount": "$75 million"
+       "amount": "$75 million",
+       "standing": {
+        "is": "finding",
+        "says": "New York’s bank regulator found that it failed to watch his accounts.",
+        "evidence": [
+         {
+          "source": "epdfs",
+          "quote": "failed to properly monitor account activity conducted on behalf of the registered sex offender."
+         },
+         {
+          "source": "epdfs",
+          "quote": "agreed to pay $150 million in penalties"
+         }
+        ]
+       }
+      },
+      {
+       "id": "bofa",
+       "name": "Bank of America",
+       "kind": "corporation",
+       "when": "2026",
+       "says": "Black’s payments left from his accounts here. It first reported them in 2020, after Epstein’s arrest. In 2026 it agreed to pay survivors $72.5 million.",
+       "standing": {
+        "is": "settled",
+        "says": "It settled for $72.5 million in 2026, and denies the claims.",
+        "evidence": [
+         {
+          "source": "epbofa",
+          "quote": "$72.5 million settlement."
+         },
+         {
+          "source": "epbofa",
+          "quote": "each and all of the claims and contentions"
+         }
+        ]
+       },
+       "usd": 72.5,
+       "amount": "$72.5 million",
+       "proof": "record",
+       "other": [
+        {
+         "kind": "denial",
+         "says": "The bank said it “did not facilitate sex trafficking crimes”.",
+         "evidence": [
+          {
+           "source": "epbofa",
+           "quote": "Bank of America did not facilitate sex trafficking crimes."
+          }
+         ]
+        }
+       ],
+       "evidence": [
+        {
+         "source": "epbofa",
+         "quote": "$72.5 million settlement."
+        },
+        {
+         "source": "epwyden",
+         "quote": "The payments were made through 18 large wire transfers from the Black accounts to Epstein's accounts.",
+         "page": "10"
+        },
+        {
+         "source": "epwyden",
+         "quote": "These SARs were filed by Bank of America on February 7, 2020, nearly eight months after Epstein was arrested.",
+         "page": "9"
+        }
+       ]
+      },
+      {
+       "id": "staley",
+       "name": "Jes Staley",
+       "kind": "person",
+       "when": "2025",
+       "says": "The former head of Barclays. A British tribunal upheld his ban from top finance jobs, over a letter that misled the regulator about his friendship with Epstein.",
+       "standing": {
+        "is": "finding",
+        "says": "A tribunal found that he acted without integrity over what the regulator was told. It was not about Epstein’s crimes.",
+        "evidence": [
+         {
+          "source": "epfca",
+          "quote": "Mr Staley was found to have acted with a lack of integrity, to have failed to be open and co-operative"
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "epfca",
+         "quote": "Mr Staley approved a letter sent to the FCA that contained misleading statements about the nature of his relationship"
+        },
+        {
+         "source": "epfca",
+         "quote": "Mr Staley was found to have acted with a lack of integrity, to have failed to be open and co-operative"
+        }
+       ]
+      },
+      {
+       "id": "estate",
+       "name": "Indyke and Kahn",
+       "kind": "person",
+       "when": "2026",
+       "says": "Epstein’s lawyer and his accountant run his estate. A lawsuit said they helped him. The estate agreed to pay up to $35 million, and they deny it.",
+       "standing": {
+        "is": "settled",
+        "says": "The estate agreed to pay up to $35 million. They deny helping him.",
+        "evidence": [
+         {
+          "source": "epestate",
+          "quote": "agreed on Thursday to pay up to $35 million to settle a class-action lawsuit brought by survivors"
+         },
+         {
+          "source": "epestate",
+          "quote": "Indyke and Kahn denied the allegations in Thursday's filing"
+         }
+        ]
+       },
+       "usd": 35,
+       "amount": "up to $35 million",
+       "proof": "alleged",
+       "other": [
+        {
+         "kind": "denial",
+         "says": "They denied the claims in the same court filing.",
+         "evidence": [
+          {
+           "source": "epestate",
+           "quote": "Indyke and Kahn denied the allegations in Thursday's filing"
+          }
+         ]
+        }
+       ],
+       "evidence": [
+        {
+         "source": "epestate",
+         "quote": "agreed on Thursday to pay up to $35 million to settle a class-action lawsuit brought by survivors"
+        }
+       ]
       },
       {
        "id": "islands",
@@ -1855,11 +2457,176 @@
        "name": "Compensation fund",
        "kind": "outcome",
        "when": "2021",
-       "says": "Found about 150 people eligible out of about 225 claims.",
+       "says": "Awarded about $125 million to about 150 people. It paused for a time because of worries about the cash in Epstein’s estate.",
        "evidence": [
         {
          "record": "jeffrey-epstein-case",
          "quote": "found about 150 people eligible"
+        },
+        {
+         "source": "epfund",
+         "quote": "deciding to award $125m to about 150 eligible people"
+        },
+        {
+         "source": "epfund",
+         "quote": "concerns about the liquidity of assets in Epstein's estate"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Others questioned",
+     "points": [
+      {
+       "id": "brunel",
+       "name": "Jean-Luc Brunel",
+       "kind": "person",
+       "when": "2020 to 2022",
+       "says": "A French modeling agent close to Epstein. He was charged with raping minors in France, and died in jail before any trial.",
+       "standing": {
+        "is": "charged",
+        "says": "He was charged in France in December 2021, and died in February 2022. He said he was innocent."
+       },
+       "proof": "alleged",
+       "other": [
+        {
+         "kind": "denial",
+         "says": "His lawyers said he had always maintained his innocence.",
+         "evidence": [
+          {
+           "source": "epbrunel",
+           "quote": "Jean-Luc Brunel had always maintained his innocence and had intensified his efforts to prove it."
+          }
+         ]
+        }
+       ],
+       "evidence": [
+        {
+         "source": "epbrunel",
+         "quote": "In December, he was charged with the rape of minor girls."
+        },
+        {
+         "source": "epbrunel",
+         "quote": "was found dead on Saturday in his prison cell in Paris."
+        }
+       ]
+      },
+      {
+       "id": "andrew",
+       "name": "Andrew Mountbatten-Windsor",
+       "kind": "person",
+       "when": "2022 to today",
+       "says": "The former Prince Andrew settled Virginia Giuffre’s lawsuit in 2022. In February 2026 British police arrested him over a different matter, whether he passed on confidential trade papers, and released him without charge.",
+       "standing": {
+        "is": "investigated",
+        "says": "Arrested in February 2026 on suspicion of misconduct in public office, and released without charge. A court later threw out the search warrants, but the investigation goes on.",
+        "evidence": [
+         {
+          "source": "epandrew",
+          "quote": "on suspicion of misconduct in public office"
+         },
+         {
+          "source": "epandrew",
+          "quote": "He was released around 11 hours after he was detained with no charge, but he remains under investigation."
+         },
+         {
+          "source": "epquash",
+          "quote": "does not bring the investigation to an end."
+         }
+        ]
+       },
+       "proof": "alleged",
+       "other": [
+        {
+         "kind": "denial",
+         "says": "He denies any wrongdoing. He settled without admitting any.",
+         "evidence": [
+          {
+           "source": "epandrew",
+           "quote": "Mountbatten-Windsor has always denied any impropriety but has not commented on the most recent allegations."
+          },
+          {
+           "source": "epgiuffre",
+           "quote": "Mountbatten-Windsor settled a lawsuit with Giuffre in 2022 but did not admit to any wrongdoing."
+          }
+         ]
+        },
+        {
+         "kind": "ruling",
+         "says": "In October 2026 a court threw out the warrants used to search his homes. The judge said this did not end the investigation.",
+         "evidence": [
+          {
+           "source": "epquash",
+           "quote": "does not bring the investigation to an end."
+          }
+         ]
+        }
+       ],
+       "evidence": [
+        {
+         "source": "epgiuffre",
+         "quote": "Mountbatten-Windsor settled a lawsuit with Giuffre in 2022 but did not admit to any wrongdoing."
+        },
+        {
+         "source": "epandrew",
+         "quote": "on suspicion of misconduct in public office"
+        },
+        {
+         "source": "epandrew",
+         "quote": "He was released around 11 hours after he was detained with no charge, but he remains under investigation."
+        },
+        {
+         "source": "epquash",
+         "quote": "does not bring the investigation to an end."
+        }
+       ]
+      },
+      {
+       "id": "wexner",
+       "name": "Leslie Wexner",
+       "kind": "person",
+       "when": "questioned 2026",
+       "says": "The billionaire whose money Epstein managed. He says Epstein took vast sums from him, and that he cut ties.",
+       "standing": {
+        "is": "testified",
+        "says": "He answered questions for the House committee in February 2026. He has not been charged with anything.",
+        "evidence": [
+         {
+          "source": "epwexner",
+          "quote": "never witnessed nor had any knowledge of Epstein's criminal activity,"
+         },
+         {
+          "source": "epwexner",
+          "quote": "neither a co-conspirator nor target in any respect."
+         }
+        ]
+       },
+       "proof": "reported",
+       "other": [
+        {
+         "kind": "denial",
+         "says": "He says he never saw or knew of the crimes. His spokesperson says a prosecutor told his lawyer in 2019 that he was not a target.",
+         "evidence": [
+          {
+           "source": "epwexner",
+           "quote": "At no time did I ever witness the side of Epstein's life for which he is now infamous."
+          },
+          {
+           "source": "epwexner",
+           "quote": "neither a co-conspirator nor target in any respect."
+          }
+         ]
+        }
+       ],
+       "evidence": [
+        {
+         "source": "epwexner",
+         "quote": "we discovered that he had misappropriated vast sums of money from me and my family."
+        },
+        {
+         "source": "epwexner",
+         "quote": "terminated Epstein as his financial advisor, revoked his power of attorney"
         }
        ]
       }
@@ -1912,6 +2679,16 @@
         {
          "record": "jeffrey-epstein-case",
          "quote": "falsified the records of their rounds"
+        },
+        {
+         "source": "epoig",
+         "quote": "did not take steps to ensure that he was assigned a new cellmate",
+         "page": "1"
+        },
+        {
+         "source": "epoig",
+         "quote": "SHU staff did not conduct any 30-minute rounds after about 10:40 p.m. on August 9",
+         "page": "1"
         }
        ]
       }
@@ -1942,7 +2719,7 @@
        "name": "3 million pages",
        "kind": "event",
        "when": "January 2026",
-       "says": "The Justice Department released more than 3 million pages. One survivor said her name appeared more than 500 times.",
+       "says": "The Justice Department released more than 3 million pages, then took thousands of documents down because they could identify survivors.",
        "evidence": [
         {
          "record": "jeffrey-epstein-case",
@@ -1951,6 +2728,10 @@
         {
          "record": "jeffrey-epstein-case",
          "quote": "her name appeared more than 500 times"
+        },
+        {
+         "source": "epredact",
+         "quote": "several thousand documents and media"
         }
        ],
        "proof": "record"
@@ -2012,6 +2793,21 @@
         {
          "record": "jeffrey-epstein-case",
          "quote": "The report on the document says it is not known what the FBI did in response."
+        }
+       ]
+      },
+      {
+       "id": "treasury",
+       "name": "The Treasury’s bank reports",
+       "kind": "unknown",
+       "when": "2025 to 2026",
+       "says": "The Treasury holds the banks’ secret reports on his accounts. It refused to give them to the Senate Finance Committee.",
+       "gap": "Withheld",
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "would not provide the documents",
+         "page": "55"
         }
        ]
       }
@@ -2118,11 +2914,120 @@
        "quote": "The DOJ said nearly 3 million pages were being withheld for various reasons."
       }
      ]
+    },
+    {
+     "from": "annie",
+     "to": "maxwell",
+     "says": "She testified against Maxwell at the trial that convicted her.",
+     "evidence": [
+      {
+       "source": "epannie",
+       "quote": "the only accuser to testify using her full name"
+      },
+      {
+       "source": "epmax",
+       "quote": "The jury found Maxwell guilty on Counts One, Three, Four, Five, and Six.",
+       "page": "7"
+      }
+     ]
+    },
+    {
+     "from": "giuffre",
+     "to": "andrew",
+     "says": "She sued him in 2021. He settled in 2022 without admitting wrongdoing.",
+     "proof": "reported",
+     "evidence": [
+      {
+       "source": "epgiuffre",
+       "quote": "Mountbatten-Windsor settled a lawsuit with Giuffre in 2022 but did not admit to any wrongdoing."
+      }
+     ]
+    },
+    {
+     "from": "black",
+     "to": "bofa",
+     "says": "His payments to Epstein left from his accounts at this bank, in 18 large transfers.",
+     "evidence": [
+      {
+       "source": "epwyden",
+       "quote": "The payments were made through 18 large wire transfers from the Black accounts to Epstein's accounts.",
+       "page": "10"
+      }
+     ]
+    },
+    {
+     "from": "jpmorgan",
+     "to": "deutsche",
+     "says": "When JPMorgan ended the relationship in 2013, he moved to Deutsche Bank.",
+     "evidence": [
+      {
+       "source": "epwyden",
+       "quote": "Epstein primarily banked at JPMC from 1998 to 2013.",
+       "page": "6"
+      },
+      {
+       "source": "epwyden",
+       "quote": "where he was a major client from 2013 until his death in 2019.",
+       "page": "6"
+      }
+     ]
+    },
+    {
+     "from": "bensky",
+     "to": "release",
+     "says": "She is asking a judge to stop new releases until someone independent checks that survivors’ names are hidden.",
+     "evidence": [
+      {
+       "source": "epabc",
+       "quote": "until the court appoints a special master to oversee the redaction process."
+      }
+     ]
+    },
+    {
+     "from": "npa",
+     "to": "charges",
+     "says": "The deal covered only southern Florida, so New York prosecutors could still bring charges. An appeals court later confirmed it.",
+     "evidence": [
+      {
+       "source": "epmax",
+       "quote": "We hold that the NPA with USAO-SDFL does not bind USAO-SDNY.",
+       "page": "9"
+      }
+     ]
+    },
+    {
+     "from": "house",
+     "to": "jpmorgan",
+     "says": "The House report lists the bank among those that kept him as a client after his conviction.",
+     "evidence": [
+      {
+       "source": "ephouse",
+       "quote": "financial institutions like JPMorgan Chase and Deutsche Bank, which kept Epstein as a client after his 2008 conviction",
+       "page": "6"
+      }
+     ]
+    },
+    {
+     "from": "fund",
+     "to": "estate",
+     "says": "The fund had to pause because of worries about whether the estate had enough cash.",
+     "evidence": [
+      {
+       "source": "epfund",
+       "quote": "concerns about the liquidity of assets in Epstein's estate"
+      }
+     ]
     }
    ],
-   "left_out": "Unproven claims, such as a “client list”, murder or intelligence work, are not drawn. Nobody is shown only because their name is in the files.",
+   "left_out": "Unproven claims, such as a “client list”, murder or intelligence work, are not drawn. Nobody is shown only because their name is in the files, and no survivor is named unless they chose to speak in public.",
    "ledger": {
     "gained": [
+     {
+      "figure": "$170 million",
+      "name": "Epstein himself",
+      "says": "Paid to him by one client, Leon Black, after his 2008 conviction.",
+      "point": "black"
+     },
      {
       "figure": "4",
       "name": "Named helpers",
@@ -2159,9 +3064,686 @@
       "name": "One name, exposed",
       "says": "A survivor who had stayed anonymous said her name was in the released files more than 500 times.",
       "point": "release"
+     },
+     {
+      "figure": "Nearly 100",
+      "name": "Exposed by their own government",
+      "says": "Lawyers say this many survivors could be identified from the files released in January 2026.",
+      "proof": "reported",
+      "evidence": [
+       {
+        "source": "epredact",
+        "quote": "nearly 100 individual survivors whose lives have been turned upside down by the DOJ's latest release."
+       }
+      ]
      }
     ]
-   }
+   },
+   "grow": true,
+   "mentions": [
+    {
+     "name": "Jeffrey Epstein",
+     "is": "convicted",
+     "says": "He pleaded guilty to state charges in Florida in 2008. He died in 2019 before the federal sex trafficking case could be tried.",
+     "evidence": [
+      {
+       "source": "epopr",
+       "quote": "on June 30, 2008, he appeared in state court and pled guilty to the pending state indictment",
+       "page": "ii"
+      },
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "He was found dead in his jail cell on August 10, 2019, before any trial."
+      }
+     ]
+    }
+   ],
+   "paths": [
+    {
+     "id": "survivors",
+     "kind": "voices",
+     "tab": "Survivors first",
+     "title": "Survivors first",
+     "intro": "This case was opened, and opened again, because survivors kept speaking. These are people who chose to do it in public.",
+     "steps": [
+      {
+       "year": 1996,
+       "when": "1996",
+       "name": "Maria Farmer",
+       "says": "She took her complaint to the FBI eleven years before federal prosecutors drafted charges. The government did not release its record of it until December 2025.",
+       "point": "farmer",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "An FBI record dated September 3, 1996"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "released in December 2025, describes a complaint"
+        }
+       ]
+      },
+      {
+       "year": 2008,
+       "when": "2008",
+       "name": "Courtney Wild",
+       "says": "She sued the government for hiding the deal from her. She lost in court, and has asked Congress to change the law.",
+       "point": "wild",
+       "words": {
+        "says": "“Make sure this never happens again.”",
+        "evidence": [
+         {
+          "source": "epcrec",
+          "quote": "I came here today to ask for one simple thing: Make sure this never happens again."
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "Courtney Wild sues over the secret deal"
+        },
+        {
+         "source": "epcrec",
+         "quote": "Fix the Crime Victims’ Rights Act so that it actually helps victims in the future."
+        }
+       ]
+      },
+      {
+       "year": 2011,
+       "when": "2011",
+       "name": "Virginia Giuffre",
+       "says": "She came forward by name in 2011. After her death, her family called her “a fierce warrior”.",
+       "point": "giuffre",
+       "evidence": [
+        {
+         "source": "epgiuffre",
+         "quote": "Giuffre came forward publicly in a March 2011 interview with the British tabloid Mail on Sunday"
+        },
+        {
+         "source": "epgiuffre",
+         "quote": "a fierce warrior in the fight against sexual abuse and sex trafficking."
+        }
+       ]
+      },
+      {
+       "year": 2021,
+       "when": "2021",
+       "name": "Annie Farmer",
+       "says": "She testified against Ghislaine Maxwell in open court. She was the only accuser at the trial to use her full name.",
+       "point": "annie",
+       "proof": "reported",
+       "evidence": [
+        {
+         "source": "epannie",
+         "quote": "the only accuser to testify using her full name"
+        }
+       ]
+      },
+      {
+       "year": 2026,
+       "when": "2026",
+       "name": "Dani Bensky",
+       "says": "She told Congress that the January 2026 release did a far worse job of hiding names than the one before it. She is now asking a judge to put someone independent in charge of hiding names.",
+       "point": "bensky",
+       "words": {
+        "says": "“It is time to reform our system to protect our survivors, not perpetrators.”",
+        "evidence": [
+         {
+          "source": "epcrec",
+          "quote": "It is time to reform our system to protect our survivors, not perpetrators."
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "epcrec",
+         "quote": "Then in the January dump, there were more and the redactions were far worse."
+        },
+        {
+         "source": "epabc",
+         "quote": "until the court appoints a special master to oversee the redaction process."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "failed",
+     "kind": "failed",
+     "tab": "How the system failed",
+     "title": "How the system failed",
+     "intro": "The FBI, prosecutors, jails, courts and banks each had a chance to stop him or to protect the people he harmed. This is what each one had, and what happened next.",
+     "steps": [
+      {
+       "year": 1996,
+       "when": "1996",
+       "name": "The FBI",
+       "had": "A complaint from Maria Farmer that Epstein stole photos of her underage sisters and threatened to burn down her house.",
+       "did": "No record shows what the FBI did about it. The public did not see the complaint for 29 years.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "describes a complaint that Epstein stole photos"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "it is not known what the FBI did in response"
+        }
+       ],
+       "point": "farmer"
+      },
+      {
+       "year": 2006,
+       "when": "2006",
+       "name": "The county prosecutor in Florida",
+       "had": "A police case that began when the parents of a 14-year-old girl complained.",
+       "did": "The state attorney sent the case to a grand jury. A House report later counted the office among those that failed.",
+       "evidence": [
+        {
+         "source": "ephouse",
+         "quote": "State Attorney Barry Krischer sent the case to a grand jury.",
+         "page": "13"
+        },
+        {
+         "source": "ephouse",
+         "quote": "failures of the State Attorney’s Office and the Palm Beach County Sherriff’s Office",
+         "page": "3"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "when the parents of a 14-year-old girl complained"
+        }
+       ],
+       "proof": "record"
+      },
+      {
+       "year": 2007,
+       "when": "May to September 2007",
+       "name": "Federal prosecutors in Florida",
+       "had": "A draft indictment with 60 counts.",
+       "did": "They signed a deal not to charge him or his “potential co-conspirators” in southern Florida. The indictment was never filed there.",
+       "evidence": [
+        {
+         "source": "epopr",
+         "quote": "In May 2007, the AUSA submitted to her supervisors a draft 60-count indictment outlining charges against Epstein.",
+         "page": "i"
+        },
+        {
+         "source": "epopr",
+         "quote": "culminated in the signing of the NPA on September 24, 2007.",
+         "page": "i"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "any potential co-conspirators"
+        }
+       ],
+       "point": "npa",
+       "answer": {
+        "says": "The Justice Department’s review found “poor judgment”, but no professional misconduct.",
+        "evidence": [
+         {
+          "source": "epopr",
+          "quote": "OPR concludes that Acosta's decision to resolve the federal investigation through the NPA constitutes poor judgment.",
+          "page": "x"
+         },
+         {
+          "source": "epopr",
+          "quote": "OPR concludes that the subjects did not commit professional misconduct with respect to the development",
+          "page": "ix"
+         }
+        ]
+       }
+      },
+      {
+       "year": 2008,
+       "when": "January 2008",
+       "name": "The same prosecutors, again",
+       "had": "A signed deal that the victims knew nothing about.",
+       "did": "A letter told Courtney Wild that the case was “currently under investigation”. She learned the truth in July, by suing.",
+       "evidence": [
+        {
+         "source": "epopr",
+         "quote": "Victims were not informed of, or consulted about, a potential state resolution or the NPA prior to its signing.",
+         "page": "ii"
+        },
+        {
+         "source": "epwild",
+         "quote": "currently under investigation",
+         "page": "6"
+        },
+        {
+         "source": "epwild",
+         "quote": "it wasn't until July 2008—during the course of this litigation—that Ms. Wild learned of the NPA's existence",
+         "page": "6 to 7"
+        }
+       ],
+       "point": "wild",
+       "answer": {
+        "says": "The review found no professional misconduct in how prosecutors dealt with the victims.",
+        "evidence": [
+         {
+          "source": "epopr",
+          "quote": "none of the subject attorneys committed professional misconduct with respect to the government's interactions with victims",
+          "page": "x"
+         }
+        ]
+       },
+       "proof": "record"
+      },
+      {
+       "year": 2008,
+       "when": "2008 to 2009",
+       "name": "The county jail in Florida",
+       "had": "A sentence of 18 months.",
+       "did": "The sheriff let him out on work release, 12 hours a day. He served less than 13 months. The House report called it special treatment for a rich man.",
+       "evidence": [
+        {
+         "source": "epopr",
+         "quote": "required Epstein to make a binding recommendation that the state court sentence him to serve 18 months in the county jail",
+         "page": "ii"
+        },
+        {
+         "source": "epopr",
+         "quote": "spending 12 hours a day purportedly working at the",
+         "page": "iii"
+        },
+        {
+         "source": "epopr",
+         "quote": "he actually served less than 13 months of incarceration.",
+         "page": "iii"
+        },
+        {
+         "source": "ephouse",
+         "quote": "Epstein’s excessive work release reflected preferential treatment of a wealthy man",
+         "page": "4"
+        }
+       ]
+      },
+      {
+       "year": 2011,
+       "when": "January 2011",
+       "name": "The Manhattan prosecutor’s office",
+       "had": "A state board’s advice to put him in the highest risk level for sex offenders.",
+       "did": "The office asked the judge for the lowest level instead. The judge refused, and an appeals court agreed with her.",
+       "evidence": [
+        {
+         "source": "epsora",
+         "quote": "the prosecutor asked that Epstein be labeled a Level 1 sex offender."
+        },
+        {
+         "source": "epsoract",
+         "quote": "adjudicated defendant a level three sex offender."
+        }
+       ],
+       "answer": {
+        "says": "The office later called it a mistake about the law, and backed the judge.",
+        "evidence": [
+         {
+          "source": "epsora",
+          "quote": "a mistaken interpretation of the governing legal standards and certain secondhand information about the Florida case."
+         }
+        ]
+       },
+       "proof": "record"
+      },
+      {
+       "year": 2011,
+       "when": "2011 to 2013",
+       "name": "JPMorgan Chase",
+       "had": "A request from its own compliance staff to drop him, over fears of human trafficking.",
+       "did": "Senior leaders overruled them. The bank kept him until 2013. Before 2019 it reported only $4.3 million as suspicious. After his arrest it reported more than $1 billion.",
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "JPMC’s AML team made a request to the private bank to exit the Epstein relationship over concerns of human trafficking.",
+         "page": "30"
+        },
+        {
+         "source": "epwyden",
+         "quote": "tried for years to terminate Epstein over human trafficking concerns but was overruled by senior JPMC leadership.",
+         "page": "30"
+        },
+        {
+         "source": "epwyden",
+         "quote": "JPMC filed only seven SARs flagging only $4.3 million in suspicious transactions from Epstein’s accounts.",
+         "page": "22"
+        },
+        {
+         "source": "epwyden",
+         "quote": "on September 26, 2019, JPMC filed a SAR reporting an additional 4,725 wire transactions totaling $1.08 billion",
+         "page": "17"
+        }
+       ],
+       "point": "jpmorgan",
+       "answer": {
+        "says": "“Any association with him was a mistake and we regret it.”",
+        "evidence": [
+         {
+          "record": "jeffrey-epstein-case",
+          "quote": "Any association with him was a mistake and we regret it."
+         }
+        ]
+       }
+      },
+      {
+       "year": 2013,
+       "when": "2013 to 2019",
+       "name": "Deutsche Bank",
+       "had": "A new client who was already a registered sex offender.",
+       "did": "It let hundreds of payments through that should have been questioned, including some to people publicly accused of helping him.",
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "where he was a major client from 2013 until his death in 2019.",
+         "page": "6"
+        },
+        {
+         "source": "epdfs",
+         "quote": "failed to properly monitor account activity conducted on behalf of the registered sex offender."
+        },
+        {
+         "source": "epdfs",
+         "quote": "publicly alleged to have been Mr. Epstein's co-conspirators."
+        },
+        {
+         "source": "epdfs",
+         "quote": "hundreds of transactions totaling millions of dollars"
+        }
+       ],
+       "point": "deutsche",
+       "proof": "record"
+      },
+      {
+       "year": 2019,
+       "when": "August 2019",
+       "name": "The federal jail in New York",
+       "had": "A prisoner who had to have a cellmate, and to be checked every 30 minutes.",
+       "did": "He was left alone and nobody checked on him for hours. Staff faked the records, and most cameras nearby were not recording. He died before survivors could face him in court.",
+       "evidence": [
+        {
+         "source": "epoig",
+         "quote": "did not take steps to ensure that he was assigned a new cellmate",
+         "page": "1"
+        },
+        {
+         "source": "epoig",
+         "quote": "SHU staff did not conduct any 30-minute rounds after about 10:40 p.m. on August 9",
+         "page": "1"
+        },
+        {
+         "source": "epoig",
+         "quote": "MCC New York staff falsified count slips and round sheets to show that they had been performed when they were not",
+         "page": "1"
+        },
+        {
+         "source": "epoig",
+         "quote": "nearly all of the cameras in and around the SHU where Epstein was being housed to not record video",
+         "page": "1"
+        }
+       ],
+       "point": "death"
+      },
+      {
+       "year": 2021,
+       "when": "April 2021",
+       "name": "The victims’ rights law",
+       "had": "Courtney Wild’s case, 13 years after the deal.",
+       "did": "The appeals court called the facts “a tale of national disgrace”. It still ruled that the law gave victims no way to sue.",
+       "evidence": [
+        {
+         "source": "epwild",
+         "quote": "tell a tale of national disgrace",
+         "page": "3"
+        },
+        {
+         "source": "epwild",
+         "quote": "does not authorize a victim to seek judicial enforcement of her CVRA rights in a freestanding civil action",
+         "page": "3"
+        }
+       ],
+       "point": "wild"
+      },
+      {
+       "year": 2026,
+       "when": "January 2026",
+       "name": "The Justice Department",
+       "had": "An order from Congress to publish the files.",
+       "did": "It put out more than 3 million pages without hiding every survivor. Lawyers said nearly 100 people were exposed. Thousands of documents were then taken down.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "Justice Department releases more than 3 million pages"
+        },
+        {
+         "source": "epredact",
+         "quote": "nearly 100 individual survivors whose lives have been turned upside down by the DOJ's latest release."
+        },
+        {
+         "source": "epredact",
+         "quote": "several thousand documents and media"
+        }
+       ],
+       "point": "release",
+       "answer": {
+        "says": "It blamed “technical or human error”.",
+        "evidence": [
+         {
+          "source": "epredact",
+          "quote": "may have inadvertently included victim-identifying information due to various factors, including technical or human error."
+         }
+        ]
+       },
+       "proof": "reported"
+      }
+     ]
+    }
+   ],
+   "flows": [
+    {
+     "id": "black",
+     "title": "One client’s $170 million",
+     "coin": "$",
+     "steps": [
+      {
+       "role": "payer",
+       "name": "Leon Black",
+       "kind": "person",
+       "says": "He paid Epstein for what was described as tax and estate advice.",
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "Leon Black paid Epstein $170 million for purported tax advice and estate planning services.",
+         "page": "9"
+        }
+       ],
+       "point": "black",
+       "amount": "$170 million",
+       "proof": "record"
+      },
+      {
+       "role": "middle",
+       "name": "Bank of America",
+       "kind": "corporation",
+       "says": "The money left Black’s accounts here in 18 large transfers.",
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "The payments were made through 18 large wire transfers from the Black accounts to Epstein's accounts.",
+         "page": "10"
+        }
+       ],
+       "point": "bofa",
+       "proof": "record"
+      },
+      {
+       "role": "middle",
+       "name": "Epstein’s company",
+       "kind": "corporation",
+       "says": "His firm, Southern Trust, took in about $184 million in five years. Most of it was Black’s money.",
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "Southern Trust reported revenues of approximately $184 million between 2013 to 2017.",
+         "page": "14"
+        }
+       ],
+       "amount": "$184 million",
+       "proof": "record"
+      },
+      {
+       "role": "middle",
+       "name": "A late warning",
+       "kind": "investigation",
+       "says": "The bank reported the payments as suspicious in 2020, after he was arrested and had died.",
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "These SARs were filed by Bank of America on February 7, 2020, nearly eight months after Epstein was arrested.",
+         "page": "9"
+        }
+       ],
+       "point": "bofa",
+       "proof": "record"
+      },
+      {
+       "role": "result",
+       "name": "Paid to survivors",
+       "kind": "outcome",
+       "says": "In 2026 the bank settled with survivors. It denies their claims.",
+       "evidence": [
+        {
+         "source": "epbofa",
+         "quote": "$72.5 million settlement."
+        },
+        {
+         "source": "epbofa",
+         "quote": "each and all of the claims and contentions"
+        }
+       ],
+       "point": "bofa",
+       "amount": "$72.5 million"
+      }
+     ]
+    },
+    {
+     "id": "warnings",
+     "title": "The billion reported too late",
+     "coin": "$",
+     "steps": [
+      {
+       "role": "payer",
+       "name": "Jeffrey Epstein",
+       "kind": "person",
+       "says": "He kept most of his money at JPMorgan for 15 years, five of them after his conviction.",
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "Epstein primarily banked at JPMC from 1998 to 2013.",
+         "page": "6"
+        }
+       ]
+      },
+      {
+       "role": "middle",
+       "name": "JPMorgan Chase",
+       "kind": "corporation",
+       "says": "More than 5,000 transfers later called suspicious went through the bank.",
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "Epstein's suspicious transactions through JPMC included over 5,000 wire transfers totaling approximately $1.1 billion.",
+         "page": "16"
+        }
+       ],
+       "point": "jpmorgan",
+       "amount": "$1.1 billion",
+       "proof": "record"
+      },
+      {
+       "role": "middle",
+       "name": "What it reported in time",
+       "kind": "investigation",
+       "says": "Before his 2019 arrest it filed seven reports.",
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "JPMC filed only seven SARs flagging only $4.3 million in suspicious transactions from Epstein’s accounts.",
+         "page": "22"
+        }
+       ],
+       "point": "jpmorgan",
+       "amount": "$4.3 million",
+       "proof": "record"
+      },
+      {
+       "role": "result",
+       "name": "What it reported after he died",
+       "kind": "investigation",
+       "says": "Weeks after his death it reported the rest.",
+       "evidence": [
+        {
+         "source": "epwyden",
+         "quote": "on September 26, 2019, JPMC filed a SAR reporting an additional 4,725 wire transactions totaling $1.08 billion",
+         "page": "17"
+        }
+       ],
+       "point": "jpmorgan",
+       "amount": "$1.08 billion",
+       "proof": "record"
+      }
+     ]
+    },
+    {
+     "id": "estate",
+     "title": "From his estate to survivors",
+     "coin": "$",
+     "steps": [
+      {
+       "role": "payer",
+       "name": "Epstein’s estate",
+       "kind": "person",
+       "says": "The money he left behind when he died.",
+       "evidence": [
+        {
+         "source": "epfund",
+         "quote": "concerns about the liquidity of assets in Epstein's estate"
+        }
+       ],
+       "point": "estate",
+       "proof": "reported"
+      },
+      {
+       "role": "middle",
+       "name": "Compensation fund",
+       "kind": "organization",
+       "says": "A program run apart from the estate decided who should be paid.",
+       "evidence": [
+        {
+         "source": "epfund",
+         "quote": "independently of and entirely free from any interference or control by the Epstein Estate."
+        }
+       ],
+       "point": "fund"
+      },
+      {
+       "role": "result",
+       "name": "About 150 people",
+       "kind": "outcome",
+       "says": "That is what it awarded. No payment undoes what happened to them.",
+       "evidence": [
+        {
+         "source": "epfund",
+         "quote": "deciding to award $125m to about 150 eligible people"
+        }
+       ],
+       "point": "fund",
+       "amount": "$125 million"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "american-revolution",
@@ -12073,6 +13655,12 @@
    "web": "europe-money",
    "point": "predator",
    "says": "A Greek court convicted four people behind the Predator spyware."
+  },
+  {
+   "date": "2026-10-08",
+   "web": "jeffrey-epstein",
+   "point": "andrew",
+   "says": "A British court threw out the warrants used to search his homes. The police investigation goes on."
   }
  ]
 }

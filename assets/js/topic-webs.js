@@ -14,7 +14,7 @@
   var SIDES = { finding: 'Official finding', ruling: 'Court ruling', denial: 'Denial', response: 'Their answer' };
   var LEADS = ['jeffrey-epstein', 'americas-wars', 'follow-the-money'];
   var gallery = $('tw-gallery'), view = $('tw-view'), stage = $('tw-stage'), panel = $('tw-panel'), archive = $('web-archive');
-  var data, webs = {}, web = null, side = null, order = [], picked = null, trace = null, layer = null, off = {}, found = false, places = {}, lines = [], size = [0, 0];
+  var data, webs = {}, web = null, side = null, order = [], picked = null, trace = null, layer = null, off = {}, found = false, grown = null, raised = 0, places = {}, lines = [], size = [0, 0];
 
   /* ---------- one shape for topic webs and for the chain of wars ---------- */
   function prepare(raw) {
@@ -29,7 +29,7 @@
     webs[c.id] = c;
     raw.changes.forEach(function (x) { webs[x.web].points[x.point].changed = x; });
     OAWebMore.start({ esc: esc, data: raw, webs: webs, radial: radial, winding: winding, bow: bow, girth: girth, glyph: glyph, evidence: evidence, documents: documents, proof: PROOF });
-    OAWebTrail.start({ esc: esc, glyph: glyph, evidence: evidence, proofLine: proofLine });
+    OAWebTrail.start({ esc: esc, glyph: glyph, evidence: evidence, proofLine: proofLine }); OAWebCase.start({ esc: esc, evidence: evidence, proofLine: proofLine });
     var all = OAWebMore.index(); all.points = {}; all.strands.forEach(function (s) { s.points.forEach(function (p) { p.strand = s; all.points[p.id] = p; }); }); webs[all.id] = all;
   }
   function day(d) { var m = 'January February March April May June July August September October November December'.split(' ')[+d.slice(5, 7) - 1]; return m + (d.length > 7 ? ' ' + +d.slice(8) + ',' : '') + ' ' + d.slice(0, 4); }
@@ -108,12 +108,13 @@
     var a = { 'class': cls + (proof && proof !== 'record' ? ' is-' + proof : ''), d: d, style: '--c:' + colour + ';--d:' + delay + 'ms' }; if (!proof || proof === 'record') a.pathLength = 1;
     var p = el('path', a, svg); lines.push({ node: p, keys: keys, proof: proof }); return p;
   }
+  function touch(svg, d, what, id) { var p = el('path', { 'class': 'tw-touch', d: d }, svg); p.dataset[what] = id; } // a wide unseen line, so the thread itself can be clicked
   function girth(p) { return p.usd ? 2 + 2.1 * Math.log(Math.max(1, p.usd)) / Math.LN10 : 0; } // usd is in millions; each tenfold rise adds the same width
   function lay() {
     if (!web || !stage.clientWidth) return; // hidden behind a money trail or the ledger
     var svg = $('tw-svg'), list = $('tw-points'); svg.textContent = ''; lines = [];
     list.querySelectorAll('.tw-knot').forEach(function (k) { k.remove(); });
-    if (narrow.matches) { list.querySelectorAll('.tw-point,.tw-strand>h3').forEach(function (b) { b.style.left = b.style.top = ''; }); stage.style.minHeight = ''; until(); return; }
+    if (narrow.matches) { list.querySelectorAll('.tw-point,.tw-strand>h3').forEach(function (b) { b.style.left = b.style.top = ''; }); stage.style.minHeight = ''; until(); unfold(); return; }
     var W = stage.clientWidth, area = 0;
     list.querySelectorAll('.tw-point').forEach(function (b) { area += (b.offsetWidth + 10) * (b.offsetHeight + 8); });
     stage.style.minHeight = Math.round(web.chain ? (W > 760 ? 0 : 6 * 142) : (area + 60000) / .55 / W) + 'px'; // taller when the labels would not fit
@@ -130,8 +131,8 @@
       silk(svg, plan, W, H);
       web.strands.forEach(function (s, i) {
         var spoke = plan.spokes[i], h = list.querySelectorAll('.tw-strand>h3')[i]; h.style.left = spoke.x + 'px'; h.style.top = spoke.y + 'px';
-        thread(svg, 'tw-spoke', 'M' + plan.hub.join(' ') + 'L' + spoke.x + ' ' + spoke.y, GOLD, s.points.map(function (p) { return p.id; }), 0);
-        s.points.forEach(function (p) { delay += 22; var a = [spoke.x, spoke.y], b = places[p.id]; thread(svg, 'tw-thread', bow(a, b, (b[0] - a[0]) * (b[1] - a[1]) > 0 ? .09 : -.09).d, web.index ? GOLD : COLOURS[p.kind], [p.id], delay, p.proof); if (p.usd) { var line = lines[lines.length - 1].node, wide = girth(p); line.style.strokeWidth = wide.toFixed(1) + 'px'; line.classList.add('is-money'); if (p.proof !== 'record') line.style.strokeDasharray = p.proof === 'alleged' ? '1 ' + (wide * 2.2).toFixed(1) : (wide * 1.6 + 4).toFixed(1) + ' ' + (wide + 4).toFixed(1); } });
+        thread(svg, 'tw-spoke', 'M' + plan.hub.join(' ') + 'L' + spoke.x + ' ' + spoke.y, GOLD, s.points.map(function (p) { return p.id; }), 0); lines[lines.length - 1].spoke = i;
+        s.points.forEach(function (p) { delay += 22; var a = [spoke.x, spoke.y], b = places[p.id]; touch(svg, bow(a, b, (b[0] - a[0]) * (b[1] - a[1]) > 0 ? .09 : -.09).d, 'point', p.id); thread(svg, 'tw-thread', bow(a, b, (b[0] - a[0]) * (b[1] - a[1]) > 0 ? .09 : -.09).d, web.index ? GOLD : COLOURS[p.kind], [p.id], delay, p.proof); if (p.usd) { var line = lines[lines.length - 1].node, wide = girth(p); line.style.strokeWidth = wide.toFixed(1) + 'px'; line.classList.add('is-money'); if (p.proof !== 'record') line.style.strokeDasharray = p.proof === 'alleged' ? '1 ' + (wide * 2.2).toFixed(1) : (wide * 1.6 + 4).toFixed(1) + ' ' + (wide + 4).toFixed(1); } });
       });
     }
     var boxes = Object.keys(places).map(function (id) { var p = places[id], w = buttons[id].offsetWidth / 2; return [p[0] - w * .8 - 6, p[1] - 38, p[0] + w * .8 + 6, p[1] - 27 + buttons[id].offsetHeight + 8]; });
@@ -146,22 +147,61 @@
       mid = mid || c.at(.5); boxes.push([mid[0] - 20, mid[1] - 20, mid[0] + 20, mid[1] + 20]);
       var k = document.createElement('button'); k.type = 'button'; k.className = 'tw-knot'; k.dataset.tie = i; k.style.left = mid[0] + 'px'; k.style.top = mid[1] + 'px';
       k.setAttribute('aria-label', 'Thread: ' + web.points[t.a].name + ' to ' + web.points[t.b].name); list.appendChild(k);
-      lines[lines.length - 1].tie = i;
+      lines[lines.length - 1].tie = i; touch(svg, c.d, 'tie', i);
     });
     Object.keys(buttons).forEach(function (id) { buttons[id].style.left = places[id][0] + 'px'; buttons[id].style.top = places[id][1] + 'px'; });
-    light(picked); until();
+    light(picked); until(); unfold();
+  }
+
+  /* ---------- click to grow: start with the middle, and draw one ring of links at a time ---------- */
+  function startGrowing() { grown = { root: false, strands: {}, points: {}, log: [] }; if (narrow.matches) grown.root = true; }
+  function open(what) { // {root, strands, points}: remembers only what was not open yet, so that Back can undo it
+    if (!grown) return; var add = { strands: (what.strands || []).filter(function (i) { return !grown.strands[i]; }), points: (what.points || []).filter(function (id) { return !grown.points[id]; }), root: !!what.root && !grown.root };
+    if (!add.root && !add.strands.length && !add.points.length) return;
+    grown.log.push(add); if (add.root) grown.root = true; add.strands.forEach(function (i) { grown.strands[i] = 1; }); add.points.forEach(function (id) { grown.points[id] = 1; }); stage.querySelectorAll('.is-fresh').forEach(function (n) { n.classList.remove('is-fresh'); }); unfold(); follow();
+  }
+  function openPoint(ids) { // a point, and everything a documented thread ties it to
+    var all = {}; ids.forEach(function (id) { all[id] = 1; tiesOf(id).forEach(function (t) { all[t.a] = all[t.b] = 1; }); });
+    open({ root: true, strands: ids.map(function (id) { return web.strands.indexOf(web.points[id].strand); }), points: Object.keys(all) });
+  }
+  function shrink() { var last = grown.log.pop(); if (!last) return; last.strands.forEach(function (i) { delete grown.strands[i]; }); last.points.forEach(function (id) { delete grown.points[id]; }); if (last.root) grown.root = false; if (picked) pick(null); unfold(); }
+  function showAll() { if (!grown) return; grown = null; unfold(); }
+  function unfold() { // show what is open, and draw the lines that have just appeared
+    var seen = function (id) { return !grown || !!grown.points[id]; }, set = function (n, on) { if (!on) n.classList.remove('is-fresh'); else if (n.classList.contains('is-unseen')) n.classList.add('is-fresh'); n.classList.toggle('is-unseen', !on); if (n.tagName === 'BUTTON') n.tabIndex = on ? 0 : -1; };
+    stage.classList.toggle('is-growing', !!grown); stage.classList.toggle('is-seed', !!grown && !grown.root);
+    stage.querySelectorAll('.tw-point').forEach(function (b) { var id = b.dataset.point, more = grown ? tiesOf(id).filter(function (t) { return !seen(t.a) || !seen(t.b); }).length : 0; set(b, seen(id)); if (more) b.dataset.left = '+' + more; else delete b.dataset.left; });
+    if (!web.chain) stage.querySelectorAll('.tw-strand>h3').forEach(function (h, i) { set(h, !grown || grown.root); var b = h.firstChild, left = grown && web.strands[i] ? web.strands[i].points.filter(function (p) { return !seen(p.id); }).length : 0; if (left) b.dataset.left = '+' + left; else delete b.dataset.left; });
+    lines.forEach(function (l) { set(l.node, l.tie !== undefined ? l.keys.every(seen) : l.spoke !== undefined ? !grown || grown.root : seen(l.keys[0]) && (!grown || !!grown.strands[web.strands.indexOf(web.points[l.keys[0]].strand)])); });
+    stage.querySelectorAll('.tw-knot').forEach(function (k) { var t = web.ties[k.dataset.tie]; set(k, seen(t.a) && seen(t.b)); });
+    stage.querySelectorAll('.tw-touch').forEach(function (n) { var t = n.dataset.tie !== undefined && web.ties[n.dataset.tie]; n.classList.toggle('is-unseen', t ? !(seen(t.a) && seen(t.b)) : !seen(n.dataset.point) || !!grown && !grown.strands[web.strands.indexOf(web.points[n.dataset.point].strand)]); });
+    growBar(); lift();
+  }
+  function scroller() { return document.fullscreenElement || window; }
+  function lift() { // before the first part is open, slide the middle of a tall web up into view; page scrolling takes over from there
+    var was = raised, by = scroller(), top = stage.getBoundingClientRect().top + (by === window ? window.scrollY : by.scrollTop), room = Math.max(320, window.innerHeight - top) / 2;
+    raised = grown && !narrow.matches && !Object.keys(grown.points).length ? Math.max(0, Math.round(stage.clientHeight / 2 - room)) : 0;
+    if (raised === was) return; stage.style.setProperty('--lift', -raised + 'px'); if (was && !raised && grown) by.scrollBy({ top: was, behavior: 'instant' }); else if (raised && !was) by.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function follow() { // bring what has just been drawn into view
+    if (narrow.matches || !grown) return; var low = 0; stage.querySelectorAll('.tw-point.is-fresh:not(.is-unseen)').forEach(function (b) { low = Math.max(low, b.getBoundingClientRect().bottom); });
+    if (low > window.innerHeight - 24) scroller().scrollBy({ top: low - window.innerHeight + 24, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  function growBar() {
+    var bar = $('tw-grow'), left = grown ? order.length - Object.keys(grown.points).length : 0; bar.hidden = !!(web.chain || web.index);
+    if (grown && !left) { grown = null; unfold(); return; }
+    bar.innerHTML = !grown ? '<button type="button" class="btn" data-grow="start">Grow it from the center</button>' : '<button type="button" class="btn" data-grow="back"' + (grown.log.length ? '' : ' disabled') + '>Back</button><button type="button" class="btn" data-grow="all">Show everything</button><span>' + (!grown.root ? 'Click the name to begin.' : left === order.length ? 'Click a part of the story.' : left + ' still to find. Click any name to draw what it connects to.') + '</span>';
   }
   function medal(p) { return '<span class="tw-medal' + (p.face ? ' has-face' : '') + '">' + (p.face ? '<img src="' + esc(p.face) + '" alt="" loading="lazy">' : glyph(p.war ? 'war' : p.kind)) + '</span>'; }
   function drawWeb() {
     order = []; web.strands.forEach(function (s) { s.points.forEach(function (p) { order.push(p.id); }); });
     stage.classList.toggle('is-chain', !!web.chain);
-    $('tw-hub').innerHTML = web.chain ? '' : '<b>' + esc(web.title) + '</b><span>' + esc(web.when) + '</span>'; $('tw-hub').hidden = !!web.chain;
+    $('tw-hub').innerHTML = web.chain ? '' : '<button type="button" data-hub><b>' + esc(web.title) + '</b><span>' + esc(web.when) + '</span></button>'; $('tw-hub').hidden = !!web.chain;
     $('tw-points').innerHTML = web.strands.map(function (s) {
-      return '<section class="tw-strand"><h3>' + esc(s.name) + '</h3>' + s.points.map(function (p) {
-        return '<button type="button" class="tw-point' + (p.hinge ? ' is-hinge' : '') + (p.gap ? ' is-unknown' : '') + '" data-point="' + esc(p.id) + '" style="--k:' + (p.hinge ? '#a8b0bd' : p.war || web.index ? GOLD : COLOURS[p.kind]) + '" aria-pressed="false">' + medal(p) + (p.other ? '<i class="tw-side" title="Has another side"></i>' : '') + '<span class="tw-label"><b>' + esc(p.name) + '</b>' + (p.when ? '<small>' + esc(p.when) + '</small>' : '') + (p.gap ? '<small class="tw-gap">' + esc(p.gap) + '</small>' : '') + (fresh(p) ? '<small class="tw-new">New</small>' : '') + (p.hidden ? '<small class="tw-secret">Secret until ' + p.hidden.to + '</small>' : '') + (p.amount ? '<strong class="tw-sum">' + esc(p.amount) + '</strong>' : '') + (p.says ? '<em>' + esc(p.says) + '</em>' : '') + '</span></button>';
+      return '<section class="tw-strand"><h3><button type="button" data-strand="' + web.strands.indexOf(s) + '">' + esc(s.name) + '</button></h3>' + s.points.map(function (p) {
+        return '<button type="button" class="tw-point' + (p.hinge ? ' is-hinge' : '') + (p.gap ? ' is-unknown' : '') + '" data-point="' + esc(p.id) + '" style="--k:' + (p.hinge ? '#a8b0bd' : p.war || web.index ? GOLD : COLOURS[p.kind]) + '" aria-pressed="false">' + medal(p) + (p.other ? '<i class="tw-side" title="Has another side"></i>' : '') + '<span class="tw-label"><b>' + esc(p.name) + '</b>' + (p.when ? '<small>' + esc(p.when) + '</small>' : '') + (p.gap ? '<small class="tw-gap">' + esc(p.gap) + '</small>' : '') + (fresh(p) ? '<small class="tw-new">New</small>' : '') + (p.hidden ? '<small class="tw-secret">Secret until ' + p.hidden.to + '</small>' : '') + (p.standing ? '<small class="tw-stand is-' + p.standing.is + '">' + esc(OAWebCase.short(p.standing.is)) + '</small>' : '') + (p.amount ? '<strong class="tw-sum">' + esc(p.amount) + '</strong>' : '') + (p.says ? '<em>' + esc(p.says) + '</em>' : '') + '</span></button>';
       }).join('') + '</section>';
     }).join('');
-    setTime(); stage.classList.remove('is-in'); lay(); void stage.offsetWidth; stage.classList.add('is-in');
+    setTime(); stage.classList.remove('is-in'); growBar(); lay(); void stage.offsetWidth; stage.classList.add('is-in');
   }
   function light(sel) { // what is selected or pointed at stays bright, and so does everything tied to it
     var on = {}, tie = sel && sel.tie !== undefined ? web.ties[sel.tie] : null;
@@ -184,7 +224,7 @@
   function evidence(list) {
     return '<div class="tw-ev">' + list.map(function (v) {
       var from = v.from === 'source' ? 'Quoted from the source, opened ' + esc(v.checked) + '.' : v.from === 'person' ? 'Checked line on the <a href="people/' + esc(v.who) + '.html">People page</a>.' : 'From the record <a href="events/' + esc(v.rec) + '.html?view=text">' + esc(v.name) + '</a>' + (v.review ? ', which is still under review' : '') + (v.whole ? '. That record lists its sources together.' : '.');
-      return '<blockquote>' + esc(v.q) + '</blockquote><p>' + (v.date ? 'Dated ' + esc(v.date) + '. ' : '') + from + '</p>' + sources(v.s);
+      return '<blockquote>' + esc(v.q) + '</blockquote><p>' + (v.date ? 'Dated ' + esc(v.date) + '. ' : '') + (v.page ? '<b>Page ' + esc(v.page) + ' of the document.</b> ' : '') + from + '</p>' + sources(v.s);
     }).join('') + '</div>';
   }
   function proofLine(k) { return '<p class="tw-proof is-' + k + '"><i aria-hidden="true"></i><span><b>' + PROOF[k][0] + '.</b> ' + PROOF[k][1] + '.</span></p>'; }
@@ -242,7 +282,7 @@
   }
   function find(ref) { return OAConnect.entries().concat(OAConnect.targets()).filter(function (e) { return e.ref === ref; })[0]; }
   function connect(from, to, opened) { // from and to are "web/point" or an archive id
-    trace = { from: find(from) || { ref: from, name: from }, to: null }; if (to) { trace.to = find(to) || { ref: to, name: '…' }; }
+    showAll(); trace = { from: find(from) || { ref: from, name: from }, to: null }; if (to) { trace.to = find(to) || { ref: to, name: '…' }; }
     var mine = trace; renderPanel(); save(!opened);
     OAConnect.ready(webs).then(function () {
       if (trace !== mine) return;
@@ -262,7 +302,7 @@
     return on;
   }
   function doors() { // the way to the money trails and to both sides of the ledger
-    if (!web.ledger) return '';
+    if (!web.ledger || web.mentions) return ''; // a web with its own set of pages has them in the tabs
     return '<div class="tw-doors">' + (web.flows.length ? '<a href="#web=' + web.id + '&amp;trail=' + web.flows[0].id + '"><b>Trace a dollar</b><span>Press play and watch the money move.</span></a>' : '') + '<a href="#web=' + web.id + '&amp;ledger=1"><b>Who benefited, who paid</b><span>The gains on one side, the cost on the other.</span></a></div>';
   }
   function renderPanel() {
@@ -271,11 +311,11 @@
     else if (layer) h = layerHtml();
     else if (picked && picked.tie !== undefined) {
       var t = web.ties[picked.tie], a = web.points[t.a], b = web.points[t.b];
-      h = '<p class="tw-kind">Thread</p><h2>' + esc(a.name) + ' <span>to</span> ' + esc(b.name) + '</h2><p class="tw-says">' + esc(t.says) + '</p>' + (t.proof ? proofLine(t.proof) : '') + (t.pair ? '<div class="tw-go"><a class="btn primary" href="#compare=' + t.a + ',' + t.b + '">Compare these two webs</a></div>' : '') + evidence(t.ev) + '<div class="tw-go">' + [a, b].map(function (p) { return '<button type="button" class="web-linkbtn" data-point="' + esc(p.id) + '">' + esc(p.name) + '</button>'; }).join('') + '</div>';
+      h = '<p class="tw-kind">Why this link exists</p><h2>' + esc(a.name) + ' <span>to</span> ' + esc(b.name) + '</h2><p class="tw-says">' + esc(t.says) + '</p>' + (t.proof ? proofLine(t.proof) : '') + (t.pair ? '<div class="tw-go"><a class="btn primary" href="#compare=' + t.a + ',' + t.b + '">Compare these two webs</a></div>' : '') + evidence(t.ev) + '<div class="tw-go">' + [a, b].map(function (p) { return '<button type="button" class="web-linkbtn" data-point="' + esc(p.id) + '">' + esc(p.name) + '</button>'; }).join('') + '</div>';
     } else if (picked) {
       var p = web.points[picked.point], other = p.web && webs[p.web];
       h = '<p class="tw-kind">' + (web.index ? 'Web' : web.chain ? (p.hinge ? 'Turning point' : 'War') : esc(p.strand.name) + ' · ' + (p.gap ? esc(p.gap) : KINDS[p.kind])) + '</p>' + (p.face ? '<img class="tw-face" src="' + esc(p.face) + '" alt="Portrait of ' + esc(p.name) + '">' : '') + '<h2>' + esc(p.name) + '</h2>' + (p.when ? '<p class="tw-when">' + esc(p.when) + '</p>' : '') + (p.amount ? '<p class="tw-amount">' + esc(p.amount) + '</p>' : '') +
-        '<p class="tw-says">' + esc(p.says || (other ? other.short : '')) + '</p>' + (p.proof ? proofLine(p.proof) : '') + (p.changed ? '<div class="tw-changed"><b>What changed, ' + day(p.changed.date) + '</b><p>' + esc(p.changed.says) + '</p></div>' : '') + (p.recheck ? '<div class="tw-changed"><b>Date to watch: ' + day(p.recheck.date) + '</b><p>' + esc(p.recheck.why) + '</p></div>' : '') + '<div class="tw-go">' + (other ? '<button type="button" class="btn primary" data-web="' + esc(other.id) + '">Open the web: ' + esc(other.title) + '</button>' : '') + (p.open ? '<a class="btn" href="events/' + esc(p.open) + '.html?view=text">Read the record</a>' : '') + (p.person ? '<a class="btn" href="people/' + esc(p.person) + '.html">Read about them</a>' : '') + (web.chain || web.index ? '' : '<button type="button" class="btn" data-connect>How is this connected to…</button>') + '</div>' +
+        '<p class="tw-says">' + esc(p.says || (other ? other.short : '')) + '</p>' + (p.proof ? proofLine(p.proof) : '') + (p.standing ? OAWebCase.badge(web, p.standing) : '') + (p.changed ? '<div class="tw-changed"><b>What changed, ' + day(p.changed.date) + '</b><p>' + esc(p.changed.says) + '</p></div>' : '') + (p.recheck ? '<div class="tw-changed"><b>Date to watch: ' + day(p.recheck.date) + '</b><p>' + esc(p.recheck.why) + '</p></div>' : '') + '<div class="tw-go">' + (other ? '<button type="button" class="btn primary" data-web="' + esc(other.id) + '">Open the web: ' + esc(other.title) + '</button>' : '') + (p.open ? '<a class="btn" href="events/' + esc(p.open) + '.html?view=text">Read the record</a>' : '') + (p.person ? '<a class="btn" href="people/' + esc(p.person) + '.html">Read about them</a>' : '') + (web.chain || web.index ? '' : '<button type="button" class="btn" data-connect>How is this connected to…</button>') + '</div>' +
         (p.doc ? figure(p) : '') + (p.ev.length ? '<h3>' + (p.gap ? 'How we know it is missing' : 'The evidence') + '</h3>' + evidence(p.ev) : '') + otherSide(p) + secret(p) + threads(p.id) + (p.doc ? '' : figure(p)) + (p.credit ? '<p class="tw-credit">Portrait: ' + esc(p.credit) + '</p>' : '') + suggest(p.name);
     } else {
       var near = {}; order.forEach(function (id) { var w = web.points[id].web; if (w && !web.chain && !web.index) near[w] = 1; });
@@ -307,8 +347,8 @@
     var now = +year.value, late = {}, count = 0;
     order.forEach(function (id) { late[id] = yearOf(id) > now; if (off[web.points[id].proof]) late[id] = true; if (!late[id]) count++; });
     stage.querySelectorAll('.tw-point').forEach(function (b) { b.classList.toggle('is-later', late[b.dataset.point]); b.disabled = late[b.dataset.point]; });
-    lines.forEach(function (l) { l.node.classList.toggle('is-later', l.tie !== undefined ? off[l.proof] || l.keys.some(function (k) { return late[k]; }) : l.keys.every(function (k) { return late[k]; })); });
-    stage.querySelectorAll('.tw-knot').forEach(function (k) { var t = web.ties[k.dataset.tie], hide = late[t.a] || late[t.b] || off[t.proof]; k.classList.toggle('is-later', hide); k.disabled = hide; });
+    lines.forEach(function (l) { l.node.classList.toggle('is-later', l.tie !== undefined ? !!off[l.proof] || l.keys.some(function (k) { return late[k]; }) : l.keys.every(function (k) { return late[k]; })); });
+    stage.querySelectorAll('.tw-knot').forEach(function (k) { var t = web.ties[k.dataset.tie], hide = !!(late[t.a] || late[t.b] || off[t.proof]); k.classList.toggle('is-later', hide); k.disabled = hide; });
     $('tw-shown').textContent = now >= +year.max && count === order.length ? now + ', all' : now + ', ' + count + ' of ' + order.length;
   }
   function stop() { clearInterval(playing); playing = null; $('tw-play').textContent = 'Play'; }
@@ -316,11 +356,11 @@
   $('tw-by').addEventListener('change', function () { found = this.value === 'found'; stage.classList.toggle('is-found', found); pick(null); setTime(); lay(); });
   $('tw-proofs').addEventListener('click', function (e) { var b = e.target.closest('[data-proof]'); if (!b) return; off[b.dataset.proof] = !off[b.dataset.proof]; b.setAttribute('aria-pressed', String(!off[b.dataset.proof])); if (picked || layer) pick(null); until(); });
   $('tw-sources').addEventListener('click', function () { if (layer) pick(null); else showLayer({}); });
-  function showLayer(l, opened) { layer = l; picked = trace = null; light(null); renderPanel(); save(!opened); }
+  function showLayer(l, opened) { showAll(); layer = l; picked = trace = null; light(null); renderPanel(); save(!opened); }
   $('tw-play').addEventListener('click', function () {
     if (playing) { stop(); return; }
     var years = dated().filter(function (y, i, all) { return all.indexOf(y) === i; }).sort(function (a, b) { return a - b; }), i = 0;
-    pick(null); this.textContent = 'Pause'; year.value = years[0]; until();
+    showAll(); pick(null); this.textContent = 'Pause'; year.value = years[0]; until();
     playing = setInterval(function () { i++; if (i >= years.length) { stop(); return; } year.value = years[i]; until(); if (i === years.length - 1) stop(); }, Math.max(450, Math.min(1000, 11000 / years.length)));
   });
 
@@ -351,7 +391,7 @@
   /* ---------- state in the address ---------- */
   function hash() { return '#web=' + web.id + (side ? side : trace ? '&from=' + encodeURIComponent(trace.from.ref) + (trace.to ? '&to=' + encodeURIComponent(trace.to.ref) : '') : layer ? '&source=' + (layer.doc === undefined ? 'all' : documents()[layer.doc].key) : picked ? picked.point ? '&point=' + encodeURIComponent(picked.point) : '&thread=' + picked.tie : ''); }
   function save(push) { history[push ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + hash()); }
-  function pick(sel, push) { picked = sel; trace = layer = null; if (sel && (sel.point ? [sel.point] : [web.ties[sel.tie].a, web.ties[sel.tie].b]).some(function (id) { return off[web.points[id].proof]; })) { off = {}; $('tw-proofs').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', 'true'); }); until(); } if (sel && +year.value < +year.max) { var ids = sel.point ? [sel.point] : [web.ties[sel.tie].a, web.ties[sel.tie].b]; if (ids.some(function (id) { return yearOf(id) > +year.value; })) { stop(); year.value = year.max; until(); } } light(sel); renderPanel(); save(push); }
+  function pick(sel, push) { picked = sel; trace = layer = null; if (sel && (sel.point ? [sel.point] : [web.ties[sel.tie].a, web.ties[sel.tie].b]).some(function (id) { return off[web.points[id].proof]; })) { off = {}; $('tw-proofs').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', 'true'); }); until(); } if (sel && +year.value < +year.max) { var ids = sel.point ? [sel.point] : [web.ties[sel.tie].a, web.ties[sel.tie].b]; if (ids.some(function (id) { return yearOf(id) > +year.value; })) { stop(); year.value = year.max; until(); } } if (sel && grown) openPoint(sel.point ? [sel.point] : [web.ties[sel.tie].a, web.ties[sel.tie].b]); light(sel); renderPanel(); save(push); }
   function jump(e) { if (web && e.web === web.id) { pick({ point: e.point }); if (narrow.matches) return; panel.focus({ preventScroll: true }); } else location.hash = '#web=' + e.web + '&point=' + encodeURIComponent(e.point); }
   function go(id) { location.hash = '#web=' + id; }
   function read() {
@@ -364,20 +404,28 @@
     if (two) { two = two.split(','); OAWebMore.compare(two[0], two[1]); window.scrollTo(0, 0); return; }
     if (!web) { if (had) window.scrollTo(0, 0); return; }
     $('tw-title').textContent = web.title;
-    side = !web.ledger ? null : q.get('ledger') ? '&ledger=1' : q.get('trail') && web.flows.length ? '&trail=' + (web.flows.filter(function (f) { return f.id === q.get('trail'); })[0] || web.flows[0]).id : null;
+    var path = (web.paths || []).filter(function (p) { return p.id === q.get('path'); })[0];
+    side = !web.ledger ? null : path ? '&path=' + path.id : web.mentions && q.get('mention') ? '&mention=1' : q.get('ledger') ? '&ledger=1' : q.get('trail') && web.flows.length ? '&trail=' + (web.flows.filter(function (f) { return f.id === q.get('trail'); })[0] || web.flows[0]).id : null;
     view.classList.toggle('has-page', !!side); $('tw-tabs').hidden = !web.ledger;
-    if (web.ledger) $('tw-tabs').innerHTML = [['', 'The web', !side]].concat(web.flows.length ? [['&trail=' + web.flows[0].id, 'Trace a dollar', /trail/.test(side)]] : [], [['&ledger=1', 'Who benefited, who paid', side === '&ledger=1']]).map(function (t) { return '<a href="#web=' + web.id + esc(t[0]) + '"' + (t[2] ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('');
-    OAWebTrail.close(); if (side) { stop(); if (side === '&ledger=1') OAWebTrail.ledger(web); else OAWebTrail.trail(web, side.slice(7)); }
-    if (web !== had) { off = {}; found = false; $('tw-by').value = 'happened'; stage.classList.remove('is-found'); $('tw-sources').hidden = !!(web.chain || web.index); $('tw-list').hidden = !!web.index; $('tw-compare-go').hidden = !!web.chain; $('tw-compare-go').href = '#compare=' + (web.index ? 'cia-coups,follow-the-money' : web.id + ',' + OAWebMore.best(web.id)); $('tw-share').open = false; drawWeb(); window.scrollTo(0, 0); }
+    if (web.ledger) $('tw-tabs').innerHTML = [['', 'The web', !side]].concat((web.paths || []).map(function (p) { return ['&path=' + p.id, p.tab, side === '&path=' + p.id]; }), web.mentions ? [['&mention=1', 'What a mention means', side === '&mention=1']] : [], web.flows.length ? [['&trail=' + web.flows[0].id, web.mentions ? 'Follow the money' : 'Trace a dollar', /trail/.test(side)]] : [], [['&ledger=1', 'Who benefited, who paid', side === '&ledger=1']]).map(function (t) { return '<a href="#web=' + web.id + esc(t[0]) + '"' + (t[2] ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('');
+    var tab = $('tw-tabs').querySelector('[aria-current]'); if (tab) $('tw-tabs').scrollLeft = tab.offsetLeft - $('tw-tabs').offsetLeft - 30; // keep the open tab in view on a phone
+    OAWebTrail.close(); if (side) { stop(); if (side === '&ledger=1') OAWebTrail.ledger(web); else if (path) OAWebCase.path(web, path); else if (side === '&mention=1') OAWebCase.mentions(web); else OAWebTrail.trail(web, side.slice(7)); }
+    if (web !== had) { off = {}; found = false; $('tw-by').value = 'happened'; stage.classList.remove('is-found'); $('tw-sources').hidden = !!(web.chain || web.index); $('tw-list').hidden = !!web.index; $('tw-compare-go').hidden = !!web.chain; $('tw-compare-go').href = '#compare=' + (web.index ? 'cia-coups,follow-the-money' : web.id + ',' + OAWebMore.best(web.id)); $('tw-share').open = false; if (web.grow && !picked && !q.get('from') && !q.get('source')) startGrowing(); else grown = null; drawWeb(); window.scrollTo(0, 0); }
     if (q.get('from') && find(q.get('from'))) { light(null); connect(q.get('from'), q.get('to'), true); return; }
     if (q.get('source') && !web.chain && !web.index) { var n = documents().map(function (d) { return d.key; }).indexOf(q.get('source')); showLayer(n < 0 ? {} : { doc: n }, true); return; }
+    if (picked && grown) openPoint(picked.point ? [picked.point] : [web.ties[picked.tie].a, web.ties[picked.tie].b]);
     light(picked); renderPanel();
   }
 
   document.addEventListener('click', function (e) {
     if (!web) return;
-    var b = e.target.closest('[data-point],[data-tie],[data-web],[data-step],[data-connect],[data-doc],[data-sources],[data-zoom]'); if (!b || !view.contains(b)) { if (e.target === stage || e.target.closest('#tw-svg')) pick(null); return; }
-    if (b.dataset.zoom !== undefined) zoom(b.querySelector('img'));
+    var b = e.target.closest('[data-point],[data-tie],[data-strand],[data-hub],[data-grow],[data-web],[data-step],[data-connect],[data-doc],[data-sources],[data-zoom]'); if (!b || !view.contains(b)) { if (e.target === stage || e.target.closest('#tw-svg')) pick(null); return; }
+    if (b.dataset.grow === 'start') { pick(null); startGrowing(); unfold(); }
+    else if (b.dataset.grow === 'back') shrink();
+    else if (b.dataset.grow === 'all') showAll();
+    else if (b.dataset.hub !== undefined) { if (grown && !grown.root) open({ root: true }); else pick(null); }
+    else if (b.dataset.strand !== undefined) { var strand = web.strands[b.dataset.strand], all = {}; if (web.chain) return; if (picked || trace || layer) pick(null); open({ root: true, strands: [+b.dataset.strand], points: strand.points.map(function (p) { return p.id; }) }); strand.points.forEach(function (p) { all[p.id] = 1; }); light({ many: all }); }
+    else if (b.dataset.zoom !== undefined) zoom(b.querySelector('img'));
     else if (b.dataset.doc !== undefined) showLayer({ doc: +b.dataset.doc });
     else if (b.dataset.sources !== undefined) showLayer({});
     else if (b.dataset.connect !== undefined) connect(trace ? trace.from.ref : web.id + '/' + picked.point);
@@ -406,7 +454,7 @@
   fetch('data/topics.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (raw) {
     data = raw; prepare(raw); OAConnect.learn(webs);
     OAConnect.finder($('tw-find'), { label: 'Find in this web', hint: 'Find in this web', list: OAConnect.entries, home: function () { return web && web.id; },
-      change: function (found) { if (!web || trace) return; var on = {}; found.forEach(function (e) { if (e.web === web.id) on[e.point] = 1; }); light(Object.keys(on).length ? { many: on } : picked); }, choose: jump });
+      change: function (found) { if (!web || trace) return; var on = {}; found.forEach(function (e) { if (e.web === web.id) on[e.point] = 1; }); if (Object.keys(on).length) showAll(); light(Object.keys(on).length ? { many: on } : picked); }, choose: jump });
     OAConnect.finder($('tw-find-all'), { label: 'Search every web', hint: 'Try Kissinger, Selma or oil', list: OAConnect.entries, choose: jump });
     drawGallery(); read(); document.documentElement.dataset.topics = 'ready';
     var redraw = function () { if (web && (narrow.matches || Math.abs(stage.clientWidth - size[0]) > 1 || Math.abs(stage.clientHeight - size[1]) > 1)) lay(); };

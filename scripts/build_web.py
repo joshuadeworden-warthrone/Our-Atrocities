@@ -256,6 +256,7 @@ def record_passages(ev):
             yield f"{row['speaker']}: \"{row['quote']}\"", [row["source_id"]], row.get("date")
 
 
+STANDINGS = ("convicted", "finding", "charged", "investigated", "settled", "testified", "business", "survivor")  # the words shown for each are in assets/js/web-case.js
 ALLEGED = re.compile(r"\b(alleg|reportedly|accus|claim(ed|s) that|government says|contend)", re.I)
 
 
@@ -291,12 +292,19 @@ def build_topics(check_only=False):
 
     def resolve(where, ev):
         quote = ev["quote"]
+        if "page" in ev and "source" not in ev:
+            problems.append(f"{where}: only a quote from a source can have a page")
         if "source" in ev:
             s = data["sources"].get(ev["source"])
             if not s or not s.get("checked"):
                 problems.append(f"{where}: source {ev['source']} is missing or has no checked date")
                 return None
-            return {"q": quote, "from": "source", "checked": s["checked"], "s": [src(s)]}
+            out = {"q": quote, "from": "source", "checked": s["checked"], "s": [src(s)]}
+            if s.get("dated"):
+                out["date"] = s["dated"]
+            if ev.get("page"):  # the page number printed in the document
+                out["page"] = str(ev["page"])
+            return out
         if "person" in ev:
             person = leaders.get(ev["person"])
             lines = [i for part in ("good", "bad", "disputed") for i in person[part] if quote in i["text"] and (i.get("check") or {}).get("status") == "confirmed"] if person else []
@@ -398,6 +406,38 @@ def build_topics(check_only=False):
             out.append({"id": flow["id"], "title": flow["title"], "coin": flow["coin"], "steps": steps})
         return out
 
+    def standing(where, item, ev):
+        """What a mention means: what a court, a regulator or the public record says about this person or company."""
+        s = item["standing"]
+        if s["is"] not in STANDINGS:
+            problems.append(f"{where}: unknown standing {s['is']}")
+        return {"is": s["is"], "says": s["says"], "ev": evidence(f"{where} (standing)", s) if s.get("evidence") else ev}
+
+    def paths(w, points):
+        """Pages that read one part of a web in order: "failed" (how the system failed) and "voices" (survivors who chose to speak)."""
+        out = []
+        for path in w.get("paths", []):
+            steps, last = [], 0
+            for i, s in enumerate(path["steps"]):
+                where = f"{w['id']} path {path['id']}, step {i + 1}"
+                ev, level = borrowed(where, {**s, "says": " ".join(s.get(k, "") for k in ("says", "had", "did"))}, points)
+                step = {**{k: s[k] for k in ("year", "when", "name", "says", "had", "did", "point") if s.get(k)}, "ev": ev, "proof": level}
+                if path["kind"] == "failed" and not (s.get("had") and s.get("did")):
+                    problems.append(f"{where}: say what they had and what they did")
+                if s["year"] < last:
+                    problems.append(f"{where}: steps must run in order of time")
+                last = s["year"]
+                for part in ("answer", "words"):  # their own answer, or a survivor's own words
+                    if s.get(part):
+                        step[part] = {"says": s[part]["says"], "ev": evidence(f"{where} ({part})", s[part])}
+                if s.get("words") and s["words"]["says"].strip("“”. ") not in " ".join(e["q"] for e in step["words"]["ev"]):
+                    problems.append(f"{where}: those are not the survivor's exact words")
+                if path["kind"] == "voices" and points.get(s.get("point"), {}).get("standing", {}).get("is") != "survivor":
+                    problems.append(f"{where}: only a survivor who chose to speak publicly may be named here")
+                steps.append(step)
+            out.append({**{k: path[k] for k in ("id", "kind", "tab", "title", "intro")}, "steps": steps})
+        return out
+
     def ledger(w, points):
         """Who benefited and who paid. Every web ends with both sides."""
         out = {}
@@ -441,6 +481,12 @@ def build_topics(check_only=False):
                     out["face"], out["credit"], out["person"] = shot["src"], f"{shot['credit']}. {shot['license']}.", face if face in leaders else None
                 out["ev"] = evidence(where, p)
                 out["proof"] = proof(where, p, out["ev"])
+                if p.get("standing"):
+                    out["standing"] = standing(where, p, out["ev"])
+                elif w.get("mentions") and p["kind"] in ("person", "corporation"):
+                    problems.append(f"{where}: this web says what each mention means, so {p['name']} needs a standing")
+                if p.get("standing", {}).get("is") == "survivor" and face:
+                    problems.append(f"{where}: survivors are shown without a portrait")
                 if p.get("other"):
                     out["other"] = other_side(where, p)
                 if p.get("hidden"):
@@ -472,7 +518,7 @@ def build_topics(check_only=False):
             ties.append({"a": t["from"], "b": t["to"], "says": t["says"], "ev": found, "proof": proof(where, t, found)})
         if w.get("record") and w["record"] not in records:
             problems.append(f"{w['id']}: no record called {w['record']}")
-        webs.append({**{k: w[k] for k in ("id", "title", "when", "question", "short", "record", "left_out") if w.get(k)}, "strands": strands, "ties": ties, "flows": trails(w, points), "ledger": ledger(w, points)})
+        webs.append({**{k: w[k] for k in ("id", "title", "when", "question", "short", "record", "left_out", "grow") if w.get(k)}, **({"mentions": [{"name": m["name"], **standing(f"{w['id']} mention of {m['name']}", {"standing": m}, [])} for m in w["mentions"]], "paths": paths(w, points)} if w.get("mentions") else {}), "strands": strands, "ties": ties, "flows": trails(w, points), "ledger": ledger(w, points)})
     chain = data["chain"]
     stops = [dict(h) for h in chain["hinges"]] + [{"id": w["id"], "name": w["title"], "when": w["when"], "year": int(w["when"][:4]), "web": w["id"]} for w in data["webs"] if w["id"] not in NOT_WARS]
     known = {s["id"] for s in stops}
