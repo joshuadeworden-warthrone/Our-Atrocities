@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         Thank you. Every suggestion is checked against the [evidence standard](https://github.com/joshuadeworden-warthrone/Our-Atrocities/blob/main/docs/evidence-standard.md) before it goes on the map. Sources matter most: court records, government archives, official inquiries, scholars and established news outlets. Please don't share private details about living people.
+
+        **Inside knowledge?** This form is public. If you work or worked inside an agency, unit or company, don't post insider details here; they can identify you. See [If you have inside knowledge](https://joshuadeworden-warthrone.github.io/our-atrocities/about.html#speak-up) and talk to the [Government Accountability Project](https://whistleblower.org/) first.
   - type: dropdown
     id: section
     attributes:

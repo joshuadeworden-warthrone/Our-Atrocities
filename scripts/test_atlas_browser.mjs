@@ -10,7 +10,8 @@ const visible=async(s)=>page.locator(s).first().waitFor({state:'visible',timeout
 try{
  await open('about.html');await visible('.mission-hero h1');
  assert.ok(await page.locator('.mission-statement').textContent().then(t=>t.includes("regardless of who's responsible")));
- assert.equal(await page.locator('.mission-article>section').count(),8);
+ assert.equal(await page.locator('.mission-article>section').count(),9);
+ assert.ok(await page.locator('#speak-up a[href="https://whistleblower.org/"]').count()===1);
  assert.ok(await page.locator('.mission-sidebar a[href="#support"]').count());
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'About desktop no horizontal overflow');
  await open('index.html');
