@@ -20,7 +20,7 @@ TYPE_LABELS = {
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
     "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
-ASSET_V = "20261221d"
+ASSET_V = "20261221e"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -456,6 +456,9 @@ def in_office_events(l, by_id):
     return sorted(out, key=lambda t: (t[0], t[1]['title']))
 
 _PORTRAITS = None
+# kind -> (eyebrow on the person page, People index anchor, breadcrumb label)
+KIND_LABEL = {"figure": ("Political figure", "figures", "Political figures"), "justice": ("Supreme Court justice", "justices", "Supreme Court justices"),
+              "cabinet": ("Cabinet member and official", "officials", "Cabinet and officials"), "world": ("World leader", "world", "World leaders")}
 _MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 def fmt_date(d):
@@ -496,8 +499,8 @@ def leader_body(l, by_id, prev=None, nxt=None):
         eyebrow = " and ".join(ordinal(n) for n in l.get("number", [])) + " President of the United States"
         meta = [l.get("term", ""), l.get("party", ""), l.get("life", "")]
     else:
-        eyebrow = "Political figure"
-        meta = [l.get("office", ""), l.get("life", "")]
+        eyebrow = KIND_LABEL.get(l.get("kind"), ("Political figure", ""))[0]
+        meta = [l.get("office", ""), l.get("country", "") if l.get("kind") == "world" else "", l.get("life", "")]
     st = "Published" if l.get("status") == "published" else "Under review"
     g, b, d = l.get("good", []), l.get("bad", []), l.get("disputed", [])
     pm = portrait_of(l["id"])
@@ -507,7 +510,7 @@ def leader_body(l, by_id, prev=None, nxt=None):
         lic = f"<a href='{e_(pm['license_url'])}'>{e_(pm['license'])}</a>" if pm.get("license_url") else e_(pm.get("license", ""))
         fig = (f"<figure class='leader-portrait'><img src='{e_(src)}' alt='{e_(pm.get('alt', ''))}' width='280' loading='eager' referrerpolicy='no-referrer'>"
                f"<figcaption><a href='{e_(pm.get('link', ''))}' rel='noopener'>{e_(pm.get('credit', ''))}</a> · {lic}</figcaption></figure>")
-    out = [f"<nav class='hist-crumbs' aria-label='Breadcrumb'><a href='index.html'>People</a><span aria-hidden='true'>›</span><a href='index.html#{'presidents' if pres else 'figures'}'>{'Presidents' if pres else 'Political figures'}</a><span aria-hidden='true'>›</span><span aria-current='page'>{e_(l['name'])}</span></nav>",
+    out = [f"<nav class='hist-crumbs' aria-label='Breadcrumb'><a href='index.html'>People</a><span aria-hidden='true'>›</span><a href='index.html#{'presidents' if pres else KIND_LABEL.get(l.get('kind'), KIND_LABEL['figure'])[1]}'>{'Presidents' if pres else KIND_LABEL.get(l.get('kind'), KIND_LABEL['figure'])[2]}</a><span aria-hidden='true'>›</span><span aria-current='page'>{e_(l['name'])}</span></nav>",
            f"<section class='hist-hero leader-hero{' has-portrait' if pm else ''}'>{fig}<span class='eyebrow'>{e_(eyebrow)}</span><h1>{e_(l['name'])}</h1>"
            f"<p class='leader-meta'>{' · '.join(e_(m) for m in meta if m)}</p><p class='hist-summary'>{e_(l.get('summary', ''))}</p>"
            f"<div class='hist-bar'><dl class='hist-stats'><div><dt>good</dt><dd>{len(g)}</dd></div><div><dt>bad</dt><dd>{len(b)}</dd></div><div><dt>disputed</dt><dd>{len(d)}</dd></div></dl>"
@@ -583,7 +586,7 @@ def main():
     GOOD_IDS.update(e["id"] for e in (g if isinstance(g, list) else g.get("events", []))) if good_path.exists() else None
     leaders_path = ROOT / "data" / "leaders.json"
     leaders = json.loads(leaders_path.read_text(encoding="utf-8")).get("leaders", []) if leaders_path.exists() else []
-    for kind in ("president", "figure"):
+    for kind in ("president", "figure", "justice", "cabinet", "world"):
         group = [l for l in leaders if l.get("kind") == kind]
         group.sort(key=(lambda l: l["number"][0]) if kind == "president" else (lambda l: l["name"].split()[-1]))
         for i, l in enumerate(group):
