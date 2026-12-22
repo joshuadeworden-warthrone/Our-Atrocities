@@ -8,7 +8,9 @@ const failures=[];
 const check=(cond,msg)=>{if(!cond)failures.push(msg);console.log((cond?'ok   ':'FAIL ')+msg);};
 const box=(page,sel)=>page.$eval(sel,el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {x:r.left,y:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height,vis:s.visibility,disp:s.display};});
 const inside=(b,vw,vh)=>b.x>=-1&&b.y>=-1&&b.r<=vw+1&&b.b<=vh+1&&b.w>0&&b.h>0;
-for(const [vw,vh] of [[1280,800],[1000,800],[700,800],[390,844],[360,740],[320,640]]){
+// OA_WIDTHS=700,320 checks only those widths, so runs can be split.
+const widths=(process.env.OA_WIDTHS||'').split(',').filter(Boolean).map(Number);
+for(const [vw,vh] of [[1280,800],[1000,800],[700,800],[390,844],[360,740],[320,640]].filter(s=>!widths.length||widths.includes(s[0]))){
   const page=await browser.newPage({viewport:{width:vw,height:vh}});
   await page.goto(base+'index.html',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.Theia&&document.querySelector('#theia'),null,{timeout:30000});
@@ -22,16 +24,19 @@ for(const [vw,vh] of [[1280,800],[1000,800],[700,800],[390,844],[360,740],[320,6
   const entry=toggleShown?'#theia-toggle':'#theia-q';
   const t=await box(page,entry);
   check(inside(t,vw,vh),`${tag} ${entry} inside viewport (x=${Math.round(t.x)}..${Math.round(t.r)})`);
-  // Ask a question; the answer panel must be inside the viewport.
+  // A search filters the globe itself. Nothing may drop down over the map; one small status chip says how many show.
   if(toggleShown) await page.click('#theia-toggle');
-  await page.fill('#theia-q','tuskegee');await page.press('#theia-q','Enter');
-  await page.waitForSelector('#theia-panel:not([hidden])',{timeout:10000});
-  const p=await box(page,'#theia-panel');
-  check(p.y>=0&&p.y<vh*0.3&&p.x>=0&&p.r<=vw+1,`${tag} Theia panel inside viewport (x=${Math.round(p.x)} y=${Math.round(p.y)} r=${Math.round(p.r)})`);
+  await page.fill('#theia-q','tuskegee');
+  await page.waitForFunction(()=>/on the globe/.test(document.querySelector('#ask-chip:not([hidden])')?.textContent||''),null,{timeout:15000});
+  const p=await box(page,'#ask-chip');
+  check(inside(p,vw,vh)&&p.h<60,`${tag} search chip is small and inside viewport (x=${Math.round(p.x)}..${Math.round(p.r)} y=${Math.round(p.y)} h=${Math.round(p.h)})`);
+  const tl=await box(page,'.timeline');
+  check(p.b<=tl.y+1||p.y>=tl.b-1,`${tag} search chip clears the timeline`);
+  check(await page.$('#theia-panel')===null,`${tag} no search dropdown over the globe`);
+  check(/ask=tuskegee/.test(page.url()),`${tag} search is in the address`);
   if(process.env.OA_SHOTS) await page.screenshot({path:`${process.env.OA_SHOTS}/theia-${tag}.png`});
   await page.keyboard.press('Escape');await page.waitForTimeout(200);
   // Open and close filters; it must show while open and hide again after.
-  if(await page.$eval('#theia-panel',el=>!el.hidden)) await page.click('#theia-close');
   await page.click('#toggle-filters');await page.waitForTimeout(500);
   const fo=await box(page,'#filters');
   check(fo.vis!=='hidden'&&fo.disp!=='none'&&fo.y<vh&&fo.x<vw&&fo.r>0,`${tag} open Filters drawer is visible`);
@@ -39,6 +44,8 @@ for(const [vw,vh] of [[1280,800],[1000,800],[700,800],[390,844],[360,740],[320,6
   await page.click('#close-filters');await page.waitForTimeout(500);
   const fc=await box(page,'#filters');
   check(fc.vis==='hidden'||fc.disp==='none'||fc.y>=vh||fc.r<=0||fc.x>=vw,`${tag} Filters drawer hidden after closing (y=${Math.round(fc.y)})`);
+  await page.click('[data-ask-clear]');
+  check(await page.$eval('#ask-chip',el=>el.hidden)&&!/ask=/.test(page.url())&&await page.$eval('#theia-q',el=>el.value)==='',`${tag} Clear empties the search`);
   await page.close();
 }
 // Selected globe label must stack above every neighbouring marker.

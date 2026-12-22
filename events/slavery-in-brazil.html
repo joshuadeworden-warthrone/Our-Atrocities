@@ -24,16 +24,16 @@
 <meta name="twitter:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/slavery-in-brazil.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Slavery in Brazil", "description": "Brazil received more enslaved Africans than any other country in the Americas, and was the last in the Americas to abolish slavery, with the Golden Law of…", "dateModified": "2026-12-18", "about": {"@type": "Event", "name": "Slavery in Brazil", "startDate": "1530s", "location": {"@type": "Place", "name": "Salvador, Bahia, Brazil"}}, "image": "https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/slavery-in-brazil.jpg"}</script>
 <!-- seo:end -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261219a">
-<link rel="stylesheet" href="assets/css/theia.css?v=20261219a">
-<link rel="stylesheet" href="assets/css/institution.css?v=20261219a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222e">
+<link rel="stylesheet" href="assets/css/theia.css?v=20261222e">
+<link rel="stylesheet" href="assets/css/institution.css?v=20261222e">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
 <link rel="preload" href="data/events.json" as="fetch" crossorigin>
 <link rel="preload" href="data/good.json" as="fetch" crossorigin>
 <link rel="preload" href="data/people.json" as="fetch" crossorigin>
 <link rel="preload" href="data/tours.json" as="fetch" crossorigin>
-<script src="assets/js/prefs.js?v=20261219a"></script>
+<script src="assets/js/prefs.js?v=20261222e"></script>
 </head>
 <body>
 <a class="skip-link" href="library.html">Skip to the research library</a>
@@ -46,17 +46,13 @@
     </div>
   </div>
   <div id="theia" class="theia" role="search">
-    <button type="button" id="theia-toggle" class="theia-toggle" aria-label="Ask Theia, the search assistant"><span class="theia-eye" aria-hidden="true"></span><span class="theia-toggle-text">Ask Theia</span></button>
+    <button type="button" id="theia-toggle" class="theia-toggle" aria-label="Search the globe with Theia"><span class="theia-eye" aria-hidden="true"></span><span class="theia-toggle-text">Ask Theia</span></button>
     <form id="theia-form" class="theia-form" autocomplete="off">
       <span class="theia-eye" aria-hidden="true"></span>
-      <label for="theia-q" class="sr-only">Ask Theia about the documented record</label>
-      <input type="search" id="theia-q" placeholder="Ask Theia, e.g. CIA coups" aria-controls="theia-panel" aria-expanded="false" enterkeyhint="search">
+      <label for="theia-q" class="sr-only">Search the globe with Theia</label>
+      <input type="search" id="theia-q" placeholder="Search the globe…" enterkeyhint="search">
       <kbd class="theia-kbd" aria-hidden="true">/</kbd>
     </form>
-    <div id="theia-panel" class="theia-panel" hidden>
-      <div class="theia-panel-head"><span class="eyebrow">Theia <small>sees the record</small></span><button type="button" id="theia-close" class="icon" aria-label="Close Theia">&times;</button></div>
-      <div id="theia-answer" class="theia-body" aria-live="polite"></div>
-    </div>
   </div>
   <nav class="views" aria-label="View">
     <div class="tabs" role="group" aria-label="Sections">
@@ -197,14 +193,14 @@
 
 <section id="tour" class="tour" hidden aria-label="Guided tour">
   <div id="tour-dots" class="tour-dots" role="tablist" aria-label="Tour stops"></div>
-  <p id="tour-step" class="tour-step"></p>
+  <div class="tour-head"><p id="tour-step" class="tour-step"></p><button type="button" id="tour-exit" class="link">Exit lesson</button></div>
   <h2 id="tour-title"></h2>
   <div id="tour-body" aria-live="polite"></div>
+  <p id="tour-map" class="tour-map"><span id="tour-map-note"></span> <button type="button" id="tour-all" class="link" aria-pressed="false">Show other events</button></p>
   <div class="tour-actions">
     <button type="button" id="tour-back">&larr; Back</button>
     <button type="button" id="tour-next" class="primary">Next &rarr;</button>
     <button type="button" id="tour-read">Read the full story</button>
-    <button type="button" id="tour-exit" class="link">Exit lesson</button>
   </div>
 </section>
 
@@ -241,11 +237,15 @@
 </noscript>
 
 <script>window.OA_START = {"event": "slavery-in-brazil"};</script>
-<script type="module" src="assets/js/boot.mjs?v=20261219a"></script>
-<script nomodule src="assets/vendor/globe.gl.min.js?v=20261219a"></script>
-<script nomodule src="assets/vendor/topojson-client.min.js?v=20261219a"></script>
-<script nomodule src="assets/js/claim-evidence.js?v=20261219a"></script>
-<script nomodule src="assets/js/app.js?v=20261219a"></script>
-<script nomodule src="assets/js/theia.js?v=20261219a"></script>
+<script type="module" src="assets/js/boot.mjs?v=20261222e"></script>
+<script nomodule src="assets/vendor/globe.gl.min.js?v=20261222e"></script>
+<script nomodule src="assets/vendor/topojson-client.min.js?v=20261222e"></script>
+<script nomodule src="assets/js/claim-evidence.js?v=20261222e"></script>
+<script nomodule src="assets/js/lesson-lab.js?v=20261222e"></script>
+<script nomodule src="assets/js/share-cards.js?v=20261222e"></script>
+<script nomodule src="assets/js/web-kinds.js?v=20261222e"></script>
+<script nomodule src="assets/js/event-web.js?v=20261222e"></script>
+<script nomodule src="assets/js/app.js?v=20261222e"></script>
+<script nomodule src="assets/js/theia.js?v=20261222e"></script>
 </body>
 </html>

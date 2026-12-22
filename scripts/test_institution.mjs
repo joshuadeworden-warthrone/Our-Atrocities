@@ -63,10 +63,11 @@ assert.ok(data('research-queue').length>=20);
 console.log('Passed spatial clustering, zoom and selection, geographic labels, unique records, draft provenance and catalog coverage.');
 console.log(all.length+' events, '+extra.length+' research drafts; '+data('collections').length+' collections.');
 
-const portraits=data('portraits'),people=data('people').people;
+const portraits=data('portraits'),people=data('people').people,leaders=data('leaders').leaders;
 for(const [id,p] of Object.entries(portraits)){
- assert.ok(people.some(x=>x.id===id),'portrait refers to a real profile');
- assert.ok(p.src.startsWith('https://')&&p.link.startsWith('https://')&&p.alt&&p.credit&&p.license,'portrait provenance');
+ assert.ok(people.some(x=>x.id===id)||leaders.some(x=>x.id===id),'portrait refers to a real profile');
+ const local=p.src.startsWith('assets/portraits/');
+ assert.ok((p.src.startsWith('https://')||(local&&fs.existsSync(path.join(base,p.src))))&&p.link.startsWith('https://')&&p.alt&&p.credit&&p.license,'portrait provenance');
 }
 for(const name of ['now.html','progress.html','library.html','people/index.html','collections.html'])assert.ok(fs.existsSync(path.join(base,name)));
 console.log('Passed marker hit priority, suppression expiry, pointer propagation and portrait rights metadata checks.');

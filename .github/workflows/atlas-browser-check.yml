@@ -17,7 +17,8 @@ jobs:
         run: |
           node scripts/test_institution.mjs
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
-          python -m py_compile scripts/build_pages.py
+          python -m py_compile scripts/build_pages.py scripts/build_web.py
+          python scripts/build_web.py --check
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false playwright@1.62.1
@@ -26,6 +27,11 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server.log 2>&1 &
           node scripts/test_atlas_browser.mjs
+      - name: Exercise the Historical Web
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-3.log 2>&1 &
+          sleep 1
+          node scripts/test_web_browser.mjs
       - name: Exercise sentence-level evidence
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-2.log 2>&1 &

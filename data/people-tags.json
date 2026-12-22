@@ -1,0 +1,977 @@
+{
+ "_note": "Tags for the People page filters. Every tag on a person must point to a cited line on their page (g0 = first good line, b1 = second bad line, d0 = first disputed line) or to a source listed here (src:key). Checked by scripts/build_pages.py.",
+ "groups": [
+  {
+   "id": "milestones",
+   "label": "Milestones",
+   "tags": [
+    {
+     "id": "impeached",
+     "label": "Impeached or censured"
+    },
+    {
+     "id": "resigned",
+     "label": "Resigned office"
+    },
+    {
+     "id": "assassinated",
+     "label": "Assassinated"
+    },
+    {
+     "id": "nobel",
+     "label": "Nobel Prize"
+    },
+    {
+     "id": "intl-court",
+     "label": "Convicted or wanted by an international court"
+    },
+    {
+     "id": "jailed-for-cause",
+     "label": "Arrested or jailed for a cause"
+    },
+    {
+     "id": "barrier",
+     "label": "Broke a barrier"
+    },
+    {
+     "id": "medal-of-freedom",
+     "label": "Presidential Medal of Freedom"
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "label": "On the record",
+   "tags": [
+    {
+     "id": "war",
+     "label": "Led a war or invasion"
+    },
+    {
+     "id": "covert",
+     "label": "Covert action or coups"
+    },
+    {
+     "id": "mass-deaths",
+     "label": "Mass civilian deaths"
+    },
+    {
+     "id": "detention",
+     "label": "Detention, torture or forced removal"
+    },
+    {
+     "id": "native",
+     "label": "Native lands and removal"
+    },
+    {
+     "id": "slavery",
+     "label": "Slavery: enslaved people or protected it"
+    },
+    {
+     "id": "abolition",
+     "label": "Acted against slavery"
+    },
+    {
+     "id": "civil-rights",
+     "label": "Advanced civil rights"
+    },
+    {
+     "id": "civil-rights-rollback",
+     "label": "Opposed or rolled back civil rights"
+    },
+    {
+     "id": "liberties",
+     "label": "Surveillance and free-speech crackdowns"
+    },
+    {
+     "id": "abroad",
+     "label": "Empire and intervention abroad"
+    },
+    {
+     "id": "immigration",
+     "label": "Immigration and exclusion"
+    },
+    {
+     "id": "womens-rights",
+     "label": "Women's rights"
+    },
+    {
+     "id": "lgbt",
+     "label": "LGBT rights"
+    },
+    {
+     "id": "labor",
+     "label": "Workers and labor"
+    },
+    {
+     "id": "welfare",
+     "label": "Health and welfare laws"
+    },
+    {
+     "id": "environment",
+     "label": "Environment and conservation"
+    },
+    {
+     "id": "peace",
+     "label": "Peace and diplomacy"
+    },
+    {
+     "id": "human-rights",
+     "label": "Human rights and genocide law"
+    },
+    {
+     "id": "redress",
+     "label": "Apology, redress and reform"
+    },
+    {
+     "id": "scandal",
+     "label": "Scandal and corruption"
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "loc-lincoln": {
+   "title": "Today in History: April 14 (Lincoln shot at Ford's Theatre)",
+   "publisher": "Library of Congress",
+   "url": "https://www.loc.gov/item/today-in-history/april-14/",
+   "tier": 1,
+   "quote": "fatally shot President Abraham Lincoln"
+  },
+  "mc-mckinley": {
+   "title": "William McKinley: Life in Brief",
+   "publisher": "Miller Center, University of Virginia",
+   "url": "https://millercenter.org/president/mckinley/life-in-brief",
+   "tier": 2,
+   "quote": "shot by an assassin in 1901"
+  },
+  "mc-jfk": {
+   "title": "November 22, 1963: JFK's assassination",
+   "publisher": "Miller Center, University of Virginia",
+   "url": "https://millercenter.org/60th-anniversary-jfks-assassination",
+   "tier": 2,
+   "quote": "President Kennedy was shot twice as he rode in a motorcade in downtown Dallas"
+  },
+  "wh-nobel": {
+   "title": "This Day in History: Four Presidents and a Vice President Received the Nobel Peace Prize (December 10, 2014)",
+   "publisher": "The White House (Obama administration archive)",
+   "url": "https://obamawhitehouse.archives.gov/blog/2014/12/10/day-history-four-presidents-and-vp-received-nobel-peace-prize",
+   "tier": 1,
+   "quote": "Theodore Roosevelt became the first President to win a Nobel Peace Prize"
+  },
+  "nobel-kissinger": {
+   "title": "Henry Kissinger: Facts",
+   "publisher": "The Nobel Prize",
+   "url": "https://www.nobelprize.org/prizes/peace/1973/kissinger/facts/",
+   "tier": 2,
+   "quote": "for jointly having negotiated a cease fire in Vietnam in 1973"
+  }
+ },
+ "assign": {
+  "abraham-lincoln": {
+   "assassinated": [
+    "src:loc-lincoln"
+   ],
+   "war": [
+    "g1"
+   ],
+   "native": [
+    "b0",
+    "g4"
+   ],
+   "abolition": [
+    "g0",
+    "g3"
+   ],
+   "liberties": [
+    "b1"
+   ]
+  },
+  "adolf-hitler": {
+   "war": [
+    "b1"
+   ],
+   "mass-deaths": [
+    "b0"
+   ],
+   "liberties": [
+    "b2"
+   ]
+  },
+  "andrew-jackson": {
+   "mass-deaths": [
+    "b0"
+   ],
+   "native": [
+    "b0",
+    "b1"
+   ],
+   "slavery": [
+    "b2"
+   ],
+   "scandal": [
+    "b3"
+   ]
+  },
+  "andrew-johnson": {
+   "impeached": [
+    "b2"
+   ],
+   "civil-rights-rollback": [
+    "b0"
+   ],
+   "scandal": [
+    "b1"
+   ]
+  },
+  "barack-obama": {
+   "nobel": [
+    "src:wh-nobel"
+   ],
+   "barrier": [
+    "g0"
+   ],
+   "abroad": [
+    "b0",
+    "b1"
+   ],
+   "welfare": [
+    "g0"
+   ],
+   "redress": [
+    "g1"
+   ]
+  },
+  "benjamin-harrison": {
+   "mass-deaths": [
+    "b0"
+   ],
+   "native": [
+    "b0"
+   ],
+   "civil-rights": [
+    "g1"
+   ],
+   "abroad": [
+    "b1"
+   ],
+   "environment": [
+    "g2"
+   ]
+  },
+  "bill-clinton": {
+   "impeached": [
+    "b2"
+   ],
+   "redress": [
+    "g1"
+   ]
+  },
+  "calvin-coolidge": {
+   "native": [
+    "g0"
+   ],
+   "abroad": [
+    "b0"
+   ],
+   "peace": [
+    "g2"
+   ]
+  },
+  "cesar-chavez": {
+   "immigration": [
+    "b0"
+   ],
+   "labor": [
+    "g0",
+    "g1",
+    "g2"
+   ]
+  },
+  "chester-a-arthur": {
+   "immigration": [
+    "b0"
+   ],
+   "redress": [
+    "g0"
+   ]
+  },
+  "colin-powell": {
+   "barrier": [
+    "g0"
+   ],
+   "human-rights": [
+    "g1"
+   ]
+  },
+  "donald-rumsfeld": {
+   "detention": [
+    "b0"
+   ]
+  },
+  "donald-trump": {
+   "impeached": [
+    "b1"
+   ],
+   "war": [
+    "b3"
+   ],
+   "detention": [
+    "b0",
+    "b2"
+   ],
+   "immigration": [
+    "b0",
+    "b2"
+   ],
+   "redress": [
+    "g0"
+   ]
+  },
+  "dwight-d-eisenhower": {
+   "covert": [
+    "b0"
+   ],
+   "civil-rights": [
+    "g1"
+   ],
+   "peace": [
+    "g0"
+   ]
+  },
+  "earl-warren": {
+   "detention": [
+    "b0"
+   ],
+   "civil-rights": [
+    "g0",
+    "g1"
+   ]
+  },
+  "eleanor-roosevelt": {
+   "civil-rights": [
+    "g2"
+   ],
+   "human-rights": [
+    "g0"
+   ]
+  },
+  "fannie-lou-hamer": {
+   "civil-rights": [
+    "g0",
+    "g1"
+   ]
+  },
+  "franklin-d-roosevelt": {
+   "war": [
+    "g1"
+   ],
+   "detention": [
+    "b0"
+   ],
+   "civil-rights": [
+    "g2"
+   ],
+   "labor": [
+    "g0"
+   ],
+   "welfare": [
+    "g0"
+   ]
+  },
+  "franklin-pierce": {
+   "slavery": [
+    "b0"
+   ]
+  },
+  "frederick-douglass": {
+   "abolition": [
+    "g0"
+   ],
+   "civil-rights": [
+    "g2"
+   ],
+   "womens-rights": [
+    "g1"
+   ]
+  },
+  "george-h-w-bush": {
+   "war": [
+    "b0",
+    "b1"
+   ],
+   "welfare": [
+    "g0"
+   ],
+   "scandal": [
+    "b2"
+   ]
+  },
+  "george-w-bush": {
+   "war": [
+    "b0"
+   ],
+   "detention": [
+    "b1"
+   ],
+   "liberties": [
+    "b2"
+   ],
+   "welfare": [
+    "g0"
+   ]
+  },
+  "george-washington": {
+   "war": [
+    "b1"
+   ],
+   "native": [
+    "b1"
+   ],
+   "slavery": [
+    "b0"
+   ],
+   "peace": [
+    "g2"
+   ]
+  },
+  "gerald-ford": {
+   "abroad": [
+    "b1"
+   ],
+   "peace": [
+    "g0"
+   ],
+   "redress": [
+    "g1"
+   ],
+   "scandal": [
+    "b0"
+   ]
+  },
+  "grover-cleveland": {
+   "native": [
+    "b0"
+   ],
+   "labor": [
+    "b1"
+   ]
+  },
+  "harriet-tubman": {
+   "abolition": [
+    "g0",
+    "g1"
+   ]
+  },
+  "harry-s-truman": {
+   "war": [
+    "b1"
+   ],
+   "mass-deaths": [
+    "b0"
+   ],
+   "civil-rights": [
+    "g0"
+   ]
+  },
+  "harvey-milk": {
+   "assassinated": [
+    "g2"
+   ],
+   "barrier": [
+    "g0"
+   ],
+   "medal-of-freedom": [
+    "g2"
+   ],
+   "lgbt": [
+    "g0",
+    "g1"
+   ]
+  },
+  "henry-kissinger": {
+   "nobel": [
+    "src:nobel-kissinger"
+   ],
+   "war": [
+    "b0"
+   ],
+   "covert": [
+    "b1"
+   ],
+   "liberties": [
+    "b3"
+   ],
+   "abroad": [
+    "b2"
+   ],
+   "peace": [
+    "g0",
+    "g1"
+   ]
+  },
+  "herbert-hoover": {
+   "detention": [
+    "b2"
+   ],
+   "immigration": [
+    "b2"
+   ]
+  },
+  "j-edgar-hoover": {
+   "liberties": [
+    "b0",
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "lgbt": [
+    "b3"
+   ]
+  },
+  "james-a-garfield": {
+   "assassinated": [
+    "g1"
+   ],
+   "civil-rights": [
+    "g0"
+   ]
+  },
+  "james-buchanan": {
+   "slavery": [
+    "b0",
+    "b1"
+   ],
+   "civil-rights-rollback": [
+    "b0"
+   ]
+  },
+  "james-k-polk": {
+   "war": [
+    "b0"
+   ],
+   "slavery": [
+    "b1"
+   ],
+   "abroad": [
+    "b0"
+   ]
+  },
+  "james-madison": {
+   "war": [
+    "b0"
+   ],
+   "slavery": [
+    "b1"
+   ]
+  },
+  "james-monroe": {
+   "native": [
+    "b1"
+   ],
+   "slavery": [
+    "b0"
+   ]
+  },
+  "jimmy-carter": {
+   "nobel": [
+    "g1"
+   ],
+   "peace": [
+    "g0"
+   ]
+  },
+  "joe-biden": {
+   "abroad": [
+    "b1"
+   ],
+   "welfare": [
+    "g1"
+   ]
+  },
+  "john-adams": {
+   "liberties": [
+    "b0"
+   ],
+   "peace": [
+    "g0"
+   ]
+  },
+  "john-f-kennedy": {
+   "assassinated": [
+    "src:mc-jfk"
+   ],
+   "covert": [
+    "b0"
+   ],
+   "civil-rights": [
+    "g2"
+   ],
+   "peace": [
+    "g0",
+    "g1"
+   ]
+  },
+  "john-lewis": {
+   "medal-of-freedom": [
+    "g2"
+   ],
+   "civil-rights": [
+    "g0",
+    "g1"
+   ]
+  },
+  "john-quincy-adams": {
+   "abolition": [
+    "g0"
+   ],
+   "scandal": [
+    "b0"
+   ]
+  },
+  "john-tyler": {
+   "slavery": [
+    "b0"
+   ]
+  },
+  "joseph-mccarthy": {
+   "impeached": [
+    "b2"
+   ],
+   "liberties": [
+    "b0",
+    "b1"
+   ]
+  },
+  "joseph-stalin": {
+   "war": [
+    "g0"
+   ],
+   "mass-deaths": [
+    "b1"
+   ],
+   "liberties": [
+    "b0"
+   ]
+  },
+  "lyndon-b-johnson": {
+   "war": [
+    "b0",
+    "b1"
+   ],
+   "mass-deaths": [
+    "b1"
+   ],
+   "civil-rights": [
+    "g0"
+   ],
+   "liberties": [
+    "b2"
+   ],
+   "welfare": [
+    "g1"
+   ],
+   "redress": [
+    "g2"
+   ]
+  },
+  "malcolm-x": {
+   "assassinated": [
+    "d0"
+   ]
+  },
+  "mao-zedong": {
+   "mass-deaths": [
+    "b0"
+   ],
+   "detention": [
+    "b2"
+   ],
+   "liberties": [
+    "b1",
+    "b2"
+   ]
+  },
+  "martin-luther-king-jr": {
+   "assassinated": [
+    "d1"
+   ],
+   "nobel": [
+    "g3"
+   ],
+   "civil-rights": [
+    "g0",
+    "g1",
+    "g2"
+   ]
+  },
+  "martin-van-buren": {
+   "mass-deaths": [
+    "b0"
+   ],
+   "native": [
+    "b0",
+    "b1"
+   ],
+   "abolition": [
+    "g1"
+   ]
+  },
+  "millard-fillmore": {
+   "slavery": [
+    "b0"
+   ],
+   "immigration": [
+    "b1"
+   ]
+  },
+  "nelson-mandela": {
+   "nobel": [
+    "g0"
+   ],
+   "jailed-for-cause": [
+    "g2"
+   ],
+   "peace": [
+    "g1"
+   ]
+  },
+  "radovan-karadzic": {
+   "intl-court": [
+    "b0"
+   ],
+   "mass-deaths": [
+    "b0"
+   ]
+  },
+  "richard-nixon": {
+   "resigned": [
+    "b2"
+   ],
+   "war": [
+    "b0"
+   ],
+   "covert": [
+    "b1"
+   ],
+   "liberties": [
+    "b3"
+   ],
+   "environment": [
+    "g0"
+   ],
+   "peace": [
+    "g1"
+   ],
+   "scandal": [
+    "b2"
+   ]
+  },
+  "robert-mcnamara": {
+   "war": [
+    "b0"
+   ],
+   "peace": [
+    "g0"
+   ]
+  },
+  "roger-taney": {
+   "slavery": [
+    "b0",
+    "b1"
+   ],
+   "civil-rights-rollback": [
+    "b0"
+   ]
+  },
+  "ronald-reagan": {
+   "covert": [
+    "b0"
+   ],
+   "abroad": [
+    "b1"
+   ],
+   "labor": [
+    "b3"
+   ],
+   "peace": [
+    "g0"
+   ],
+   "redress": [
+    "g1"
+   ],
+   "scandal": [
+    "b0"
+   ]
+  },
+  "rosa-parks": {
+   "jailed-for-cause": [
+    "g0"
+   ],
+   "civil-rights": [
+    "g0",
+    "g1"
+   ]
+  },
+  "rutherford-b-hayes": {
+   "civil-rights-rollback": [
+    "b0"
+   ],
+   "redress": [
+    "g0"
+   ]
+  },
+  "susan-b-anthony": {
+   "jailed-for-cause": [
+    "g1"
+   ],
+   "womens-rights": [
+    "g0",
+    "g1"
+   ]
+  },
+  "theodore-roosevelt": {
+   "nobel": [
+    "src:wh-nobel"
+   ],
+   "abroad": [
+    "b0",
+    "b1"
+   ],
+   "welfare": [
+    "g0"
+   ],
+   "environment": [
+    "g1"
+   ]
+  },
+  "thomas-jefferson": {
+   "slavery": [
+    "b0",
+    "b1"
+   ],
+   "abolition": [
+    "g1"
+   ],
+   "redress": [
+    "g3"
+   ]
+  },
+  "thurgood-marshall": {
+   "barrier": [
+    "g1"
+   ],
+   "civil-rights": [
+    "g0"
+   ]
+  },
+  "ulysses-s-grant": {
+   "civil-rights": [
+    "g0",
+    "g1"
+   ],
+   "environment": [
+    "g2"
+   ],
+   "scandal": [
+    "b0"
+   ]
+  },
+  "vladimir-putin": {
+   "intl-court": [
+    "b0"
+   ]
+  },
+  "warren-g-harding": {
+   "civil-rights": [
+    "g1"
+   ],
+   "immigration": [
+    "b1"
+   ],
+   "redress": [
+    "g0"
+   ],
+   "scandal": [
+    "b0"
+   ]
+  },
+  "william-henry-harrison": {
+   "war": [
+    "b1"
+   ],
+   "native": [
+    "b0",
+    "b1"
+   ]
+  },
+  "william-howard-taft": {
+   "abroad": [
+    "b0",
+    "b1"
+   ]
+  },
+  "william-mckinley": {
+   "assassinated": [
+    "src:mc-mckinley"
+   ],
+   "war": [
+    "g0",
+    "b0"
+   ],
+   "mass-deaths": [
+    "b0"
+   ],
+   "abroad": [
+    "b1"
+   ]
+  },
+  "winston-churchill": {
+   "resigned": [
+    "b0"
+   ],
+   "nobel": [
+    "g3"
+   ],
+   "war": [
+    "g0",
+    "b0"
+   ],
+   "mass-deaths": [
+    "b1"
+   ],
+   "abroad": [
+    "b2"
+   ]
+  },
+  "woodrow-wilson": {
+   "nobel": [
+    "src:wh-nobel"
+   ],
+   "civil-rights-rollback": [
+    "b0"
+   ],
+   "liberties": [
+    "b2",
+    "b3"
+   ],
+   "abroad": [
+    "b1"
+   ],
+   "peace": [
+    "g1"
+   ]
+  },
+  "zachary-taylor": {
+   "war": [
+    "b1"
+   ],
+   "native": [
+    "b1"
+   ],
+   "slavery": [
+    "b0"
+   ]
+  }
+ }
+}

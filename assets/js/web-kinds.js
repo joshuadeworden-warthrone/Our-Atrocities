@@ -1,0 +1,20 @@
+/* Names, colors and icons for each kind of entry. Shared by the topic webs and the small webs on event pages. */
+(function () {
+  'use strict';
+  var colours = { event: '#e0857a', person: '#f3e6cb', government: '#e0b45f', military: '#b9a37c', organization: '#8fb8dd', corporation: '#c39ddb', movement: '#e59f5d', law: '#93c7a0', investigation: '#74cdc4', outcome: '#c9dc8b' };
+  var names = { event: 'Event', person: 'Person', government: 'Government', military: 'Military', organization: 'Organization', corporation: 'Company', movement: 'Movement or group', law: 'Law or decision', investigation: 'Investigation or court', outcome: 'Redress' };
+  var shapes = {
+    war: '<path d="M5 4l13 13M19 4L6 17M15.5 19.5l4-4M8.5 19.5l-4-4"/>',
+    event: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/>',
+    person: '<circle cx="12" cy="8.3" r="4"/><path d="M4.5 20.5c.8-4.3 3.7-6.3 7.5-6.3s6.7 2 7.5 6.3"/>',
+    government: '<path d="M3.5 9.5L12 4l8.5 5.5zM6 10v7M10 10v7M14 10v7M18 10v7M3.5 20h17"/>',
+    military: '<path d="M12 3.5l7 2.700v5.300c0 4.3-2.9 7.4-7 9-4.1-1.6-7-4.7-7-9V6.200z"/><path d="M8.5 13l3.5-3 3.5 3"/>',
+    organization: '<circle cx="12" cy="5.5" r="2.3"/><circle cx="5.5" cy="18" r="2.3"/><circle cx="18.5" cy="18" r="2.3"/><path d="M11 7.600L6.6 15.900M13 7.600l4.4 8.300M7.8 18h8.4"/>',
+    corporation: '<path d="M5 20.5V4.5h9v16M14 9.5h5v11M3 20.5h18M8 8h3M8 12h3M8 16h3"/>',
+    movement: '<path d="M6 21V4M6 5c4-2 7 2 12 0v8.5c-5 2-8-2-12 0"/>',
+    law: '<path d="M6 3.5h9l3.5 3.5v13.5H6zM9 10h6.5M9 13.5h6.5M9 17h4"/>',
+    investigation: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
+    outcome: '<path d="M4 12.5l5.5 5.5L20 6.5"/>'
+  };
+  window.OAWebKinds = { names: names, colours: colours, glyph: function (kind) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (shapes[kind] || shapes.event) + '</svg>'; } };
+})();

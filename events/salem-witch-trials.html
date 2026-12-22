@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salem Witch Trials | Our Atrocities</title>
+<meta name="description" content="In early 1692 three women of Salem Village, Sarah Good, Sarah Osborne and Tituba, were accused of bewitching young girls.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<!-- seo:start -->
+<link rel="canonical" href="https://joshuadeworden-warthrone.github.io/Our-Atrocities/events/salem-witch-trials.html">
+<meta name="oa-site" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Our Atrocities">
+<meta property="og:title" content="Salem Witch Trials">
+<meta property="og:description" content="In early 1692 three women of Salem Village, Sarah Good, Sarah Osborne and Tituba, were accused of bewitching young girls.">
+<meta property="og:url" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/events/salem-witch-trials.html">
+<meta property="og:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/salem-witch-trials.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salem Witch Trials">
+<meta name="twitter:description" content="In early 1692 three women of Salem Village, Sarah Good, Sarah Osborne and Tituba, were accused of bewitching young girls.">
+<meta name="twitter:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/salem-witch-trials.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Salem Witch Trials", "description": "In early 1692 three women of Salem Village, Sarah Good, Sarah Osborne and Tituba, were accused of bewitching young girls.", "dateModified": "2026-12-21", "about": {"@type": "Event", "name": "Salem Witch Trials", "startDate": "1692-02", "location": {"@type": "Place", "name": "Salem, Massachusetts (Proctor's Ledge, the confirmed execution site)"}}, "image": "https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/salem-witch-trials.jpg"}</script>
+<!-- seo:end -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261222e">
+<link rel="stylesheet" href="assets/css/theia.css?v=20261222e">
+<link rel="stylesheet" href="assets/css/institution.css?v=20261222e">
+<link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
+<link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
+<link rel="preload" href="data/events.json" as="fetch" crossorigin>
+<link rel="preload" href="data/good.json" as="fetch" crossorigin>
+<link rel="preload" href="data/people.json" as="fetch" crossorigin>
+<link rel="preload" href="data/tours.json" as="fetch" crossorigin>
+<script src="assets/js/prefs.js?v=20261222e"></script>
+</head>
+<body>
+<a class="skip-link" href="library.html">Skip to the research library</a>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>Our <span>Atrocities</span></h1>
+      <p>Committed to documenting history through evidence.</p>
+    </div>
+  </div>
+  <div id="theia" class="theia" role="search">
+    <button type="button" id="theia-toggle" class="theia-toggle" aria-label="Search the globe with Theia"><span class="theia-eye" aria-hidden="true"></span><span class="theia-toggle-text">Ask Theia</span></button>
+    <form id="theia-form" class="theia-form" autocomplete="off">
+      <span class="theia-eye" aria-hidden="true"></span>
+      <label for="theia-q" class="sr-only">Search the globe with Theia</label>
+      <input type="search" id="theia-q" placeholder="Search the globe…" enterkeyhint="search">
+      <kbd class="theia-kbd" aria-hidden="true">/</kbd>
+    </form>
+  </div>
+  <nav class="views" aria-label="View">
+    <div class="tabs" role="group" aria-label="Sections">
+    <button type="button" id="toggle-facts" class="section-btn" data-section="" aria-pressed="true">Facts &amp; Atrocities</button>
+    <button type="button" id="toggle-covert" class="section-btn" data-section="covert" aria-pressed="false" title="Documented secret programs, and theories checked against the record">Covert &amp; Theories</button>
+    <button type="button" id="toggle-good" class="section-btn" data-section="good" aria-pressed="false" hidden title="Things the U.S. government did that helped people">The Good</button>
+    <button type="button" id="toggle-now" class="section-btn" data-section="now" aria-pressed="false" hidden title="Current events and cases in court">Now</button>
+    </div>
+    <div id="more-menu" class="more-menu">
+    <button type="button" id="start-tour-top" class="action-btn"><span class="btn-ico ico-play" aria-hidden="true"></span>Lessons</button>
+    <button type="button" id="open-about" class="action-btn">About</button>
+    </div>
+    <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters">Filters <span id="filter-count"></span></button>
+    <button type="button" id="more-btn" class="more-btn" aria-expanded="false" aria-controls="more-menu" aria-label="More: lessons, about, settings">&#8943;</button>
+  </nav>
+</header>
+
+<aside id="filters" class="filters" aria-label="Filters">
+  <div class="filters-head">
+    <h2 id="filters-title">Filter events</h2>
+    <button type="button" id="close-filters" class="icon" aria-label="Close filters">&times;</button>
+  </div>
+  <fieldset class="field"><legend>Type of event</legend><div id="f-type" class="checks"></div></fieldset>
+  <fieldset class="field"><legend>Years</legend>
+    <div class="range">
+      <label>From <input type="number" id="f-from" inputmode="numeric"></label>
+      <label>To <input type="number" id="f-to" inputmode="numeric"></label>
+    </div>
+  </fieldset>
+  <label class="field" id="f-party-label">Responsible party 
+    <select id="f-party"><option value="">Any</option></select>
+  </label>
+  <label class="field">Where it happened
+    <select id="f-country"><option value="">Anywhere</option></select>
+  </label>
+  <label class="field" id="f-state-field">U.S. state
+    <select id="f-state"><option value="">Any</option></select>
+  </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
+  <label class="field" id="f-killed-field">At least this many killed
+    <select id="f-killed">
+      <option value="0">Any</option>
+      <option value="100">100</option>
+      <option value="1000">1,000</option>
+      <option value="10000">10,000</option>
+      <option value="100000">100,000</option>
+    </select>
+  </label>
+  <label class="field">Color markers by
+    <select id="f-color">
+      <option value="type">Type of event</option>
+      <option value="party">Responsible party</option>
+    </select>
+  </label>
+  <label class="field">Region
+    <select id="f-region"><option value="">Anywhere</option></select>
+  </label>
+  <fieldset class="field"><legend>Evidence strength</legend><div id="f-evidence" class="checks"></div></fieldset>
+  <fieldset class="field"><legend>Only show events that have</legend><div id="f-has" class="checks">
+    <label><input type="checkbox" value="t1"> A primary record (Tier 1 source)</label>
+    <label><input type="checkbox" value="dc"> Declassified records</label>
+    <label><input type="checkbox" value="ps"> A personal story</label>
+    <label><input type="checkbox" value="sub"> Sub-incidents</label>
+  </div></fieldset>
+  <div class="filters-foot">
+    <span id="result-count" aria-live="polite"></span>
+    <button type="button" id="reset-filters">Reset</button>
+    <button type="button" id="copy-link">Copy link to this view</button>
+  </div>
+</aside>
+
+<main>
+  <div id="globe" role="img" aria-label="Globe showing event locations. Every event also has a text page, listed at events/index.html."></div>
+  <div id="legend" class="legend" aria-hidden="true"></div>
+  <section id="timeline" class="timeline" aria-label="Timeline">
+    <div class="t-head"><span class="t-range"><b id="t-from-label"></b> &ndash; <b id="t-to-label"></b></span><span id="t-count" class="t-count"></span><button type="button" id="t-all" class="t-all">All years</button></div>
+    <div class="t-track">
+      <div id="histogram" class="histogram" aria-hidden="true"></div>
+      <div id="t-sel" class="t-sel" aria-hidden="true"></div>
+      <div class="slider">
+        <input type="range" id="t-from" aria-label="Earliest year">
+        <input type="range" id="t-to" aria-label="Latest year">
+      </div>
+    </div>
+    <div id="t-eras" class="t-eras" role="group" aria-label="Eras: choose one to show it"></div>
+  </section>
+</main>
+
+<aside id="topics" class="topics" hidden aria-label="Topics">
+  <div class="topics-head">
+    <div>
+      <span class="eyebrow" id="topics-eyebrow">Covert programs &amp; theories</span>
+      <h2 id="topics-title">Choose a topic to dive into</h2>
+      <p class="notes" id="topics-sub">Documented secret programs, and popular theories checked against the record.</p>
+    </div>
+    <button type="button" id="topics-close" class="icon" aria-label="Hide topics">&times;</button>
+  </div>
+  <div id="topics-body"></div>
+</aside>
+<button type="button" id="topics-open" class="topics-pill" hidden>Browse topics</button>
+
+<div id="lessons" class="lessons" hidden role="dialog" aria-modal="true" aria-labelledby="lessons-title">
+  <div class="lessons-card">
+    <div class="lessons-head">
+      <div>
+        <span class="eyebrow">Lessons</span>
+        <h2 id="lessons-title">Pick a Collection to Learn</h2>
+        <p class="notes">Each collection is a guided path across the globe. Your progress stays on this device.</p>
+      </div>
+      <button type="button" id="lessons-close" class="icon" aria-label="Close lessons">&times;</button>
+    </div>
+    <div id="lessons-body" class="lesson-grid"></div>
+  </div>
+</div>
+
+<article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Salem Witch Trials</h1>
+<p class='meta'>Early 1692 to May 1693 · Salem, Massachusetts (Proctor&#x27;s Ledge, the confirmed execution site)<br>Responsible: England (Province of Massachusetts Bay: Governor William Phips&#x27;s special Court of Oyer and Terminer, led by William Stoughton)<br>Type: Repression, Torture and detention abuse · Evidence: established · Killed: 20 to 25</p>
+<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>
+<p><b>U.S. relationship: Perpetrated by the U.S..</b> Carried out by an English colonial court in what is now Massachusetts, before independence.</p>
+<h2>What happened</h2><p>In early 1692 three women of Salem Village, Sarah Good, Sarah Osborne and Tituba, were accused of bewitching young girls <sup class="ref">[4]</sup>. Tituba confessed and said there were other witches, and the accusations spread <sup class="ref">[3]</sup>. Governor William Phips set up a special Court of Oyer and Terminer on 27 May 1692 under William Stoughton <sup class="ref">[2]</sup>. It accepted &#x27;spectral evidence,&#x27; meaning testimony about visions, and the accused had no lawyers <sup class="ref">[2]</sup>. Bridget Bishop was hanged on 10 June, and eighteen more people were hanged on 19 July, 19 August and 22 September <sup class="ref">[1]</sup>. Giles Corey was crushed to death under weights on 19 September after two days <sup class="ref">[1]</sup>. Phips dissolved the court in October <sup class="ref">[2]</sup>. The court that replaced it did not allow spectral evidence and convicted 3 of 56 defendants, and by May 1693 Phips had pardoned everyone still held <sup class="ref">[3]</sup>.</p>
+<h2>Who was affected</h2><p>More than 150 to more than 200 women, men and children across the area were accused; Andover had 48 accused, more than Salem Village&#x27;s 23 <sup class="ref">[3]</sup> <sup class="ref">[4]</sup>. The youngest was four-year-old Dorothy Good <sup class="ref">[4]</sup>. Among the dead were Rebecca Nurse, John Proctor, Martha Corey and the minister George Burroughs <sup class="ref">[1]</sup> <sup class="ref">[6]</sup>. No one was burned: nineteen were hanged and one was pressed to death <sup class="ref">[1]</sup>. At least five more died in jail <sup class="ref">[1]</sup> <sup class="ref">[4]</sup>.</p>
+<h2>What the records show</h2><p>Warrants, examinations and testimony survive in the Massachusetts Archives and are transcribed by the University of Virginia <sup class="ref">[1]</sup> <sup class="ref">[6]</sup>. The Archives say nearly eighty accused people were tried on spectral evidence alone <sup class="ref">[2]</sup>. The 1692 warrants named only &#x27;the place of execution&#x27;; Proctor&#x27;s Ledge was confirmed as the site in 2016 <sup class="ref">[6]</sup> <sup class="ref">[1]</sup>.</p>
+<h2>What those responsible said</h2>
+<blockquote>“Desires to take the Blame and Shame of it, Asking pardon of Men”<br><span class='note'>Samuel Sewall, one of the judges, in a public statement recorded in his diary, 1697 <sup class="ref">[7]</sup></span></blockquote>
+<blockquote>“it was a great delusion of Satan that deceived me in that sad time”<br><span class='note'>Ann Putnam Jr., one of the accusers, read aloud in church, 1706-08-25 <sup class="ref">[8]</sup></span></blockquote>
+<h2>What is disputed</h2>
+<p><b>What caused the panic?</b></p><ul><li>Fear and conflict: Margo Burns, editor of the trial records, points to wartime threats and unease over the colony&#x27;s new charter. <sup class="ref">[4]</sup></li><li>Poisoning by ergot, a fungus on grain, was once proposed; it is now described as a fringe idea among historians. <sup class="ref">[3]</sup></li></ul>
+<h2>Key dates</h2><ol><li><b>1692-05-27</b> Governor Phips creates the Court of Oyer and Terminer. <sup class="ref">[2]</sup></li><li><b>1692-06-10</b> Bridget Bishop is hanged, the first execution. <sup class="ref">[1]</sup></li><li><b>1692-09-19</b> Giles Corey is pressed to death. <sup class="ref">[1]</sup></li><li><b>1692-09-22</b> The last eight people are hanged. <sup class="ref">[6]</sup></li><li><b>1692-10</b> Phips halts arrests and dissolves the court. <sup class="ref">[2]</sup></li><li><b>1693-05</b> The last prisoners are pardoned. <sup class="ref">[3]</sup></li><li><b>1697-01-14</b> The colony holds a day of fasting for the trials. <sup class="ref">[9]</sup></li><li><b>1711</b> Massachusetts clears many names and grants £600 to heirs. <sup class="ref">[3]</sup></li><li><b>1957</b> Massachusetts formally apologizes. <sup class="ref">[3]</sup></li><li><b>2022-07</b> Elizabeth Johnson Jr., left out of earlier acts, is exonerated. <sup class="ref">[3]</sup></li></ol>
+<h2>Questions to consider</h2><ul><li>What rule of evidence, if it had been enforced, might have stopped the trials early?</li><li>It took until 2022 to clear the last name. What does a very late apology do, and for whom?</li></ul>
+<h2>Related events</h2><ul><li><a href='events/pequot-war-mystic-massacre.html'>Mystic Massacre (Pequot War)</a></li><li><a href='events/king-philips-war.html'>King Philip&#x27;s War (Metacom&#x27;s War)</a></li><li><a href='events/roanoke-lost-colony.html'>Roanoke: what happened to the Lost Colony?</a></li></ul>
+<h2>Check for yourself</h2><ol>
+<li id='s1'><a href='https://digitalarchives.sec.state.ma.us/the-executions/'>The Executions (with the Bridget Bishop warrant and other records)</a>, Massachusetts Archives. <span class='note'>Primary record</span></li>
+<li id='s2'><a href='https://digitalarchives.sec.state.ma.us/the-trials/'>The Trials</a>, Massachusetts Archives. <span class='note'>Primary record</span></li>
+<li id='s3'><a href='https://www.smithsonianmag.com/history/a-brief-history-of-the-salem-witch-trials-175162489/'>Blumberg, J., &quot;A Brief History of the Salem Witch Trials&quot; (2007, updated 2022)</a>, Smithsonian Magazine. <span class='note'>Investigation or scholarship</span></li>
+<li id='s4'><a href='https://www.neh.gov/article/records-salem-witch-trials'>Scanlan, L. W., &quot;The Salem Witch Trials According to the Historical Records,&quot; Humanities 43(1), Winter 2022</a>, National Endowment for the Humanities. <span class='note'>Investigation or scholarship</span></li>
+<li id='s5'><a href='https://digitalarchives.sec.state.ma.us/salem-witch-trials/'>Salem Witch Trials (exhibit overview)</a>, Massachusetts Archives. <span class='note'>Primary record</span></li>
+<li id='s6'><a href='https://salem.lib.virginia.edu/gallowshill/'>Salem Witch Trials Documentary Archive: Gallows Hill</a>, University of Virginia. <span class='note'>Primary record</span></li>
+<li id='s7'><a href='https://salem.lib.virginia.edu/diaries/sewall_diary.html'>Diary of Samuel Sewall (excerpts)</a>, Salem Witch Trials Documentary Archive, University of Virginia. <span class='note'>Primary record</span></li>
+<li id='s8'><a href='https://constitution.org/1-History/primarysources/putnam.html'>Confession of Ann Putnam Jr., Aug. 25, 1706</a>, Constitution.org. <span class='note'>Primary record</span></li>
+<li id='s9'><a href='https://digitalarchives.sec.state.ma.us/the-aftermath'>The Aftermath</a>, Massachusetts Archives. <span class='note'>Primary record</span></li>
+</ol>
+<h2>Change log</h2><ol><li><b>2026-12-21</b> Created from Joshua&#x27;s Dec 21 list. All nine sources opened and claims checked.</li></ol>
+<p class='note'>Last checked 2026-12-21.</p></article>
+
+<section id="tour" class="tour" hidden aria-label="Guided tour">
+  <div id="tour-dots" class="tour-dots" role="tablist" aria-label="Tour stops"></div>
+  <div class="tour-head"><p id="tour-step" class="tour-step"></p><button type="button" id="tour-exit" class="link">Exit lesson</button></div>
+  <h2 id="tour-title"></h2>
+  <div id="tour-body" aria-live="polite"></div>
+  <p id="tour-map" class="tour-map"><span id="tour-map-note"></span> <button type="button" id="tour-all" class="link" aria-pressed="false">Show other events</button></p>
+  <div class="tour-actions">
+    <button type="button" id="tour-back">&larr; Back</button>
+    <button type="button" id="tour-next" class="primary">Next &rarr;</button>
+    <button type="button" id="tour-read">Read the full story</button>
+  </div>
+</section>
+
+<div id="about" class="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="about-card">
+    <h2 id="about-title">A map of what the records show</h2>
+    <p>Each marker is a documented atrocity, war crime, act of repression, or protest. Open one to read what happened, who was affected, what the records show, what those responsible said, and what is still disputed.</p>
+    <p>Every claim links to its source. Primary records such as court files, government archives and official inquiries come first. Wikipedia is never cited.</p>
+    <p>Our mission is to make the documented record of what people have done to one another easy to find and impossible to quietly forget, and to honor those who exposed it.</p>
+    <p class="notes">This is a pre-release. Every event is still being checked, and you can report errors from any event.</p>
+    <div class="about-actions">
+      <button type="button" id="about-tour" class="primary">Browse the lessons</button>
+      <button type="button" id="about-start">Explore on my own</button>
+      <a href="about.html">Our mission</a>
+      <a href="about.html#support" class="donate-link">Support the research</a>
+      <a href="methodology.html" target="_blank" rel="noopener">Read the evidence standard</a>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <a href="methodology.html">Evidence standard</a> ·
+  <a href="about.html">About</a> ·
+  <a href="transparency.html">Transparency</a> ·
+  <a href="research.html">Research sources</a> ·
+  <a href="about.html#support" class="donate-link">Donate</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
+  <span>Pre-release: entries marked draft are still being checked against their sources.</span>
+</footer>
+
+<noscript>
+  <p class="noscript">The interactive map needs JavaScript. Every event also has its own page: see <a href="events/">the event index</a>.</p>
+</noscript>
+
+<script>window.OA_START = {"event": "salem-witch-trials"};</script>
+<script type="module" src="assets/js/boot.mjs?v=20261222e"></script>
+<script nomodule src="assets/vendor/globe.gl.min.js?v=20261222e"></script>
+<script nomodule src="assets/vendor/topojson-client.min.js?v=20261222e"></script>
+<script nomodule src="assets/js/claim-evidence.js?v=20261222e"></script>
+<script nomodule src="assets/js/lesson-lab.js?v=20261222e"></script>
+<script nomodule src="assets/js/share-cards.js?v=20261222e"></script>
+<script nomodule src="assets/js/web-kinds.js?v=20261222e"></script>
+<script nomodule src="assets/js/event-web.js?v=20261222e"></script>
+<script nomodule src="assets/js/app.js?v=20261222e"></script>
+<script nomodule src="assets/js/theia.js?v=20261222e"></script>
+</body>
+</html>

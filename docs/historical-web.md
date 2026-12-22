@@ -1,0 +1,60 @@
+# The Historical Web
+
+`web.html` draws the documented connections between events, people, governments, military units, organizations, corporations, movements, laws, investigations and redress. Its rule is short: **a thread says only what its quoted sentence says.**
+
+## Where a thread can come from
+
+| Level | Source | What the reader sees |
+|---|---|---|
+| Statement | A hand-checked link in `data/web-links.json` that quotes a sentence in a record | The full sentence and the sources it cites |
+| Checked | A line on the People page whose quote was confirmed against an opened source | The line and its sources |
+| Record | A record's own `responsible` field, or a personal story's parent record | The field and the record's sources |
+| Archive | A record filed inside a larger one (`parent`) | A note that this is an editorial grouping |
+
+## What never becomes a thread
+
+- Anything on an `unproven` or `disproven` claims record, and any party described there as "accused".
+- Editorial `related` lists. They carry no evidence, so they stay as reading suggestions on the record.
+- A People-page record link whose line does not itself state that connection. These are listed under `people_links_excluded`.
+
+Convictions, court rulings, charges, warrants, inquiry findings, settlements and apologies carry a `stage` label. An overturned conviction says so. Threads from records under review are off by default, and dashed when a reader turns them on.
+
+## Adding a thread
+
+1. The sentence must already be in the record and meet the evidence standard. Fix the record first if it does not.
+2. Add an entry to `entities` in `data/web-links.json` if the person or institution is new.
+3. Add a link: `from`, `relation`, `to`, `record`, `quote` (a run of words copied exactly from the sentence) and `stage` where a legal or official outcome is involved. Read it aloud as "from relation to". It must not say more than the sentence.
+4. Run `python3 scripts/build_web.py`. It fails if a quote is no longer in its record, so an edited record cannot leave a stale thread behind.
+5. Run `node scripts/test_web_browser.mjs`.
+
+`scripts/build_pages.py` also rebuilds `data/web.json`.
+
+## Topic webs
+
+The page opens on a gallery of guided webs: one story each, such as Jeffrey Epstein, a war, or the money. They are written by hand in `data/topic-webs.json`.
+
+- `webs`: each has a question, a short answer, what is left out, and strands of points. A point has a kind, a year, one or two sentences and `ev`, the quoted evidence.
+- `chain`: how America's wars connect. Its threads say what passed from one war to the next, each with evidence.
+- `sources`: sources opened for these webs that no record cites. Each needs the date it was opened (`checked`).
+
+Every quote must appear in a published record, in a confirmed People line, or name a checked source. `python3 scripts/build_web.py --check` fails otherwise. The build writes `data/topics.json`, which the page reads. The faint rings and spokes are decoration, and the page says so. The time slider hides points whose first year is later than the chosen one.
+
+**Money.** A point may have `amount` (the words shown, such as `at least $31 billion`) and `usd` (the same sum in millions, which sets the thickness). The build fails if the amount is not in the quoted evidence. Each tenfold rise adds the same width. Sums are in dollars of their own time.
+
+**Portraits.** A person point shows a portrait when the People page has one, or when `data/web-portraits.json` has an entry with that `name`. Use only images whose rights statement is clear. An image that does not say which person it shows stays out.
+
+**How are these connected?** `assets/js/web-connect.js` joins the archive's links, the threads and the records each point quotes, then finds the shortest route. Every step shows its own quote. A route never passes through a whole government, because sharing a country says nothing about two people.
+
+**Reader suggestions.** "Suggest a link we missed" opens a GitHub form (`.github/ISSUE_TEMPLATE/suggest-link.yml`). Suggestions wait in the repository's issues with the label `Suggest a link`. To accept one, open the source, check the exact words, add the link here and close the issue. Nothing is added automatically.
+
+Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<number>`, or `&from=<web>/<point>&to=<web>/<point>` for a route.
+
+## The small web on each event page
+
+`scripts/build_web.py` also writes `data/web-near.json`: up to six of the nearest documented links for each record, and the guided webs it belongs to. `assets/js/event-web.js` draws it. Claims records never get one. A record with no documented link shows nothing.
+
+## Known limits
+
+- Where a record lists sources but does not mark which one supports a sentence, the panel says so. Those sentences need their own citations (master plan, phase 3).
+- "No documented route" means the archive holds none. It is not evidence that no connection exists.
+- Page text is English only.

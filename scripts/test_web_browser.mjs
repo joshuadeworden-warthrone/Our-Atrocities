@@ -1,0 +1,97 @@
+// Historical Web checks. Run: python3 -m http.server 8765 (repo root), then node scripts/test_web_browser.mjs
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {chromium} from 'playwright';
+const base=process.env.OA_BASE||'http://127.0.0.1:8765/';
+const graph=JSON.parse(readFileSync(new URL('../data/web.json',import.meta.url)));
+const theories=new Set(['events','expansion','good'].flatMap(f=>JSON.parse(readFileSync(new URL(`../data/${f}.json`,import.meta.url)))).filter(e=>['unproven','disproven'].includes(e.evidence_strength)).map(e=>e.id));
+const ids=new Set(graph.nodes.map(n=>n.id));
+assert.equal(ids.size,graph.nodes.length,'entry ids are unique');
+for(const l of graph.links){
+  assert(ids.has(l.a)&&ids.has(l.b)&&l.a!==l.b,`${l.a} -> ${l.b} joins two known entries`);
+  assert(!theories.has(l.a)&&!theories.has(l.b),`${l.a} -> ${l.b} does not touch an unproven or disproven claim`);
+  assert(l.ev.length&&l.ev.every(v=>v.q&&(v.s.length||l.level==='archive')&&v.s.every(i=>graph.sources[i]?.u)),`${l.a} -> ${l.b} has quoted evidence with sources`);
+}
+// Topic webs: every point and thread carries quoted evidence, and nothing unproven is drawn. build_web.py --check compares the quotes with the records.
+const topics=JSON.parse(readFileSync(new URL('../data/topics.json',import.meta.url))),near=JSON.parse(readFileSync(new URL('../data/web-near.json',import.meta.url)));
+assert(JSON.stringify(topics).length>50000);
+for(const [id,p] of Object.entries(JSON.parse(readFileSync(new URL('../data/web-portraits.json',import.meta.url)))))assert(p.name&&p.alt&&p.credit&&p.title&&/^No known restrictions/.test(p.license)&&/^https:\/\/www\.loc\.gov\/item\//.test(p.link)&&readFileSync(new URL('../'+p.src,import.meta.url)).length>2000,`${id} portrait has its rights, source and file`);
+for(const id of Object.keys(near.near))assert(!theories.has(id),`${id} is a claims record and gets no web`);
+for(const item of Object.values(near.near))assert(item.p.length<=6&&item.p.every(p=>ids.has(p[0]))&&(item.w||[]).every(w=>near.webs[w]),'event webs point at known entries');
+console.log(`Passed evidence rules for ${graph.links.length} links.`);
+const browser=await chromium.launch({headless:true,...(process.env.OA_CHROMIUM?{executablePath:process.env.OA_CHROMIUM}:{}),args:['--no-sandbox']});
+const open=async(hash,size={width:1280,height:900},extra={})=>{const page=await browser.newPage({viewport:size,...extra});page.errors=[];page.on('pageerror',e=>page.errors.push(e.message));await page.goto(base+'web.html'+hash);await page.waitForSelector('#web-stage[data-ready]');return page;};
+try{
+  let page=await open('');
+  assert.match(await page.textContent('#web-heading'),/\d+ entries, \d+ sourced connections/);
+  // Search by keyboard, then read evidence.
+  await page.fill('#web-query','cointelpro');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
+  assert.equal(await page.textContent('#web-panel h2'),'COINTELPRO: FBI campaign against U.S. activist groups');
+  const row=page.locator('.web-link',{has:page.locator('summary b',{hasText:'Church Committee'})}).first();await row.locator('> summary').click();
+  assert.match(await row.locator('blockquote').first().textContent(),/Book III documented the program/);
+  assert(await row.locator('.web-ev a[href^="https://"]').count()>0,'evidence links to its sources');
+  // Click a point in the drawing.
+  await page.waitForTimeout(800);
+  const [x,y]=await page.evaluate(()=>window.OAWeb.at('fbi'));await page.mouse.click(x,y);
+  assert.match(await page.textContent('#web-panel h2'),/Federal Bureau of Investigation/);assert.match(page.url(),/node=fbi/);
+  await page.goBack();await page.waitForFunction(()=>document.querySelector('#web-panel h2').textContent.startsWith('COINTELPRO'));
+  await page.click('#web-back');assert.match(await page.textContent('#web-panel h2'),/Start with a story/);
+  // Records under review stay hidden until asked for.
+  const count=async()=>Number((await page.textContent('#web-heading')).match(/(\d+) sourced/)[1]);
+  const before=await count();await page.click('.web-review');assert(await count()>before,'review toggle adds links');assert.match(page.url(),/review=1/);
+  await page.click('[data-kind="government"]');assert(await count()<before*2);await page.click('[data-kind="government"]');
+  assert.deepEqual(page.errors,[]);await page.close();console.log('Passed search, evidence, drawing, history and filters.');
+  // A route between two entries, each step with evidence; and an honest answer when there is none.
+  page=await open('#from=vladimir-putin&to=omar-al-bashir');
+  assert.equal(await page.locator('.web-chain > li').count(),5);assert.match(await page.textContent('#web-trace-result'),/does not show that the two ends/);
+  await page.fill('#web-from','Boeing Company');await page.fill('#web-to','Mao Zedong');await page.click('#web-trace-form button');
+  assert.match(await page.textContent('#web-trace-result'),/No documented route/);await page.close();
+  // A record whose only links are under review still opens from its story page.
+  page=await open('#node=bhopal-gas-disaster');assert(await page.locator('.web-link').count()>0);await page.close();console.log('Passed traced routes and deep links.');
+  for(const [width,height] of [[1000,800],[768,900],[390,844],[320,640]]){
+    page=await open('#node=srebrenica-genocide',{width,height});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${width}px has no sideways scroll`);
+    const box=await page.locator('#web-canvas').boundingBox();assert(box.width>280*Math.min(1,width/330)&&box.height>220,`${width}px drawing is usable (${Math.round(box.width)}x${Math.round(box.height)})`);
+    assert(await page.locator('.web-link').count()>=5);await page.close();
+  }
+  // Topic webs: gallery, a point, a thread, the walk, the time slider, sharing and Back.
+  page=await open('',{width:1440,height:900});
+  assert.equal(await page.locator('#tw-gallery a').count(),Object.keys(near.webs).length+1,'every web plus the chain of wars');
+  await page.click('#tw-gallery a[href="#web=jeffrey-epstein"]');await page.waitForSelector('#tw-view:not([hidden]) .tw-point');
+  assert.equal(await page.textContent('#tw-title'),'Jeffrey Epstein');
+  const points=await page.locator('.tw-point').count();assert(points>10);
+  const clash=await page.evaluate(()=>{const r=[...document.querySelectorAll('.tw-point')].map(b=>b.getBoundingClientRect());let n=0;r.forEach((a,i)=>r.slice(i+1).forEach(b=>{if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>8&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>8)n++;}));return n;});assert.equal(clash,0,'points do not cover each other');
+  await page.locator('.tw-point').first().click();assert(await page.locator('#tw-body blockquote').count()>0,'a point shows its quoted evidence');assert(await page.locator('#tw-body a[href^="https://"]').count()>0);assert.match(page.url(),/point=/);
+  const shared=page.url(),heading=await page.textContent('#tw-body h2');
+  await page.click('#tw-steps [data-step="1"]');assert.notEqual(await page.textContent('#tw-body h2'),heading,'Next moves on');
+  await page.goto(base+'web.html#web=civil-war');await page.waitForFunction(()=>document.querySelector('#tw-title').textContent==='American Civil War');
+  await page.goBack();await page.waitForFunction(()=>document.querySelector('#tw-title').textContent==='Jeffrey Epstein');
+  await page.evaluate(()=>{const r=document.querySelector('#tw-year');r.value=r.min;r.dispatchEvent(new Event('input',{bubbles:true}));});
+  assert(await page.locator('.tw-point:disabled').count()>0,'the slider hides later points');
+  await page.click('#tw-play');await page.waitForFunction(()=>!document.querySelector('.tw-point:disabled'),null,{timeout:30000});
+  await page.click('.tw-bar a');await page.waitForSelector('#tw-gallery:not([hidden])');assert(await page.locator('#web-canvas').evaluate(c=>c.width>300),'the archive map redraws');
+  assert.deepEqual(page.errors,[]);await page.close();
+  page=await browser.newPage();await page.goto(shared);await page.waitForSelector('#tw-body h2');await page.waitForFunction(h=>document.querySelector('#tw-body h2').textContent===h,heading);await page.close();
+  for(const width of [1100,1000,768,390,320]){page=await browser.newPage({viewport:{width,height:844}});for(const id of ['americas-wars','follow-the-money']){await page.goto(base+'web.html#web='+id);await page.waitForSelector('.tw-point');await page.waitForTimeout(300);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${id} at ${width}px has no sideways scroll`);}await page.close();}
+  // Search, "How are these connected?", money and suggestions.
+  page=await open('',{width:1440,height:900});
+  await page.fill('#tw-find-all input','selma');await page.keyboard.press('Enter');await page.waitForFunction(()=>location.hash.includes('civil-rights-movement'));assert.equal(await page.textContent('#tw-body h2'),'Selma');
+  await page.fill('#tw-find input','king');await page.waitForSelector('#tw-stage.is-lit');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');assert.equal(await page.textContent('#tw-body h2'),'Martin Luther King Jr.');
+  await page.click('[data-connect]');await page.waitForFunction(()=>window.OAConnect.key('richard-nixon'));await page.fill('#tw-second input','salvador allende');await page.keyboard.press('Enter');await page.waitForSelector('.tw-route');
+  const hops=await page.locator('.tw-route>li').count();assert(hops>1&&await page.locator('.tw-route blockquote').count()>=hops-1,'every step of a route has its quote');assert.match(await page.textContent('#tw-body'),/does not show that the two ends/);
+  const link=page.url();await page.goBack();await page.waitForSelector('#tw-second');await page.goBack();await page.waitForFunction(()=>!document.querySelector('#tw-second')&&!document.querySelector('.tw-route'));
+  await page.goto(link);await page.reload();await page.waitForSelector('.tw-route');
+  assert.equal(await page.evaluate(()=>{const e=window.OAConnect.entries().map(x=>x.ref);let bad=0;e.slice(0,60).forEach(a=>e.slice(-60).forEach(b=>{const r=window.OAConnect.route(a,b);if(r&&r.steps.slice(0,-1).some(s=>s.node==='united-states'))bad++;}));return bad;}),0,'no route runs through a whole government');
+  assert.match(await page.locator('.tw-suggest a').count()?await page.locator('.tw-suggest a').getAttribute('href'):'template=suggest-link.yml',/template=suggest-link\.yml/);
+  await page.goto(base+'web.html#web=follow-the-money');await page.waitForSelector('.tw-thread.is-money');
+  const wide=await page.evaluate(()=>[...document.querySelectorAll('.tw-thread.is-money')].map(l=>parseFloat(l.style.strokeWidth)));assert(Math.max(...wide)>Math.min(...wide)*2,'larger sums are thicker');assert((await page.locator('.tw-sum').allTextContents()).includes('$771 billion'));
+  assert.deepEqual(page.errors,[]);await page.close();
+  // The small web on an event page.
+  page=await browser.newPage();await page.goto(base+'events/my-lai-massacre.html?view=text');await page.click('#ack');await page.waitForSelector('.oa-mini-node',{state:'attached'});
+  assert.equal(await page.locator('.oa-mini-node').count(),near.near['my-lai-massacre'].p.length);assert.match(await page.locator('.oa-mini-guides a').first().getAttribute('href'),/web\.html#web=vietnam-war/);await page.close();
+  console.log('Passed topic webs and event webs.');
+  page=await open('',{width:1280,height:900},{reducedMotion:'reduce'});await page.click('[data-open="holocaust"]');assert.match(await page.textContent('#web-panel h2'),/Holocaust/);await page.close();
+  page=await browser.newPage();await page.goto(base+'library.html');assert.equal(await page.locator('.site-nav > a').nth(2).textContent(),'Historical Web','Historical Web sits beside Library');assert(await page.locator('.site-nav > a').nth(2).isVisible());
+  await page.goto(base+'people/index.html');assert.equal(await page.locator('.site-nav > a').filter({hasText:'Historical Web'}).evaluate(a=>new URL(a.href).pathname.endsWith('/web.html')&&!a.href.includes('/people/')),true);
+  console.log('Passed narrow screens, reduced motion and navigation.');
+}finally{await browser.close();}

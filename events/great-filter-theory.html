@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Filter: why the universe looks empty | Our Atrocities</title>
+<meta name="description" content="An argument that at least one step between lifeless matter and a star-spanning civilization must be extremely unlikely; it is a reasoned hypothesis with no…">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<!-- seo:start -->
+<link rel="canonical" href="https://joshuadeworden-warthrone.github.io/Our-Atrocities/events/great-filter-theory.html">
+<meta name="oa-site" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Our Atrocities">
+<meta property="og:title" content="The Great Filter: why the universe looks empty">
+<meta property="og:description" content="An argument that at least one step between lifeless matter and a star-spanning civilization must be extremely unlikely; it is a reasoned hypothesis with no…">
+<meta property="og:url" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/events/great-filter-theory.html">
+<meta property="og:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/great-filter-theory.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Great Filter: why the universe looks empty">
+<meta name="twitter:description" content="An argument that at least one step between lifeless matter and a star-spanning civilization must be extremely unlikely; it is a reasoned hypothesis with no…">
+<meta name="twitter:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/great-filter-theory.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Great Filter: why the universe looks empty", "description": "An argument that at least one step between lifeless matter and a star-spanning civilization must be extremely unlikely; it is a reasoned hypothesis with no…", "dateModified": "2026-12-21", "about": {"@type": "Event", "name": "The Great Filter: why the universe looks empty", "startDate": "1996", "location": {"@type": "Place", "name": "George Mason University, Fairfax, Virginia (home of Robin Hanson, who proposed it)"}}, "image": "https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/great-filter-theory.jpg"}</script>
+<!-- seo:end -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261222e">
+<link rel="stylesheet" href="assets/css/theia.css?v=20261222e">
+<link rel="stylesheet" href="assets/css/institution.css?v=20261222e">
+<link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
+<link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
+<link rel="preload" href="data/events.json" as="fetch" crossorigin>
+<link rel="preload" href="data/good.json" as="fetch" crossorigin>
+<link rel="preload" href="data/people.json" as="fetch" crossorigin>
+<link rel="preload" href="data/tours.json" as="fetch" crossorigin>
+<script src="assets/js/prefs.js?v=20261222e"></script>
+</head>
+<body>
+<a class="skip-link" href="library.html">Skip to the research library</a>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>Our <span>Atrocities</span></h1>
+      <p>Committed to documenting history through evidence.</p>
+    </div>
+  </div>
+  <div id="theia" class="theia" role="search">
+    <button type="button" id="theia-toggle" class="theia-toggle" aria-label="Search the globe with Theia"><span class="theia-eye" aria-hidden="true"></span><span class="theia-toggle-text">Ask Theia</span></button>
+    <form id="theia-form" class="theia-form" autocomplete="off">
+      <span class="theia-eye" aria-hidden="true"></span>
+      <label for="theia-q" class="sr-only">Search the globe with Theia</label>
+      <input type="search" id="theia-q" placeholder="Search the globe…" enterkeyhint="search">
+      <kbd class="theia-kbd" aria-hidden="true">/</kbd>
+    </form>
+  </div>
+  <nav class="views" aria-label="View">
+    <div class="tabs" role="group" aria-label="Sections">
+    <button type="button" id="toggle-facts" class="section-btn" data-section="" aria-pressed="true">Facts &amp; Atrocities</button>
+    <button type="button" id="toggle-covert" class="section-btn" data-section="covert" aria-pressed="false" title="Documented secret programs, and theories checked against the record">Covert &amp; Theories</button>
+    <button type="button" id="toggle-good" class="section-btn" data-section="good" aria-pressed="false" hidden title="Things the U.S. government did that helped people">The Good</button>
+    <button type="button" id="toggle-now" class="section-btn" data-section="now" aria-pressed="false" hidden title="Current events and cases in court">Now</button>
+    </div>
+    <div id="more-menu" class="more-menu">
+    <button type="button" id="start-tour-top" class="action-btn"><span class="btn-ico ico-play" aria-hidden="true"></span>Lessons</button>
+    <button type="button" id="open-about" class="action-btn">About</button>
+    </div>
+    <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters">Filters <span id="filter-count"></span></button>
+    <button type="button" id="more-btn" class="more-btn" aria-expanded="false" aria-controls="more-menu" aria-label="More: lessons, about, settings">&#8943;</button>
+  </nav>
+</header>
+
+<aside id="filters" class="filters" aria-label="Filters">
+  <div class="filters-head">
+    <h2 id="filters-title">Filter events</h2>
+    <button type="button" id="close-filters" class="icon" aria-label="Close filters">&times;</button>
+  </div>
+  <fieldset class="field"><legend>Type of event</legend><div id="f-type" class="checks"></div></fieldset>
+  <fieldset class="field"><legend>Years</legend>
+    <div class="range">
+      <label>From <input type="number" id="f-from" inputmode="numeric"></label>
+      <label>To <input type="number" id="f-to" inputmode="numeric"></label>
+    </div>
+  </fieldset>
+  <label class="field" id="f-party-label">Responsible party 
+    <select id="f-party"><option value="">Any</option></select>
+  </label>
+  <label class="field">Where it happened
+    <select id="f-country"><option value="">Anywhere</option></select>
+  </label>
+  <label class="field" id="f-state-field">U.S. state
+    <select id="f-state"><option value="">Any</option></select>
+  </label>
+  <label class="field" id="f-usrole-field">U.S. relationship
+    <select id="f-usrole">
+      <option value="">Any</option>
+      <option value="perpetrated">Perpetrated by the U.S.</option>
+      <option value="backed">U.S.-backed or complicit</option>
+      <option value="response">U.S. witness, relief or response</option>
+      <option value="none">Little or no U.S. role</option>
+    </select>
+  </label>
+  <label class="field" id="f-killed-field">At least this many killed
+    <select id="f-killed">
+      <option value="0">Any</option>
+      <option value="100">100</option>
+      <option value="1000">1,000</option>
+      <option value="10000">10,000</option>
+      <option value="100000">100,000</option>
+    </select>
+  </label>
+  <label class="field">Color markers by
+    <select id="f-color">
+      <option value="type">Type of event</option>
+      <option value="party">Responsible party</option>
+    </select>
+  </label>
+  <label class="field">Region
+    <select id="f-region"><option value="">Anywhere</option></select>
+  </label>
+  <fieldset class="field"><legend>Evidence strength</legend><div id="f-evidence" class="checks"></div></fieldset>
+  <fieldset class="field"><legend>Only show events that have</legend><div id="f-has" class="checks">
+    <label><input type="checkbox" value="t1"> A primary record (Tier 1 source)</label>
+    <label><input type="checkbox" value="dc"> Declassified records</label>
+    <label><input type="checkbox" value="ps"> A personal story</label>
+    <label><input type="checkbox" value="sub"> Sub-incidents</label>
+  </div></fieldset>
+  <div class="filters-foot">
+    <span id="result-count" aria-live="polite"></span>
+    <button type="button" id="reset-filters">Reset</button>
+    <button type="button" id="copy-link">Copy link to this view</button>
+  </div>
+</aside>
+
+<main>
+  <div id="globe" role="img" aria-label="Globe showing event locations. Every event also has a text page, listed at events/index.html."></div>
+  <div id="legend" class="legend" aria-hidden="true"></div>
+  <section id="timeline" class="timeline" aria-label="Timeline">
+    <div class="t-head"><span class="t-range"><b id="t-from-label"></b> &ndash; <b id="t-to-label"></b></span><span id="t-count" class="t-count"></span><button type="button" id="t-all" class="t-all">All years</button></div>
+    <div class="t-track">
+      <div id="histogram" class="histogram" aria-hidden="true"></div>
+      <div id="t-sel" class="t-sel" aria-hidden="true"></div>
+      <div class="slider">
+        <input type="range" id="t-from" aria-label="Earliest year">
+        <input type="range" id="t-to" aria-label="Latest year">
+      </div>
+    </div>
+    <div id="t-eras" class="t-eras" role="group" aria-label="Eras: choose one to show it"></div>
+  </section>
+</main>
+
+<aside id="topics" class="topics" hidden aria-label="Topics">
+  <div class="topics-head">
+    <div>
+      <span class="eyebrow" id="topics-eyebrow">Covert programs &amp; theories</span>
+      <h2 id="topics-title">Choose a topic to dive into</h2>
+      <p class="notes" id="topics-sub">Documented secret programs, and popular theories checked against the record.</p>
+    </div>
+    <button type="button" id="topics-close" class="icon" aria-label="Hide topics">&times;</button>
+  </div>
+  <div id="topics-body"></div>
+</aside>
+<button type="button" id="topics-open" class="topics-pill" hidden>Browse topics</button>
+
+<div id="lessons" class="lessons" hidden role="dialog" aria-modal="true" aria-labelledby="lessons-title">
+  <div class="lessons-card">
+    <div class="lessons-head">
+      <div>
+        <span class="eyebrow">Lessons</span>
+        <h2 id="lessons-title">Pick a Collection to Learn</h2>
+        <p class="notes">Each collection is a guided path across the globe. Your progress stays on this device.</p>
+      </div>
+      <button type="button" id="lessons-close" class="icon" aria-label="Close lessons">&times;</button>
+    </div>
+    <div id="lessons-body" class="lesson-grid"></div>
+  </div>
+</div>
+
+<article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>The Great Filter: why the universe looks empty</h1>
+<p class='meta'>1996 to today · George Mason University, Fairfax, Virginia (home of Robin Hanson, who proposed it)<br>Responsible: No state party (No one is accused; this is an argument about why no alien civilizations are visible)<br>Type: Covert program · Evidence: unproven · Killed: Not estimated</p>
+<p class='banner'><b>Theory, not established fact.</b> The record does not settle the core claim either way.</p>
+<p><b>An argument that at least one step between lifeless matter and a star-spanning civilization must be extremely unlikely; it is a reasoned hypothesis with no direct test so far.</b></p>
+<h2>What happened</h2><p>Economist Robin Hanson argued in the 1990s that something must stop dead matter from becoming a civilization that spreads across space, because nearby space looks dead <sup class="ref">[1]</sup>. He called this obstacle the &#x27;Great Filter&#x27; <sup class="ref">[1]</sup>. If it lies behind us, we got lucky. If it lies ahead, something usually destroys civilizations like ours. No one knows which, or whether the filter exists.</p>
+<h2>Who was affected</h2><p>No victims. The idea is often used to discuss real human risks.</p>
+<h2>What the records show</h2><p>Hanson&#x27;s essay is public <sup class="ref">[1]</sup>. A 2018 Oxford analysis argues that no special explanation is needed, because with honest uncertainty there is a substantial chance we are alone in the observable universe <sup class="ref">[2]</sup>.</p>
+<h2>Historical background</h2><p>Hanson lists nine steps, from the right star system through simple cells, complex cells and tool-using animals to a &#x27;colonization explosion&#x27; <sup class="ref">[1]</sup>. He says the list is not complete <sup class="ref">[1]</sup>.</p>
+<h2>Origins of the theory</h2><p>Hanson&#x27;s essay, &#x27;The Great Filter - Are We Almost Past It?&#x27;, carries dates of 1996 and 1998 <sup class="ref">[1]</sup>.</p>
+<h2>Central allegations, assessed one by one</h2>
+<h3>Something stops nearly all life from spreading into space. · Unproven</h3><p><b>What believers say:</b> The sky would be full of activity otherwise.</p><p><b>What the evidence shows:</b> The reasoning is sound if life starts often. If life is very rare, no further filter is needed <sup class="ref">[1]</sup> <sup class="ref">[2]</sup>.</p>
+<h3>The filter is ahead of us, so humanity is doomed. · Unproven</h3><p><b>What believers say:</b> Civilizations always destroy themselves.</p><p><b>What the evidence shows:</b> No evidence shows where the filter is. Hanson says only that easier early steps would make our future &#x27;bleaker&#x27; <sup class="ref">[1]</sup>.</p>
+<h3>Finding alien life would be bad news. · Contested</h3><p><b>What believers say:</b> It would mean the danger is still ahead.</p><p><b>What the evidence shows:</b> This follows within Hanson&#x27;s argument <sup class="ref">[1]</sup>, but it depends on assumptions the 2018 paper questions <sup class="ref">[2]</sup>.</p>
+<h2>Documented facts</h2><ul><li>Hanson&#x27;s claim is that &#x27;there is a &quot;Great Filter&quot; along the path between simple dead stuff and explosive life&#x27; <sup class="ref">[1]</sup>.</li><li>Anders Sandberg, Eric Drexler and Toby Ord posted &#x27;Dissolving the Fermi Paradox&#x27; in June 2018 <sup class="ref">[2]</sup>.</li></ul>
+<h2>Evidence cited by proponents, and how reliable it is</h2><ul><li>We see no sign of civilizations spreading through space.<br><span class='note'><b>Reliability:</b> A real observation, but Hanson himself notes the argument leans on this single data point and leaves &#x27;ample room for disagreement&#x27; <sup class="ref">[1]</sup>.</span></li><li>Some steps in evolution look very hard.<br><span class='note'><b>Reliability:</b> Plausible, but we have only Earth to judge from, and the timing of the early steps is uncertain <sup class="ref">[1]</sup>.</span></li></ul>
+<h2>Contradictory evidence</h2><ul><li>The 2018 paper finds that equations behind the paradox treat very uncertain numbers as if they were known; once that is fixed, an empty sky is not surprising <sup class="ref">[2]</sup>.</li></ul>
+<h2>Alternative explanations</h2><ul><li>Life may simply be very rare, with no later disaster needed <sup class="ref">[2]</sup>.</li><li>Civilizations may exist but be quiet or hidden (see the Dark Forest record).</li></ul>
+<h2>Unanswered questions</h2><ul><li>Whether life exists anywhere else. Hanson argues that finding it would be bad news, because it would suggest the hard step is still ahead <sup class="ref">[1]</sup>.</li><li>Which step, if any, is the filter.</li></ul>
+<h2>Chronological development</h2><ol><li><b>1996-09-15</b> Date on the byline of Hanson&#x27;s essay. <sup class="ref">[1]</sup></li><li><b>1998-09-15</b> Date at the head of the essay&#x27;s current version. <sup class="ref">[1]</sup></li><li><b>2018-06-06</b> &#x27;Dissolving the Fermi Paradox&#x27; is posted. <sup class="ref">[2]</sup></li></ol>
+<h2>Current evidence assessment</h2><p>Unproven. It is a serious argument, openly labelled as uncertain by its author <sup class="ref">[1]</sup>, and other researchers think the puzzle disappears without it <sup class="ref">[2]</sup>.</p>
+<h2>Questions to consider</h2><ul><li>If you had to guess, which step from chemistry to space travel would be the hardest?</li><li>Does thinking about a possible filter ahead change what we should do now?</li></ul>
+<h2>Related events</h2><ul><li><a href='events/dark-forest-theory.html'>The Dark Forest theory: are aliens hiding from each other?</a></li><li><a href='events/simulation-hypothesis.html'>The simulation hypothesis: a philosophical argument, not a cover-up</a></li><li><a href='events/uap-disclosure.html'>UFOs and UAP disclosure: what the government has released, and what it has not shown</a></li></ul>
+<h2>Check for yourself</h2><ol>
+<li id='s1'><a href='https://mason.gmu.edu/~rhanson/greatfilter.html'>Hanson, R., &quot;The Great Filter - Are We Almost Past It?&quot; (1998 version)</a>, George Mason University (author&#x27;s page). <span class='note'>Primary record</span></li>
+<li id='s2'><a href='https://arxiv.org/abs/1806.02404'>Sandberg, A., Drexler, E. and Ord, T., &quot;Dissolving the Fermi Paradox&quot; (2018)</a>, arXiv. <span class='note'>Investigation or scholarship</span></li>
+</ol>
+<h2>Change log</h2><ol><li><b>2026-12-21</b> Created for the Claims archive from Joshua&#x27;s Dec 21 list of mysteries and theories. Sources opened and claims checked.</li></ol>
+<p class='note'>Last editorial review 2026-12-21. Last checked 2026-12-21.</p></article>
+
+<section id="tour" class="tour" hidden aria-label="Guided tour">
+  <div id="tour-dots" class="tour-dots" role="tablist" aria-label="Tour stops"></div>
+  <div class="tour-head"><p id="tour-step" class="tour-step"></p><button type="button" id="tour-exit" class="link">Exit lesson</button></div>
+  <h2 id="tour-title"></h2>
+  <div id="tour-body" aria-live="polite"></div>
+  <p id="tour-map" class="tour-map"><span id="tour-map-note"></span> <button type="button" id="tour-all" class="link" aria-pressed="false">Show other events</button></p>
+  <div class="tour-actions">
+    <button type="button" id="tour-back">&larr; Back</button>
+    <button type="button" id="tour-next" class="primary">Next &rarr;</button>
+    <button type="button" id="tour-read">Read the full story</button>
+  </div>
+</section>
+
+<div id="about" class="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="about-card">
+    <h2 id="about-title">A map of what the records show</h2>
+    <p>Each marker is a documented atrocity, war crime, act of repression, or protest. Open one to read what happened, who was affected, what the records show, what those responsible said, and what is still disputed.</p>
+    <p>Every claim links to its source. Primary records such as court files, government archives and official inquiries come first. Wikipedia is never cited.</p>
+    <p>Our mission is to make the documented record of what people have done to one another easy to find and impossible to quietly forget, and to honor those who exposed it.</p>
+    <p class="notes">This is a pre-release. Every event is still being checked, and you can report errors from any event.</p>
+    <div class="about-actions">
+      <button type="button" id="about-tour" class="primary">Browse the lessons</button>
+      <button type="button" id="about-start">Explore on my own</button>
+      <a href="about.html">Our mission</a>
+      <a href="about.html#support" class="donate-link">Support the research</a>
+      <a href="methodology.html" target="_blank" rel="noopener">Read the evidence standard</a>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <a href="methodology.html">Evidence standard</a> ·
+  <a href="about.html">About</a> ·
+  <a href="transparency.html">Transparency</a> ·
+  <a href="research.html">Research sources</a> ·
+  <a href="about.html#support" class="donate-link">Donate</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">Report an error</a> ·
+  <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml" target="_blank" rel="noopener">Suggest an event</a> ·
+  <span>Pre-release: entries marked draft are still being checked against their sources.</span>
+</footer>
+
+<noscript>
+  <p class="noscript">The interactive map needs JavaScript. Every event also has its own page: see <a href="events/">the event index</a>.</p>
+</noscript>
+
+<script>window.OA_START = {"event": "great-filter-theory"};</script>
+<script type="module" src="assets/js/boot.mjs?v=20261222e"></script>
+<script nomodule src="assets/vendor/globe.gl.min.js?v=20261222e"></script>
+<script nomodule src="assets/vendor/topojson-client.min.js?v=20261222e"></script>
+<script nomodule src="assets/js/claim-evidence.js?v=20261222e"></script>
+<script nomodule src="assets/js/lesson-lab.js?v=20261222e"></script>
+<script nomodule src="assets/js/share-cards.js?v=20261222e"></script>
+<script nomodule src="assets/js/web-kinds.js?v=20261222e"></script>
+<script nomodule src="assets/js/event-web.js?v=20261222e"></script>
+<script nomodule src="assets/js/app.js?v=20261222e"></script>
+<script nomodule src="assets/js/theia.js?v=20261222e"></script>
+</body>
+</html>
