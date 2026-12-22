@@ -1,0 +1,41 @@
+/* Accountability sections on event pages (assets/js/accountability.js). Sized to the story panel, not the screen. */
+.story{--ac-warn:#e3b565;--ac-fail:#e98f7d;--ac-held:#8fcaa8;--ac-record:#8fb1d3}
+.ac-chain,.ac-warn,.ac-check,.ac-fates,.ac-after{list-style:none;margin:14px 0 0!important;padding:0!important;container-type:inline-size}
+.story .ac-chain>li,.story .ac-warn>li,.story .ac-check>li,.story .ac-fates>li,.story .ac-after>li{max-width:none!important;margin:0}
+.story .ac-chain h4,.story .ac-warn h4,.story .ac-fates h4{margin:0;font:600 19px/1.3 var(--oa-serif,Georgia,serif);color:#f0eee8;letter-spacing:0;text-transform:none}
+.ac-when{display:block;font:500 14px/1.4 var(--oa-sans,system-ui);color:#f0cf93}
+.ac-text,.ac-intro,.ac-two span,.ac-then span,.ac-record span,.ac-never span,.ac-today span{font:400 16px/1.6 var(--oa-sans,system-ui);color:#d3d8df}
+.ac-two span,.ac-then span,.ac-record span{display:block}
+.ac-intro{margin:8px 0 0;max-width:68ch}
+.ac-chain b,.ac-then b,.ac-check b,.ac-never b,.ac-today b{display:block;font:600 13px/1.4 var(--oa-sans,system-ui);color:#b9c0ca;margin:0 0 2px}
+/* A numbered chain joined by one line */
+.ac-chain>li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 16px;padding:0 0 26px!important}
+.ac-chain>li::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:2px;background:#e98f7d59}
+.ac-chain>li:last-child::before{bottom:auto;height:16px}
+.ac-num{position:relative;display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--ac-fail);border-radius:50%;background:#0f1520;color:#f6cfc6;font:600 14px/1 var(--oa-sans,system-ui)}
+.ac-chain .ac-text{margin-top:4px}
+.ac-two{display:grid;gap:10px 28px;margin-top:8px}.ac-did b{color:#f0a797}
+/* Warnings: what was said, then what came of it */
+.ac-warn>li{padding:0 0 20px!important}.ac-warn>li+li{border-top:1px solid #283341;padding-top:18px!important}
+.ac-warn .ac-text{margin-top:4px}
+.ac-then{margin:10px 0 0;padding:9px 14px;background:#211b10;border-radius:6px}.ac-then b{color:var(--ac-warn)}
+/* Statement beside record */
+.ac-check>li{display:grid;margin:0 0 14px!important;border:1px solid #2b3543;border-radius:8px;overflow:hidden}
+.ac-said,.ac-record{padding:14px 18px 16px}.ac-said{background:#111823}.ac-record{background:#15212e}.ac-record b{color:var(--ac-record)}
+.ac-quote{display:block;font:500 19px/1.45 var(--oa-serif,Georgia,serif);color:#f0eee8}
+.ac-check small{display:block;margin-top:8px;font:400 13px/1.45 var(--oa-sans,system-ui);color:#a9b1bd}
+/* Outcomes */
+.ac-fates>li{display:grid;gap:6px 28px;padding:16px 0!important;border-top:1px solid #283341}.ac-fates>li:first-child{border-top:0;padding-top:0!important}
+.ac-fates small{display:block;font:400 14px/1.4 var(--oa-sans,system-ui);color:#a9b1bd}
+.ac-outcome{display:inline-block;padding:3px 10px;border-radius:4px;font:600 14px/1.4 var(--oa-sans,system-ui);margin:0 0 5px}
+.is-held>div>.ac-outcome{background:#17322a;color:#a9dcc0}.is-part>div>.ac-outcome{background:#33290f;color:#f0cf93}.is-open>div>.ac-outcome{background:#232c38;color:#d3d8df}.is-free>div>.ac-outcome{background:#3a1f1b;color:#f6b9ab}
+/* Afterward */
+.ac-after>li{display:grid;gap:0 28px;padding:0 0 14px!important}
+.ac-never,.ac-today{margin:8px 0 0;padding:13px 18px 15px;border-radius:8px}.ac-never{background:#241815}.ac-never b{color:#f0a797}.ac-today{background:#12201b}.ac-today b{color:#a9dcc0}
+.ac-never span,.ac-today span{display:block}
+@container (min-width:560px){
+  .ac-two{grid-template-columns:1fr 1fr}
+  .ac-check>li{grid-template-columns:1fr 1fr}
+  .ac-fates>li{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+  .ac-after>li{grid-template-columns:130px minmax(0,1fr)}.ac-after .ac-when{padding-top:2px}
+}
