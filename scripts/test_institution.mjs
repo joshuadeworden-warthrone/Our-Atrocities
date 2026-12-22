@@ -74,7 +74,7 @@ for(const l of leaders){ // each line sits under one heading only, and every tag
  assert.equal(new Set(texts).size,texts.length,l.id+' repeats a line');
  for(const refs of Object.values(data('people-tags').assign[l.id]||{}))for(const r of refs)assert.ok(r.startsWith('src:')||lists[r[0]]?.[+r.slice(1)],l.id+' tag '+r);
 }
-for(const name of ['now.html','progress.html','library.html','people/index.html','power.html','collections.html'])assert.ok(fs.existsSync(path.join(base,name)));
+for(const name of ['now.html','progress.html','index.html','atlas.html','library.html','people/index.html','power.html','collections.html'])assert.ok(fs.existsSync(path.join(base,name)));
 console.log('Passed marker hit priority, suppression expiry, pointer propagation and portrait rights metadata checks.');
 
 const summary=clusterSummary([{location:{country:'Canada'},status:'published'},{location:{country:'United States'},status:'review'}]);

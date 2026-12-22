@@ -12,7 +12,7 @@ async function open(hash, viewport) {
   if (!SHOTS) await ctx.addInitScript(() => { window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 250); window.cancelAnimationFrame = clearTimeout; });
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  await page.goto(BASE + 'index.html' + hash);
+  await page.goto(BASE + 'atlas.html' + hash);
   await page.waitForFunction(() => document.querySelector('#oa-atlas-status-text')?.textContent.match(/^\d+ records/), null, { timeout: 60000 });
   await page.waitForTimeout(1500);
   const p = { page, errors, name: viewport.width + 'px',

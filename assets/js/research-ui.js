@@ -14,7 +14,7 @@ var country=function(e){return String(e.location&&e.location.country||'').split(
 var year=function(e){var m=String(e.date&&e.date.start||'').match(/^-?\d+/);return m?Number(m[0]):null;};
 var status=function(e){return e.status==='published'?'Published':'Under review';};
 var eventURL=function(e){return 'events/'+encodeURIComponent(e.id)+'.html?view=text';};
-var mapURL=function(e){return 'index.html#event='+encodeURIComponent(e.id);};
+var mapURL=function(e){return 'atlas.html#event='+encodeURIComponent(e.id);};
 function get(path,required){return fetch(path).then(function(r){if(!r.ok)throw new Error(path);return r.json();}).catch(function(e){if(required)throw e;return null;});}
 function asArray(x,k){return Array.isArray(x)?x:(x&&x[k])||[];}
 function collectionHas(e,c){
@@ -33,7 +33,8 @@ function searchText(e){
  var sections=e.sections||{},flatten=function(x){return typeof x==='string'?x:Array.isArray(x)?x.map(flatten).join(' '):x&&typeof x==='object'?Object.values(x).map(flatten).join(' '):'';};
  return normalize([e.title,e.id,(e.location||{}).name,country(e).join(' '),(e.responsible||[]).map(function(r){return r.party;}).join(' '),types[e.type.primary],flatten(sections),(e.sources||[]).map(function(x){return [x.publisher,x.title].join(' ');}).join(' ')].join(' '));
 }
-function relevance(e,q){if(!q)return e.status==='published'?2:0;var t=normalize(e.title),w=q.split(/\s+/);return (t===q?100:0)+(t.includes(q)?30:0)+w.filter(function(x){return t.includes(x);}).length*8+(e.status==='published'?2:0);}
+// With no search, published history comes first, then acts of humanity, then claim checks.
+function relevance(e,q){if(!q)return (e.status==='published'?4:0)-(theory(e)?3:good(e)?1:0);var t=normalize(e.title),w=q.split(/\s+/);return (t===q?100:0)+(t.includes(q)?30:0)+w.filter(function(x){return t.includes(x);}).length*8+(e.status==='published'?2:0);}
 function picture(p,full){var m=portraits[p.id];if(!m)return '<div class="person-portrait portrait-missing" aria-label="Portrait not yet cleared"><span>Portrait pending</span></div>';
  return '<figure class="person-portrait"><img src="'+esc(m.src)+'" alt="'+esc(m.alt)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden class="portrait-missing">Image unavailable</span><figcaption><a href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.credit)+'</a> · '+(m.license_url?'<a href="'+esc(m.license_url)+'" target="_blank" rel="noopener">'+esc(m.license)+'</a>':esc(m.license))+'</figcaption></figure>';}
 function sectionLabel(id){return {'history':'History','covert':'Secrets Exposed','claims':'Claims Observatory','good':'Acts of Humanity','now':'Now'}[id]||'All records';}
@@ -65,7 +66,7 @@ function justice(tr){return [
  ['undone',tr('Overturned or cut short','Anulado o reducido'),tr('A conviction was thrown out, or a sentence was reduced','Se anuló una condena o se redujo una pena')],
  ['pardoned',tr('Pardoned','Indultados'),tr('A pardon or an amnesty law protected someone','Un indulto o una amnistía protegió a alguien')],
  ['nobody',tr('Nobody convicted','Nadie condenado'),tr('The record says no one was tried or held responsible','El registro dice que nadie fue juzgado')]];}
-function outcomes(e){var tr=window.OAResearch?OAResearch.tr:function(x){return x;},all=justice(tr);return (tags.justice[e.id]||[]).map(function(t){var x=all.find(function(k){return k[0]===t.how;});return '<a class="oa-out is-'+x[0]+'" href="library.html?category=history&amp;justice='+x[0]+'" title="'+esc(x[2]+'. '+tr('From the record','Del registro')+': “'+t.quote+'”')+'">'+esc(x[1])+'</a>';}).join('');}
+function outcomes(e){var tr=window.OAResearch?OAResearch.tr:function(x){return x;},all=justice(tr);return (tags.justice[e.id]||[]).map(function(t){var x=all.find(function(k){return k[0]===t.how;});return '<a class="oa-out is-'+x[0]+'" href="index.html?category=history&amp;justice='+x[0]+'" title="'+esc(x[2]+'. '+tr('From the record','Del registro')+': “'+t.quote+'”')+'">'+esc(x[1])+'</a>';}).join('');}
 function cameBy(e,how){return (e.came_out||[]).some(function(t){return t.how===how;});}
 function library(){
  var filters=['collection','category','country','period','evidence','status','source','saved'];
@@ -108,6 +109,8 @@ function library(){
  $('library-query').value=url.get('q')||'';
  if(url.has('sort'))$('library-sort').value=url.get('sort');else if(page==='now')$('library-sort').value='updates';
  var renderVersion=0;
+ // On the home page a search puts the results straight under the search box. They stay there until the reader goes back to the front page.
+ function showResults(){if(page!=='library')return;var root=document.documentElement;if(!root.classList.contains('vault-browsing')){root.classList.add('vault-browsing');window.scrollTo(0,0);}}
  async function render(reset){
   var version=++renderVersion;
   if(reset)currentPage=1;
@@ -123,6 +126,7 @@ function library(){
   });
   var searchRanks=new Map();
   if(q){
+   showResults();
    $('library-count').textContent='Theia is searching…';
    try{
     if(!window.Theia||!window.Theia.searchScoped)throw new Error('Search engine unavailable');
@@ -185,7 +189,7 @@ function showCollections(){
  toolbar.addEventListener('click',function(ev){var b=ev.target.closest('[data-collection-group]');if(!b)return;activeGroup=b.dataset.collectionGroup;toolbar.querySelectorAll('button').forEach(function(a){a.setAttribute('aria-pressed',String(a===b));});render();});
  if(detail){
   var m=stat(detail),related=collections.filter(function(c){return c.id!==detail.id&&(members.get(c.id)||[]).some(function(e){return m.list.some(function(x){return x.id===e.id;});});}).slice(0,3);
-  $('collection-detail').hidden=false;$('collection-detail').innerHTML='<a class="back-link" href="collections.html">← All collections</a><div class="collection-detail-heading"><span class="collection-symbol" aria-hidden="true">'+symbolHTML(detail.id)+'</span><div><h2>'+esc(detail.title)+'</h2><p>'+esc(detail.description)+'</p></div></div><div class="collection-detail-metrics"><div><strong>'+m.total+'</strong><span>Linked records</span></div><div><strong>'+m.pub+'</strong><span>Published</span></div><div><strong>'+(m.total-m.pub)+'</strong><span>Under review</span></div></div><div class="collection-detail-actions"><a class="btn primary" href="library.html?collection='+encodeURIComponent(detail.id)+'">Explore all records</a><a class="btn" href="library.html?collection='+encodeURIComponent(detail.id)+'&amp;status=published">Published only</a></div><details class="collection-method"><summary>How this collection is assembled</summary><p>Records are matched by topic categories and keywords. This is a connected archive view, not an exhaustive historical survey. Editorial review and evidence labels remain visible on individual records.</p></details>'+(related.length?'<div class="collection-related"><span>Related themes</span>'+related.map(function(c){return '<a href="collections.html?collection='+encodeURIComponent(c.id)+'">'+esc(c.title)+'</a>';}).join('')+'</div>':'');
+  $('collection-detail').hidden=false;$('collection-detail').innerHTML='<a class="back-link" href="collections.html">← All collections</a><div class="collection-detail-heading"><span class="collection-symbol" aria-hidden="true">'+symbolHTML(detail.id)+'</span><div><h2>'+esc(detail.title)+'</h2><p>'+esc(detail.description)+'</p></div></div><div class="collection-detail-metrics"><div><strong>'+m.total+'</strong><span>Linked records</span></div><div><strong>'+m.pub+'</strong><span>Published</span></div><div><strong>'+(m.total-m.pub)+'</strong><span>Under review</span></div></div><div class="collection-detail-actions"><a class="btn primary" href="index.html?collection='+encodeURIComponent(detail.id)+'">Explore all records</a><a class="btn" href="index.html?collection='+encodeURIComponent(detail.id)+'&amp;status=published">Published only</a></div><details class="collection-method"><summary>How this collection is assembled</summary><p>Records are matched by topic categories and keywords. This is a connected archive view, not an exhaustive historical survey. Editorial review and evidence labels remain visible on individual records.</p></details>'+(related.length?'<div class="collection-related"><span>Related themes</span>'+related.map(function(c){return '<a href="collections.html?collection='+encodeURIComponent(c.id)+'">'+esc(c.title)+'</a>';}).join('')+'</div>':'');
   toolbar.querySelector('.collection-tabs').hidden=true;query.placeholder='Ask Theia about this collection…';
  }
  async function render(){
