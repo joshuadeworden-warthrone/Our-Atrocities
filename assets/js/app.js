@@ -2,28 +2,10 @@
 (function () {
   'use strict';
 
-  var TYPES = [
-    ['genocide', 'Genocide', '#d7263d'],
-    ['massacre', 'Massacre', '#f46036'],
-    ['war-crime', 'War crime', '#e0a458'],
-    ['torture-detention', 'Torture and detention abuse', '#c45bd6'],
-    ['forced-removal', 'Forced removal and internment', '#4f9dde'],
-    ['enslavement-forced-labor', 'Enslavement and forced labor', '#b9c0cc'],
-    ['repression', 'Repression', '#7bc47f'],
-    ['famine', 'Famine', '#c9a227'],
-    ['covert-intervention', 'Covert intervention', '#8a8fa3'],
-    ['protest-resistance', 'Protest and resistance', '#f2e94e'],
-    ['covert-program', 'Covert program', '#5fd3c6'],
-    ['human-experimentation', 'Human experimentation', '#e86fa5'],
-    ['conquest-occupation', 'Conquest and occupation', '#b07cf0'],
-    ['rights-law', 'Rights and laws', '#6fd08c'],
-    ['welfare-opportunity', 'Welfare and opportunity', '#a5dc6a'],
-    ['humanitarian-aid', 'Humanitarian aid', '#43d3b0'],
-    ['environment-health', 'Environment and health', '#8fe0a0'],
-    ['redress-apology', 'Redress and apology', '#f0c85a'],
-    ['justice-accountability', 'Justice and accountability', '#7fb7ff'],
-    ['science-security', 'Science and security', '#9ad7ff']
-  ];
+  // The words of a story, its labels and its share card live in story.js, which the Evidence Vault's record pages use too.
+  var Story = window.OAStory;
+  var TYPES = Story.TYPES, NOW_STATUS = Story.NOW_STATUS, THEORY_LEVELS = Story.THEORY_LEVELS, EVIDENCE = Story.EVIDENCE, TIER_NAMES = Story.TIER_NAMES, US_ROLE = Story.US_ROLE, typeInfo = Story.typeInfo, evidenceLabel = Story.evidenceLabel;
+  var esc = Story.esc, isTheory = Story.isTheory, isGood = Story.isGood, personEvents = Story.personEvents, sourceNames = Story.sourceNames;
   var GOOD_TYPES = ['rights-law', 'welfare-opportunity', 'humanitarian-aid', 'environment-health', 'redress-apology', 'justice-accountability', 'science-security'];
   var SECTIONS = {
     covert: { eyebrow: 'Secrets Exposed', title: 'Documented investigations', sub: 'Secret programs, interventions and cover-ups supported by records.' },
@@ -32,33 +14,7 @@
     now: { eyebrow: 'Now', title: 'Current Events and Cases in Court', sub: 'Ongoing events, with dated updates and where the courts stand.' }
   };
   var FACTS_CFG = { eyebrow: 'Facts & Atrocities', title: 'Documented Atrocities', sub: 'Built from primary records, investigations and scholarship. Each card is a marker on the globe.' };
-  var COURT_STAGES = { investigation: 'Under investigation', warrant: 'Arrest warrant', trial: 'On trial', verdict: 'Verdict', appeal: 'On appeal', closed: 'Closed' };
-  var NOW_STATUS = { ongoing: 'Ongoing', 'in-court': 'In court', recent: 'Recent' };
   var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention'];
-  var THEORY_LEVELS = ['unproven', 'disproven'];
-  // The five evidence labels, used per allegation on claim cards (Joshua, Dec 18).
-  var CLAIM_LABELS = { established: 'Established', 'well-documented': 'Well documented', contested: 'Contested', unproven: 'Unproven', disproven: 'Disproven' };
-  var EVIDENCE = [
-    ['established', 'Established'],
-    ['well-documented', 'Well documented'],
-    ['contested', 'Contested'],
-    ['unproven', 'Unproven theory'],
-    ['disproven', 'Disproven theory']
-  ];
-  var SECTION_TITLES = {
-    what_happened: 'What happened',
-    who_was_affected: 'Who was affected',
-    what_the_records_show: 'What the records show',
-    what_those_responsible_said: 'What those responsible said',
-    what_is_disputed: 'What is disputed'
-  };
-  var TIER_NAMES = { 1: 'Primary record', 2: 'Investigation or scholarship', 3: 'Reference' };
-
-  TYPES = TYPES.filter(function (t, i) { return TYPES.findIndex(function (x) { return x[0] === t[0]; }) === i; });
-  var typeInfo = {};
-  TYPES.forEach(function (t) { typeInfo[t[0]] = { label: t[1], color: t[2] }; });
-  var evidenceLabel = {};
-  EVIDENCE.forEach(function (e) { evidenceLabel[e[0]] = e[1]; });
 
   var $ = function (id) { return document.getElementById(id); };
   var events = [];
@@ -71,13 +27,20 @@
   var zoomScale = 1, zoomTimer = null, atlasLabels = [], labelsVisible = true, bordersVisible=true, lastClusterSignature = '', markerList = [], atlasLabelRecords = [], use3DIcons = false;
   var learning = {}, media = {}, people = [];
   var placeFeatures = null, places = { aliases: {}, states: {}, countries: {} }, countryHistory = {}, stateHistory = {};
+  var story = Story.create({
+    get events() { return events; }, get people() { return people; }, get media() { return media; }, get learning() { return learning; },
+    color: function (e) { return markerColor(e); }, glyph: function (e) { return glyph(e); }, answered: function () { if (tour.active) renderDots(); }
+  });
+  var study = story.study, usRole = story.usRole, sourceRef = story.sourceRef, cited = story.cited, figureHtml = story.figureHtml, personCard = story.personCard, peopleFor = story.peopleFor, quizHtml = story.quizHtml, bindLearning = story.bindLearning, saveStudy = story.saveStudy, storyHead = story.storyHead, storyHtml = story.storyHtml, teaser = story.teaser, siteBase = story.siteBase, reportUrl = story.reportUrl, share = story.share, eventCardData = story.eventCardData;
   var yearMin = 1500, yearMax = new Date().getFullYear();
   // "?view=text" shows the story as a plain reading page without the globe (the old
   // "Permanent page" link opened the same globe view, so it looked like a refresh).
   var TEXT_VIEW = /[?&]view=text\b/.test(location.search);
+  // An event's reading page is its own page in the Evidence Vault now; only personal stories still use this view.
+  if (TEXT_VIEW && !window.OA_START && /[#&]event=([\w-]+)/.test(location.hash)) { location.replace('events/' + location.hash.match(/[#&]event=([\w-]+)/)[1] + '.html' + (/[#&]claim=/.test(location.hash) ? location.hash : '')); return; }
   if (TEXT_VIEW) document.documentElement.classList.add('text-view');
-  // A browser refresh always starts fresh: no story open, camera over the U.S. On an event page
-  // (events/<id>.html) the address returns to the Atlas, so the reload doesn't reopen that story.
+  // A browser refresh always starts fresh: no story open, camera over the U.S. On a personal
+  // story's page (people/<id>.html) the address returns to the Atlas, so the reload doesn't reopen that story.
   var NAV = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
   if (NAV.type === 'reload' && !TEXT_VIEW) {
     if (window.OA_START) { window.OA_START = null; try { history.replaceState(null, '', new URL('atlas.html', document.baseURI)); } catch (e) {} }
@@ -91,14 +54,6 @@
     return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', region: '', has: [], killed: 0, evidence: [], out: [], event: '', color: 'type', covert: false, section: '' };
   }
 
-  // How the United States relates to each event (Joshua, Dec 17: make the US-first lens explicit).
-  var US_ROLES = [
-    ['perpetrated', 'Perpetrated by the U.S.', 'The United States (or colonial powers on what is now U.S. soil) carried it out.'],
-    ['backed', 'U.S.-backed or complicit', 'The United States supported those responsible: coups, funding, arms, training or diplomatic cover.'],
-    ['response', 'U.S. witness, relief or response', 'The United States witnessed, reported, sent relief, responded or formally recognized it.'],
-    ['none', 'Little or no U.S. role', 'Our sources show little or no direct U.S. role.']
-  ];
-  var US_ROLE = {}; US_ROLES.forEach(function (r) { US_ROLE[r[0]] = r; });
   // Region from the event's country (first listed); a few cross-border entries fall back to coordinates.
   var REGIONS = {
     'North America': ['United States', 'Canada', 'Mexico'],
@@ -132,30 +87,14 @@
     if (k === 'sub') return !!hasChildren[e.id];
     return true;
   }
-  function usRole(e) { return e.us_role && US_ROLE[e.us_role.bucket] ? e.us_role.bucket : ''; }
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
   function yearOf(s) { var m = String(s || '').match(/-?\d{3,4}/); return m ? parseInt(m[0], 10) : null; }
   function startYear(e) { return yearOf(e.date && e.date.start); }
   function endYear(e) { return yearOf(e.date && e.date.end) || startYear(e); }
   function killedHigh(e) { var k = e.scale && e.scale.killed; return k ? (k.high || k.low || 0) : 0; }
-  function fmt(n) { return Number(n).toLocaleString('en-US'); }
-  function killedText(e) {
-    var k = e.scale && e.scale.killed;
-    if (!k || (k.low == null && k.high == null)) return 'Not estimated';
-    if (k.high == null) return 'At least ' + fmt(k.low);
-    if (k.low == null) return 'Up to ' + fmt(k.high);
-    return k.low === k.high ? fmt(k.low) : fmt(k.low) + ' to ' + fmt(k.high);
-  }
   function markerColor(e) {
-    if (isGood(e) && state.color !== 'party') return (typeInfo[e.type.primary] || {}).color || '#6fd08c';
-    if (isTheory(e)) return e.evidence_strength === 'disproven' ? '#7a7f8c' : '#b8bcc8';
-    if (state.color === 'party') return partyColor[parties(e)[0]] || '#ffffff';
-    return (typeInfo[e.type.primary] || {}).color || '#ffffff';
+    if (state.color === 'party' && !isTheory(e)) return partyColor[parties(e)[0]] || '#ffffff';
+    return story.typeColor(e);
   }
   function countries(e) {
     return String((e.location && e.location.country) || '').split(/\s*;\s*/).filter(Boolean);
@@ -163,11 +102,13 @@
   var NO_PARTY = /^no state party$/i;
   function parties(e) { return (e.responsible || []).map(function (r) { return r.party; }).filter(function (p) { return p && !NO_PARTY.test(p); }); }
 
+  function getJson(u) { return fetch(u).then(function (r) { return r.json(); }); }
+
   /* ---------- URL state ---------- */
   function readHash() {
     var s = defaultState();
     var raw = location.hash.replace(/^#/, '');
-    // Pre-rendered pages (events/<id>.html, people/<id>.html) start the app at their story.
+    // Pre-rendered pages (people/<id>.html) start the app at their story.
     if (!raw && window.OA_START) raw = new URLSearchParams(window.OA_START).toString();
     var p = new URLSearchParams(raw);
     s.ask = p.get('ask') || '';
@@ -217,12 +158,10 @@
   }
 
   /* ---------- Filtering ---------- */
-  function isTheory(e) { return THEORY_LEVELS.indexOf(e.evidence_strength) !== -1; }
   function isCovert(e) {
     var ts = [e.type.primary].concat(e.type.secondary || []);
     return isTheory(e) || !!e.theory || !!e.corporate || ts.some(function (t) { return COVERT_TYPES.indexOf(t) !== -1; });
   }
-  function isGood(e) { return e.kind === 'positive' || e.kind === 'good'; }
   function isNow(e) { return !!(e.current && e.current.status); }
   function inSection(e) {
     if (state.section === 'good') return isGood(e);
@@ -496,7 +435,6 @@
     } catch (err) { /* cosmetic only */ }
     if (typeof globe.showGraticules === 'function') globe.showGraticules(false);
     if (window.topojson) {
-      var getJson = function (u) { return fetch(u).then(function (r) { return r.json(); }); };
       var hovered = null;
       Promise.all([getJson('assets/vendor/countries-110m.json'), getJson('assets/vendor/us-states-10m.json').catch(function () { return null; })])
         .then(function (res) {
@@ -775,229 +713,8 @@
   }
 
   /* ---------- Story panel ---------- */
-  function sourceRef(e, sid) {
-    var i = (e.sources || []).findIndex(function (s) { return s.id === sid; });
-    if(i===-1)return '';
-    var source=e.sources[i],label='Source '+(i+1)+': '+(source.title||'Untitled source')+(source.publisher?' · '+source.publisher:'');
-    return ' <a href="#src-' + esc(e.id) + '-' + esc(sid) + '" class="ref" data-source-ref="src-' + esc(e.id) + '-' + esc(sid) + '" aria-label="'+esc(label)+'" title="'+esc(label)+'">[' + (i + 1) + ']</a>';
-  }
-  // Turn inline markers like [s3] in a sentence into numbered links to the source list.
-  function cited(e, text) {
-    return esc(text).replace(/\s*\[(s\d+)\]/g, function (m, sid) { return sourceRef(e, sid); });
-  }
-  function usRoleHtml(e) {
-    var b = usRole(e); if (!b) return '';
-    var r = e.us_role, ids = r.source_ids || [];
-    return '<div class="us-role"><span class="tag us-' + b + '">' + esc(US_ROLE[b][1]) + '</span>' +
-      (r.text ? '<p><b>The U.S. role.</b> ' + cited(e, r.text) + ids.map(function (id) { return sourceRef(e, id); }).join('') + '</p>' : '') + '</div>';
-  }
-  function amountText(a) {
-    if (a == null) return '';
-    if (typeof a === 'number') return fmt(a);
-    if (typeof a === 'string') return a;
-    if (a.low != null || a.high != null) return a.low === a.high || a.high == null ? fmt(a.low) : a.low == null ? 'up to ' + fmt(a.high) : fmt(a.low) + ' to ' + fmt(a.high);
-    return a.note || a.text || '';
-  }
-  function linkList(ids) {
-    return '<ul class="place-events">' + ids.map(function (id) {
-      var x = events.find(function (y) { return y.id === id; }); if (!x) return '';
-      return '<li><button type="button" data-go="' + esc(x.id) + '"><span style="color:' + markerColor(x) + '">' + esc(glyph(x)) + '</span> ' + esc(x.title) + ' <small>' + esc(x.date.display) + '</small></button></li>';
-    }).join('') + '</ul>';
-  }
-  function nowHtml(e) {
-    var h = '';
-    if (e.current && e.current.status) {
-      var ups = (e.current.updates || []).filter(function (u) { return u.text; }).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
-      h += '<div class="now-box"><span class="live-dot"></span><b>' + esc(NOW_STATUS[e.current.status] || e.current.status) + '</b>' +
-        (e.current.as_of ? ' <span class="notes">as of ' + esc(e.current.as_of) + '</span>' : '');
-      if (ups.length) h += '<ol class="updates">' + ups.map(function (u) { return '<li><b>' + esc(u.date) + '</b> ' + esc(u.text) + sourceRef(e, u.source_id) + '</li>'; }).join('') + '</ol>';
-      h += '</div>';
-    }
-    var court = (e.court || []).filter(function (c) { return c.body || c.case; });
-    if (court.length) {
-      h += '<h3>In court</h3><div class="court">' + court.map(function (c) {
-        return '<div class="court-case"><span class="badge court-' + esc(c.stage || '') + '">' + esc(c.body || '') + ' · ' + esc(COURT_STAGES[c.stage] || c.stage || '') + '</span>' +
-          '<b>' + esc(c.case || '') + '</b>' + (c.date ? ' <span class="notes">' + esc(c.date) + '</span>' : '') +
-          (c.summary ? '<p>' + esc(c.summary) + sourceRef(e, c.source_id) + '</p>' : '') + '</div>';
-      }).join('') + '</div>';
-    }
-    return h;
-  }
-  // Title, date, place, responsible party and tags: shown on the story and above a content note.
-  function storyHead(e) {
-    var good = isGood(e);
-    var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
-    h += '<h2><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
-    var par = e.parent && events.find(function (x) { return x.id === e.parent; });
-    if (par) h += '<p class="part-of">Part of <button type="button" class="link" data-go="' + esc(par.id) + '">' + esc(par.title) + '</button></p>';
-    h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
-    if(window.OAResearch){var prec=window.OAResearch.precision(e);h+='<p class="oa-location-precision"><span class="'+(prec.exact?'exact':'uncertain')+'">'+esc(prec.label)+'</span> · <a href="glossary.html">What location precision means</a></p>';}
-    h += '<p class="meta">' + (good ? 'Done by: ' : 'Responsible: ') + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
-    // The death toll sits beside the type tags, near the top, for every event (Joshua, Dec 18). Acts of Humanity shows people helped.
-    var toll;
-    if (good) { var helped = amountText(e.scale && e.scale.affected); toll = helped ? '<span class="tag oa-toll good"><small>Helped</small> ' + esc(helped) + '</span>' : ''; }
-    else { var kt = killedText(e); toll = '<span class="tag oa-toll' + (kt === 'Not estimated' ? ' none' : '') + '"><small>Killed</small> ' + esc(kt) + '</span>'; }
-    h += '<div class="oa-story-tags">' + toll + [e.type.primary].concat(e.type.secondary || []).map(function (t) {
-      var ti = typeInfo[t] || { label: t, color: '#888' };
-      return '<span class="tag" style="border-color:' + ti.color + '">' + esc(ti.label) + '</span>';
-    }).join('') + '</div>';
-    h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>' + esc(evidenceLabel[e.evidence_strength] || 'Not assessed') + '</b></div>' +
-      '<div><small>Editorial review</small><b>' + (e.status === 'published' ? 'Published' : 'Under review') + '</b></div>' +
-      '<div><small>Legal record</small><b>' + ((e.court || []).length ? 'See court record below' : 'Not separately classified') + '</b></div></div>' +
-      '<details class="oa-evidence-explainer"><summary>Understand these classifications</summary><p>Evidence strength describes the support for the claim. Editorial status describes the archive’s own review process. Legal record indicates whether separate court material is present; it does not determine guilt or innocence.</p><a href="methodology.html">Read the full evidence standard ↗</a></details>';
-    var sources=e.sources||[],primary=sources.filter(function(x){return x.tier===1;}).length,archived=sources.filter(function(x){return !!x.archived_url;}).length;
-    h += '<div class="oa-provenance"><div><strong>'+sources.length+'</strong><span>Source citations</span></div><div><strong>'+primary+'</strong><span>Primary records</span></div><div><strong>'+archived+'</strong><span>Archived links</span></div></div><p class="oa-provenance-note">'+(e.last_checked?'Recorded review date: '+esc(e.last_checked)+'. ':'No recorded review date. ')+'Source counts are not a measure of certainty.</p>';
-
-    h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="index.html">Evidence Vault</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
-    return h;
-  }
-  function storyHtml(e) {
-    var s = e.sections || {};
-    var good = isGood(e);
-    var T = good ? { who_was_affected: 'Who benefited', what_those_responsible_said: 'What officials said', what_is_disputed: 'Limits and debates' } : {};
-    var title = function (k) { return T[k] || SECTION_TITLES[k]; };
-    var h = storyHead(e);
-    h += figureHtml(e, false);
-    if (e.evidence_strength === 'disproven') h += '<div class="banner theory disproven"><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim. It is listed so readers can see what the evidence shows.</div>';
-    else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
-    var rec = e.record || null;
-    if (rec && rec.description) h += '<p class="oa-record-lede">' + cited(e, rec.description) + '</p>';
-    if (e.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
-
-    h += usRoleHtml(e);
-    h += nowHtml(e);
-    ['what_happened', 'who_was_affected', 'what_the_records_show'].forEach(function (k) {
-      if (s[k]) h += '<h3>' + title(k) + '</h3><p data-claim-section="' + k + '">' + cited(e, s[k]) + '</p>';
-    });
-    // Optional extra sections: [{title, text}] with inline [sN] citations (e.g. the Holocaust's "Why it can feel unknown").
-    (e.context || []).filter(function (c) { return c.title && c.text; }).forEach(function (c) {
-      h += '<h3>' + esc(c.title) + '</h3><p>' + cited(e, c.text) + '</p>';
-    });
-    var account = window.OAAccountability ? OAAccountability.html(e, cited, esc) : { story: '', said: '', end: '' };
-    h += account.story;
-    var said = (s.what_those_responsible_said || []).filter(function (q) { return q.quote || q.summary; });
-    if (said.length) {
-      h += '<h3>' + title('what_those_responsible_said') + '</h3>';
-      said.forEach(function (q) {
-        var cite = '<cite>' + esc(q.speaker) + (q.date ? ', ' + esc(q.date) : '') + sourceRef(e, q.source_id) + '</cite>';
-        // data-claim-said holds the statement's place in the full list, for claim-level evidence.
-        h += q.quote ? '<blockquote data-claim-said="' + s.what_those_responsible_said.indexOf(q) + '">“' + esc(q.quote) + '”' + cite + '</blockquote>' : '<blockquote class="summary">' + cited(e, q.summary) + cite + '</blockquote>';
-      });
-    }
-    h += account.said + account.end;
-    var disp = (s.what_is_disputed || []).filter(function (d) { return d.question; });
-    if (disp.length) {
-      h += '<h3>' + title('what_is_disputed') + '</h3>';
-      disp.forEach(function (d) {
-        h += '<p><b>' + esc(d.question) + '</b></p><ul>' + (d.positions || []).map(function (p) {
-          return '<li>' + cited(e, p.view) + sourceRef(e, p.source_id) + '</li>';
-        }).join('') + '</ul>';
-      });
-    }
-    // Claims archive records (docs/evidence-standard.md section 9): fixed research headings, in order.
-    var recList = function (arr, k) {
-      return '<ul>' + arr.map(function (x) {
-        if (typeof x === 'string') return '<li>' + cited(e, x) + '</li>';
-        var ids = x.sources_for || (x.source_id ? [x.source_id] : []);
-        var body = cited(e, x[k] || x.text || '');
-        if (x.reliability) body += '<span class="oa-reliability"><b>Reliability:</b> ' + cited(e, x.reliability) + '</span>';
-        var inline = /\[s\d+\]/.test((x[k] || x.text || '') + (x.reliability || ''));
-        return '<li>' + body + (inline ? '' : ids.map(function (id) { return sourceRef(e, id); }).join('')) + '</li>';
-      }).join('') + '</ul>';
-    };
-    if (rec) {
-      if (rec.background) h += '<h3>Historical background</h3><p>' + cited(e, rec.background) + '</p>';
-      if (rec.origins) h += '<h3>Origins of the theory</h3><p>' + cited(e, rec.origins) + '</p>';
-    } else if (e.theory && e.theory.claim) {
-      var item = function (x) {
-        if (typeof x === 'string') return '<li>' + esc(x) + '</li>';
-        var ids = x.sources_for || (x.source_id ? [x.source_id] : []);
-        return '<li>' + esc(x.text || x.claim || '') + ids.map(function (id) { return sourceRef(e, id); }).join('') + '</li>';
-      };
-      h += '<h3>The claim</h3><p>' + esc(e.theory.claim) + '</p>';
-      if ((e.theory.what_is_supported || []).length) h += '<div class="verdict yes"><b>What the record supports</b><ul>' + e.theory.what_is_supported.map(item).join('') + '</ul></div>';
-      if ((e.theory.what_is_not_supported || []).length) h += '<div class="verdict no"><b>What the record does not support</b><ul>' + e.theory.what_is_not_supported.map(item).join('') + '</ul></div>';
-    }
-    var cl = (e.claims || []).filter(function (c) { return c.claim; });
-    if (cl.length) {
-      var vClass = function (v) { v = String(v || '').toLowerCase(); return /confirmed|true$/.test(v) && !/partly/.test(v) ? 'confirmed' : /partly/.test(v) ? 'partly' : /unresolved|unknown|disputed/.test(v) ? 'unresolved' : /explained|misquoted/.test(v) ? 'explained' : 'false'; };
-      h += '<h3>' + (rec ? 'Central allegations, assessed one by one' : 'Claim by claim') + '</h3><div class="claims">' + cl.map(function (c) {
-        var ids = c.sources_for || (c.source_id ? [c.source_id] : []);
-        var chip = c.label ? '<span class="verdict-chip label-' + esc(c.label) + '">' + esc(CLAIM_LABELS[c.label] || c.label) + '</span>'
-          : c.verdict ? '<span class="verdict-chip ' + vClass(c.verdict) + '">' + esc(c.verdict) + '</span>' : '';
-        return '<div class="claim-card"><div class="claim-head"><b>' + esc(c.claim) + '</b>' + chip + '</div>' +
-          (c.believers_say ? '<p><span class="claim-label">What believers say</span>' + esc(c.believers_say) + '</p>' : '') +
-          (c.evidence ? '<p><span class="claim-label">What the evidence shows</span>' + (/\[s\d+\]/.test(c.evidence) ? cited(e, c.evidence) : esc(c.evidence) + ids.map(function (id) { return sourceRef(e, id); }).join('')) + '</p>' : '') +
-          '</div>';
-      }).join('') + '</div>';
-    }
-    if (rec) {
-      if ((rec.documented_facts || []).length) h += '<h3>Documented facts</h3>' + recList(rec.documented_facts, 'text');
-      if ((rec.proponent_evidence || []).length) h += '<h3>Evidence cited by proponents, and how reliable it is</h3>' + recList(rec.proponent_evidence, 'evidence');
-      if ((rec.contradictory_evidence || []).length) h += '<h3>Contradictory evidence</h3>' + recList(rec.contradictory_evidence, 'text');
-      if ((rec.alternative_explanations || []).length) h += '<h3>Alternative explanations</h3>' + recList(rec.alternative_explanations, 'text');
-      if ((rec.unanswered_questions || []).length) h += '<h3>Unanswered questions</h3>' + recList(rec.unanswered_questions, 'text');
-    }
-    var xb = (e.exposed_by || []).filter(function (x) { return x.name; });
-    if (xb.length) {
-      h += '<h3>Who exposed it</h3>' + xb.map(function (x) {
-        return '<div class="claim-card"><div class="claim-head"><b>' + esc(x.name) + '</b></div>' + (x.role ? '<p class="note">' + esc(x.role) + '</p>' : '') +
-          (x.what_they_did ? '<p>' + cited(e, x.what_they_did) + '</p>' : '') +
-          (x.what_happened_after ? '<p><span class="claim-label">What happened to them</span>' + cited(e, x.what_happened_after) + '</p>' : '') +
-          '</div>';
-      }).join('');
-    }
-    var dc = (e.declassified || []).filter(function (d) { return d.what; });
-    if (e.came_out && window.OAResearch) h += '<h3>How it came to light</h3><div class="oa-outs">' + OAResearch.outTags(e) + '</div>' + (dc.length ? '' : e.came_out.map(function (t) { return '<blockquote class="oa-out-line">' + esc(t.quote) + '</blockquote>'; }).join(''));
-    if (dc.length) {
-      h += (e.came_out ? '' : '<h3>How it came to light</h3>') + '<ol class="key-dates">' + dc.map(function (d) {
-        return '<li><b>' + esc(d.date) + '</b> ' + esc(d.what) + sourceRef(e, d.source_id) + '</li>';
-      }).join('') + '</ol>';
-    }
-    var tl = (e.timeline || []).filter(function (t) { return t.event; });
-    if (tl.length) {
-      h += '<h3>' + (rec ? 'Chronological development' : 'Key dates') + '</h3><ol class="key-dates">' + tl.map(function (t) {
-        return '<li><b>' + esc(t.date) + '</b> ' + cited(e, t.event) + sourceRef(e, t.source_id) + '</li>';
-      }).join('') + '</ol>';
-    }
-    if (rec && rec.assessment) h += '<div class="oa-assessment"><h3>Current evidence assessment</h3><p>' + cited(e, rec.assessment) + '</p></div>';
-    var qs = (e.questions_to_consider || []).filter(Boolean);
-    if (qs.length) {
-      h += '<h3>Questions to consider</h3><ul class="questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';
-    }
-    var ppl = peopleFor(e.id);
-    if (ppl.length) h += '<h3>Personal stories</h3><div class="people-grid">' + ppl.map(personCard).join('') + '</div>';
-    var kids = events.filter(function (x) { return x.parent === e.id; }).sort(function (a, b) { return String(a.date.start).localeCompare(String(b.date.start)); });
-    if (kids.length) h += '<h3>Go deeper</h3><p class="notes">' + kids.length + ' documented incidents inside this event. Each has its own marker and full story.</p>' + linkList(kids.map(function (x) { return x.id; }));
-    var answers = (e.responds_to || []).filter(function (id) { return events.some(function (x) { return x.id === id; }); });
-    if (answers.length) h += '<h3>What this answered</h3>' + linkList(answers);
-    var responses = events.filter(function (x) { return (x.responds_to || []).indexOf(e.id) !== -1; }).map(function (x) { return x.id; });
-    if (responses.length) h += '<h3>What was done about it</h3>' + linkList(responses);
-    var rel = (e.related || []).filter(function (id) { return id !== e.id && events.some(function (x) { return x.id === id; }); });
-    if (rel.length) h += '<h3>Related events</h3>' + linkList(rel);
-    if (!isTheory(e)) h += '<div class="oa-mini-web" data-mini-web="' + esc(e.id) + '"></div>';   // filled by event-web.js
-    h += learningHtml(e);
-    h += '<h3>Check for yourself</h3><p class="notes">Source citations are listed in their original reference order. Source type is distinct from evidence strength. Open the original or its archived copy to inspect the record.</p><ol class="oa-source-cards">' + (e.sources || []).map(function (src) {
-      var arch = src.archived_url ? ' · <a href="' + esc(src.archived_url) + '" rel="noopener" target="_blank">archived copy</a>' : '';
-      return '<li tabindex="-1" id="src-' + esc(e.id) + '-' + esc(src.id) + '"><span class="oa-source-tier">Tier ' + esc(src.tier || '—') + ' · ' + esc(TIER_NAMES[src.tier] || 'Unclassified') + '</span><b>' + esc(src.title) + '</b><span class="notes">' + esc(src.publisher || '') + (src.checked ? ' · Recorded check: ' + esc(src.checked) : '') + '</span>' +
-        (src.page || src.pages ? '<span class="notes">Pages: ' + esc(src.page || src.pages) + '</span>' : '') + (src.reliability ? '<span class="notes oa-source-reliability">' + esc(src.reliability) + '</span>' : '') + '<div class="oa-source-links"><a href="' + esc(src.url) + '" rel="noopener" target="_blank">Original document ↗</a>' + arch + (window.OAResearch?' <a class="oa-source-view" href="'+window.OAResearch.sourceURL(e.id,src.id)+'">Inspect source &amp; cite</a>':'') + '</div></li>';
-    }).join('') + '</ol>';
-    var log = (e.changelog || []).filter(function (c) { return c.change; });
-    if (log.length) h += '<details class="changelog"><summary>Change log (' + log.length + ')</summary><ol>' + log.map(function (c) { return '<li><b>' + esc(c.date) + '</b> ' + esc(c.change) + '</li>'; }).join('') + '</ol></details>';
-    h += '<p class="notes">' + (rec && rec.last_reviewed ? 'Last editorial review ' + esc(rec.last_reviewed) + '. ' : '') + 'Last checked ' + esc(e.last_checked) + '. ' +
-      (TEXT_VIEW ? '<a href="events/' + esc(e.id) + '.html">View on the globe</a>' : '<a href="events/' + esc(e.id) + '.html?view=text" target="_blank" rel="noopener">Text-only page</a>') + ' · ' +
-      '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
-    return h;
-  }
   function shareButtons() {
     return '<div class="story-nav"><button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button></div>';
-  }
-  function share(e, btn) {
-    var url = siteBase() + 'events/' + e.id + '.html';
-    if (navigator.share) { navigator.share({ title: e.title, url: url }).catch(function () {}); return; }
-    var done = function () { btn.textContent = 'Link copied'; };
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link', url); });
-    else prompt('Copy this link', url);
   }
   /* ---------- Camera flights ---------- */
   var flight = 0;
@@ -1058,6 +775,7 @@
     if(window.OAAtlas)window.OAAtlas.closeCluster(false);
     var e = events.find(function (x) { return x.id === id; });
     if (!e) return;
+    if (TEXT_VIEW) { location.href = 'events/' + encodeURIComponent(id) + '.html'; return; }   // from a personal story to the record page
     if (!tour.active && !inSection(e)) {
       var sec = isGood(e) ? 'good' : isTheory(e) ? 'claims' : isCovert(e) ? 'covert' : isNow(e) && state.section === 'now' ? 'now' : '';
       if (state.section !== sec) { state.section = sec; state.covert = sec === 'covert'; syncControls(); renderLegend(); refreshColors(); update(); showTopics(false); }
@@ -1106,15 +824,6 @@
   }
 
   /* ---------- Personal stories ---------- */
-  function personEvents(p) { return [p.event].concat(p.events || []).filter(Boolean); }
-  function peopleFor(id) { return people.filter(function (p) { return personEvents(p).indexOf(id) !== -1; }); }
-  function initials(name) { return String(name || '?').split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase(); }
-  function personCard(p) {
-    var img = p.portrait && p.portrait.src ? '<img src="' + esc(p.portrait.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'initials\',textContent:\'' + esc(initials(p.name)) + '\'}))">' : '<span class="initials">' + esc(initials(p.name)) + '</span>';
-    return '<button type="button" class="person-card" data-person="' + esc(p.id) + '"><span class="portrait">' + img + '</span>' +
-      '<span class="person-text"><b>' + esc(p.name) + '</b><span class="role">' + esc(p.role || '') + '</span>' +
-      (p.summary ? '<span class="teaser">' + esc(p.summary) + '</span>' : '') + '<span class="read">Read their story &rarr;</span></span></button>';
-  }
   function bindPeople(root) {
     Array.prototype.forEach.call(root.querySelectorAll('[data-person]'), function (b) {
       b.addEventListener('click', function () { openPerson(b.getAttribute('data-person')); });
@@ -1176,39 +885,6 @@
   }
 
   /* ---------- Share cards (image for social media) ---------- */
-  var REPO = 'https://github.com/joshuadeworden-warthrone/Our-Atrocities';
-  function reportUrl(title, path) {
-    return REPO + '/issues/new?template=report-error.yml&title=' + encodeURIComponent('Correction: ' + title) + '&page=' + encodeURIComponent(title + ' (' + siteBase() + path + ')');
-  }
-  function siteBase() { var m = document.querySelector('meta[name="oa-site"]'); if (m && m.content) return m.content; return (document.baseURI || location.href).split('#')[0].split('?')[0].replace(/[^/]*$/, ''); }
-  function sourceNames(x) {
-    var seen = {}, out = [];
-    (x.sources || []).slice().sort(function (a, b) { return (a.tier || 9) - (b.tier || 9); }).forEach(function (s) { if (s.publisher && !seen[s.publisher]) { seen[s.publisher] = 1; out.push(s.publisher); } });
-    return out.slice(0, 3);
-  }
-  // "5,600,000 to 6,000,000" reads better on a card as "5.6 to 6 million".
-  function killedShort(e) {
-    var k = e.scale.killed, round = function (n) { return n == null || (n >= 1e6 && n % 1e5 === 0); }, m = function (n) { return String(n / 1e6); };
-    if (!round(k.low) || !round(k.high)) return killedText(e);
-    return (k.high == null ? 'At least ' + m(k.low) : k.low == null ? 'Up to ' + m(k.high) : k.low === k.high ? m(k.low) : m(k.low) + ' to ' + m(k.high)) + ' million';
-  }
-  // The facts on a share card. share-cards.js draws them. The words come from the entry itself, never from a generic blurb.
-  function eventCardData(e) {
-    var theory = isTheory(e), k = e.scale && e.scale.killed, sec = e.sections || {}, m = (media[e.id] || [])[0], facts = [];
-    var verdict = theory ? evidenceLabel[e.evidence_strength].replace(/ theory$/i, '') + ' claim' : '';
-    if (k && k.low !== 0 && (k.low || k.high)) facts.push(['Killed', killedShort(e), '#ff8d85']);
-    if (!theory) facts.push(['Evidence', evidenceLabel[e.evidence_strength] || 'Not assessed']);
-    var primary = (e.sources || []).filter(function (s) { return s.tier === 1; }).length;
-    var total = (e.sources || []).length;
-    facts.push(['Sources', !primary ? String(total) : primary < total ? total + ' (' + primary + ' primary)' : total === 1 ? '1 primary record' : total + ', all primary']);
-    if (e.status !== 'published' && facts.length < 3) facts.push(['Status', 'Under review']);
-    return { id: e.id, url: siteBase() + 'events/' + e.id + '.html', title: e.title, when: e.date.display,
-      kicker: (theory ? 'Checked against the record' : (typeInfo[e.type.primary] || {}).label || '') + (e.status === 'published' ? '' : ' · Draft'),
-      verdict: verdict, verdictColor: e.evidence_strength === 'disproven' ? '#ff8d85' : '#e6c384',
-      meta: [e.date.display, e.location.name].filter(Boolean).join(' · '), color: theory ? '#b8bcc8' : (typeInfo[e.type.primary] || {}).color || '#e0a458',
-      text: theory && e.theory && e.theory.claim ? 'The claim: ' + e.theory.claim.replace(/([^.!?])$/, '$1.') + (e.evidence_strength === 'disproven' ? ' The available record contradicts it.' : ' The available record does not establish it.') : sec.what_happened || teaser(e),
-      facts: facts, sources: sourceNames(e), credit: m && m.credit, place: { lat: e.location.lat, lng: e.location.lng } };
-  }
   function personCardData(p, ev) {
     var at = p.location && typeof p.location.lat === 'number' ? p.location : ev && ev.location, facts = [];
     if (ev) facts.push(['Part of', ev.title.split(': ')[0]]);
@@ -1456,9 +1132,6 @@
       '<h3>' + esc(e.title) + '</h3><p class="record-teaser" title="'+esc(teaser(e))+'">' + esc(teaser(e)) + '</p>' +
       (rv ? '<p class="chapters">Came to light: ' + rv + '</p>' : '') +
       '<button type="button" class="primary" data-go="' + esc(e.id) + '">' + (isTheory(e) ? 'Check the claim' : 'Open the file') + '</button></div></article>';
-  }
-  function teaser(e) {
-    return window.OAResearch&&window.OAResearch.describeRecord ? window.OAResearch.describeRecord(e) : 'Explore the historical context and supporting evidence.';
   }
   function lastUpdate(e) {
     var u = ((e.current && e.current.updates) || []).map(function (x) { return x.date || ''; }).sort();
@@ -1849,9 +1522,6 @@
     var done = !!old.done || tour.i >= tour.steps.length;
     try { localStorage.setItem('oa-tour-' + tour.name + '-pos', JSON.stringify({ i: Math.min(tour.i, tour.steps.length - 1), done: done })); } catch (e) {}
   }
-  var study = (function () { try { return JSON.parse(localStorage.getItem('oa-learning')) || {}; } catch (e) { return {}; } })();
-  study.answers = study.answers || {}; study.notes = study.notes || {}; study.lab = study.lab || {};
-  function saveStudy() { try { localStorage.setItem('oa-learning', JSON.stringify(study)); } catch (e) {} }
   /* While a lesson runs, the globe, the 2D map and the list hold only that lesson's stops. The reader's own
      filters are left untouched in `state`, so ending the lesson brings their view back exactly as it was. */
   function lessonEvents() {
@@ -2014,55 +1684,6 @@
       return '<button type="button" role="tab" class="' + cls + '" data-i="' + k + '" aria-label="Stop ' + (k + 1) + ' of ' + n + ': ' + esc(s.event.title) + '"' +
         (k === tour.i ? ' aria-selected="true"' : '') + ' title="' + esc(s.event.title) + '"></button>';
     }).join('');
-  }
-  function quizHtml(e, q, key, heading) {
-    q = q || (learning[e.id] || {}).question; if (!q) return '';
-    var a = study.answers[key || e.id];
-    var answered = a != null;
-    var h = '<div class="quiz"><h4>' + esc(heading || 'Check your understanding') + '</h4><p>' + esc(q.prompt) + '</p><div class="opts">';
-    q.options.forEach(function (o, k) {
-      var cls = answered ? (k === q.answer ? 'right' : (k === a ? 'wrong' : '')) : '';
-      h += '<button type="button" data-opt="' + k + '" class="' + cls + '"' + (answered ? ' disabled' : '') + '>' + esc(o) + '</button>';
-    });
-    h += '</div>';
-    if (answered) h += '<p class="feedback"><b>' + (a === q.answer ? 'Correct.' : 'Not quite.') + '</b> ' + esc(q.explain) + '</p>';
-    return h + '</div>';
-  }
-  function reflectHtml(e) {
-    var r = (learning[e.id] || {}).reflect; if (!r) return '';
-    var note = study.notes[e.id] || '';
-    return '<div class="reflect"><h4>Think about it</h4><p>' + esc(r) + '</p>' +
-      '<label class="visually-hidden" for="story-note">Your thoughts</label>' +
-      '<textarea id="story-note" placeholder="Write a sentence or two. Your notes stay on this device.">' + esc(note) + '</textarea>' +
-      '<span class="saved" id="story-saved"></span></div>';
-  }
-  function learningHtml(e) {
-    var q = quizHtml(e), r = reflectHtml(e);
-    return q || r ? '<h3>Learn more</h3>' + q + r : '';
-  }
-  function bindLearning(e, root, q, key, heading) {
-    Array.prototype.forEach.call(root.querySelectorAll('[data-opt]'), function (b) {
-      b.addEventListener('click', function () {
-        study.answers[key || e.id] = parseInt(b.getAttribute('data-opt'), 10); saveStudy();
-        var box = root.querySelector('.quiz'); var tmp = document.createElement('div'); tmp.innerHTML = quizHtml(e, q, key, heading);
-        box.replaceWith(tmp.firstChild); bindLearning(e, root, q, key, heading);
-        var fb = root.querySelector('.quiz .feedback'); if (fb) fb.scrollIntoView({ block: 'nearest' });
-        if (tour.active) renderDots();
-      });
-    });
-    var ta = root.querySelector('#story-note'), timer;
-    if (ta && !ta._bound) {
-      ta._bound = true;
-      ta.addEventListener('input', function () {
-        study.notes[e.id] = ta.value; clearTimeout(timer);
-        timer = setTimeout(function () { saveStudy(); var sv = $('story-saved'); if (sv) sv.textContent = 'Saved on this device'; }, 400);
-      });
-    }
-  }
-  function figureHtml(e, small, img) {
-    var m = img || (media[e.id] || [])[0]; if (!m) return '';
-    return '<figure class="' + (small ? 'thumb' : 'photo') + '"><img src="' + esc(m.src) + '" alt="' + esc(m.alt || '') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()">' +
-      (small ? '' : '<figcaption>' + esc(m.caption || '') + ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.credit || 'Source') + '</a></figcaption>') + '</figure>';
   }
   /* ---------- Lesson screens ---------- */
   function lessonStats() {
@@ -2371,7 +1992,7 @@
     syncControls();
     update();
     // Nothing opens on its own: a reload of the home page drops a story left in the address bar, and the
-    // topics panel stays closed until the reader asks for it. Event pages (events/<id>.html) still open their story.
+    // topics panel stays closed until the reader asks for it. Personal story pages (people/<id>.html) still open their story.
     var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
     if (nav.type === 'reload' && !TEXT_VIEW && !window.OA_START && (state.event || state.person)) { state.event = ''; state.person = ''; writeHash(); }
     if (state.event) openStory(state.event); else if (state.person) openPerson(state.person); else $('story').hidden = true;
@@ -2430,22 +2051,7 @@
       return Promise.all([pending.good, pending.patches, pending.people, pending.expansion, pending.portraits]).then(function (extra) {
         people = (extra[2] && (extra[2].people || (Array.isArray(extra[2]) ? extra[2] : []))) || [];
         people.forEach(function(p){if(extra[4]&&extra[4][p.id])p.portrait=extra[4][p.id];});
-        var all = main.concat(extra[3] || []), seen = {};
-        all.forEach(function (e) { seen[e.id] = 1; });
-        var good = extra[0] && (Array.isArray(extra[0]) ? extra[0] : extra[0].events || []);
-        (good || []).forEach(function (e) { if (!seen[e.id]) { if (!e.kind) e.kind = 'positive'; all.push(e); seen[e.id] = 1; } });
-        var patches = extra[1] || {};
-        if (patches.patches) patches = patches.patches;
-        all.forEach(function (e) {
-          var pt = patches[e.id]; if (!pt || typeof pt !== 'object') return;
-          if (pt.current) e.current = pt.current;
-          if (pt.court) e.court = pt.court;
-          if (pt.sources_add) {
-            e.sources = e.sources || [];
-            pt.sources_add.forEach(function (src) { if (!e.sources.some(function (x) { return x.id === src.id; })) e.sources.push(src); });
-          }
-        });
-        return all;
+        return Story.merge(main, extra[3], extra[0], extra[1]);
       });
     })
     .then(init)

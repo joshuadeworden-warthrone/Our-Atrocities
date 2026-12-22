@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Check the accountability sections in data/events.json (docs/evidence-standard.md section 13): every claim is cited,
-every citation exists, every outcome has a label, and the browser and static pages use the same labels. Exit 1 on a problem."""
+every citation exists, and every outcome has a label. Exit 1 on a problem."""
 import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
-from build_pages import OUTCOMES
+# The labels live in the file that shows them, on the Atlas and on the record pages.
+OUTCOMES = {k.strip("'"): v for k, v in re.findall(r"('[\w-]+'|\w+): \['([^']+)'", (ROOT / "assets" / "js" / "accountability.js").read_text(encoding="utf-8").split("var OUTCOMES = {")[1].split("};")[0])}
 
 KEYS = {"warnings", "carried", "failed", "said", "fates", "after"}
 CITE = re.compile(r"\[(s\d+)\]")
@@ -38,9 +38,6 @@ def check(e):
 def main():
     events = [e for e in json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8")) if e.get("accountability")]
     bad = [f"{e['id']}: {m}" for e in events for m in check(e)]
-    js = (ROOT / "assets" / "js" / "accountability.js").read_text(encoding="utf-8").split("var OUTCOMES = {")[1].split("};")[0]
-    labels = {k.strip("'"): v for k, v in re.findall(r"('[\w-]+'|\w+): \['([^']+)'", js)}
-    if labels != OUTCOMES: bad.append("outcome labels differ between accountability.js and build_pages.py")
     print("\n".join(bad) or f"{len(events)} events with accountability sections: every item cited, all sources found.")
     sys.exit(1 if bad else 0)
 

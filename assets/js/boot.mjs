@@ -21,6 +21,7 @@ await load('assets/js/claim-evidence.js');
 await load('assets/js/share-cards.js');
 await load('assets/js/accountability.js');
 await load('assets/js/lesson-lab.js');
+await load('assets/js/story.js');
 await load('assets/js/app.js');
 // The small web on an event page comes last, so it never delays the story.
 load('assets/js/web-kinds.js').then(() => { load('assets/js/event-web.js'); load('assets/js/lesson-web.js'); });
