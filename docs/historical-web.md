@@ -29,6 +29,22 @@ Convictions, court rulings, charges, warrants, inquiry findings, settlements and
 
 `scripts/build_pages.py` also rebuilds `data/web.json`.
 
+## Topic webs
+
+The page opens on a gallery of guided webs: one story each, such as Jeffrey Epstein, a war, or the money. They are written by hand in `data/topic-webs.json`.
+
+- `webs`: each has a question, a short answer, what is left out, and strands of points. A point has a kind, a year, one or two sentences and `ev`, the quoted evidence.
+- `chain`: how America's wars connect. Its threads say what passed from one war to the next, each with evidence.
+- `sources`: sources opened for these webs that no record cites. Each needs the date it was opened (`checked`).
+
+Every quote must appear in a published record, in a confirmed People line, or name a checked source. `python3 scripts/build_web.py --check` fails otherwise. The build writes `data/topics.json`, which the page reads. The faint rings and spokes are decoration, and the page says so. The time slider hides points whose first year is later than the chosen one.
+
+Addresses can be shared: `web.html#web=<id>`, plus `&point=<id>` or `&thread=<number>`.
+
+## The small web on each event page
+
+`scripts/build_web.py` also writes `data/web-near.json`: up to six of the nearest documented links for each record, and the guided webs it belongs to. `assets/js/event-web.js` draws it. Claims records never get one. A record with no documented link shows nothing.
+
 ## Known limits
 
 - Where a record lists sources but does not mark which one supports a sentence, the panel says so. Those sentences need their own citations (master plan, phase 3).

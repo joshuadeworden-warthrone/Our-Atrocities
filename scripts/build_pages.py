@@ -20,7 +20,7 @@ TYPE_LABELS = {
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
     "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
-ASSET_V = "20261221e"
+ASSET_V = "20261222c"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -35,7 +35,7 @@ def cited(ev, text):
     """Escape text and turn inline markers like [s3] into numbered source references."""
     return re.sub(r"\s*\[(s\d+)\]", lambda m: ref(ev, m.group(1)), e_(text))
 
-NAV_LINKS = [("index.html", "Atlas"), ("library.html", "Library"), ("collections.html", "Collections"), ("people/index.html", "People")]
+NAV_LINKS = [("index.html", "Atlas"), ("library.html", "Library"), ("web.html", "Historical Web"), ("collections.html", "Collections"), ("people/index.html", "People")]
 MORE_LINKS = [("now.html", "Now · updates"), ("progress.html", "The Good · progress &amp; repair"), ("history/index.html", "Country histories"),
               ("transparency.html", "Transparency"), ("methodology.html", "Evidence standard"), ("research.html", "Research sources"), ("about.html", "About our mission")]
 
@@ -617,6 +617,8 @@ def main():
     n, m, size = build_theia_index.build()
     import build_web
     web = build_web.build()
+    topics = build_web.build_topics()
+    build_web.write_near(web, topics)
     print(f"Wrote data/web.json: {len(web['nodes'])} entries, {len(web['links'])} links")
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")
 

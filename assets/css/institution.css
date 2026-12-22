@@ -478,3 +478,19 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-contrast .oa-proof-links a{border-color:#8994a3}
 @media(forced-colors:active){.story a.oa-claim{text-decoration:underline!important;text-decoration-color:LinkText!important}.oa-claim-glyph{forced-color-adjust:none;border-color:LinkText!important}.oa-proof{border:2px solid CanvasText}.oa-proof-dot{forced-color-adjust:none}}
 .oa-source-cards .oa-source-reliability{margin-top:4px;color:#c8ccd3;font-style:italic}
+
+/* The small web on an event page (assets/js/event-web.js). */
+.oa-mini-stage{position:relative;height:350px;margin:10px 0 8px;border:1px solid #2f3947;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#1c2432 0,#0e141e 60%,#090d15 100%)}
+.oa-mini-stage>svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.oa-mini-stage>svg path{vector-effect:non-scaling-stroke;stroke-width:1.4;stroke-opacity:.65}
+.oa-mini-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 13px;border:1px solid #b8975f;border-radius:9px;background:#0c111a;color:#f3f0e9;font:500 15px/1.2 var(--oa-serif);white-space:nowrap}
+.oa-institution .oa-mini-node{position:absolute;width:30%;max-width:150px;transform:translate(-50%,-22px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-decoration:none;color:#f3f0e9}
+.oa-mini-node i{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--k);color:var(--k);background:#0f1520;box-shadow:0 0 0 4px #0c121b,0 0 18px color-mix(in srgb,var(--k) 30%,transparent)}
+.oa-mini-node svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.oa-mini-node b{font:500 14px/1.2 var(--oa-serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 5px #06080d}
+.oa-mini-node:hover b{color:#ecc987}
+.oa-mini-guides{display:flex;flex-wrap:wrap;gap:8px}
+.oa-institution .story .oa-mini-guides .btn{display:inline-block;padding:9px 14px;border:1px solid #b8975f;border-radius:6px;color:#ecd2a0;font:600 13px/1.4 var(--oa-sans);text-decoration:none}
+.oa-institution .story .oa-mini-guides .btn:hover{background:#c9a46a1f}
+
+@media(max-width:1200px){.oa-institution .oa-institution-nav>a:nth-of-type(n+4){display:none}}

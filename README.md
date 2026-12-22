@@ -14,6 +14,7 @@ Clicking an event opens the full story: what happened, who was affected, what th
 - `data/learning.json`: per-event quick-check question and reflection prompt, shown at the end of the full story
 - `data/evidence/`: sentence-level evidence, one file per event with `claim_evidence: true` (each sentence linked to the passage that supports it; see evidence standard section 11, checked by `scripts/check_claim_evidence.py`)
 - `data/web-links.json`: hand-checked links for the Historical Web (`web.html`); `python3 scripts/build_web.py` checks them and writes `data/web.json` (see `docs/historical-web.md`)
+- `data/topic-webs.json`: the guided webs (Epstein, the wars, follow the money); the same script checks every quote and writes `data/topics.json` and `data/web-near.json`
 - `docs/master-plan.md`: the development plan, with its audit in `docs/master-plan-audit.md`
 - `data/media.json`: public-domain pictures per event (image URL, caption, credit, source link)
 - `index.html`, `assets/`: the globe site (no build step; libraries and Earth images are stored in `assets/vendor` and `assets/img`)

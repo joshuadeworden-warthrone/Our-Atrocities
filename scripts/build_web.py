@@ -10,7 +10,10 @@ The graph makes no claims of its own. Every link comes from one of four places:
 Records on unproven or disproven claims are left out, so an accusation never becomes a line.
 Editorial "related" lists are left out too, because they carry no evidence.
 
-  python3 scripts/build_web.py          write data/web.json
+The topic webs (data/topic-webs.json) follow the same rule. Each of their points and threads quotes an
+archive record, a checked line on the People page, or a source that was opened and read on a stated date.
+
+  python3 scripts/build_web.py          write data/web.json and data/topics.json
   python3 scripts/build_web.py --check  only check that every quoted sentence still exists
 """
 import json
@@ -24,6 +27,7 @@ DATA = ROOT / "data"
 # Different spellings of one government. Different states (German Empire, Nazi Germany) stay apart.
 PARTY_ALIASES = {"Great Britain": "United Kingdom", "Islamic State (ISIS)": "Islamic State", "Empire of Japan": "Japan", "Government of Eritrea": "Eritrea", "People's Republic of China": "China"}
 PARTY_NAMES = {"United Kingdom": "United Kingdom and Great Britain"}
+NOT_WARS = {"jeffrey-epstein", "follow-the-money"}  # topic webs that are not a step in the chain of wars
 SKIP_PARTIES = {"No state party", "Disputed", "Various"}
 NOT_GOVERNMENTS = {
     "Hamas", "Hezbollah", "Taliban", "Islamic State", "al-Qaeda", "National Liberation Front", "FMLN", "Biafra",
@@ -232,9 +236,162 @@ def build(check_only=False):
     return graph
 
 
+def record_passages(ev):
+    """Every citable passage of a record as (text, source ids)."""
+    sections = ev["sections"]
+    for text in [sections.get(k) or "" for k in ("what_happened", "who_was_affected", "what_the_records_show")] + [c["text"] for c in ev.get("context", [])]:
+        for s in sentences(text):
+            yield s, re.findall(r"\[(s\d+)\]", s)
+    for claim in ev.get("claims", []):
+        if claim.get("label") in ("established", "well-documented"):
+            for s in sentences(claim["evidence"]):
+                yield s, re.findall(r"\[(s\d+)\]", s)
+    for row in ev.get("timeline", []):
+        yield row["event"], [row["source_id"]]
+    for row in ev.get("declassified", []):
+        yield row["what"], [row["source_id"]]
+    for row in sections.get("what_those_responsible_said") or []:
+        if row.get("quote") and row.get("source_id"):
+            yield f"{row['speaker']}: \"{row['quote']}\"", [row["source_id"]]
+
+
+def build_topics(check_only=False):
+    data, leaders = load("topic-webs.json"), {l["id"]: l for l in load("leaders.json")["leaders"]}
+    portraits, kinds = load("portraits.json"), set("event person government military organization corporation movement law investigation outcome".split())
+    records = {}
+    for name in ("events.json", "expansion.json", "good.json"):
+        for ev in load(name):
+            records.setdefault(ev["id"], ev)
+    problems, faces = [], {re.sub(r"[^a-z]", "", l["name"].lower()): l["id"] for l in leaders.values() if portraits.get(l["id"], {}).get("src", "").startswith("assets/")}
+
+    def src(s):
+        row = {"t": s.get("title"), "p": s.get("publisher"), "u": s.get("url"), "r": s.get("tier")}
+        if s.get("archived_url"):
+            row["a"] = s["archived_url"]
+        return row
+
+    def resolve(where, ev):
+        quote = ev["quote"]
+        if "source" in ev:
+            s = data["sources"].get(ev["source"])
+            if not s or not s.get("checked"):
+                problems.append(f"{where}: source {ev['source']} is missing or has no checked date")
+                return None
+            return {"q": quote, "from": "source", "checked": s["checked"], "s": [src(s)]}
+        if "person" in ev:
+            person = leaders.get(ev["person"])
+            lines = [i for part in ("good", "bad", "disputed") for i in person[part] if quote in i["text"] and (i.get("check") or {}).get("status") == "confirmed"] if person else []
+            if not lines:
+                problems.append(f"{where}: no checked line about {ev['person']} says \"{quote}\"")
+                return None
+            sids = {s["id"]: s for s in person["sources"]}
+            found = [src(sids[s]) for s in lines[0]["sources"] if s in sids]
+            rec = lines[0]["check"].get("record")
+            return {"q": lines[0]["text"], "from": "person", "who": person["id"], "s": found or [src(s) for s in records[rec]["sources"]]}
+        rec = records.get(ev["record"])
+        if not rec or is_theory(rec):
+            problems.append(f"{where}: record {ev['record']} is missing, or is an unproven claim")
+            return None
+        for text, cited in record_passages(rec):
+            if quote in text:
+                out = {"q": re.sub(r"\s*\[s\d+\]", "", text), "from": "record", "rec": rec["id"], "name": rec["title"],
+                       "s": [src(s) for s in rec["sources"] if not cited or s["id"] in cited]}
+                if not cited:
+                    out["whole"] = True
+                if rec["status"] != "published":
+                    out["review"] = True
+                return out
+        problems.append(f"{where}: record {rec['id']} no longer says \"{quote}\"")
+
+    def evidence(where, item):
+        if not item["evidence"]:
+            problems.append(f"{where}: no evidence")
+        return [e for e in (resolve(where, ev) for ev in item["evidence"]) if e]
+
+    ids, webs = {w["id"] for w in data["webs"]} | {data["chain"]["id"]}, []
+    for w in data["webs"]:
+        points, strands = {}, []
+        for strand in w["strands"]:
+            row = []
+            for p in strand["points"]:
+                where = f"{w['id']}/{p['id']}"
+                if p["id"] in points:
+                    problems.append(f"{where}: used twice")
+                if p["kind"] not in kinds:
+                    problems.append(f"{where}: unknown kind {p['kind']}")
+                if p.get("web") and p["web"] not in ids:
+                    problems.append(f"{where}: no web called {p['web']}")
+                if p.get("open") and p["open"] not in records:
+                    problems.append(f"{where}: no record called {p['open']}")
+                out = {k: p[k] for k in ("id", "name", "kind", "when", "says", "web", "open") if p.get(k)}
+                dated = re.search(r"\b(1[0-9]{3}|20[0-9]{2})", p.get("when", ""))
+                if dated:
+                    out["year"] = int(dated.group(1))
+                face = faces.get(re.sub(r"[^a-z]", "", p["name"].lower())) if p["kind"] == "person" else None
+                if face:
+                    shot = portraits[face]
+                    out["face"], out["credit"], out["person"] = shot["src"], f"{shot['credit']}. {shot['license']}.", face
+                out["ev"] = evidence(where, p)
+                points[p["id"]] = out
+                row.append(out)
+            strands.append({"name": strand["name"], "points": row})
+        ties = []
+        for t in w["ties"]:
+            where = f"{w['id']}/{t['from']}-{t['to']}"
+            if t["from"] not in points or t["to"] not in points:
+                problems.append(f"{where}: joins an unknown point")
+            ties.append({"a": t["from"], "b": t["to"], "says": t["says"], "ev": evidence(where, t)})
+        if w.get("record") and w["record"] not in records:
+            problems.append(f"{w['id']}: no record called {w['record']}")
+        webs.append({**{k: w[k] for k in ("id", "title", "when", "question", "short", "record", "left_out") if w.get(k)}, "strands": strands, "ties": ties})
+    chain = data["chain"]
+    stops = [dict(h) for h in chain["hinges"]] + [{"id": w["id"], "name": w["title"], "when": w["when"], "year": int(w["when"][:4]), "web": w["id"]} for w in data["webs"] if w["id"] not in NOT_WARS]
+    known = {s["id"] for s in stops}
+    threads = []
+    for t in chain["threads"]:
+        where = f"{chain['id']}/{t['from']}-{t['to']}"
+        if t["from"] not in known or t["to"] not in known:
+            problems.append(f"{where}: joins an unknown war")
+        threads.append({"a": t["from"], "b": t["to"], "says": t["says"], "ev": evidence(where, t)})
+    if problems:
+        raise SystemExit("Topic web problems:\n  " + "\n  ".join(problems) + "\nFix data/topic-webs.json, then run scripts/build_web.py again.")
+    out = {"_note": "Generated by scripts/build_web.py from data/topic-webs.json. Do not edit by hand.", "webs": webs,
+           "chain": {**{k: chain[k] for k in ("id", "title", "when", "question", "short")}, "stops": sorted(stops, key=lambda s: s["year"]), "threads": threads}}
+    if not check_only:
+        (DATA / "topics.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    return out
+
+
+def write_near(graph, topics):
+    (DATA / "web-near.json").write_text(json.dumps(build_near(graph, topics), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def build_near(graph, topics):
+    """data/web-near.json: the few nearest links of each record, small enough to load on an event page."""
+    names = {n["id"]: n for n in graph["nodes"]}
+    near, rank = {}, {"statement": 0, "checked": 1, "record": 2, "archive": 3}
+    for link in graph["links"]:
+        for here, there in ((link["a"], link["b"]), (link["b"], link["a"])):
+            if names[here].get("url", "").startswith("events/"):
+                near.setdefault(here, {}).setdefault(there, []).append((bool(link.get("review")), rank[link["level"]]))
+    out = {}
+    for rid, found in near.items():
+        best = sorted(found, key=lambda t: (min(found[t]), names[t]["name"]))
+        out[rid] = {"n": len(best), "p": [[t, names[t]["name"], names[t]["kind"], int(min(found[t])[0])] for t in best[:6]]}
+    for web in topics["webs"]:
+        for rid in [web.get("record")] + [p.get("open") for s in web["strands"] for p in s["points"]]:
+            if rid and web["id"] not in out.setdefault(rid, {"n": 0, "p": []}).setdefault("w", []):
+                out[rid]["w"].append(web["id"])
+    return {"_note": "Generated by scripts/build_web.py. Do not edit by hand.", "webs": {w["id"]: w["title"] for w in topics["webs"]}, "near": out}
+
+
 if __name__ == "__main__":
     g = build("--check" in sys.argv)
     levels = {}
     for l in g["links"]:
         levels[l["level"]] = levels.get(l["level"], 0) + 1
     print(f"Historical Web: {len(g['nodes'])} entries, {len(g['links'])} links ({', '.join(f'{v} {k}' for k, v in sorted(levels.items()))}), {sum(1 for l in g['links'] if l.get('review'))} from records under review")
+    t = build_topics("--check" in sys.argv)
+    if "--check" not in sys.argv:
+        write_near(g, t)
+    print(f"Topic webs: {len(t['webs'])} webs, {sum(len(s['points']) for w in t['webs'] for s in w['strands'])} points, {sum(len(w['ties']) for w in t['webs']) + len(t['chain']['threads'])} threads between points")

@@ -1,0 +1,4159 @@
+{
+ "_note": "Topic webs for web.html. Every point and thread quotes words from an archive record, a checked line on the People page, or a source opened and read on the 'checked' date. scripts/build_web.py verifies record and People quotes and writes data/topics.json. See docs/historical-web.md.",
+ "sources": {
+  "tax": {
+   "title": "Parliamentary taxation of colonies, international trade, and the American Revolution",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1750-1775/parliamentary-taxation",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "fr": {
+   "title": "French Alliance, French Assistance, and European Diplomacy during the American Revolution",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1776-1783/french-alliance",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "paris": {
+   "title": "Treaty of Paris, 1783",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1776-1783/treaty",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "w12": {
+   "title": "War of 1812",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1801-1829/war-of-1812",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "tex": {
+   "title": "The Annexation of Texas, the Mexican-American War, and the Treaty of Guadalupe Hidalgo",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1830-1860/texas-annexation",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "csa": {
+   "title": "Preventing Diplomatic Recognition of the Confederacy",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1861-1865/confederacy",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "yj": {
+   "title": "U.S. Diplomacy and Yellow Journalism",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1866-1898/yellow-journalism",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "sp": {
+   "title": "The Spanish-American War, 1898",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1866-1898/spanish-american-war",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "ph": {
+   "title": "The Philippine-American War, 1899 to 1902",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1899-1913/war",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "w1": {
+   "title": "American Entry into World War I, 1917",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1914-1920/wwi",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "ver": {
+   "title": "The Paris Peace Conference and the Treaty of Versailles",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1914-1920/paris-peace",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "pearl": {
+   "title": "Japan, China, the United States and the Road to Pearl Harbor, 1937 to 1941",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1937-1945/pearl-harbor",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "ll": {
+   "title": "Lend-Lease and Military Aid to the Allies",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1937-1945/lend-lease",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "kor": {
+   "title": "U.S.-Korea relations and the Korean War",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1945-1952/korean-war",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "nsc": {
+   "title": "NSC-68, 1950",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1945-1952/NSC68",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "dbp": {
+   "title": "Dien Bien Phu and the Fall of French Indochina, 1954",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1953-1960/dien-bien-phu",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "ton": {
+   "title": "U.S. Involvement in the Vietnam War: the Gulf of Tonkin and Escalation, 1964",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1961-1968/gulf-of-tonkin",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "tet": {
+   "title": "U.S. Involvement in the Vietnam War: the Tet Offensive, 1968",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1961-1968/tet",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "endv": {
+   "title": "Ending the Vietnam War, 1969 to 1973",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1969-1976/ending-vietnam",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "gulf": {
+   "title": "The Gulf War, 1991",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1989-1992/gulf-war",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "sov": {
+   "title": "The Soviet Invasion of Afghanistan and the U.S. Response",
+   "publisher": "U.S. Department of State, Office of the Historian",
+   "url": "https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "miss": {
+   "title": "A Declaration of the Immediate Causes which Induce and Justify the Secession of the State of Mississippi (1861)",
+   "publisher": "Avalon Project, Yale Law School",
+   "url": "https://avalon.law.yale.edu/19th_century/csa_missec.asp",
+   "tier": 1,
+   "checked": "2026-12-21"
+  },
+  "iwm": {
+   "title": "How the world went to war in 1914",
+   "publisher": "Imperial War Museums",
+   "url": "https://www.iwm.org.uk/history/how-the-world-went-to-war-in-1914",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "ush": {
+   "title": "Treaty of Versailles",
+   "publisher": "United States Holocaust Memorial Museum",
+   "url": "https://encyclopedia.ushmm.org/content/en/article/treaty-of-versailles",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "e911": {
+   "title": "The 9/11 Commission Report: Executive Summary (2004)",
+   "publisher": "National Commission on Terrorist Attacks Upon the United States",
+   "url": "https://9-11commission.gov/report/911Report_Exec.htm",
+   "tier": 1,
+   "checked": "2026-12-21"
+  },
+  "cow": {
+   "title": "Summary of findings",
+   "publisher": "Costs of War project, Brown University",
+   "url": "https://costsofwar.watson.brown.edu/findings",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "nps12": {
+   "title": "Indigenous Peoples: War of 1812",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/subjects/warof1812/indigenous-peoples.htm",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "jackson": {
+   "title": "Summer 1814: The Treaty of Ft. Jackson ends the Creek War",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/articles/treaty-of-fort-jackson.htm",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "court": {
+   "title": "Courting victory: British, Native and American alliances",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/articles/courting-victory.htm",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "ohio": {
+   "title": "The American Revolution in the Ohio Country",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/articles/000/american-revolution-in-the-ohio-country.htm",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "tru": {
+   "title": "Statement by the President on the Situation in Korea (June 27, 1950)",
+   "publisher": "Harry S. Truman Library",
+   "url": "https://www.trumanlibrary.gov/library/public-papers/173/statement-president-situation-korea",
+   "tier": 1,
+   "checked": "2026-12-21"
+  },
+  "cbs": {
+   "title": "9/11 Panel: No Qaeda-Iraq Link (June 16, 2004)",
+   "publisher": "CBS News",
+   "url": "https://www.cbsnews.com/news/9-11-panel-no-qaeda-iraq-link/",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "aumf": {
+   "title": "Authorization for Use of Military Force, Public Law 107-40 (September 18, 2001)",
+   "publisher": "U.S. Congress",
+   "url": "https://www.congress.gov/107/plaws/publ40/PLAW-107publ40.htm",
+   "tier": 1,
+   "checked": "2026-12-21"
+  },
+  "iraq": {
+   "title": "Authorization for Use of Military Force Against Iraq, Public Law 107-243 (October 16, 2002)",
+   "publisher": "U.S. Congress",
+   "url": "https://www.congress.gov/107/plaws/publ243/PLAW-107publ243.htm",
+   "tier": 1,
+   "checked": "2026-12-21"
+  },
+  "five": {
+   "title": "Profits of War: Top Beneficiaries of Pentagon Spending, 2020 to 2024 (July 2025)",
+   "publisher": "Costs of War project, Brown University, and the Quincy Institute",
+   "url": "https://costsofwar.watson.brown.edu/paper/profits-war-top-beneficiaries-pentagon-spending-2020-2024",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "waste": {
+   "title": "Panel Finds Widespread Waste In Wartime Contracts (August 31, 2011)",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/2011/08/31/140092937/panel-finds-widespread-waste-in-wartime-contracts",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "nye": {
+   "title": "Merchants of Death: the Nye Committee",
+   "publisher": "U.S. Senate",
+   "url": "https://www.senate.gov/about/powers-procedures/investigations/merchants-of-death.htm",
+   "tier": 2,
+   "checked": "2026-12-21"
+  },
+  "cfr": {
+   "title": "The Islamic State (updated August 10, 2016)",
+   "publisher": "Council on Foreign Relations",
+   "url": "https://www.cfr.org/backgrounder/islamic-state",
+   "tier": 2,
+   "checked": "2026-12-21"
+  }
+ },
+ "chain": {
+  "id": "americas-wars",
+  "title": "How America’s wars connect",
+  "when": "1763 to today",
+  "question": "How did one war lead to the next?",
+  "short": "Debts, borders and broken peace terms carried over from war to war. Follow a thread to see what passed from one to the next.",
+  "hinges": [
+   {
+    "id": "seven-years-war",
+    "name": "Seven Years’ War",
+    "year": 1763,
+    "when": "ended 1763"
+   },
+   {
+    "id": "soviet-afghan-war",
+    "name": "Soviet war in Afghanistan",
+    "year": 1979,
+    "when": "1979 to 1989",
+    "open": "soviet-afghan-war"
+   },
+   {
+    "id": "september-11",
+    "name": "September 11 attacks",
+    "year": 2001,
+    "when": "2001",
+    "open": "september-11-attacks"
+   },
+   {
+    "id": "isis-war",
+    "name": "War against the Islamic State",
+    "year": 2014,
+    "when": "2014 to 2019",
+    "open": "war-against-isis"
+   }
+  ],
+  "threads": [
+   {
+    "from": "seven-years-war",
+    "to": "american-revolution",
+    "says": "Britain’s debts from this war led it to tax the colonies.",
+    "evidence": [
+     {
+      "source": "tax",
+      "quote": "In 1763, the British government emerged from the Seven Years’ War burdened by heavy debts."
+     },
+     {
+      "source": "ohio",
+      "quote": "recoup some of the enormous cost of that war through taxes and tighter control of the western lands"
+     }
+    ]
+   },
+   {
+    "from": "american-revolution",
+    "to": "war-of-1812",
+    "says": "Independence sped up the taking of Native land. Expansion and relations with Native nations were among the causes of the next war with Britain.",
+    "evidence": [
+     {
+      "source": "ohio",
+      "quote": "The outcome sped up tribal displacement, led to the creation of the Northwest Territory"
+     },
+     {
+      "source": "w12",
+      "quote": "western expansion, relations with American Indians, and territorial control of North America"
+     }
+    ]
+   },
+   {
+    "from": "mexican-american-war",
+    "to": "civil-war",
+    "says": "The land taken from Mexico reopened the fight over slavery, which lasted until the Confederacy’s defeat.",
+    "evidence": [
+     {
+      "source": "tex",
+      "quote": "it nonetheless provoked a political firestorm"
+     },
+     {
+      "source": "tex",
+      "quote": "continue to fester until the defeat of the Confederacy in 1865"
+     }
+    ]
+   },
+   {
+    "from": "mexican-american-war",
+    "to": "world-war-i",
+    "says": "In 1917 Germany offered to help Mexico recover the land it had lost to the United States. The telegram helped turn Americans toward war.",
+    "evidence": [
+     {
+      "source": "w1",
+      "quote": "Germany would help Mexico recover the territory it had ceded to the United States"
+     }
+    ]
+   },
+   {
+    "from": "world-war-i",
+    "to": "world-war-ii",
+    "says": "Germans resented the peace treaty, and the Nazis promised to undo it.",
+    "evidence": [
+     {
+      "source": "ver",
+      "quote": "Germans grew to resent the harsh conditions imposed by the Treaty of Versailles."
+     },
+     {
+      "source": "ush",
+      "quote": "Revision of the Versailles Treaty was one of the platforms that gave radical right-wing parties in Germany"
+     }
+    ]
+   },
+   {
+    "from": "world-war-ii",
+    "to": "korean-war",
+    "says": "After the war, Korea was divided between American and Soviet zones.",
+    "evidence": [
+     {
+      "source": "kor",
+      "quote": "the United States and the Soviet Union agreed to temporarily divide Korea at the 38th parallel"
+     }
+    ]
+   },
+   {
+    "from": "korean-war",
+    "to": "vietnam-war",
+    "says": "On June 27, 1950, one statement sent U.S. forces to Korea and more military aid to France in Indochina.",
+    "evidence": [
+     {
+      "source": "tru",
+      "quote": "I have ordered United States air and sea forces to give the Korean Government troops cover and support."
+     },
+     {
+      "source": "tru",
+      "quote": "military assistance to the forces of France and the Associated States in Indochina"
+     }
+    ]
+   },
+   {
+    "from": "soviet-afghan-war",
+    "to": "september-11",
+    "says": "Bin Ladin and others formed al-Qaeda after the war against the Soviets.",
+    "evidence": [
+     {
+      "source": "e911",
+      "quote": "Bin Ladin and others formed al Qaeda to mobilize jihads elsewhere."
+     }
+    ]
+   },
+   {
+    "from": "soviet-afghan-war",
+    "to": "afghanistan-war",
+    "says": "The Taliban took control of the shattered country and later sheltered al-Qaeda.",
+    "evidence": [
+     {
+      "source": "sov",
+      "quote": "the Soviets left a shattered country in which the Taliban, an Islamic fundamentalist group, seized control"
+     },
+     {
+      "source": "e911",
+      "quote": "He had forged a close alliance with the Taliban, a regime providing sanctuary for al Qaeda."
+     }
+    ]
+   },
+   {
+    "from": "gulf-war",
+    "to": "september-11",
+    "says": "U.S. troops were sent to Saudi Arabia in 1990. Bin Ladin named their presence there among his grievances.",
+    "evidence": [
+     {
+      "source": "gulf",
+      "quote": "The United States and Saudi Arabia agreed to a deployment of U.S. forces to Saudi Arabia to protect the peninsula."
+     },
+     {
+      "source": "e911",
+      "quote": "He inveighed against the presence of U.S. troops in Saudi Arabia."
+     }
+    ]
+   },
+   {
+    "from": "gulf-war",
+    "to": "iraq-war",
+    "says": "Weapons inspections began after the Gulf War. The 2002 law for war cited the threat from Iraq and the UN’s demands.",
+    "evidence": [
+     {
+      "source": "gulf",
+      "quote": "establishing the United Nations Special Commission (UNSCOM)"
+     },
+     {
+      "source": "iraq",
+      "quote": "Whereas Iraq both poses a continuing threat to the national security of the United States"
+     }
+    ]
+   },
+   {
+    "from": "september-11",
+    "to": "afghanistan-war",
+    "says": "The United States and its allies invaded weeks after the attacks.",
+    "evidence": [
+     {
+      "record": "afghanistan-war",
+      "quote": "invaded Afghanistan in October 2001 after the September 11 attacks"
+     }
+    ]
+   },
+   {
+    "from": "september-11",
+    "to": "iraq-war",
+    "says": "The law authorizing the war cited al-Qaeda. The 9/11 Commission’s staff found no working relationship between Iraq and al-Qaeda.",
+    "evidence": [
+     {
+      "source": "iraq",
+      "quote": "Whereas members of al Qaida, an organization bearing responsibility for attacks on the United States"
+     },
+     {
+      "source": "cbs",
+      "quote": "they do not appear to have resulted in a collaborative relationship"
+     }
+    ]
+   },
+   {
+    "from": "iraq-war",
+    "to": "isis-war",
+    "says": "The Islamic State traces its origins to the aftermath of the invasion.",
+    "evidence": [
+     {
+      "source": "cfr",
+      "quote": "The group traces its lineage to the aftermath of the U.S. invasion of Iraq in 2003"
+     }
+    ]
+   }
+  ]
+ },
+ "webs": [
+  {
+   "id": "jeffrey-epstein",
+   "title": "Jeffrey Epstein",
+   "when": "1994 to today",
+   "question": "How did it go on for so long, and who let it?",
+   "short": "Epstein abused girls for years with paid help. A secret 2007 deal shielded him from federal charges in southern Florida. Survivors, a newspaper and new prosecutors reopened the case, and Congress later forced the files into the open.",
+   "record": "jeffrey-epstein-case",
+   "strands": [
+    {
+     "name": "The network",
+     "points": [
+      {
+       "id": "maxwell",
+       "name": "Ghislaine Maxwell",
+       "kind": "person",
+       "when": "convicted 2021",
+       "says": "Convicted of helping Epstein recruit, groom and abuse girls. She is serving 20 years.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "was convicted of helping him recruit, groom and abuse girls"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "Maxwell was convicted in December 2021 and sentenced to 20 years"
+        }
+       ]
+      },
+      {
+       "id": "recruiting",
+       "name": "Paid recruiters",
+       "kind": "event",
+       "when": "1999 to 2007",
+       "says": "Epstein paid employees to find girls and paid some victims to recruit others, an appeals court wrote.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "Epstein paid employees to find girls"
+        }
+       ]
+      },
+      {
+       "id": "homes",
+       "name": "Homes in four places",
+       "kind": "event",
+       "when": "",
+       "says": "The abuse took place at his homes in New York, Florida and New Mexico and at Maxwell’s home in London.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "The abuse took place at his homes"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The survivors",
+     "points": [
+      {
+       "id": "farmer",
+       "name": "Maria Farmer",
+       "kind": "person",
+       "when": "1996",
+       "says": "An FBI record from September 1996 describes her complaint about Epstein. What the FBI did in response is not known.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "An FBI record dated September 3, 1996"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "it is not known what the FBI did in response"
+        }
+       ]
+      },
+      {
+       "id": "wild",
+       "name": "Courtney Wild",
+       "kind": "person",
+       "when": "2008",
+       "says": "She sued over the secret deal. The appeals court agreed the victims were left “in the dark” but said the law gave them no way to sue.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "Courtney Wild sues over the secret deal"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "victims were left \"in the dark\""
+        }
+       ]
+      },
+      {
+       "id": "counted",
+       "name": "Over a thousand harmed",
+       "kind": "event",
+       "when": "2025",
+       "says": "The Justice Department and FBI said in 2025 that Epstein harmed over one thousand victims. Other sources count differently.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "harmed over one thousand victims"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "There is no single agreed count"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The deal",
+     "points": [
+      {
+       "id": "indictment",
+       "name": "60-count draft indictment",
+       "kind": "investigation",
+       "when": "May 2007",
+       "says": "A federal prosecutor in Florida drafted 60 counts. They were never filed there.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "drafted a 60-count indictment"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "signed an agreement not to prosecute him federally"
+        }
+       ]
+      },
+      {
+       "id": "npa",
+       "name": "The non-prosecution deal",
+       "kind": "law",
+       "when": "September 2007",
+       "says": "It protected Epstein, four named co-conspirators and “any potential co-conspirators” from federal charges in southern Florida.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "protected Epstein, four named co-conspirators"
+        }
+       ]
+      },
+      {
+       "id": "acosta",
+       "name": "Alexander Acosta",
+       "kind": "person",
+       "when": "2007",
+       "says": "The U.S. attorney who approved the deal. A Justice Department review found “poor judgment”, but no misconduct or corruption.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "used \"poor judgment\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The money",
+     "points": [
+      {
+       "id": "jpmorgan",
+       "name": "JPMorgan Chase",
+       "kind": "corporation",
+       "when": "2023",
+       "says": "Paid survivors $290 million. The House report faults the bank for keeping Epstein as a client after his 2008 conviction.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "settlements of $290 million with JPMorgan"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "faults JPMorgan Chase and Deutsche Bank"
+        }
+       ]
+      },
+      {
+       "id": "deutsche",
+       "name": "Deutsche Bank",
+       "kind": "corporation",
+       "when": "2023",
+       "says": "Paid survivors $75 million, and is faulted in the same House report.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "$75 million with Deutsche Bank"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "faults JPMorgan Chase and Deutsche Bank"
+        }
+       ]
+      },
+      {
+       "id": "islands",
+       "name": "U.S. Virgin Islands",
+       "kind": "government",
+       "when": "2022",
+       "says": "Alleged crimes on his private island. His estate paid more than $105 million without admitting wrongdoing.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "his estate settled that case"
+        }
+       ]
+      },
+      {
+       "id": "fund",
+       "name": "Compensation fund",
+       "kind": "outcome",
+       "when": "2021",
+       "says": "Found about 150 people eligible out of about 225 claims.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "found about 150 people eligible"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The exposure",
+     "points": [
+      {
+       "id": "herald",
+       "name": "Miami Herald",
+       "kind": "organization",
+       "when": "2018",
+       "says": "Published the accounts of survivors it had tracked down.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "the Miami Herald published the accounts of survivors"
+        }
+       ]
+      },
+      {
+       "id": "charges",
+       "name": "New York charges",
+       "kind": "investigation",
+       "when": "July 2019",
+       "says": "Federal prosecutors charged Epstein with sex trafficking of minors.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "charged Epstein with sex trafficking of minors"
+        }
+       ]
+      },
+      {
+       "id": "death",
+       "name": "Death in federal custody",
+       "kind": "event",
+       "when": "August 2019",
+       "says": "Found dead before trial. The medical examiner ruled it a suicide. Investigators found missed rounds, false records and failed cameras.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "He was found dead in his jail cell"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "ruled it a suicide by hanging"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "falsified the records of their rounds"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "The files",
+     "points": [
+      {
+       "id": "act",
+       "name": "Files Transparency Act",
+       "kind": "law",
+       "when": "November 2025",
+       "says": "Ordered the government to publish its Epstein files.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "The Epstein Files Transparency Act becomes law"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "First files under the Epstein Files Transparency Act"
+        }
+       ]
+      },
+      {
+       "id": "release",
+       "name": "3 million pages",
+       "kind": "event",
+       "when": "January 2026",
+       "says": "The Justice Department released more than 3 million pages. One survivor said her name appeared more than 500 times.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "releases more than 3 million pages"
+        },
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "her name appeared more than 500 times"
+        }
+       ]
+      },
+      {
+       "id": "house",
+       "name": "House Oversight report",
+       "kind": "investigation",
+       "when": "November 2026",
+       "says": "Found that Epstein’s crimes after 2005 could have been prevented.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "could have been prevented"
+        }
+       ]
+      },
+      {
+       "id": "override",
+       "name": "Congress overrides a veto",
+       "kind": "law",
+       "when": "December 2026",
+       "says": "A second law lets survivors and states sue for the files. It passed over President Trump’s veto.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "Congress overrides President Trump's veto"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "indictment",
+     "to": "npa",
+     "says": "The deal replaced the federal case that a prosecutor had drafted.",
+     "evidence": [
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "drafted a 60-count indictment"
+      },
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "signed an agreement not to prosecute him federally"
+      }
+     ]
+    },
+    {
+     "from": "acosta",
+     "to": "npa",
+     "says": "Acosta was the U.S. attorney who approved the deal.",
+     "evidence": [
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "Alexander Acosta, the former U.S. attorney who approved the deal"
+      }
+     ]
+    },
+    {
+     "from": "wild",
+     "to": "npa",
+     "says": "Wild sued over the deal, which had been signed without telling the victims.",
+     "evidence": [
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "Courtney Wild sues over the secret deal"
+      },
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "The victims were not told before it was signed"
+      }
+     ]
+    },
+    {
+     "from": "farmer",
+     "to": "release",
+     "says": "The 1996 complaint came out in December 2025 with the first files published under the new law.",
+     "evidence": [
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "including the 1996 FBI complaint"
+      }
+     ]
+    },
+    {
+     "from": "charges",
+     "to": "death",
+     "says": "He died in jail about a month after he was charged, before any trial.",
+     "evidence": [
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "He was found dead in his jail cell"
+      }
+     ]
+    },
+    {
+     "from": "act",
+     "to": "release",
+     "says": "The first files came out under the act in December 2025. The largest release followed in January.",
+     "evidence": [
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "First files under the Epstein Files Transparency Act"
+      },
+      {
+       "record": "jeffrey-epstein-case",
+       "quote": "Justice Department releases more than 3 million pages"
+      }
+     ]
+    }
+   ],
+   "left_out": "Unproven claims, such as a “client list”, murder or intelligence work, are not drawn. Nobody is shown only because their name is in the files."
+  },
+  {
+   "id": "american-revolution",
+   "title": "American Revolutionary War",
+   "when": "1775 to 1783",
+   "question": "Why did the colonies go to war with Britain?",
+   "short": "Britain came out of the Seven Years’ War in debt and taxed its colonies. Colonists said Parliament had no right to. Protest led to punishment, and punishment to war. French help made victory possible, and Native nations paid for the peace with their land.",
+   "record": "american-revolutionary-war",
+   "strands": [
+    {
+     "name": "Why it began",
+     "points": [
+      {
+       "id": "debts",
+       "name": "Britain’s war debts",
+       "kind": "event",
+       "when": "1763",
+       "says": "Britain ended the Seven Years’ War deep in debt and looked to its colonies for money.",
+       "evidence": [
+        {
+         "source": "tax",
+         "quote": "In 1763, the British government emerged from the Seven Years’ War burdened by heavy debts."
+        },
+        {
+         "source": "ohio",
+         "quote": "recoup some of the enormous cost of that war through taxes and tighter control of the western lands"
+        }
+       ]
+      },
+      {
+       "id": "stamp",
+       "name": "The Stamp Tax",
+       "kind": "law",
+       "when": "1765",
+       "says": "Parliament taxed the colonies. New York and Massachusetts sent formal protests.",
+       "evidence": [
+        {
+         "source": "tax",
+         "quote": "The colonial governments of New York and Massachusetts sent formal letters of protest to Parliament."
+        }
+       ]
+      },
+      {
+       "id": "tea",
+       "name": "Boston Tea Party",
+       "kind": "event",
+       "when": "December 1773",
+       "says": "Colonists boarded ships in Boston Harbor and dumped the tea.",
+       "evidence": [
+        {
+         "source": "tax",
+         "quote": "threw crates of tea overboard"
+        }
+       ]
+      },
+      {
+       "id": "intolerable",
+       "name": "The Intolerable Acts",
+       "kind": "law",
+       "when": "1774",
+       "says": "Parliament answered with laws that tried to put Massachusetts under direct British control.",
+       "evidence": [
+        {
+         "source": "tax",
+         "quote": "attempted to place Massachusetts under direct British control"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Who was in it",
+     "points": [
+      {
+       "id": "congress",
+       "name": "Continental Congress",
+       "kind": "government",
+       "when": "September 1774",
+       "says": "The colonies met together and agreed to boycott British goods.",
+       "evidence": [
+        {
+         "source": "tax",
+         "quote": "the First Continental Congress convened in September of 1774"
+        }
+       ]
+      },
+      {
+       "id": "franklin",
+       "name": "Benjamin Franklin",
+       "kind": "person",
+       "when": "1778",
+       "says": "His popularity in France strengthened French support. He later helped negotiate the peace.",
+       "evidence": [
+        {
+         "source": "fr",
+         "quote": "Benjamin Franklin's popularity in France bolstered French support for the American cause."
+        },
+        {
+         "source": "paris",
+         "quote": "insisted on British recognition of American independence"
+        }
+       ]
+      },
+      {
+       "id": "france",
+       "name": "France",
+       "kind": "government",
+       "when": "1778",
+       "says": "Sent secret aid, then signed an alliance. Its help was crucial at Yorktown.",
+       "evidence": [
+        {
+         "source": "fr",
+         "quote": "the French Government began to provide clandestine assistance to the United States"
+        },
+        {
+         "source": "fr",
+         "quote": "French assistance was crucial in securing the British surrender at Yorktown in 1781."
+        }
+       ]
+      },
+      {
+       "id": "native",
+       "name": "Native nations of Ohio",
+       "kind": "movement",
+       "when": "",
+       "says": "Many saw the British as a temporary ally against more immediate threats.",
+       "evidence": [
+        {
+         "source": "ohio",
+         "quote": "the British were a temporary ally against immediate threats"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "ships",
+       "name": "British prison ships",
+       "kind": "event",
+       "when": "1776 to 1783",
+       "says": "More than 11,500 American prisoners died on them. That is more than the 4,435 recorded killed in battle.",
+       "evidence": [
+        {
+         "record": "american-revolutionary-war",
+         "quote": "More died there (over 11,500)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What followed",
+     "points": [
+      {
+       "id": "peace",
+       "name": "Treaty of Paris",
+       "kind": "law",
+       "when": "September 1783",
+       "says": "Britain accepted American independence.",
+       "evidence": [
+        {
+         "source": "paris",
+         "quote": "the British accepted American independence and boundaries"
+        },
+        {
+         "record": "american-revolutionary-war",
+         "quote": "ended with the Treaty of Paris"
+        }
+       ]
+      },
+      {
+       "id": "land",
+       "name": "Native land taken",
+       "kind": "event",
+       "when": "after 1783",
+       "says": "The outcome sped up the displacement of Native nations and led to the Northwest Territory.",
+       "evidence": [
+        {
+         "source": "ohio",
+         "quote": "The outcome sped up tribal displacement, led to the creation of the Northwest Territory"
+        }
+       ],
+       "open": "northwest-ordinance"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "tea",
+     "to": "intolerable",
+     "says": "Parliament passed these laws after the tea was destroyed.",
+     "evidence": [
+      {
+       "source": "tax",
+       "quote": "attempted to place Massachusetts under direct British control"
+      }
+     ]
+    },
+    {
+     "from": "france",
+     "to": "peace",
+     "says": "French help secured the surrender that led to peace talks.",
+     "evidence": [
+      {
+       "source": "fr",
+       "quote": "French assistance was crucial in securing the British surrender at Yorktown in 1781."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "war-of-1812",
+   "title": "War of 1812",
+   "when": "1812 to 1815",
+   "question": "Why did the United States declare war on Britain?",
+   "short": "The stated reasons were trade limits and the seizing of American sailors. Many supporters also wanted land. The border ended where it began, and Native nations lost the most.",
+   "record": "war-of-1812",
+   "strands": [
+    {
+     "name": "Why it began",
+     "points": [
+      {
+       "id": "impress",
+       "name": "Sailors seized at sea",
+       "kind": "event",
+       "when": "before 1812",
+       "says": "Britain stopped American ships and forced American sailors into the Royal Navy.",
+       "evidence": [
+        {
+         "source": "w12",
+         "quote": "to impress American seamen on the high seas into the Royal Navy"
+        },
+        {
+         "record": "war-of-1812",
+         "quote": "the impressment of American sailors"
+        }
+       ]
+      },
+      {
+       "id": "trade",
+       "name": "Trade restrictions",
+       "kind": "law",
+       "when": "from 1806",
+       "says": "The United States was caught between Britain and France, which each banned trade with the other.",
+       "evidence": [
+        {
+         "source": "w12",
+         "quote": "In 1806 France prohibited all neutral trade with Great Britain"
+        },
+        {
+         "record": "war-of-1812",
+         "quote": "over British trade restrictions"
+        }
+       ]
+      },
+      {
+       "id": "territory",
+       "name": "The pull of land",
+       "kind": "event",
+       "when": "",
+       "says": "Many supporters saw British and Spanish territory as a prize.",
+       "evidence": [
+        {
+         "source": "w12",
+         "quote": "British and Spanish territory in North America as potential prizes to be won by battle or negotiations"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Who was in it",
+     "points": [
+      {
+       "id": "madison",
+       "name": "James Madison",
+       "kind": "person",
+       "when": "June 1812",
+       "says": "Asked Congress for war. None of his objectives were met.",
+       "evidence": [
+        {
+         "person": "james-madison",
+         "quote": "Asked Congress for war in 1812"
+        },
+        {
+         "source": "w12",
+         "quote": "asked Congress for a declaration of War on Great Britain on June 1, 1812"
+        }
+       ]
+      },
+      {
+       "id": "tecumseh",
+       "name": "Tecumseh",
+       "kind": "person",
+       "when": "",
+       "says": "Urged Native nations to unite to protect their land, and allied with Britain after American attacks.",
+       "evidence": [
+        {
+         "source": "nps12",
+         "quote": "unite to protect their cultures and lands"
+        },
+        {
+         "source": "court",
+         "quote": "as repercussion for American attacks"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "raisin",
+       "name": "River Raisin killings",
+       "kind": "event",
+       "when": "January 1813",
+       "says": "Warriors allied with Britain killed at least 60 wounded American soldiers left behind with a small guard.",
+       "evidence": [
+        {
+         "record": "war-of-1812",
+         "quote": "killed at least 60 wounded American soldiers"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What followed",
+     "points": [
+      {
+       "id": "ghent",
+       "name": "Treaty of Ghent",
+       "kind": "law",
+       "when": "December 1814",
+       "says": "Put the borders back where they had been.",
+       "evidence": [
+        {
+         "source": "w12",
+         "quote": "restoring the political boundaries on the North American continent to the status quo ante bellum"
+        }
+       ]
+      },
+      {
+       "id": "creek",
+       "name": "Creek land taken",
+       "kind": "law",
+       "when": "August 1814",
+       "says": "Andrew Jackson dictated a treaty that took nearly 22 million acres from the Creek Nation.",
+       "evidence": [
+        {
+         "source": "jackson",
+         "quote": "the Creek Nation ceded nearly 22 million acres to the United States."
+        },
+        {
+         "source": "jackson",
+         "quote": "Andrew Jackson served as the sole representative of the United States and dictated the terms."
+        }
+       ]
+      },
+      {
+       "id": "removal",
+       "name": "Forced removal",
+       "kind": "event",
+       "when": "1830s",
+       "says": "Congress later passed the Indian Removal Act. The Creek were among the nations forced west.",
+       "evidence": [
+        {
+         "record": "trail-of-tears",
+         "quote": "Congress passed the Indian Removal Act in 1830"
+        },
+        {
+         "record": "trail-of-tears",
+         "quote": "who were removed under the same policy"
+        }
+       ],
+       "open": "trail-of-tears"
+      }
+     ]
+    }
+   ],
+   "ties": []
+  },
+  {
+   "id": "mexican-american-war",
+   "title": "Mexican–American War",
+   "when": "1846 to 1848",
+   "question": "Why did the United States invade Mexico?",
+   "short": "President Polk wanted land from Texas to California. When Mexico would not sell, he sent troops into disputed ground, and a clash there became the reason for war. The land won reopened the fight over slavery.",
+   "record": "mexican-american-war",
+   "strands": [
+    {
+     "name": "Why it began",
+     "points": [
+      {
+       "id": "texas",
+       "name": "Texas joins the Union",
+       "kind": "event",
+       "when": "December 1845",
+       "says": "Annexation led Mexico to break off relations with the United States.",
+       "evidence": [
+        {
+         "source": "tex",
+         "quote": "Texas was admitted into the United States on December 29."
+        },
+        {
+         "source": "tex",
+         "quote": "caused Mexico to sever diplomatic relations with United States"
+        }
+       ]
+      },
+      {
+       "id": "border",
+       "name": "A disputed border",
+       "kind": "event",
+       "when": "",
+       "says": "Mexico said Texas ended at the Nueces River. The United States claimed land to the Rio Grande.",
+       "evidence": [
+        {
+         "source": "tex",
+         "quote": "The Mexicans, however, argued that the border only extended to the Nueces River, north of the Rio Grande."
+        },
+        {
+         "record": "mexican-american-war",
+         "quote": "disputed territory between the Nueces River and the Rio Grande"
+        }
+       ]
+      },
+      {
+       "id": "offer",
+       "name": "An offer to buy",
+       "kind": "event",
+       "when": "",
+       "says": "Polk’s envoy was sent to negotiate the purchase of the disputed land.",
+       "evidence": [
+        {
+         "source": "tex",
+         "quote": "negotiate the purchase of the disputed areas along the Texas-Mexican border"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Who was in it",
+     "points": [
+      {
+       "id": "polk",
+       "name": "James K. Polk",
+       "kind": "person",
+       "when": "1846",
+       "says": "Sent troops into the disputed land and asked for war after a clash there.",
+       "evidence": [
+        {
+         "person": "james-k-polk",
+         "quote": "Sent troops into land disputed with Mexico"
+        }
+       ]
+      },
+      {
+       "id": "scott",
+       "name": "Winfield Scott",
+       "kind": "person",
+       "when": "1847",
+       "says": "Took Mexico City, and set up military courts for U.S. soldiers who committed crimes.",
+       "evidence": [
+        {
+         "record": "mexican-american-war",
+         "quote": "Scott imposed martial law"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "huamantla",
+       "name": "Huamantla",
+       "kind": "event",
+       "when": "October 1847",
+       "says": "U.S. troops “murdered dozens of Mexicans, raped scores of women, and burned many homes”, the Army’s own history says.",
+       "evidence": [
+        {
+         "record": "mexican-american-war",
+         "quote": "murdered dozens of Mexicans"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What followed",
+     "points": [
+      {
+       "id": "treaty",
+       "name": "Treaty of Guadalupe Hidalgo",
+       "kind": "law",
+       "when": "February 1848",
+       "says": "Nearly half of Mexico went to the United States, for $15 million.",
+       "evidence": [
+        {
+         "record": "mexican-american-war",
+         "quote": "transferred nearly half of Mexico's territory"
+        },
+        {
+         "source": "tex",
+         "quote": "in exchange for a $15 million lump sum payment"
+        }
+       ]
+      },
+      {
+       "id": "wilmot",
+       "name": "Slavery in the new land",
+       "kind": "law",
+       "when": "",
+       "says": "A proposal to ban slavery in land taken from Mexico set off a political firestorm.",
+       "evidence": [
+        {
+         "source": "tex",
+         "quote": "neither slavery nor involuntary servitude shall ever exist"
+        },
+        {
+         "source": "tex",
+         "quote": "it nonetheless provoked a political firestorm"
+        }
+       ],
+       "web": "civil-war"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "border",
+     "to": "polk",
+     "says": "Polk ordered troops into the land between the two rivers.",
+     "evidence": [
+      {
+       "source": "tex",
+       "quote": "to move his forces into the disputed lands that lay between the Nueces and Rio Grande rivers"
+      }
+     ]
+    },
+    {
+     "from": "treaty",
+     "to": "wilmot",
+     "says": "The dispute was over slavery in the land that Mexico gave up.",
+     "evidence": [
+      {
+       "source": "tex",
+       "quote": "neither slavery nor involuntary servitude shall ever exist"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "civil-war",
+   "title": "American Civil War",
+   "when": "1861 to 1865",
+   "question": "What was the Civil War fought over?",
+   "short": "Eleven states left the Union to preserve slavery, and said so in their own words. The war ended slavery in law. It was the deadliest war in U.S. history.",
+   "record": "american-civil-war",
+   "strands": [
+    {
+     "name": "Why it began",
+     "points": [
+      {
+       "id": "slavery",
+       "name": "Slavery",
+       "kind": "event",
+       "when": "1619 to 1865",
+       "says": "Nearly 4 million people were enslaved by 1860.",
+       "evidence": [
+        {
+         "record": "slavery-united-states",
+         "quote": "reaching nearly 4 million by 1860"
+        },
+        {
+         "record": "american-civil-war",
+         "quote": "seceded to preserve slavery"
+        }
+       ],
+       "open": "slavery-united-states"
+      },
+      {
+       "id": "mississippi",
+       "name": "Mississippi’s own words",
+       "kind": "law",
+       "when": "January 1861",
+       "says": "“Our position is thoroughly identified with the institution of slavery.”",
+       "evidence": [
+        {
+         "source": "miss",
+         "quote": "Our position is thoroughly identified with the institution of slavery"
+        }
+       ]
+      },
+      {
+       "id": "west",
+       "name": "The fight over the West",
+       "kind": "event",
+       "when": "from 1846",
+       "says": "The question of slavery in land taken from Mexico festered until the Confederacy fell.",
+       "evidence": [
+        {
+         "source": "tex",
+         "quote": "continue to fester until the defeat of the Confederacy in 1865"
+        }
+       ],
+       "web": "mexican-american-war"
+      },
+      {
+       "id": "sumter",
+       "name": "Fort Sumter",
+       "kind": "event",
+       "when": "April 1861",
+       "says": "The war began when Confederate forces opened fire.",
+       "evidence": [
+        {
+         "record": "american-civil-war",
+         "quote": "war began when Confederate forces fired on Fort Sumter"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Who was in it",
+     "points": [
+      {
+       "id": "lincoln",
+       "name": "Abraham Lincoln",
+       "kind": "person",
+       "when": "1861 to 1865",
+       "says": "Led the Union to victory.",
+       "evidence": [
+        {
+         "person": "abraham-lincoln",
+         "quote": "Led the Union to victory in the Civil War."
+        }
+       ]
+      },
+      {
+       "id": "soldiers",
+       "name": "Black Union troops",
+       "kind": "military",
+       "when": "from 1863",
+       "says": "Almost 200,000 Black soldiers and sailors fought for the Union.",
+       "evidence": [
+        {
+         "record": "emancipation-proclamation",
+         "quote": "Almost 200,000 Black soldiers and sailors"
+        }
+       ]
+      },
+      {
+       "id": "douglass",
+       "name": "Frederick Douglass",
+       "kind": "person",
+       "when": "",
+       "says": "Recruited Black men for the Union army and pressed Lincoln for equal pay.",
+       "evidence": [
+        {
+         "person": "frederick-douglass",
+         "quote": "Recruited Black men for the Union army"
+        }
+       ]
+      },
+      {
+       "id": "europe",
+       "name": "Britain stays neutral",
+       "kind": "government",
+       "when": "1861",
+       "says": "The South hoped its cotton would bring Britain in. No foreign government ever recognized the Confederacy.",
+       "evidence": [
+        {
+         "source": "csa",
+         "quote": "would naturally ally their governments to the Confederacy, especially Great Britain"
+        },
+        {
+         "source": "csa",
+         "quote": "fail to achieve diplomatic recognition by even a single foreign government"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "andersonville",
+       "name": "Andersonville prison",
+       "kind": "event",
+       "when": "1864 to 1865",
+       "says": "Nearly 13,000 of 45,000 Union prisoners died. The commander was tried and executed.",
+       "evidence": [
+        {
+         "record": "american-civil-war",
+         "quote": "nearly 13,000 of 45,000 prisoners died"
+        },
+        {
+         "record": "american-civil-war",
+         "quote": "convicted of conspiracy and murder"
+        }
+       ]
+      },
+      {
+       "id": "pillow",
+       "name": "Fort Pillow",
+       "kind": "event",
+       "when": "April 1864",
+       "says": "Confederate troops killed Black soldiers, some after they surrendered, by survivors’ accounts.",
+       "evidence": [
+        {
+         "record": "american-civil-war",
+         "quote": "At Fort Pillow, Tennessee"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What followed",
+     "points": [
+      {
+       "id": "emancipation",
+       "name": "Emancipation Proclamation",
+       "kind": "law",
+       "when": "January 1863",
+       "says": "Declared enslaved people free in the states in rebellion.",
+       "evidence": [
+        {
+         "record": "emancipation-proclamation",
+         "quote": "declared that enslaved people in the states"
+        }
+       ],
+       "open": "emancipation-proclamation"
+      },
+      {
+       "id": "amendments",
+       "name": "13th, 14th and 15th Amendments",
+       "kind": "law",
+       "when": "1865 to 1870",
+       "says": "Abolished slavery, promised equal protection and barred denying the vote by race.",
+       "evidence": [
+        {
+         "record": "reconstruction-amendments",
+         "quote": "abolished slavery except as punishment for a crime"
+        },
+        {
+         "record": "reconstruction-amendments",
+         "quote": "barred denying the vote"
+        }
+       ],
+       "open": "reconstruction-amendments"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "emancipation",
+     "to": "soldiers",
+     "says": "The proclamation let Black men join the armed services.",
+     "evidence": [
+      {
+       "record": "emancipation-proclamation",
+       "quote": "It also allowed Black men to be received"
+      }
+     ]
+    },
+    {
+     "from": "west",
+     "to": "slavery",
+     "says": "The dispute was whether slavery would spread to new territory.",
+     "evidence": [
+      {
+       "source": "tex",
+       "quote": "neither slavery nor involuntary servitude shall ever exist"
+      }
+     ]
+    },
+    {
+     "from": "douglass",
+     "to": "lincoln",
+     "says": "They met. Douglass pressed for equal pay for Black soldiers.",
+     "evidence": [
+      {
+       "person": "frederick-douglass",
+       "quote": "met Lincoln to press for equal pay"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spanish-american-war",
+   "title": "Spanish–American War",
+   "when": "1898 to 1902",
+   "question": "How did a war to free Cuba become a war in the Philippines?",
+   "short": "Spain’s cruelty in Cuba was real, and a ship’s mysterious explosion turned anger into war. Within months the United States held Puerto Rico, Guam, Hawaii and the Philippines. Filipinos who wanted independence then fought the United States.",
+   "record": "spanish-american-war",
+   "strands": [
+    {
+     "name": "Why it began",
+     "points": [
+      {
+       "id": "cuba",
+       "name": "Cuba’s fight for freedom",
+       "kind": "movement",
+       "when": "from 1895",
+       "says": "Cubans had been fighting Spanish rule for three years.",
+       "evidence": [
+        {
+         "source": "sp",
+         "quote": "preceded by three years of fighting by Cuban revolutionaries to gain independence from Spanish colonial rule"
+        }
+       ]
+      },
+      {
+       "id": "camps",
+       "name": "Spain’s camps",
+       "kind": "event",
+       "when": "1890s",
+       "says": "Spain forced rural Cubans into guarded towns where many starved.",
+       "evidence": [
+        {
+         "record": "spanish-american-war",
+         "quote": "forced rural Cubans into fortified towns and camps"
+        }
+       ]
+      },
+      {
+       "id": "maine",
+       "name": "USS Maine explodes",
+       "kind": "event",
+       "when": "February 1898",
+       "says": "The battleship sank in Havana harbor “under mysterious circumstances”.",
+       "evidence": [
+        {
+         "source": "sp",
+         "quote": "exploded and sank in Havana harbor under mysterious circumstances on February 15, 1898"
+        }
+       ]
+      },
+      {
+       "id": "press",
+       "name": "Yellow journalism",
+       "kind": "organization",
+       "when": "1898",
+       "says": "Papers printed rumors of plots. They helped push toward war but did not cause it alone.",
+       "evidence": [
+        {
+         "source": "yj",
+         "quote": "published rumors of plots to sink the ship"
+        },
+        {
+         "source": "yj",
+         "quote": "it did not by itself cause the war"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Who was in it",
+     "points": [
+      {
+       "id": "mckinley",
+       "name": "William McKinley",
+       "kind": "person",
+       "when": "April 1898",
+       "says": "Asked Congress for authority to end the fighting in Cuba, and later took the Philippines.",
+       "evidence": [
+        {
+         "source": "sp",
+         "quote": "asked Congress for authorization to end the fighting in Cuba"
+        },
+        {
+         "person": "william-mckinley",
+         "quote": "Took control of the Philippines"
+        }
+       ]
+      },
+      {
+       "id": "aguinaldo",
+       "name": "Emilio Aguinaldo",
+       "kind": "person",
+       "when": "February 1899",
+       "says": "Led the Filipino nationalists who fought U.S. forces.",
+       "evidence": [
+        {
+         "source": "ph",
+         "quote": "fighting broke out between American forces and Filipino nationalists led by Emilio Aguinaldo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "ph-war",
+       "name": "War in the Philippines",
+       "kind": "event",
+       "when": "1899 to 1902",
+       "says": "As many as 200,000 Filipino civilians died from violence, famine and disease.",
+       "evidence": [
+        {
+         "source": "ph",
+         "quote": "As many as 200,000 Filipino civilians died from violence, famine, and disease."
+        }
+       ],
+       "open": "philippine-american-war"
+      },
+      {
+       "id": "samar",
+       "name": "Samar",
+       "kind": "event",
+       "when": "1901",
+       "says": "General Jacob Smith ordered a campaign of killing and burning. He was convicted, but only admonished.",
+       "evidence": [
+        {
+         "record": "philippine-american-war",
+         "quote": "ordered a campaign of killing and burning"
+        },
+        {
+         "record": "philippine-american-war",
+         "quote": "sentenced only to be admonished"
+        }
+       ],
+       "open": "samar-campaign-1901"
+      },
+      {
+       "id": "dajo",
+       "name": "Bud Dajo",
+       "kind": "event",
+       "when": "March 1906",
+       "says": "U.S. troops killed virtually everyone in a crater where Moro families had taken refuge.",
+       "evidence": [
+        {
+         "record": "bud-dajo-massacre",
+         "quote": "Virtually everyone in the crater was killed"
+        }
+       ],
+       "open": "bud-dajo-massacre"
+      }
+     ]
+    },
+    {
+     "name": "What followed",
+     "points": [
+      {
+       "id": "empire",
+       "name": "Guam and Puerto Rico",
+       "kind": "law",
+       "when": "December 1898",
+       "says": "Spain gave both to the United States and sold it the Philippines for $20 million.",
+       "evidence": [
+        {
+         "source": "sp",
+         "quote": "the treaty also forced Spain to cede Guam and Puerto Rico to the United States."
+        },
+        {
+         "source": "sp",
+         "quote": "Spain also agreed to sell the Philippines to the United States for the sum of $20 million."
+        }
+       ]
+      },
+      {
+       "id": "hawaii",
+       "name": "Hawaii annexed",
+       "kind": "event",
+       "when": "1898",
+       "says": "The administration used the war as a pretext to take the independent state of Hawaii.",
+       "evidence": [
+        {
+         "source": "sp",
+         "quote": "The McKinley Administration also used the war as a pretext to annex the independent state of Hawaii."
+        }
+       ],
+       "open": "overthrow-of-hawaii"
+      },
+      {
+       "id": "indep",
+       "name": "Philippine independence",
+       "kind": "outcome",
+       "when": "1946",
+       "says": "Promised in 1916 and granted in 1946.",
+       "evidence": [
+        {
+         "source": "ph",
+         "quote": "in 1916, the Jones Act promised the nation eventual independence"
+        },
+        {
+         "source": "ph",
+         "quote": "the U.S. granted independence in 1946"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "maine",
+     "to": "press",
+     "says": "Hearst and Pulitzer’s papers printed rumors about who sank the ship.",
+     "evidence": [
+      {
+       "source": "yj",
+       "quote": "published rumors of plots to sink the ship"
+      }
+     ]
+    },
+    {
+     "from": "empire",
+     "to": "ph-war",
+     "says": "Fighting began two days before the Senate ratified the treaty that handed over the Philippines.",
+     "evidence": [
+      {
+       "record": "philippine-american-war",
+       "quote": "two days before the U.S. Senate ratified the treaty"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "world-war-i",
+   "title": "World War I",
+   "when": "1914 to 1918",
+   "question": "Why did the United States join a European war?",
+   "short": "A murder in 1914 set off a chain of alliances. The United States stayed out until 1917, when German submarines attacked its shipping and Germany offered Mexico an alliance. The peace treaty left Germans with a lasting grievance.",
+   "record": "world-war-i",
+   "strands": [
+    {
+     "name": "Why it began",
+     "points": [
+      {
+       "id": "archduke",
+       "name": "Franz Ferdinand killed",
+       "kind": "event",
+       "when": "June 1914",
+       "says": "The heir to Austria-Hungary’s throne and his wife were assassinated.",
+       "evidence": [
+        {
+         "source": "iwm",
+         "quote": "Archduke Franz Ferdinand, the heir to the Austro-Hungarian throne, and his wife were assassinated"
+        }
+       ]
+      },
+      {
+       "id": "alliances",
+       "name": "The alliances",
+       "kind": "law",
+       "when": "1914",
+       "says": "Austria-Hungary, encouraged by Germany, declared war on Serbia.",
+       "evidence": [
+        {
+         "source": "iwm",
+         "quote": "Austria-Hungary, with German encouragement, declared war on Serbia on 28 July."
+        }
+       ]
+      },
+      {
+       "id": "belgium",
+       "name": "Belgium invaded",
+       "kind": "event",
+       "when": "August 1914",
+       "says": "Germany broke Belgium’s neutrality. That helped bring Britain into the war.",
+       "evidence": [
+        {
+         "source": "iwm",
+         "quote": "Germany's violation of Belgian neutrality and British fears of German domination in Europe"
+        },
+        {
+         "record": "world-war-i",
+         "quote": "After invading Belgium and France"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Why America joined",
+     "points": [
+      {
+       "id": "subs",
+       "name": "Submarine attacks",
+       "kind": "event",
+       "when": "1917",
+       "says": "Germany’s attacks on passenger and merchant ships were the main reason.",
+       "evidence": [
+        {
+         "source": "w1",
+         "quote": "Germany’s resumption of submarine attacks on passenger and merchant ships in 1917 became the primary motivation"
+        }
+       ]
+      },
+      {
+       "id": "zimmermann",
+       "name": "Zimmermann Telegram",
+       "kind": "event",
+       "when": "1917",
+       "says": "Germany offered to help Mexico recover land it had lost to the United States.",
+       "evidence": [
+        {
+         "source": "w1",
+         "quote": "Germany would help Mexico recover the territory it had ceded to the United States"
+        }
+       ],
+       "web": "mexican-american-war"
+      },
+      {
+       "id": "wilson",
+       "name": "Woodrow Wilson",
+       "kind": "person",
+       "when": "April 1917",
+       "says": "Asked Congress for war. Historians still debate his exact reasons.",
+       "evidence": [
+        {
+         "source": "w1",
+         "quote": "went before a joint session of Congress to request a declaration of war against Germany"
+        },
+        {
+         "source": "w1",
+         "quote": "The precise reasons for Wilson’s decision to choose war in 1917 remain the subject of debate among historians"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "civilians",
+       "name": "Belgian and French civilians",
+       "kind": "event",
+       "when": "autumn 1914",
+       "says": "The German army killed some 6,500.",
+       "evidence": [
+        {
+         "record": "world-war-i",
+         "quote": "killed some 6,500 Belgian and French civilians"
+        }
+       ]
+      },
+      {
+       "id": "gas",
+       "name": "Poison gas",
+       "kind": "event",
+       "when": "April 1915",
+       "says": "First used on a large scale by Germany at Ypres, then for the rest of the war.",
+       "evidence": [
+        {
+         "record": "world-war-i",
+         "quote": "made the war's first major gas attack"
+        }
+       ]
+      },
+      {
+       "id": "armenians",
+       "name": "Armenian genocide",
+       "kind": "event",
+       "when": "1915 to 1923",
+       "says": "The Ottoman government deported and killed Armenians during the war.",
+       "evidence": [
+        {
+         "record": "world-war-i",
+         "quote": "carried out the deportation and mass killing of Armenians"
+        }
+       ],
+       "open": "armenian-genocide"
+      }
+     ]
+    },
+    {
+     "name": "What followed",
+     "points": [
+      {
+       "id": "versailles",
+       "name": "Treaty of Versailles",
+       "kind": "law",
+       "when": "1919",
+       "says": "Germany had to accept blame for the war and pay reparations.",
+       "evidence": [
+        {
+         "source": "ver",
+         "quote": "the liability to pay financial reparations to the Allies"
+        },
+        {
+         "source": "ver",
+         "quote": "the Germans accepted responsibility for the war"
+        }
+       ]
+      },
+      {
+       "id": "arms",
+       "name": "Arms makers’ profits",
+       "kind": "investigation",
+       "when": "1934 to 1936",
+       "says": "A Senate inquiry noted enormous profits, but little hard evidence of a conspiracy to start the war.",
+       "evidence": [
+        {
+         "source": "nye",
+         "quote": "reaped enormous profits at the cost of more than 53,000 American battle deaths."
+        },
+        {
+         "source": "nye",
+         "quote": "found little hard evidence of an active conspiracy among arms makers."
+        }
+       ],
+       "web": "follow-the-money"
+      },
+      {
+       "id": "league",
+       "name": "League of Nations",
+       "kind": "organization",
+       "when": "1920",
+       "says": "Wilson believed it would prevent future wars. The Senate rejected the treaty.",
+       "evidence": [
+        {
+         "source": "ver",
+         "quote": "U.S. President Woodrow Wilson was a strong advocate of the League as he believed it would prevent future wars."
+        },
+        {
+         "source": "ver",
+         "quote": "In a final vote on March 19, 1920, the Treaty of Versailles fell short of ratification by seven votes."
+        }
+       ]
+      },
+      {
+       "id": "grievance",
+       "name": "A German grievance",
+       "kind": "event",
+       "when": "1920s",
+       "says": "Far-right parties, including the Nazis, won support by promising to undo the treaty.",
+       "evidence": [
+        {
+         "source": "ush",
+         "quote": "Revision of the Versailles Treaty was one of the platforms that gave radical right-wing parties in Germany"
+        },
+        {
+         "source": "ver",
+         "quote": "Germans grew to resent the harsh conditions imposed by the Treaty of Versailles."
+        }
+       ],
+       "web": "world-war-ii"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "subs",
+     "to": "wilson",
+     "says": "Wilson cited the submarine attacks when he asked for war.",
+     "evidence": [
+      {
+       "source": "w1",
+       "quote": "Germany’s resumption of submarine attacks on passenger and merchant ships in 1917 became the primary motivation"
+      }
+     ]
+    },
+    {
+     "from": "wilson",
+     "to": "league",
+     "says": "Wilson was one of its strongest supporters.",
+     "evidence": [
+      {
+       "source": "ver",
+       "quote": "U.S. President Woodrow Wilson was a strong advocate of the League as he believed it would prevent future wars."
+      }
+     ]
+    },
+    {
+     "from": "versailles",
+     "to": "grievance",
+     "says": "The treaty’s terms became the grievance.",
+     "evidence": [
+      {
+       "source": "ver",
+       "quote": "Germans grew to resent the harsh conditions imposed by the Treaty of Versailles."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "world-war-ii",
+   "title": "World War II",
+   "when": "1939 to 1945",
+   "question": "Why did America fight, and what did the war leave behind?",
+   "short": "Germany and Japan went to war for conquest. The United States first sent aid, then fought after Pearl Harbor. The war ended the Nazi and Japanese empires. It also left the atomic bomb, trials that refused to accept rank as an excuse, and a divided Korea.",
+   "record": "world-war-ii",
+   "strands": [
+    {
+     "name": "Why it began",
+     "points": [
+      {
+       "id": "grievance",
+       "name": "Anger over Versailles",
+       "kind": "event",
+       "when": "1920s",
+       "says": "The Nazis promised to rearm Germany and take back territory.",
+       "evidence": [
+        {
+         "source": "ush",
+         "quote": "Promises to rearm, reclaim German territory, remilitarize the Rhineland, and regain European and world prominence"
+        }
+       ],
+       "web": "world-war-i"
+      },
+      {
+       "id": "poland",
+       "name": "Poland invaded",
+       "kind": "event",
+       "when": "September 1939",
+       "says": "Germany’s invasion began the war in Europe.",
+       "evidence": [
+        {
+         "record": "world-war-ii",
+         "quote": "began with Germany's invasion of Poland"
+        }
+       ]
+      },
+      {
+       "id": "china",
+       "name": "Japan’s war in China",
+       "kind": "event",
+       "when": "from 1937",
+       "says": "Japan had been at war in China for two years before Europe’s war began.",
+       "evidence": [
+        {
+         "record": "world-war-ii",
+         "quote": "Japan had been at war in China since 1937"
+        }
+       ],
+       "open": "japan-war-crimes-asia"
+      }
+     ]
+    },
+    {
+     "name": "Why America joined",
+     "points": [
+      {
+       "id": "lendlease",
+       "name": "Lend-Lease",
+       "kind": "law",
+       "when": "1941",
+       "says": "Sent aid to the countries fighting Nazi Germany, while many Americans opposed joining another war.",
+       "evidence": [
+        {
+         "source": "ll",
+         "quote": "Lend-Lease was designed to serve America’s interest in defeating Nazi Germany"
+        },
+        {
+         "source": "ll",
+         "quote": "Many Americans opposed involving the United States in another war."
+        }
+       ]
+      },
+      {
+       "id": "embargo",
+       "name": "Oil and steel cut off",
+       "kind": "law",
+       "when": "1940 to 1941",
+       "says": "Japan’s military relied on American oil and steel. Washington restricted trade, then froze Japan’s assets.",
+       "evidence": [
+        {
+         "source": "pearl",
+         "quote": "The United States was the main supplier of the oil, steel, iron, and other commodities needed by the Japanese military"
+        },
+        {
+         "source": "pearl",
+         "quote": "freezing Japanese assets in U.S. banks"
+        }
+       ]
+      },
+      {
+       "id": "pearl",
+       "name": "Pearl Harbor",
+       "kind": "event",
+       "when": "December 1941",
+       "says": "Japan bombed the U.S. fleet. The United States declared war the next day.",
+       "evidence": [
+        {
+         "source": "pearl",
+         "quote": "Japanese planes bombed the U.S. fleet at Pearl Harbor on December 7, 1941"
+        },
+        {
+         "source": "pearl",
+         "quote": "The following day, the United States declared war on Japan"
+        }
+       ]
+      },
+      {
+       "id": "fdr",
+       "name": "Franklin D. Roosevelt",
+       "kind": "person",
+       "when": "",
+       "says": "Proposed Lend-Lease and led the country in the war.",
+       "evidence": [
+        {
+         "person": "franklin-d-roosevelt",
+         "quote": "Led the country in World War II"
+        },
+        {
+         "source": "ll",
+         "quote": "On December 17, President Roosevelt proposed a new initiative that would be known as Lend-Lease"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "holocaust",
+       "name": "The Holocaust",
+       "kind": "event",
+       "when": "1941 to 1945",
+       "says": "Nazi Germany murdered six million Jews.",
+       "evidence": [
+        {
+         "record": "world-war-ii",
+         "quote": "Nazi Germany murdered six million Jews"
+        }
+       ],
+       "open": "holocaust"
+      },
+      {
+       "id": "nanjing",
+       "name": "Nanjing",
+       "kind": "event",
+       "when": "1937 to 1938",
+       "says": "Japanese troops killed more than 200,000 civilians and prisoners, the Tokyo tribunal estimated.",
+       "evidence": [
+        {
+         "record": "world-war-ii",
+         "quote": "more than 200,000 civilians and prisoners were murdered in and around Nanjing"
+        }
+       ],
+       "open": "nanjing-massacre"
+      },
+      {
+       "id": "hiroshima",
+       "name": "Hiroshima and Nagasaki",
+       "kind": "event",
+       "when": "August 1945",
+       "says": "The United States dropped atomic bombs on two cities. Most of the dead were civilians.",
+       "evidence": [
+        {
+         "record": "hiroshima-nagasaki",
+         "quote": "Most of the dead were civilians"
+        }
+       ],
+       "open": "hiroshima-nagasaki"
+      },
+      {
+       "id": "camps",
+       "name": "Japanese Americans imprisoned",
+       "kind": "event",
+       "when": "1942 to 1946",
+       "says": "About 120,000 people were forced from their homes without charges.",
+       "evidence": [
+        {
+         "record": "japanese-american-incarceration",
+         "quote": "were forced from their homes"
+        }
+       ],
+       "open": "japanese-american-incarceration"
+      }
+     ]
+    },
+    {
+     "name": "What followed",
+     "points": [
+      {
+       "id": "nuremberg",
+       "name": "Nuremberg trials",
+       "kind": "investigation",
+       "when": "1945 to 1949",
+       "says": "Tried Nazi leaders and rejected high office as a defense.",
+       "evidence": [
+        {
+         "record": "nuremberg-trials",
+         "quote": "tried 22 major Nazi leaders"
+        },
+        {
+         "record": "nuremberg-trials",
+         "quote": "made official position, even as head of state, no defence"
+        }
+       ],
+       "open": "nuremberg-trials"
+      },
+      {
+       "id": "un",
+       "name": "United Nations",
+       "kind": "organization",
+       "when": "June 1945",
+       "says": "Fifty nations met to replace the League of Nations.",
+       "evidence": [
+        {
+         "record": "united-nations-charter",
+         "quote": "Representatives of 50 nations"
+        },
+        {
+         "record": "united-nations-charter",
+         "quote": "The need to replace the League of Nations"
+        }
+       ],
+       "open": "united-nations-charter"
+      },
+      {
+       "id": "korea",
+       "name": "Korea divided",
+       "kind": "event",
+       "when": "after the war",
+       "says": "The United States and the Soviet Union split it at the 38th parallel, meant to be temporary.",
+       "evidence": [
+        {
+         "source": "kor",
+         "quote": "the United States and the Soviet Union agreed to temporarily divide Korea at the 38th parallel"
+        }
+       ],
+       "web": "korean-war"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "china",
+     "to": "embargo",
+     "says": "Washington moved to restrict trade as Japan’s war in China went on.",
+     "evidence": [
+      {
+       "source": "pearl",
+       "quote": "a gradual move towards an embargo on the trade of all militarily useful items with Japan"
+      }
+     ]
+    },
+    {
+     "from": "holocaust",
+     "to": "nuremberg",
+     "says": "Evidence of the Holocaust was put before the tribunal.",
+     "evidence": [
+      {
+       "record": "holocaust",
+       "quote": "entered as evidence at the International Military Tribunal at Nuremberg"
+      }
+     ]
+    },
+    {
+     "from": "fdr",
+     "to": "camps",
+     "says": "Roosevelt signed the order.",
+     "evidence": [
+      {
+       "person": "franklin-d-roosevelt",
+       "quote": "Signed Executive Order 9066"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "korean-war",
+   "title": "Korean War",
+   "when": "1950 to 1953",
+   "question": "Why did Americans fight in Korea?",
+   "short": "Korea was split after World War II, and each side had a powerful backer. When the North invaded, President Truman saw world communism on the march. Three years of fighting ended near where it started, and no peace treaty has been signed.",
+   "record": "korean-war",
+   "strands": [
+    {
+     "name": "Why it began",
+     "points": [
+      {
+       "id": "split",
+       "name": "Korea divided",
+       "kind": "event",
+       "when": "after 1945",
+       "says": "The United States and the Soviet Union divided it at the 38th parallel.",
+       "evidence": [
+        {
+         "source": "kor",
+         "quote": "the United States and the Soviet Union agreed to temporarily divide Korea at the 38th parallel"
+        }
+       ],
+       "web": "world-war-ii"
+      },
+      {
+       "id": "rhee",
+       "name": "Syngman Rhee",
+       "kind": "person",
+       "when": "",
+       "says": "Led the South, backed by the United States.",
+       "evidence": [
+        {
+         "source": "kor",
+         "quote": "the United States backed Syngman Rhee in the Republic of Korea in the south."
+        }
+       ]
+      },
+      {
+       "id": "kim",
+       "name": "Kim Il-sung",
+       "kind": "person",
+       "when": "June 1950",
+       "says": "Led the North, backed by the Soviet Union. His army invaded the South.",
+       "evidence": [
+        {
+         "source": "kor",
+         "quote": "The Soviets supported Kim Il Song in the Democratic People's Republic of Korea in the north"
+        },
+        {
+         "source": "kor",
+         "quote": "Kim's army attacked the South in June 1950 almost conquering the entire peninsula."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Why America joined",
+     "points": [
+      {
+       "id": "truman",
+       "name": "Harry S. Truman",
+       "kind": "person",
+       "when": "June 27, 1950",
+       "says": "Said communism had moved past subversion to conquest, and sent air and sea forces.",
+       "evidence": [
+        {
+         "source": "tru",
+         "quote": "communism has passed beyond the use of subversion to conquer independent nations"
+        },
+        {
+         "source": "tru",
+         "quote": "I have ordered United States air and sea forces to give the Korean Government troops cover and support."
+        }
+       ]
+      },
+      {
+       "id": "un",
+       "name": "UN Security Council",
+       "kind": "organization",
+       "when": "June 1950",
+       "says": "Called the attack “a breach of the peace” while the Soviet Union was absent.",
+       "evidence": [
+        {
+         "record": "korean-war",
+         "quote": "with the Soviet Union absent"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "bodo",
+       "name": "Bodo League killings",
+       "kind": "event",
+       "when": "summer 1950",
+       "says": "South Korean police and soldiers executed tens of thousands of suspected leftists.",
+       "evidence": [
+        {
+         "record": "korean-war",
+         "quote": "tens of thousands of members of the National Guidance League"
+        }
+       ]
+      },
+      {
+       "id": "nogunri",
+       "name": "No Gun Ri",
+       "kind": "event",
+       "when": "July 1950",
+       "says": "U.S. soldiers fired on refugees.",
+       "evidence": [
+        {
+         "record": "korean-war",
+         "quote": "U.S. soldiers fired on refugees at No Gun Ri"
+        }
+       ],
+       "open": "no-gun-ri-massacre"
+      },
+      {
+       "id": "taejon",
+       "name": "Taejon",
+       "kind": "event",
+       "when": "1950",
+       "says": "North Korean forces killed thousands of civilians and prisoners.",
+       "evidence": [
+        {
+         "record": "korean-war",
+         "quote": "civilians and prisoners at Taejon"
+        }
+       ]
+      },
+      {
+       "id": "napalm",
+       "name": "Bombing of the North",
+       "kind": "event",
+       "when": "1950 to 1953",
+       "says": "The air war dropped 386,037 tons of bombs and leveled cities and towns.",
+       "evidence": [
+        {
+         "record": "korean-war",
+         "quote": "386,037 tons of bombs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What followed",
+     "points": [
+      {
+       "id": "armistice",
+       "name": "Armistice, no peace",
+       "kind": "law",
+       "when": "July 1953",
+       "says": "The fighting stopped. No peace treaty has been signed.",
+       "evidence": [
+        {
+         "record": "korean-war",
+         "quote": "The armistice was signed at Panmunjom"
+        },
+        {
+         "record": "korean-war",
+         "quote": "No peace treaty has been signed"
+        }
+       ]
+      },
+      {
+       "id": "spending",
+       "name": "Cold War military budget",
+       "kind": "law",
+       "when": "1950 to 1953",
+       "says": "Defense spending almost tripled as a share of the economy.",
+       "evidence": [
+        {
+         "source": "nsc",
+         "quote": "almost tripled defense spending as a percentage of the gross domestic product between 1950 and 1953"
+        }
+       ]
+      },
+      {
+       "id": "indochina",
+       "name": "More aid for France in Vietnam",
+       "kind": "law",
+       "when": "June 27, 1950",
+       "says": "The same Truman statement sent more military help to French forces in Indochina.",
+       "evidence": [
+        {
+         "source": "tru",
+         "quote": "military assistance to the forces of France and the Associated States in Indochina"
+        }
+       ],
+       "web": "vietnam-war"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "truman",
+     "to": "indochina",
+     "says": "Both decisions were announced in one statement.",
+     "evidence": [
+      {
+       "source": "tru",
+       "quote": "military assistance to the forces of France and the Associated States in Indochina"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vietnam-war",
+   "title": "Vietnam War",
+   "when": "1954 to 1975",
+   "question": "How did America get into Vietnam, and what was the public told?",
+   "short": "The United States backed France, then a new government in the South, to stop communism spreading. A reported attack that did not happen helped win Congress’s approval for wider war. Leaked papers later showed how the decisions were made.",
+   "record": "vietnam-war",
+   "strands": [
+    {
+     "name": "Why it began",
+     "points": [
+      {
+       "id": "france",
+       "name": "France defeated",
+       "kind": "event",
+       "when": "May 1954",
+       "says": "The United States had backed France in Indochina. Vietnamese nationalists beat it at Dien Bien Phu.",
+       "evidence": [
+        {
+         "source": "dbp",
+         "quote": "supported the failing French regime in Indochina"
+        },
+        {
+         "source": "dbp",
+         "quote": "fell after a four month siege led by Vietnamese nationalist Ho Chi Minh"
+        }
+       ]
+      },
+      {
+       "id": "domino",
+       "name": "The domino theory",
+       "kind": "event",
+       "when": "1954",
+       "says": "President Eisenhower argued that if one country fell to communism, the rest would follow.",
+       "evidence": [
+        {
+         "source": "dbp",
+         "quote": "if one country fell to communism, the rest of them would follow"
+        }
+       ]
+      },
+      {
+       "id": "geneva",
+       "name": "Geneva Accords",
+       "kind": "law",
+       "when": "1954",
+       "says": "Split Vietnam for a time and called for elections in 1956. The United States did not sign that agreement.",
+       "evidence": [
+        {
+         "source": "dbp",
+         "quote": "a temporary division of the country along the 17th parallel"
+        },
+        {
+         "source": "dbp",
+         "quote": "called for general elections in 1956"
+        },
+        {
+         "source": "dbp",
+         "quote": "The United States did not sign the second agreement"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "How it grew",
+     "points": [
+      {
+       "id": "kennedy",
+       "name": "John F. Kennedy",
+       "kind": "person",
+       "when": "1961 to 1963",
+       "says": "Raised U.S. forces to 16,000 military advisers.",
+       "evidence": [
+        {
+         "person": "john-f-kennedy",
+         "quote": "Increased U.S. forces in Vietnam to 16,000 military advisers"
+        }
+       ]
+      },
+      {
+       "id": "tonkin",
+       "name": "Gulf of Tonkin",
+       "kind": "event",
+       "when": "August 1964",
+       "says": "A second attack was reported that did not happen. Congress gave the president broad war powers.",
+       "evidence": [
+        {
+         "record": "gulf-of-tonkin-incident",
+         "quote": "Later evidence shows the August 4 attack did not happen"
+        },
+        {
+         "record": "gulf-of-tonkin-incident",
+         "quote": "Congress passed the Gulf of Tonkin Resolution"
+        }
+       ],
+       "open": "gulf-of-tonkin-incident"
+      },
+      {
+       "id": "johnson",
+       "name": "Lyndon B. Johnson",
+       "kind": "person",
+       "when": "1964 to 1968",
+       "says": "Troop numbers passed 500,000 within three years of his request to Congress.",
+       "evidence": [
+        {
+         "person": "lyndon-b-johnson",
+         "quote": "U.S. troops in Vietnam surpassed 500,000 within three years"
+        }
+       ]
+      },
+      {
+       "id": "mcnamara",
+       "name": "Robert McNamara",
+       "kind": "person",
+       "when": "1967",
+       "says": "Oversaw the escalation while growing doubtful. He ordered the secret study that became the Pentagon Papers.",
+       "evidence": [
+        {
+         "person": "robert-mcnamara",
+         "quote": "Oversaw the Vietnam War's escalation"
+        },
+        {
+         "person": "robert-mcnamara",
+         "quote": "In 1967 commissioned the secret study"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "mylai",
+       "name": "My Lai",
+       "kind": "event",
+       "when": "March 1968",
+       "says": "U.S. soldiers killed unarmed villagers, and commanders covered it up.",
+       "evidence": [
+        {
+         "record": "my-lai-massacre",
+         "quote": "they killed unarmed men, women, children and elderly people"
+        },
+        {
+         "record": "my-lai-massacre",
+         "quote": "Commanders covered up the massacre"
+        }
+       ],
+       "open": "my-lai-massacre"
+      },
+      {
+       "id": "hue",
+       "name": "Huế",
+       "kind": "event",
+       "when": "1968",
+       "says": "At least 3,000 people were killed during the communist Tet Offensive.",
+       "evidence": [
+        {
+         "record": "vietnam-war",
+         "quote": "at least 3,000 people were killed in Huế"
+        }
+       ]
+      },
+      {
+       "id": "orange",
+       "name": "Agent Orange",
+       "kind": "event",
+       "when": "1962 to 1971",
+       "says": "The U.S. military sprayed millions of gallons of it and other herbicides.",
+       "evidence": [
+        {
+         "record": "agent-orange",
+         "quote": "sprayed millions of gallons of Agent Orange"
+        }
+       ],
+       "open": "agent-orange"
+      },
+      {
+       "id": "cambodia",
+       "name": "Cambodia and Laos bombed",
+       "kind": "event",
+       "when": "1965 to 1973",
+       "says": "Much of it was secret. Unexploded bombs still kill people in Laos.",
+       "evidence": [
+        {
+         "record": "bombing-of-cambodia",
+         "quote": "escalated sharply with the secret B-52"
+        },
+        {
+         "record": "vietnam-war",
+         "quote": "Unexploded ordnance continues to kill"
+        }
+       ],
+       "open": "bombing-of-cambodia"
+      }
+     ]
+    },
+    {
+     "name": "How it ended",
+     "points": [
+      {
+       "id": "tet",
+       "name": "Tet Offensive",
+       "kind": "event",
+       "when": "1968",
+       "says": "Weakened support at home. Johnson announced he would not run again.",
+       "evidence": [
+        {
+         "source": "tet",
+         "quote": "the Tet Offensive weakened domestic support for the Johnson Administration"
+        },
+        {
+         "source": "tet",
+         "quote": "On March 31, 1968, Johnson announced that he would not seek a second term as president."
+        }
+       ]
+      },
+      {
+       "id": "kent",
+       "name": "Kent State",
+       "kind": "event",
+       "when": "May 1970",
+       "says": "National Guard troops killed four students during protests against the war.",
+       "evidence": [
+        {
+         "record": "kent-state-shootings",
+         "quote": "killing four students and wounding nine"
+        }
+       ],
+       "open": "kent-state-shootings"
+      },
+      {
+       "id": "papers",
+       "name": "Pentagon Papers",
+       "kind": "investigation",
+       "when": "June 1971",
+       "says": "Set what presidents said in public beside what their own documents showed.",
+       "evidence": [
+        {
+         "record": "pentagon-papers",
+         "quote": "sets each administration's public statements beside its internal documents"
+        }
+       ],
+       "open": "pentagon-papers"
+      },
+      {
+       "id": "saigon",
+       "name": "Fall of Saigon",
+       "kind": "event",
+       "when": "April 1975",
+       "says": "North Vietnamese tanks entered the city and ended the war.",
+       "evidence": [
+        {
+         "source": "endv",
+         "quote": "NVA tanks rolled through the gate of the Presidential Palace in Saigon, effectively ending the war."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "mcnamara",
+     "to": "papers",
+     "says": "He commissioned the study in 1967.",
+     "evidence": [
+      {
+       "record": "pentagon-papers",
+       "quote": "Defense Secretary Robert McNamara commissioned a secret study"
+      }
+     ]
+    },
+    {
+     "from": "johnson",
+     "to": "tonkin",
+     "says": "Johnson asked Congress for war powers after the reports.",
+     "evidence": [
+      {
+       "person": "lyndon-b-johnson",
+       "quote": "After the disputed Gulf of Tonkin reports"
+      }
+     ]
+    },
+    {
+     "from": "tet",
+     "to": "johnson",
+     "says": "He announced he would not seek a second term two months after Tet.",
+     "evidence": [
+      {
+       "source": "tet",
+       "quote": "On March 31, 1968, Johnson announced that he would not seek a second term as president."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gulf-war",
+   "title": "Gulf War",
+   "when": "1990 to 1991",
+   "question": "Why did the United States go to war over Kuwait?",
+   "short": "Iraq owed billions after its war with Iran, quarreled with Kuwait over oil and invaded. A coalition with UN approval drove it out. A false story helped sell the war, and the fighting left behind sanctions, weapons inspections and a grievance that al-Qaeda used.",
+   "record": "gulf-war",
+   "strands": [
+    {
+     "name": "Why it began",
+     "points": [
+      {
+       "id": "debt",
+       "name": "Iraq’s debts",
+       "kind": "event",
+       "when": "1990",
+       "says": "It owed Gulf lenders about $37 billion from its war with Iran.",
+       "evidence": [
+        {
+         "source": "gulf",
+         "quote": "Iraq had largely financed the war effort through loans, and owed some $37 billion to Gulf creditors in 1990."
+        }
+       ]
+      },
+      {
+       "id": "oil",
+       "name": "A quarrel over oil",
+       "kind": "event",
+       "when": "1990",
+       "says": "Saddam Hussein accused Kuwait of pumping too much oil and stealing from a shared field.",
+       "evidence": [
+        {
+         "source": "gulf",
+         "quote": "over-producing crude oil for export, which depressed prices"
+        },
+        {
+         "source": "gulf",
+         "quote": "stealing oil from the Rumayla oil field that straddled the Iraq-Kuwait border"
+        }
+       ]
+      },
+      {
+       "id": "kuwait",
+       "name": "Kuwait invaded",
+       "kind": "event",
+       "when": "August 1990",
+       "says": "Iraqi troops overran the country in hours.",
+       "evidence": [
+        {
+         "source": "gulf",
+         "quote": "invaded Kuwait and overran the country in a matter of hours"
+        },
+        {
+         "record": "gulf-war",
+         "quote": "Iraq invaded and occupied Kuwait"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Why America joined",
+     "points": [
+      {
+       "id": "bush",
+       "name": "George H.W. Bush",
+       "kind": "person",
+       "when": "1990 to 1991",
+       "says": "Led the international coalition.",
+       "evidence": [
+        {
+         "person": "george-h-w-bush",
+         "quote": "Led the international coalition in the 1991 Gulf War"
+        }
+       ]
+      },
+      {
+       "id": "saudi",
+       "name": "Troops to Saudi Arabia",
+       "kind": "military",
+       "when": "1990",
+       "says": "U.S. forces were sent to protect it.",
+       "evidence": [
+        {
+         "source": "gulf",
+         "quote": "The United States and Saudi Arabia agreed to a deployment of U.S. forces to Saudi Arabia to protect the peninsula."
+        }
+       ]
+      },
+      {
+       "id": "res",
+       "name": "UN Resolution 678",
+       "kind": "law",
+       "when": "November 1990",
+       "says": "Authorized force to make Iraq leave Kuwait.",
+       "evidence": [
+        {
+         "source": "gulf",
+         "quote": "Resolution 678, which authorized the use of force to compel Iraq to withdraw from Kuwait."
+        }
+       ]
+      },
+      {
+       "id": "nayirah",
+       "name": "The incubator story",
+       "kind": "event",
+       "when": "October 1990",
+       "says": "A girl told a congressional caucus that Iraqi soldiers left babies to die. Investigators found no evidence for it.",
+       "evidence": [
+        {
+         "record": "nayirah-testimony",
+         "quote": "take babies out of incubators"
+        },
+        {
+         "record": "nayirah-testimony",
+         "quote": "found no evidence for the incubator story"
+        }
+       ],
+       "open": "nayirah-testimony"
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "amiriyah",
+       "name": "Amiriyah shelter",
+       "kind": "event",
+       "when": "February 1991",
+       "says": "A coalition strike killed 200 to 300 civilians, Iraqi reports said.",
+       "evidence": [
+        {
+         "record": "gulf-war",
+         "quote": "Iraqi reports said 200 to 300 civilians were killed"
+        }
+       ]
+      },
+      {
+       "id": "scud",
+       "name": "Iraqi missiles",
+       "kind": "event",
+       "when": "1991",
+       "says": "Iraq fired Scud missiles at cities in Israel and Saudi Arabia.",
+       "evidence": [
+        {
+         "record": "gulf-war",
+         "quote": "Iraq fired Scud missiles at cities"
+        }
+       ]
+      },
+      {
+       "id": "power",
+       "name": "Power and water destroyed",
+       "kind": "event",
+       "when": "1991",
+       "says": "Attacks virtually destroyed Iraq’s electrical system and damaged water plants.",
+       "evidence": [
+        {
+         "record": "gulf-war",
+         "quote": "virtually destroyed Iraq's electrical system"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What followed",
+     "points": [
+      {
+       "id": "sanctions",
+       "name": "Sanctions on Iraq",
+       "kind": "law",
+       "when": "1990 to 2003",
+       "says": "The UN Security Council imposed them after the invasion.",
+       "evidence": [
+        {
+         "record": "iraq-sanctions-1990s",
+         "quote": "imposed economic sanctions on Iraq"
+        }
+       ],
+       "open": "iraq-sanctions-1990s"
+      },
+      {
+       "id": "unscom",
+       "name": "Weapons inspectors",
+       "kind": "investigation",
+       "when": "from 1991",
+       "says": "A UN commission was set up to inspect Iraq’s suspected weapons.",
+       "evidence": [
+        {
+         "source": "gulf",
+         "quote": "establishing the United Nations Special Commission (UNSCOM)"
+        }
+       ],
+       "web": "iraq-war"
+      },
+      {
+       "id": "binladin",
+       "name": "Bin Ladin’s grievance",
+       "kind": "person",
+       "when": "1990s",
+       "says": "He spoke out against the presence of U.S. troops in Saudi Arabia.",
+       "evidence": [
+        {
+         "source": "e911",
+         "quote": "He inveighed against the presence of U.S. troops in Saudi Arabia."
+        }
+       ],
+       "web": "afghanistan-war"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "debt",
+     "to": "oil",
+     "says": "Iraq complained that overproduction pushed oil prices down while it owed billions.",
+     "evidence": [
+      {
+       "source": "gulf",
+       "quote": "Iraq had largely financed the war effort through loans, and owed some $37 billion to Gulf creditors in 1990."
+      },
+      {
+       "source": "gulf",
+       "quote": "over-producing crude oil for export, which depressed prices"
+      }
+     ]
+    },
+    {
+     "from": "nayirah",
+     "to": "bush",
+     "says": "He repeated the story as Congress debated war.",
+     "evidence": [
+      {
+       "record": "nayirah-testimony",
+       "quote": "President George H.W. Bush and members of Congress repeated the story"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afghanistan-war",
+   "title": "War in Afghanistan",
+   "when": "2001 to 2021",
+   "question": "Why did the United States invade Afghanistan, and how did it end?",
+   "short": "Al-Qaeda planned the September 11 attacks from Afghanistan, where the Taliban sheltered it. The United States invaded within weeks. Twenty years later the Taliban returned to power.",
+   "record": "afghanistan-war",
+   "strands": [
+    {
+     "name": "Why it began",
+     "points": [
+      {
+       "id": "soviet",
+       "name": "The Soviet war",
+       "kind": "event",
+       "when": "1979 to 1989",
+       "says": "Al-Qaeda was formed after it. The Taliban later took over the shattered country.",
+       "evidence": [
+        {
+         "source": "e911",
+         "quote": "Bin Ladin and others formed al Qaeda to mobilize jihads elsewhere."
+        },
+        {
+         "source": "sov",
+         "quote": "the Soviets left a shattered country in which the Taliban, an Islamic fundamentalist group, seized control"
+        }
+       ],
+       "open": "soviet-afghan-war"
+      },
+      {
+       "id": "sanctuary",
+       "name": "Taliban sanctuary",
+       "kind": "movement",
+       "when": "1990s",
+       "says": "The Taliban gave al-Qaeda a safe base.",
+       "evidence": [
+        {
+         "source": "e911",
+         "quote": "He had forged a close alliance with the Taliban, a regime providing sanctuary for al Qaeda."
+        }
+       ]
+      },
+      {
+       "id": "nine",
+       "name": "September 11 attacks",
+       "kind": "event",
+       "when": "2001",
+       "says": "2,977 people were killed.",
+       "evidence": [
+        {
+         "record": "september-11-attacks",
+         "quote": "2,977 people were killed"
+        }
+       ],
+       "open": "september-11-attacks"
+      }
+     ]
+    },
+    {
+     "name": "Why America went in",
+     "points": [
+      {
+       "id": "aumf",
+       "name": "Authorization for force",
+       "kind": "law",
+       "when": "September 18, 2001",
+       "says": "Let the president use force against those he judged responsible for September 11 and those who sheltered them.",
+       "evidence": [
+        {
+         "source": "aumf",
+         "quote": "That the President is authorized to use all necessary and appropriate force against those nations,"
+        }
+       ]
+      },
+      {
+       "id": "invasion",
+       "name": "The invasion",
+       "kind": "event",
+       "when": "October 2001",
+       "says": "The United States and allies overthrew the Taliban government.",
+       "evidence": [
+        {
+         "record": "afghanistan-war",
+         "quote": "overthrew the Taliban government"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "insurgents",
+       "name": "Insurgent attacks",
+       "kind": "movement",
+       "when": "2001 to 2021",
+       "says": "The Taliban and others killed civilians with bombings and targeted killings.",
+       "evidence": [
+        {
+         "record": "afghanistan-war",
+         "quote": "The Taliban and other insurgents killed civilians"
+        }
+       ]
+      },
+      {
+       "id": "cia",
+       "name": "CIA secret prisons",
+       "kind": "event",
+       "when": "2002 to 2009",
+       "says": "At least 119 people were held. Some were waterboarded.",
+       "evidence": [
+        {
+         "record": "cia-detention-interrogation",
+         "quote": "At least 119 detainees held by the CIA"
+        },
+        {
+         "record": "cia-detention-interrogation",
+         "quote": "including waterboarding"
+        }
+       ],
+       "open": "cia-detention-interrogation"
+      },
+      {
+       "id": "gitmo",
+       "name": "Guantánamo Bay",
+       "kind": "event",
+       "when": "since 2002",
+       "says": "Men captured in the “war on terror” have been held there.",
+       "evidence": [
+        {
+         "record": "guantanamo-detention",
+         "quote": "at Guantánamo Bay, Cuba"
+        }
+       ],
+       "open": "guantanamo-detention"
+      },
+      {
+       "id": "kabul",
+       "name": "Kabul drone strike",
+       "kind": "event",
+       "when": "August 2021",
+       "says": "A U.S. strike killed up to 10 civilians, up to seven of them children.",
+       "evidence": [
+        {
+         "record": "afghanistan-war",
+         "quote": "killed up to 10 civilians"
+        }
+       ]
+      },
+      {
+       "id": "australia",
+       "name": "Australian special forces",
+       "kind": "military",
+       "when": "",
+       "says": "An official inquiry found that they unlawfully killed prisoners and civilians.",
+       "evidence": [
+        {
+         "record": "afghanistan-war",
+         "quote": "Australian special forces unlawfully killed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What followed",
+     "points": [
+      {
+       "id": "return",
+       "name": "The Taliban return",
+       "kind": "event",
+       "when": "August 2021",
+       "says": "The war ended with the Taliban back in power.",
+       "evidence": [
+        {
+         "record": "afghanistan-war",
+         "quote": "The war ended with the Taliban's return to power"
+        }
+       ]
+      },
+      {
+       "id": "women",
+       "name": "Women and girls shut out",
+       "kind": "event",
+       "when": "since 2021",
+       "says": "Decrees bar girls from secondary school and women from universities and most jobs.",
+       "evidence": [
+        {
+         "record": "taliban-gender-persecution",
+         "quote": "decrees barring girls from secondary school"
+        }
+       ],
+       "open": "taliban-gender-persecution"
+      },
+      {
+       "id": "cost",
+       "name": "The cost",
+       "kind": "event",
+       "when": "2001 to today",
+       "says": "At least 940,000 people have died from direct violence across all the post-9/11 wars.",
+       "evidence": [
+        {
+         "source": "cow",
+         "quote": "At least 940,000 people have died due to direct war violence"
+        }
+       ]
+      },
+      {
+       "id": "iraq",
+       "name": "The step to Iraq",
+       "kind": "law",
+       "when": "October 2002",
+       "says": "The law authorizing the Iraq War cited al-Qaeda and September 11.",
+       "evidence": [
+        {
+         "source": "iraq",
+         "quote": "Whereas members of al Qaida, an organization bearing responsibility for attacks on the United States"
+        }
+       ],
+       "web": "iraq-war"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "nine",
+     "to": "aumf",
+     "says": "Congress passed it a week after the attacks.",
+     "evidence": [
+      {
+       "source": "aumf",
+       "quote": "That the President is authorized to use all necessary and appropriate force against those nations,"
+      }
+     ]
+    },
+    {
+     "from": "soviet",
+     "to": "sanctuary",
+     "says": "The Taliban took over the country the Soviet war had shattered.",
+     "evidence": [
+      {
+       "source": "sov",
+       "quote": "the Soviets left a shattered country in which the Taliban, an Islamic fundamentalist group, seized control"
+      }
+     ]
+    },
+    {
+     "from": "return",
+     "to": "women",
+     "says": "The decrees followed the return to power.",
+     "evidence": [
+      {
+       "record": "taliban-gender-persecution",
+       "quote": "Since retaking power in August 2021"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iraq-war",
+   "title": "Iraq War",
+   "when": "2003 to 2011",
+   "question": "Why did the United States invade Iraq?",
+   "short": "The main public reason was banned weapons. Inspectors found no stockpiles. The law for war also mentioned al-Qaeda, but the 9/11 Commission’s staff found no working relationship. The Islamic State later grew out of the war’s aftermath.",
+   "record": "iraq-war",
+   "strands": [
+    {
+     "name": "What was claimed",
+     "points": [
+      {
+       "id": "wmd",
+       "name": "Banned weapons",
+       "kind": "event",
+       "when": "2002 to 2003",
+       "says": "Officials said Iraq had stockpiles. That was the main public reason for the invasion.",
+       "evidence": [
+        {
+         "record": "iraq-wmd-claims",
+         "quote": "These claims were the main public reason for the March 2003 invasion"
+        }
+       ],
+       "open": "iraq-wmd-claims"
+      },
+      {
+       "id": "qaeda",
+       "name": "Links to al-Qaeda",
+       "kind": "law",
+       "when": "October 2002",
+       "says": "The law for war cited al-Qaeda members in Iraq.",
+       "evidence": [
+        {
+         "source": "iraq",
+         "quote": "Whereas members of al Qaida, an organization bearing responsibility for attacks on the United States"
+        }
+       ],
+       "web": "afghanistan-war"
+      },
+      {
+       "id": "resolutions",
+       "name": "UN demands on Iraq",
+       "kind": "law",
+       "when": "1991 to 2002",
+       "says": "The law also cited the UN’s demands on Iraq, which date from the Gulf War.",
+       "evidence": [
+        {
+         "source": "iraq",
+         "quote": "Whereas Iraq both poses a continuing threat to the national security of the United States"
+        },
+        {
+         "source": "gulf",
+         "quote": "establishing the United Nations Special Commission (UNSCOM)"
+        }
+       ],
+       "web": "gulf-war"
+      }
+     ]
+    },
+    {
+     "name": "What was found",
+     "points": [
+      {
+       "id": "isg",
+       "name": "Iraq Survey Group",
+       "kind": "investigation",
+       "when": "2004",
+       "says": "Found no evidence of weapons stockpiles before the war.",
+       "evidence": [
+        {
+         "record": "iraq-wmd-claims",
+         "quote": "found no evidence of weapons stockpiles before the war"
+        }
+       ]
+      },
+      {
+       "id": "senate",
+       "name": "Senate Intelligence report",
+       "kind": "investigation",
+       "when": "2004",
+       "says": "Most key judgments were overstated or not supported by the intelligence.",
+       "evidence": [
+        {
+         "record": "iraq-wmd-claims",
+         "quote": "overstated, or were not supported by"
+        }
+       ]
+      },
+      {
+       "id": "panel",
+       "name": "9/11 Commission staff",
+       "kind": "investigation",
+       "when": "June 2004",
+       "says": "Contacts between Iraq and al-Qaeda did not appear to have led to a working relationship.",
+       "evidence": [
+        {
+         "source": "cbs",
+         "quote": "they do not appear to have resulted in a collaborative relationship"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Who decided",
+     "points": [
+      {
+       "id": "bush",
+       "name": "George W. Bush",
+       "kind": "person",
+       "when": "March 2003",
+       "says": "Ordered the invasion over weapons that were not found.",
+       "evidence": [
+        {
+         "person": "george-w-bush",
+         "quote": "Invaded Iraq in 2003 over weapons of mass destruction"
+        }
+       ]
+      },
+      {
+       "id": "congress",
+       "name": "U.S. Congress",
+       "kind": "government",
+       "when": "October 2002",
+       "says": "Authorized the president to use the armed forces.",
+       "evidence": [
+        {
+         "source": "iraq",
+         "quote": "The President is authorized to use the Armed Forces of the United States as he determines to be necessary and appropriate"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What was done",
+     "points": [
+      {
+       "id": "ghraib",
+       "name": "Abu Ghraib",
+       "kind": "event",
+       "when": "2003",
+       "says": "U.S. soldiers beat, humiliated and photographed detainees.",
+       "evidence": [
+        {
+         "record": "abu-ghraib",
+         "quote": "U.S. soldiers at Abu Ghraib prison beat detainees"
+        }
+       ],
+       "open": "abu-ghraib"
+      },
+      {
+       "id": "haditha",
+       "name": "Haditha",
+       "kind": "event",
+       "when": "November 2005",
+       "says": "Marines killed 24 civilians. No Marine served prison time.",
+       "evidence": [
+        {
+         "record": "iraq-war",
+         "quote": "Marines killed 24 civilians in Haditha"
+        },
+        {
+         "record": "iraq-war",
+         "quote": "no Marine served prison time"
+        }
+       ],
+       "open": "haditha-killings"
+      },
+      {
+       "id": "nisour",
+       "name": "Nisour Square",
+       "kind": "corporation",
+       "when": "September 2007",
+       "says": "Blackwater guards killed 14 civilians. Four were convicted, then pardoned.",
+       "evidence": [
+        {
+         "record": "iraq-war",
+         "quote": "Blackwater guards killed 14 civilians"
+        },
+        {
+         "record": "iraq-war",
+         "quote": "President Trump pardoned them"
+        }
+       ],
+       "open": "nisour-square-shooting"
+      },
+      {
+       "id": "sectarian",
+       "name": "Insurgents and militias",
+       "kind": "movement",
+       "when": "2003 to 2011",
+       "says": "Bombings and sectarian killings took large numbers of civilian lives.",
+       "evidence": [
+        {
+         "record": "iraq-war",
+         "quote": "carried out bombings that killed large numbers of civilians"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What followed",
+     "points": [
+      {
+       "id": "contracts",
+       "name": "Wartime contracts",
+       "kind": "corporation",
+       "when": "2011",
+       "says": "A commission found $31 to $60 billion wasted on contracts in Iraq and Afghanistan.",
+       "evidence": [
+        {
+         "source": "waste",
+         "quote": "at least $31 billion, and possibly as much as $60 billion"
+        }
+       ],
+       "web": "follow-the-money"
+      },
+      {
+       "id": "dead",
+       "name": "Iraqi civilian deaths",
+       "kind": "event",
+       "when": "2003 to 2023",
+       "says": "Between 186,694 and 210,038 documented deaths from direct violence by all parties.",
+       "evidence": [
+        {
+         "record": "iraq-war",
+         "quote": "between 186,694 and 210,038 civilian deaths"
+        }
+       ]
+      },
+      {
+       "id": "isis",
+       "name": "The Islamic State",
+       "kind": "movement",
+       "when": "2014",
+       "says": "It traces its origins to the aftermath of the 2003 invasion.",
+       "evidence": [
+        {
+         "source": "cfr",
+         "quote": "The group traces its lineage to the aftermath of the U.S. invasion of Iraq in 2003"
+        }
+       ],
+       "open": "war-against-isis"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "wmd",
+     "to": "isg",
+     "says": "The claim, and what inspectors found after the invasion.",
+     "evidence": [
+      {
+       "record": "iraq-wmd-claims",
+       "quote": "found no evidence of weapons stockpiles before the war"
+      }
+     ]
+    },
+    {
+     "from": "qaeda",
+     "to": "panel",
+     "says": "The claim, and what the Commission’s staff found.",
+     "evidence": [
+      {
+       "source": "cbs",
+       "quote": "they do not appear to have resulted in a collaborative relationship"
+      }
+     ]
+    },
+    {
+     "from": "sectarian",
+     "to": "isis",
+     "says": "Al-Qaeda in Iraq was among the insurgent groups. The Islamic State grew from it.",
+     "evidence": [
+      {
+       "record": "iraq-war",
+       "quote": "including al-Qaeda in Iraq"
+      },
+      {
+       "source": "cfr",
+       "quote": "making it al-Qaeda in Iraq (AQI)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "follow-the-money",
+   "title": "Follow the money",
+   "when": "1839 to today",
+   "question": "Who paid, who profited, and what did it buy?",
+   "short": "Wars, coups and cover-ups cost money, and some people made money from them. This web follows contracts, arms sales, land and settlements across the archive. A payment shows that money moved. It does not prove a motive.",
+   "record": null,
+   "strands": [
+    {
+     "name": "War contracts",
+     "points": [
+      {
+       "id": "nye",
+       "name": "Arms makers of World War I",
+       "kind": "investigation",
+       "when": "1934 to 1936",
+       "says": "A Senate inquiry noted huge profits, but found little hard evidence that arms makers conspired to start the war.",
+       "evidence": [
+        {
+         "source": "nye",
+         "quote": "reaped enormous profits at the cost of more than 53,000 American battle deaths."
+        },
+        {
+         "source": "nye",
+         "quote": "found little hard evidence of an active conspiracy among arms makers."
+        }
+       ],
+       "web": "world-war-i"
+      },
+      {
+       "id": "kbr",
+       "name": "Kellogg Brown & Root",
+       "kind": "corporation",
+       "when": "2011",
+       "says": "The top supplier of contract services to U.S. forces in Iraq and Afghanistan.",
+       "evidence": [
+        {
+         "source": "waste",
+         "quote": "Kellogg Brown & Root, the No. 1 supplier of contract services for U.S. forces in Iraq and Afghanistan"
+        }
+       ],
+       "web": "iraq-war"
+      },
+      {
+       "id": "waste",
+       "name": "At least $31 billion wasted",
+       "kind": "investigation",
+       "when": "2011",
+       "says": "A commission found $31 to $60 billion lost out of about $206 billion paid to wartime contractors.",
+       "evidence": [
+        {
+         "source": "waste",
+         "quote": "at least $31 billion, and possibly as much as $60 billion"
+        },
+        {
+         "source": "waste",
+         "quote": "out of some $206 billion in total payments to contractors"
+        }
+       ]
+      },
+      {
+       "id": "five",
+       "name": "Five weapons companies",
+       "kind": "corporation",
+       "when": "2020 to 2024",
+       "says": "Lockheed Martin, RTX, Boeing, General Dynamics and Northrop Grumman received $771 billion in Pentagon contracts.",
+       "evidence": [
+        {
+         "source": "five",
+         "quote": "$771 billion in Pentagon contracts went to just five firms"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Arms abroad",
+     "points": [
+      {
+       "id": "contra",
+       "name": "Iran–Contra",
+       "kind": "event",
+       "when": "1985 to 1987",
+       "says": "Officials secretly sold arms to Iran and sent part of the money to rebels in Nicaragua, which Congress had banned.",
+       "evidence": [
+        {
+         "record": "iran-contra-affair",
+         "quote": "secretly arranged arms sales to Iran"
+        },
+        {
+         "record": "iran-contra-affair",
+         "quote": "diverted part of the proceeds to the Contra rebels"
+        }
+       ],
+       "open": "iran-contra-affair"
+      },
+      {
+       "id": "gulfarms",
+       "name": "Saudi Arabia and the UAE",
+       "kind": "government",
+       "when": "2015 to 2021",
+       "says": "Received at least $54.6 billion in U.S. military support, mostly weapons and services sold to them.",
+       "evidence": [
+        {
+         "record": "yemen-war-us-support",
+         "quote": "at least $54.6 billion in military support to Saudi Arabia and the UAE"
+        }
+       ],
+       "open": "yemen-war-us-support"
+      },
+      {
+       "id": "israel",
+       "name": "Israel",
+       "kind": "government",
+       "when": "2023 to 2025",
+       "says": "Received at least $21.7 billion in U.S. military aid in two years of war in Gaza.",
+       "evidence": [
+        {
+         "record": "gaza-war-arms-and-funding",
+         "quote": "the United States sent at least $21.7 billion in military aid in two years"
+        }
+       ],
+       "open": "gaza-war-arms-and-funding"
+      }
+     ]
+    },
+    {
+     "name": "Land, rubber and oil",
+     "points": [
+      {
+       "id": "opium",
+       "name": "East India Company",
+       "kind": "corporation",
+       "when": "1839",
+       "says": "It and other merchants smuggled opium into China to pay for Chinese goods. The seizure of opium sparked a war.",
+       "evidence": [
+        {
+         "record": "opium-wars",
+         "quote": "the East India Company and other merchants smuggled Indian opium into China"
+        },
+        {
+         "record": "opium-wars",
+         "quote": "hand over opium for destruction, which sparked war"
+        }
+       ],
+       "open": "opium-wars"
+      },
+      {
+       "id": "congo",
+       "name": "King Leopold’s Congo",
+       "kind": "government",
+       "when": "1890s",
+       "says": "The state and private companies forced villages to collect rubber, with killings and hostage-taking.",
+       "evidence": [
+        {
+         "record": "congo-free-state",
+         "quote": "To profit from the rubber boom of the 1890s"
+        },
+        {
+         "record": "congo-free-state",
+         "quote": "enforced the quotas with hostage-taking"
+        }
+       ],
+       "open": "congo-free-state"
+      },
+      {
+       "id": "oil",
+       "name": "Anglo-Iranian Oil Company",
+       "kind": "corporation",
+       "when": "1951 to 1953",
+       "says": "Iran nationalized it. Britain and the United States, citing oil and fear of Soviet influence, planned to remove its leader.",
+       "evidence": [
+        {
+         "record": "operation-ajax-iran-1953",
+         "quote": "nationalized the British-owned Anglo-Iranian Oil Company"
+        },
+        {
+         "record": "operation-ajax-iran-1953",
+         "quote": "citing oil and fear of Soviet influence"
+        }
+       ],
+       "open": "operation-ajax-iran-1953"
+      },
+      {
+       "id": "fruit",
+       "name": "United Fruit Company",
+       "kind": "corporation",
+       "when": "1954",
+       "says": "Lost unused land to Guatemala’s reform. A CIA-backed coup removed the president, and the reform was reversed.",
+       "evidence": [
+        {
+         "record": "operation-pbsuccess-guatemala-1954",
+         "quote": "including the U.S.-based United Fruit Company"
+        },
+        {
+         "record": "operation-pbsuccess-guatemala-1954",
+         "quote": "The land reform was reversed"
+        }
+       ],
+       "open": "operation-pbsuccess-guatemala-1954"
+      }
+     ]
+    },
+    {
+     "name": "Buying the story",
+     "points": [
+      {
+       "id": "hill",
+       "name": "Hill & Knowlton",
+       "kind": "corporation",
+       "when": "1990",
+       "says": "A public-relations firm paid by a group that Kuwait’s government funded. It arranged the false incubator testimony.",
+       "evidence": [
+        {
+         "record": "nayirah-testimony",
+         "quote": "Hill & Knowlton, a public-relations firm paid millions"
+        }
+       ],
+       "web": "gulf-war"
+      },
+      {
+       "id": "tobacco",
+       "name": "Big Tobacco",
+       "kind": "corporation",
+       "when": "1953 to 1998",
+       "says": "Agreed on a joint public-relations strategy after studies linked smoking to cancer. Later agreed to pay about $206 billion.",
+       "evidence": [
+        {
+         "record": "big-tobacco-concealment",
+         "quote": "agreed on a joint public-relations strategy"
+        },
+        {
+         "record": "big-tobacco-concealment",
+         "quote": "agreeing to pay about $206 billion over 25 years"
+        }
+       ],
+       "open": "big-tobacco-concealment"
+      },
+      {
+       "id": "elections",
+       "name": "Election spending",
+       "kind": "organization",
+       "when": "2024",
+       "says": "Pro-Israel groups reportedly spent $14.5 million against one member of Congress who had criticized the war in Gaza.",
+       "evidence": [
+        {
+         "record": "gaza-war-arms-and-funding",
+         "quote": "reportedly spent $14.5 million against Representative Jamaal Bowman"
+        },
+        {
+         "record": "gaza-war-arms-and-funding",
+         "quote": "spent heavily in elections against members of Congress who criticized the war"
+        }
+       ],
+       "open": "gaza-war-arms-and-funding"
+      }
+     ]
+    },
+    {
+     "name": "Paying for harm",
+     "points": [
+      {
+       "id": "jpmorgan",
+       "name": "JPMorgan Chase",
+       "kind": "corporation",
+       "when": "2023",
+       "says": "Paid $290 million to survivors of Jeffrey Epstein.",
+       "evidence": [
+        {
+         "record": "jeffrey-epstein-case",
+         "quote": "settlements of $290 million with JPMorgan"
+        }
+       ],
+       "web": "jeffrey-epstein"
+      },
+      {
+       "id": "purdue",
+       "name": "Purdue Pharma",
+       "kind": "corporation",
+       "when": "2020",
+       "says": "Agreed to plead guilty over OxyContin, in a resolution of more than $8 billion.",
+       "evidence": [
+        {
+         "record": "purdue-pharma-oxycontin",
+         "quote": "totaled more than $8 billion"
+        }
+       ],
+       "open": "purdue-pharma-oxycontin"
+      },
+      {
+       "id": "bhopal",
+       "name": "Union Carbide",
+       "kind": "corporation",
+       "when": "after 1984",
+       "says": "Paid $470 million to India’s government over the Bhopal gas disaster.",
+       "evidence": [
+        {
+         "record": "bhopal-gas-disaster",
+         "quote": "agreed to pay $470 million to the Indian government"
+        }
+       ],
+       "open": "bhopal-gas-disaster"
+      },
+      {
+       "id": "cobell",
+       "name": "Cobell settlement",
+       "kind": "outcome",
+       "when": "2010",
+       "says": "Congress approved $3.4 billion for mismanaged Native American trust accounts and lands.",
+       "evidence": [
+        {
+         "record": "indian-claims-commission-and-cobell",
+         "quote": "Congress approved the $3.4 billion Cobell settlement"
+        }
+       ],
+       "open": "indian-claims-commission-and-cobell"
+      }
+     ]
+    }
+   ],
+   "ties": [
+    {
+     "from": "kbr",
+     "to": "waste",
+     "says": "The commission reviewed wartime contracts like those held by KBR, the largest supplier.",
+     "evidence": [
+      {
+       "source": "waste",
+       "quote": "Kellogg Brown & Root, the No. 1 supplier of contract services for U.S. forces in Iraq and Afghanistan"
+      },
+      {
+       "source": "waste",
+       "quote": "at least $31 billion, and possibly as much as $60 billion"
+      }
+     ]
+    },
+    {
+     "from": "israel",
+     "to": "elections",
+     "says": "The election spending targeted critics of the war.",
+     "evidence": [
+      {
+       "record": "gaza-war-arms-and-funding",
+       "quote": "spent heavily in elections against members of Congress who criticized the war"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

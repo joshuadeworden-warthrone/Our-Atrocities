@@ -1,6 +1,6 @@
 // Initialize the research interface before expensive graphics. The atlas's list and
 // library remain available when WebGL, textures, or the 3D library fail.
-const VERSION = '?v=20261221d';
+const VERSION = '?v=20261222c';
 const css = document.createElement('link');
 css.rel = 'stylesheet'; css.href = 'assets/css/institution.css' + VERSION;
 const olderCss = document.querySelector('link[href^="assets/css/institution.css"]');
@@ -21,3 +21,5 @@ await load('assets/js/claim-evidence.js');
 await load('assets/js/share-cards.js');
 await load('assets/js/lesson-lab.js');
 await load('assets/js/app.js');
+// The small web on an event page comes last, so it never delays the story.
+load('assets/js/web-kinds.js').then(() => load('assets/js/event-web.js'));
