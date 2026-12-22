@@ -5682,11 +5682,11 @@
        "name": "Slavery",
        "kind": "event",
        "when": "1619 to 1865",
-       "says": "Nearly 4 million people were enslaved by 1860.",
+       "says": "3,953,760 people were enslaved in 1860.",
        "evidence": [
         {
          "record": "slavery-united-states",
-         "quote": "reaching nearly 4 million by 1860"
+         "quote": "enslaved population had peaked at 3,953,760"
         },
         {
          "record": "american-civil-war",
@@ -5986,14 +5986,14 @@
     "headline": "paid:0",
     "gained": [
      {
-      "figure": "4 million",
+      "figure": "3,953,760",
       "name": "People freed",
       "says": "Nearly this many people were enslaved in 1860. The 13th Amendment ended slavery, except as punishment for a crime.",
       "point": "amendments",
       "evidence": [
        {
         "record": "slavery-united-states",
-        "quote": "reaching nearly 4 million by 1860"
+        "quote": "enslaved population had peaked at 3,953,760"
        },
        {
         "record": "reconstruction-amendments",
@@ -9331,12 +9331,12 @@
        "id": "dead",
        "name": "Iraqi civilian deaths",
        "kind": "event",
-       "when": "2003 to 2023",
-       "says": "Between 186,694 and 210,038 documented deaths from direct violence by all parties.",
+       "when": "2003 to 2026",
+       "says": "Between 200,065 and 226,628 documented civilian deaths from violence by all parties since 2003.",
        "evidence": [
         {
          "record": "iraq-war",
-         "quote": "between 186,694 and 210,038 civilian deaths"
+         "quote": "between 200,065 and 226,628 civilian deaths"
         }
        ]
       },
@@ -9498,7 +9498,7 @@
     ],
     "paid": [
      {
-      "figure": "186,694",
+      "figure": "200,065",
       "name": "Iraqi civilians",
       "says": "At least this many violent deaths were documented in 20 years.",
       "point": "dead"
@@ -14491,18 +14491,18 @@
       },
       {
        "id": "hereditary",
-       "name": "Slavery made hereditary",
+       "name": "Slavery written into law",
        "kind": "law",
        "when": "from 1619",
-       "says": "Slavery became legal and was passed from parent to child in every colony. By 1860 nearly 4 million people were enslaved.",
+       "says": "The country legally recognized slavery through its Constitution and its laws. By 1860, 3,953,760 people were enslaved.",
        "evidence": [
         {
          "record": "slavery-united-states",
-         "quote": "Slavery became legal and hereditary in every colony"
+         "quote": "legally recognized slavery through its Constitution and its laws"
         },
         {
          "record": "slavery-united-states",
-         "quote": "reaching nearly 4 million by 1860"
+         "quote": "enslaved population had peaked at 3,953,760"
         }
        ],
        "open": "slavery-united-states"
@@ -14512,15 +14512,11 @@
        "name": "Ban on importing people",
        "kind": "law",
        "when": "1808",
-       "says": "Congress banned bringing enslaved people into the country. Slavery itself went on, and the enslaved population grew by birth.",
+       "says": "Congress banned bringing enslaved people into the country. Slavery itself went on.",
        "evidence": [
         {
          "record": "slave-trade-ban-1807",
          "quote": "it took effect on January 1, 1808"
-        },
-        {
-         "record": "slavery-united-states",
-         "quote": "The enslaved population grew mainly by birth"
         }
        ],
        "open": "slave-trade-ban-1807"
@@ -15010,12 +15006,12 @@
       "evidence": [
        {
         "record": "slavery-united-states",
-        "quote": "records about 12.5 million people shipped from Africa"
+        "quote": "about 12.5 million people were shipped from Africa"
        }
       ]
      },
      {
-      "figure": "4 million",
+      "figure": "3,953,760",
       "name": "People enslaved in 1860",
       "says": "Nearly this many, in the United States.",
       "point": "hereditary"
