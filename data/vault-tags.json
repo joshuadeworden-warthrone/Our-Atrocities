@@ -35,6 +35,14 @@
    {
     "how": "compensated",
     "quote": "a class action for 1,281 prisoners settled for $12 million"
+   },
+   {
+    "how": "pardoned",
+    "quote": "then pardoned by Gov. Hugh Carey"
+   },
+   {
+    "how": "nobody",
+    "quote": "No one ever stood trial for these killings."
    }
   ],
   "bhopal-gas-disaster": [
@@ -45,6 +53,10 @@
    {
     "how": "compensated",
     "quote": "compensation was awarded to 554,895 people"
+   },
+   {
+    "how": "convicted",
+    "quote": "Found guilty in June 2010 of causing death by negligence."
    }
   ],
   "big-tobacco-concealment": [
@@ -113,6 +125,10 @@
    {
     "how": "compensated",
     "quote": "the Settlement Agreement compensated students"
+   },
+   {
+    "how": "convicted",
+    "quote": "fewer than fifty convictions"
    }
   ],
   "cointelpro": [
@@ -291,6 +307,12 @@
    {
     "how": "compensated",
     "quote": "the family accepted a $750,000 settlement"
+   }
+  ],
+  "move-bombing-1985": [
+   {
+    "how": "compensated",
+    "quote": "Ordered in 1996 to pay $1.5 million to the one adult survivor"
    }
   ],
   "my-lai-massacre": [

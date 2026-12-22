@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261222z"
+ASSET_V = "20261223a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -99,7 +99,8 @@ def ref(ev, sid):
 OUTCOMES = {"convicted": "Convicted", "fined": "Fined", "paid": "Paid", "admitted": "Admitted wrong", "disciplined": "Disciplined, not tried",
             "honor-removed": "Honors removed", "mixed": "Mixed", "dismissed": "Paid, then case dropped", "moved": "Moved to another post",
             "acquitted": "Acquitted", "none": "Never charged", "promoted": "Promoted", "no-verdict": "No verdict",
-            "dropped": "Charges dismissed", "overturned": "Verdict overturned", "honored": "Later honored"}
+            "dropped": "Charges dismissed", "overturned": "Verdict overturned", "honored": "Later honored",
+            "pardoned": "Pardoned", "immunity": "Given immunity"}
 
 def accountability_html(ev):
     """The `accountability` object as plain HTML, in the same three places app.js puts it."""
