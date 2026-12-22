@@ -1,0 +1,711 @@
+{
+ "_note": "Tags for the Evidence Vault. \"justice\": what happened to those responsible, each with words quoted from the record. \"topic\": what a claim is about. Checked by scripts/build_pages.py.",
+ "justice": {
+  "abu-ghraib": [
+   {
+    "how": "convicted",
+    "quote": "received a ten-year sentence in January 2005"
+   }
+  ],
+  "american-civil-war": [
+   {
+    "how": "convicted",
+    "quote": "'convicted of conspiracy and murder'"
+   }
+  ],
+  "anfal-campaign": [
+   {
+    "how": "convicted",
+    "quote": "an Iraqi court sentenced al-Majid to death"
+   }
+  ],
+  "armenian-genocide": [
+   {
+    "how": "convicted",
+    "quote": "sentenced Talaat, Enver, Djemal"
+   }
+  ],
+  "atlantic-slave-trade-ouidah": [
+   {
+    "how": "apology",
+    "quote": "Ghana's National House of Chiefs apologized"
+   }
+  ],
+  "attica-uprising-1971": [
+   {
+    "how": "compensated",
+    "quote": "a class action for 1,281 prisoners settled for $12 million"
+   }
+  ],
+  "bhopal-gas-disaster": [
+   {
+    "how": "penalty",
+    "quote": "Union Carbide Corporation agreed to pay $470 million"
+   },
+   {
+    "how": "compensated",
+    "quote": "compensation was awarded to 554,895 people"
+   }
+  ],
+  "big-tobacco-concealment": [
+   {
+    "how": "penalty",
+    "quote": "agreeing to pay about $206 billion"
+   }
+  ],
+  "black-lives-matter-2020": [
+   {
+    "how": "convicted",
+    "quote": "Derek Chauvin's 2021 murder conviction"
+   }
+  ],
+  "bloody-sunday-1972": [
+   {
+    "how": "apology",
+    "quote": "Apologized in 2010."
+   },
+   {
+    "how": "nobody",
+    "quote": "The only soldier prosecuted. Found not guilty in October 2025"
+   }
+  ],
+  "boeing-737-max": [
+   {
+    "how": "penalty",
+    "quote": "paying over $2.5 billion"
+   }
+  ],
+  "bosnian-ethnic-cleansing": [
+   {
+    "how": "convicted",
+    "quote": "the UN tribunal convicted Radovan Karadžić"
+   }
+  ],
+  "bp-deepwater-horizon": [
+   {
+    "how": "convicted",
+    "quote": "BP pleaded guilty to 14 counts"
+   },
+   {
+    "how": "penalty",
+    "quote": "It paid $4 billion in criminal fines and penalties"
+   }
+  ],
+  "brazil-dictatorship-repression": [
+   {
+    "how": "pardoned",
+    "quote": "A 1979 amnesty law shielded the perpetrators"
+   }
+  ],
+  "california-genocide": [
+   {
+    "how": "apology",
+    "quote": "formally apologized on behalf of the state"
+   }
+  ],
+  "cambodia-khmer-rouge": [
+   {
+    "how": "convicted",
+    "quote": "convicted the two most senior surviving leaders"
+   }
+  ],
+  "canada-residential-schools": [
+   {
+    "how": "compensated",
+    "quote": "the Settlement Agreement compensated students"
+   }
+  ],
+  "cointelpro": [
+   {
+    "how": "compensated",
+    "quote": "later paid $1.85 million to survivors"
+   },
+   {
+    "how": "nobody",
+    "quote": "no one in the raid was convicted"
+   }
+  ],
+  "colfax-massacre": [
+   {
+    "how": "undone",
+    "quote": "the courts threw out the convictions"
+   }
+  ],
+  "comfort-women-system": [
+   {
+    "how": "apology",
+    "quote": "Japan's government apologized in 1993"
+   }
+  ],
+  "dupont-pfoa": [
+   {
+    "how": "penalty",
+    "quote": "DuPont agreed to pay $10.25 million"
+   }
+  ],
+  "ethiopia-red-terror": [
+   {
+    "how": "convicted",
+    "quote": "the Federal High Court convicted Mengistu"
+   }
+  ],
+  "eugenic-forced-sterilization": [
+   {
+    "how": "compensated",
+    "quote": "later compensated surviving victims"
+   }
+  ],
+  "federal-indian-boarding-schools": [
+   {
+    "how": "apology",
+    "quote": "President Biden formally apologized"
+   }
+  ],
+  "flint-water-crisis": [
+   {
+    "how": "compensated",
+    "quote": "A $626 million settlement for residents."
+   },
+   {
+    "how": "nobody",
+    "quote": "The prosecutions ended with no convictions."
+   }
+  ],
+  "guatemala-maya-genocide": [
+   {
+    "how": "convicted",
+    "quote": "a Guatemalan court convicted Ríos Montt of genocide"
+   },
+   {
+    "how": "undone",
+    "quote": "the Constitutional Court overturned the verdict"
+   }
+  ],
+  "international-criminal-court": [
+   {
+    "how": "convicted",
+    "quote": "The court's own record since 2002: convictions including"
+   }
+  ],
+  "iran-contra-affair": [
+   {
+    "how": "convicted",
+    "quote": "won 11 convictions"
+   },
+   {
+    "how": "undone",
+    "quote": "were overturned on appeal"
+   },
+   {
+    "how": "pardoned",
+    "quote": "Bush pardoned six people"
+   }
+  ],
+  "iraq-war": [
+   {
+    "how": "convicted",
+    "quote": "Four Blackwater guards were convicted"
+   },
+   {
+    "how": "pardoned",
+    "quote": "President Trump pardoned them"
+   }
+  ],
+  "japan-war-crimes-asia": [
+   {
+    "how": "convicted",
+    "quote": "Seven defendants were sentenced to death."
+   },
+   {
+    "how": "apology",
+    "quote": "'feelings of deep remorse and heartfelt apology'"
+   }
+  ],
+  "japanese-american-incarceration": [
+   {
+    "how": "apology",
+    "quote": "apologized on behalf of the nation"
+   },
+   {
+    "how": "compensated",
+    "quote": "paid $20,000 to each surviving person"
+   }
+  ],
+  "jeffrey-epstein-case": [
+   {
+    "how": "convicted",
+    "quote": "Ghislaine Maxwell was convicted of helping him"
+   }
+  ],
+  "jeju-uprising": [
+   {
+    "how": "apology",
+    "quote": "an official apology from President Roh Moo-hyun"
+   }
+  ],
+  "kafr-qasim-massacre": [
+   {
+    "how": "convicted",
+    "quote": "convicted eight officers and men"
+   },
+   {
+    "how": "undone",
+    "quote": "All sentences were reduced"
+   }
+  ],
+  "kosovo-war": [
+   {
+    "how": "convicted",
+    "quote": "convicted five senior Serbian and Yugoslav officials"
+   }
+  ],
+  "lincoln-assassination": [
+   {
+    "how": "convicted",
+    "quote": "All were convicted."
+   },
+   {
+    "how": "pardoned",
+    "quote": "Johnson pardoned the others in 1869"
+   }
+  ],
+  "manila-massacre-1945": [
+   {
+    "how": "convicted",
+    "quote": "sentenced him to be hanged"
+   }
+  ],
+  "mau-mau-emergency": [
+   {
+    "how": "compensated",
+    "quote": "agreed to pay 5,228 claimants a settlement"
+   }
+  ],
+  "mexican-repatriation-1930s": [
+   {
+    "how": "apology",
+    "quote": "California's legislature formally apologized in 2005"
+   }
+  ],
+  "mkultra": [
+   {
+    "how": "compensated",
+    "quote": "the family accepted a $750,000 settlement"
+   }
+  ],
+  "my-lai-massacre": [
+   {
+    "how": "convicted",
+    "quote": "William Calley was convicted, of 22 counts"
+   },
+   {
+    "how": "undone",
+    "quote": "His life sentence was reduced"
+   }
+  ],
+  "myall-creek-massacre": [
+   {
+    "how": "convicted",
+    "quote": "seven of the men were convicted at a second trial"
+   }
+  ],
+  "nanjing-massacre": [
+   {
+    "how": "convicted",
+    "quote": "It convicted General Matsui Iwane"
+   }
+  ],
+  "nazi-forced-labor": [
+   {
+    "how": "convicted",
+    "quote": "The Nuremberg tribunal convicted Fritz Sauckel"
+   }
+  ],
+  "nevada-test-site-downwinders": [
+   {
+    "how": "compensated",
+    "quote": "The Radiation Exposure Compensation Act pays"
+   }
+  ],
+  "nisour-square-shooting": [
+   {
+    "how": "convicted",
+    "quote": "A federal jury convicted four guards"
+   },
+   {
+    "how": "pardoned",
+    "quote": "President Trump pardoned all four"
+   }
+  ],
+  "operation-snow-white": [
+   {
+    "how": "convicted",
+    "quote": "Henning Heldt were convicted"
+   }
+  ],
+  "overthrow-of-hawaii": [
+   {
+    "how": "apology",
+    "quote": "Congress passed the Apology Resolution"
+   }
+  ],
+  "philippine-american-war": [
+   {
+    "how": "convicted",
+    "quote": "He was found guilty of 'conduct to the prejudice"
+   }
+  ],
+  "purdue-pharma-oxycontin": [
+   {
+    "how": "convicted",
+    "quote": "to plead guilty to a conspiracy to defraud the United States"
+   },
+   {
+    "how": "penalty",
+    "quote": "a $3.544 billion criminal fine"
+   }
+  ],
+  "racial-terror-lynching": [
+   {
+    "how": "nobody",
+    "quote": "the perpetrators were never held accountable"
+   }
+  ],
+  "rafah-paramedics-killing": [
+   {
+    "how": "removed",
+    "quote": "dismissed the deputy commander who opened fire"
+   }
+  ],
+  "rock-springs-massacre": [
+   {
+    "how": "nobody",
+    "quote": "a grand jury refused to indict"
+   }
+  ],
+  "romusha-forced-labor": [
+   {
+    "how": "convicted",
+    "quote": "Postwar Allied trials convicted Japanese and Korean guards and officers"
+   }
+  ],
+  "rosewood-massacre": [
+   {
+    "how": "compensated",
+    "quote": "Florida's legislature approved compensation for survivors"
+   }
+  ],
+  "rwanda-genocide-tutsi": [
+   {
+    "how": "convicted",
+    "quote": "convicting Jean-Paul Akayesu"
+   }
+  ],
+  "sabra-and-shatila-massacre": [
+   {
+    "how": "removed",
+    "quote": "Sharon resigned as defense minister."
+   }
+  ],
+  "samar-campaign-1901": [
+   {
+    "how": "convicted",
+    "quote": "Smith was convicted of conduct prejudicial"
+   }
+  ],
+  "slavery-united-states": [
+   {
+    "how": "apology",
+    "quote": "The 2008 House and 2009 Senate apologies"
+   }
+  ],
+  "srebrenica-genocide": [
+   {
+    "how": "convicted",
+    "quote": "convicted Ratko Mladić of genocide"
+   }
+  ],
+  "stolen-generations": [
+   {
+    "how": "apology",
+    "quote": "Prime Minister Kevin Rudd apologized in Parliament"
+   }
+  ],
+  "tuskegee-syphilis-study": [
+   {
+    "how": "compensated",
+    "quote": "A 1974 class-action settlement of $10 million provided payments"
+   },
+   {
+    "how": "apology",
+    "quote": "President Clinton issued a formal apology"
+   },
+   {
+    "how": "nobody",
+    "quote": "Legal proceedings against any physician-scientist were never initiated."
+   }
+  ],
+  "unit-731": [
+   {
+    "how": "nobody",
+    "quote": "they were granted immunity from prosecution"
+   }
+  ],
+  "us-human-radiation-experiments": [
+   {
+    "how": "compensated",
+    "quote": "The government later paid settlements in some cases"
+   }
+  ],
+  "volkswagen-dieselgate": [
+   {
+    "how": "convicted",
+    "quote": "agreed to plead guilty to three felony counts"
+   },
+   {
+    "how": "penalty",
+    "quote": "a $2.8 billion criminal fine"
+   }
+  ],
+  "watergate-cover-up": [
+   {
+    "how": "convicted",
+    "quote": "Dozens of people were convicted"
+   },
+   {
+    "how": "pardoned",
+    "quote": "President Ford pardoned Nixon"
+   }
+  ],
+  "wck-aid-convoy-strike": [
+   {
+    "how": "removed",
+    "quote": "It removed a major and a reserve colonel from their posts"
+   }
+  ],
+  "wwii-area-bombing": [
+   {
+    "how": "nobody",
+    "quote": "No one was tried for bombing cities"
+   }
+  ],
+  "yanomami-haximu-massacre": [
+   {
+    "how": "convicted",
+    "quote": "A Brazilian court convicted miners of genocide"
+   }
+  ],
+  "yazidi-genocide": [
+   {
+    "how": "convicted",
+    "quote": "convicting a former ISIS member"
+   }
+  ]
+ },
+ "topic": {
+  "5g-covid-claims": [
+   "science-health"
+  ],
+  "agenda-2030-claims": [
+   "secret-groups"
+  ],
+  "ai-global-control-claims": [
+   "science-health"
+  ],
+  "alien-technology-claims": [
+   "space-aliens"
+  ],
+  "ancient-astronauts": [
+   "space-aliens",
+   "ancient"
+  ],
+  "antarctica-claims": [
+   "governments"
+  ],
+  "antikythera-mechanism": [
+   "ancient"
+  ],
+  "area-51": [
+   "governments",
+   "space-aliens"
+  ],
+  "atlantis-lost-civilizations": [
+   "ancient"
+  ],
+  "barbados-moving-coffins": [
+   "deaths-mysteries"
+  ],
+  "bermuda-triangle": [
+   "deaths-mysteries"
+  ],
+  "bilderberg-meetings": [
+   "secret-groups"
+  ],
+  "bohemian-grove": [
+   "secret-groups"
+  ],
+  "cern-claims": [
+   "science-health"
+  ],
+  "chemtrails": [
+   "science-health"
+  ],
+  "climate-hoax-claims": [
+   "science-health"
+  ],
+  "covid-lab-leak": [
+   "science-health"
+  ],
+  "covid-vaccine-claims": [
+   "science-health"
+  ],
+  "dark-forest-theory": [
+   "space-aliens"
+  ],
+  "deep-state-theory": [
+   "secret-groups",
+   "governments"
+  ],
+  "denver-airport-claims": [
+   "governments"
+  ],
+  "derinkuyu-underground-city": [
+   "ancient"
+  ],
+  "federal-reserve-american-dream-claims": [
+   "secret-groups"
+  ],
+  "flat-earth": [
+   "science-health",
+   "space-aliens"
+  ],
+  "freemasonry-claims": [
+   "secret-groups"
+  ],
+  "great-filter-theory": [
+   "space-aliens"
+  ],
+  "great-replacement": [
+   "secret-groups"
+  ],
+  "great-reset-claims": [
+   "secret-groups"
+  ],
+  "haarp-weather-claims": [
+   "governments",
+   "science-health"
+  ],
+  "havana-syndrome": [
+   "governments"
+  ],
+  "hollow-earth": [
+   "science-health"
+  ],
+  "illuminati": [
+   "secret-groups"
+  ],
+  "israel-us-policy-influence": [
+   "governments"
+  ],
+  "jfk-assassination-conspiracy": [
+   "governments",
+   "deaths-mysteries"
+  ],
+  "lake-natron-stone-animals": [
+   "deaths-mysteries"
+  ],
+  "mandela-effect": [
+   "science-health"
+  ],
+  "mlk-assassination-conspiracy": [
+   "governments",
+   "deaths-mysteries"
+  ],
+  "montauk-project": [
+   "governments"
+  ],
+  "moon-landing-hoax": [
+   "space-aliens"
+  ],
+  "new-world-order": [
+   "secret-groups"
+  ],
+  "nine-eleven-inside-job": [
+   "governments"
+  ],
+  "nine-eleven-unresolved-questions": [
+   "governments"
+  ],
+  "operation-infektion": [
+   "governments",
+   "science-health"
+  ],
+  "paris-catacombs": [
+   "ancient",
+   "deaths-mysteries"
+  ],
+  "park-rangers-deep-state": [
+   "secret-groups"
+  ],
+  "paul-is-dead": [
+   "deaths-mysteries"
+  ],
+  "philadelphia-experiment": [
+   "governments"
+  ],
+  "pizzagate": [
+   "secret-groups"
+  ],
+  "population-control-claims": [
+   "governments",
+   "science-health"
+  ],
+  "princess-diana-death-claims": [
+   "governments",
+   "deaths-mysteries"
+  ],
+  "qanon": [
+   "secret-groups"
+  ],
+  "reptilian-elite": [
+   "secret-groups",
+   "space-aliens"
+  ],
+  "roanoke-lost-colony": [
+   "deaths-mysteries"
+  ],
+  "rockefeller-antarctica": [
+   "governments"
+  ],
+  "roswell-incident": [
+   "governments",
+   "space-aliens"
+  ],
+  "rothschild-conspiracy-myth": [
+   "secret-groups"
+  ],
+  "screaming-mummies": [
+   "ancient",
+   "deaths-mysteries"
+  ],
+  "simulation-hypothesis": [
+   "science-health"
+  ],
+  "skull-and-bones": [
+   "secret-groups"
+  ],
+  "social-credit-claims": [
+   "governments"
+  ],
+  "tartaria-mud-flood": [
+   "ancient"
+  ],
+  "uap-disclosure": [
+   "governments",
+   "space-aliens"
+  ],
+  "vaccines-autism-claim": [
+   "science-health"
+  ]
+ }
+}
