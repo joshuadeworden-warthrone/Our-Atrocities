@@ -230,6 +230,15 @@
    [['workspace.html',tr('Research workspace','Espacio de investigación')],['glossary.html',tr('Historical glossary','Glosario histórico')]].forEach(function(item){if(!Array.from(m.querySelectorAll('a')).some(function(a){return a.getAttribute('href')===item[0];})){var a=document.createElement('a');a.href=item[0];a.textContent=item[1];m.prepend(a);}});
   });
  }
- globalThis.OAResearch={esc:esc,read:read,write:write,ids:ids,saved:saved,toggle:toggle,notes:notes,setNote:setNote,sourceId:sourceId,sourceURL:sourceURL,recordURL:recordURL,safeURL:safeURL,precision:precision,describeRecord:describeRecord,hasSpecificDescription:hasSpecificDescription,startYear:startYear,endYear:endYear,periods:periods,inPeriod:inPeriod,sourceItem:sourceItem,recordItem:recordItem,cite:cite,download:download,copy:copy,saveButton:saveButton,lang:lang,tr:tr,keys:keys,bind:bind};
+ // How a secret came out. Each tag on a record carries a sentence from that record (came_out in data/events.json, checked by build_pages.py).
+ var cameOut=[
+  ['declassified',tr('Declassified','Desclasificado'),tr('A government opened its own files','Un gobierno abrió sus propios archivos')],
+  ['leaked',tr('Leaked','Filtrado'),tr('Someone gave out papers that were meant to stay hidden','Alguien entregó documentos que debían seguir ocultos')],
+  ['press',tr('Exposed by reporters','Revelado por periodistas'),tr('News reporting made it public','El periodismo lo hizo público')],
+  ['inquiry',tr('Official inquiry','Investigación oficial'),tr('Congress, a commission, a regulator or prosecutors laid it out','El Congreso, una comisión, un regulador o la fiscalía lo expusieron')],
+  ['court',tr('Proven in court','Probado en los tribunales'),tr('A conviction, a guilty plea or a court finding','Una condena, una admisión de culpabilidad o un fallo')]
+ ];
+ function outTags(e,root){return (e.came_out||[]).map(function(t){var x=cameOut.filter(function(k){return k[0]===t.how;})[0];return x?'<a class="oa-out is-'+x[0]+'" href="'+(root||'')+'library.html?category=covert&amp;out='+x[0]+'" title="'+esc(x[2]+'. '+tr('From the record','Del registro')+': “'+t.quote+'”')+'">'+esc(x[1])+'</a>':'';}).join('');}
+ globalThis.OAResearch={cameOut:cameOut,outTags:outTags,esc:esc,read:read,write:write,ids:ids,saved:saved,toggle:toggle,notes:notes,setNote:setNote,sourceId:sourceId,sourceURL:sourceURL,recordURL:recordURL,safeURL:safeURL,precision:precision,describeRecord:describeRecord,hasSpecificDescription:hasSpecificDescription,startYear:startYear,endYear:endYear,periods:periods,inPeriod:inPeriod,sourceItem:sourceItem,recordItem:recordItem,cite:cite,download:download,copy:copy,saveButton:saveButton,lang:lang,tr:tr,keys:keys,bind:bind};
  if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();}
 })();

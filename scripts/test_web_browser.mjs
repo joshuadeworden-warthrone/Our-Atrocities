@@ -175,12 +175,17 @@ try{
   await page.goto(base+'web.html#web=civil-war');await page.waitForSelector('[data-grow="start"]');await page.click('[data-grow="start"]');assert.equal(await visible(),0,'any web can be grown');assert.deepEqual(page.errors,[]);await page.close();
   for(const width of [1000,390,320]){page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});for(const end of ['','&mention=1','&path=failed','&path=survivors']){await page.goto(base+'web.html#web=jeffrey-epstein'+end);await page.waitForSelector(end?'.cs-head':'.tw-strand>h3');await page.waitForTimeout(200);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${end||'web'} at ${width}px has no sideways scroll`);}
     await page.goto(base+'web.html#web=jeffrey-epstein');await page.click('[data-strand="0"]');assert.equal(await page.locator('.tw-point:visible').count(),ep.strands[0].points.length,'a part opens on a phone');await page.close();}
+  // Secrets Exposed: how each secret came out, on the library cards and as a filter.
+  page=await browser.newPage();await page.goto(base+'library.html?category=covert');await page.waitForSelector('.library-out button');assert.equal(await page.locator('.library-out button').count(),5);
+  const wayCount=+(await page.textContent('[data-out="leaked"] small'));await page.click('[data-out="leaked"]');await page.waitForFunction(n=>document.querySelector('#library-count').textContent.startsWith(n+' '),wayCount);assert.match(page.url(),/out=leaked/);
+  assert.equal(await page.locator('.record-card .oa-out.is-leaked').count(),wayCount);await page.reload();await page.waitForSelector('[data-out="leaked"][aria-pressed="true"]');
+  await page.click('[data-library-category="history"]');await page.waitForFunction(()=>document.querySelector('#library-out').hidden&&!location.search.includes('out='));await page.close();
   // The small web on an event page.
   page=await browser.newPage();await page.goto(base+'events/my-lai-massacre.html?view=text');await page.click('#ack');await page.waitForSelector('.oa-mini-node',{state:'attached'});
   assert.equal(await page.locator('.oa-mini-node').count(),near.near['my-lai-massacre'].p.length);assert.match(await page.locator('.oa-mini-guides a').first().getAttribute('href'),/web\.html#web=vietnam-war/);await page.close();
   console.log('Passed topic webs and event webs.');
   page=await open('',{width:1280,height:900},{reducedMotion:'reduce'});await page.click('[data-open="holocaust"]');assert.match(await page.textContent('#web-panel h2'),/Holocaust/);await page.close();
-  page=await browser.newPage();await page.goto(base+'library.html');assert.equal(await page.locator('.site-nav > a').nth(2).textContent(),'Historical Web','Historical Web sits beside Library');assert(await page.locator('.site-nav > a').nth(2).isVisible());
+  page=await browser.newPage();await page.goto(base+'library.html');assert.deepEqual(await page.locator('.site-nav > a').allTextContents(),['Atlas of Humanity','Evidence Vault','Historical Web','Collections','Human Cost']);assert(await page.locator('.site-nav > a').nth(2).isVisible());
   await page.goto(base+'people/index.html');assert.equal(await page.locator('.site-nav > a').filter({hasText:'Historical Web'}).evaluate(a=>new URL(a.href).pathname.endsWith('/web.html')&&!a.href.includes('/people/')),true);
   console.log('Passed narrow screens, reduced motion and navigation.');
 }finally{await browser.close();}

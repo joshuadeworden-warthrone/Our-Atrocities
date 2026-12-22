@@ -2106,7 +2106,13 @@
       "Joshua: the US is listed as a supporting party based on CEH para. 13 and Clinton's 1999 statement; confirm this framing.",
       "A 1981-1983 death figure would let 'killed' be filled (200,000 covers the whole war)."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "The UN-backed Commission for Historical Clarification (CEH) reported in 1999"
+      }
+    ]
   },
   {
     "status": "review",
@@ -9807,7 +9813,17 @@
       "Add John Marks, The Search for the 'Manchurian Candidate' (1979) and Stephen Kinzer, Poisoner in Chief (2019) as Tier 2.",
       "Check whether the U.S. government is a defendant in the 2025 Quebec class action."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "surviving MKUltra financial records found after John Marks's FOIA requests"
+      },
+      {
+        "how": "inquiry",
+        "quote": "Rockefeller Commission reports CIA drug testing on unwitting people"
+      }
+    ]
   },
   {
     "id": "cointelpro",
@@ -10027,7 +10043,17 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Federal Bureau of Investigation."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "leaked",
+        "quote": "Activists take files from the FBI's Media, Pennsylvania office and send them to newspapers"
+      },
+      {
+        "how": "inquiry",
+        "quote": "Church Committee publishes Book III on domestic intelligence abuses"
+      }
+    ]
   },
   {
     "id": "tuskegee-syphilis-study",
@@ -10226,6 +10252,16 @@
         "what_they_did": "Raised ethical objections in a 1966 letter to CDC officials. In 1967 they called him to Atlanta and scolded him, and agency leaders kept rejecting his complaints. In 1972 he gave documents to the Associated Press; Jean Heller's story ran on July 25, 1972 [s4].",
         "what_happened_after": "The story led to congressional hearings and a class-action lawsuit settled for $10 million, and the study was ended about four months later [s4]."
       }
+    ],
+    "came_out": [
+      {
+        "how": "leaked",
+        "quote": "In 1972 he gave documents to the Associated Press"
+      },
+      {
+        "how": "press",
+        "quote": "Associated Press publishes the story after a whistleblower's tip"
+      }
     ]
   },
   {
@@ -10347,7 +10383,13 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Public Health Service, funded through the National Institutes of Health; carried out with Guatemalan health, military and prison officials."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "Presidential commission publishes 'Ethically Impossible'"
+      }
+    ]
   },
   {
     "id": "us-human-radiation-experiments",
@@ -10465,7 +10507,17 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Manhattan Project, Atomic Energy Commission, Department of Defense and other agencies."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "Energy Secretary Hazel O'Leary announces release of records"
+      },
+      {
+        "how": "inquiry",
+        "quote": "Advisory committee final report"
+      }
+    ]
   },
   {
     "id": "operation-northwoods",
@@ -10620,7 +10672,13 @@
     "additions": [
       "Source the Kennedy administration's rejection and the 1997 ARRB release (e.g. Bamford, Body of Secrets, or the ARRB final report)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "Assassination Records Review Board releases the memo"
+      }
+    ]
   },
   {
     "id": "operation-paperclip",
@@ -10763,7 +10821,13 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Joint Intelligence Objectives Agency; U.S. Army; War and State Departments."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "Paperclip records were declassified under the Nazi War Crimes Disclosure Act of 1998"
+      }
+    ]
   },
   {
     "id": "cia-assassination-plots",
@@ -10856,7 +10920,13 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Central Intelligence Agency."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "Church Committee publishes its assassination report"
+      }
+    ]
   },
   {
     "id": "operation-chaos-shamrock-minaret",
@@ -10956,7 +11026,13 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Central Intelligence Agency; National Security Agency."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "Rockefeller Commission report on CIA domestic activities"
+      }
+    ]
   },
   {
     "id": "gulf-of-tonkin-incident",
@@ -11133,7 +11209,13 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Johnson administration; U.S. Navy; National Security Agency."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "NSA declassifies its own history concluding no attack occurred on August 4"
+      }
+    ]
   },
   {
     "id": "operation-sea-spray",
@@ -11241,7 +11323,13 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Army and U.S. Navy."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "press",
+        "quote": "The tests were revealed in December 1976 newspaper reporting and in Senate hearings"
+      }
+    ]
   },
   {
     "id": "iran-contra-affair",
@@ -11359,7 +11447,13 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: National Security Council staff; CIA; senior Reagan administration officials."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "Congressional Iran-Contra committees' joint report"
+      }
+    ]
   },
   {
     "id": "nsa-mass-surveillance-2013",
@@ -11523,7 +11617,17 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: National Security Agency, under orders of the Foreign Intelligence Surveillance Court."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "leaked",
+        "quote": "First reports from Snowden's documents published"
+      },
+      {
+        "how": "court",
+        "quote": "Appeals court rules in United States v. Moalin that the program was unlawful"
+      }
+    ]
   },
   {
     "id": "iraq-wmd-claims",
@@ -11645,7 +11749,13 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Bush administration; U.S. intelligence community."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "The Senate Intelligence Committee's 2004 report found"
+      }
+    ]
   },
   {
     "id": "operation-mockingbird",
@@ -11781,7 +11891,17 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Central Intelligence Agency."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "CIA releases the 'Family Jewels'"
+      },
+      {
+        "how": "inquiry",
+        "quote": "Church Committee reports CIA relationships with journalists"
+      }
+    ]
   },
   {
     "id": "cia-contras-crack",
@@ -11916,7 +12036,13 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Central Intelligence Agency; Contra rebel networks."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "The Senate's 1989 Kerry Committee report found that some Contra networks were involved in drug trafficking"
+      }
+    ]
   },
   {
     "id": "roswell-incident",
@@ -14713,7 +14839,13 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Central Intelligence Agency (operation TPAJAX)."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "CIA internal history acknowledging its role released under FOIA"
+      }
+    ]
   },
   {
     "id": "operation-pbsuccess-guatemala-1954",
@@ -14825,7 +14957,13 @@
         "s3"
       ]
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "CIA releases its history of PBSuccess and related files"
+      }
+    ]
   },
   {
     "id": "deep-state-theory",
@@ -16427,6 +16565,20 @@
     ],
     "additions": [
       "Active story: the second files law took effect December 17, 2026. Recheck lawsuits, new releases and the Inspector General's audit."
+    ],
+    "came_out": [
+      {
+        "how": "press",
+        "quote": "Miami Herald investigation 'Perversion of Justice' presents survivors' accounts of the abuse and the secret deal"
+      },
+      {
+        "how": "court",
+        "quote": "A jury convicts Maxwell on five of six counts"
+      },
+      {
+        "how": "inquiry",
+        "quote": "Justice Department review of the 2007 deal"
+      }
     ]
   },
   {
@@ -17207,7 +17359,17 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: National Security Agency and FBI, under Section 702 of the FISA Amendments Act."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "press",
+        "quote": "Washington Post and The Guardian publish the PRISM slides"
+      },
+      {
+        "how": "inquiry",
+        "quote": "PCLOB report on Section 702"
+      }
+    ]
   },
   {
     "id": "watergate-cover-up",
@@ -17449,7 +17611,21 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: President Richard Nixon, White House staff and the Committee for the Re-election of the President."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "press",
+        "quote": "the Washington Post begins reporting links to the White House"
+      },
+      {
+        "how": "court",
+        "quote": "Seven men are convicted or plead guilty in the break-in trial"
+      },
+      {
+        "how": "inquiry",
+        "quote": "reveals the taping system to the Senate committee"
+      }
+    ]
   },
   {
     "id": "big-tobacco-concealment",
@@ -17658,7 +17834,17 @@
       "text": "In 2006 a US federal court (United States v. Philip Morris) found that the major tobacco companies had deceived the public about the dangers of smoking."
     },
     "verified_on": "2026-12-17",
-    "corporate": true
+    "corporate": true,
+    "came_out": [
+      {
+        "how": "leaked",
+        "quote": "Brown & Williamson internal documents leaked to researchers and Congress"
+      },
+      {
+        "how": "court",
+        "quote": "Federal court RICO ruling against the companies"
+      }
+    ]
   },
   {
     "id": "nayirah-testimony",
@@ -17833,7 +18019,13 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Members of Congress and the Bush administration, who repeated the story."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "came_out": [
+      {
+        "how": "press",
+        "quote": "In January 1992 journalist John MacArthur revealed that Nayirah was the daughter of Kuwait's ambassador"
+      }
+    ]
   },
   {
     "status": "review",
@@ -23895,7 +24087,17 @@
     "additions": [
       "Source Russian and Korean victims at Pingfang (cut), the U.S. immunity decision in a Tier 1 record (IWG 2007 report), the number of plaintiffs in the 2002 case, and a sourced death range for field attacks."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "records opened under the Japanese Imperial Government Disclosure Act"
+      },
+      {
+        "how": "court",
+        "quote": "the Tokyo District Court became the first court to recognize that Japan waged germ warfare in China"
+      }
+    ]
   },
   {
     "status": "published",
@@ -27561,7 +27763,17 @@
       "Open the Senate report's executive summary and check: 119 detainees, 39 subjected to the techniques, the named techniques, and the findings on effectiveness and misrepresentation. The PDF could not be read from this environment.",
       "Add a source for President Obama's January 2009 executive order (EO 13491)."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "The declassified executive summary of the Senate Intelligence Committee's study was released in December 2014"
+      },
+      {
+        "how": "inquiry",
+        "quote": "The Senate Intelligence Committee found in 2014 that the techniques were brutal"
+      }
+    ]
   },
   {
     "status": "published",
@@ -27759,7 +27971,17 @@
       "Add the Rettig and Valech commission figures (about 3,200 killed or disappeared; about 38,000 tortured) as Tier 1 sources for the killings, disappearances and torture, which the sources opened only call a 'brutal dictatorship'.",
       "Allende's death in the palace needs a source."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "declassified documents published by the National Security Archive"
+      },
+      {
+        "how": "inquiry",
+        "quote": "The Senate's Church Committee found that US covert involvement in Chile"
+      }
+    ]
   },
   {
     "status": "review",
@@ -31627,7 +31849,13 @@
     "additions": [
       "Add a source for quick US recognition of the new government and the 'Brother Sam' operation name (cut: not on the pages opened)."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "Gordon's March 28 telegram is printed in Foreign Relations of the United States"
+      }
+    ]
   },
   {
     "status": "review",
@@ -32696,7 +32924,13 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "The Royal Commission into British Nuclear Tests in Australia (McClelland Royal Commission) reported in 1985"
+      }
+    ]
   },
   {
     "status": "published",
@@ -32815,6 +33049,16 @@
         "what_they_did": "With RAND colleague Anthony Russo, copied the roughly 7,000 pages of classified documents. He first showed them to a few senators who opposed the war, then gave them to New York Times reporter Neil Sheehan; the first story ran on June 13, 1971, and he shared another copy with The Washington Post [s4].",
         "what_happened_after": "He was charged under the Espionage Act, with charges that together threatened 115 years in prison. Government operatives broke into his psychiatrist's office looking for his file, and when that and other illegal acts came to light, the judge dismissed the charges [s4]."
       }
+    ],
+    "came_out": [
+      {
+        "how": "leaked",
+        "quote": "Portions leaked to the press in June 1971"
+      },
+      {
+        "how": "declassified",
+        "quote": "The National Archives released the complete report, about 7,000 declassified pages"
+      }
     ]
   },
   {
@@ -32904,7 +33148,13 @@
     "additions": [
       "Add sources for the brigade's size (about 1,400), the April 17 landing date, losses (100+ killed, about 1,200 captured) and the CIA Inspector General report (1961, declassified 1998)."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "declassified",
+        "quote": "prints 443 documents, almost a third of them CIA records"
+      }
+    ]
   },
   {
     "status": "published",
@@ -36261,7 +36511,13 @@
     "additions": [
       "Add the 1979 district court sentencing record (United States v. Hubbard, D.D.C.) for the number convicted and sentences (the commonly cited 11 is not used in the text)."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "court",
+        "quote": "An FBI search in 1977 exposed it, and church officials were convicted"
+      }
+    ]
   },
   {
     "id": "scientology-compounds-allegations",
@@ -38730,7 +38986,13 @@
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "Add the worldwide figure (about 11 million vehicles) and total costs with a source."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "court",
+        "quote": "Volkswagen AG agreed to plead guilty to three felony counts"
+      }
+    ]
   },
   {
     "status": "published",
@@ -38813,7 +39075,13 @@
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "Add the total spill volume and the civil Clean Water Act settlement with sources."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "court",
+        "quote": "BP pleaded guilty to obstructing Congress over what it told lawmakers about the flow"
+      }
+    ]
   },
   {
     "status": "published",
@@ -38896,7 +39164,13 @@
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "Later events (2024 breach finding, 2025 non-prosecution agreement) need checking and sourcing."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "Boeing was charged with conspiracy to defraud the United States"
+      }
+    ]
   },
   {
     "status": "published",
@@ -38975,7 +39249,13 @@
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "Add the C8 Science Panel's probable links and the 2017 Ohio Valley settlement with sources."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "The EPA charged that from as early as 1981 to as recently as 2004 DuPont failed to report information"
+      }
+    ]
   },
   {
     "status": "published",
@@ -39054,7 +39334,13 @@
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "Add the 2007 plea and the bankruptcy settlement history with sources."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "court",
+        "quote": "agreed in October 2020 to plead guilty to a conspiracy to defraud the United States"
+      }
+    ]
   },
   {
     "status": "published",
@@ -39147,7 +39433,13 @@
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
       "The compensation fund's final death count (124) needs its own source."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "GM was charged with concealing material facts from NHTSA"
+      }
+    ]
   },
   {
     "status": "published",
@@ -40358,7 +40650,13 @@
       "The ministry page does not name Chisso: add a source that names the company and the 12 years between discovery and official recognition."
     ],
     "verified_on": "2026-12-18",
-    "corporate": true
+    "corporate": true,
+    "came_out": [
+      {
+        "how": "inquiry",
+        "quote": "In 1968 the Japanese government announced it was caused by eating fish and shellfish contaminated with methylmercury"
+      }
+    ]
   },
   {
     "status": "published",

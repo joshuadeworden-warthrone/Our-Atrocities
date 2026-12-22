@@ -26,9 +26,9 @@
   ];
   var GOOD_TYPES = ['rights-law', 'welfare-opportunity', 'humanitarian-aid', 'environment-health', 'redress-apology', 'justice-accountability', 'science-security'];
   var SECTIONS = {
-    covert: { eyebrow: 'Covert operations', title: 'Documented investigations', sub: 'Secret programs, interventions and cover-ups supported by records.' },
-    claims: { eyebrow: 'Claims & fact-checks', title: 'Claims checked against the record', sub: 'Unproven and disproven claims are not established historical events.' },
-    good: { eyebrow: 'The Good', title: 'Accountability & human progress', sub: 'Justice, reforms, rights and advances, with their limits shown too.' },
+    covert: { eyebrow: 'Secrets Exposed', title: 'Documented investigations', sub: 'Secret programs, interventions and cover-ups supported by records.' },
+    claims: { eyebrow: 'Claims Observatory', title: 'Claims checked against the record', sub: 'Unproven and disproven claims are not established historical events.' },
+    good: { eyebrow: 'Acts of Humanity', title: 'Accountability & human progress', sub: 'Justice, reforms, rights and advances, with their limits shown too.' },
     now: { eyebrow: 'Now', title: 'Current Events and Cases in Court', sub: 'Ongoing events, with dated updates and where the courts stand.' }
   };
   var FACTS_CFG = { eyebrow: 'Facts & Atrocities', title: 'Documented Atrocities', sub: 'Built from primary records, investigations and scholarship. Each card is a marker on the globe.' };
@@ -88,7 +88,7 @@
   var DEFAULT_FROM = 1992;
 
   function defaultState() {
-    return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', region: '', has: [], killed: 0, evidence: [], event: '', color: 'type', covert: false, section: '' };
+    return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', region: '', has: [], killed: 0, evidence: [], out: [], event: '', color: 'type', covert: false, section: '' };
   }
 
   // How the United States relates to each event (Joshua, Dec 17: make the US-first lens explicit).
@@ -124,6 +124,7 @@
     return la < 12 && ln < 52 ? 'Sub-Saharan Africa' : 'Middle East & North Africa';
   }
   var hasChildren = {};
+  function outWays() { return window.OAResearch ? window.OAResearch.cameOut : []; } // how a secret came out
   function hasFeature(e, k) {
     if (k === 't1') return (e.sources || []).some(function (s) { return s.tier === 1; });
     if (k === 'dc') return !!(e.declassified && e.declassified.length);
@@ -185,6 +186,7 @@
     s.usrole = US_ROLE[p.get('us')] ? p.get('us') : '';
     s.region = REGIONS[p.get('region')] ? p.get('region') : '';
     s.has = (p.get('has') || '').split(',').filter(function (k) { return ['t1', 'dc', 'ps', 'sub'].indexOf(k) !== -1; });
+    s.out = (p.get('out') || '').split(',').filter(function (k) { return outWays().some(function (w) { return w[0] === k; }); });
     s.section = SECTIONS[p.get('section')] ? p.get('section') : '';
     s.covert = s.section === 'covert';
     return s;
@@ -208,6 +210,7 @@
     if (state.usrole) p.set('us', state.usrole);
     if (state.region) p.set('region', state.region);
     if (state.has.length) p.set('has', state.has.join(','));
+    if (state.out.length) p.set('out', state.out.join(','));
     if (state.section) p.set('section', state.section);
     var h = p.toString();
     history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
@@ -264,6 +267,7 @@
     if (state.usstate && e._state !== state.usstate) return false;
     if (state.usrole && usRole(e) !== state.usrole) return false;
     if (state.region && regionOf(e) !== state.region) return false;
+    if (state.out.length && !(e.came_out || []).some(function (t) { return state.out.indexOf(t.how) !== -1; })) return false;
     for (var hi = 0; hi < state.has.length; hi++) if (!hasFeature(e, state.has[hi])) return false;
     if (state.q) {
       var hay = [e.title, e.location && e.location.name, e.location && e.location.country,
@@ -293,7 +297,7 @@
     if (state.usstate) n++;
     if (state.usrole) n++;
     if (state.region) n++;
-    n += state.has.length;
+    n += state.has.length + state.out.length;
     if (state.killed) n++;
     if (state.evidence.length) n++;
     return n;
@@ -328,6 +332,7 @@
     var ev = {};
     events.filter(inSection).forEach(function (e) { ev[e.evidence_strength] = 1; });
     fillChecks($('f-evidence'), EVIDENCE.filter(function (x) { return ev[x[0]] && (state.section === 'claims' || THEORY_LEVELS.indexOf(x[0]) === -1); }), false);
+    $('f-out').parentNode.hidden = state.section !== 'covert'; if (state.section !== 'covert') state.out = [];
     state.types = state.types.filter(function (t) { return usedT[t]; });
     if (state.section !== 'claims') state.evidence = state.evidence.filter(function (x) { return THEORY_LEVELS.indexOf(x) === -1; });
     var reset = function (id, label, values, key) {
@@ -370,10 +375,12 @@
     syncTimeline();
     Array.prototype.forEach.call($('f-type').querySelectorAll('input'), function (i) { i.checked = state.types.indexOf(i.value) !== -1; });
     Array.prototype.forEach.call($('f-evidence').querySelectorAll('input'), function (i) { i.checked = state.evidence.indexOf(i.value) !== -1; });
+    Array.prototype.forEach.call($('f-out').querySelectorAll('input'), function (i) { i.checked = state.out.indexOf(i.value) !== -1; });
   }
   function setupFilters() {
     buildChecks($('f-type'), [], 'types', true);
     buildChecks($('f-evidence'), [], 'evidence', false);
+    buildChecks($('f-out'), outWays(), 'out', false);
     refreshFilterOptions();
     var partyCount = {};
     events.forEach(function (e) { parties(e).forEach(function (p) { partyCount[p] = (partyCount[p] || 0) + 1; }); });
@@ -826,7 +833,7 @@
     h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
     if(window.OAResearch){var prec=window.OAResearch.precision(e);h+='<p class="oa-location-precision"><span class="'+(prec.exact?'exact':'uncertain')+'">'+esc(prec.label)+'</span> · <a href="glossary.html">What location precision means</a></p>';}
     h += '<p class="meta">' + (good ? 'Done by: ' : 'Responsible: ') + esc((e.responsible || []).map(function (r) { return r.party + (r.unit ? ' (' + r.unit + ')' : ''); }).join('; ')) + '</p>';
-    // The death toll sits beside the type tags, near the top, for every event (Joshua, Dec 18). The Good shows people helped.
+    // The death toll sits beside the type tags, near the top, for every event (Joshua, Dec 18). Acts of Humanity shows people helped.
     var toll;
     if (good) { var helped = amountText(e.scale && e.scale.affected); toll = helped ? '<span class="tag oa-toll good"><small>Helped</small> ' + esc(helped) + '</span>' : ''; }
     else { var kt = killedText(e); toll = '<span class="tag oa-toll' + (kt === 'Not estimated' ? ' none' : '') + '"><small>Killed</small> ' + esc(kt) + '</span>'; }
@@ -841,7 +848,7 @@
     var sources=e.sources||[],primary=sources.filter(function(x){return x.tier===1;}).length,archived=sources.filter(function(x){return !!x.archived_url;}).length;
     h += '<div class="oa-provenance"><div><strong>'+sources.length+'</strong><span>Source citations</span></div><div><strong>'+primary+'</strong><span>Primary records</span></div><div><strong>'+archived+'</strong><span>Archived links</span></div></div><p class="oa-provenance-note">'+(e.last_checked?'Recorded review date: '+esc(e.last_checked)+'. ':'No recorded review date. ')+'Source counts are not a measure of certainty.</p>';
 
-    h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="library.html">Research library</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
+    h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html' + (TEXT_VIEW?'">View on globe':'?view=text">Read full article ↗') + '</a><a href="library.html">Evidence Vault</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
     return h;
   }
   function storyHtml(e) {
@@ -938,8 +945,9 @@
       }).join('');
     }
     var dc = (e.declassified || []).filter(function (d) { return d.what; });
+    if (e.came_out && window.OAResearch) h += '<h3>How it came to light</h3><div class="oa-outs">' + OAResearch.outTags(e) + '</div>' + (dc.length ? '' : e.came_out.map(function (t) { return '<blockquote class="oa-out-line">' + esc(t.quote) + '</blockquote>'; }).join(''));
     if (dc.length) {
-      h += '<h3>How it came to light</h3><ol class="key-dates">' + dc.map(function (d) {
+      h += (e.came_out ? '' : '<h3>How it came to light</h3>') + '<ol class="key-dates">' + dc.map(function (d) {
         return '<li><b>' + esc(d.date) + '</b> ' + esc(d.what) + sourceRef(e, d.source_id) + '</li>';
       }).join('') + '</ol>';
     }
@@ -1121,7 +1129,7 @@
       (p.portrait.license_url?' · <a href="'+esc(p.portrait.license_url)+'" target="_blank" rel="noopener">'+esc(p.portrait.license)+'</a>':' · '+esc(p.portrait.license||'Rights information at source'))+'</figcaption></figure>';
     else h += '<div class="oa-portrait-unavailable"><strong>Portrait not yet cleared</strong><span>The archive has not established a suitable, rights-cleared image of this person.</span></div>';
     h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>'+esc(evidenceLabel[p.evidence_strength]||'Not assessed')+'</b></div><div><small>Editorial review</small><b>'+(p.status==='published'?'Published':'Under review')+'</b></div><div><small>Source citations</small><b>'+(p.sources||[]).length+'</b></div></div>';
-    h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html'+(TEXT_VIEW?'">View on globe':'?view=text">Read full profile ↗')+'</a><a href="people/index.html">People index</a></div>';
+    h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html'+(TEXT_VIEW?'">View on globe':'?view=text">Read full profile ↗')+'</a><a href="people/index.html">Human Cost</a></div>';
     if (p.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
     (p.story || []).forEach(function (para) { h += '<p class="person-para">' + esc(para) + '</p>'; });
     (p.quotes || []).filter(function (q) { return q.quote; }).forEach(function (q) {
@@ -2257,7 +2265,7 @@
   document.addEventListener('click',function(ev){var ref=ev.target.closest('[data-source-ref]');if(!ref)return;var target=document.getElementById(ref.dataset.sourceRef);if(target){ev.preventDefault();target.scrollIntoView({block:'center'});target.focus({preventScroll:true});}});
 
   /* ---------- Update loop ---------- */
-  // "<question> · N on the globe · Library · Clear" while a Theia search is filtering the map.
+  // "<question> · N on the globe · Evidence Vault · Clear" while a Theia search is filtering the map.
   function renderAskChip() {
     var chip = $('ask-chip'), input = $('theia-q');
     if (!chip) {
@@ -2277,7 +2285,7 @@
     var label = state.ask && askCache.corrected || query;
     chip.innerHTML = '<span class="theia-eye" aria-hidden="true"></span><button type="button" class="ask-q" data-ask-edit title="Change this search">' + esc(label) + '</button>' +
       '<span class="ask-n">' + (!ready ? 'Looking\u2026' : shown.length ? shown.length + ' on the globe' : 'Nothing on the globe') + '</span>' +
-      '<a class="ask-lib" href="library.html?q=' + encodeURIComponent(label) + '">Library</a>' +
+      '<a class="ask-lib" href="library.html?q=' + encodeURIComponent(label) + '">Evidence Vault</a>' +
       '<button type="button" class="ask-clear" data-ask-clear aria-label="Clear the search from the globe">Clear</button>';
   }
   function update() {
@@ -2348,7 +2356,7 @@
       } catch (err) {
         globe = null; console.warn('Globe unavailable:', err);
         if(window.OAAtlas) window.OAAtlas.fail('WebGL could not initialize. You can still use the 2D map or records list.');
-        else $('globe').innerHTML = '<p class="noscript">The globe is unavailable. <a href="library.html">Open the research library</a>.</p>';
+        else $('globe').innerHTML = '<p class="noscript">The globe is unavailable. <a href="library.html">Open the Evidence Vault</a>.</p>';
         if(window.topojson && window.OAAtlas)Promise.all([getJson('assets/vendor/countries-110m.json'),getJson('assets/vendor/us-states-10m.json').catch(function(){return null;})]).then(function(res){
           var f=topojson.feature(res[0],res[0].objects.countries).features,st=res[1]?topojson.feature(res[1],res[1].objects.states).features:[];
           f.forEach(function(x){x.properties.kind='country';});st.forEach(function(x){x.properties.kind='state';});
@@ -2439,7 +2447,7 @@
     })
     .then(init)
     .catch(function (err) {
-      if(window.OAAtlas) window.OAAtlas.fail('The historical data could not be loaded. Open the research library or try refreshing.');
+      if(window.OAAtlas) window.OAAtlas.fail('The historical data could not be loaded. Open the Evidence Vault or try refreshing.');
       document.body.insertAdjacentHTML('beforeend', '<p class="noscript">Could not load the event data (' + esc(err.message) +
         '). If you opened this file directly, run a local web server instead, for example: python3 -m http.server</p>');
     });

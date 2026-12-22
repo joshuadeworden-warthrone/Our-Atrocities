@@ -20,7 +20,21 @@ TYPE_LABELS = {
     "environment-health": "Environment and health", "redress-apology": "Redress and apology",
     "justice-accountability": "Justice and accountability", "science-security": "Science and security",
 }
-ASSET_V = "20261222l"
+# How a secret came out (Secrets Exposed). Labels match cameOut in assets/js/research-tools.js.
+CAME_OUT = {"declassified": "Declassified", "leaked": "Leaked", "press": "Exposed by reporters", "inquiry": "Official inquiry", "court": "Proven in court"}
+def check_came_out(events):
+    """Every tag must quote a sentence that is in the record itself."""
+    def texts(x):
+        if isinstance(x, str): yield x
+        elif isinstance(x, list):
+            for y in x: yield from texts(y)
+        elif isinstance(x, dict):
+            for k, y in x.items():
+                if k not in ("came_out", "sources", "changelog", "review_notes"): yield from texts(y)
+    bad = [f"{e['id']}: {t.get('how')} tag has no matching sentence in the record" for e in events for t in e.get("came_out", []) if t.get("how") not in CAME_OUT or not any(t["quote"] in s for s in texts(e))]
+    if bad: raise SystemExit("\n".join(bad))
+
+ASSET_V = "20261222n"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -35,8 +49,8 @@ def cited(ev, text):
     """Escape text and turn inline markers like [s3] into numbered source references."""
     return re.sub(r"\s*\[(s\d+)\]", lambda m: ref(ev, m.group(1)), e_(text))
 
-NAV_LINKS = [("index.html", "Atlas"), ("library.html", "Library"), ("web.html", "Historical Web"), ("collections.html", "Collections"), ("people/index.html", "People")]
-MORE_LINKS = [("now.html", "Now · updates"), ("progress.html", "The Good · progress &amp; repair"), ("history/index.html", "Country histories"),
+NAV_LINKS = [("index.html", "Atlas of Humanity"), ("library.html", "Evidence Vault"), ("web.html", "Historical Web"), ("collections.html", "Collections"), ("people/index.html", "Human Cost")]
+MORE_LINKS = [("now.html", "Now · updates"), ("progress.html", "Acts of Humanity · progress &amp; repair"), ("history/index.html", "Country histories"),
               ("transparency.html", "Transparency"), ("methodology.html", "Evidence standard"), ("research.html", "Research sources"), ("about.html", "About our mission")]
 
 def site_header(root):
@@ -152,8 +166,11 @@ def event_page(ev):
                      + (f"<p>{cited(ev, x['what_they_did'])}</p>" if x.get("what_they_did") else "")
                      + (f"<p><b>What happened to them:</b> {cited(ev, x['what_happened_after'])}</p>" if x.get("what_happened_after") else ""))
     dc = [d for d in ev.get("declassified", []) if d.get("what")]
+    out = ev.get("came_out", [])
+    if out:
+        b.append("<h2>How it came to light</h2>" + "".join(f"<p><b>{e_(CAME_OUT[t['how']])}.</b> {e_(t['quote'])}</p>" for t in out))
     if dc:
-        b.append("<h2>How it came to light</h2><ol>" + "".join(f"<li><b>{e_(d.get('date'))}</b> {e_(d['what'])}{ref(ev, d.get('source_id'))}</li>" for d in dc) + "</ol>")
+        b.append(("" if out else "<h2>How it came to light</h2>") + "<ol>" + "".join(f"<li><b>{e_(d.get('date'))}</b> {e_(d['what'])}{ref(ev, d.get('source_id'))}</li>" for d in dc) + "</ol>")
     tl = [t for t in ev.get("timeline", []) if t.get("event")]
     if tl:
         b.append((f"<h2>{'Chronological development' if rec else 'Key dates'}</h2><ol>") + "".join(f"<li><b>{e_(t.get('date'))}</b> {cited(ev, t['event'])}{ref(ev, t.get('source_id'))}</li>" for t in tl) + "</ol>")
@@ -254,7 +271,7 @@ def index_body(events):
     good = [e for e in events if e.get("kind") in ("good", "positive")]
     rest = sorted([e for e in events if e not in good], key=year)
     counts = {k: sum(1 for e in rest if (e.get("us_role") or {}).get("bucket") == k) for k in US_ROLES}
-    b = ["<h1>All events</h1><p><a href='../library.html'>Open the interactive research library</a></p>", "<p class='note'>" + " · ".join(f"{e_(v)}: {counts[k]}" for k, v in US_ROLES.items()) + "</p>",
+    b = ["<h1>All events</h1><p><a href='../library.html'>Open the Evidence Vault</a></p>", "<p class='note'>" + " · ".join(f"{e_(v)}: {counts[k]}" for k, v in US_ROLES.items()) + "</p>",
          "<p>" + " · ".join(f"<a href='#era-{i}'>{e_(n)}</a>" for i, (_, _, n) in enumerate(ERAS)) + " · <a href='#good'>The good</a></p>"]
     for i, (lo, hi, name) in enumerate(ERAS):
         evs = [e for e in rest if lo <= year(e) <= hi]
@@ -567,7 +584,7 @@ def leader_body(l, by_id, prev=None, nxt=None):
         lic = f"<a href='{e_(pm['license_url'])}'>{e_(pm['license'])}</a>" if pm.get("license_url") else e_(pm.get("license", ""))
         fig = (f"<figure class='leader-portrait'><img src='{e_(src)}' alt='{e_(pm.get('alt', ''))}' width='280' loading='eager' referrerpolicy='no-referrer'>"
                f"<figcaption><a href='{e_(pm.get('link', ''))}' rel='noopener'>{e_(pm.get('credit', ''))}</a> · {lic}</figcaption></figure>")
-    out = [f"<nav class='hist-crumbs' aria-label='Breadcrumb'><a href='index.html'>People</a><span aria-hidden='true'>›</span><a href='index.html#{'presidents' if pres else KIND_LABEL.get(l.get('kind'), KIND_LABEL['figure'])[1]}'>{'Presidents' if pres else KIND_LABEL.get(l.get('kind'), KIND_LABEL['figure'])[2]}</a><span aria-hidden='true'>›</span><span aria-current='page'>{e_(l['name'])}</span></nav>",
+    out = [f"<nav class='hist-crumbs' aria-label='Breadcrumb'><a href='index.html'>Human Cost</a><span aria-hidden='true'>›</span><a href='index.html#{'presidents' if pres else KIND_LABEL.get(l.get('kind'), KIND_LABEL['figure'])[1]}'>{'Presidents' if pres else KIND_LABEL.get(l.get('kind'), KIND_LABEL['figure'])[2]}</a><span aria-hidden='true'>›</span><span aria-current='page'>{e_(l['name'])}</span></nav>",
            f"<section class='hist-hero leader-hero{' has-portrait' if pm else ''}'>{fig}<span class='eyebrow'>{e_(eyebrow)}</span><h1>{e_(l['name'])}</h1>"
            f"<p class='leader-meta'>{' · '.join(e_(m) for m in meta if m)}</p><p class='hist-summary'>{e_(l.get('summary', ''))}</p>"
            f"<div class='hist-bar'><dl class='hist-stats'><div><dt>good</dt><dd>{len(g)}</dd></div><div><dt>bad</dt><dd>{len(b)}</dd></div><div><dt>disputed</dt><dd>{len(d)}</dd></div></dl>"
@@ -584,7 +601,7 @@ def leader_body(l, by_id, prev=None, nxt=None):
         tl = in_office_events(l, by_id)
         if tl:
             out.append(f"<section class='hist-section' id='timeline'><div class='hist-section-head'><h2>On the map during their presidency</h2><p class='muted'>{len(tl)} records that began while they were in office, where the U.S. acted or backed it, or that happened in the U.S. Not every one was the president's decision.</p></div><ol class='leader-timeline'>"
-                       + "".join(f"<li class='{k}'><span class='lt-year'>{y}</span><a href='../events/{e_(e['id'])}.html?view=text'>{e_(e['title'])}</a><span class='lt-kind'>{ {'good': 'The Good', 'protest': 'Protest', 'justice': 'Accountability'}.get(k, 'Harm') }</span></li>" for y, e, k in tl) + "</ol></section>")
+                       + "".join(f"<li class='{k}'><span class='lt-year'>{y}</span><a href='../events/{e_(e['id'])}.html?view=text'>{e_(e['title'])}</a><span class='lt-kind'>{ {'good': 'Acts of Humanity', 'protest': 'Protest', 'justice': 'Accountability'}.get(k, 'Harm') }</span></li>" for y, e, k in tl) + "</ol></section>")
     rel = [r for r in l.get("records", []) if r in by_id]
     if rel:
         out.append("<section class='hist-section' id='records'><div class='hist-section-head'><h2>Related records on the map</h2></div><ul class='ledger-list'>"
@@ -605,6 +622,7 @@ def leader_body(l, by_id, prev=None, nxt=None):
 
 def main():
     events = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
+    check_came_out(events if isinstance(events, list) else events["events"])
     expansion_path = ROOT / "data" / "expansion.json"
     if expansion_path.exists():
         ids = {e["id"] for e in events}
@@ -664,7 +682,7 @@ def main():
         (hdir / f"us-{slug(name)}.html").write_text(hist_page(f"{name}: state history", h.get("summary", ""), history_body(name, h, events, state=True, prev=snames[i-1] if i else None, nxt=snames[i+1] if i+1 < len(snames) else None), f"history/us-{slug(name)}.html"), encoding="utf-8")
     ibody, iscript = history_index(hist, states, events)
     (hdir / "index.html").write_text(hist_page("Country histories", "Sourced turning points in each country's and U.S. state's history, with the events on the map tied to it.", ibody, "history/index.html", script=iscript), encoding="utf-8")
-    (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../library.html'>Open the searchable research library →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
+    (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../library.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
     urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}about.html", f"{base}history/index.html", f"{base}library.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")

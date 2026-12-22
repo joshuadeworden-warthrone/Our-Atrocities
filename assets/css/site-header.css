@@ -23,3 +23,4 @@
 @keyframes oa-logo-turn{to{background-position:calc(var(--logo)*-48) 0}}
 @media(max-width:650px){.brand-symbol.oa-logo,.wordmark .brand-symbol.oa-logo{--logo:24px}}
 @media(prefers-reduced-motion:reduce){.brand-symbol.oa-logo,.wordmark .brand-symbol.oa-logo{animation:none;background-position:calc(var(--logo)*-8) 0}}
+@media(max-width:780px){.site-header .site-nav>a:nth-of-type(n+3){display:none}}
