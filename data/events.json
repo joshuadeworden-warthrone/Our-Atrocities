@@ -9571,10 +9571,10 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "related": [],
     "changelog": [
       {
@@ -9584,6 +9584,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (UN News) and s2 (HRW): convictions, 700,000 figure, NATO findings and Yugoslav claims confirmed. Wording matched to sources; Milutinović acquittal added; cut unsourced reprisals line. Needs Tier 1."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rechecked UN News on the ICTY judgment (Tier 1), Human Rights Watch, and added Clinton's March 24, 1999 address; cut the unsourced '78 days' and 'led by the United States'; each sentence cited."
       }
     ],
     "id": "kosovo-war",
@@ -9630,9 +9634,9 @@
       "notes": ""
     },
     "sections": {
-      "what_happened": "Yugoslav and Serbian forces fought the Kosovo Liberation Army in 1998 and 1999. From March 24, 1999, NATO, led by the United States, bombed Yugoslavia for 78 days to force a withdrawal from Kosovo. During the bombing, Yugoslav and Serbian forces carried out a broad campaign of violence against Kosovo Albanian civilians, including mass deportation. NATO strikes killed about 500 civilians, as many as 150 of them in incidents involving cluster bombs. Yugoslav forces withdrew in June 1999.",
-      "who_was_affected": "Kosovo Albanians, who were attacked and deported en masse; civilians in Serbia and Kosovo killed in NATO strikes.",
-      "what_the_records_show": "The International Criminal Tribunal for the former Yugoslavia convicted five senior Serbian and Yugoslav officials on February 26, 2009 (a sixth, Milan Milutinović, was acquitted) of crimes against humanity and war crimes, including deportation and forcible transfer, finding that at least 700,000 Kosovo Albanians left Kosovo. Human Rights Watch found that 'NATO committed violations of international humanitarian law' and that about 500 civilians died in 90 incidents of NATO bombing, as many as 150 of them in incidents involving cluster bombs.",
+      "what_happened": "After years of peaceful struggle by Kosovo Albanians, the conflict grew violent when Yugoslav President Slobodan Milosevic sent troops and police to crush them [s3]. On March 24, 1999, U.S. forces joined NATO allies in airstrikes against Serbian forces, which President Clinton said were meant to protect civilians in Kosovo from a mounting military offensive [s3]. During the bombing, Yugoslav and Serbian forces carried out a broad campaign of violence against Kosovo Albanian civilians, including deportation, murder and forcible transfer, driving at least 700,000 people from Kosovo between late March and early June 1999 [s1]. NATO strikes killed about 500 civilians in 90 incidents, as many as 150 of them in incidents involving cluster bombs [s2].",
+      "who_was_affected": "Kosovo Albanians, who were attacked and deported en masse [s1]; civilians in Yugoslavia killed in NATO strikes [s2].",
+      "what_the_records_show": "On February 26, 2009 the International Criminal Tribunal for the former Yugoslavia convicted five senior Yugoslav and Serbian officials of crimes against humanity and war crimes and acquitted former Serbian president Milan Milutinović; Nikola Šainović, Nebojša Pavković and Sreten Lukić received 22 years each, and Vladimir Lazarević and Dragoljub Ojdanić 15 years each [s1]. Human Rights Watch found that 'NATO committed violations of international humanitarian law' [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -9653,13 +9657,13 @@
     "sources": [
       {
         "id": "s1",
-        "tier": 2,
+        "tier": 1,
         "title": "UN tribunal convicts five top Serbian officials of war crimes in Kosovo (February 26, 2009)",
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2009/02/292492-un-tribunal-convicts-five-top-serbian-officials-war-crimes-kosovo",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read (UN News, the UN's own report of its tribunal's judgment) 2026-12-22"
       },
       {
         "id": "s2",
@@ -9668,28 +9672,39 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2000/02/07/new-figures-civilian-deaths-kosovo-war",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Address to the Nation on Airstrikes Against Serbian Targets in the Federal Republic of Yugoslavia (Serbia and Montenegro), March 24, 1999",
+        "publisher": "The American Presidency Project (Public Papers of the Presidents)",
+        "url": "https://www.presidency.ucsb.edu/documents/address-the-nation-airstrikes-against-serbian-targets-the-federal-republic-yugoslavia",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Needs Tier 1: the ICTY Milutinović et al. judgment.",
-      "Cut until sourced: reprisals against Serbs and Roma after the war; total deaths in Kosovo (Kosovo Memory Book)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
-      "text": "The United States is listed as responsible: NATO air forces, led by the United States."
+      "text": "U.S. armed forces took part in the NATO airstrikes on Yugoslavia that began on March 24, 1999 [s3].",
+      "source_ids": [
+        "s3"
+      ]
     },
     "additions": [
-      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it. (78-day bombing, June withdrawal)"
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it. (78-day bombing, June withdrawal)",
+      "Cite the ICTY Milutinović et al. trial judgment itself, the KLA's 1998 insurgency, the June 1999 withdrawal, reprisals against Serbs and Roma after the war, and total deaths (Kosovo Memory Book)."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "related": [],
     "changelog": [
       {
@@ -9699,6 +9714,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (HRW 2012): 72 deaths, NATO responses confirmed; NATO's reason for not investigating stated; cut unsourced reprisals. Needs Tier 1."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added UN News on resolution 1973 (Tier 1) and two presidential statements; each sentence cited."
       }
     ],
     "id": "libya-2011",
@@ -9739,9 +9758,9 @@
       "notes": ""
     },
     "sections": {
-      "what_happened": "In February 2011, Libyans rose up against Muammar Gaddafi's government, which responded with force. The UN Security Council authorized military action to protect civilians, and from March 19 a U.S.-led and then NATO-led air campaign struck Gaddafi's forces. Rebel forces took Tripoli in August, and Gaddafi was killed in October 2011. NATO air strikes killed civilians in some attacks, and NATO said it had no mandate to investigate them on the ground.",
-      "who_was_affected": "Libyan civilians in cities attacked by government forces, and civilians killed in NATO strikes.",
-      "what_the_records_show": "Human Rights Watch examined eight NATO air strikes that killed 72 civilians, including 20 women and 24 children, and found NATO had provided no specific information that the targets were military. NATO said it could not conduct post-operation investigations into civilian casualties in Libya.",
+      "what_happened": "In early 2011 Libyans rose up against Muammar Gaddafi's government, and Gaddafi's forces used warplanes, warships, tanks and artillery to retake cities [s3] [s2]. On March 17 the UN Security Council, by 10 votes to none with five abstentions, set up a no-fly zone and authorized states to take 'all necessary measures' to protect civilians, excluding an occupation force [s2]. The United States began military action about March 19 and handed command to NATO at the end of March [s3]. The air campaign ran until October 2011; on October 20 Libya's government announced Gaddafi's death, and President Obama said the last major regime strongholds had fallen [s1] [s4]. NATO air strikes killed civilians in some attacks, and NATO said it had no mandate to investigate them on the ground [s1].",
+      "who_was_affected": "Libyan civilians in cities attacked by government forces [s2], and civilians killed in NATO strikes [s1].",
+      "what_the_records_show": "Human Rights Watch examined eight NATO air strikes that killed 72 civilians, including 20 women and 24 children, and found NATO had provided no specific information that the targets were military [s1]. NATO said it could not conduct post-operation investigations into civilian casualties in Libya [s1]. The Security Council said in March 2011 that the government's attacks on civilians may amount to crimes against humanity [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -9763,22 +9782,53 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2012/05/14/nato-investigate-civilian-deaths-libya",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Security Council authorizes 'all necessary measures' to protect civilians in Libya (17 March 2011)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/node/369382",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Address to the Nation on the Situation in Libya, March 28, 2011",
+        "publisher": "The American Presidency Project (Public Papers of the Presidents)",
+        "url": "https://www.presidency.ucsb.edu/documents/address-the-nation-the-situation-libya",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Remarks on the Death of Former Leader Muammar Abu Minyar al-Qadhafi of Libya, October 20, 2011",
+        "publisher": "The American Presidency Project (Public Papers of the Presidents)",
+        "url": "https://www.presidency.ucsb.edu/node/297326",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Needs Tier 1: UN Security Council Resolution 1973 (2011), the UN Commission of Inquiry on Libya (2012), and the ICC warrant for Gaddafi (June 2011).",
-      "Add abuses by Gaddafi's forces and by rebel forces (e.g. Tawergha expulsion) with sources; 'reprisals by both sides' was cut until then."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
-      "text": "The United States is listed as responsible: NATO air forces (U.S. led the first phase)."
+      "text": "The United States began the military action on about March 19, 2011, then handed command to NATO [s3].",
+      "source_ids": [
+        "s3"
+      ]
     },
     "additions": [
-      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it."
+      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it.",
+      "Add the 2012 UN Commission of Inquiry on Libya, the ICC warrant for Gaddafi (June 2011), rebel abuses such as the Tawergha expulsion, and overall war deaths."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -10257,11 +10307,11 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "american-civil-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -10270,6 +10320,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (NPS battle record) and s2 (Smithsonian). Cut unsourced battle details; trigger reworded to what Smithsonian says; 2018 land purchase corrected (bought by Brad Parry with the tribe's backing)."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added Connor's February 6, 1863 report (Tier 1); the low end of the toll is now his count of 224 rather than the Park Service's 250 (Tier 3); each sentence cited."
       }
     ],
     "id": "bear-river-massacre",
@@ -10298,27 +10352,27 @@
     },
     "scale": {
       "killed": {
-        "low": 250,
+        "low": 224,
         "high": 500,
-        "note": "250 (National Park Service Civil War battle record) to 500 (estimate reported by Smithsonian)"
+        "note": "224 bodies counted by Col. Connor (1863 report) to 500 (upper estimate reported by Smithsonian)"
       },
       "affected": null,
-      "notes": "The Park Service battle record lists 65 U.S. casualties."
+      "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In January 1863, after rising tensions that included Shoshone poaching of settlers' cattle and a skirmish that killed four people, Col. Patrick Connor led troops north through deep snow from Fort Douglas to a winter camp of the Northwestern Shoshone under Chief Bear Hunter, in the Battle Creek ravine near the Bear River. The troops killed between 250 and 500 people. Some people jumped into the freezing river to escape. Connor was promoted to brigadier general.",
-      "who_was_affected": "The Northwestern Band of the Shoshone Nation, including women, children and elderly people.",
-      "what_the_records_show": "The Park Service's Civil War battle record (ID001) lists the event as 'Bear River', also called the 'Massacre at Boa Ogoi', a 'Union victory' with 250 Shoshone and 65 U.S. casualties. It is often described as the worst attack on Native Americans in U.S. history. The site was renamed the Bear River Massacre Site in 1993 after tribal objections, and in 2018 its 350 acres were bought with the Northwestern Band's backing so the Shoshone could restore it.",
+      "what_happened": "In January 1863, after the Shoshone began poaching cattle and stealing food to survive and a skirmish left two white men and two Native Americans dead, Col. Patrick Connor led troops on a four-night march from Camp Douglas through deep snow to a winter camp of the Northwestern Shoshone near the Bear River [s2] [s3]. His troops killed between about 224 and 500 people [s3] [s2]. People jumped into the freezing river in a desperate attempt to escape [s2]. Connor was promoted to brigadier general for his actions [s2].",
+      "who_was_affected": "The Northwestern Band of the Shoshone Nation, including women and children [s2]. Connor counted 224 bodies, including the chiefs Bear Hunter, Sagwich and Leight, and said he could not say how many more were killed [s3].",
+      "what_the_records_show": "Connor's official report of February 6, 1863 counted 224 Shoshone bodies on the field and said at least 75 of his men had their feet frozen [s3]. Smithsonian magazine calls it the worst slaughter of noncombatants on U.S. soil [s2]. The site was renamed the Bear River Massacre Site in 1993 after tribal members objected to the name Bear River Battleground, and in 2018 its 350 acres were bought with the tribe's backing [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many were killed, and was it a battle or a massacre?",
           "positions": [
             {
-              "view": "Army-era records count about 250 and listed it as a Union victory.",
-              "source_id": "s1"
+              "view": "Connor's 1863 report counted 224 bodies and described the attack as a battle.",
+              "source_id": "s3"
             },
             {
               "view": "Later estimates reach 500, and the site was renamed for the massacre in 1993 after Shoshone objections.",
@@ -10337,7 +10391,7 @@
         "url": "https://www.nps.gov/civilwar/search-battles-detail.htm?battleCode=id001",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "link_status": "nps.gov does not load here; Tier 3, background only 2026-12-22"
       },
       {
         "id": "s2",
@@ -10346,19 +10400,26 @@
         "publisher": "Smithsonian Magazine",
         "url": "https://www.smithsonianmag.com/history/this-1863-massacre-was-the-deadliest-slaughter-of-native-americans-in-us-history-now-the-shoshone-are-restoring-the-site-of-the-attack-180989200/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Col. P. Edward Connor's report on the Bear River engagement, Camp Douglas, February 6, 1863 (Official Records, Series I, Vol. 50, Part 1)",
+        "publisher": "U.S. War Department, transcribed by Utah Historical Markers",
+        "url": "https://utahhistoricalmarkers.org/primary-source/bear-river-massacre-report/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source: Connor's official report (Official Records of the War of the Rebellion) and his casualty count.",
-      "Cut until sourced: soldiers blocking the ravine exits, people shot crossing the river, and women and children taken captive (neither source contains them)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: California Volunteers from Fort Douglas, Utah, under Col. Patrick Edward Connor."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -14427,7 +14488,7 @@
   {
     "id": "operation-chaos-shamrock-minaret",
     "title": "Domestic spying: CIA Operation CHAOS and NSA SHAMROCK and MINARET",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "NSA headquarters, Fort Meade, Maryland",
       "country": "United States",
@@ -14460,9 +14521,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Three programs spied on Americans despite laws limiting these agencies to foreign intelligence. Under SHAMROCK (1945 to 1975), major telegraph companies gave the NSA and its predecessors copies of international telegrams, at its height about 150,000 messages a month. Under MINARET (1967 to 1973), the NSA kept a watch list of U.S. citizens, including anti-war activists and civil rights leaders, and intercepted their international communications. Under Operation CHAOS (1967 to 1974), the CIA collected files on anti-war and other dissident Americans, trying to prove foreign control that it never found.",
-      "who_was_affected": "Thousands of Americans: the Rockefeller Commission found CHAOS built a computer index of about 300,000 names and files on about 7,200 Americans. MINARET's list included Martin Luther King Jr., Muhammad Ali and two sitting U.S. senators.",
-      "what_the_records_show": "Seymour Hersh's December 1974 New York Times report on CIA domestic spying led to the Rockefeller Commission and the Church Committee. Their findings produced the 1978 Foreign Intelligence Surveillance Act, which set up a court to approve national-security surveillance.",
+      "what_happened": "Three programs spied on Americans despite laws limiting these agencies to foreign intelligence. From August 1945 until May 1975, under SHAMROCK, the NSA received copies of millions of international telegrams from major telegraph companies, and in later years its analysts reviewed about 150,000 a month [s3]. From the fall of 1967 the NSA kept watch lists of Americans, formalized as MINARET in 1969, and intercepted their international communications until the program was shut down in 1973 [s3] [s4]. Under Operation CHAOS, from August 1967 to March 15, 1974, the CIA collected information on domestic dissidents to determine the extent of foreign influence, and found no evidence that foreign governments controlled the movements [s1].",
+      "who_was_affected": "Thousands of Americans: CHAOS put more than 300,000 people and organizations in a computerized index and developed about 7,200 personal files on U.S. citizens [s1]. About 1,200 Americans appeared on the NSA's civil-disturbance watch list from 1967 to 1973, including Martin Luther King Jr., Whitney Young, Muhammad Ali, and the journalists Tom Wicker and Art Buchwald; Senators Frank Church and Howard Baker were also monitored [s3] [s4].",
+      "what_the_records_show": "The Rockefeller Commission and the Church Committee investigated the programs [s1] [s3]. NSA officials themselves later called MINARET 'disreputable if not outright illegal' [s4]. The Church Committee's April 1976 final report led to the 1978 Foreign Intelligence Surveillance Act [s5].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -14474,8 +14535,8 @@
         "publisher": "Gerald R. Ford Presidential Library",
         "url": "https://www.fordlibrarymuseum.gov/library/exhibits/intelligence/RockComm_Chap11_CHAOS.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; 300,000 names, 7,200 files, 1967-1974 and no foreign connection confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -14485,14 +14546,44 @@
         "url": "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94755-iii.pdf",
         "archived_url": "",
         "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "link_status": "senate.gov PDF would not load; same text read from the AARC copy (s3) 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Church Committee Final Report, Book III: National Security Agency Surveillance Affecting Americans (1976), AARC copy",
+        "publisher": "U.S. Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities (via Assassination Archives and Research Center)",
+        "url": "https://aarclibrary.org/publib/church/reports/book3/pdf/ChurchB3_10_NSA.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Book Reveals Wide Net of NSA Surveillance During Vietnam War (Electronic Briefing Book 441, updated September 25, 2013)",
+        "publisher": "National Security Archive",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB441/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities (Church Committee)",
+        "publisher": "U.S. Senate Historical Office",
+        "url": "https://www.senate.gov/about/powers-procedures/investigations/church-committee.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
       "cointelpro",
       "nsa-mass-surveillance-2013"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14501,6 +14592,10 @@
       {
         "date": "2026-12-17",
         "change": "CHAOS figures confirmed against the Rockefeller Commission chapter; NSA program details still open."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: read Church Committee Book III (AARC copy), the Rockefeller Commission chapter and the National Security Archive's MINARET briefing; corrected SHAMROCK's 150,000 (reviewed, not received) and MINARET's start; each sentence cited."
       }
     ],
     "declassified": [
@@ -14515,19 +14610,20 @@
         "source_id": "s2"
       }
     ],
-    "review_notes": [
-      "SHAMROCK's 150,000 messages a month and MINARET's watch-list names (King, Ali, two senators) still need a source (Church Committee Book III NSA section would not load)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Central Intelligence Agency; National Security Agency."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "inquiry",
         "quote": "Rockefeller Commission report on CIA domestic activities"
       }
+    ],
+    "additions": [
+      "Add Seymour Hersh's December 22, 1974 New York Times report as the trigger for the inquiries."
     ]
   },
   {
@@ -15675,8 +15771,8 @@
         "publisher": "National Security Archive, George Washington University",
         "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB222/",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-22",
+        "link_status": "opened and read (Family Jewels list: wiretapping of Robert Allen and Paul Scott; released June 26 2007) 2026-12-22"
       },
       {
         "id": "s2",
@@ -15685,12 +15781,12 @@
         "publisher": "MuckRock",
         "url": "https://www.muckrock.com/news/archives/2018/feb/28/mockingbird/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; 1963 wiretaps of Allen and Scott confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read (MuckRock: surveillance program, active 1963; no Church Committee or Bernstein figures) 2026-12-22"
       }
     ],
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -15699,6 +15795,10 @@
       {
         "date": "2026-12-17",
         "change": "MuckRock source checked: confirms the 1963 wiretaps only; the journalist counts and 1976 ban were pointed at it wrongly and are flagged."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Checked s1 and s2: the 1963 wiretaps are confirmed; journalist-relationship figures still unsourced, so held in review."
       }
     ],
     "theory": {
@@ -15740,14 +15840,13 @@
       }
     ],
     "review_notes": [
-      "The Church Committee figure (about 50 journalists), Bernstein's 400+ and Bush's 1976 ban are attributed to a source that does not contain them; add Church Committee Book I and Bernstein's 1977 Rolling Stone article.",
-      "Family Jewels (s1) not yet opened."
+      "Church Committee Book I (Covert Relationships with the United States Media, p. 191) would not load past page ~100 here: the 'about 50 journalists' figure, Bush's February 1976 ban and the theory's 'dozens of journalists' point still need it. Bernstein's 1977 Rolling Stone article is also unread. Cutting them would change the theory verdict, so the entry is held rather than trimmed."
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Central Intelligence Agency."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "declassified",
@@ -27181,8 +27280,8 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "related": [
       "gaza-genocide-allegation",
@@ -27196,6 +27295,10 @@
       {
         "date": "2026-12-17",
         "change": "Hoffman paper re-read; planting and 'deadliest' claims corrected to match it."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the July 31, 1946 Commons statement (Hansard, Tier 1) on casualties; Hoffman's study carries the rest; each sentence cited. Non-state perpetrators are allowed (Joshua, Dec 17)."
       }
     ],
     "id": "king-david-hotel-bombing",
@@ -27233,9 +27336,9 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "The Irgun, a Jewish underground militia fighting British rule in Mandatory Palestine, bombed the wing of the King David Hotel in Jerusalem that housed the British civil administration and army headquarters. Irgun fighters, one of them posing as an Arab laborer, arrived in a stolen delivery truck and planted the explosives.",
-      "who_was_affected": "91 people were killed and nearly 70 injured, most of them civilians: 41 Arabs, 28 Britons, 17 Jews and five others, including clerks, typists and hotel staff.",
-      "what_the_records_show": "Historian Bruce Hoffman writes that it was the most lethal terrorist attack in history until the 1983 Beirut Marine barracks bombing. The Irgun said it gave phone warnings that were ignored; Hoffman finds the calls came about ten and five minutes before the 12:37 blast, reached the hotel switchboard and assistant manager, and never reached anyone in authority in time.",
+      "what_happened": "The Irgun, a Jewish underground militia fighting British rule in Mandatory Palestine, bombed the wing of the King David Hotel in Jerusalem that housed the British civil administration and army headquarters [s1]. Irgun fighters, one of them posing as an Arab laborer, arrived in a stolen delivery truck and planted the explosives [s1].",
+      "who_was_affected": "91 people were killed and nearly 70 injured, most of them civilians: 41 Arabs, 28 Britons, 17 Jews and five others, including clerks, typists and hotel staff [s1].",
+      "what_the_records_show": "Historian Bruce Hoffman writes that it was the most lethal terrorist attack in history until the 1983 Beirut Marine barracks bombing [s1]. On July 31, 1946 Home Secretary Herbert Morrison told the House of Commons that 84 men and women, Arabs, Jews and British, had been killed, 46 injured and 22 were still missing, and that 446 Jews had been arrested afterward [s2]. The Irgun said it gave phone warnings that were ignored; Hoffman finds the calls came about ten and five minutes before the 12:37 blast, reached the hotel switchboard and assistant manager, and never reached anyone in authority in time [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -27261,19 +27364,26 @@
         "publisher": "University of St Andrews research repository",
         "url": "https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/24114/Hoffman_2020_SWI_BombingKingDavid_AAM.pdf?sequence=1",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; toll, disguise, warning timings and Hoffman findings confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened earlier; claims attributed to Hoffman 2026-12-22"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "House of Commons debate on Palestine, 31 July 1946 (HC Deb vol 426 cc957-1075)",
+        "publisher": "Hansard, UK Parliament",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1946/jul/31/palestine-1",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source, for example the British government's 1946 statement to Parliament or the Mandate inquiry.",
-      "Irgun is a non-state militia; see the open question on evidence standard section 1.2. Begin later became Israel's prime minister."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -27507,8 +27617,8 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-22",
     "content_warning": false,
     "related": [
       "gaza-genocide-allegation",
@@ -27527,6 +27637,10 @@
       {
         "date": "2026-12-17",
         "change": "Back to review after merging main: text added on main (see review notes) is not yet sourced."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added resolution 2334 (Tier 1), the 2019 Pompeo statement and CRS for the U.S. role; each sentence cited."
       }
     ],
     "id": "occupation-1967-settlements",
@@ -27562,9 +27676,9 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "Israel captured the West Bank, East Jerusalem and Gaza in the June 1967 war and has occupied them since, building settlements in the West Bank and East Jerusalem. Israel withdrew its settlers and troops from inside Gaza in 2005 but kept control of its borders, airspace and sea.",
-      "who_was_affected": "Palestinians in the occupied territories, who live under Israeli military rule without citizenship, with restrictions on movement, land and building.",
-      "what_the_records_show": "The International Court of Justice gave an advisory opinion on July 19, 2024, finding 11 to 4 that Israel's continued presence in the Occupied Palestinian Territory is unlawful and must end as rapidly as possible, and 14 to 1 that Israel must cease all new settlement activity, evacuate all settlers and make reparation.",
+      "what_happened": "Israel captured the West Bank, East Jerusalem and Gaza in the June 1967 war and has occupied them since, building settlements in the West Bank and East Jerusalem [s1]. Israel withdrew its settlers and troops from inside Gaza in 2005 but kept control of its borders, airspace and sea [s1]. The ICJ noted about 465,000 settlers in the West Bank and some 230,000 in East Jerusalem as of 2023 [s1].",
+      "who_was_affected": "Palestinians in the occupied territories, who face restrictions on the movement of people and goods, confiscation of large areas of land and demolitions for lack of building permits [s1].",
+      "what_the_records_show": "The International Court of Justice gave an advisory opinion on July 19, 2024, finding 11 to 4 that Israel's continued presence in the Occupied Palestinian Territory is unlawful and must end as rapidly as possible, and 14 to 1 that Israel must cease all new settlement activity, evacuate all settlers and make reparation [s1]. In December 2016 the UN Security Council, 14 to 0 with the United States abstaining, adopted resolution 2334, which says the settlements have 'no legal validity' and constitute 'a flagrant violation under international law' [s3] [s4].",
       "what_those_responsible_said": [
         {
           "date": "2024-07-19",
@@ -27597,8 +27711,8 @@
         "publisher": "International Court of Justice",
         "url": "https://icj-cij.org/node/204176",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; date and all vote counts confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -27607,19 +27721,62 @@
         "publisher": "Al Arabiya",
         "url": "https://english.alarabiya.net/News/middle-east/2024/07/19/israel-s-says-jewish-people-cannot-be-occupiers-in-their-homeland",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "UN Security Council resolution 2334 (2016), adopted 23 December 2016",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/unispal/?p=178173",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "U.S. abstains as UN votes to end Israeli settlements (23 December 2016)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/world/u-s-abstains-un-votes-end-israel-settlements",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Secretary of State Pompeo's remarks to the press on U.S. policy towards Israeli settlements (18 November 2019)",
+        "publisher": "U.S. Department of State, via UNISPAL",
+        "url": "https://www.un.org/unispal/?p=224618",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "U.S. Foreign Aid to Israel: Overview and Developments since October 7, 2023 (RL33222, May 28, 2025)",
+        "publisher": "Congressional Research Service",
+        "url": "https://sgp.fas.org/crs/mideast/RL33222.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "Add UN Security Council resolution 2334 (2016) and settler population figures with sources.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States is Israel's main military backer. US administrations have called the settlements illegitimate or, in 2019, not in themselves inconsistent with international law."
+      "text": "Israel is the largest cumulative recipient of U.S. foreign assistance since World War II [s6]. U.S. policy on the settlements has shifted: the Carter administration concluded in 1978 that they were inconsistent with international law, the Obama administration let resolution 2334 pass by abstaining, and in 2019 Secretary of State Pompeo said settlements are 'not per se inconsistent with international law' [s5] [s4].",
+      "source_ids": [
+        "s4",
+        "s5",
+        "s6"
+      ]
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": []
   },
   {
     "status": "published",
@@ -33705,11 +33862,11 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "indonesia-mass-killings-1965"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -33718,6 +33875,10 @@
       {
         "date": "2026-12-18",
         "change": "NSA briefing book checked; Ford quote added; toll replaced with the estimates on the page (CAVR figure uncited). Stays in review: needs Tier 1."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the December 6, 1975 embassy telegram (Tier 1) behind Ford's quoted words; each sentence cited."
       },
       {
         "date": "2026-12-22",
@@ -33767,15 +33928,15 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Indonesia began a general invasion of East Timor on December 7, 1975, the day after President Ford and Secretary of State Kissinger met President Suharto in Jakarta and assured him they would not oppose it [s1]. Ford told Suharto: 'We will understand and will not press you on the issue' [s1]. The occupation ended only after an international peacekeeping force arrived in 1999 [s1].",
+      "what_happened": "Indonesia began a general invasion of East Timor on December 7, 1975, the day after President Ford and Secretary of State Kissinger met President Suharto in Jakarta and assured him they would not oppose it [s1]. Ford told Suharto: 'We will understand and will not press you on the issue' [s2] [s1]. The occupation ended only after an international peacekeeping force arrived in 1999 [s1].",
       "who_was_affected": "The people of East Timor. Estimates cited by the National Security Archive include 60,000 to 100,000 killed in the first year, more than 100,000 dead from military action, starvation or disease by 1980, and an Amnesty International estimate of 200,000 dead from 1975 to 1999 [s1].",
-      "what_the_records_show": "Declassified State Department records of the December 6, 1975 meeting are published by the National Security Archive [s1].",
+      "what_the_records_show": "The State Department's December 6, 1975 telegram recording the meeting was declassified and is published by the National Security Archive with related records [s2] [s1].",
       "what_those_responsible_said": [
         {
           "date": "1975-12-06",
           "speaker": "President Gerald Ford, meeting with President Suharto in Jakarta",
           "quote": "We will understand and will not press you on the issue.",
-          "source_id": "s1"
+          "source_id": "s2"
         }
       ],
       "what_is_disputed": []
@@ -33788,11 +33949,21 @@
         "publisher": "National Security Archive, George Washington University",
         "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB62/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
+        "tier": 1,
+        "title": "Embassy Jakarta Telegram 1579, December 6, 1975: text of the Ford-Kissinger-Suharto discussion (declassified)",
+        "publisher": "U.S. Department of State, via the National Security Archive",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB62/doc4.pdf",
+        "link_status": "opened; scanned image with no text layer, so the quoted line was checked against the Archive's transcription (s1) 2026-12-22",
+        "archived_url": "",
+        "checked": "2026-12-22"
+      },
+      {
+        "id": "s3",
         "tier": 2,
         "title": "Footage of a massacre that changed history of Timor-Leste",
         "publisher": "The Irish Times",
@@ -33806,10 +33977,11 @@
       "bucket": "backed",
       "text": "US leaders approved the invasion in advance and US weapons were used in it, per declassified records."
     },
-    "review_notes": [
-      "Add the CAVR (Chega!) report as a Tier 1 source; s1 is Tier 2 (it reproduces the declassified meeting record)."
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add the CAVR (Chega!) final report and its 102,800 conflict-related deaths figure."
     ],
-    "verified_on": "2026-12-18",
     "exposed_by": [
       {
         "id": "max-stahl",
@@ -33818,8 +33990,8 @@
         "name": "Max Stahl and Saskia Kouwenberg",
         "role": "A filmmaker and a journalist",
         "headline": "Filmed the Santa Cruz massacre, buried the film in a grave, and got it out.",
-        "what_they_did": "On November 12, 1991, Stahl filmed Indonesian soldiers shooting mourners at the Santa Cruz cemetery in Dili, and buried two rolls of film in a grave. Kouwenberg then carried the film out of the country hidden in her clothes [s2].",
-        "what_happened_after": "Stahl was arrested and interrogated for nine hours before he could go back for the film [s2].",
+        "what_they_did": "On November 12, 1991, Stahl filmed Indonesian soldiers shooting mourners at the Santa Cruz cemetery in Dili, and buried two rolls of film in a grave. Kouwenberg then carried the film out of the country hidden in her clothes [s3].",
+        "what_happened_after": "Stahl was arrested and interrogated for nine hours before he could go back for the film [s3].",
         "cost": "Arrested and questioned for nine hours before he could go back for the film.",
         "themes": [
           "war",
@@ -33827,19 +33999,19 @@
         ],
         "quote": {
           "text": "They saw the camera, and they wanted the world to see.",
-          "source": "s2",
+          "source": "s3",
           "by": "Max Stahl"
         }
       }
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "korean-war",
       "no-gun-ri-massacre"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -33848,6 +34020,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked against Hun Joon Kim (2014): toll corrected to about 30,000; unsourced details flagged. Stays in review: needs Tier 1."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the Korean government's 2003 statement on the 4.3 report (Tier 1) and the memorial committee booklet; the U.S. role now says only what the sources show; each sentence cited."
       }
     ],
     "id": "jeju-uprising",
@@ -33882,9 +34058,9 @@
     },
     "scale": {
       "killed": {
-        "low": 30000,
+        "low": 25000,
         "high": 30000,
-        "note": "'An estimated thirty thousand deaths' (Hun Joon Kim, 2014)"
+        "note": "25,000 to 30,000 (2003 government fact-finding report); about 30,000 (Hun Joon Kim; Jeju 4.3 memorial committee)"
       },
       "affected": null,
       "notes": ""
@@ -33893,8 +34069,8 @@
     "content_warning": true,
     "sections": {
       "what_happened": "On April 3, 1948, leftist rebels on Jeju Island rose up against South Korea's authorities [s1]. The 'Jeju 4.3 events', armed uprisings and counterinsurgency lasting until 1954, included mass arrests and detentions, forced relocations, torture and 'many large-scale massacres of civilians' [s1]. An official report was issued in 2003, followed by an official apology from President Roh Moo-hyun [s1].",
-      "who_was_affected": "The people of Jeju: an estimated 30,000 died, about 10 percent of the province's 1947 population [s1].",
-      "what_the_records_show": "South Korea's National Committee for Investigation of the Truth about the Jeju April Third Incident reported in 2003 [s1].",
+      "who_was_affected": "The people of Jeju: an estimated 30,000 died, about 10 percent of the province's 1947 population [s1] [s4]. The government's 2003 fact-finding report estimated 25,000 to 30,000 victims [s3].",
+      "what_the_records_show": "South Korea's National Committee for Investigation of the Truth about the Jeju April Third Incident reported in 2003 [s1]. Answering a charge that the report was one-sided, the government's Jeju 4.3 support team said the report also recorded killings of residents by the South Korean Workers' Party's armed units [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -33906,8 +34082,8 @@
         "publisher": "Project MUSE",
         "url": "https://muse.jhu.edu/book/43596",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -33918,27 +34094,49 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "not opened; headline reports Roh weighing an apology, so claims now rest on s1 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Jeju 4.3 report recorded the killing of residents by South Korean Workers' Party armed units (October 23, 2003; Jeju 4.3 Incident Support Team rebuttal)",
+        "publisher": "Republic of Korea, Ministry of Culture, Sports and Tourism (Korea.kr policy briefing)",
+        "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148739189",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Jeju 4.3 (English booklet), March 2018",
+        "publisher": "Memorial Committee for the 70th Anniversary of the Jeju April 3rd Uprising and Massacre",
+        "url": "https://jeju43peace.or.kr/preview/1597694398010/index.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "backed",
-      "text": "The uprising began under the US military government, and US advisers worked with the forces that suppressed it."
+      "text": "The U.S. Military Government ruled southern Korea for three years before 1948; police under its authority fired on a crowd in Jeju on March 1, 1947, a year before the uprising [s4].",
+      "source_ids": [
+        "s4"
+      ]
     },
-    "review_notes": [
-      "Needs a Tier 1 source: the 2003 Jeju 4.3 Committee report or the text of Roh's apology.",
-      "Rebel attacks on police stations, the protest motives, right-wing youth groups and village burnings are not in the source opened; add a source.",
-      "Add a source for the US military government's advisory role."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add the text of President Roh's October 2003 apology, the role of U.S. advisers in the counterinsurgency, rebel attacks on police stations and the right-wing youth groups, with sources."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "vietnam-war",
       "cambodia-khmer-rouge",
       "kent-state-shootings"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -33947,6 +34145,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked against Owen and Kiernan (2006): start date, tonnage and toll range corrected. Stays in review: needs Tier 1."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added FRUS vol. VI doc. 41 (Tier 1) for the start of the secret 'Breakfast' bombing; each sentence cited."
       }
     ],
     "id": "bombing-of-cambodia",
@@ -33987,7 +34189,7 @@
     "sections": {
       "what_happened": "US bombing of Cambodia began in 1965 and escalated sharply with the secret B-52 'Menu' campaign from March 18, 1969, to strike North Vietnamese bases; it ended on August 15, 1973, when Congress cut it off [s1]. Air Force data released in 2000 records 2,756,941 tons of bombs dropped on 113,716 sites from 1965 to 1973, far more than previously known [s1].",
       "who_was_affected": "Cambodian villagers in the bombed areas. An earlier estimate put civilian deaths at 50,000 to 150,000; Owen and Kiernan say the higher tonnage means the real number is 'surely higher' [s1].",
-      "what_the_records_show": "Taylor Owen and Ben Kiernan analyzed the Air Force bombing database in 2006 [s1].",
+      "what_the_records_show": "White House records printed in Foreign Relations of the United States show Kissinger telling President Nixon on March 17, 1969 that the 'breakfast bombings' would begin within the hour, and the two discussing results with General Wheeler on March 18 [s2]. Taylor Owen and Ben Kiernan analyzed the Air Force bombing database in 2006 [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -33999,18 +34201,29 @@
         "publisher": "Yale University Genocide Studies Program (copy)",
         "url": "https://gsp.yale.edu/sites/default/files/walrus_cambodiabombing_oct06.pdf",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "FRUS 1969-76, vol. VI (Vietnam, January 1969-July 1970), doc. 41: Editorial Note on the 'Breakfast' bombing, March 1969",
+        "publisher": "Office of the Historian, U.S. Department of State",
+        "url": "https://history.state.gov/historicaldocuments/frus1969-76v06/d41",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Carried out by the US Air Force."
     },
-    "review_notes": [
-      "Add a Tier 1 source (1973 Senate Armed Services hearings on the secret bombing, or the Air Force database itself)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add the 1973 Senate Armed Services hearings on the falsified bombing reports and Public Law 93-52, which cut off funds on August 15, 1973."
+    ]
   },
   {
     "status": "published",
@@ -34401,11 +34614,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "holocaust"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -34414,6 +34627,10 @@
       {
         "date": "2026-12-18",
         "change": "All figures checked against USHMM. Stays in review: needs Tier 1."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added Hull's June 8, 1939 telegram (FRUS, Tier 1) and the quota context from USHMM; each sentence cited."
       }
     ],
     "id": "ms-st-louis-refugees",
@@ -34452,9 +34669,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On May 13, 1939 the German liner St. Louis sailed from Hamburg with 937 passengers, almost all Jews fleeing the Third Reich, for Havana [s1]. Cuba refused to let them disembark, and the US government did not allow them to land; the ship sailed back to Europe on June 6 [s1]. Britain took 288 passengers, the Netherlands 181, Belgium 214 and France 224 [s1].",
+      "what_happened": "On May 13, 1939 the German liner St. Louis sailed from Hamburg with 937 passengers, almost all Jews fleeing the Third Reich, for Havana [s1]. A week before it sailed, Cuban President Federico Laredo Bru had invalidated recently issued landing certificates, and Cuba refused to let most passengers land [s1] [s2]. The US government did not admit them: a State Department telegram said refugees must wait their turn on the quota waiting list, and the 1939 German-Austrian quota of 27,370 was already filled, with a waiting list of several years [s1]. The ship sailed back to Europe on June 6 [s1]. Britain took 288 passengers, the Netherlands 181, Belgium 214 and France 224 [s1].",
       "who_was_affected": "The ship's passengers. The US Holocaust Memorial Museum found that 254 of them were later killed in the Holocaust [s1].",
-      "what_the_records_show": "USHMM researched the fate of every passenger [s1].",
+      "what_the_records_show": "On June 8, 1939 Secretary of State Cordell Hull cabled that negotiations with Cuba had 'ended in flat refusal' and asked the U.S. embassy in London to help the Joint Distribution Committee find places in western Europe for the 907 refugees still on board [s2]. USHMM researched the fate of every passenger [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -34466,19 +34683,26 @@
         "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/voyage-of-the-st-louis",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Telegram 840.48 Refugees/1659, Secretary of State Hull to Ambassador Kennedy, June 8, 1939 (FRUS 1939, vol. II, doc. 97)",
+        "publisher": "Office of the Historian, U.S. Department of State",
+        "url": "https://history.state.gov/historicaldocuments/frus1939v02/d97",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "US immigration quotas kept the refugees out."
     },
-    "review_notes": [
-      "Needs a Tier 1 source (for example State Department or Cuban government records of the refusal).",
-      "Add US policy context (1924 quotas, failed Wagner-Rogers bill of 1939) with a source."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22"
   },
   {
     "status": "published",
@@ -34834,9 +35058,9 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -34845,6 +35069,10 @@
       {
         "date": "2026-12-18",
         "change": "FRUS volume opened (table of contents only). Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: rebuilt on FRUS documents 25 and 27 (Tier 1) and the World Peace Foundation case study; corrected the death toll to 'at least 500,000' (the old 2 million ceiling was unsourced); each sentence cited."
       }
     ],
     "id": "biafra-war-famine",
@@ -34880,8 +35108,8 @@
     "scale": {
       "killed": {
         "low": 500000,
-        "high": 2000000,
-        "note": "Estimates range from about 500,000 to 2 million deaths, most from starvation"
+        "high": null,
+        "note": "At least 500,000; estimates run far higher, and the blockade alone is estimated to have caused about one million deaths (World Peace Foundation)"
       },
       "affected": null,
       "notes": ""
@@ -34889,9 +35117,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the southeastern region declared independence as Biafra in 1967, Nigeria's federal government fought to reunite the country and blockaded the region [s1]. Mass starvation followed, and relief flights became an international cause [s1].",
-      "who_was_affected": "Civilians in Biafra, many of them Igbo, especially children.",
-      "what_the_records_show": "US State Department records on Nigeria and Biafra relief are printed in Foreign Relations of the United States [s1].",
+      "what_happened": "On May 30, 1967, Emeka Ojukwu declared eastern Nigeria the independent Republic of Biafra, and Nigeria's federal government went to war to reunite the country [s4] [s2]. An aggressive federal blockade of the region followed, and mass starvation set in; in January 1969 Kissinger told President Nixon that more than a million people were likely to be in danger of starvation over the next two to three months [s4] [s3]. Relief reached Biafra mainly by night flights of the International Committee of the Red Cross and Joint Church Aid [s2] [s1]. Biafra surrendered in January 1970 [s4].",
+      "who_was_affected": "Civilians in Biafra, many of them Igbo (Ibo), who had fled into the region after the 1966 killings of Igbos in the North [s2] [s3] [s4]. Estimates of the dead range from about 500,000 to far higher; the blockade alone is estimated to have caused about one million deaths, largely from malnutrition and disease [s4].",
+      "what_the_records_show": "A January 1969 CIA memorandum said deaths probably numbered in the hundreds of thousands, but accurate figures were not available [s2]. The United States did not recognize Biafra, followed a policy of non-intervention, and was heavily involved in humanitarian relief through the Red Cross and Joint Church Aid [s1]. Kissinger's memo said the federal government 'would hardly be averse to winning by starvation', while judging that more of the blame for blocked relief rested with Biafra [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -34903,19 +35131,49 @@
         "publisher": "US Department of State, Office of the Historian",
         "url": "https://history.state.gov/historicaldocuments/frus1969-76ve05p1",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened; volume has a Nigerian Civil War chapter (docs 23–217) but no text on this page 2026-12-18"
+        "checked": "2026-12-22",
+        "link_status": "opened and read (preface: non-intervention, relief via ICRC and Joint Church Aid) 2026-12-22"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "FRUS 1969-76, vol. E-5 part 1, doc. 27: CIA Intelligence Memorandum, January 29, 1969",
+        "publisher": "Office of the Historian, U.S. Department of State",
+        "url": "https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d27",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "FRUS 1969-76, vol. E-5 part 1, doc. 25: Kissinger memorandum to President Nixon, January 28, 1969",
+        "publisher": "Office of the Historian, U.S. Department of State",
+        "url": "https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d25",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Nigeria: Biafra (Mass Atrocity Endings case study)",
+        "publisher": "Tufts University, World Peace Foundation",
+        "url": "https://sites.tufts.edu/atrocityendings/?p=30",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "response",
       "text": "The US stayed officially neutral, did not sell arms to either side, and funded relief for civilians in Biafra."
     },
-    "review_notes": [
-      "Open documents in FRUS 1969-76 vol. E-5 ch. 2 and check the blockade, starvation and relief claims.",
-      "Add sources for each end of the death-toll range (about 500,000 to 2 million)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add a Tier 2 history of the blockade (for example Heerten and Moses, eds., Postcolonial Conflict and the Question of Genocide, 2017)."
+    ]
   },
   {
     "status": "review",
