@@ -928,6 +928,15 @@
       if ((rec.alternative_explanations || []).length) h += '<h3>Alternative explanations</h3>' + recList(rec.alternative_explanations, 'text');
       if ((rec.unanswered_questions || []).length) h += '<h3>Unanswered questions</h3>' + recList(rec.unanswered_questions, 'text');
     }
+    var xb = (e.exposed_by || []).filter(function (x) { return x.name; });
+    if (xb.length) {
+      h += '<h3>Who exposed it</h3>' + xb.map(function (x) {
+        return '<div class="claim-card"><div class="claim-head"><b>' + esc(x.name) + '</b></div>' + (x.role ? '<p class="note">' + esc(x.role) + '</p>' : '') +
+          (x.what_they_did ? '<p>' + cited(e, x.what_they_did) + '</p>' : '') +
+          (x.what_happened_after ? '<p><span class="claim-label">What happened to them</span>' + cited(e, x.what_happened_after) + '</p>' : '') +
+          '</div>';
+      }).join('');
+    }
     var dc = (e.declassified || []).filter(function (d) { return d.what; });
     if (dc.length) {
       h += '<h3>How it came to light</h3><ol class="key-dates">' + dc.map(function (d) {
@@ -2060,7 +2069,7 @@
       (st.asked.length ? '<div><b id="lab-right">' + right + ' of ' + st.asked.length + '</b>questions right</div>' : '') +
       (st.pins.length ? '<div><b>' + st.near + ' of ' + st.pins.length + '</b>pins within 500 miles</div>' : '') +
       (notes.length ? '<div><b>' + notes.length + '</b>' + (notes.length === 1 ? 'note' : 'notes') + ' written</div>' : '') + '</div>';
-    h += '<p>' + esc(tour.def.outro) + '</p>';
+    h += '<p>' + esc(tour.def.outro) + '</p><div id="lab-web"></div>';
     if (st.missed.length) h += '<div id="lab-retry"><button type="button" id="lab-retry-go">Try the ' + (st.missed.length === 1 ? 'question' : st.missed.length + ' questions') + ' you missed</button></div>';
     var chapter = null;
     h += '<details class="lab-more"><summary>Look back over the ' + tour.steps.length + ' stops</summary><ol class="lab-recap">' + tour.steps.map(function (s, k) {
@@ -2076,6 +2085,7 @@
     return h;
   }
   function bindSummary(body) {
+    var wk = labKey('web'); if (window.OALessonWeb) window.OALessonWeb.mount($('lab-web'), tour.name, study.lab[wk], function (v) { study.lab[wk] = v; saveStudy(); });
     $('copy-notes').addEventListener('click', function () {
       var st = lessonStats();
       var txt = [tour.def.title, (st.asked.length - st.missed.length) + ' of ' + st.asked.length + ' questions right'];

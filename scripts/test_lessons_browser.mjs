@@ -87,6 +87,13 @@ async function fullLesson(viewport) {
   while (await p.phase() !== 'end' && steps++ < 60) await p.next();
   check(await p.phase() === 'end', T('the lesson reaches its end'), await p.phase());
   check(await page.locator('.node-anchor.active').count() === 0, T('no marker is left highlighted'));
+  await page.waitForSelector('.lab-web-stage');
+  const lessonWeb = await page.evaluate(async () => (await (await fetch('data/lesson-web-links.json')).json())['native-nations']);
+  const tapped = l => page.evaluate(([a, b]) => { document.querySelector(`[data-lab-point="${a}"]`).click(); document.querySelector(`[data-lab-point="${b}"]`).click(); }, [l.a, l.b]);
+  const apart = lessonWeb.points.map((_, b) => ({ a: 0, b })).slice(1).find(q => !lessonWeb.links.some(l => (l.a === q.a && l.b === q.b) || (l.a === q.b && l.b === q.a)));
+  if (apart) { await tapped(apart); check(/no direct documented link/.test(await page.textContent('.lab-web')), T('two points with no link say so')); }
+  for (const l of lessonWeb.links) await tapped(l);
+  check(/You found every link/.test(await page.textContent('.lab-web')) && await page.locator('.lab-web-list li a').count() === lessonWeb.links.length, T('the student can build the whole web, each link with its evidence'));
   await p.shot('end');
   if (await page.locator('#lab-retry-go').count()) { await page.click('#lab-retry-go'); check(await page.locator('#lab-retry .quiz').count() >= 1, T('missed questions can be tried again')); }
   await page.evaluate(() => document.getElementById('tour-exit').click()); await page.waitForTimeout(400);

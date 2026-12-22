@@ -537,6 +537,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified: Time served corrected (just under four years of house arrest, not three and a half); 504 figure attributed to the Vietnamese government; Medina acquittal sourced."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added 'Who exposed it' (Thompson, Ridenhour) with three new sources"
       }
     ],
     "id": "my-lai-massacre",
@@ -653,6 +657,33 @@
         "archived_url": "https://web.archive.org/web/20261026222357/https://www.digitalhistory.uh.edu/active_learning/explorations/vietnam/medina_notguilty.cfm",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "My Lai Massacre in Vietnam: Read the Letter That Exposed It",
+        "publisher": "TIME",
+        "url": "https://time.com/3732062/ronald-ridenhour-vietnam-my-lai/",
+        "archived_url": "",
+        "checked": "2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Ron Ridenhour's letter, March 29, 1969 (text)",
+        "publisher": "Digital History, University of Houston",
+        "url": "https://www.digitalhistory.uh.edu/active_learning/explorations/vietnam/ridenhour_letter.cfm",
+        "archived_url": "",
+        "checked": "2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "America250: Army veteran Hugh Thompson Jr.",
+        "publisher": "VA News, U.S. Department of Veterans Affairs",
+        "url": "https://news.va.gov/111176/america250-army-veteran-hugh-thompson-jr/",
+        "archived_url": "",
+        "checked": "2026-12-22"
       }
     ],
     "review_notes": [],
@@ -660,7 +691,21 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Charlie Company, 1st Battalion, 20th Infantry, 11th Brigade, Americal Division."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "exposed_by": [
+      {
+        "name": "Hugh Thompson Jr.",
+        "role": "Army warrant officer and helicopter pilot",
+        "what_they_did": "Landed his helicopter between advancing U.S. soldiers and Vietnamese civilians, got the soldiers to stand down while he gathered a group of women, children and elderly people, and reported what he saw when he returned to base [s7].",
+        "what_happened_after": "For years he faced criticism and ostracism and was called unpatriotic, especially after he testified. The Army awarded him the Soldier's Medal in 1998, 30 years later [s7]."
+      },
+      {
+        "name": "Ronald Ridenhour",
+        "role": "Army veteran who heard accounts from soldiers who were there",
+        "what_they_did": "Did not witness the killings but kept hearing about them from friends who did. On March 29, 1969, a year after the massacre, he wrote to several government officials, including President Nixon, asking Congress to \"launch an investigation immediately\" [s5][s6].",
+        "what_happened_after": "Seymour Hersh's reporting followed, and in fall 1969 Lt. William Calley was charged with murdering civilians, followed by charges against other soldiers and officers [s5]."
+      }
+    ]
   },
   {
     "status": "published",
@@ -919,6 +964,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified: All three reports read; 'technique imported' reworded to what Fay-Jones says; Graner sentence and Senate committee finding now sourced."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added 'Who exposed it' (Darby) with a new source"
       }
     ],
     "id": "abu-ghraib",
@@ -1038,6 +1087,15 @@
         "archived_url": "https://web.archive.org/web/20261012213610/https://irp.fas.org/news/2008/12/levin121108.html",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Abu Ghraib Whistleblower Speaks Out",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2006/08/15/5651609/abu-ghraib-whistleblower-speaks-out",
+        "archived_url": "",
+        "checked": "2026-12-22"
       }
     ],
     "review_notes": [],
@@ -1045,7 +1103,15 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: 372nd Military Police Company, 800th MP Brigade; military intelligence personnel and contractors."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "exposed_by": [
+      {
+        "name": "Joseph Darby",
+        "role": "Army reservist (military police) at Abu Ghraib",
+        "what_they_did": "Found the abuse photos on a CD that Charles Graner gave him, and alerted the Army's Criminal Investigation Division. He then cooperated with the prosecutions [s6].",
+        "what_happened_after": "His identity as the whistleblower was made public in May 2004, and when he returned to the United States he was placed in protective custody [s6]."
+      }
+    ]
   },
   {
     "status": "published",
@@ -10058,6 +10124,15 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Tuskegee syphilis study whistleblower dies at age 86",
+        "publisher": "PBS NewsHour (Associated Press)",
+        "url": "https://www.pbs.org/newshour/nation/tuskegee-syphilis-study-whistleblower-dies-at-age-86",
+        "archived_url": "",
+        "checked": "2026-12-22"
       }
     ],
     "related": [
@@ -10072,6 +10147,10 @@
       {
         "date": "2026-12-17",
         "change": "CDC timeline and Clinton apology checked. The CDC page does not give the death and family figures the entry attributed to it; corrected the attribution and flagged for a better source. Penicillin date corrected to 1943."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added 'Who exposed it' (Buxtun) with a new source"
       }
     ],
     "theory": {
@@ -10139,7 +10218,15 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Public Health Service."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "exposed_by": [
+      {
+        "name": "Peter Buxtun",
+        "role": "U.S. Public Health Service employee in San Francisco",
+        "what_they_did": "Raised ethical objections in a 1966 letter to CDC officials. In 1967 they called him to Atlanta and scolded him, and agency leaders kept rejecting his complaints. In 1972 he gave documents to the Associated Press; Jean Heller's story ran on July 25, 1972 [s4].",
+        "what_happened_after": "The story led to congressional hearings and a class-action lawsuit settled for $10 million, and the study was ended about four months later [s4]."
+      }
+    ]
   },
   {
     "id": "guatemala-syphilis-experiments",
@@ -32386,6 +32473,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: National Archives release page and the Supreme Court opinion checked; uncited Ellsberg/NYT details and the 'misled' characterization moved to additions"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added 'Who exposed it' (Ellsberg) with a new source"
       }
     ],
     "id": "pentagon-papers",
@@ -32451,6 +32542,15 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "History-making whistleblower Daniel Ellsberg has died at 92",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2023/06/16/1162158609/daniel-ellsberg-obituary-pentagon-papers",
+        "archived_url": "",
+        "checked": "2026-12-22"
       }
     ],
     "review_notes": [],
@@ -32466,7 +32566,15 @@
     "additions": [
       "Add sources for Daniel Ellsberg as the leaker, the June 13, 1971 first New York Times story, and for the study showing that administrations misled the public (cut: not on the pages opened)."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "exposed_by": [
+      {
+        "name": "Daniel Ellsberg",
+        "role": "RAND analyst who had worked on the study",
+        "what_they_did": "With RAND colleague Anthony Russo, copied the roughly 7,000 pages of classified documents. He first showed them to a few senators who opposed the war, then gave them to New York Times reporter Neil Sheehan; the first story ran on June 13, 1971, and he shared another copy with The Washington Post [s4].",
+        "what_happened_after": "He was charged under the Espionage Act, with charges that together threatened 115 years in prison. Government operatives broke into his psychiatrist's office looking for his file, and when that and other illegal acts came to light, the judge dismissed the charges [s4]."
+      }
+    ]
   },
   {
     "status": "published",

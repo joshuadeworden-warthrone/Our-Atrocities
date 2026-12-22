@@ -169,3 +169,22 @@ Citing sentence by sentence (section 2) says which source backs a sentence. A cl
 
 **Rolling it out.** Convert published, Tier 1 sourced events first. For each event: open every cited source, copy the passage behind each sentence, write the claim records, run the checker and `python3 scripts/build_pages.py`, and log the change in the event's `changelog`.
 
+
+## 12. Whistleblowers and insider evidence (Dec 22 2026)
+
+Based on the Government Accountability Project's guides for journalists and public interest organizations (whistleblower.org/resources). Digest: project research file `whistleblower-guides-digest.md`.
+
+**Weighing insider accounts**
+- A whistleblower's own account is Tier 2 only when documents or a second independent witness back it up, or an official inquiry confirms it (then the inquiry is Tier 1). An uncorroborated insider account can only appear under "What is disputed", attributed by name or as "a former official said", never as fact.
+- Separate what the person saw firsthand from what they heard. Say which it is ("did not witness it but heard from soldiers who were there").
+- A disclosure that later led to charges, an inquiry or an official admission is recorded with that outcome and its source.
+
+**Who exposed it (optional `exposed_by` field)**
+- List the people who revealed the event: `name`, `role`, `what_they_did`, `what_happened_after` (each with `[sN]` markers). Shown as "Who exposed it" on the story panel and event page.
+- Name a whistleblower only when they are already publicly identified by themselves, a court, an inquiry or major outlets with named reporters. Never identify an anonymous source, and never guess who one is.
+- Record retaliation (firing, prosecution, threats, ostracism) and any later vindication only as the sources state it.
+
+**Publishing leaked or insider material**
+- Never post original leaked documents or photos of them. Printers leave tracking marks and metadata can identify the source. Link to where a court, Congress, an archive or a major outlet with named reporters already published them, and quote from that copy.
+- Never solicit or publish classified material that has not already been officially released or widely published by major outlets.
+- Our GitHub issue forms are public. They must tell readers not to post insider information there, and point them to the Government Accountability Project instead. We do not run a confidential tip line until we have a lawyer, secure channels (Signal or SecureDrop) and a written intake policy.

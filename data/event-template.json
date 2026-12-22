@@ -16,6 +16,7 @@
     "what_those_responsible_said": [ { "date": "", "speaker": "", "quote": "", "source_id": "" } ],
     "what_is_disputed": [ { "question": "", "positions": [ { "view": "", "source_id": "" } ] } ]
   },
+  "exposed_by": [ { "name": "", "role": "", "what_they_did": "", "what_happened_after": "" } ],
   "sources": [
     { "id": "s1", "tier": 1, "title": "", "publisher": "", "url": "", "archived_url": "", "checked": "2026-12-16" }
   ],

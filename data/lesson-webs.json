@@ -1,0 +1,94 @@
+{
+ "_note": "The entries students join at the end of each lesson. An entry is an archive id, or \"web/point\" from topic-webs.json. scripts/build_web.py finds the documented links between them.",
+ "_names": {
+  "church-committee-and-fisa": "Church Committee",
+  "media-pennsylvania-fbi-burglary": "FBI office break-in",
+  "new-york-times-v-united-states": "Pentagon Papers ruling",
+  "ictr": "UN tribunal for Rwanda",
+  "icty": "UN tribunal for Yugoslavia",
+  "slavery-united-states": "Slavery in the United States",
+  "overthrow-of-hawaii": "Annexation of Hawaii",
+  "cia": "CIA",
+  "fbi": "FBI",
+  "rwanda-genocide-tutsi": "Rwanda genocide",
+  "universal-declaration-of-human-rights": "Declaration of Human Rights",
+  "cia-assassination-plots": "CIA assassination plots"
+ },
+ "us": [
+  "trail-of-tears",
+  "andrew-jackson",
+  "slavery-united-states",
+  "martin-van-buren",
+  "william-mckinley",
+  "overthrow-of-hawaii",
+  "philippine-american-war"
+ ],
+ "native-nations": [
+  "us-congress",
+  "trail-of-tears",
+  "andrew-jackson",
+  "martin-van-buren",
+  "wounded-knee-massacre",
+  "benjamin-harrison"
+ ],
+ "slavery-race": [
+  "slavery-to-jim-crow/taney",
+  "slavery-to-jim-crow/dred",
+  "slavery-to-jim-crow/amendments",
+  "slavery-to-jim-crow/leasing",
+  "slavery-to-jim-crow/douglass",
+  "slavery-to-jim-crow/emancipation"
+ ],
+ "empire-abroad": [
+  "americas-wars/mexican-american-war",
+  "americas-wars/civil-war",
+  "americas-wars/world-war-i",
+  "americas-wars/world-war-ii",
+  "americas-wars/korean-war",
+  "americas-wars/vietnam-war"
+ ],
+ "secrets": [
+  "church-committee-and-fisa",
+  "cia",
+  "mkultra",
+  "cia-assassination-plots",
+  "cointelpro",
+  "operation-ajax-iran-1953",
+  "dwight-d-eisenhower"
+ ],
+ "genocide-world": [
+  "icty",
+  "srebrenica-genocide",
+  "radovan-karadzic",
+  "ictr",
+  "rwanda-genocide-tutsi",
+  "jean-paul-akayesu"
+ ],
+ "secret-programs-home": [
+  "media-pennsylvania-fbi-burglary",
+  "cointelpro",
+  "church-committee-and-fisa",
+  "fbi",
+  "j-edgar-hoover",
+  "mkultra",
+  "sidney-gottlieb"
+ ],
+ "whistleblowers": [
+  "my-lai-massacre",
+  "hugh-thompson",
+  "seymour-hersh",
+  "pentagon-papers",
+  "new-york-times-v-united-states",
+  "richard-nixon",
+  "watergate-cover-up"
+ ],
+ "genocide-law": [
+  "nuremberg-trials",
+  "holocaust",
+  "nazi-germany",
+  "tokyo-war-crimes-tribunal",
+  "matsui-iwane",
+  "un-general-assembly",
+  "universal-declaration-of-human-rights"
+ ]
+}
