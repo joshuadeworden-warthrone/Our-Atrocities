@@ -251,9 +251,9 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -262,6 +262,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked figures, 13th Amendment date and H.Res. 194 wording; added House passage source. Two claims still need sources, so the entry stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added the Census Bureau (1860 count) and S.Con.Res. 26 text; inline citations added; uncited 'hereditary in every colony' and 'grew mainly by birth' lines replaced with sourced wording."
       }
     ],
     "id": "slavery-united-states",
@@ -295,16 +299,16 @@
       "affected": {
         "low": 388000,
         "high": 388000,
-        "note": "Africans shipped directly to mainland North America; by 1860 nearly 4 million people were enslaved in the U.S."
+        "note": "Africans shipped directly to mainland North America (Trans-Atlantic Slave Trade Database estimate). The 1860 census counted 3,953,760 enslaved people."
       },
       "notes": "About 12.5 million people were shipped from Africa to the Americas overall, and about 10.7 million survived the crossing."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Enslaved Africans were brought to the English colonies from 1619. Slavery became legal and hereditary in every colony and was protected by the U.S. Constitution and federal law after independence. The enslaved population grew mainly by birth, reaching nearly 4 million by 1860. Slavery ended with the Thirteenth Amendment, ratified December 6, 1865.",
+      "what_happened": "Slavery existed in the English colonies and then the United States from 1619 through 1865, and the country legally recognized slavery through its Constitution and its laws [s3]. The 1860 census, the last to count enslaved people, found that the enslaved population had peaked at 3,953,760 [s5]. Slavery ended with the Thirteenth Amendment, ratified December 6, 1865 [s2].",
       "who_was_affected": "Africans transported across the Atlantic and generations of their descendants born into slavery, who were denied freedom, wages, family security, education and legal personhood.",
-      "what_the_records_show": "The Trans-Atlantic Slave Trade Database records about 12.5 million people shipped from Africa, about 388,000 of them directly to mainland North America. U.S. census returns counted enslaved people as property of their enslavers. The Thirteenth Amendment is held by the National Archives.",
+      "what_the_records_show": "The Trans-Atlantic Slave Trade Database estimates that about 12.5 million people were shipped from Africa to the Americas, and that about 388,000 of the 10.7 million who survived the crossing were shipped directly to North America [s1]. Census returns counted enslaved people until 1860 [s5]. The Thirteenth Amendment is held by the National Archives [s2].",
       "what_those_responsible_said": [
         {
           "date": "2008-07-29",
@@ -318,8 +322,8 @@
           "question": "Reparations",
           "positions": [
             {
-              "view": "The 2008 House and 2009 Senate apologies were not followed by reparations, and the Senate version stated it could not be used to support claims against the United States. Whether and how to provide reparations remains an open public debate.",
-              "source_id": "s3"
+              "view": "The 2008 House and 2009 Senate apologies were not followed by reparations, and the Senate version says nothing in it 'authorizes or supports any claim against the United States' [s6]. Whether and how to provide reparations remains an open public debate.",
+              "source_id": "s6"
             }
           ]
         }
@@ -333,8 +337,8 @@
         "publisher": "PBS",
         "url": "https://www.pbs.org/wnet/african-americans-many-rivers-to-cross/history/how-many-slaves-landed-in-",
         "archived_url": "https://web.archive.org/web/20261221070512/https://www.pbs.org/wnet/african-americans-many-rivers-to-cross/history/how-many-slaves-landed-in-the-us/",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; 12.5 million, 10.7 million and about 388,000 confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -343,8 +347,8 @@
         "publisher": "National Archives",
         "url": "https://www.archives.gov/milestone-documents/13th-amendment",
         "archived_url": "https://web.archive.org/web/20261218215244/https://www.archives.gov/milestone-documents/13th-amendment",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; ratified December 6, 1865 confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s3",
@@ -353,8 +357,8 @@
         "publisher": "U.S. Government Publishing Office",
         "url": "https://www.govinfo.gov/content/pkg/CREC-2008-07-29/html/CREC-2008-07-29-pt1-PgH7224.htm",
         "archived_url": "https://web.archive.org/web/20201115032818/https://www.govinfo.gov/content/pkg/CREC-2008-07-29/html/CREC-2008-07-29-pt1-PgH7224.htm",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; quoted clause matches item (3) of the resolution 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; quote exact. The record shows the voice vote then postponed on a quorum objection; passage the same day is confirmed by s4 2026-12-22"
       },
       {
         "id": "s4",
@@ -363,20 +367,39 @@
         "publisher": "Office of Rep. Steve Cohen",
         "url": "https://cohen.house.gov/press-release/congressman-cohens-slavery-apology-resolution-passes-house-representatives",
         "archived_url": "https://web.archive.org/web/20241111080354/https://cohen.house.gov/press-release/congressman-cohens-slavery-apology-resolution-passes-house-representatives",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "June 2025: Juneteenth (Census history story)",
+        "publisher": "U.S. Census Bureau",
+        "url": "https://www.census.gov/about/history/stories/monthly/2025/june-2025.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "S.Con.Res. 26 (111th Congress), apologizing for slavery and Jim Crow, as passed by the Senate (June 18, 2009)",
+        "publisher": "U.S. Senate (govinfo)",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-111sconres26es/html/BILLS-111sconres26es.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
-    "review_notes": [
-      "1860 census figure (nearly 4 million) still needs a Census Bureau source.",
-      "Senate disclaimer (S.Con.Res. 26, 2009) still needs its own source.",
-      "Scope: may work better as an overview linked to specific events."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Colonial and state governments, federal law (Fugitive Slave Acts), and enslavers."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Scope: may work better as an overview linked to specific events (slave codes, Fugitive Slave Acts, Dred Scott)."
+    ]
   },
   {
     "status": "published",
@@ -3458,9 +3481,9 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3477,6 +3500,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (new source: HRW on the March 21 2022 determination)."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: ICJ press release, MSF survey, Khaosod/AP report and HRW checked. Fixed: ICJ ordered investigation and prosecution 'if warranted'; MSF all-cause range 9,425–13,759; inline citations added."
       }
     ],
     "id": "rohingya-genocide",
@@ -3522,9 +3549,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After attacks by the Arakan Rohingya Salvation Army on August 25, 2017, Myanmar's military, police and local militias launched 'clearance operations' in northern Rakhine State. Civilians were killed, including people burned to death in their homes, and more than 647,000 Rohingya fled to Bangladesh by mid-December 2017.",
-      "who_was_affected": "The Rohingya, a mostly Muslim minority. MSF surveys estimate at least 6,700 were killed by violence in the first month, including at least 730 children under five. About 1.2 million Rohingya refugees now live mainly in camps in Cox's Bazar, Bangladesh.",
-      "what_the_records_show": "On November 19, 2026, the International Court of Justice ruled 9 to 6 in The Gambia v. Myanmar that Myanmar committed genocide against the Rohingya group in northern Rakhine State during the 2017 operations. It ordered Myanmar to prosecute those responsible, give assurances of non-repetition, make restitution including safe return, and pay compensation.",
+      "what_happened": "After attacks by the Arakan Rohingya Salvation Army on August 25, 2017, Myanmar's military, police and local militias launched 'clearance operations' in northern Rakhine State. Civilians were killed, including people burned to death in their homes, and more than 647,000 Rohingya fled to Bangladesh by December 12, 2017 [s2].",
+      "who_was_affected": "The Rohingya, a mostly Muslim minority. MSF surveys estimate at least 6,700 were killed by violence in the first month, including at least 730 children under five [s2]. About 1.2 million Rohingya refugees now live in Bangladesh, mainly in camps in Cox's Bazar [s3].",
+      "what_the_records_show": "On November 19, 2026, the International Court of Justice ruled 9 to 6 in The Gambia v. Myanmar that Myanmar committed genocide against the Rohingya group in northern Rakhine State. It ordered Myanmar to investigate those suspected over the 2017 clearance operations and, if warranted, prosecute them; to give assurances of non-repetition; to take restitution measures allowing the safe, voluntary and dignified return of displaced Rohingya; and to pay compensation, with the amount set later [s1].",
       "what_those_responsible_said": [
         {
           "date": "2026-11-20",
@@ -3538,7 +3565,7 @@
           "question": "How many were killed?",
           "positions": [
             {
-              "view": "MSF calls its estimate of at least 6,700 killed by violence in the first month its most conservative; it says total deaths from all causes in that month could be as high as 13,759.",
+              "view": "MSF calls its estimate of at least 6,700 killed by violence in the first month its most conservative; its surveys put deaths from all causes in that month at 9,425 to 13,759.",
               "source_id": "s2"
             }
           ]
@@ -3553,8 +3580,8 @@
         "publisher": "International Court of Justice (via Refworld)",
         "url": "https://www.refworld.org/sites/default/files/2026-11/178-20261119-pre-01-00-en.pdf",
         "archived_url": "https://web.archive.org/web/20261127154729/https://www.refworld.org/sites/default/files/2026-11/178-20261119-pre-01-00-en.pdf",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -3563,8 +3590,8 @@
         "publisher": "Médecins Sans Frontières",
         "url": "https://www.msf.org/myanmarbangladesh-msf-surveys-estimate-least-6700-rohingya-were-killed-during-attacks-myanmar",
         "archived_url": "https://web.archive.org/web/20261217062105/https://www.msf.org/myanmarbangladesh-msf-surveys-estimate-least-6700-rohingya-were-killed-during-attacks-myanmar",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s3",
@@ -3573,8 +3600,8 @@
         "publisher": "Khaosod English (AP)",
         "url": "https://www.khaosodenglish.com/news/international/2026/11/20/myanmar-dismisses-the-un-courts-ruling-on-its-responsibility-for-rohingya-genocide-as-unfair/",
         "archived_url": "https://web.archive.org/web/20261122095746/https://www.khaosodenglish.com/news/international/2026/11/20/myanmar-dismisses-the-un-courts-ruling-on-its-responsibility-for-rohingya-genocide-as-unfair/",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "tier": 2,
@@ -3582,8 +3609,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2022/03/21/myanmar-us-recognizes-genocide-against-rohingya",
         "id": "s4",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22",
         "archived_url": "https://web.archive.org/web/20261122080637/https://www.hrw.org/news/2022/03/21/myanmar-us-recognizes-genocide-against-rohingya"
       }
     ],
@@ -3597,12 +3624,12 @@
       "Add Myanmar's earlier position (Aung San Suu Kyi at the ICJ, December 2019).",
       "Violence began in October 2016; the ICJ finding concerns the 2017 operations. Source the 2016 start."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3615,6 +3642,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (s2, the Jan 7 2025 determination)."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: policy question settled: Joshua decided on Dec 17 that non-state perpetrators are allowed. Claims were already checked."
       }
     ],
     "id": "sudan-rsf-genocide",
@@ -3714,9 +3745,7 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       }
     ],
-    "review_notes": [
-      "Policy question for Joshua: the RSF is a paramilitary at war with Sudan's government, not a state. Decide whether it meets evidence standard section 1.2 ('a state, or a group acting for or alongside a state'). All claims now check against the sources."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
       "text": "In January 2025 the US Secretary of State determined that the Rapid Support Forces and allied militias committed genocide in Sudan. [s2]"
@@ -3726,12 +3755,12 @@
       "Quote the RSF denial directly with a date; Al Jazeera only paraphrases it.",
       "Add an overall death range once a credible estimate exists."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -3740,6 +3769,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified all 4 sources. Fixed: 'devil-worshippers' (Brookings says that is a wrong accusation; UN says ISIS called them pagan); men and boys over 12 who refused to convert; children placed with fighters (not 'indoctrinated as fighters'); quote spelling matched; Frankfurt case wording matched Amnesty. Left in review only for the non-state policy question."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
       }
     ],
     "id": "yazidi-genocide",
@@ -3851,7 +3884,6 @@
       }
     ],
     "review_notes": [
-      "Policy question for Joshua: ISIS is a non-state group that declared itself a state. Decide whether it meets evidence standard section 1.2. All claims now check against the sources.",
       "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
     ],
     "us_role": {
@@ -3863,7 +3895,7 @@
       "Source that most of the world's Yazidis lived in Sinjar (cut).",
       "Other death estimates (for example the Kurdistan Region's) run higher; add with source."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -4267,7 +4299,7 @@
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -4284,6 +4316,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the 1988 Report to Congress (s2) in the U.S. role paragraph."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Rewrote against the University of Minnesota CHGS page and the 2015 demographic study: quotas, grain seizure, blacklisting, January 1933 directives, 2006 law. Unsourced Commission finding and Davies–Wheatcroft position moved to additions. Stays in review for a readable Tier 1 source."
       }
     ],
     "id": "holodomor",
@@ -4317,7 +4353,7 @@
       "killed": {
         "low": 3900000,
         "high": 3900000,
-        "note": "Rudnytskyi et al. (2015): 3.9 million excess deaths in Ukraine; a second estimate is needed for a range"
+        "note": "Rudnytskyi et al. (2015): 3.9 million excess deaths in Ukraine. Most scholarly estimates range from about 3.5 to 7 million (University of Minnesota CHGS)."
       },
       "affected": null,
       "notes": "Total losses including 0.6 million lost births: 4.5 million (Rudnytskyi et al.)."
@@ -4325,9 +4361,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "During forced collectivization of agriculture, Soviet authorities set grain quotas for Ukraine that could not be met, seized grain and other food, blacklisted villages that fell short, and in January 1933 restricted peasants from leaving Ukraine and the Kuban in search of food. Millions starved.",
-      "who_was_affected": "Ukrainian peasants above all. A 2015 demographic study (Rudnytskyi and colleagues) estimates 3.9 million excess deaths in Ukraine, plus 0.6 million lost births.",
-      "what_the_records_show": "The US Commission on the Ukraine Famine adopted its report to Congress on April 19, 1988. Soviet decrees on grain procurement, blacklisting and travel restrictions survive in archives opened after 1991 (source needed).",
+      "what_happened": "During forced collectivization of agriculture, Stalin set unrealistically high grain procurement quotas for Ukraine. Authorities took 4.27 million tons of grain from Ukraine in 1932 and searched homes for hidden food; more than a third of Ukrainian villages were put on 'blacklists' for missing quotas and cut off from supplies; and directives from Stalin and Molotov in January 1933 stopped farmers from leaving Ukraine and the Kuban [s4]. Millions starved.",
+      "who_was_affected": "Ukrainian peasants above all. A 2015 demographic study (Rudnytskyi and colleagues) estimates 3.9 million excess deaths in Ukraine, plus 0.6 million lost births [s1]; most scholarly estimates range from about 3.5 million to 7 million deaths [s4].",
+      "what_the_records_show": "A US Commission on the Ukraine Famine reported to Congress in 1988 [s2]. On November 28, 2006, Ukraine's parliament defined the Holodomor as a deliberate act of genocide [s4].",
       "what_those_responsible_said": [
         {
           "date": "2017-11",
@@ -4342,11 +4378,11 @@
           "question": "Was the famine a genocide against Ukrainians?",
           "positions": [
             {
-              "view": "The US Commission on the Ukraine Famine (1988) and a growing number of states conclude that it was, pointing to measures applied specifically to Ukraine and the Kuban.",
-              "source_id": "s2"
+              "view": "Ukraine's parliament (2006) defines it as a deliberate act of genocide, pointing to measures such as blacklisting and the sealing of Ukraine's borders.",
+              "source_id": "s4"
             },
             {
-              "view": "Historians such as R.W. Davies and Stephen Wheatcroft argue Stalin's policies caused the famine but did not aim to destroy Ukrainians as a group. Russia says the famine hit many Soviet regions.",
+              "view": "Russia rejects the genocide label; a Russian Foreign Ministry spokeswoman called it 'politically charged' (2017).",
               "source_id": "s3"
             }
           ]
@@ -4361,8 +4397,8 @@
         "publisher": "Canadian Studies in Population / Harvard Ukrainian Research Institute",
         "url": "https://gis.huri.harvard.edu/publications/demography-man-made-human-catastrophe-case-massive-famine-ukraine-1932%E2%80%931933",
         "archived_url": "https://web.archive.org/web/20260523221451/https://www.gis.huri.harvard.edu/publications/demography-man-made-human-catastrophe-case-massive-famine-ukraine-1932%E2%80%931933",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -4371,8 +4407,8 @@
         "publisher": "Commission on the Ukraine Famine (catalogue record)",
         "url": "https://catalog.hathitrust.org/Record/001291139",
         "archived_url": "https://web.archive.org/web/20250429083105/https://catalog.hathitrust.org/Record/001291139",
-        "checked": "2026-12-17",
-        "link_status": "catalog record opened 2026-12-17: confirms title and April 19, 1988 adoption; report text not read"
+        "checked": "2026-12-22",
+        "link_status": "catalog record only; HathiTrust full view failed from this fetcher 2026-12-22"
       },
       {
         "id": "s3",
@@ -4383,19 +4419,31 @@
         "archived_url": "https://web.archive.org/web/20260812112004/https://www.acton.org/publications/transatlantic/2017/11/27/russia-still-denies-holodomor-was-genocide",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Holodomor",
+        "publisher": "University of Minnesota, Center for Holocaust and Genocide Studies",
+        "url": "https://cla.umn.edu/chgs/holodomor",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [
-      "Open the 1988 Commission report text (HathiTrust full view) and quote its genocide finding; the catalog record doesn't state it.",
-      "Source the grain quotas, blacklisting and January 1933 travel restrictions (Tier 1 decrees or a Tier 2 history).",
-      "Source 'Famine also struck Kazakhstan, the Volga region and the North Caucasus' (cut for now) and Ukraine's 2006 law.",
-      "Dispute position 2 (Davies and Wheatcroft) cites s3, which doesn't mention them; add their book. s3 is Tier 3."
+      "Needs a readable Tier 1 source: the 1988 Commission report text (HathiTrust full view failed here) or the 1932–33 decrees themselves. Text is otherwise checked against Tier 2 sources."
     ],
     "us_role": {
       "bucket": "response",
       "text": "The US Commission on the Ukraine Famine, created by Congress, concluded in 1988 that Stalin and those around him committed genocide against Ukrainians in 1932 and 1933. [s2]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add the 1988 Commission's genocide finding with a quote once the report text opens.",
+      "Add Davies and Wheatcroft, The Years of Hunger (2004), for the view that Stalin's policies caused the famine without aiming to destroy Ukrainians as a group.",
+      "Add a source for famine in Kazakhstan, the Volga and the North Caucasus (see the Kazakh famine entry)."
+    ]
   },
   {
     "status": "published",
@@ -5961,10 +6009,10 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -5977,6 +6025,10 @@
       {
         "date": "2026-12-17",
         "change": "Costs of War paper moved (old PDF link returned 410); updated the link."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: added Tier 1 sources (DOJ Nisur Square release, Taguba report) and Iraq Body Count's current range; Haditha, pardon and UN quote checked; Costs of War figure corrected to what its page says."
       }
     ],
     "related": [
@@ -6017,24 +6069,28 @@
     },
     "scale": {
       "killed": {
-        "low": 186694,
-        "high": 210038,
-        "note": "Iraqi civilians killed by direct violence, March 2003 to March 2023, by all parties (Iraq Body Count via Costs of War, 2023). Survey-based studies give higher totals."
+        "low": 200065,
+        "high": 226628,
+        "note": "Iraqi civilians killed by violence by all parties, 2003 to early 2026, as documented by Iraq Body Count. Survey-based and wider estimates are higher."
       },
       "affected": null,
       "notes": ""
     },
     "sections": {
-      "what_happened": "A U.S.-led coalition began bombing Iraq on March 19, 2003 (U.S. time), invaded, and overthrew Saddam Hussein's government. An insurgency and sectarian civil war followed. Insurgent groups, including al-Qaeda in Iraq, carried out bombings that killed large numbers of civilians, and sectarian militias carried out killings. U.S. forces and contractors also killed civilians: Marines killed 24 civilians in Haditha on November 19, 2005, and Blackwater guards killed 14 civilians at Nisour Square in Baghdad on September 16, 2007. U.S. personnel abused detainees at Abu Ghraib prison. Most U.S. forces left Iraq by December 2011.",
+      "what_happened": "A U.S.-led coalition began bombing Iraq on March 19, 2003 (U.S. time), invaded, and overthrew Saddam Hussein's government. An insurgency and sectarian civil war followed. Insurgent groups, including al-Qaeda in Iraq, carried out bombings that killed large numbers of civilians, and sectarian militias carried out killings. U.S. forces and contractors also killed civilians: Marines killed 24 civilians in Haditha on November 19, 2005 [s2], and Blackwater guards killed 14 civilians and injured 18 at Nisur Square in Baghdad on September 16, 2007 [s5]. U.S. personnel abused detainees at Abu Ghraib prison [s6]. Most U.S. forces left Iraq by December 2011.",
       "who_was_affected": "Iraqi civilians in every part of the country; detainees; millions displaced.",
-      "what_the_records_show": "Iraq Body Count documented between 186,694 and 210,038 civilian deaths from direct violence by all parties from 2003 to 2023. In the Haditha case, the squad leader's 13 charges were dropped for one lesser count of dereliction of duty and no Marine served prison time. Four Blackwater guards were convicted for Nisour Square; President Trump pardoned them on December 22, 2020, and the UN human rights office said the pardons contribute 'to impunity'.",
+      "what_the_records_show": "Iraq Body Count has documented between 200,065 and 226,628 civilian deaths from violence by all parties since 2003 [s4]. In the Haditha case, the squad leader's 13 charges were dropped for one count of negligent dereliction of duty, and under the plea deal no Marine served prison time [s2]. Four Blackwater guards were convicted for Nisur Square in 2014 [s5]; President Trump pardoned them on December 22, 2020, and the UN human rights office said the pardons contribute 'to impunity' [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many Iraqis died?",
           "positions": [
             {
-              "view": "Iraq Body Count's documented count, used by the Costs of War project, is 186,694 to 210,038 civilians, and may rise by up to 10,000 from WikiLeaks data.",
+              "view": "Iraq Body Count's documented count of civilians killed by violence is 200,065 to 226,628 since 2003.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Brown University's Costs of War project estimates 550,000 to 580,000 people killed in Iraq and Syria since 2003, and says several times as many may have died of indirect causes.",
               "source_id": "s1"
             }
           ]
@@ -6043,7 +6099,7 @@
           "question": "Was justice done for Haditha?",
           "positions": [
             {
-              "view": "No Marine was imprisoned; the squad leader's charges were dropped for one count of dereliction of duty.",
+              "view": "No Marine was imprisoned; the squad leader's charges were dropped for one count of negligent dereliction of duty.",
               "source_id": "s2"
             }
           ]
@@ -6058,8 +6114,8 @@
         "publisher": "Costs of War project, Watson Institute, Brown University",
         "url": "https://costsofwar.watson.brown.edu/paper/blood-and-treasure-united-states-budgetary-costs-and-human-costs-20-years-war-iraq-and-syria",
         "archived_url": "https://web.archive.org/web/20261207081157/https://costsofwar.watson.brown.edu/paper/blood-and-treasure-united-states-budgetary-costs-and-human-costs-20-years-war-iraq-and-syria",
-        "checked": "2026-12-17",
-        "link_status": "old PDF link returns 410; moved to the paper page on the new Costs of War site, opened and read 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened; landing page gives 550,000–580,000 killed in Iraq and Syria, not the IBC range 2026-12-22"
       },
       {
         "id": "s2",
@@ -6068,8 +6124,8 @@
         "publisher": "PBS Frontline",
         "url": "https://www.pbs.org/wgbh/frontline/article/marine-to-serve-no-time-in-haditha-war-crimes-case",
         "archived_url": "https://web.archive.org/web/20260926202321/https://www.pbs.org/wgbh/frontline/article/marine-to-serve-no-time-in-haditha-war-crimes-case/",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s3",
@@ -6078,19 +6134,49 @@
         "publisher": "KOMO News (AP)",
         "url": "https://komonews.com/news/nation-world/un-rights-office-criticizes-trump-pardons-of-ex-contractors",
         "archived_url": "https://web.archive.org/web/20261221073218/https://komonews.com/news/nation-world/un-rights-office-criticizes-trump-pardons-of-ex-contractors",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Iraq Body Count database",
+        "publisher": "Iraq Body Count",
+        "url": "https://www.iraqbodycount.org/database/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Four former Blackwater employees sentenced to decades in prison for fatal 2007 shootings in Iraq",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/archives/opa/pr/four-former-blackwater-employees-sentenced-decades-prison-fatal-2007-shootings-iraq",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Article 15-6 Investigation of the 800th Military Police Brigade (Taguba Report, 2004)",
+        "publisher": "U.S. Army (copy at University of Minnesota Human Rights Library)",
+        "url": "https://hrlibrary.law.umn.edu/OathBetrayed/Taguba-Report.pdf",
+        "link_status": "opened and read under abu-ghraib; abuse findings checked 2026-12-22",
+        "archived_url": "",
+        "checked": "2026-12-22"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source: Nisour Square court records or DOJ releases (used in the Nisour entry), Haditha court-martial records, or the Bargewell report.",
-      "Add the higher survey-based estimates (Lancet 2006, Iraq Family Health Survey) under disputed, with sources."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S.-led coalition forces and U.S. contractors."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add the survey-based estimates (Lancet 2006, Iraq Family Health Survey 2008) under 'How many Iraqis died?', with sources."
+    ]
   },
   {
     "status": "review",
@@ -11286,7 +11372,7 @@
   {
     "id": "tuskegee-syphilis-study",
     "title": "Tuskegee syphilis study",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Macon County, Alabama (Tuskegee Institute)",
       "country": "United States",
@@ -11313,20 +11399,20 @@
       "killed": {
         "low": 28,
         "high": 128,
-        "note": "28 died of syphilis; about 100 more of related complications (CDC)"
+        "note": "At least 28, perhaps more than 100, died directly of syphilis (Brandt 1978)."
       },
       "affected": {
         "low": 600,
         "high": 600,
         "note": "399 men with syphilis, 201 controls"
       },
-      "notes": "40 wives infected; 19 children born with congenital syphilis."
+      "notes": ""
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
       "what_happened": "The U.S. Public Health Service began a study in 1932 to record the natural course of untreated syphilis in Black men in Macon County, Alabama. The men were told they were being treated for 'bad blood' and were never told they had syphilis. Penicillin was the treatment of choice by 1943, but it was not offered to the men. The study continued for 40 years until Public Health Service employee Peter Buxtun leaked the story, and the Associated Press, which published it in July 1972.",
-      "who_was_affected": "600 Black men: 399 with latent syphilis and 201 without, as a comparison group. By the time the study ended, 28 of the men had died directly of syphilis and about 100 of related complications; 40 wives had been infected and 19 children were born with congenital syphilis (figures reported by History.com; a Tier 1 or 2 source is still needed).",
+      "who_was_affected": "600 Black men: 399 with syphilis and 201 without, as a comparison group [s1]. By the time the study ended, at least 28, and perhaps more than 100, had died directly of syphilis [s6], and the children of several were born with congenital syphilis [s6]. Wives, widows and children were added to the Tuskegee Health Benefit Program in 1975 [s1].",
       "what_the_records_show": "A federal advisory panel in 1973 found the study 'ethically unjustified.' A 1974 class-action settlement of $10 million provided payments and lifetime medical benefits to participants and later their families. In 1997 President Clinton issued a formal apology at the White House. The study led directly to the 1974 National Research Act and the rules on informed consent that govern U.S. research today.",
       "what_those_responsible_said": [
         {
@@ -11341,8 +11427,8 @@
           "question": "Exact death toll",
           "positions": [
             {
-              "view": "Reported figures are 28 deaths from syphilis and about 100 from related complications; these come from incomplete records.",
-              "source_id": "s3"
+              "view": "Historian Allan Brandt wrote that at least 28, but perhaps more than 100, died directly from advanced syphilis; the study's records are incomplete.",
+              "source_id": "s6"
             }
           ]
         }
@@ -11356,8 +11442,8 @@
         "publisher": "Centers for Disease Control and Prevention",
         "url": "https://www.cdc.gov/tuskegee/about/timeline.html",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; 600 men, bad blood, penicillin, $10 million, 1997 apology confirmed; death and family figures not on this page 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -11377,7 +11463,7 @@
         "url": "https://www.history.com/news/the-infamous-40-year-tuskegee-study",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "link_status": "Tier 3; no longer cited for figures 2026-12-22"
       },
       {
         "id": "s4",
@@ -11459,6 +11545,10 @@
       {
         "date": "2026-12-22",
         "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: death figures moved from History.com to Brandt (1978) and the CDC timeline; unsourced 40 wives / 19 children moved to additions."
       }
     ],
     "theory": {
@@ -11487,9 +11577,7 @@
       "Peter Buxtun objected for six years before going to the press. What makes it hard to blow the whistle from inside an institution?",
       "How might Tuskegee affect trust in public health today?"
     ],
-    "review_notes": [
-      "Death, spouse and child figures currently rest on a Tier 3 source; find them in a Tier 1 or 2 source (e.g. the 1973 advisory panel report or Reverby's Examining Tuskegee)."
-    ],
+    "review_notes": [],
     "timeline": [
       {
         "date": "1932",
@@ -11526,7 +11614,7 @@
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Public Health Service."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "exposed_by": [
       {
         "name": "Peter Buxtun",
@@ -11642,7 +11730,10 @@
           "The apology came 25 years after the study ended. The last man in the study died in 2004. [s1]"
         ]
       }
-    }
+    },
+    "additions": [
+      "Add a Tier 1 or 2 source for the often-cited 40 wives infected and 19 children born with congenital syphilis."
+    ]
   },
   {
     "id": "guatemala-syphilis-experiments",
@@ -18901,7 +18992,7 @@
   {
     "id": "watergate-cover-up",
     "title": "The Watergate cover-up",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Watergate complex, Washington, D.C.",
       "country": "United States",
@@ -18934,45 +19025,18 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Early on June 17, 1972, police arrested five men inside the Democratic National Committee offices at the Watergate building in Washington, carrying cameras and bugging equipment. They were working for President Nixon's re-election committee. Within days, White House officials began covering up the link. On June 23 Nixon approved a plan to have the CIA ask the FBI to stop its investigation on false national-security grounds. Over two years, reporting by the Washington Post, a federal trial, a Senate committee and a special prosecutor uncovered a wider campaign of political spying, sabotage and hush money. Secret White House tapes proved Nixon's role. Facing certain impeachment, he resigned on August 9, 1974, the only U.S. president to do so.",
+      "what_happened": "On June 17, 1972, five men were arrested for breaking into the Democratic National Committee headquarters at the Watergate building in Washington [s1]. White House officials soon worked to cover up the link: on June 23 Nixon quickly agreed to a plan to have the CIA ask the FBI to stop its investigation [s2]. Reporting by the Washington Post, Senate hearings and a special prosecutor uncovered a wider campaign of political spying and sabotage [s1]. Nixon resigned on August 9, 1974 [s5].",
       "who_was_affected": "Democratic Party officials and campaigns that were spied on and sabotaged; the public, which was lied to; and the justice system, which was obstructed.",
-      "what_the_records_show": "The Senate Watergate Committee's 1973 hearings revealed the White House taping system. In United States v. Nixon (July 24, 1974), the Supreme Court ruled unanimously that Nixon had to hand over the tapes. The June 23, 1972 'smoking gun' tape showed him approving the plan to use the CIA to block the FBI. The House Judiciary Committee approved three articles of impeachment in late July 1974. Dozens of people were convicted, including Attorney General John Mitchell and top aides H.R. Haldeman and John Ehrlichman. President Ford pardoned Nixon on September 8, 1974. Congress then passed reforms on campaign finance, ethics and government records.",
+      "what_the_records_show": "At the Senate hearings in July 1973, Alexander Butterfield revealed the White House taping system [s1]. On July 24, 1974, the Supreme Court ruled unanimously in United States v. Nixon that executive privilege did not cover the subpoenaed tapes [s1] [s6]. The June 23, 1972 'smoking gun' tape, released in August 1974, led congressional Republicans to call on Nixon to step down or face impeachment [s2]. A grand jury indicted top aides H.R. Haldeman and John Ehrlichman, Charles Colson and former Attorney General John Mitchell in March 1974 [s1]. President Ford pardoned Nixon on September 8, 1974 [s5].",
       "what_those_responsible_said": [
         {
           "date": "1973-11-17",
-          "speaker": "President Richard Nixon, press conference at Disney World",
-          "quote": "I am not a crook.",
-          "source_id": "s1"
+          "speaker": "President Richard Nixon, question-and-answer session at the Associated Press Managing Editors convention, Walt Disney World, Orlando",
+          "quote": "Well, I am not a crook.",
+          "source_id": "s7"
         }
       ],
-      "what_is_disputed": [
-        {
-          "question": "Who ordered the break-in?",
-          "positions": [
-            {
-              "view": "No record shows Nixon ordered the break-in itself; the evidence shows he led the cover-up.",
-              "source_id": "s1"
-            },
-            {
-              "view": "Some aides later said senior campaign officials, including John Mitchell, approved the plan; Mitchell denied it.",
-              "source_id": "s1"
-            }
-          ]
-        },
-        {
-          "question": "Was the Ford pardon right?",
-          "positions": [
-            {
-              "view": "Ford said it was needed to end 'our long national nightmare' and let the country move on.",
-              "source_id": "s1"
-            },
-            {
-              "view": "Critics said it put a president above the law.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
@@ -18982,8 +19046,8 @@
         "publisher": "University of Virginia, Miller Center",
         "url": "https://millercenter.org/the-presidency/educational-resources/watergate/watergate-cover",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; June 23 CIA plan, unanimous ruling, articles of impeachment, indictments confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s2",
@@ -18992,8 +19056,8 @@
         "publisher": "University of Virginia, Miller Center",
         "url": "https://millercenter.org/the-presidency/secret-white-house-tapes/smoking-gun",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       },
       {
         "id": "s3",
@@ -19002,8 +19066,8 @@
         "publisher": "Richard Nixon Presidential Library and Museum (National Archives)",
         "url": "https://nixonlibrary.gov/watergate-trial-tapes",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-22",
+        "link_status": "not opened this pass; nothing cited to it 2026-12-22"
       },
       {
         "id": "s4",
@@ -19012,15 +19076,45 @@
         "publisher": "Library of Congress, U.S. Reports",
         "url": "https://www.loc.gov/item/usrep418683/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened; Library of Congress U.S. Reports entry confirmed 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "loc.gov fails from this fetcher; LII copy (s6) used 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Proclamation 4311, Granting Pardon to Richard Nixon (September 8, 1974)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/proclamation-4311-granting-pardon-richard-nixon",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "United States v. Nixon, 418 U.S. 683 (1974), opinion text",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "url": "https://www.law.cornell.edu/supremecourt/text/418/683",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Question-and-Answer Session at the Annual Convention of the Associated Press Managing Editors Association, Orlando, Florida (November 17, 1973)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/question-and-answer-session-the-annual-convention-the-associated-press-managing-editors",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
       "cia-assassination-plots",
       "operation-chaos-shamrock-minaret"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -19029,6 +19123,10 @@
       {
         "date": "2026-12-17",
         "change": "Miller Center and LOC sources checked; several well-known facts still lack an opened source, so it stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: Miller Center pages, Proclamation 4311, the LII opinion and the 1973 Q&A transcript checked. Fixed the 'not a crook' wording and venue; cut unsourced convictions, articles count, reforms and disputes to additions."
       }
     ],
     "theory": {
@@ -19130,15 +19228,12 @@
       "Two young reporters, a security guard who noticed tape on a door, and a Senate committee all played a part. Which check on power mattered most?",
       "Was pardoning Nixon the right choice for the country?"
     ],
-    "review_notes": [
-      "Resignation date, 'I am not a crook' quote, Ford pardon, convictions of Mitchell, Haldeman and Ehrlichman, and the dispute about who approved the break-in need sources (Miller Center page covers indictments only).",
-      "Smoking-gun tape page (s2) and Nixon Library (s3) not yet opened."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: President Richard Nixon, White House staff and the Committee for the Re-election of the President."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-22",
     "came_out": [
       {
         "how": "press",
@@ -19152,6 +19247,10 @@
         "how": "inquiry",
         "quote": "reveals the taping system to the Senate committee"
       }
+    ],
+    "additions": [
+      "Add sources for the convictions of Mitchell, Haldeman and Ehrlichman, the House Judiciary Committee's three articles, and the post-Watergate reforms.",
+      "Add a sourced dispute on who approved the break-in, and on Ford's pardon (Ford's 'long national nightmare' line was from his August 9 swearing-in, not the pardon)."
     ]
   },
   {
@@ -21632,7 +21731,7 @@
   },
   {
     "status": "review",
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "content_warning": true,
     "changelog": [
       {
@@ -21646,6 +21745,10 @@
       {
         "date": "2026-12-17",
         "change": "All eight sources re-checked claim by claim; analyst warning reworded to match the report; army inquiry and hostage release now sourced. Two items remain."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
       }
     ],
     "id": "october-7-attack",
@@ -21846,7 +21949,6 @@
       }
     ],
     "review_notes": [
-      "Policy question for Joshua: Hamas is a non-state armed group that governed Gaza de facto. Evidence standard 1.2 requires a state or a group acting for or alongside one (same question as ISIS and the RSF).",
       "Ghazi Hamad quote comes via a MEMRI translation reported by the Times of Israel; find the LBC broadcast or a second independent translation.",
       "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
     ],
@@ -21854,7 +21956,7 @@
       "bucket": "response",
       "text": "Americans were among those killed and taken hostage. The United States then sent military support to Israel."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -23269,7 +23371,8 @@
   {
     "status": "review",
     "related": [
-      "ice-detention-deaths-2025"
+      "ice-detention-deaths-2025",
+      "student-protester-deportations-2025"
     ],
     "last_checked": "2026-12-17",
     "changelog": [
@@ -23280,6 +23383,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (HRW) and s2 (NPR). Fixed: 'most with no criminal conviction' replaced by HRW's figures (about half no criminal history; 3% violent convictions); court order wording; 137 and turn-around order flagged."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Linked the related event on arrests of pro-Palestinian students"
       }
     ],
     "id": "cecot-deportations-2025",
@@ -23406,6 +23513,362 @@
       "text": "The United States is listed as responsible: Department of Homeland Security; deportations under the Alien Enemies Act."
     },
     "verified_on": "2026-12-17"
+  },
+  {
+    "status": "review",
+    "related": [
+      "cecot-deportations-2025",
+      "ice-detention-deaths-2025",
+      "no-kings-protests"
+    ],
+    "last_checked": "2026-12-22",
+    "changelog": [
+      {
+        "date": "2026-12-22",
+        "change": "Created at Joshua's request from court records, as its own event linked to the CECOT deportations"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Read the full ruling and the government's appeal brief; added what the judge did not find, the government's own arguments and a photo"
+      }
+    ],
+    "id": "student-protester-deportations-2025",
+    "title": "Arrests and Deportation Cases Against Pro-Palestinian Students",
+    "location": {
+      "name": "New York City, where the first arrest was made; others in Massachusetts, Virginia and Vermont",
+      "country": "United States",
+      "state": "New York",
+      "lat": 40.8075,
+      "lng": -73.9626,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2025-03-08",
+      "end": "2026",
+      "display": "March 2025 to present (appeals pending)"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "Department of Homeland Security (Homeland Security Investigations and ICE) and Department of State"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": "Five students and scholars examined at trial; investigators wrote roughly 100 to 200 reports on student protesters",
+      "notes": "No official count of people arrested or stripped of visas over protest was found. In March 2025 Secretary Rubio said more than 300 visas had been revoked, but not all of those are shown to involve protest."
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": false,
+    "summary": "In 2025 the U.S. government arrested noncitizen students and scholars over pro-Palestinian speech and tried to deport them. A federal judge ruled that targeting them for their views was unconstitutional, and the government has appealed.",
+    "sections": {
+      "what_happened": "In March 2025 federal agents began arresting noncitizen students and scholars who had spoken or protested in support of Palestinians, and the government moved to deport them [s1]. Mahmoud Khalil, a lawful permanent resident, was arrested in the lobby of his New York apartment building on March 8 [s1]. Badar Khan Suri, a scholar at Georgetown University, was arrested outside his Virginia home on March 17 [s9]. Rümeysa Öztürk, a Tufts University student who had co-written an opinion article, was arrested by plainclothes officers in Somerville, Massachusetts, on March 25 [s1]. Mohsen Mahdawi was detained in April and held for 16 days [s14]. A court order stopped the government from detaining a fifth person, Yunseo Chung, before any arrest [s1].\n\nGroups representing professors and Middle East scholars sued. On September 30, 2025, after a trial, Judge William Young ruled that the government had acted to chill protected speech, in violation of the First Amendment [s1]. The government has appealed [s5].",
+      "who_was_affected": "The five people whose cases were examined at trial: Khalil, Chung and Mahdawi, who were lawful permanent residents, and Khan Suri and Öztürk, who held visas [s1]. Khalil was released on June 20, 2025, after more than three months [s6]. Khan Suri was released on May 14, 2025 [s9], and Öztürk was released that month after more than six weeks [s11]. The judge found that the officials acted to chill the speech of noncitizen members of the groups that sued [s1].",
+      "what_the_records_show": "How people were chosen. An official of Homeland Security Investigations testified that he was told to review names on Canary Mission, a website with a database of more than 5,000 people [s1]. The court found that its list \"made up the bulk of the sources\" for the investigations [s1]. Reports were prepared on less than 5 percent of those names, and about 100 to 200 reports were written on student protests in all [s1]. The judge made no finding on whether the website's content is true [s1].\n\nWhat the files said. The report on Khalil noted no criminal history [s1]. A State Department memo on Öztürk said Homeland Security had not \"provided any evidence showing that Öztürk has engaged in any antisemitic activity\", yet her visa was revoked the same day [s1]. The judge found no evidence that she had done anything but co-write the article [s1].\n\nThe ruling. The court found \"by clear and convincing evidence\" that Homeland Security Secretary Kristi Noem and Secretary of State Marco Rubio, with their subordinates, acted \"intentionally to chill the rights to freedom of speech and peacefully to assemble\" [s1]. He found no plan to deport every pro-Palestinian noncitizen. \"There was no ideological deportation policy,\" he wrote; the intent was \"to target a few for speaking out\" and frighten others into silence [s1]. He also ruled that the change broke administrative law, because the agencies dropped earlier guidance protecting speech without explaining why [s1].\n\nWhat the judge did not find. He rejected a separate claim that officials ran an unlawful campaign of threats, because the threats were not aimed at the groups' own members [s1]. He did not find that the White House ordered the arrests, but found that President Trump \"wholeheartedly supported\" them once they began [s1].\n\nThe remedy. On January 22, 2026, it declared the enforcement policy unlawful and set it aside [s2]. It also gave eligible members of the two groups extra protection against changes to their immigration status, which the court called a sanction [s2].\n\nWhere the appeal stands. The government asks the First Circuit to reverse the ruling and have the case dismissed [s15]. As of December 22, 2026, that court had not ruled. Written arguments are complete and no hearing date is listed [s5]. In April 2026 the First Circuit paused the extra protection for members, and the plaintiffs did not oppose that pause [s4]. The trial judge refused to pause the rest of the judgment [s3].\n\nThe individual cases have gone different ways:\n\nKhalil. A federal appeals court ordered his detention challenge dismissed on January 15, 2026, saying such claims belong in the immigration appeal process [s6]. The Board of Immigration Appeals upheld his removal on April 9, 2026 [s6]. He remained free as of November 2026 [s6]. The Supreme Court is due to consider at its January 8, 2027 conference whether to take his case [s7].\n\nMahdawi. On December 4, 2026, the Board of Immigration Appeals upheld an order for his removal to Jordan [s8][s12]. The full Second Circuit reheard his detention case that month and had not ruled [s12].\n\nKhan Suri. The Fourth Circuit upheld his release on July 23, 2026 [s9]. An immigration judge ruled on November 28, 2026 that he can be deported, and he has until December 28 to appeal [s10].\n\nÖztürk. An immigration judge blocked her deportation in January 2026. In April she settled with the government and returned to Turkey [s11].",
+      "what_those_responsible_said": [
+        {
+          "date": "2025-03",
+          "speaker": "Tricia McLaughlin, Homeland Security spokesperson, on Badar Khan Suri",
+          "quote": "actively spreading Hamas propaganda and promoting antisemitism on social media",
+          "source_id": "s1"
+        },
+        {
+          "date": "2025-03-27",
+          "speaker": "Marco Rubio, U.S. Secretary of State",
+          "quote": "Every time I find one of these lunatics, I take away their visa.",
+          "source_id": "s13"
+        },
+        {
+          "date": "2026-04-17",
+          "speaker": "U.S. Department of Homeland Security, on Rümeysa Öztürk",
+          "quote": "Visas provided to foreign students to live, study, and work, in the United States are a privilege, not a right",
+          "source_id": "s11"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Does the First Amendment protect noncitizens from deportation over political speech?",
+          "positions": [
+            {
+              "view": "The trial court held that noncitizens lawfully in the country have the same free speech rights as citizens.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The government argues on appeal that green card holders have some free speech rights, but not the same rights as citizens, and that courts must accept a deportation decision if the reason given is legitimate on its face.",
+              "source_id": "s15"
+            },
+            {
+              "view": "The Board of Immigration Appeals, part of the Justice Department, ruled that the foreign policy deportation law was not unconstitutional as applied to Mahdawi.",
+              "source_id": "s8"
+            }
+          ]
+        },
+        {
+          "question": "Was there a policy at all?",
+          "positions": [
+            {
+              "view": "The government denies it. It says each case was justified on its own, and points to the judge's sentence that there was no ideological deportation policy.",
+              "source_id": "s15"
+            },
+            {
+              "view": "The judge found a deliberate way of enforcing the law that singled out a few people for their views in order to silence others, and ruled that it violated the First Amendment.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Can a regular federal court release someone held in one of these cases?",
+          "positions": [
+            {
+              "view": "The Fourth Circuit said yes in Khan Suri's case.",
+              "source_id": "s9"
+            },
+            {
+              "view": "The government says such claims must wait for the immigration appeal process, and the Third Circuit agreed in Khalil's case.",
+              "source_id": "s6"
+            }
+          ]
+        },
+        {
+          "question": "Was Khalil's case only about speech?",
+          "positions": [
+            {
+              "view": "The government also accuses him of leaving information off his green card application, including his role with the UN agency for Palestinian refugees. It added that charge on March 17, 2025, after his arrest.",
+              "source_id": "s6"
+            },
+            {
+              "view": "The trial court found that the report behind his case relied on articles and posts about his criticism of Israel and his part in demonstrations.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "date": "2025-03-08",
+        "event": "Mahmoud Khalil is arrested in New York [s1]."
+      },
+      {
+        "date": "2025-03-17",
+        "event": "Badar Khan Suri is arrested in Virginia [s9]."
+      },
+      {
+        "date": "2025-03-25",
+        "event": "Rümeysa Öztürk is arrested in Somerville, Massachusetts [s1]."
+      },
+      {
+        "date": "2025-09-30",
+        "event": "Judge Young rules that officials acted to chill protected speech [s1]."
+      },
+      {
+        "date": "2026-01-22",
+        "event": "The court declares the policy unlawful and sets it aside [s2]."
+      },
+      {
+        "date": "2026-04-07",
+        "event": "The First Circuit pauses the extra protection for members of the groups that sued [s4]."
+      },
+      {
+        "date": "2026-12-04",
+        "event": "The Board of Immigration Appeals upholds Mahdawi's removal order [s8]."
+      }
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "AAUP v. Rubio, No. 25-cv-10685, findings of fact and rulings of law (September 30, 2025)",
+        "publisher": "U.S. District Court for the District of Massachusetts, via Knight First Amendment Institute",
+        "url": "https://cdn.knightcolumbia.org/media/documents/Opinion-2.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened; all 161 pages read, claims checked 2026-12-22"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "AAUP v. Rubio, annotated judgment (January 22, 2026)",
+        "publisher": "U.S. District Court for the District of Massachusetts, via Knight First Amendment Institute",
+        "url": "https://cdn.knightcolumbia.org/media/documents/judgment.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "AAUP v. Rubio, opinion on motion for a stay (March 11, 2026)",
+        "publisher": "U.S. District Court for the District of Massachusetts, via Knight First Amendment Institute",
+        "url": "https://cdn.knightcolumbia.org/media/documents/-AAUP-v-Rubio--2026.03.11-OPINION-on-stay-motion.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "AAUP v. Rubio, Nos. 26-1141 and 26-1195, order (April 7, 2026)",
+        "publisher": "U.S. Court of Appeals for the First Circuit, via Knight First Amendment Institute",
+        "url": "https://cdn.knightcolumbia.org/media/documents/Document-32.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "AAUP v. Rubio case page",
+        "publisher": "Knight First Amendment Institute (lawyers for the plaintiffs)",
+        "url": "https://knightcolumbia.org/cases/aaup-v-rubio",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read 2026-12-22; used for case status only"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Khalil v. Trump, No. 26-530, brief for the federal respondents (November 20, 2026)",
+        "publisher": "U.S. Department of Justice, via Supreme Court of the United States",
+        "url": "https://www.supremecourt.gov/DocketPDF/26/26-530/433479/20261120155422874_26-530%20Khalil.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Docket for No. 26-530, Khalil v. Trump",
+        "publisher": "Supreme Court of the United States",
+        "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-530.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Matter of M-K-M-, 30 I&N Dec. 267 (BIA, December 4, 2026)",
+        "publisher": "Board of Immigration Appeals, U.S. Department of Justice",
+        "url": "https://www.justice.gov/eoir/media/1475696/dl?inline=",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Suri v. Trump, No. 25-1560 (July 23, 2026)",
+        "publisher": "U.S. Court of Appeals for the Fourth Circuit, via CourtListener",
+        "url": "https://www.courtlistener.com/opinion/10934874/badar-suri-v-donald-trump/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Khan Suri Loses Bid to Remain in the United States",
+        "publisher": "The Hoya",
+        "url": "https://thehoya.com/news/khan-suri-loses-bid-to-remain-in-the-united-states/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "Rümeysa Öztürk settles with US government and returns to Turkey (April 17, 2026)",
+        "publisher": "Vermont Public",
+        "url": "https://www.vermontpublic.org/local-news/2026-04-17/rumeysa-ozturk-settles-with-us-government-and-returns-to-turkey",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "In rare appellate hearing, Palestinian activist Mohsen Mahdawi looks to stay out of ICE jail (December 16, 2026)",
+        "publisher": "Courthouse News Service",
+        "url": "https://www.courthousenews.com/in-rare-appellate-hearing-palestinian-activist-mohsen-mahdawi-looks-to-stay-out-of-ice-jail",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "Rubio says State Department has revoked more than 300 student visas (March 27, 2025)",
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2025/03/27/rubio-state-department-more-than-300-visas",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "Fighting for home: Palestinian activist Mohsen Mahdawi returns to US court (December 16, 2026)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/16/fighting-for-home-palestinian-activist-mohsen-mahdawi-returns-to-us-court",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s15",
+        "tier": 1,
+        "title": "AAUP v. Rubio, Nos. 26-1141 and 26-1195, brief for the government (July 6, 2026)",
+        "publisher": "U.S. Department of Justice, via Knight First Amendment Institute",
+        "url": "https://cdn.knightcolumbia.org/foia/AAUP-v-Rubio-2026.07.06-1st-Cir-Government-Opening-brief-on-appeal_2026-11-13-205951_wuly.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened; claims checked 2026-12-22"
+      }
+    ],
+    "current": {
+      "status": "in-court",
+      "as_of": "2026-12-22",
+      "updates": [
+        {
+          "date": "2026-11-28",
+          "text": "An immigration judge rules that Badar Khan Suri can be deported.",
+          "source_id": "s10"
+        },
+        {
+          "date": "2026-12-04",
+          "text": "The Board of Immigration Appeals upholds Mohsen Mahdawi's removal order.",
+          "source_id": "s8"
+        },
+        {
+          "date": "2026-12-09",
+          "text": "The Supreme Court schedules Khalil's petition for its January 8, 2027 conference.",
+          "source_id": "s7"
+        }
+      ]
+    },
+    "court": [
+      {
+        "body": "U.S. Court of Appeals for the First Circuit",
+        "case": "AAUP v. Rubio",
+        "stage": "appeal",
+        "date": "2026-12-22",
+        "summary": "The government is appealing the ruling that the policy is unconstitutional. Written arguments are complete and no hearing date is listed.",
+        "source_id": "s5"
+      }
+    ],
+    "review_notes": [
+      "Recheck before publishing: Khan Suri's December 28 appeal deadline, the Supreme Court's January 8, 2027 conference, and any First or Second Circuit ruling."
+    ],
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "U.S. agencies made the arrests and brought the deportation cases, and a U.S. court found that officials acted to chill protected speech. [s1]"
+    },
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -25035,7 +25498,7 @@
     "sections": {
       "what_happened": "Israel's war in Gaza was fought largely with weapons from abroad. From 2020 to 2024, 66% of Israel's major arms imports came from the United States and 33% from Germany, according to SIPRI. After October 7, 2023, the United States sent at least $21.7 billion in military aid in two years, on top of the $3.8 billion a year it already gives under a 2016 agreement. Israel flies U.S.-made F-15, F-16 and F-35 jets and Apache helicopters, and since January 2025 the U.S. has notified further sales of MK-84 and BLU-109 bombs, JDAM guidance kits, Hellfire missiles and Small Diameter Bombs. The Trump administration lifted a suspension on MK-84 and BLU-109 bombs. Germany halted exports usable in Gaza in August 2025, and the UK suspended about 30 licences in September 2024. In July 2025 the UN Special Rapporteur on the occupied Palestinian territories named companies she said profit from or enable the war. In the United States, pro-Israel lobby groups spent heavily in elections against members of Congress who criticized the war.",
       "who_was_affected": "Palestinians in Gaza, on whom the weapons were used. US and European taxpayers, whose governments paid for or licensed the arms. Members of Congress targeted by election spending.",
-      "what_the_records_show": "US aid. The Congressional Research Service reports that the 2016 agreement commits $38 billion for 2019 to 2028 ($33 billion in Foreign Military Financing and $5 billion for missile defense), and that the US has approved tens of billions of dollars in new sales since October 7. A Brown University Costs of War study by William Hartung counts at least $21.7 billion in military aid from October 7, 2023 to September 2025: $17.9 billion in the first year and $3.8 billion in the second. That includes $8.1 billion in Foreign Military Financing, $6.2 billion for missile defense, $4.4 billion to replace US stocks sent to Israel and $2 billion for offshore procurement. The study counts a further $9.65 to $12.07 billion for US military operations in the region.\n\nUS government finding. In May 2024 the State Department's report under National Security Memorandum 20 said it was \"reasonable to assess\" that US weapons had been used in ways inconsistent with international humanitarian law, but found no single case it could confirm and kept supplying arms.\n\nOther suppliers. SIPRI reports that Germany halted exports usable in Gaza in August 2025, Italy says it grants no new licences, and the UK suspended about 30 licences in September 2024 but excluded F-35 components unless sent directly to Israel. The UK High Court dismissed a challenge to that exception on June 30, 2025, saying it was a matter for the executive.\n\nCompanies. The UN Special Rapporteur Francesca Albanese's July 2025 report (A/HRC/59/23) names weapons makers (Lockheed Martin, Leonardo, FANUC), technology firms (Microsoft, Alphabet, Amazon, IBM, Palantir), heavy machinery makers whose equipment is used in demolitions (Caterpillar, HD Hyundai, Volvo), and banks, insurers and asset managers (BNP Paribas, Barclays, BlackRock, Vanguard, Allianz, AXA). These are the rapporteur's allegations, not court findings.\n\nElection spending. AIPAC's super PAC, United Democracy Project, and allied groups reportedly spent $14.5 million against Representative Jamaal Bowman ahead of the June 2024 primary, and at least $1.5 million against Representative Cori Bush ahead of hers.",
+      "what_the_records_show": "US aid. The Congressional Research Service reports that the 2016 agreement commits $38 billion for 2019 to 2028 ($33 billion in Foreign Military Financing and $5 billion for missile defense), and that the US has approved tens of billions of dollars in new sales since October 7. A Brown University Costs of War study by William Hartung counts at least $21.7 billion in military aid from October 7, 2023 to September 2025: $17.9 billion in the first year and $3.8 billion in the second. That includes $8.1 billion in Foreign Military Financing, $6.2 billion for missile defense, $4.4 billion to replace US stocks sent to Israel and $2 billion for offshore procurement. The study counts a further $9.65 to $12.07 billion for US military operations in the region.\n\nUS government finding. In May 2024 the State Department's report under National Security Memorandum 20 said it was \"reasonable to assess\" that US weapons had been used in ways inconsistent with international humanitarian law, but found no single case it could confirm and kept supplying arms.\n\nOther suppliers. SIPRI reports that Germany halted exports usable in Gaza in August 2025, Italy says it grants no new licences, and the UK suspended about 30 licences in September 2024 but excluded F-35 components unless sent directly to Israel. The UK High Court dismissed a challenge to that exception on June 30, 2025, saying it was a matter for the executive.\n\nCompanies. The UN Special Rapporteur Francesca Albanese's July 2025 report (A/HRC/59/23) names weapons makers (Lockheed Martin, Leonardo, FANUC), technology firms (Microsoft, Alphabet, Amazon, IBM, Palantir), heavy machinery makers whose equipment is used in demolitions (Caterpillar, HD Hyundai, Volvo), and banks, insurers and asset managers (BNP Paribas, Barclays, BlackRock, Vanguard, Allianz, AXA). These are the rapporteur's allegations, not court findings.\n\nElection spending. Filings with the Federal Election Commission show that AIPAC's super PAC, United Democracy Project, raised $87.2 million in 2023 and 2024 [s8] and $113.9 million from January 2025 to November 23, 2026 [s9]. In the 2023 to 2024 cycle it reported $9.9 million opposing Representative Jamaal Bowman and $4.6 million supporting George Latimer, his opponent, or about $14.5 million in that race [s8]. It reported $5.2 million opposing Representative Cori Bush and $3.4 million supporting Wesley Bell, her opponent [s8]. Its largest reported sum in the next cycle, through September 30, 2026, was $20.1 million opposing Abdul El-Sayed [s9]. These figures cover one committee, and the filings do not give a reason for the spending.",
       "what_those_responsible_said": [
         {
           "date": "2024-06",
@@ -25059,19 +25522,6 @@
             {
               "view": "A UK court dismissed the challenge to F-35 parts exports, finding that it was a matter for the executive.",
               "source_id": "s3"
-            }
-          ]
-        },
-        {
-          "question": "How much lobby money went into US elections?",
-          "positions": [
-            {
-              "view": "The advocacy site whofundedgenocide.com says 44 pro-Israel PACs raised about $564 million in 2022 to 2026. It is anonymous, and it says its own member scorecard is hand-compiled and not checked against FEC records. Not citable until checked against FEC filings.",
-              "source_id": "s7"
-            },
-            {
-              "view": "News reports from FEC filings put spending by AIPAC's super PAC and allies against Bowman at about $14.5 million in 2024.",
-              "source_id": "s5"
             }
           ]
         }
@@ -25139,14 +25589,24 @@
         "link_status": "opened and read; claims checked 2026-12-17"
       },
       {
-        "id": "s7",
-        "tier": 3,
-        "title": "Who Funded Genocide (anonymous advocacy site by the Archive Genocide team)",
-        "publisher": "whofundedgenocide.com",
-        "url": "https://whofundedgenocide.com/",
+        "id": "s8",
+        "tier": 1,
+        "title": "United Democracy Project ('UDP'), committee C00799031: 2023-2024 financial summary and independent expenditures",
+        "publisher": "Federal Election Commission",
+        "url": "https://www.fec.gov/data/committee/C00799031/?tab=spending&cycle=2024",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "United Democracy Project ('UDP'), committee C00799031: 2025-2026 financial summary and independent expenditures",
+        "publisher": "Federal Election Commission",
+        "url": "https://www.fec.gov/data/committee/C00799031/?tab=spending&cycle=2026",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "related": [
@@ -25154,7 +25614,7 @@
       "october-7-attack",
       "gaza-famine-starvation"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -25167,15 +25627,18 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (s1, s2)."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Corrected the election spending from Federal Election Commission filings. The $14.5 million in the Bowman race was $9.9 million against him and $4.6 million for his opponent, not all spent against him; the Bush figure is $5.2 million, not $1.5 million. Removed the $564 million total from whofundedgenocide.com, an anonymous advocacy site: about a fifth of it was a committee focused on the presidential race."
       }
     ],
     "review_notes": [
       "Schema stretch: this records suppliers and funders, not an incident. Typed war-crime (the arms supply was open, not covert); a 'support' or 'complicity' type may be better.",
       "Cite the NSM-20 report itself (state.gov) and the UN report A/HRC/59/23 itself instead of news coverage once those hosts can be reached.",
       "Companies named by the Special Rapporteur have not been given a right of reply here; add their responses where public.",
-      "whofundedgenocide.com is Tier 3 and anonymous; it is shown only to explain where the larger figure comes from. Its 'manufactured consensus' page would not load.",
-      "Verify UDP 2024 totals and Cori Bush spending in FEC filings (committee C00799031), and add primary results with a source.",
-      "May 2024 Biden pause on 2,000-pound bombs and 2025 emergency sales without congressional review were cut until sourced."
+      "May 2024 Biden pause on 2,000-pound bombs and 2025 emergency sales without congressional review were cut until sourced.",
+      "Add the results of the Bowman and Bush primaries with a source. The FEC's 2025-2026 figures will change as later reports are filed."
     ],
     "us_role": {
       "bucket": "backed",
@@ -27029,7 +27492,7 @@
       "great-terror",
       "world-war-ii"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27042,6 +27505,10 @@
       {
         "date": "2026-12-18",
         "change": "U.S. role paragraph rewritten to what the CIA Studies in Intelligence article says about the Madden Committee."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: how it was carried out, how the truth was held back, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "katyn-massacre",
@@ -27129,10 +27596,40 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Katyn Forest Massacre: Final Report of the House Select Committee, H. Rept. 2505 (December 22, 1952)",
+        "publisher": "U.S. House of Representatives, via GovInfo",
+        "url": "https://www.govinfo.gov/content/pkg/SERIALSET-11578_00_00-217-2505-0000/pdf/SERIALSET-11578_00_00-217-2505-0000.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Secret memos show U.S. hushed up Katyn crime (September 10, 2012)",
+        "publisher": "Associated Press, via The Moscow Times",
+        "url": "https://www.themoscowtimes.com/2012/09/10/secret-memos-show-us-hushed-up-katyn-crime-a17661",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Katyn massacre case thrown out by human rights court (October 21, 2013)",
+        "publisher": "The Moscow Times",
+        "url": "https://www.themoscowtimes.com/2013/10/21/katyn-massacre-case-thrown-out-by-human-rights-court-a28770/pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "review_notes": [
-      "Needs a Tier 1 source: the March 5, 1940 Politburo decision or Beria memo (published by the Russian archives in 2010) or the Duma statement itself."
+      "The 1952 House committee report (s3) is now cited as a Tier 1 source. Still to do before publishing: add the March 5, 1940 decision or the Duma statement itself."
     ],
     "us_role": {
       "bucket": "response",
@@ -27145,7 +27642,88 @@
       "Add a Tier 2 source on historians' rejection of the forgery claim (cut: not in the cited article). Duma vote was on Friday Nov 26, 2010 (article dated Nov 28).",
       "Add the Madden Committee's 1952 final report for its finding that the NKVD carried out the massacre."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "accountability": {
+      "carried": {
+        "intro": "The killings were ordered in writing at the top of the Soviet state.",
+        "steps": [
+          {
+            "when": "March 5, 1940",
+            "name": "The order is signed",
+            "text": "Stalin signed an order condemning 21,857 prisoners to “the supreme penalty: shooting.” [s1]"
+          },
+          {
+            "when": "April and May 1940",
+            "name": "The prisoners are shot",
+            "text": "The secret police, the NKVD, took them away and shot them. Some were killed in the cellar of its headquarters in Smolensk. [s1]"
+          },
+          {
+            "when": "January 1944",
+            "name": "The blame is moved",
+            "text": "A Soviet commission announced that the Germans had done it in 1941. [s1]"
+          }
+        ]
+      },
+      "failed": {
+        "title": "How the truth was held back",
+        "intro": "The Allies had evidence against the Soviet Union during the war, when it was their partner.",
+        "steps": [
+          {
+            "when": "1943",
+            "name": "The British and U.S. governments",
+            "had": "A British diplomat’s report that threw “serious doubt on Russian disclaimers of responsibility.” [s4]",
+            "did": "Both governments officially accepted the Soviet version for the rest of the war. [s1]"
+          },
+          {
+            "when": "1945",
+            "name": "U.S. Army Intelligence",
+            "had": "A report by Lt. Col. John Van Vliet, who concluded that the Soviets were responsible. [s1]",
+            "did": "It vanished. Congress concluded that it “was either removed or purposely destroyed in Army Intelligence.” [s3]"
+          },
+          {
+            "when": "1946",
+            "name": "The Nuremberg tribunal",
+            "had": "Testimony about Katyn.",
+            "did": "“No decision as to guilt was announced by the tribunal.” [s3]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "The Soviet Burdenko Commission",
+          "when": "January 1944",
+          "said": "The Germans shot the prisoners in 1941. [s1]",
+          "record": "The Soviet Union admitted in 1990 that the NKVD had done it. In 1992 Russia gave Poland a copy of the order Stalin signed. [s1]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "The people who ordered and carried out the killings",
+          "role": "",
+          "outcome": "none",
+          "text": "As of 2013, “none of the culprits have ever been identified” by investigators. Russia closed its case in 2004 and classified 36 of its 183 volumes. [s5] Yeltsin’s promise to punish any still alive was not kept. [s1]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "December 1952",
+            "text": "A U.S. House committee published its final report, blaming the Soviet NKVD. [s3]"
+          },
+          {
+            "when": "October 1990",
+            "text": "The Soviet Union admitted responsibility. [s1]"
+          },
+          {
+            "when": "November 2010",
+            "text": "Russia’s parliament called the killings a “crime by the Stalinist regime and the Soviet Union, a totalitarian state.” [s2]"
+          }
+        ],
+        "never": [
+          "In 2013 the European Court of Human Rights said it had no power to rule on the killings. It did find that Russia had failed to hand over material it was required to give the court. [s5]"
+        ]
+      }
+    }
   },
   {
     "status": "published",
@@ -30512,11 +31090,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "north-korea-prison-camps"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -30529,6 +31107,10 @@
       {
         "date": "2026-12-18",
         "change": "Pompeo genocide determination checked and added to the dispute; OHCHR report text could not be opened. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Verified: OHCHR assessment wording ('Vocational Educational and Training Centres', 'may constitute international crimes, in particular crimes against humanity', no genocide finding) checked via UN News."
       }
     ],
     "id": "xinjiang-uyghur-detention",
@@ -30566,9 +31148,9 @@
     "evidence_strength": "well-documented",
     "content_warning": false,
     "sections": {
-      "what_happened": "Since about 2017 Chinese authorities have detained large numbers of Uyghurs and other mostly Muslim minorities in Xinjiang in facilities the government calls vocational training centers [s1]. The UN human rights office concluded in 2022 that the abuses 'may constitute international crimes, in particular crimes against humanity' [s1].",
+      "what_happened": "Since about 2017 Chinese authorities have detained large numbers of Uyghurs and other mostly Muslim minorities in Xinjiang in facilities the government calls vocational training centers [s1] [s4]. The UN human rights office concluded in 2022 that the abuses 'may constitute international crimes, in particular crimes against humanity' [s1] [s4].",
       "who_was_affected": "Uyghurs, Kazakhs and other mostly Muslim minorities in Xinjiang.",
-      "what_the_records_show": "The UN Office of the High Commissioner for Human Rights published its assessment on August 31, 2022 [s1].",
+      "what_the_records_show": "The UN Office of the High Commissioner for Human Rights published its assessment on August 31, 2022 [s1] [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -30594,8 +31176,8 @@
         "publisher": "UN Office of the High Commissioner for Human Rights",
         "url": "https://www.ohchr.org/en/documents/country-reports/ohchr-assessment-human-rights-concerns-xinjiang-uyghur-autonomous-region",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "landing page opened (date confirmed); report PDF fails here 2026-12-18"
+        "checked": "2026-12-22",
+        "link_status": "OHCHR pages fail from this fetcher; wording checked against UN News (s4) 2026-12-22"
       },
       {
         "tier": 1,
@@ -30616,17 +31198,27 @@
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17",
         "archived_url": ""
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "UN rights office finds 'serious human rights violations' in China's Xinjiang (31 August 2022)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2022/08/1125932",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
       "bucket": "response",
       "text": "In January 2021 the US State Department determined that China was committing genocide and crimes against humanity in Xinjiang. [s2] Congress passed the Uyghur Forced Labor Prevention Act in 2021. [s3]"
     },
-    "review_notes": [
-      "Open the OHCHR assessment PDF and check the 'vocational training centres' wording, the 'may constitute international crimes, in particular crimes against humanity' quote, and that it does not find genocide.",
-      "Add an independent estimate of the number detained."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-22",
+    "additions": [
+      "Add an independent estimate of the number detained (the US determination cites 'more than one million')."
+    ]
   },
   {
     "status": "published",
@@ -31002,7 +31594,7 @@
       "nine-eleven-unresolved-questions",
       "afghanistan-war"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -31011,6 +31603,10 @@
       {
         "date": "2026-12-18",
         "change": "Hijacking sequence checked against the 9/11 Commission Report. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
       }
     ],
     "id": "september-11-attacks",
@@ -31096,14 +31692,13 @@
     "review_notes": [
       "Check the 2,977 toll, the tower collapses and al-Qaeda attribution against later chapters of the 9/11 Commission Report.",
       "Source the military commission charges, the 2024 plea deals and the July 2025 appeals ruling (NPR could not be opened here).",
-      "Non-state perpetrator: same open policy question as October 7 and ISIS entries.",
       "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
     ],
     "us_role": {
       "bucket": "response",
       "text": "The attack targeted the United States, which responded with the wars in Afghanistan and Iraq and the programs covered in linked entries."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -33032,7 +33627,7 @@
       "deir-yassin-massacre",
       "lebanon-war-2026"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -33041,6 +33636,10 @@
       {
         "date": "2026-12-18",
         "change": "Kahan report checked: entry time, IDF cordon, findings on indirect responsibility and Sharon wording corrected. Stays in review."
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Removed the non-state perpetrator policy note: Joshua allowed non-state perpetrators on Dec 17."
       }
     ],
     "id": "sabra-and-shatila-massacre",
@@ -33138,14 +33737,13 @@
     ],
     "review_notes": [
       "Check the casualty range (460 Lebanese prosecutor; 700–800 Israeli intelligence; 3,500 Kapeliouk) against the rest of the Kahan report and a Tier 2 source.",
-      "Source Sharon's resignation and UNGA Resolution 37/123 D (December 1982).",
-      "Non-state perpetrator (Phalangist militia): same open policy question as other militia entries."
+      "Source Sharon's resignation and UNGA Resolution 37/123 D (December 1982)."
     ],
     "us_role": {
       "bucket": "response",
       "text": "US Marines had left Beirut weeks earlier under a US-brokered agreement meant to protect Palestinian civilians after the PLO withdrew."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-22"
   },
   {
     "status": "review",
@@ -41280,7 +41878,7 @@
     "related": [
       "french-conquest-of-algeria"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
@@ -41289,6 +41887,10 @@
       {
         "date": "2026-12-18",
         "change": "Merged with duplicate entry kenya-colonial-emergency-abuses from the research atlas batch"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "mau-mau-emergency",
@@ -41368,6 +41970,56 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Colonel Young (resignation), written answer (February 2, 1955)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/written-answers/1955/feb/02/colonel-young-resignation",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Sins of colonialists lay concealed for decades in secret archive (2012 reprint)",
+        "publisher": "Ian Cobain and Richard Norton-Taylor, via La Clé des Langues, ENS de Lyon",
+        "url": "https://cle.ens-lyon.fr/anglais/archives/archives-revue-de-presse/sins-of-colonialists-lay-concealed-for-decades-in-secret-archive",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Kenya: the shameful truth about British colonial abuse and how it was covered up (2023)",
+        "publisher": "The Conversation",
+        "url": "https://theconversation.com/kenya-the-shameful-truth-about-british-colonial-abuse-and-how-it-was-covered-up-218608",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Hola Camp, Kenya (Report), House of Commons debate (July 27, 1959)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1959/jul/27/hola-camp-kenya-report",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Hola Detention Camp (Deaths), House of Commons debate (May 14, 1959)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1959/may/14/hola-detention-camp-deaths",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -41379,7 +42031,73 @@
     "additions": [
       "Add a Tier 2 history (e.g., on the detention camps and the 'migrated archives') with death and detention figures.",
       "Merged duplicate entry 'kenya-colonial-emergency-abuses' (research atlas batch). Its sources to open: UK Foreign & Commonwealth Office https://www.gov.uk/government/news/statement-to-parliament-on-settlement-of-mau-mau-claims"
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "December 1954",
+          "who": "Col. Arthur Young, Kenya’s police commissioner",
+          "text": "Resigned before his year was up. He said the police needed more independence, and that the undisciplined Home Guard, a local force on the government’s side, threatened public trust in the law. [s2]",
+          "then": "The government admitted there had been abuses and said it was taking steps. It called the Home Guard essential to the campaign. [s2] Eleven detainees were beaten to death in a camp four years later. [s4]"
+        }
+      ],
+      "failed": {
+        "intro": "The abuse was known to officials at the time. The records show several of them choosing secrecy.",
+        "steps": [
+          {
+            "when": "June 1957",
+            "name": "Kenya’s attorney general",
+            "had": "The job of upholding the law.",
+            "did": "Eric Griffith-Jones wrote to the governor: “If we are going to sin, we must sin quietly.” He stressed “the need for complete secrecy.” [s3]"
+          },
+          {
+            "when": "May 1959",
+            "name": "Prosecutors",
+            "had": "Eleven men beaten to death at Hola camp.",
+            "did": "The attorney general decided that no charge could be proved against any identified person. [s6]"
+          },
+          {
+            "when": "1950s and 1960s",
+            "name": "The Colonial Office",
+            "had": "Files that recorded the abuse.",
+            "did": "Sensitive papers were marked for European eyes only, then destroyed or moved to Britain. [s4]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "The first official account of the deaths at Hola",
+          "when": "March 1959",
+          "said": "The men had died after drinking contaminated water. [s4][s5]",
+          "record": "The inquest found that they died of “shock and haemorrhage due to multiple bruising caused by violence.” [s4]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "The guards and officers at Hola",
+          "role": "",
+          "outcome": "none",
+          "text": "No one was ever prosecuted for the killings. In 1959 the government said only that disciplinary proceedings had begun against the camp’s two senior officers. [s4][s6]"
+        },
+        {
+          "name": "The British government",
+          "role": "",
+          "outcome": "paid",
+          "text": "Paid £19.9 million in 2013 to settle the claims of 5,228 Kenyans, while still denying liability. [s1]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "June 6, 2013",
+            "text": "The Foreign Secretary told Parliament that Kenyans had been tortured, and said Britain “sincerely regrets” it. He agreed to support a memorial in Nairobi. [s1]"
+          }
+        ],
+        "never": [
+          "Britain said it does “not believe that this settlement establishes a precedent” for other former colonies. [s1]"
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -41466,11 +42184,15 @@
       "salt-march",
       "bengal-famine-1943"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: how accountability failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "amritsar-massacre-1919",
@@ -41532,6 +42254,56 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Punjab Disturbances: The Case of General Dyer, House of Lords debate (July 19, 1920)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/lords/1920/jul/19/punjab-disturbances-the-case-of-general",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "They would have laughed, by Ferdinand Mount (April 2019)",
+        "publisher": "London Review of Books",
+        "url": "https://lrb.co.uk/v41/n07/ferdinand-mount/they-would-have-laughed",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Repression: The Amritsar massacre, 1919: the Irish connection",
+        "publisher": "History Ireland",
+        "url": "https://historyireland.com/?p=8913",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The 100-year-old massacre the British now “deeply regret” but won’t apologise for (April 2019)",
+        "publisher": "Quartz India",
+        "url": "https://qz.com/india/1591737/theresa-mays-regret-over-jallianwalla-bagh-massacre-isnt-enough",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Punjab Disturbances: The Case of General Dyer, House of Lords debate (July 20, 1920)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/lords/1920/jul/20/punjab-disturbances-the-case-of-general",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -41542,7 +42314,66 @@
     "verified_on": "2026-12-18",
     "additions": [
       "Add the Hunter Committee report (1920) and Indian National Congress inquiry figures; add Theresa May's 2019 'deep regret' statement from Hansard."
-    ]
+    ],
+    "accountability": {
+      "failed": {
+        "title": "How accountability failed",
+        "intro": "An official committee condemned the shooting. Powerful people defended the man who ordered it.",
+        "steps": [
+          {
+            "when": "April 1919",
+            "name": "The governor of Punjab",
+            "had": "News that troops had fired on a crowd.",
+            "did": "Michael O’Dwyer approved of what Dyer had done, and declared martial law on April 15. [s4]"
+          },
+          {
+            "when": "July 1920",
+            "name": "The government in London",
+            "had": "A committee’s finding against Dyer.",
+            "did": "He lost his post and went on half-pay. Churchill told the Commons that Dyer’s conduct deserved more, but that the Cabinet did not think it right to discipline him: “at any rate he has his rights.” [s1]"
+          },
+          {
+            "when": "July 20, 1920",
+            "name": "The House of Lords",
+            "had": "A motion calling the treatment of Dyer “unjust to that officer.” [s6]",
+            "did": "It took his side, by 129 votes to 86. [s3]"
+          },
+          {
+            "when": "1920",
+            "name": "The British public",
+            "had": "A newspaper appeal on Dyer’s behalf.",
+            "did": "It raised £26,000 for him. [s3][s4]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Brig. Gen. Reginald Dyer, to the committee",
+          "when": "1919",
+          "said": "He kept firing to produce a “sufficient moral effect” across Punjab. [s3]",
+          "record": "The committee answered that the firing “cannot be justified because of the effect such firing may have upon people in other places.” [s2]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Brig. Gen. Reginald Dyer",
+          "role": "Ordered the shooting",
+          "outcome": "disciplined",
+          "text": "Removed from his post and put on half-pay in 1920. [s1]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "April 10, 2019",
+            "text": "Prime Minister Theresa May expressed “deep regret,” just before the 100th anniversary. [s5]"
+          }
+        ],
+        "never": [
+          "Her statement stopped short of a full apology. [s5]"
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -42540,7 +43371,7 @@
       "chile-coup-1973",
       "brazil-dictatorship-repression"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
@@ -42549,6 +43380,10 @@
       {
         "date": "2026-12-18",
         "change": "Merged with duplicate entry argentina-dictatorship-disappearances from the research atlas batch"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how it was carried out, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "argentina-dirty-war",
@@ -42605,6 +43440,86 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Memorandum of conversation, Kissinger and Guzzetti, Santiago (June 10, 1976)",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1969-76ve11p2/d48",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Kissinger to the Argentine generals in 1976 (declassified records)",
+        "publisher": "National Security Archive",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB133/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Final Document of the Military Junta on the War against Subversion and Terrorism (April 1983), in Spanish",
+        "publisher": "Military Junta of Argentina, via Wikisource",
+        "url": "https://es.wikisource.org/wiki/Documento_Final_de_la_Junta_Militar_sobre_la_guerra_contra_la_subversi%C3%B3n_y_el_terrorismo",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Argentine Leaders Are Convicted of Human Rights Violations",
+        "publisher": "EBSCO Research Starters",
+        "url": "https://ebsco.com/research-starters/history/argentine-leaders-are-convicted-human-rights-violations",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Jorge Rafael Videla",
+        "publisher": "EBSCO Research Starters",
+        "url": "https://ebsco.com/research-starters/politics-and-government/jorge-rafael-videla",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "40 years after the sentence of the military juntas (December 2025), in Spanish",
+        "publisher": "La Izquierda Diario",
+        "url": "https://www.laizquierdadiario.com/A-40-anos-de-la-sentencia-a-las-Juntas-Militares",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Two decades of trials: 382 sentences and 1,263 people convicted (December 16, 2026), in Spanish",
+        "publisher": "Tiempo Argentino",
+        "url": "https://www.tiempoar.com.ar/ta_article/dos-decadas-de-juicios-de-lesa-humanidad-ya-se-realizaron-382-debates-y-hubo-1263-condenados/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Accounting for the Past: The lessons for South Africa from Latin America: Argentina (October 23, 1992)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/reports/1992/southafrica/3.htm",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -42612,12 +43527,112 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "Needs a Tier 1 source (official record, court or commission document) before publishing. Add the Nunca Más report text; add the US role from the declassified Argentina Declassification Project records."
+      "The U.S. record of June 10, 1976 and the junta’s own Final Document are now cited. Still to do before publishing: add the Nunca Más report text."
     ],
     "verified_on": "2026-12-18",
     "additions": [
       "Merged duplicate entry 'argentina-dictatorship-disappearances' (research atlas batch). Its sources to open: Archivo Nacional de la Memoria, Argentina https://www.argentina.gob.ar/node/421253"
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "May 28, 1976",
+          "who": "Robert Hill, U.S. ambassador to Argentina",
+          "text": "Formally raised human rights with Argentina’s foreign minister, two months after the coup. [s3]",
+          "then": "Two weeks later Secretary of State Henry Kissinger told the same minister: “If there are things that have to be done, you should do them quickly. But you must get back quickly to normal procedures.” [s2]"
+        }
+      ],
+      "carried": {
+        "intro": "The truth commission found that the kidnapping, torture and secret killing were systematic, and planned at the highest levels of command. [s1]",
+        "steps": [
+          {
+            "when": "1976 to 1983",
+            "name": "People are taken",
+            "text": "Task forces “raided homes and kidnapped, murdered, and tortured suspects with impunity.” [s5]"
+          },
+          {
+            "when": "1976 to 1982",
+            "name": "They are held in secret",
+            "text": "The military set up 340 secret detention camps. [s5]"
+          },
+          {
+            "when": "Throughout",
+            "name": "Families are told nothing",
+            "text": "The commission called the silence “an intentional strategy by the government.” It concluded that all of the disappeared were killed. [s1]"
+          },
+          {
+            "when": "1983",
+            "name": "The records are destroyed",
+            "text": "The last military president, Reynaldo Bignone, ordered military documents destroyed. [s1]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "The military junta’s “Final Document”",
+          "when": "April 1983",
+          "said": "“There are no secret places of detention” in Argentina (translated). [s4]",
+          "record": "The truth commission documented 8,960 disappearances. [s1] The military had set up 340 secret camps. [s5]"
+        },
+        {
+          "who": "The same document",
+          "when": "April 1983",
+          "said": "The actions of the armed forces were “acts of service” (translated). [s4]",
+          "record": "In December 1985 a court convicted five of the junta’s leaders. [s7]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Jorge Videla",
+          "role": "First leader of the junta",
+          "outcome": "convicted",
+          "text": "Sentenced to life in 1985, then pardoned. A court struck down the pardon in 2007. He was convicted again in 2010 and 2012, and died in prison in 2013. [s6]"
+        },
+        {
+          "name": "Emilio Massera",
+          "role": "Head of the navy",
+          "outcome": "pardoned",
+          "text": "Sentenced to life in 1985. [s7] President Carlos Menem pardoned the convicted commanders in 1989 and 1990. [s5]"
+        },
+        {
+          "name": "Roberto Viola, Armando Lambruschini and Orlando Agosti",
+          "role": "Junta members",
+          "outcome": "convicted",
+          "text": "Sentenced in 1985 to 17 years, 8 years and 4 and a half years. [s7] They were covered by the same pardons. [s5]"
+        },
+        {
+          "name": "Leopoldo Galtieri, Omar Graffigna and two others",
+          "role": "Junta members",
+          "outcome": "acquitted",
+          "text": "Acquitted in the 1985 trial. [s5][s7]"
+        },
+        {
+          "name": "Officers, police and others",
+          "role": "",
+          "outcome": "convicted",
+          "text": "By December 2026, courts had convicted 1,263 people and acquitted 252 since trials restarted in 2006. [s8]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "1983 and 1984",
+            "text": "A truth commission took more than 7,000 statements and published its findings. [s1]"
+          },
+          {
+            "when": "1986 to 1990",
+            "text": "Two new laws stopped most prosecutions. [s9] President Menem then pardoned those already convicted. [s5]"
+          },
+          {
+            "when": "2003 to 2006",
+            "text": "The two laws were repealed in 2003 [s1] and later ruled unconstitutional. Trials began again in 2006. [s8]"
+          }
+        ],
+        "never": [
+          "Half of the 382 sentences since 2006, 191 of them, were still not final in December 2026. [s8]"
+        ]
+      }
+    }
   },
   {
     "status": "review",
@@ -43054,11 +44069,15 @@
       "bhopal-gas-disaster",
       "dupont-pfoa"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: warning signs ignored, how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "minamata-disease",
@@ -43109,6 +44128,56 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Late lessons from early warnings, chapter 5: Minamata disease (2013)",
+        "publisher": "European Environment Agency",
+        "url": "https://www.eea.europa.eu/publications/late-lessons-2/late-lessons-chapters/late-lessons-ii-chapter-5",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Minamata: The Irresponsibility of the Japanese State",
+        "publisher": "The Asia-Pacific Journal: Japan Focus",
+        "url": "https://apjjf.org/yoshinaga-fusako/1559/article",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Japan’s court recognizes more victims of Minamata mercury poisoning (September 2023)",
+        "publisher": "Associated Press, via ABC4",
+        "url": "https://www.abc4.com/news/business/ap-business/ap-japans-court-recognizes-more-victims-of-minamata-mercury-poisoning-and-awards-them-compensation/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Court denies justice to Minamata disease survivors (April 29, 2026)",
+        "publisher": "International Pollutants Elimination Network, an advocacy group",
+        "url": "https://ipen.org/court-denies-justice-to-minamata-disease-survivors/",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "World comes together to tackle mercury poisoning (August 16, 2017)",
+        "publisher": "UN Environment Programme",
+        "url": "https://www.unep.org/news-and-stories/press-release/world-comes-together-tackle-mercury-poisoning",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -43116,7 +44185,7 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "The ministry page does not name Chisso: add a source that names the company and the 12 years between discovery and official recognition."
+      "The accountability sections now name Chisso and the 12 years, with sources (s2, s3). Ready to publish after a last read-through."
     ],
     "verified_on": "2026-12-18",
     "corporate": true,
@@ -43125,7 +44194,100 @@
         "how": "inquiry",
         "quote": "In 1968 the Japanese government announced it was caused by eating fish and shellfish contaminated with methylmercury"
       }
-    ]
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "November 1956",
+          "who": "Researchers at Kumamoto University",
+          "text": "Reported that the disease was “not contagious” but a poisoning from contaminated fish. [s2]",
+          "then": "In 1957 the health ministry told the prefecture to keep warning people, but declined a full ban. [s2]"
+        },
+        {
+          "when": "January 1957",
+          "who": "Local fishermen",
+          "text": "Asked the chemical company, Chisso, to stop its discharges. [s3]",
+          "then": "The plant kept making the chemical that produced the mercury waste until May 1968. [s2]"
+        },
+        {
+          "when": "October 7, 1959",
+          "who": "Dr. Hajime Hosokawa, director of Chisso’s own hospital",
+          "text": "Gave a cat the factory’s wastewater, and it developed the disease. [s2]",
+          "then": "“The findings were kept secret and the factory prohibited further studies.” [s2]"
+        }
+      ],
+      "failed": {
+        "intro": "It took 12 years from the first reported case for the government to name the cause. [s2]",
+        "steps": [
+          {
+            "when": "September 1957",
+            "name": "The health ministry",
+            "had": "A food safety law that could stop people eating the fish.",
+            "did": "It did not apply the law, saying there was “no clear evidence that all fish and all shellfish are poisoned.” [s2]"
+          },
+          {
+            "when": "November 1959",
+            "name": "The government’s own advisers",
+            "had": "A finding that organic mercury was the cause.",
+            "did": "The committee was suddenly dissolved after reporting it. [s2]"
+          },
+          {
+            "when": "1960 to 1969",
+            "name": "The national government",
+            "had": "A 1960 law on factory waste.",
+            "did": "It did not apply the law to Minamata Bay until 1969, after the discharges had stopped. [s3]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "The health ministry",
+          "when": "September 1957",
+          "said": "“There was no clear evidence that all fish and all shellfish are poisoned.” [s2]",
+          "record": "In 1968 the government accepted that Chisso’s wastewater caused the disease. In 2004 the Supreme Court held the national and local governments liable too. [s2]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Chisso’s former president and former factory head",
+          "role": "",
+          "outcome": "convicted",
+          "text": "Sentenced in 1979 to two years in prison, suspended for three years. The Supreme Court made it final in 1988. [s2]"
+        },
+        {
+          "name": "Chisso",
+          "role": "",
+          "outcome": "paid",
+          "text": "Paid certified patients about 144 billion yen by March 2001. The government helped finance the payments. [s1]"
+        },
+        {
+          "name": "The national and Kumamoto governments",
+          "role": "",
+          "outcome": "paid",
+          "text": "The Supreme Court held them liable in October 2004 and ordered compensation. [s2][s3]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "September 26, 1968",
+            "text": "The government accepted that the factory caused the disease. [s2]"
+          },
+          {
+            "when": "August 16, 2017",
+            "text": "A global treaty on mercury, named after Minamata, took effect. [s6]"
+          },
+          {
+            "when": "September 2023",
+            "text": "A court in Osaka recognized 128 more people as victims and ordered the government, the prefecture and Chisso to pay them. [s4]"
+          }
+        ],
+        "never": [
+          "Survivors are still in court. In April 2026 a court turned down seven people from Minamata who wanted to be recognized as victims. [s5]"
+        ],
+        "today": "The treaty requires its member countries to ban new mercury mines and to control mercury in products, factories and power plants. [s6]"
+      }
+    }
   },
   {
     "status": "published",
@@ -43839,11 +45001,15 @@
     "related": [
       "canada-residential-schools"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-22",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-22",
+        "change": "Added accountability sections: how the system failed, statements against the record, what happened to those responsible, and what changed."
       }
     ],
     "id": "magdalene-laundries",
@@ -43913,6 +45079,66 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Concluding observations of the Committee against Torture: Ireland (June 2011)",
+        "publisher": "United Nations, via University of Minnesota Human Rights Library",
+        "url": "https://hrlibrary.umn.edu/cat/observations/ireland2011.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Seanad debate on the Magdalene Laundries (June 9, 2011)",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://www.oireachtas.ie/en/debates/debate/seanad/2011-06-09/10",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Ireland criticised by UN for response to Magdalene Laundries allegations (August 12, 2017)",
+        "publisher": "Irish Examiner",
+        "url": "https://www.irishexaminer.com/news/arid-20456891.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Religious orders rebuffed funding request for Magdalene women redress (March 14, 2017)",
+        "publisher": "Irish Examiner",
+        "url": "https://www.irishexaminer.com/viewpoints/analysis/religious-orders-rebuffed-funding-request-for-magdalene-women-redress-445161.html",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Universal Periodic Review, Fourth Cycle National Report (August 2026)",
+        "publisher": "Government of Ireland",
+        "url": "https://assets.gov.ie/static/documents/e86877b1/01_Universal_Periodic_Review_National_Report.pdf",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Extension of compensation for women of Ireland’s Magdalene laundries (December 13, 2018)",
+        "publisher": "Global Sisters Report",
+        "url": "https://www.globalsistersreport.org/news/trends/extension-compensation-women-irelands-magdalene-laundries-adds-healing-55700",
+        "archived_url": "",
+        "checked": "2026-12-22",
+        "link_status": "opened and read; claims checked 2026-12-22"
       }
     ],
     "us_role": {
@@ -43920,9 +45146,71 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "review_notes": [
-      "The report landing page (s2) was not opened; name the four religious congregations that ran the laundries with a source, then publish."
+      "The four congregations are now named with a source. Still to do: open the 2013 inquiry report itself (s2 is its landing page), then publish."
     ],
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "accountability": {
+      "failed": {
+        "intro": "The laundries were run by religious orders, but the state sent women to them and did not protect them there.",
+        "steps": [
+          {
+            "when": "1922 to 1996",
+            "name": "Government bodies",
+            "had": "Power over where women and girls were sent.",
+            "did": "The state “was directly involved in over a quarter of all admissions.” [s1]"
+          },
+          {
+            "when": "1922 to 1996",
+            "name": "State oversight",
+            "had": "A duty to protect people held in institutions.",
+            "did": "The UN Committee against Torture found a “failure by the State party to protect girls and women,” and said the state did not regulate the laundries. [s3]"
+          },
+          {
+            "when": "Up to 2011",
+            "name": "Later governments",
+            "had": "Survivors asking for an inquiry.",
+            "did": "The UN committee was “gravely concerned” that there had been no “prompt, independent and thorough investigations.” [s3]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "The Irish government, to the UN committee",
+          "when": "2011",
+          "said": "The vast majority of women went in “voluntarily” or, if they were minors, “with the consent of their parents.” [s4]",
+          "record": "The government’s own inquiry found in 2013 that the state was directly involved in more than a quarter of admissions. [s1]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "The four religious orders",
+          "role": "Sisters of Mercy, Good Shepherd Sisters, Sisters of Charity, Sisters of Our Lady of Charity",
+          "outcome": "refused",
+          "text": "Ran the laundries. All four told the government in 2013 that they would not pay into the fund for survivors. [s1][s6]"
+        },
+        {
+          "name": "The Irish State",
+          "role": "",
+          "outcome": "paid",
+          "text": "Apologized in February 2013. [s1] By August 2026 it had paid €33.4 million to 834 people. [s7]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "February 2013",
+            "text": "An official inquiry was published, and the Taoiseach, Ireland’s prime minister, apologized in parliament. [s1]"
+          },
+          {
+            "when": "2018",
+            "text": "The government opened the payments to women from 14 more institutions, after the Ombudsman reported on the scheme. [s8]"
+          }
+        ],
+        "never": [
+          "In 2017 the UN committee said Ireland “has not undertaken an independent, thorough, and effective investigation” into the laundries. [s5]"
+        ]
+      }
+    }
   },
   {
     "id": "bermuda-triangle",

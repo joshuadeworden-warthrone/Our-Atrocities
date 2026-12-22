@@ -6,6 +6,7 @@ It keeps only the fields Theia reads. build_pages.py runs this, so rerun that af
 If the file is missing, Theia falls back to the full data files.
 """
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,6 +55,7 @@ def slim_event(e):
 def slim_person(p):
     out = pick(p, ["id", "name", "event", "events", "role", "life", "summary", "story", "content_warning",
                    "evidence_strength", "status", "verified_on"])
+    out["story"] = [re.sub(r"\s*\[s\d+\]", "", x) for x in p.get("story") or []]
     out["location"] = pick(p.get("location") or {}, ["name", "lat", "lng"])
     out["sources"] = [slim_source(x) for x in p.get("sources") or [] if x.get("url")]
     return out

@@ -111,7 +111,7 @@
       date: { display: p.life || '' }, location: { name: (p.location && p.location.name) || '', country: '' },
       evidence_strength: p.evidence_strength || 'established', content_warning: p.content_warning, status: p.status, verified_on: p.verified_on,
       role: p.role || '', event: p.event, events: p.events || (p.event ? [p.event] : []),
-      sections: { what_happened: p.summary || '', who_was_affected: (p.story || []).join(' ') }, sources: p.sources || [] };
+      sections: { what_happened: p.summary || '', who_was_affected: (p.story || []).join(' ').replace(/\s*\[s\d+\]/g, '') }, sources: p.sources || [] };
   }
   // Presidents and political figures (data/leaders.json) are people too; they open their own page, people/<id>.html.
   function leaderDoc(l) {

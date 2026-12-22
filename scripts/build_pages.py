@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261223b"
+ASSET_V = "20261223m"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -56,8 +56,8 @@ def cited(ev, text):
     """Escape text and turn inline markers like [s3] into numbered source references."""
     return re.sub(r"\s*\[(s\d+)\]", lambda m: ref(ev, m.group(1)), e_(text))
 
-NAV_LINKS = [("index.html", "Atlas of Humanity"), ("library.html", "Evidence Vault"), ("web.html", "Historical Web"), ("people/index.html", "Human Cost")]
-MORE_LINKS = [("collections.html", "Collections"), ("now.html", "Now · updates"), ("progress.html", "Acts of Humanity · progress &amp; repair"), ("history/index.html", "Country histories"),
+NAV_LINKS = [("index.html", "Evidence Vault"), ("atlas.html", "Atlas of Humanity"), ("web.html", "Historical Web"), ("people/index.html", "Human Cost")]
+MORE_LINKS = [("power.html", "Power and Accountability"), ("collections.html", "Collections"), ("now.html", "Now · updates"), ("progress.html", "Acts of Humanity · progress &amp; repair"), ("history/index.html", "Country histories"),
               ("transparency.html", "Transparency"), ("methodology.html", "Evidence standard"), ("research.html", "Research sources"), ("about.html", "About our mission")]
 
 def site_header(root):
@@ -77,7 +77,7 @@ def page(title, desc, body, canonical):
 <link rel="icon" href="../assets/img/favicon.svg"><link rel="stylesheet" href="../assets/css/site-header.css?v={ASSET_V}">
 </head><body>
 {site_header("../")}
-<p><a href="../index.html">&larr; Back to the map</a></p>
+<p><a href="../atlas.html">&larr; Back to the map</a></p>
 {body}
 </body></html>
 """
@@ -100,7 +100,7 @@ OUTCOMES = {"convicted": "Convicted", "fined": "Fined", "paid": "Paid", "admitte
             "honor-removed": "Honors removed", "mixed": "Mixed", "dismissed": "Paid, then case dropped", "moved": "Moved to another post",
             "acquitted": "Acquitted", "none": "Never charged", "promoted": "Promoted", "no-verdict": "No verdict",
             "dropped": "Charges dismissed", "overturned": "Verdict overturned", "honored": "Later honored",
-            "pardoned": "Pardoned", "immunity": "Given immunity"}
+            "pardoned": "Pardoned", "immunity": "Given immunity", "refused": "Refused to pay"}
 
 def accountability_html(ev):
     """The `accountability` object as plain HTML, in the same three places app.js puts it."""
@@ -286,8 +286,60 @@ def seo_head(base, title, desc, path, image, kind="article", jsonld=None):
     if jsonld: h.append('<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/") + '</script>')
     return "\n".join(h)
 
+def with_seo(page_html, base, title, path, desc, jsonld=None):
+    head = "<!-- seo:start -->\n" + seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website", jsonld) + "\n<!-- seo:end -->"
+    out, n = re.subn(r"<!-- seo:start -->.*?<!-- seo:end -->", lambda m: head, page_html, count=1, flags=re.S)
+    if not n: raise SystemExit(f"{path or 'index.html'} has lost its seo:start and seo:end markers")
+    return out
+
+def vault_front(page_html, events, people):
+    """Fill the front page of the Evidence Vault from data/vault-front.json: counts, the record of the day, the lesson and the person."""
+    read = lambda name: json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+    cfg, cards, media, tours = read("vault-front.json"), read("card-photos.json"), read("media.json")["events"], read("tours.json")
+    by_id, folk = {e["id"]: e for e in events}, {p["id"]: p for p in people}
+    bad = [i for i in cfg["records"] if by_id.get(i, {}).get("status") != "published"] + [p["id"] for p in cfg["people"] if folk.get(p["id"], {}).get("status") != "published"]
+    if bad: raise SystemExit("data/vault-front.json may only show published entries: " + ", ".join(bad))
+    def photo(eid):
+        card = cards["photos"].get(eid)
+        if not card or eid in cards["skip"]: raise SystemExit(f"data/vault-front.json: {eid} has no photo cleared for cards")
+        m = next(x for x in media[eid] if x["src"] == card["src"])
+        x, y = card["focus"]
+        img = f'<img src="assets/cards/{e_(eid)}.webp" alt="{e_(m["alt"])}" width="{card["w"]}" height="{card["h"]}" loading="lazy" style="object-position:{x:.0%} {y:.0%}">'
+        return img, f'{e_(m.get("caption") or m["alt"])} <a href="{e_(m["link"])}" target="_blank" rel="noopener">{e_(m["credit"])}</a>'
+    days = []
+    for i in cfg["records"]:
+        ev, (img, credit) = by_id[i], photo(i)
+        src = ev.get("sources", [])
+        first = sum(1 for s in src if s.get("tier") == 1)
+        days.append(f'<article class="vault-day" hidden><figure><a href="events/{e_(i)}.html?view=text" tabindex="-1" aria-hidden="true">{img}</a><figcaption>{credit}</figcaption></figure>'
+                    f'<div><p class="vault-when">{e_(ev["date"]["display"])}</p><h3><a href="events/{e_(i)}.html?view=text">{e_(ev["title"])}</a></h3><p>{e_(describe(ev["sections"]["what_happened"], 230))}</p>'
+                    f'<p class="vault-proof">{len(src)} {"source" if len(src) == 1 else "sources"}, {first} primary {"record" if first == 1 else "records"}</p></div></article>')
+    persons = []
+    for c in cfg["people"]:
+        p = folk[c["id"]]
+        if c.get("photo_of"): img, credit = photo(c["photo_of"])
+        else:
+            m = portrait_of(p["id"])
+            img, credit = f'<img src="{e_(c["photo"])}" alt="{e_(m["alt"])}" loading="lazy" style="object-position:{e_(c["focus"])}">', f'<a href="{e_(m["link"])}" target="_blank" rel="noopener">{e_(m["credit"])}</a>, {e_(m["license"])}'
+        persons.append(f'<article class="vault-door vault-person" hidden>{img}<h3><a href="people/{e_(p["id"])}.html?view=text"><span data-es="Lee la historia de una persona">Read one person\'s story</span></a></h3>'
+                       f'<p><b>{e_(p["name"])}.</b> {e_(p["role"])}.</p><p class="vault-credit">{credit}</p></article>')
+    lesson = tours[cfg["lesson"]["id"]]
+    img, credit = photo(cfg["lesson"]["photo_of"])
+    stops = len(lesson["steps"])
+    parts = {
+        "counts": f'<b>{len(events):,}</b> <span data-es="registros">records</span> · <b>{sum(len(e.get("sources", [])) for e in events):,}</b> <span data-es="citas de fuentes">source citations</span> · <b>{sum(1 for e in events if e.get("status") == "published"):,}</b> <span data-es="publicados; los demás siguen en revisión">published, the rest still under review</span>',
+        "searches": "".join(f'<a href="index.html?q={quote(q)}">{e_(q)}</a>' for q in cfg["searches"]),
+        "days": "".join(days),
+        "people": "".join(persons),
+        "lesson": f'{img}<h3><a href="atlas.html#lesson={e_(cfg["lesson"]["id"])}"><span data-es="Haz una lección corta">Take a short lesson</span></a></h3><p><b>{e_(lesson["title"])}.</b> {stops} <span data-es="paradas en el globo, a tu ritmo.">stops on the globe, at your own pace.</span></p><p class="vault-credit">{credit}</p>',
+    }
+    for name, inner in parts.items():
+        page_html, n = re.subn(rf"<!-- {name}:start -->.*?<!-- {name}:end -->", lambda m: f"<!-- {name}:start -->{inner}<!-- {name}:end -->", page_html, count=1, flags=re.S)
+        if not n: raise SystemExit(f"index.html has lost its {name}:start and {name}:end markers")
+    return page_html
+
 def clone(template, base, title, desc, path, image, start, static_html, jsonld):
-    """A copy of the app's index.html that opens at one story, with its own title and preview."""
+    """A copy of the app's atlas.html that opens at one story, with its own title and preview."""
     t = template.replace("<head>", '<head>\n<base href="../">', 1)
     t = re.sub(r"<title>.*?</title>", f"<title>{e_(title)} | Our Atrocities</title>", t, count=1, flags=re.S)
     t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e_(desc)}">', t, count=1)
@@ -301,7 +353,7 @@ def person_body(p, events_by_id):
     b = [f"<h1>{e_(p['name'])}</h1>", f"<p class='meta'>{e_(p.get('role', ''))}{(' · ' + e_(p['life'])) if p.get('life') else ''}</p>"]
     ev = events_by_id.get(p.get("event"))
     if ev: b.append(f"<p class='meta'>Part of {e_(ev['title'])}</p>")
-    b += [f"<p>{e_(x)}</p>" for x in p.get("story", [])]
+    b += [f"<p>{cited(p, x)}</p>" for x in p.get("story", [])]
     if p.get("afterward"): b.append(f"<h2>Afterward</h2><p>{e_(p['afterward'])}</p>")
     b.append("<h2>Sources</h2><ol>" + "".join(f"<li><a href='{e_(s_['url'])}'>{e_(s_['title'])}</a>, {e_(s_.get('publisher', ''))}</li>" for s_ in p.get("sources", [])) + "</ol>")
     return "\n".join(b)
@@ -312,7 +364,7 @@ def index_body(events):
     good = [e for e in events if e.get("kind") in ("good", "positive")]
     rest = sorted([e for e in events if e not in good], key=year)
     counts = {k: sum(1 for e in rest if (e.get("us_role") or {}).get("bucket") == k) for k in US_ROLES}
-    b = ["<h1>All events</h1><p><a href='../library.html'>Open the Evidence Vault</a></p>", "<p class='note'>" + " · ".join(f"{e_(v)}: {counts[k]}" for k, v in US_ROLES.items()) + "</p>",
+    b = ["<h1>All events</h1><p><a href='../index.html'>Open the Evidence Vault</a></p>", "<p class='note'>" + " · ".join(f"{e_(v)}: {counts[k]}" for k, v in US_ROLES.items()) + "</p>",
          "<p>" + " · ".join(f"<a href='#era-{i}'>{e_(n)}</a>" for i, (_, _, n) in enumerate(ERAS)) + " · <a href='#good'>The good</a></p>"]
     for i, (lo, hi, name) in enumerate(ERAS):
         evs = [e for e in rest if lo <= year(e) <= hi]
@@ -422,7 +474,7 @@ def history_body(name, h, events, state=False, prev=None, nxt=None):
     tps = sorted(h.get("turning_points", []), key=tp_year)
     here, resp = hist_events(name, events, state)
     span = tp_span(tps)
-    globe = f"../index.html#state={quote(name)}&from=all" if state else f"../index.html#country={quote(name)}&from=all"
+    globe = f"../atlas.html#state={quote(name)}&from=all" if state else f"../atlas.html#country={quote(name)}&from=all"
     kind = "U.S. state history" if state else "General history"
     stats = [(len(tps), "turning points"), (len(here), "events on the map"), (len(sources), "sources")]
     if resp: stats.insert(2, (len(resp), "events abroad"))
@@ -587,7 +639,7 @@ def leader_tags(l):
         r = mine[tid][0]
         tip = e_(why(r))
         ref = f" <a class='small' href='#line-{e_(r)}' aria-label='See the line behind {e_(label[tid][0])}'>see line</a>" if not r.startswith("src:") else f" <a class='small' href='{e_(T['sources'][r[4:]]['url'])}' rel='noopener'>source</a>"
-        chips.append(f"<span><a class='tag-chip{' milestone' if label[tid][1] == 'milestones' else ''}' href='index.html?tag={e_(tid)}' title='{tip}'>{e_(label[tid][0])}</a>{ref}</span>")
+        chips.append(f"<span><a class='tag-chip{' milestone' if label[tid][1] == 'milestones' else ''}' href='../power.html?tag={e_(tid)}' title='{tip}'>{e_(label[tid][0])}</a>{ref}</span>")
     return "<div class='leader-tags'><span class='small'>Filed under</span>" + "".join(chips) + "</div>"
 
 def leader_body(l, by_id, prev=None, nxt=None):
@@ -614,7 +666,7 @@ def leader_body(l, by_id, prev=None, nxt=None):
         eyebrow = " and ".join(ordinal(n) for n in l.get("number", [])) + " President of the United States"
         meta = [l.get("term", ""), l.get("party", ""), l.get("life", "")]
     else:
-        eyebrow = KIND_LABEL.get(l.get("kind"), ("Political figure", ""))[0]
+        eyebrow = "Spoke up for rights" if l.get("spoke_up") else KIND_LABEL.get(l.get("kind"), ("Political figure", ""))[0]
         meta = [l.get("office", ""), l.get("country", "") if l.get("kind") == "world" else "", l.get("life", "")]
     st = "Published" if l.get("status") == "published" else "Under review"
     g, b, d = l.get("good", []), l.get("bad", []), l.get("disputed", [])
@@ -625,7 +677,10 @@ def leader_body(l, by_id, prev=None, nxt=None):
         lic = f"<a href='{e_(pm['license_url'])}'>{e_(pm['license'])}</a>" if pm.get("license_url") else e_(pm.get("license", ""))
         fig = (f"<figure class='leader-portrait'><img src='{e_(src)}' alt='{e_(pm.get('alt', ''))}' width='280' loading='eager' referrerpolicy='no-referrer'>"
                f"<figcaption><a href='{e_(pm.get('link', ''))}' rel='noopener'>{e_(pm.get('credit', ''))}</a> · {lic}</figcaption></figure>")
-    out = [f"<nav class='hist-crumbs' aria-label='Breadcrumb'><a href='index.html'>Human Cost</a><span aria-hidden='true'>›</span><a href='index.html#{'presidents' if pres else KIND_LABEL.get(l.get('kind'), KIND_LABEL['figure'])[1]}'>{'Presidents' if pres else KIND_LABEL.get(l.get('kind'), KIND_LABEL['figure'])[2]}</a><span aria-hidden='true'>›</span><span aria-current='page'>{e_(l['name'])}</span></nav>",
+    # People who spoke up live on Human Cost; everyone who held power lives on Power and Accountability.
+    home, home_name = ("index.html", "Human Cost") if l.get("spoke_up") else ("../power.html", "Power and Accountability")
+    anchor, group_name = ("voices", "Those who spoke up") if l.get("spoke_up") else ("presidents", "Presidents") if pres else KIND_LABEL.get(l.get("kind"), KIND_LABEL["figure"])[1:]
+    out = [f"<nav class='hist-crumbs' aria-label='Breadcrumb'><a href='{home}'>{home_name}</a><span aria-hidden='true'>›</span><a href='{home}#{anchor}'>{group_name}</a><span aria-hidden='true'>›</span><span aria-current='page'>{e_(l['name'])}</span></nav>",
            f"<section class='hist-hero leader-hero{' has-portrait' if pm else ''}'>{fig}<span class='eyebrow'>{e_(eyebrow)}</span><h1>{e_(l['name'])}</h1>"
            f"<p class='leader-meta'>{' · '.join(e_(m) for m in meta if m)}</p><p class='hist-summary'>{e_(l.get('summary', ''))}</p>"
            f"<div class='hist-bar'><dl class='hist-stats'><div><dt>good</dt><dd>{len(g)}</dd></div><div><dt>bad</dt><dd>{len(b)}</dd></div><div><dt>disputed</dt><dd>{len(d)}</dd></div></dl>"
@@ -656,7 +711,7 @@ def leader_body(l, by_id, prev=None, nxt=None):
     if prev or nxt:
         out.append("<nav class='hist-pager' aria-label='More people'>"
                    + (f"<a href='{e_(prev['id'])}.html'><small>Previous</small>{e_(prev['name'])}</a>" if prev else "<span></span>")
-                   + "<a href='index.html' class='hist-all'>All people</a>"
+                   + f"<a href='{home}#{anchor}' class='hist-all'>All: {group_name}</a>"
                    + (f"<a href='{e_(nxt['id'])}.html' class='next'><small>Next</small>{e_(nxt['name'])}</a>" if nxt else "<span></span>") + "</nav>")
     out.append("<p class='hist-note muted'>Spotted an error or something missing? <a href='https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml'>Tell us</a>.</p>")
     return "\n".join(out)
@@ -676,13 +731,16 @@ def main():
     people_path = ROOT / "data" / "people.json"
     people = json.loads(people_path.read_text(encoding="utf-8")).get("people", []) if people_path.exists() else []
     base = site_url()
-    index_path = ROOT / "index.html"
-    template = index_path.read_text(encoding="utf-8")
-    # Home page preview tags.
-    home_desc = "A free public 3D globe of documented atrocities, war crimes, covert programs and the good governments did, with every claim linked to its source."
-    template = re.sub(r"<!-- seo:start -->.*?<!-- seo:end -->", "<!-- seo:start -->\n" + seo_head(base, "Our Atrocities: a documented world map", home_desc, "", f"{base}assets/og/site.jpg", "website",
-                      {"@context": "https://schema.org", "@type": "WebSite", "name": "Our Atrocities", "url": base}) + "\n<!-- seo:end -->", template, count=1, flags=re.S)
-    index_path.write_text(template, encoding="utf-8")
+    # index.html is the Evidence Vault (the home page). atlas.html is the globe, and the template for every event and story page.
+    atlas_path = ROOT / "atlas.html"
+    template = with_seo(atlas_path.read_text(encoding="utf-8"), base, "Atlas of Humanity: a documented world map", "atlas.html",
+                        "A free public 3D globe of documented atrocities, war crimes, covert programs and the good governments did, with every claim linked to its source.")
+    atlas_path.write_text(template, encoding="utf-8")
+    home_path = ROOT / "index.html"
+    home = with_seo(home_path.read_text(encoding="utf-8"), base, "Our Atrocities: documented history, with the evidence", "",
+                    "A free public archive of documented atrocities, war crimes, covert programs and acts of repair. Search the records, read the sources and see what is still disputed.",
+                    {"@context": "https://schema.org", "@type": "WebSite", "name": "Our Atrocities", "url": base})
+    home_path.write_text(vault_front(home, events, people), encoding="utf-8")
     OUT.mkdir(exist_ok=True)
     by_id = {e["id"]: e for e in events}
     ALL_IDS.update({e["id"]: e["title"] for e in events})
@@ -702,8 +760,8 @@ def main():
     GOOD_IDS.update(e["id"] for e in (g if isinstance(g, list) else g.get("events", []))) if good_path.exists() else None
     leaders_path = ROOT / "data" / "leaders.json"
     leaders = json.loads(leaders_path.read_text(encoding="utf-8")).get("leaders", []) if leaders_path.exists() else []
-    for kind in ("president", "figure", "justice", "cabinet", "world"):
-        group = [l for l in leaders if l.get("kind") == kind]
+    for kind in ("president", "voice", "figure", "justice", "cabinet", "world"):
+        group = [l for l in leaders if ("voice" if l.get("spoke_up") else l.get("kind")) == kind]
         group.sort(key=(lambda l: l["number"][0]) if kind == "president" else (lambda l: l["name"].split()[-1]))
         for i, l in enumerate(group):
             title = l["name"] + (": the good and the bad of a presidency" if kind == "president" else ": the good and the bad")
@@ -723,8 +781,8 @@ def main():
         (hdir / f"us-{slug(name)}.html").write_text(hist_page(f"{name}: state history", h.get("summary", ""), history_body(name, h, events, state=True, prev=snames[i-1] if i else None, nxt=snames[i+1] if i+1 < len(snames) else None), f"history/us-{slug(name)}.html"), encoding="utf-8")
     ibody, iscript = history_index(hist, states, events)
     (hdir / "index.html").write_text(hist_page("Country histories", "Sourced turning points in each country's and U.S. state's history, with the events on the map tied to it.", ibody, "history/index.html", script=iscript), encoding="utf-8")
-    (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../library.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}about.html", f"{base}history/index.html", f"{base}library.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
+    (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}about.html", f"{base}history/index.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
