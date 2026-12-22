@@ -98,6 +98,7 @@ The paragraph follows the same rules as the rest of the entry: every claim needs
 - Quote the person or their family in their own words, dated and sourced. Never invent dialogue or inner thoughts.
 - Follow the family's stated wishes (the `family_wishes` field), such as how the person is named, what is left out, or not embedding audio.
 - No portraits unless published by the family or an archive with context, as in section 6.
+- Survivors' safety comes first: no portrait of a survivor who may still be living, or of a survivor of sexual violence within living memory. A portrait of someone who has died needs a stated free licence or public-domain basis, a copy in `assets/portraits/`, and a source that names the person.
 - Cite the story sentence by sentence with `[sN]` markers, and give each person at least one of the `themes` listed in `assets/js/research-ui.js` (they drive the filters on Human Cost).
 - Say when an account is the person's own ("she said", "by her account"), and give any official denial or dispute.
 - A story resting on one source stays under review until a second, independent one is found.
