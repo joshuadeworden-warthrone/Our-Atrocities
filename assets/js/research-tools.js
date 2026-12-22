@@ -238,7 +238,7 @@
   ['inquiry',tr('Official inquiry','Investigación oficial'),tr('Congress, a commission, a regulator or prosecutors laid it out','El Congreso, una comisión, un regulador o la fiscalía lo expusieron')],
   ['court',tr('Proven in court','Probado en los tribunales'),tr('A conviction, a guilty plea or a court finding','Una condena, una admisión de culpabilidad o un fallo')]
  ];
- function outTags(e,root){return (e.came_out||[]).map(function(t){var x=cameOut.filter(function(k){return k[0]===t.how;})[0];return x?'<a class="oa-out is-'+x[0]+'" href="'+(root||'')+'library.html?category=covert&amp;out='+x[0]+'" title="'+esc(x[2]+'. '+tr('From the record','Del registro')+': “'+t.quote+'”')+'">'+esc(x[1])+'</a>':'';}).join('');}
+ function outTags(e,root){return (e.came_out||[]).map(function(t){var x=cameOut.filter(function(k){return k[0]===t.how;})[0];return x?'<a class="oa-out is-'+x[0]+'" href="'+(root||'')+'index.html?category=covert&amp;out='+x[0]+'" title="'+esc(x[2]+'. '+tr('From the record','Del registro')+': “'+t.quote+'”')+'">'+esc(x[1])+'</a>':'';}).join('');}
  globalThis.OAResearch={cameOut:cameOut,outTags:outTags,esc:esc,read:read,write:write,ids:ids,saved:saved,toggle:toggle,notes:notes,setNote:setNote,sourceId:sourceId,sourceURL:sourceURL,recordURL:recordURL,safeURL:safeURL,precision:precision,describeRecord:describeRecord,hasSpecificDescription:hasSpecificDescription,startYear:startYear,endYear:endYear,periods:periods,inPeriod:inPeriod,sourceItem:sourceItem,recordItem:recordItem,cite:cite,download:download,copy:copy,saveButton:saveButton,lang:lang,tr:tr,keys:keys,bind:bind};
  if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();}
 })();

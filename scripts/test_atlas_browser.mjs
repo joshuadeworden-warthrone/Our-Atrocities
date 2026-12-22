@@ -14,7 +14,7 @@ try{
  assert.ok(await page.locator('#speak-up a[href="https://whistleblower.org/"]').count()===1);
  assert.ok(await page.locator('.mission-sidebar a[href="#support"]').count());
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'About desktop no horizontal overflow');
- await open('index.html');
+ await open('atlas.html');
  await visible('#oa-atlas-status-text');
  await page.waitForFunction(()=>document.querySelectorAll('.oa-cluster-anchor:not(.behind) .oa-cluster-button').length>0,{},{timeout:45000});
  await page.locator('#oa-atlas-loading').waitFor({state:'hidden',timeout:45000});
@@ -125,7 +125,7 @@ try{
  await page.locator('#oa-list-query').fill('');
  await visible('#oa-atlas-list .oa-record-row');
  console.log('Cluster filter, 2D map and list search passed.');
- await open('library.html');
+ await open('index.html');
  await visible('.record-card');
  async function checkLibraryControls(){
   const result=await page.evaluate(()=>{
@@ -165,7 +165,7 @@ try{
  assert.ok(await page.evaluate(title=>window.__oaCopied.includes(title)&&window.__oaCopied.includes('Our Atrocities.')&&window.__oaCopied.includes('/events/'),selectedTitle),'Cite copies the full citation and record URL');
  await page.locator('#library-table').click();
  await page.waitForFunction(()=>document.querySelector('#library-results').classList.contains('table-view'));
- await page.goto(base+'library.html');await visible('.record-card');
+ await page.goto(base+'index.html');await visible('.record-card');
  await page.locator('#library-query').fill('Christopher Columbus');
  await page.waitForFunction(()=>document.querySelector('.record-media img')&&Array.from(document.querySelectorAll('.record-card h3')).some(el=>el.textContent.toLowerCase().includes('columbus')));
  assert.ok(await page.locator('.record-media figcaption a').first().getAttribute('href'),'image attribution visible');
@@ -244,12 +244,12 @@ try{
  await open('progress.html');await visible('.record-card');
  assert.equal(await page.locator('#filter-category').inputValue(),'good');
  await page.setViewportSize({width:390,height:844});
- for (const route of ['about.html','library.html','collections.html','collections.html?collection=rights','people/index.html','now.html','progress.html','workspace.html','glossary.html']){
+ for (const route of ['about.html','index.html','collections.html','collections.html?collection=rights','people/index.html','now.html','progress.html','workspace.html','glossary.html']){
   await open(route);await page.waitForFunction(()=>document.querySelector('main')&&document.querySelector('main').innerText.length>30);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' has horizontal overflow');
  }
- await open('library.html');await visible('.record-card');await checkLibraryControls();
- await open('index.html');await visible('#oa-atlas-status-text');
+ await open('index.html');await visible('.record-card');await checkLibraryControls();
+ await open('atlas.html');await visible('#oa-atlas-status-text');
  await page.locator('[data-view=list]').click();await visible('#oa-atlas-list');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile atlas overflow');
  await page.evaluate(()=>{location.hash='q=Civil%20Rights%20Act&from=all';});

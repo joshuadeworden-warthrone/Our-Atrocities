@@ -12,7 +12,7 @@ const inside=(b,vw,vh)=>b.x>=-1&&b.y>=-1&&b.r<=vw+1&&b.b<=vh+1&&b.w>0&&b.h>0;
 const widths=(process.env.OA_WIDTHS||'').split(',').filter(Boolean).map(Number);
 for(const [vw,vh] of [[1280,800],[1000,800],[700,800],[390,844],[360,740],[320,640]].filter(s=>!widths.length||widths.includes(s[0]))){
   const page=await browser.newPage({viewport:{width:vw,height:vh}});
-  await page.goto(base+'index.html',{waitUntil:'domcontentloaded'});
+  await page.goto(base+'atlas.html',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.Theia&&document.querySelector('#theia'),null,{timeout:30000});
   await page.waitForTimeout(800);
   const tag=`${vw}x${vh}`;
