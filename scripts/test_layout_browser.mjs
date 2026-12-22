@@ -51,7 +51,7 @@ for(const [vw,vh] of [[1280,800],[1000,800],[700,800],[390,844],[360,740],[320,6
 // Selected globe label must stack above every neighbouring marker.
 {
   const page=await browser.newPage({viewport:{width:1280,height:800}});
-  await page.goto(base+'events/abu-ghraib.html',{waitUntil:'domcontentloaded'});
+  await page.goto(base+'atlas.html#event=abu-ghraib',{waitUntil:'domcontentloaded'});
   await page.waitForSelector('.node-anchor.active',{state:'attached',timeout:60000});await page.waitForTimeout(3000);
   const z=await page.$$eval('.node-anchor,.oa-cluster-anchor',els=>{const a=els.find(e=>e.classList.contains('active'));const top=Math.max(...els.filter(e=>e!==a).map(e=>+getComputedStyle(e).zIndex||0));return {active:+getComputedStyle(a).zIndex||0,top};});
   check(z.active>z.top,`selected globe label stacks above other markers (z=${z.active} vs ${z.top})`);

@@ -15,7 +15,7 @@
 .record-back{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid #a98b5b;border-radius:7px;background:#d1ae7514;font-weight:600;font-size:14px}
 .record-back[hidden]{display:none}
 .record-back:hover{background:#d1ae752b}
-.record-search{display:flex;gap:8px;margin-left:auto;flex:0 1 340px}
+.record-search{display:flex;gap:8px;margin-left:auto;flex:0 1 340px;min-width:0}
 .record-search input{flex:1;min-width:0;min-height:40px;padding:0 13px;border:1px solid #394654;border-radius:7px;background:#0b1119;color:var(--oa-ink);font:14px var(--oa-sans)}
 .record-search button{min-height:40px;padding:0 14px;border-radius:7px;font:600 13px var(--oa-sans)}
 
@@ -25,7 +25,7 @@
 .record-head .oa-story-tags{margin:0 0 14px}
 .record-head h1{margin:0;font:500 clamp(34px,4.6vw,60px)/1.06 var(--oa-serif);letter-spacing:-.03em;color:var(--oa-ink);text-wrap:balance;overflow-wrap:anywhere}
 .oa-institution.record-page .story .part-of{margin:10px 0 0;font:15px/1.5 var(--oa-sans)}
-.oa-institution.record-page .story p.record-when{margin:14px 0 0;max-width:none;font:500 17px/1.5 var(--oa-sans);color:#d5dbe3}
+.oa-institution.record-page .story p.record-when{margin:14px 0 0;max-width:none;font:500 17px/1.5 var(--oa-sans)!important;color:#d5dbe3}
 .record-actions,.record-tools{display:flex;flex-wrap:wrap;gap:10px}
 .record-actions{margin-top:22px}.record-tools{margin-top:12px}
 .record-page .story a.record-go{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:8px;background:var(--oa-gold);color:#10151d;font:600 15px/1.2 var(--oa-sans);text-decoration:none}
@@ -93,8 +93,8 @@
 .record-page .story li.flash{background:#d1ae7526}
 
 /* Where to go next */
-.record-next{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 28px;margin-top:44px;padding-top:4px;border-top:1px solid #2f3a48}
-.record-next>*{grid-column:1/-1}
+.record-next{display:grid;grid-template-columns:minmax(0,1fr);margin-top:44px;padding-top:4px;border-top:1px solid #2f3a48}
+.record-next>*{min-width:0}
 .record-page .story .record-next h3{margin-top:32px}
 .record-next .people-grid,.record-page .story .record-next .place-events{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;max-width:none}
 .record-page .story .record-next li{max-width:none;margin:0;font:inherit}

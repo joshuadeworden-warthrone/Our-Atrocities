@@ -7,41 +7,46 @@ const base=process.env.OA_BASE||'http://127.0.0.1:8765/',root=new URL('../',impo
 const file=p=>readFileSync(new URL(p,root),'utf8'),near=JSON.parse(file('data/web-near.json')).near;
 const browser=await chromium.launch({args:['--no-sandbox']});
 const at=page=>page.url().replace(base,'');
+// OA_ONLY=text runs only the checks whose name has that text.
 const quiet=c=>c.route(/wikimedia|loc\.gov/,r=>r.abort());
-const run=async(name,opts,fn)=>{const c=await browser.newContext(opts);await quiet(c);const page=await c.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+const run=async(name,opts,fn)=>{if(!name.includes(process.env.OA_ONLY||''))return;const c=await browser.newContext(opts);await quiet(c);const page=await c.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  try{await fn(page,c);assert.deepEqual(errors,[]);console.log('Passed '+name);}catch(e){e.message=name+' at '+page.url()+': '+e.message;throw e;}finally{await c.close();}};
 const read=async page=>{if(await page.locator('#ack').isVisible())await page.click('#ack');};
 try{
  // Every record, compared with the story the Atlas shows for it.
  await run('every record page holds everything in the Atlas story',{},async page=>{
+  // No globe: only the stories matter here, and drawing it would take minutes.
+  await page.context().addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...a){return /webgl/.test(kind)?null:get.call(this,kind,...a);};});
   await page.goto(base+'atlas.html');await page.waitForFunction(()=>window.OurAtrocities&&OurAtrocities.ids().events.length>300);
   await page.waitForFunction(()=>document.querySelector('#result-count')?.textContent);
   const ids=await page.evaluate(()=>OurAtrocities.ids().events);
-  const stories=await page.evaluate(async ids=>{const out={};
+  const others=await Promise.all([1,2,3].map(async()=>{const p=await page.context().newPage();await p.goto(base+'atlas.html');await p.waitForFunction(()=>window.OurAtrocities&&document.querySelector('#result-count')?.textContent);return p;})),pages=[page,...others];
+  const stories=Object.assign({},...await Promise.all(pages.map((p,n)=>p.evaluate(async ids=>{const out={};
    const text=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),t=[];while(w.nextNode()){const s=w.currentNode.nodeValue.replace(/\s+/g,' ').trim();if(s)t.push(s);}return t;};
-   for(const id of ids){await new Promise(done=>{addEventListener('hashchange',done,{once:true});location.hash='from=all&event='+id;});
+   for(const id of ids){location.hash='from=all&event='+id;const until=Date.now()+15000;while(!document.querySelector('#story .oa-story-actions a[href="events/'+id+'.html"]')){if(Date.now()>until)throw Error('the Atlas did not open '+id+' '+location.hash+' '+document.querySelector('#story .oa-story-actions a')?.href);await new Promise(r=>setTimeout(r,5));}
     const el=document.querySelector('#story');el.querySelector('#ack')?.click();const copy=el.cloneNode(true);
     copy.querySelectorAll('.oa-story-contents,.oa-reading-progress,.oa-mini-web,.oa-claim-intro,.close').forEach(x=>x.remove());
     out[id]=text(copy);}
-   return out;},ids);
+   return out;},ids.filter((x,i)=>i%pages.length===n)))));
   const problems=await page.evaluate(async ({stories,near})=>{const bad=[];
    // Said in other words on the record page.
    const reworded=/^(Read the full record|Evidence Vault|Full record page|·|Killed|Helped|Recorded review date:.*|Responsible: .*|Done by: .*|Legal record|Primary records?|Archived links?|Source citations|\d+|.* · .*|.*Each has its own marker and full story\.)$/;
    await Promise.all(Object.keys(stories).map(async id=>{
     const doc=new DOMParser().parseFromString(await (await fetch('events/'+id+'.html')).text(),'text/html'),art=doc.querySelector('#story');
     if(!art){bad.push(id+': no record');return;}
-    const all=art.textContent.replace(/\s+/g,' ');
-    for(const t of stories[id])if(!reworded.test(t)&&!all.includes(t))bad.push(id+': missing "'+t.slice(0,90)+'"');
+    const all=art.textContent.replace(/\s+/g,' ').trim();
+    for(const t of stories[id])if(!reworded.test(t)&&!all.includes(t.replace(/ ?↗$/,'')))bad.push(id+': missing "'+t.slice(0,90)+'"');
     const seen=[...doc.querySelectorAll('[id]')].map(x=>x.id);if(new Set(seen).size!==seen.length)bad.push(id+': an id is used twice');
     for(const a of doc.querySelectorAll('.record-menu a,.ref'))if(!doc.getElementById(a.getAttribute('href').split('#')[1]))bad.push(id+': dead link '+a.getAttribute('href'));
     if(!doc.querySelector('.record-go[href="atlas.html#event='+id+'"]'))bad.push(id+': no Atlas button');
     if(!!doc.querySelector('.record-go[href^="web.html#node="]')!==!!near[id])bad.push(id+': the Historical Web button does not match the web');
    }));return bad;},{stories,near});
-  assert.deepEqual(problems.slice(0,12),[],problems.length+' problems');
+  const kinds={};for(const p of problems){const k=p.replace(/^[^:]+: /,'');(kinds[k]??=[]).push(p.split(':')[0]);}
+  assert.deepEqual(Object.entries(kinds).slice(0,15).map(([k,v])=>`${k} (${v.length}: ${v.slice(0,3)})`),[],problems.length+' problems');
   assert(ids.length>300);
  });
  // Links between files of the site.
- const dead=new Set();for(const id of Object.keys(near).slice(0,60))for(const m of file('events/'+id+'.html').matchAll(/(?:href|src)="([^"#?:]+)[^"]*"/g))if(m[1]!=='../'&&!existsSync(new URL(m[1],root)))dead.add(id+' '+m[1]);
+ const dead=new Set();for(const id of Object.keys(near).slice(0,60))for(const m of file('events/'+id+'.html').matchAll(/(?:href|src)="([^"#?:]+)[^"]*"/g))if(!/^(https?|\.\.\/)$/.test(m[1])&&!existsSync(new URL(m[1],root)))dead.add(id+' '+m[1]);
  assert.deepEqual([...dead],[]);
 
  for(const [w,h] of [[1366,850],[390,844]])await run('back to results at '+w,{viewport:{width:w,height:h}},async page=>{
@@ -77,7 +82,7 @@ try{
  });
  await run('without scripts the note comes first and everything is there',{javaScriptEnabled:false},async page=>{
   await page.goto(base+'events/federal-indian-boarding-schools.html');assert(await page.locator('.record-text').isVisible());assert(await page.locator('#ack').isHidden());
-  assert(await page.getByText('Sentence by sentence evidence').isVisible());
+  assert(await page.locator('noscript h2').isVisible());
  });
  await run('old addresses',{},async page=>{
   for(const [old,now] of [['events/my-lai-massacre.html?view=text','events/my-lai-massacre.html'],['events/my-lai-massacre.html#from=all&event=my-lai-massacre','events/my-lai-massacre.html'],['events/my-lai-massacre.html#event=mkultra','atlas.html#event=mkultra'],['atlas.html?view=text#event=mkultra','events/mkultra.html'],['events/my-lai-massacre.html#lesson=genocide-law','atlas.html#lesson=genocide-law']]){
