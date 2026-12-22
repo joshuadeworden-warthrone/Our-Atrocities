@@ -22,6 +22,8 @@ TYPE_LABELS = {
 }
 # How a secret came out (Secrets Exposed). Labels match cameOut in assets/js/research-tools.js.
 CAME_OUT = {"declassified": "Declassified", "leaked": "Leaked", "press": "Exposed by reporters", "inquiry": "Official inquiry", "court": "Proven in court"}
+JUSTICE = {"convicted", "penalty", "compensated", "apology", "removed", "undone", "pardoned", "nobody"}  # shown in assets/js/research-ui.js
+TOPICS = {"secret-groups", "governments", "science-health", "space-aliens", "ancient", "deaths-mysteries"}
 def check_came_out(events):
     """Every tag must quote a sentence that is in the record itself."""
     def texts(x):
@@ -32,9 +34,14 @@ def check_came_out(events):
             for k, y in x.items():
                 if k not in ("came_out", "sources", "changelog", "review_notes"): yield from texts(y)
     bad = [f"{e['id']}: {t.get('how')} tag has no matching sentence in the record" for e in events for t in e.get("came_out", []) if t.get("how") not in CAME_OUT or not any(t["quote"] in s for s in texts(e))]
+    vault = json.loads((ROOT / "data" / "vault-tags.json").read_text(encoding="utf-8")) if (ROOT / "data" / "vault-tags.json").exists() else {}
+    known = {e["id"]: e for e in events}
+    for rid, tags in vault.get("justice", {}).items():
+        bad += [f"vault-tags: {rid}: {t['how']} has no matching sentence in the record" for t in tags if t["how"] not in JUSTICE or rid not in known or not any(t["quote"] in s for s in texts(known[rid]))]
+    bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261223b"
+ASSET_V = "20261223c"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
