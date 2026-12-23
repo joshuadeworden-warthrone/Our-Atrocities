@@ -1,0 +1,107 @@
+// The body of every record page (events/<id>.html), written with the same code the Atlas uses to show a story (assets/js/story.js).
+// scripts/build_pages.py runs this and adds the page around it. It prints JSON: {id: html}.
+import {readFileSync, existsSync} from 'node:fs';
+import vm from 'node:vm';
+const root = new URL('../', import.meta.url), read = p => readFileSync(new URL(p, root), 'utf8');
+const data = (name, none) => existsSync(new URL(`data/${name}.json`, root)) ? JSON.parse(read(`data/${name}.json`)) : none;
+const page = vm.createContext({});
+page.window = page;
+for (const f of ['atlas-ux', 'research-tools', 'accountability', 'story']) vm.runInContext(read(`assets/js/${f}.js`), page, {filename: f});
+const {OAStory: Story, OAResearch: Research} = page, {esc} = Story;
+
+const events = Story.merge(data('events'), data('expansion', []), data('good', null), data('current-patches', null));
+const people = data('people', {people: []}).people, media = data('media', {}).events || {}, learning = data('learning', {}).events || {};
+const portraits = data('portraits', {}), cards = data('card-photos', {photos: {}, skip: {}}), near = data('web-near', {near: {}, webs: {}});
+const base = (data('site', {}).base_url || '').replace(/\/*$/, '/');
+people.forEach(p => { if (portraits[p.id]) p.portrait = portraits[p.id]; });
+const S = Story.create({events, people, media, learning, page: true, base});
+
+const COVERT = ['covert-program', 'covert-intervention', 'human-experimentation'];
+// The same five groups as the buttons above the Vault's results.
+function section(e) {
+  if (Story.isTheory(e)) return ['claims', 'Claims Observatory'];
+  if (Story.isGood(e)) return ['good', 'Acts of Humanity'];
+  if ([e.type.primary, ...(e.type.secondary || [])].some(t => COVERT.includes(t)) || e.corporate || e.theory) return ['covert', 'Secrets Exposed'];
+  return ['history', 'History'];
+}
+const plain = html => html.replace(/<[^>]*>/g, '').trim();
+const fact = (name, value, cls) => value ? `<div${cls ? ` class="${cls}"` : ''}><dt>${name}</dt><dd>${value}</dd></div>` : '';
+
+// Gives each heading an address (#what-happened) and lists it for the menu, with the number of sources that section cites.
+function sections(html, menu, used) {
+  return html.split(/(?=<h3>)/).map(part => {
+    const m = /^<h3>(.*?)<\/h3>/.exec(part);
+    if (!m) return part;
+    const text = plain(m[1]), slug = text.toLowerCase().replace(/&[^;]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+    let id = slug, n = 2;
+    while (used.has(id)) id = `${slug}-${n++}`;
+    used.add(id);
+    menu.push([id, m[1], new Set([...part.matchAll(/data-source-ref="([^"]+)"/g)].map(x => x[1])).size]);
+    return part.replace('<h3>', `<h3 id="${id}" tabindex="-1">`);
+  }).join('');
+}
+
+function photo(e) {
+  const m = (media[e.id] || [])[0];
+  if (!m) return '';
+  // Our own copy loads faster and does not depend on another site. Pictures not cleared for cards keep their original address.
+  const card = cards.photos[e.id], own = card && !cards.skip[e.id] && card.src === m.src && existsSync(new URL(`assets/cards/${e.id}.webp`, root));
+  const src = own ? `src="assets/cards/${esc(e.id)}.webp" width="${card.w}" height="${card.h}"` : `src="${esc(m.src)}" referrerpolicy="no-referrer"`;
+  return `<figure class="record-photo"><img ${src} alt="${esc(m.alt || '')}" onerror="this.closest('figure').remove()"><figcaption>${esc(m.caption || '')} <a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.credit || 'Source')}</a></figcaption></figure>`;
+}
+
+function render(e) {
+  const good = Story.isGood(e), parts = S.storyParts(e), [cat, catName] = section(e);
+  const parent = e.parent && events.find(x => x.id === e.parent), sources = e.sources || [], place = Research.precision(e), web = near.near[e.id];
+  const killed = Story.killedText(e), helped = good && Story.amountText(e.scale && e.scale.affected);
+  const primary = sources.filter(s => s.tier === 1).length, archived = sources.filter(s => s.archived_url).length;
+  const menu = [], used = new Set(['main', 'story', 'record-data']);
+  const intro = sections(parts.intro, menu, used), body = sections(parts.body, menu, used), list = sections(parts.sources, menu, used), next = [];
+  let links = parts.links;
+  // The small web is drawn by event-web.js. Leave it out, with its menu line and button, where there is nothing to draw.
+  if (!web) links = links.replace(/<div class="oa-mini-web"[^>]*><\/div>/, '');
+  const more = sections(links, next, used).replace('<div class="oa-mini-web"', '<div id="how-this-connects" tabindex="-1" class="oa-mini-web"') + sections(parts.learn, next, used);
+  if (web && more.includes('id="how-this-connects"')) next.splice(next.length - (parts.learn ? 1 : 0), 0, ['how-this-connects', 'How this connects', 0]);
+  const here = `events/${esc(e.id)}.html`;
+  const line = ([id, text, n]) => `<li><a href="${here}#${id}"><span>${text}</span>${n ? `<small>${n} ${n === 1 ? 'source' : 'sources'}</small>` : ''}</a></li>`;
+  const keep = {id: e.id, came_out: e.came_out, learning: learning[e.id], card: S.eventCardData(e)};
+  if (e.claim_evidence) Object.assign(keep, {title: e.title, claim_evidence: true, sections: e.sections, sources});
+  const note = e.content_warning;
+  const webLink = web && `web.html#node=${encodeURIComponent(e.id)}`;
+
+  let h = `<nav class="record-crumbs" aria-label="Breadcrumb"><a id="record-back" class="record-back" href="index.html" hidden><span aria-hidden="true">←</span> <span>Back to results</span></a>` +
+    `<ol><li><a href="index.html">Evidence Vault</a></li><li><a href="index.html?category=${cat}">${catName}</a></li></ol>` +
+    `<form class="record-search" action="index.html" role="search"><label class="oa-visually-hidden" for="record-q">Search the Evidence Vault</label><input id="record-q" type="search" name="q" placeholder="Search the Evidence Vault…" autocomplete="off"><button type="submit">Search</button></form></nav>` +
+    `<script>window.OARecordBack&&OARecordBack()</script>` +
+    `<article id="story" class="story record${note ? ' is-noted' : ''}" data-story="${esc(e.id)}">` +
+    (note ? `<script>window.OARecordNote&&OARecordNote()</script>` : '');
+  h += `<header class="record-head"><div class="record-title"><div class="oa-story-tags">${[e.type.primary, ...(e.type.secondary || [])].map(t => { const i = Story.typeInfo[t] || {label: t, color: '#888'}; return `<span class="tag" style="border-color:${i.color}">${esc(i.label)}</span>`; }).join('')}</div>` +
+    `<h1>${esc(e.title)}</h1>` +
+    (parent ? `<p class="part-of">Part of <a href="events/${esc(parent.id)}.html">${esc(parent.title)}</a></p>` : '') +
+    `<p class="record-when">${esc(e.date.display)} <span aria-hidden="true">·</span> ${esc(e.location.name)}</p>` +
+    `<div class="record-actions"><a class="record-go" href="atlas.html#event=${encodeURIComponent(e.id)}"><span class="record-ico ico-atlas" aria-hidden="true"></span><span>See it on the Atlas</span></a>` +
+    (webLink ? `<a class="record-go" href="${webLink}"><span class="record-ico ico-web" aria-hidden="true"></span><span>See it on the Historical Web</span></a>` : '') + `</div>` +
+    `<div class="record-tools">${Research.saveButton('record', e.id)}<button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button><button type="button" data-print="1">Print</button></div></div>` +
+    photo(e) + `</header>`;
+  h += `<section class="record-facts" aria-label="Key facts"><dl>` +
+    (good ? fact('Helped', esc(helped)) : fact('Killed', esc(killed), killed === 'Not estimated' ? 'is-none' : 'is-toll')) +
+    fact(good ? 'Done by' : 'Responsible', esc((e.responsible || []).map(r => r.party + (r.unit ? ` (${r.unit})` : '')).join('; ')), 'is-wide') +
+    fact('Location', `<span class="${place.exact ? 'exact' : 'uncertain'}">${esc(place.label)}</span> <a class="record-hint" href="glossary.html">What location precision means</a>`) +
+    fact('Evidence', esc(Story.evidenceLabel[e.evidence_strength] || 'Not assessed')) +
+    fact('Editorial review', e.status === 'published' ? 'Published' : 'Under review') +
+    fact('Legal record', (e.court || []).length ? 'See court record below' : 'Not separately classified') +
+    fact('Source citations', `${sources.length} <span class="record-hint">${primary} ${primary === 1 ? 'primary record' : 'primary records'}</span> <span class="record-hint">${archived} ${archived === 1 ? 'archived link' : 'archived links'}</span>`, 'is-sources') + `</dl>` +
+    `<details class="oa-evidence-explainer"><summary>Understand these classifications</summary><p>Evidence strength describes the support for the claim. Editorial status describes the archive’s own review process. Legal record indicates whether separate court material is present; it does not determine guilt or innocence. Source counts are not a measure of certainty.</p>` +
+    `<p>${e.last_checked ? `Recorded review date: ${esc(e.last_checked)}. ` : 'No recorded review date. '}</p><a href="methodology.html">Read the full evidence standard</a></details></section>`;
+  if (note) h += `<div class="warning"><p><b>Content note.</b> <span>This account describes killing and abuse in factual detail.</span></p><button type="button" id="ack">Continue reading</button></div>`;
+  h += `<div class="oa-reading-progress" role="progressbar" aria-label="Reading position in this record" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span><small>0% through article</small></div>`;
+  h += `<div class="record-body"><details class="record-menu" open><summary>In this record</summary><nav aria-label="In this record"><ol>${menu.map(line).join('')}</ol>` +
+    (next.length ? `<p>Where to go next</p><ol>${next.map(line).join('')}</ol>` : '') + `</nav></details><script>if(matchMedia('(max-width:900px)').matches)document.querySelector('.record-menu').open=false</script>`;
+  h += `<div class="record-text">${intro}${body}<section class="record-sources">${list}${parts.foot}` +
+    `<details class="oa-citation-coverage"><summary>Citation coverage in this record</summary><p></p></details></section></div></div>`;
+  if (more) h += `<section class="record-next" aria-label="Where to go next">${more}</section>`;
+  h += `</article><script type="application/json" id="record-data">${JSON.stringify(keep).replace(/</g, '\\u003c')}</script>`;
+  // The page title is the h1, so the story's own h3 and h4 headings are read out as the levels below it.
+  return h.replace(/<h3(?=[ >])/g, '<h3 aria-level="2"').replace(/<h4(?=[ >])/g, '<h4 aria-level="3"');
+}
+process.stdout.write(JSON.stringify(Object.fromEntries(events.map(e => [e.id, render(e)]))));

@@ -1,0 +1,151 @@
+/* The Evidence Vault's record page (events/<id>.html). It loads after site.css, institution.css and accountability.css, which style
+   the story's own parts (quotes, outcomes, sources, evidence), so those look the same here and in the Atlas panel. */
+.record-page body{overflow:visible!important;font:16px/1.6 var(--oa-sans)}
+.record-page .site-header{position:sticky;margin:0;width:100%;z-index:20}
+.record-page .site-nav{margin-left:auto}
+#settings-slot{flex:none;width:38px;height:38px}
+#settings-slot .settings-btn{position:static;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #394654;border-radius:7px;background:#0e1520;color:var(--oa-ink)}
+.record-main{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3.2vw,40px) 40px}
+
+/* The way back, where the record sits in the Vault, and a search of the Vault */
+.record-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:18px 0}
+.record-crumbs ol{display:flex;flex-wrap:wrap;gap:4px 10px;list-style:none;margin:0;padding:0;font-size:14px}
+.record-crumbs li+li::before{content:"›";margin-right:10px;color:#8f9bab}
+.record-crumbs a{color:#e2c99f;text-decoration:none}.record-crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.record-back{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid #a98b5b;border-radius:7px;background:#d1ae7514;font-weight:600;font-size:14px}
+.record-back[hidden]{display:none}
+.record-back:hover{background:#d1ae752b}
+.record-search{display:flex;gap:8px;margin-left:auto;flex:0 1 340px;min-width:0}
+.record-search input{flex:1;min-width:0;min-height:40px;padding:0 13px;border:1px solid #394654;border-radius:7px;background:#0b1119;color:var(--oa-ink);font:14px var(--oa-sans)}
+.record-search button{min-height:40px;padding:0 14px;border-radius:7px;font:600 13px var(--oa-sans)}
+
+/* Title, picture and the ways out to the globe and the web */
+.record-page .story.record{position:static;width:auto;max-width:none;margin:0;padding:0;overflow:visible;background:none;border:0;box-shadow:none}
+.record-head{display:grid;grid-template-columns:minmax(0,1fr);gap:28px clamp(28px,4vw,56px);padding:clamp(20px,3vw,36px);border-radius:14px;background:linear-gradient(135deg,#182331,#0f1620 68%)}
+.record-head .oa-story-tags{margin:0 0 14px}
+.record-head h1{margin:0;font:500 clamp(34px,4.6vw,60px)/1.06 var(--oa-serif);letter-spacing:-.03em;color:var(--oa-ink);text-wrap:balance;overflow-wrap:anywhere}
+.oa-institution.record-page .story .part-of{margin:10px 0 0;font:15px/1.5 var(--oa-sans)}
+.oa-institution.record-page .story p.record-when{margin:14px 0 0;max-width:none;font:500 17px/1.5 var(--oa-sans)!important;color:#d5dbe3}
+.record-actions,.record-tools{display:flex;flex-wrap:wrap;gap:10px}
+.record-actions{margin-top:22px}.record-tools{margin-top:12px}
+.record-page .story a.record-go{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:8px;background:var(--oa-gold);color:#10151d;font:600 15px/1.2 var(--oa-sans);text-decoration:none}
+.record-page .story a.record-go+a.record-go{background:#d1ae7518;color:#f0d6a6;box-shadow:inset 0 0 0 1px #b8975f}
+.record-page .story a.record-go:hover{background:#e6c68f;color:#10151d}
+.record-ico{width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ico-atlas{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E")}
+.ico-web{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Ccircle cx='4.5' cy='5' r='2'/%3E%3Ccircle cx='19.5' cy='6' r='2'/%3E%3Ccircle cx='6' cy='19.5' r='2'/%3E%3Ccircle cx='19' cy='19' r='2'/%3E%3Cpath d='M6 6.5 9.8 10M17.8 7.2l-3.5 2.7M7.3 18l2.6-3.6M17.5 17.5l-3.1-3.2'/%3E%3C/svg%3E")}
+.record-tools button{min-height:38px;padding:0 13px;border:1px solid #3a4655;border-radius:7px;background:#ffffff08;color:#dfe3e8;font:500 13.5px var(--oa-sans);cursor:pointer}
+.record-tools button:hover{border-color:#a98b5b}.record-tools button[aria-pressed=true]{background:#d1ae7530;border-color:#b8975f;color:#f3dfba}
+.record-photo{margin:0;min-width:0}
+.record-photo img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;object-position:left top;border-radius:8px}
+.record-photo figcaption{margin-top:10px;font:13px/1.5 var(--oa-sans);color:#b2bac5}
+@media(min-width:901px){
+ .record-head:has(>.record-photo){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ .js .is-noted:not(.is-read) .record-head{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Key facts */
+.record-facts{margin:14px 0 0}
+.record-facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0;border:1px solid #2f3a48;border-radius:10px;overflow:hidden;background:#2f3a48}
+.record-facts dl>div{padding:13px 17px 14px;background:#0e141d}
+.record-facts dl>.is-wide{grid-column:span 2}
+.record-facts dt{font:500 13px/1.4 var(--oa-sans);color:#a8b2bf}
+.record-facts dd{margin:3px 0 0;font:600 16px/1.45 var(--oa-sans);color:var(--oa-ink);overflow-wrap:anywhere}
+.record-facts .is-toll dd{font:600 24px/1.2 var(--oa-serif);color:#ffc9c4}
+.record-facts .is-none dd{color:#c6d0dc;font-weight:500}
+.record-page .story .record-hint{display:block;font:400 13px/1.5 var(--oa-sans);color:#d9c096}
+.record-page .story span.record-hint{color:#b2bac5}
+.record-page .oa-evidence-explainer{margin-top:10px;font-size:14px}
+
+/* Content note: the rest of the record waits for the reader. Without scripts everything shows, with the note first. */
+.js .is-noted:not(.is-read) :is(.record-photo,.record-body,.record-next,.oa-reading-progress){display:none!important}
+.is-read>.warning,html:not(.js) #ack{display:none}
+.record-page .story .warning{margin:22px 0 0;padding:24px 28px;text-align:left}
+.record-page .story .warning p{font:18px/1.6 var(--oa-serif);color:var(--oa-ink);max-width:none;margin:0 0 16px}
+.record-page #ack{min-height:46px;padding:0 20px;border:0;border-radius:8px;background:var(--oa-gold);color:#10151d;font:600 15px var(--oa-sans);cursor:pointer}
+
+/* The record: its menu beside the text */
+.oa-institution.record-page .oa-reading-progress{top:72px;margin:18px 0 0;z-index:6;background:var(--oa-background)}
+.record-body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 clamp(32px,5vw,72px);align-items:start;padding-top:22px}
+.record-menu{position:sticky;top:112px;max-height:calc(100vh - 132px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#2c3548 transparent}
+.record-menu summary,.record-menu nav>p{margin:0;padding:0 12px 8px;font:600 14px/1.4 var(--oa-sans)!important;color:#aeb8c4}
+.record-menu summary{list-style:none;pointer-events:none}.record-menu summary::-webkit-details-marker{display:none}
+.record-menu nav>p{padding-top:18px}
+.record-page .story .record-menu ol{list-style:none;margin:0;padding:0}
+.record-page .story .record-menu li{margin:0;font:inherit;max-width:none}
+.record-page .story .record-menu a{display:block;padding:7px 12px;border-left:2px solid #2f3a48;color:#cfd6de;font:500 14.5px/1.4 var(--oa-sans);text-decoration:none}
+.record-page .story .record-menu a:hover{color:#fff;border-color:#7d6a49}
+.record-page .story .record-menu a[aria-current]{border-color:var(--oa-gold);background:#d1ae7514;color:#f3dfba}
+.record-menu small{display:block;font:400 12px/1.4 var(--oa-sans);color:#97a3b1}
+.record-text{min-width:0;max-width:760px}
+.record-page .story .record-text>*{max-width:100%}
+.record-page .story .record-text>h3,.record-sources>h3{scroll-margin-top:112px}
+.record-page .story :is(.record-text,.record-next) h3{display:block;margin:44px 0 12px;font:500 clamp(25px,2.6vw,32px)/1.2 var(--oa-serif);letter-spacing:-.015em;text-transform:none;color:var(--oa-ink);border:0;padding:0}
+.record-page .story :is(.record-text,.record-next) h3::after{content:none}
+.record-page .story h3:focus{outline:none}
+.record-page .story .record-text>h3:first-child,.record-page .story .record-text>.us-role:first-child{margin-top:4px}
+.record-page .story .record-text .notes{font:14px/1.6 var(--oa-sans);color:#aeb8c4}
+.record-page .story .us-role p{font:16.5px/1.65 var(--oa-sans);max-width:none}
+.record-page .story blockquote{margin:18px 0;padding:14px 20px;font:19px/1.7 var(--oa-serif)}
+.record-page .story .record-text .banner{font-size:15px}
+.record-sources{margin-top:12px;border-top:1px solid #2f3a48}
+.record-page .oa-citation-coverage{margin-top:14px;font-size:14px}
+.record-page .story li.flash{background:#d1ae7526}
+
+/* Where to go next */
+.record-next{display:grid;grid-template-columns:minmax(0,1fr);margin-top:44px;padding-top:4px;border-top:1px solid #2f3a48}
+.record-next>*{min-width:0}
+.record-page .story .record-next h3{margin-top:32px}
+.record-next .people-grid,.record-page .story .record-next .place-events{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;max-width:none}
+.record-page .story .record-next li{max-width:none;margin:0;font:inherit}
+.record-page .story .record-next a.person-card{color:inherit;text-decoration:none}
+.record-page .place-events a{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 10px;height:100%;padding:14px 16px;border:1px solid #2f3a48;border-radius:9px;background:#0f1620;color:var(--oa-ink);font:500 18px/1.35 var(--oa-serif);text-decoration:none}
+.record-page .place-events a:hover{border-color:#b8975f;background:#141d29}
+.record-page .place-events small{grid-column:2;font:13px/1.5 var(--oa-sans);color:#aeb8c4}
+.record-page .oa-mini-web{scroll-margin-top:112px}.record-page .oa-mini-web[hidden]{display:none}
+.record-page .oa-mini-stage{height:400px}
+.record-next .quiz,.record-next .reflect{max-width:760px;font-size:16px}
+.record-page .story .record-next .quiz p,.record-page .story .record-next .reflect p{font:17px/1.6 var(--oa-sans)}
+
+.record-foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:1240px;margin:0 auto;padding:22px clamp(16px,3.2vw,40px) 34px;border-top:1px solid #2f3a48;font-size:13px;color:#a8b2bf}
+.record-foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}.record-foot a{color:#d9c096}
+
+@media(max-width:900px){
+ .record-facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}.record-facts dl>:is(:first-child,.is-sources){grid-column:span 2}
+ .record-body{display:block;padding-top:14px}
+ .record-menu{position:static;max-height:none;border:1px solid #2f3a48;border-radius:9px;background:#0f1620;margin-bottom:20px}
+ .record-menu summary{pointer-events:auto;cursor:pointer;padding:13px 16px;color:var(--oa-ink);display:flex;justify-content:space-between}
+ .record-menu summary::after{content:"";width:8px;height:8px;margin:4px 4px 0 0;border:solid var(--oa-gold);border-width:0 2px 2px 0;transform:rotate(45deg)}
+ .record-menu[open] summary::after{transform:rotate(225deg);margin-top:9px}
+ .record-menu nav{padding:0 6px 12px}
+ .record-page .story .record-menu a{padding:10px 12px}
+ .record-text{max-width:none}
+}
+@media(max-width:650px){
+ .record-crumbs{padding:12px 0;gap:10px 14px}.record-search{flex:1 1 100%;margin:0}
+ .record-head{padding:20px 17px;border-radius:11px;gap:22px}
+ .record-actions .record-go{flex:1 1 100%;justify-content:center}
+ .record-facts dl>div{padding:11px 13px 12px}
+ .oa-institution.record-page .oa-reading-progress{top:62px}
+ .record-page .oa-mini-stage{height:350px}
+ .record-page .story .warning{padding:18px}
+}
+.oa-text-large.record-page .story.record{zoom:1}.oa-text-large.record-page .record-main{zoom:1.12}
+.oa-text-xl.record-page .story.record{zoom:1}.oa-text-xl.record-page .record-main{zoom:1.26}
+.oa-contrast.record-page .story.record{border:0}
+.oa-contrast .record-facts dl,.oa-contrast .record-facts dl>div,.oa-contrast .place-events a,.oa-contrast .record-menu a{border-color:#8994a3!important}
+.oa-contrast .record-facts dt,.oa-contrast .record-menu small{color:#fff}
+
+@media print{
+ @page{margin:16mm}
+ .record-page,.record-page body{background:#fff!important}
+ .record-page *{color:#111!important;background:none!important;box-shadow:none!important;text-shadow:none!important;border-color:#bbb!important}
+ .site-header,.skip-link,.record-crumbs,.record-actions,.record-tools,.record-menu,.record-foot,.oa-reading-progress,.oa-claim-intro,.oa-claim-glyph,.oa-mini-web,.quiz,.reflect,.record-hint,.oa-source-view,.oa-citation-coverage,.oa-evidence-explainer,.settings,#ack,.person-card .read{display:none!important}
+ .record-main,.record-head,.record-text{max-width:none!important;padding:0!important;margin:0!important}
+ .record-head:has(>.record-photo){grid-template-columns:1.6fr 1fr!important}
+ .record-body{display:block!important}
+ .record-page .story p,.record-page .story li,.record-page .story blockquote{font-size:11pt!important;line-height:1.5!important}
+ .record-page .story h3,.record-head h1{break-after:avoid}
+ blockquote,.oa-source-cards li,.ac-fates>li,.ac-check>li,.record-photo{break-inside:avoid}
+ .oa-source-links a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt;overflow-wrap:anywhere}
+}
