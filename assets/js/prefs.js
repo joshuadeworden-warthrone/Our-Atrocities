@@ -34,6 +34,8 @@
 
   /* ---------- Spanish interface ---------- */
   var ES = {
+    // Atlas frame (atlas.html).
+    'History, documented through evidence.': 'Historia documentada mediante pruebas.', 'Evidence Vault': 'Bóveda de evidencias', 'Atlas of Humanity': 'Atlas de la Humanidad', 'Historical Web': 'Red histórica', 'Human Cost': 'El costo humano', 'More': 'Más', 'Power and Accountability': 'Poder y rendición de cuentas', 'Collections': 'Colecciones', 'Acts of Humanity · progress & repair': 'Actos de humanidad · progreso y reparación', 'Country histories': 'Historias por país', 'Transparency': 'Transparencia', 'Research sources': 'Fuentes', 'About our mission': 'Nuestra misión', 'Documented covert operations and cover-ups': 'Operaciones y encubrimientos documentados', 'History': 'Historia', 'Documented historical records': 'Registros históricos documentados', 'Acts of Humanity · progress, prevention and repair': 'Actos de humanidad · progreso, prevención y reparación', 'List': 'Lista', 'Preparing the atlas…': 'Preparando el atlas…', 'Coverage & verification': 'Cobertura y verificación', 'Loading the Atlas of Humanity': 'Cargando el Atlas de la Humanidad', 'Preparing the globe and its records.': 'Preparando el globo y sus registros.', 'Open the Evidence Vault instead': 'Abrir la Bóveda de evidencias',
     // Sentence-level evidence (assets/js/claim-evidence.js).
     'Sentence-level evidence': 'Pruebas frase por frase', 'Select a linked statement to read the passage in the source that supports it.': 'Selecciona una afirmación enlazada para leer el pasaje de la fuente que la respalda.',
     'statements linked to their sources': 'afirmaciones enlazadas a sus fuentes', 'partly supported': 'respaldada en parte', 'Evidence for this statement': 'Pruebas de esta afirmación',
@@ -42,6 +44,12 @@
     'Copy link to this evidence': 'Copiar enlace a esta prueba', 'Link copied': 'Enlace copiado', 'How statements are checked': 'Cómo se comprueban las afirmaciones',
     'Close evidence': 'Cerrar pruebas', '(opens in a new tab)': '(se abre en una pestaña nueva)',
     'Shows the passage from the source that supports this statement.': 'Muestra el pasaje de la fuente que respalda esta afirmación.',
+    // Record pages in the Evidence Vault (scripts/render_records.mjs, record.js).
+    'Back to results': 'Volver a los resultados', 'Back to the Vault': 'Volver a la Bóveda', 'Back to the collection': 'Volver a la colección', 'Search the Evidence Vault…': 'Buscar en la Bóveda de evidencias…', 'Search the Evidence Vault': 'Buscar en la Bóveda de evidencias',
+    'See it on the Atlas': 'Verlo en el Atlas', 'See it on the Historical Web': 'Verlo en la Red histórica', 'Read the full record': 'Leer el registro completo', 'Full record page': 'Página completa del registro',
+    'In this record': 'En este registro', 'Where to go next': 'Para seguir', 'Location': 'Ubicación', 'Legal record': 'Registro judicial', 'Source citations': 'Citas de fuentes', 'Primary records': 'Registros primarios', 'Archived links': 'Enlaces archivados',
+    'Not separately classified': 'Sin clasificación aparte', 'See court record below': 'Ver los procesos judiciales más abajo', 'Key facts': 'Datos clave', 'Print': 'Imprimir', 'Skip to the record': 'Ir al registro', 'How this connects': 'Cómo se conecta',
+    'Citation coverage in this record': 'Citas en este registro', 'Understand these classifications': 'Qué significan estas clasificaciones', 'What location precision means': 'Qué significa la precisión del lugar', 'Save to workspace': 'Guardar en mi espacio',
     'Our': 'Nuestras', 'Atrocities': 'Atrocidades',
     'Documented history, with the evidence attached.': 'Historia documentada, con las pruebas adjuntas.',
     'Ask Theia': 'Pregunta a Theia', 'sees the record': 've el registro',
@@ -202,7 +210,7 @@
     }
     return out == null ? s : s.replace(t, out);
   }
-  var SKIP = 'script,style,textarea,.static-story,.no-i18n';
+  var SKIP = 'head,script,style,textarea,.static-story,.no-i18n';
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
   function translateTree(root) {
     if (!root || root.nodeType === 3) { if (root && root.parentElement && !root.parentElement.closest(SKIP)) { var v = tr(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; } return; }
@@ -214,14 +222,15 @@
   }
   function startI18n() {
     if (prefs.lang !== 'es') return;
-    translateTree(document.body);
+    // Runs from the head and follows the parser, so the page is never drawn in English first.
+    if (document.body) translateTree(document.body);
     new MutationObserver(function (list) {
       list.forEach(function (m) {
         if (m.type === 'characterData') translateTree(m.target);
         else if (m.type === 'attributes') translateTree(m.target);
         else m.addedNodes.forEach(translateTree);
       });
-    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
 
   /* ---------- Settings dialog ---------- */
@@ -283,13 +292,9 @@
   }
   function setupButton() {
     var dlg = buildDialog();
-    var about = document.getElementById('open-about');
-    var b = document.createElement('button');
-    b.type = 'button'; b.id = 'open-settings'; b.className = 'action-btn settings-btn';
-    b.setAttribute('aria-label', (L[prefs.lang] || L.en).title); b.title = (L[prefs.lang] || L.en).title;
-    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
+    var b = document.getElementById('open-settings');
+    if (!b) return;
     b.addEventListener('click', function () { dlg.open(b); });
-    if (about && about.parentNode) about.parentNode.insertBefore(b, about.nextSibling); else document.body.appendChild(b);
   }
 
   window.OAPrefs = {
@@ -298,7 +303,8 @@
     t: function (s) { return prefs.lang === 'es' ? tr(s) : s; },
     lite: lite, reducedMotion: function () { return document.documentElement.classList.contains('oa-reduce-motion'); }
   };
-  var ready = function () { setupButton(); startI18n(); };
+  startI18n();
+  var ready = setupButton;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
   if (window.matchMedia) { try { window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', apply); } catch (e) {} }
 })();

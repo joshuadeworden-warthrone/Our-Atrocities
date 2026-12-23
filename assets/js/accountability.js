@@ -1,7 +1,7 @@
 /* Accountability sections on an event page: warning signs ignored, how it was carried out or how the system failed,
    what they said beside what the records show, what happened to those responsible, and what changed afterward.
    Data: the `accountability` object in data/events.json. Rules: docs/evidence-standard.md section 13.
-   scripts/build_pages.py writes the same sections as plain HTML for readers without JavaScript: keep the labels in step. */
+   scripts/check_accountability.py reads the outcome labels from this file. */
 (function () {
   'use strict';
   // How each person or group ended up. The word is always shown, so the color is never the only signal.

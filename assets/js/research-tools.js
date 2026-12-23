@@ -13,7 +13,7 @@
  function setNote(id,value){var n=Object.assign(Object.create(null),notes());n[id]=String(value).slice(0,100000);if(!n[id])delete n[id];return write(keys.notes,n);}
  function sourceId(record,source){return String(record)+':'+String(source);}
  function sourceURL(record,source){return 'source.html?record='+encodeURIComponent(record)+'&source='+encodeURIComponent(source);}
- function recordURL(id){return 'events/'+encodeURIComponent(id)+'.html?view=text';}
+ function recordURL(id){return 'events/'+encodeURIComponent(id)+'.html';}
  function safeURL(raw){try{var u=new URL(raw);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch(e){return '';}}
  function precision(e){
   var p=String((e.location||{}).precision||'').toLowerCase(),labels={exact:'Recorded as exact',city:'City-level location',region:'Regional location',regional:'Regional location',representative:'Representative location',approximate:'Approximate location'};

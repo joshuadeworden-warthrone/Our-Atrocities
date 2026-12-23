@@ -160,50 +160,21 @@
     return {type:'FeatureCollection',features:features};
   }
   function historicalPath(ring){return ring.map(function(p,i){var pt=proj(p[1],p[0]);return (!i||Math.abs(p[0]-ring[i-1][0])>180?'M':'L')+pt[0].toFixed(1)+' '+pt[1].toFixed(1);}).join('');}
-  var ui={}, callbacks={}, currentMode='globe', currentRecords=[], flatFeatures=[], flatLabels=[], flatScale=1, flatCenter={lat:0,lng:0}, flatDrag=null, flatMoved=false, flatPointers=new Map(), flatRenderFrame=0;
+  var installed=false, ui={}, callbacks={}, currentMode='globe', currentRecords=[], flatFeatures=[], flatLabels=[], flatScale=1, flatCenter={lat:0,lng:0}, flatDrag=null, flatMoved=false, flatPointers=new Map(), flatRenderFrame=0;
   var lang=function(en,es){return window.OAPrefs && window.OAPrefs.lang()==='es'?es:en;};
   function install() {
-    if(!$('globe') || $('oa-mapbar'))return;
-    document.documentElement.classList.add('oa-institution');
+    if(!$('globe') || installed)return;installed=true;
     ['pointerdown','pointerup','click'].forEach(function(name){document.addEventListener(name,function(ev){
       if(markerTarget(ev))pointerGate.mark(ev);else if(name==='pointerdown')pointerGate.clear();
     },true);});
 
-    var header=document.querySelector('.topbar'), views=document.querySelector('.views');
-    if(!header||!views)return;
-    var brand=header.querySelector('.brand'), tagline=brand.querySelector('p');
-    if(tagline)tagline.textContent=lang('History, documented through evidence.','Historia documentada mediante pruebas.');
-    var link=document.createElement('a');link.href='index.html';link.className='oa-brand-link';link.setAttribute('aria-label','Our Atrocities home');
-    brand.parentNode.insertBefore(link,brand);link.appendChild(brand);
-    var nav=document.createElement('nav');nav.className='oa-institution-nav';nav.setAttribute('aria-label','Research navigation');
-    nav.innerHTML='<a href="index.html">'+lang('Evidence Vault','Bóveda de evidencias')+'</a><a href="atlas.html" aria-current="page">'+lang('Atlas of Humanity','Atlas de la Humanidad')+'</a><a href="web.html">'+lang('Historical Web','Red histórica')+'</a><a href="people/index.html">'+lang('Human Cost','El costo humano')+'</a><details class="oa-nav-more"><summary>'+lang('More','Más')+'</summary><div><a href="power.html">'+lang('Power and Accountability','Poder y rendición de cuentas')+'</a><a href="collections.html">'+lang('Collections','Colecciones')+'</a><a href="now.html">Now · updates</a><a href="progress.html">'+lang('Acts of Humanity · progress &amp; repair','Actos de humanidad · progreso y reparación')+'</a><a href="history/index.html">'+lang('Country histories','Historias por país')+'</a><a href="transparency.html">'+lang('Transparency','Transparencia')+'</a><a href="methodology.html">'+lang('Evidence standard','Norma de evidencia')+'</a><a href="research.html">'+lang('Research sources','Fuentes')+'</a><a href="about.html">'+lang('About our mission','Nuestra misión')+'</a></div></details>';
-    header.appendChild(nav);if(window.OAResearch)window.OAResearch.bind();if(window.OANavigation)window.OANavigation.init();
-    var menu=nav.querySelector('details');
-    menu.addEventListener('keydown',function(ev){if(ev.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}});
-    document.addEventListener('pointerdown',function(ev){if(menu.open&&!menu.contains(ev.target))menu.open=false;});
-
-    // Keep Theia immediately after the identity. The existing settings and Lessons stay available.
-    var mapbar=document.createElement('div');mapbar.id='oa-mapbar';mapbar.className='oa-mapbar';
-    header.after(mapbar);mapbar.appendChild(views);
-    var tabs=views.querySelector('.tabs'), covert=$('toggle-covert');
-    if(covert){
-      covert.textContent=lang('Secrets Exposed','Secretos revelados');covert.title=lang('Documented covert operations and cover-ups','Operaciones y encubrimientos documentados');
-      var claims=document.createElement('button');claims.type='button';claims.id='toggle-claims';claims.className='section-btn';claims.dataset.section='claims';claims.setAttribute('aria-pressed','false');claims.textContent=lang('Claims Observatory','Observatorio de afirmaciones');covert.after(claims);
-    }
-    $('toggle-facts').textContent=lang('History','Historia');
-    $('toggle-facts').title=lang('Documented historical records','Registros históricos documentados');
-    var good=$('toggle-good');if(good)good.title=lang('Acts of Humanity · progress, prevention and repair','Actos de humanidad · progreso, prevención y reparación');
-    // The section names are self-explanatory. No decorative tab label.
-    var legacyQuery=$('f-q');if(legacyQuery){var oldField=legacyQuery.closest('label');if(oldField)oldField.remove();else legacyQuery.remove();}var oldSuggest=$('f-suggest');if(oldSuggest)oldSuggest.remove();
-
-    var oldAbout=$('open-about');if(oldAbout){oldAbout.textContent=lang('About','Acerca de');oldAbout.title='About the atlas';}
-    var settings=$('open-settings');if(settings)header.appendChild(settings);
-    var maptools=document.createElement('div'); maptools.className='oa-canvas-tools';
-    maptools.innerHTML='<div class="oa-view-switch" role="group" aria-label="View mode"><button data-view="globe" aria-pressed="true">3D</button><button data-view="map" aria-pressed="false">2D</button><button data-view="list" aria-pressed="false">'+lang('List','Lista')+'</button></div><div class="oa-map-control" role="group" aria-label="Map controls"><button data-map-action="plus" aria-label="Zoom in" title="Zoom in">+</button><button data-map-action="minus" aria-label="Zoom out" title="Zoom out">−</button><button data-map-action="home" aria-label="Reset map" title="Reset map">⌂</button><button data-map-action="labels" aria-label="Toggle geographic labels" title="Toggle geographic labels" aria-pressed="true">Aa</button><button data-map-action="borders" aria-label="Toggle present-day borders" title="Toggle present-day borders" aria-pressed="true">▧</button><button data-map-action="markers" aria-label="Switch between symbols and 3D icons" title="Toggle 3D marker icons" aria-pressed="false">◇</button><button data-map-action="rotate" aria-label="Toggle globe rotation" title="Toggle globe rotation" aria-pressed="false">↻</button></div>';
-    document.body.appendChild(maptools);
-    var layers=document.createElement('details');layers.className='oa-layer-panel';layers.id='oa-layer-panel';
-    layers.innerHTML='<summary aria-label="Atlas layers">Layers</summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><h3>Map appearance</h3><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><input type="checkbox" id="oa-layer-precision" checked> Indicate geographic uncertainty</label><p class="oa-layer-hint">Clusters stay local to the mapped country and, where known, state. Large groups occur only at the same mapped coordinates.</p><p class="oa-layer-hint">Dashed symbols indicate a location not recorded as exact. No precise radius is inferred.</p><h3>Historical boundaries</h3><p class="oa-layer-hint">Import an attributed polygon GeoJSON snapshot or a simplified date-stamped dataset. If it contains startdate and enddate fields, choose a date (YYYY-MM-DD) to see only matching outlines. Files stay on this device. Modern borders remain a separate layer.</p><a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener">CShapes historical mapping source ↗</a><p class="oa-layer-hint">CShapes is licensed CC BY-NC-SA 4.0. Use the publisher’s citation and respect its licensing terms. No historical boundary dataset is distributed with this archive.</p><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950-01-01"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No historical layer loaded. Present-day boundaries are shown.</p></div>';
-    maptools.appendChild(layers);
+    // The header, section bar, map tools, status line and loading card are written in atlas.html, so the
+    // first paint is the finished design. Here they only get their behaviour.
+    var maptools=$('oa-canvas-tools'),layers=$('oa-layer-panel'),status=$('oa-atlas-status'),loader=$('oa-atlas-loading');
+    if(!maptools||!layers||!status||!loader)return;
+    if(document.documentElement.classList.contains('oa-failed')){document.documentElement.classList.remove('oa-failed');loader.hidden=true;}
+    globalThis.OAAtlasReady=true;
+    if(window.OAResearch)window.OAResearch.bind();if(window.OANavigation)window.OANavigation.init();
     var boundaryLegend=document.createElement('div');boundaryLegend.id='oa-historical-legend';boundaryLegend.className='oa-historical-legend';boundaryLegend.hidden=true;document.body.appendChild(boundaryLegend);
     function refreshLayers(){document.body.classList.toggle('oa-hide-precision',!layerOptions.precision);if(callbacks.layers)callbacks.layers(layerOptions,historicalLayer);if(currentMode==='map')renderFlat();}
     $('oa-layer-close').addEventListener('click',function(){layers.open=false;layers.querySelector('summary').focus();});
@@ -220,11 +191,6 @@
     });
     $('oa-layer-remove').addEventListener('click',function(){historicalLayer=null;historicalInput=null;$('oa-layer-file').value='';boundaryLegend.hidden=true;$('oa-layer-remove').disabled=true;$('oa-layer-status').textContent='Historical layer removed. Present-day boundary setting is unchanged.';refreshLayers();});
     document.addEventListener('pointerdown',function(e){if(layers.open&&!layers.contains(e.target))layers.open=false;});
-    var status=document.createElement('div');status.className='oa-atlas-status';status.id='oa-atlas-status';status.setAttribute('role','status');
-    status.innerHTML='<span class="oa-status-dot"></span><span id="oa-atlas-status-text">'+lang('Preparing the atlas…','Preparando el atlas…')+'</span><a href="transparency.html">'+lang('Coverage & verification','Cobertura y verificación')+'</a>';document.body.appendChild(status);
-    var loader=document.createElement('div');loader.id='oa-atlas-loading';loader.className='oa-loader';loader.setAttribute('role','status');
-    loader.innerHTML='<span class="oa-loader-ring" aria-hidden="true"></span><h2>'+lang('Loading the Atlas of Humanity','Cargando el Atlas de la Humanidad')+'</h2><p>'+lang('Preparing the globe and its records.','Preparando el globo y sus registros.')+'</p><a href="index.html">'+lang('Open the Evidence Vault instead','Abrir la Bóveda de evidencias')+'</a>';
-    document.body.appendChild(loader);
     var flat=document.createElement('div');flat.id='oa-flat-map';flat.className='oa-flat-map';flat.hidden=true;
     flat.innerHTML='<div class="oa-map-frame"><svg id="oa-map-svg" viewBox="0 0 1000 500" role="group" tabindex="0" aria-label="Interactive world map. Wheel or pinch to zoom, drag or arrow keys to pan. Plus, minus and Home control the view."><g id="oa-flat-world"></g><g id="oa-flat-historical"></g><g id="oa-flat-labels"></g><g id="oa-flat-markers"></g></svg><div class="oa-map-caption">Present-day boundaries · Wheel or pinch to zoom · Drag to move</div></div>';document.body.appendChild(flat);
     var list=document.createElement('section');list.id='oa-atlas-list';list.className='oa-atlas-list';list.hidden=true;list.setAttribute('aria-label','Current records');
@@ -335,7 +301,7 @@
     var status=e.status==='published'?'Published':'Under review', evidence=String(e.evidence_strength||'Not assessed').replace(/-/g,' '),type=String((e.type||{}).primary||'Historical record').replace(/-/g,' ');
     var precision=window.OAResearch?window.OAResearch.precision(e):{label:'Location precision not recorded',exact:false};
     var description=window.OAResearch&&window.OAResearch.describeRecord?window.OAResearch.describeRecord(e):'Explore the historical context and supporting evidence.';
-    return '<a class="oa-record-row" data-record="'+esc(e.id)+'" href="'+(e._stop?'#':'events/'+esc(e.id)+'.html?view=text')+'"><span class="oa-row-symbol" aria-hidden="true">'+esc(markerGlyph(e))+'</span><div class="oa-row-copy"><span class="oa-row-type">'+esc(type)+'</span><b>'+esc(e.title)+'</b><span class="oa-row-description" title="'+esc(description)+'">'+esc(description)+'</span><span>'+esc((e.date||{}).display)+' · '+esc((e.location||{}).country)+'</span><span class="oa-row-evidence"><i class="'+(e.status==='published'?'published':'review')+'">'+esc(status)+'</i> · '+esc(evidence)+'</span><span class="oa-row-precision '+(precision.exact?'exact':'uncertain')+'">'+esc(precision.label)+'</span></div><span class="oa-row-arrow" aria-hidden="true">›</span></a>';
+    return '<a class="oa-record-row" data-record="'+esc(e.id)+'" href="'+(e._stop?'#':'events/'+esc(e.id)+'.html')+'"><span class="oa-row-symbol" aria-hidden="true">'+esc(markerGlyph(e))+'</span><div class="oa-row-copy"><span class="oa-row-type">'+esc(type)+'</span><b>'+esc(e.title)+'</b><span class="oa-row-description" title="'+esc(description)+'">'+esc(description)+'</span><span>'+esc((e.date||{}).display)+' · '+esc((e.location||{}).country)+'</span><span class="oa-row-evidence"><i class="'+(e.status==='published'?'published':'review')+'">'+esc(status)+'</i> · '+esc(evidence)+'</span><span class="oa-row-precision '+(precision.exact?'exact':'uncertain')+'">'+esc(precision.label)+'</span></div><span class="oa-row-arrow" aria-hidden="true">›</span></a>';
   }
   function byDate(a,b){return (parseInt((a.date||{}).start,10)||0)-(parseInt((b.date||{}).start,10)||0)||a.title.localeCompare(b.title);}
   function scoped(q,records){
