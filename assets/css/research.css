@@ -470,6 +470,7 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .find-faces{display:flex;flex:none}.find-faces img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 15%;filter:grayscale(1);border:2px solid #0c121b;margin-left:-9px}
 .find-tile:hover,.find-era:hover{border-color:var(--accent)}
 .find-tile[aria-pressed=true],.find-era[aria-pressed=true]{background:#2a241a;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.find-tile[aria-pressed=true] .find-faces img{border-color:#2a241a;filter:none}
+@media(min-width:651px){.find-tile:last-child:nth-child(3n+1){grid-column:1/-1;min-height:0}}
 .is-none{opacity:.42}
 .find-eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .find-era{display:grid;gap:2px;padding:12px;text-align:left;background:#0c121b;border:1px solid #303b49;border-radius:7px}.find-era b{font:500 16px/1.25 var(--serif)}.find-era>span:last-child{font-size:12px;color:var(--muted)}
