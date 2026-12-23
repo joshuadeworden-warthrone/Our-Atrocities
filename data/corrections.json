@@ -1,0 +1,187 @@
+{
+  "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'; add 'credit' only when the reader ticked the box asking to be named. Never put a reader's email here. Run python3 scripts/build_corrections.py after an edit.",
+  "corrections": [
+    {
+      "id": "2026-12-23-my-lai-massacre",
+      "date": "2026-12-23",
+      "record": "my-lai-massacre",
+      "kind": "number",
+      "before": "The quiz at the end of the record said Lt. William Calley served about three and a half years.",
+      "after": "He was released after just under four years of house arrest.",
+      "why": "The record itself was corrected on December 17. The quiz was missed until now.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-22-gaza-war-arms-and-funding",
+      "date": "2026-12-22",
+      "record": "gaza-war-arms-and-funding",
+      "kind": "number",
+      "before": "AIPAC's super PAC and its allies spent $14.5 million against Rep. Jamaal Bowman and at least $1.5 million against Rep. Cori Bush.",
+      "after": "The super PAC reported $9.9 million opposing Bowman and $4.6 million supporting his opponent, George Latimer. It reported $5.2 million opposing Bush.",
+      "why": "We had relied on news reports. The new figures come from Federal Election Commission filings. We also removed a $564 million total taken from an anonymous advocacy site.",
+      "sources": [
+        "s8"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-22-unit-731",
+      "date": "2026-12-22",
+      "record": "unit-731",
+      "kind": "fact",
+      "before": "A note on Zhejiang in 1942 gave more than 10,000 casualties without saying who they were.",
+      "after": "The 10,000 casualties were Japanese soldiers who entered areas their own army had contaminated.",
+      "why": "Readers could have taken the figure for Chinese victims. The source is clear that it is not.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-18-racial-terror-lynching",
+      "date": "2026-12-18",
+      "record": "racial-terror-lynching",
+      "kind": "number",
+      "before": "The Equal Justice Initiative documented 4,400 lynchings.",
+      "after": "It documented 4,084 in twelve Southern states between 1877 and 1950, and more than 300 in other states.",
+      "why": "The rounded total did not match the report's own count.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-minab-school-strike-2026",
+      "date": "2026-12-17",
+      "record": "minab-school-strike-2026",
+      "kind": "fact",
+      "before": "The victims of the strike were mostly girls.",
+      "after": "Amnesty International's report cites an official list of the children killed that has more boys than girls.",
+      "why": "None of the sources supported the first wording.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-haiti-gang-violence",
+      "date": "2026-12-17",
+      "record": "haiti-gang-violence",
+      "kind": "number",
+      "before": "463 people were killed in Plaine du Cul-de-Sac and Cité Soleil.",
+      "after": "At least 613 people were killed there between March 6 and July 31, 2026.",
+      "why": "The UN flash report gives the higher figure.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-korean-war",
+      "date": "2026-12-17",
+      "record": "korean-war",
+      "kind": "fact",
+      "before": "The tonnage of U.S. bombs was given as dropped over North Korea.",
+      "after": "The figure, 386,037 tons of bombs and 32,357 tons of napalm, is for all of Korea.",
+      "why": "The source counts the whole air war, not the North alone.",
+      "sources": [
+        "s14"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-hiroshima-nagasaki",
+      "date": "2026-12-17",
+      "record": "hiroshima-nagasaki",
+      "kind": "fact",
+      "before": "No court had ruled on whether the bombings were lawful.",
+      "after": "In 1963 the Tokyo District Court held that they were unlawful under the laws of war. No international court has ruled.",
+      "why": "We had missed the Shimoda case, brought by survivors.",
+      "sources": [
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-tulsa-race-massacre",
+      "date": "2026-12-17",
+      "record": "tulsa-race-massacre",
+      "kind": "number",
+      "before": "Counts made at the time ranged from 36 to 85 dead.",
+      "after": "Counts made at the time ranged from about forty to three hundred.",
+      "why": "This is the range in the 2001 Oklahoma Commission report.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-cambodia-khmer-rouge",
+      "date": "2026-12-17",
+      "record": "cambodia-khmer-rouge",
+      "kind": "number",
+      "before": "Between 1.5 and 2.2 million people died.",
+      "after": "About 1.7 million people died, about 21 percent of the population. Other estimates differ.",
+      "why": "The earlier range was not in any source we cited.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-bangladesh-1971",
+      "date": "2026-12-17",
+      "record": "bangladesh-1971",
+      "kind": "fact",
+      "before": "Archer Blood, the U.S. consul general in Dacca, signed the dissent telegram that carries his name.",
+      "after": "Twenty officers signed it. Blood did not.",
+      "why": "The telegram is published in full by the State Department.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-samar-campaign-1901",
+      "date": "2026-12-17",
+      "record": "samar-campaign-1901",
+      "kind": "fact",
+      "before": "Eleven Filipino porters and guides were executed without trial.",
+      "after": "Ten porters and one other Filipino suspect were executed without trial.",
+      "why": "The Army War College study separates the two.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-anfal-campaign",
+      "date": "2026-12-17",
+      "record": "anfal-campaign",
+      "kind": "number",
+      "before": "Up to 182,000 people were killed.",
+      "after": "Prosecutors at the trial of Ali Hassan al-Majid said up to 180,000.",
+      "why": "The figure now matches the report of the verdict we cite.",
+      "sources": [
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-17-mali-army-fulani-killings",
+      "date": "2026-12-17",
+      "record": "mali-army-fulani-killings",
+      "kind": "fact",
+      "before": "Five men were detained and killed.",
+      "after": "Four men and a 16-year-old boy were detained and killed.",
+      "why": "Human Rights Watch's report gives the boy's age.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    }
+  ]
+}
