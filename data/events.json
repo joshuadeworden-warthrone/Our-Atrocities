@@ -29188,6 +29188,10 @@
       {
         "date": "2026-12-23",
         "change": "Created from Joshua's research notes. Every figure was checked against the original source and dated; figures that rested on social media posts were replaced with the UN's own reports."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Stronger sources: the UN's own counts of people killed replace figures quoted by Human Rights Watch; the outpost estimate, the November 2026 court ruling and the EU listing now cite the original publishers. Added Canada's sanctions and the 2026 Hathaleen indictment."
       }
     ],
     "id": "west-bank-settler-violence",
@@ -29232,7 +29236,7 @@
     "evidence_strength": "established",
     "sections": {
       "what_happened": "Israeli settlers have attacked Palestinians, their homes, animals, crops and water across the West Bank, and the UN has recorded these attacks since 2006 [s3]. The UN counts an attack when it injures or kills someone or damages property. It recorded more than 1,800 in 2025, about five a day and the highest daily average to that point [s5]. From January 1 to October 19, 2026 it recorded 2,159, or 7.4 a day [s2]. October 2026 had 467, the most in any month on record [s3]. One of the worst single attacks came on February 26, 2023. After a gunman believed to be Palestinian shot dead two Israeli brothers in Huwara, settlers attacked the town and nearby villages. A Palestinian man was shot dead by settlers or soldiers, at least 37 inhabited homes were damaged and 55 private vehicles were burned [s8].",
-      "who_was_affected": "Palestinian villagers, farmers and herders, above all Bedouin and herding communities. Between January 2023 and mid-November 2026, settler attacks and related access restrictions displaced about 6,800 Palestinians, including more than 3,200 children, from 137 communities. Of those communities, 51 are now empty [s1]. In 2025 settlers killed nine Palestinians and injured 838 [s5]. From January to July 24, 2026 the UN recorded at least 15 Palestinians killed by settlers, two of them children [s12]. On November 16, 2026 a settler shot and killed a 72-year-old Palestinian woman near Jericho; Palestinian witnesses and Israeli sources gave conflicting accounts of what led up to it [s1]. Israeli and foreign activists and journalists who accompany Palestinians have also been hurt [s2] [s3].",
+      "who_was_affected": "Palestinian villagers, farmers and herders, above all Bedouin and herding communities. Between January 2023 and mid-November 2026, settler attacks and related access restrictions displaced about 6,800 Palestinians, including more than 3,200 children, from 137 communities. Of those communities, 51 are now empty [s1]. In 2025 settlers killed nine Palestinians and injured 838 [s5]. From January 2025 through August 2026 the UN counted 25 Palestinians killed by settlers, and 13 more killed by either settlers or Israeli forces [s31]. On November 16, 2026 a settler shot and killed a 72-year-old Palestinian woman near Jericho; Palestinian witnesses and Israeli sources gave conflicting accounts of what led up to it [s1]. Israeli and foreign activists and journalists who accompany Palestinians have also been hurt [s2] [s3].",
       "what_the_records_show": "In July 2024 the International Court of Justice found that 'Israel's systematic failure to prevent or to punish attacks by settlers against the life or bodily integrity of Palestinians' is 'inconsistent with its obligations' [s10]. A UN Human Rights Office report covering the year to October 31, 2025 said settler violence continued 'in a coordinated, strategic and largely unchallenged manner, with Israeli authorities playing the central role in directing, participating in or enabling this conduct' [s11]. The Israeli rights group Yesh Din has followed police files on these offenses since 2005. It reports that 93.6% ended without an indictment and 3% led to a full or partial conviction. These are the files it monitored, not every case [s13]. Human Rights Watch reported in August 2026 that attacks often happen alongside army units or with soldiers standing by [s12].",
       "what_those_responsible_said": [
         {
@@ -29277,15 +29281,15 @@
           "question": "How many Palestinians have settlers killed?",
           "positions": [
             {
-              "view": "The UN recorded at least 15 killed by settlers from January to July 24, 2026.",
-              "source_id": "s12"
+              "view": "The UN counted 18 Palestinians killed in settler attacks from January 1 to July 20, 2026: 12 by settlers, three by Israeli forces and three where it is disputed which of them fired.",
+              "source_id": "s30"
             },
             {
-              "view": "Israeli security figures give seven killed from January to November 2026.",
+              "view": "Israeli security figures give seven Palestinians killed from January to November 2026, and four in all of 2025.",
               "source_id": "s14"
             },
             {
-              "view": "Regavim, a pro-settlement group, reviewed 59 deaths the UN linked to settlers from 2016 to 2026. It says most were attackers or people shot by soldiers, and that only one was proven to come from violence started by Jewish civilians. [s21] The EU sanctioned Regavim in May 2026 for lobbying to have Palestinian property demolished. [s26] The UN says it sorts each incident by who started it, so a Palestinian killed while attacking a settler is counted as an attack on settlers. [s9]"
+              "view": "Regavim, a pro-settlement group, reviewed 59 deaths the UN linked to settlers from 2016 to 2026. It says most were attackers or people shot by soldiers, and that only one was proven to come from violence started by Jewish civilians. [s21] The EU sanctioned Regavim in May 2026 for lobbying to have Palestinian property demolished. [s25] The UN says it sorts each incident by who started it, so a Palestinian killed while attacking a settler is counted as an attack on settlers. [s9]"
             }
           ]
         },
@@ -29314,11 +29318,11 @@
       },
       {
         "title": "Outposts and land",
-        "text": "Outposts are small settlements built without Israeli government permits, so they are illegal under Israeli law as well as international law, though the government often approves them later [s12]. The Israeli groups Peace Now and Kerem Navot estimated in July 2026 that they effectively control more than 1 million dunams (about 250,000 acres), roughly 18% of the West Bank [s12]. The UN recorded one settler attack in two communities near Jericho between January 2020 and July 2024. After a farm outpost was set up nearby in August 2024, it recorded 28 by mid-November 2026 [s1]."
+        "text": "Outposts are small settlements built without Israeli government permits, so they are illegal under Israeli law as well as international law, though the government often approves them later [s12]. The Israeli groups Peace Now and Kerem Navot say that farm outposts, most of them used for grazing herds, effectively control about 1.1 million dunams (roughly 270,000 acres), or about 18% of the West Bank. They say about 750,000 dunams of that was taken after the government that took office in December 2022 came to power [s32]. The UN recorded one settler attack in two communities near Jericho between January 2020 and July 2024. After a farm outpost was set up nearby in August 2024, it recorded 28 by mid-November 2026 [s1]."
       },
       {
         "title": "How Israeli authorities have responded",
-        "text": "Some attackers have been punished. Amiram Ben-Uliel received three life terms for the 2015 firebombing that killed three members of a Palestinian family in Duma, and Israel's Supreme Court rejected his appeal in 2022 [s20]. Such cases are rare: Human Rights Watch, citing the Guardian, said in August 2026 that just one Israeli had been charged with killing a Palestinian in the West Bank since 2019 [s12]. About two years before December 2026, Defense Minister Israel Katz stopped using administrative detention, which means holding a suspect without charge, against Jewish Israelis. He kept using it against Palestinians [s14]. On November 15, 2026, Israel's High Court ruled in a case from the Jordan Valley. According to the rights group that brought the case, the court found that the authorities had failed in their duty to protect Palestinian residents [s1]. In December 2026 a new defense minister, Avigdor Liberman, said he would bring administrative detention back for Jewish suspects [s14] and ordered outposts cleared from Areas A and B of the West Bank [s15]. On December 22, 2026, forces cleared an outpost in Area A and detained eight suspects. The same outpost had been cleared before and rebuilt [s16]. It is too early to say whether this will last."
+        "text": "Some attackers have been punished. Amiram Ben-Uliel received three life terms for the 2015 firebombing that killed three members of a Palestinian family in Duma, and Israel's Supreme Court rejected his appeal in 2022 [s20]. In August 2026 prosecutors charged the settler Yinon Levy with reckless homicide over the shooting of the Palestinian activist Awdah Hathaleen in July 2025. Hathaleen's brother called the killing intentional and said the charge was not enough [s35]. Levy has not been convicted. About two years before December 2026, Defense Minister Israel Katz stopped using administrative detention, which means holding a suspect without charge, against Jewish Israelis. He kept using it against Palestinians [s14]. On November 15, 2026, Israel's Supreme Court ruled for 12 Palestinian farmers in the Jordan Valley. It held that the state had failed in its legal duty to protect them, and ordered the army to keep the settler Moshe Sharvit out of their homes and fields [s33] [s34]. In December 2026 a new defense minister, Avigdor Liberman, said he would bring administrative detention back for Jewish suspects [s14] and ordered outposts cleared from Areas A and B of the West Bank [s15]. On December 22, 2026, forces cleared an outpost in Area A and detained eight suspects. The same outpost had been cleared before and rebuilt [s16]. It is too early to say whether this will last."
       },
       {
         "title": "Palestinian attacks on Israelis in the West Bank",
@@ -29326,7 +29330,7 @@
       },
       {
         "title": "Sanctions by other governments",
-        "text": "The United Kingdom sanctioned four settlers in February 2024 [s24]. In May 2026 the European Union sanctioned four organizations and three people, including the Nachala Settlement Movement and its director, Daniella Weiss [s25] [s26]. Israel condemned the EU sanctions and said Jews have the right to settle in the West Bank [s26]. The United States imposed sanctions in 2024 and removed them in January 2025 [s22] [s23]."
+        "text": "The United Kingdom sanctioned four settlers in February 2024 [s24]. Canada followed in May 2024, and by June 2026 it had listed 19 people and 12 organizations [s36] [s37]. In May 2026 the European Union sanctioned four organizations and three people, including the Nachala Settlement Movement and its director, Daniella Weiss [s25]. Israel condemned the EU sanctions and said Jews have the right to settle in the West Bank [s26]. The United States imposed sanctions in 2024 and removed them in January 2025 [s22] [s23]."
       }
     ],
     "sources": [
@@ -29619,6 +29623,86 @@
         "archived_url": "",
         "checked": "2026-12-23",
         "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s30",
+        "tier": 1,
+        "title": "Humanitarian Situation Report, 23 July 2026",
+        "publisher": "UN Office for the Coordination of Humanitarian Affairs (OCHA)",
+        "url": "https://www.ochaopt.org/content/humanitarian-situation-report-23-july-2026",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s31",
+        "tier": 1,
+        "title": "West Bank snapshot, 14 September 2026 (casualties and displacement, January 2025 to August 2026)",
+        "publisher": "UN Office for the Coordination of Humanitarian Affairs (OCHA)",
+        "url": "https://www.ochaopt.org/sites/default/files/West%20Bank_info-graphic_14_September_2026.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "partly read: the figures for people killed, 2026-12-23"
+      },
+      {
+        "id": "s32",
+        "tier": 2,
+        "title": "Annus Mirabilis: Actions by the Israeli Government to Annex the West Bank, 2023-2025 (2026)",
+        "publisher": "Peace Now and Kerem Navot",
+        "url": "https://peacenow.org.il/en/annus-mirabilis",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read (the summary page; the 18% is on pages 3 and 23 of the linked PDF); claims checked 2026-12-23"
+      },
+      {
+        "id": "s33",
+        "tier": 2,
+        "title": "HCJ 66192-06-25, Zamel v. Commander of IDF Forces in the West Bank: the petition and the November 15, 2026 judgment",
+        "publisher": "Association for Civil Rights in Israel (ACRI), which brought the case",
+        "url": "https://www.english.acri.org.il/post/remove-a-violent-settler-from-the-west-bank-and-ensure-palestinian-farmers-are-protected",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s34",
+        "tier": 2,
+        "title": "Israel's Supreme Court Criticizes the State's Role in Settler Violence (2026)",
+        "publisher": "Lawfare",
+        "url": "https://www.lawfaremedia.org/article/israel-s-supreme-court-criticizes-the-state-s-role-in-settler-violence",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s35",
+        "tier": 2,
+        "title": "Extremist settler charged with reckless homicide over death of Palestinian activist (6 August 2026)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/extremist-settler-charged-with-reckless-homicide-over-death-of-palestinian-activist/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s36",
+        "tier": 1,
+        "title": "Canada imposes sanctions on perpetrators of extremist settler violence against civilians in West Bank (16 May 2024)",
+        "publisher": "Global Affairs Canada",
+        "url": "https://www.canada.ca/en/global-affairs/news/2024/05/canada-imposes-sanctions-on-perpetrators-of-extremist-settler-violence-against-civilians-in-west-bank.html",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s37",
+        "tier": 1,
+        "title": "Canada imposes fifth round of sanctions on facilitators of extremist settler violence against civilians in West Bank (9 June 2026)",
+        "publisher": "Global Affairs Canada",
+        "url": "https://www.canada.ca/en/global-affairs/news/2026/06/canada-imposes-fifth-round-of-sanctions-on-facilitators-of-extremist-settler-violence-against-civilians-in-west-bank.html",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
       }
     ],
     "review_notes": [],
@@ -29633,7 +29717,8 @@
     "verified_on": "2026-12-23",
     "additions": [
       "Recheck in early 2027: whether administrative detention orders are actually signed for Jewish suspects, and OCHA's full-year 2026 totals.",
-      "Canada's and the EU's 2024 sanctions are left out until their own notices can be opened."
+      "Cite the EU's 2024 sanctions once its own notices can be opened.",
+      "Update the Hathaleen case when the court rules."
     ]
   },
   {
