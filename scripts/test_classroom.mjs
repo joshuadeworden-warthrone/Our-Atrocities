@@ -1,0 +1,136 @@
+// The classroom side of the Research Workspace: guides, assignments in a link, the evidence board, handouts and "Cite this page".
+// Run: python3 -m http.server 8765 (repo root), then node scripts/test_classroom.mjs. OA_SHOTS=folder saves pictures.
+import assert from 'node:assert/strict';
+import {readFileSync, mkdirSync} from 'node:fs';
+import {chromium} from 'playwright';
+const base=process.env.OA_BASE||'http://127.0.0.1:8765/',json=p=>JSON.parse(readFileSync(new URL('../data/'+p+'.json',import.meta.url),'utf8')),shots=process.env.OA_SHOTS;
+if(shots)mkdirSync(shots,{recursive:true});
+// The guides name only published records and known standards, and every lesson has one.
+const good=json('good'),events=[...json('events'),...(good.events||good)],byId=Object.fromEntries(events.map(e=>[e.id,e])),room=json('classroom'),tours=json('tours');
+assert.deepEqual(Object.keys(room.guides).sort(),Object.keys(tours).sort());
+for(const [k,g] of Object.entries(room.guides)){g.core.forEach(id=>assert.equal(byId[id]?.status,'published',k+' uses '+id));g.standards.forEach(s=>assert(room.standards[s],s));
+ const days={};g.plan.forEach(p=>days[p[0]]=(days[p[0]]||0)+p[2]);assert.equal(Object.keys(days).length,g.periods,k+' periods');Object.values(days).forEach(n=>assert.equal(n,45,k+' minutes'));}
+// Every quote in a case is in its record word for word, every source named exists, and every document can be weighed in class.
+const cases=json('cases').cases,media=json('media').events,flat=v=>typeof v==='string'?[v]:v&&typeof v==='object'?Object.values(v).flatMap(flat):[],strip=t=>t.replace(/[“”"‘’']/g,'');
+for(const [k,c] of Object.entries(cases)){const e=byId[c.record];assert.equal(e?.status,'published',k);const {changelog,...rest}=e,all=flat(rest).map(strip),ids=new Set(e.sources.map(s=>s.id)),docs=[...c.one,...c.two];
+ assert.equal(c.options.length,3);assert(c.options[c.answer]);assert(c.one.length>1&&c.two.length>2&&c.gaps.length>2,k);
+ for(const t of [c.shows,c.open,c.people,...c.gaps.map(g=>g.found),...docs.flatMap(d=>[d.text,d.held])]){for(const [,x] of t.matchAll(/“([^”]+)”/g)){const y=strip(x).replace(/[.,]$/,'');assert(all.some(s=>s.includes(y)),`${k}: not in the record: ${x}`);}for(const [,s] of t.matchAll(/\[(s\d+)\]/g))assert(ids.has(s),`${k}: no source ${s}`);}
+ for(const d of docs){assert(ids.has(d.s),k);assert(['officials','records','witnesses'].includes(d.role),k);if(d.photo!=null)assert(media[c.record][d.photo],k);}}
+const browser=await chromium.launch({args:['--no-sandbox']});
+const run=async(name,opts,fn)=>{if(!name.includes(process.env.OA_ONLY||''))return;const c=await browser.newContext({deviceScaleFactor:shots?2:1,permissions:['clipboard-read','clipboard-write'],...opts});await c.route(/wikimedia|loc\.gov/,r=>r.abort());const page=await c.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ try{await fn(page,c);assert.deepEqual(errors,[]);console.log('Passed '+name);}catch(e){e.message=name+' at '+page.url().slice(0,200)+': '+e.message;throw e;}finally{await c.close();}};
+const shot=async(page,name,full)=>{if(shots)await page.screenshot({path:`${shots}/${name}.png`,fullPage:!!full});};
+const open=async(page,h)=>{await page.goto(base+'workspace.html#'+h);await page.waitForSelector('.rooms,.paper');};
+const laptop={viewport:{width:1440,height:900}},phone={viewport:{width:390,height:844},isMobile:true,hasTouch:true};
+const wide=page=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+try{
+ await run('sentences keep their sources and are not cut at abbreviations',laptop,async page=>{
+  await open(page,'research');
+  const r=await page.evaluate(()=>OAClassroom.sentences("Only Lt. William Calley was convicted. [s2] U.S. troops left on Dec. 4. He said 'no.' [s3] It ended."));
+  assert.deepEqual(r,['Only Lt. William Calley was convicted. [s2]','U.S. troops left on Dec. 4.',"He said 'no.' [s3]",'It ended.']);
+  // Every word of every record survives the split, and every source named beside a passage exists.
+  const bad=await page.evaluate(async()=>{const es=await (await fetch('data/events.json')).json(),out=[];for(const e of es){for(const k of ['what_happened','who_was_affected','what_the_records_show']){const t=e.sections[k]||'';if(OAClassroom.sentences(t).join(' ').replace(/\s+/g,'')!==t.replace(/\s+/g,''))out.push(e.id+' '+k);}for(const p of OAClassroom.passages(e))for(const s of p.sources)if(!e.sources.some(x=>x.id===s))out.push(e.id+' '+s);}return out;});
+  assert.deepEqual(bad,[]);
+ });
+ await run('a teacher builds an assignment and a student answers it',laptop,async(page,c)=>{
+  await open(page,'teach');assert.equal(await page.locator('.lesson').count(),9);await shot(page,'classroom-teachers',true);
+  await page.click('[data-room="from-lesson"][data-id="secrets"]');await page.waitForSelector('#b-title');
+  assert.equal(await page.inputValue('#b-title'),tours.secrets.title);
+  await page.fill('#b-due','Friday');await page.fill('#b-note','Read two records.\n<img src=x onerror=alert(1)>');
+  await page.fill('#b-find','my lai');await page.click('#b-hits .find-row >> nth=0');assert.equal(await page.locator('#b-records li').count(),6);
+  await page.click('[data-room="b-drop-q"][data-id="1"]');assert.equal(await page.locator('.b-qs li').count(),4);
+  await page.locator('#b-sources summary').first().click();await page.locator('[data-bs]').first().check();
+  await page.click('[data-room="qr"]');await page.waitForSelector('.qr svg');await page.evaluate(()=>scrollTo(0,370));await shot(page,'classroom-builder');
+  await page.click('[data-room="copy-link"]');const link=await page.evaluate(()=>navigator.clipboard.readText());assert.match(link,/#assignment=[\w-]+$/);
+  const s=await c.newPage();await s.goto(link);await s.waitForSelector('.work-q');
+  assert.equal(await s.locator('.work-note img').count(),0);assert.equal(await s.locator('.work-q').count(),4);assert.match(await s.locator('.room-notice').textContent(),/not by Our Atrocities/);
+  await s.locator('[data-answer="0"]').fill('By asking for the record.');await s.fill('#work-name','A. Student');await shot(s,'classroom-assignment');
+  await s.reload();await s.waitForSelector('.work-q');assert.equal(await s.locator('[data-answer="0"]').inputValue(),'By asking for the record.');
+  await s.click('[data-room="work-board"]');await s.waitForSelector('#board-question');assert.equal(await s.inputValue('#board-question'),room.guides.secrets.question);
+  await s.goto(base+'workspace.html#assignments');await s.waitForSelector('.desk-item');assert.match(await s.locator('.desk-item').textContent(),/1 of 4/);
+  await s.click('.desk-item a');await s.waitForSelector('.work-q');await s.locator('text=Print or save as PDF').click();await s.waitForSelector('.paper');assert.match(await s.textContent('.paper'),/A\. Student[\s\S]*By asking for the record/);
+  await s.goto(base+'workspace.html#assignments');await s.click('[data-room="clear"]');await s.click('[data-room="clear"]');assert.equal(await s.evaluate(()=>localStorage.getItem('oa-boards')||localStorage.getItem('oa-assignments')),null);
+ });
+ await run('broken and hostile assignment links are refused',laptop,async page=>{
+  await open(page,'assignment=not-a-link');assert.match(await page.textContent('#desk-content'),/broken or incomplete/);
+  const code=await page.evaluate(()=>OAClassroom.encode({t:'<b>x</b>'.repeat(99),q:['<script>window.bad=1</script>',7,null],r:['my-lai-massacre','../evil','constructor'],s:['my-lai-massacre:s1','x:y']}));
+  await open(page,'assignment='+code);await page.waitForSelector('.work-q');
+  assert.equal(await page.locator('[data-read]').count(),1);assert.equal(await page.locator('.work-q').count(),1);assert.equal(await page.evaluate(()=>window.bad),undefined);
+ });
+ await run('an investigator case from first folder to report',laptop,async(page,c)=>{
+  await open(page,'cases');assert.equal(await page.locator('.lesson').count(),Object.keys(cases).length);await shot(page,'cases');
+  await open(page,'cases/treatment');const T=cases.treatment,docs=[...T.one,...T.two],text=()=>page.textContent('#desk-content');
+  // Nothing on the page gives the answer away before the end.
+  assert.equal(await page.locator('.exhibit').count(),2);assert(!(await text()).includes('Buxtun'));assert(!(await text()).includes('What the records show'));await shot(page,'case-start',true);
+  await page.click('[data-case="open"]');assert.match(await page.textContent('#desk-status'),/first answer/);
+  await page.check('[data-trust="1"][value="doubt"]');await page.check('[data-sign="1"][value="gain"]');await page.fill('[data-case-why="1"]','They needed the men to <b>come</b>.');
+  await page.check('[data-case-answer="first"][value="2"]');await page.click('[data-case="open"]');assert.equal(await page.locator('.exhibit').count(),3);
+  await page.click('[data-case="next"]');assert.equal(await page.locator('.exhibit').count(),3,'must say where they stand first');
+  for(let n=3;n<docs.length;n++){await page.check(`[data-case-now="${n}"][value="${n>3?1:2}"]`);if(n===5)await shot(page,'case-clue',true);await page.click('[data-case="next"]');assert.equal(await page.locator('.exhibit').count(),n+1);}
+  assert.equal(await page.locator('[data-case="next"]').count(),0);await page.reload();await page.waitForSelector('#case-final');assert.equal(await page.locator('.exhibit').count(),docs.length);
+  await page.check('[data-case-gap="0"]');await page.fill('[data-case-ask]','Who signed the letters?');await page.check('[data-case-answer="final"][value="1"]');await page.fill('[data-case-because="final"]','The memo was private.');
+  for(const n of [1,3,5])await page.check(`[data-case-key="${n}"]`);await page.locator('[data-case-key="6"]').click();assert.equal(await page.locator('[data-case-key]:checked').count(),3);
+  await page.click('[data-case="done"]');const t=await text();for(const x of [/What the records show/,/Document 4 \(Dr\. Irwin Schatz\) moved you to/,/You leaned on document 1/,/You asked for this/,/Who signed the letters/,/come<\/b>/])assert.match(t,x);
+  await page.evaluate(()=>scrollTo(0,300));await shot(page,'case-reveal',true);
+  await page.click('.case-shows a[href*="print/case/"]');await page.waitForSelector('.paper');assert.match(await page.textContent('.paper'),/How my thinking moved[\s\S]*The memo was private|The memo was private[\s\S]*How my thinking moved/);
+  // The backup carries the case; the board takes its key evidence.
+  await open(page,'research');const [d]=await Promise.all([page.waitForEvent('download'),page.click('[data-desk-action="backup"]')]);const file=await d.path();
+  await page.evaluate(()=>localStorage.clear());await page.reload();await page.waitForSelector('#desk-import');await page.setInputFiles('#desk-import',{name:'b.json',mimeType:'application/json',buffer:readFileSync(file)});await page.waitForFunction(()=>/merged/i.test(document.querySelector('#desk-status').textContent));
+  await open(page,'cases/treatment');await page.waitForSelector('.case-shows');assert.match(await text(),/Document 4/);await page.click('[data-case="board"]');await page.waitForSelector('.ev-card');assert.equal(await page.locator('.ev-card').count(),3);
+  await page.evaluate(()=>localStorage.clear());
+  for(const id of Object.keys(cases)){await open(page,'cases/'+id);assert.equal(await page.locator('.exhibit').count(),cases[id].one.length);for(const k of ['casefile','team','home']){await page.goto(base+'workspace.html#print/'+k+'/'+id);await page.waitForFunction(t=>document.querySelector('.paper h1')&&document.querySelector('.paper').textContent.includes(t),cases[id].title);assert(!/undefined|\[s\d/.test(await page.textContent('.paper')),k+' '+id);}}
+  await page.goto(base+'workspace.html#print/team/treatment');await page.waitForFunction(()=>/Team version/.test(document.querySelector('.paper').textContent));assert.equal(await page.locator('.paper .p-doc').count(),docs.length);
+  if(shots)await page.pdf({path:shots+'/team.pdf',format:'Letter'});
+ });
+ await run('a teacher sees what is in a lesson, saves work and assigns a case',laptop,async(page,c)=>{
+  await open(page,'teach');const n=await page.locator('.lesson').count();await page.check('[data-avoid="torture"]');assert((await page.locator('.lesson').count())<n);await page.uncheck('[data-avoid="torture"]');assert.equal(await page.locator('.lesson').count(),n);
+  const g=page.locator('[data-room="gentler"]').first(),k=await g.getAttribute('data-id');await g.click();await page.waitForSelector('#b-title');const kept=await page.locator('#b-records li').count();assert(kept>1&&kept<room.guides[k].core.length);
+  await page.click('[data-room="keep"]');assert.equal(await page.locator('.kept li').count(),1);
+  const first=await page.locator('#b-records li b').nth(1).textContent();await page.locator('[data-room="b-up-record"]').first().click();assert.equal(await page.locator('#b-records li b').first().textContent(),first);
+  await page.selectOption('#b-choose','1');await page.selectOption('#b-case','tonkin');await shot(page,'builder',true);await page.click('[data-room="copy-link"]');const link=await page.evaluate(()=>navigator.clipboard.readText());
+  const s=await c.newPage();await s.goto(link);await s.waitForSelector('.work-q');assert.match(await s.textContent('#desk-content'),/Was there a second attack[\s\S]*Choose any 1/);await s.click('a[href="workspace.html#cases/tonkin"]');await s.waitForSelector('.exhibit');
+  for(const k of Object.keys(tours))for(const h of ['preview','home']){await page.goto(base+'workspace.html#print/'+h+'/'+k);await page.waitForFunction(x=>document.querySelector('.paper')&&location.hash.endsWith(x),k);assert(!/undefined|\[s\d/.test(await page.textContent('.paper')),h+' '+k);}
+  await page.goto(base+'workspace.html#print/preview/us');await page.waitForFunction(()=>/hardest/.test(document.querySelector('.paper').textContent));await shot(page,'preview',true);await page.goto(base+'workspace.html#print/home/treatment');await page.waitForFunction(()=>/Dear families/.test(document.querySelector('.paper').textContent));await shot(page,'home',true);
+ });
+ await run('the evidence board from record to outline',laptop,async(page,c)=>{
+  await page.goto(base+'events/my-lai-massacre.html');await page.click('.record-board');await page.waitForSelector('.find-line');assert.match(await page.textContent('.find-title'),/My Lai/);
+  await page.fill('#board-question','How did the truth about My Lai come out?');await page.fill('#board-claim','It took people inside the Army and the press together.');
+  const n=async(t,to)=>{const l=page.locator('.find-line',{hasText:t}).first();await l.locator(`[data-to="${to}"]`).click();};
+  await n('Commanders covered up','for');await n('There is not a day','against');await n('Over several hours','context');
+  assert.equal(await page.locator('.ev-card').count(),3);assert.equal(await page.locator('.on-board').count(),3);
+  await page.locator('.is-for [data-why]').fill('Shows the Army did not tell the public itself.');
+  await page.locator('.own-words summary').first().click();await page.selectOption('#own-source','s6');await page.fill('#own-text','Exact words from the letter');await page.fill('#own-page','Page 1');await page.locator('.own-words:has(#own-text) [data-to="for"]').click();
+  assert.equal(await page.locator('.is-for .ev-card').count(),2);await page.evaluate(()=>scrollTo(0,360));await shot(page,'classroom-board');
+  await page.locator('.is-context [data-move]').selectOption('against');assert.equal(await page.locator('.is-against .ev-card').count(),2);
+  await page.locator('.is-against .ev-card').first().dragTo(page.locator('.is-context'));assert.equal(await page.locator('.is-context .ev-card').count(),1);
+  await page.reload();await page.waitForSelector('.ev-card');assert.equal(await page.locator('.ev-card').count(),4);assert.match(await page.locator('.is-for [data-why]').first().inputValue(),/did not tell/);
+  await page.locator('.is-for .ev-card [data-drop-card]').first().click();assert.equal(await page.locator('.ev-card').count(),3);await page.click('#undo');assert.equal(await page.locator('.ev-card').count(),4);
+  await page.locator('.is-for [data-up]').nth(1).click();assert.match(await page.locator('.is-for .ev-card').first().textContent(),/Exact words from the letter/);assert.match(await page.textContent('#board-check'),/of 6/);
+  await open(page,'board&add=my-lai-massacre');await page.waitForSelector('#line-q');
+  await page.fill('#line-q','Thompson');assert(await page.locator('.find-line:visible').count()<await page.locator('.find-line').count());await page.fill('#line-q','');
+  await page.locator('#note-text').evaluate(e=>e.closest('details').open=true);await page.fill('#note-text','Why did it take a year?');await page.locator('details:has(#note-text) [data-to="context"]').click();assert.equal(await page.locator('.ev-card').count(),5);
+  await page.click('text=Make my outline');await page.waitForSelector('.paper');const t=await page.textContent('.paper');assert.match(t,/Works Cited/);assert.match(t,/“My Lai Massacre\.” Our Atrocities, 22 Dec\. 2026/);assert.match(t,/Ron Ridenhour/);
+  await page.selectOption('#paper-style','apa');await page.waitForFunction(()=>/References/.test(document.querySelector('.paper').textContent));assert.match(await page.textContent('.paper'),/Our Atrocities\. \(2026, December 22\)\. My Lai Massacre\. Retrieved/);await shot(page,'classroom-outline',true);
+  await page.click('[data-room="copy-paper"]');await page.waitForFunction(()=>/Copied/.test(document.querySelector('#desk-status').textContent));assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/How did the truth/);
+  // The backup in "My research" carries the board, and brings it back.
+  await open(page,'research');const [d]=await Promise.all([page.waitForEvent('download'),page.click('[data-desk-action="backup"]')]);const file=await d.path();
+  await page.evaluate(()=>localStorage.clear());await page.reload();await page.waitForSelector('#desk-import');await page.setInputFiles('#desk-import',{name:'b.json',mimeType:'application/json',buffer:readFileSync(file)});
+  await page.waitForFunction(()=>/merged/i.test(document.querySelector('#desk-status').textContent));await open(page,'board');await page.waitForSelector('.ev-card');assert.equal(await page.locator('.ev-card').count(),5);
+ });
+ await run('every handout opens and prints alone on white paper',laptop,async page=>{
+  for(const h of [...Object.keys(tours).flatMap(k=>['guide/'+k,'quiz/'+k]),'packet/my-lai-massacre','said/gulf-of-tonkin-incident','source','organizer']){await open(page,'print/'+h);await page.waitForSelector('.paper h1');const t=await page.textContent('.paper');assert(!/undefined|\[object|\[s\d/.test(t),h);}
+  if(shots){await page.goto(base+'workspace.html#print/guide/secrets');await page.waitForSelector('.paper');await shot(page,'classroom-guide',true);await page.goto(base+'workspace.html#print/said/gulf-of-tonkin-incident');await page.waitForFunction(()=>/They said, the/.test(document.querySelector('.paper h1').textContent));await shot(page,'classroom-said',true);}
+  await page.emulateMedia({media:'print'});for(const s of ['.site-header','.footer','.paper-bar'])assert.equal(await page.locator(s).isVisible(),false,s);assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(255, 255, 255)');
+  if(shots)await page.pdf({path:shots+'/said.pdf',format:'Letter'});
+ });
+ await run('Cite this page on records, histories and people',laptop,async page=>{
+  for(const [p,m] of [['events/my-lai-massacre.html',/“My Lai Massacre\.” Our Atrocities, 22 Dec\. 2026, .*events\/my-lai-massacre\.html\. Accessed/],['history/france.html',/history\/france\.html/],['people/richard-nixon.html',/people\/richard-nixon\.html/]]){
+   await page.goto(base+p);if(await page.locator('#ack').count())await page.click('#ack');await page.click('[data-cite-title]');assert.match(await page.textContent('#oa-cite-mla'),m);assert.match(await page.textContent('#oa-cite-chicago'),/^Our Atrocities\. “/);
+   if(/my-lai/.test(p)){await page.waitForTimeout(300);await shot(page,'cite-this-page');}
+   await page.click('[data-cite-copy="mla"]');await page.waitForFunction(()=>/copied/.test(document.querySelector('.oa-cite-status').textContent));assert.match(await page.evaluate(()=>navigator.clipboard.readText()),m);await page.click('[data-cite-close]');assert.equal(await page.locator('.oa-cite').isVisible(),false);}
+ });
+ await run('nothing runs off a phone screen',phone,async page=>{
+  for(const h of ['research','board&add=my-lai-massacre','assignments','teach','teach/build','cases','cases/treatment','cases/tonkin','print/guide/us','print/preview/us','print/team/treatment','print/organizer']){await open(page,h);await page.waitForTimeout(150);assert((await wide(page))<=0,h+' is '+await wide(page)+'px too wide');}
+  await open(page,'board&add=my-lai-massacre');await page.waitForSelector('.find-line');await page.locator('[data-to="for"]').first().click();await shot(page,'classroom-phone-board');await open(page,'teach');await page.waitForSelector('.lesson');await shot(page,'classroom-phone-teachers');
+ });
+}finally{await browser.close();}

@@ -1,0 +1,811 @@
+{
+ "_note": "Be the investigator: cases for the Research Workspace, shown by assets/js/cases.js. one = what officials said, two = what else was known. Every quote must be word for word in the record, beside the source named in s. held = how the document held up, shown at the end. hide = do not link the source until the end, because its title or page gives the answer away. role = which team reads it in class. gaps = what is missing from the file, with what the record says about it (empty when the record does not answer). people = who was harmed. photo = a picture from data/media.json. The documents in two arrive one at a time. scripts/test_classroom.mjs checks all of this.",
+ "cases": {
+  "president": {
+   "record": "watergate-cover-up",
+   "title": "The president’s word",
+   "when": "1972 to 1974",
+   "grades": "Grades 8 to 12",
+   "content": "No violence",
+   "scene": "On June 17, 1972, five men are arrested inside the Democratic Party’s offices in Washington. An election is five months away. The president says that nobody in the White House had anything to do with it.",
+   "question": "Was the president part of a cover-up?",
+   "options": [
+    "No, aides kept it from him",
+    "Yes, within days of the break-in",
+    "The evidence cannot settle it"
+   ],
+   "one": [
+    {
+     "by": "President Richard Nixon",
+     "when": "August 29, 1972",
+     "kind": "News conference",
+     "text": "“… no one in the White House Staff, no one in this Administration, presently employed, was involved.”",
+     "s": "s8",
+     "held": "Nixon’s own tape from two months earlier shows him agreeing to use the CIA to block the FBI. [s2] His chief of staff was later convicted. [s10]",
+     "role": "officials"
+    },
+    {
+     "by": "President Richard Nixon",
+     "when": "August 29, 1972",
+     "kind": "The same news conference",
+     "text": "“What really hurts is if you try to cover it up.”",
+     "s": "s8",
+     "held": "He had been part of the cover-up since June. [s2]",
+     "role": "officials"
+    },
+    {
+     "by": "President Richard Nixon",
+     "when": "November 17, 1973",
+     "kind": "Questions from newspaper editors",
+     "text": "“Well, I am not a crook.”",
+     "s": "s7",
+     "held": "A denial tells you what someone wants believed. It has to be tested against something the speaker does not control.",
+     "role": "officials"
+    }
+   ],
+   "two": [
+    {
+     "by": "John Dean, White House counsel",
+     "when": "March 21, 1973",
+     "kind": "Recorded conversation",
+     "text": "Told Nixon there was “a cancer—within—close to the presidency.” He warned of “continued blackmail” by the burglars.",
+     "s": "s1",
+     "held": "Dean had taken part in the cover-up himself, so he had reasons to shift blame. [s1] The tape matters because it does not depend on his memory. [s9]",
+     "hide": 1,
+     "role": "witnesses"
+    },
+    {
+     "by": "Alexander Butterfield, White House aide",
+     "when": "July 1973",
+     "kind": "Testimony to the Senate",
+     "text": "Revealed that the White House had a taping system.",
+     "s": "s1",
+     "held": "This changed the case. From here on, words could be checked against a recording. [s1]",
+     "hide": 1,
+     "role": "witnesses"
+    },
+    {
+     "by": "The U.S. Supreme Court",
+     "when": "July 24, 1974",
+     "kind": "Unanimous ruling",
+     "text": "Ruled that executive privilege did not cover the subpoenaed tapes.",
+     "s": "s6",
+     "held": "The ruling did not say what was on the tapes. It made sure that people could find out. [s6]",
+     "role": "records"
+    },
+    {
+     "by": "President Nixon, on tape",
+     "when": "June 23, 1972",
+     "kind": "White House recording",
+     "text": "Six days after the arrests, he quickly agreed to a plan to have the CIA ask the FBI to stop its investigation.",
+     "s": "s2",
+     "held": "This is the strongest evidence in the folder: his own voice, at the time, not meant for the public. [s2]",
+     "hide": 1,
+     "role": "records"
+    }
+   ],
+   "answer": 1,
+   "shows": "Nixon was part of the cover-up within a week of the break-in. The June 23 tape, released in August 1974, led members of his own party to call on him to step down or face impeachment. [s2]",
+   "open": "President Ford pardoned Nixon on September 8, 1974, so the former president was never tried. [s5] Was that right for the country?",
+   "people": "Democratic Party officials and campaigns were spied on and sabotaged. The public was lied to.",
+   "gaps": [
+    {
+     "q": "Did anyone inside the government try to keep the investigation going?",
+     "found": "Yes. Nixon ordered the special prosecutor, Archibald Cox, fired. The attorney general and his deputy resigned rather than do it. [s1][s9]"
+    },
+    {
+     "q": "Did a court ever hear the case against the president?",
+     "found": "No. President Ford pardoned him on September 8, 1974. [s5]"
+    },
+    {
+     "q": "Did he know about the break-in before it happened?",
+     "found": ""
+    }
+   ]
+  },
+  "removal": {
+   "record": "trail-of-tears",
+   "title": "Without any apparent reluctance",
+   "when": "1830 to 1838",
+   "grades": "Grades 7 to 12",
+   "content": "Forced removal and mass death, with no graphic detail",
+   "scene": "It is December 1838. The president tells Congress that the removal of the Cherokee people from their land has gone well. You have the letters, the treaty and the count of who objected.",
+   "question": "Did the Cherokee Nation agree to leave?",
+   "options": [
+    "Yes, by a treaty the Nation accepted",
+    "No, the Nation refused and was forced out",
+    "The evidence cannot settle it"
+   ],
+   "one": [
+    {
+     "by": "President Andrew Jackson",
+     "when": "December 6, 1830",
+     "kind": "Message to Congress",
+     "text": "“It gives me pleasure to announce to Congress that the benevolent policy of the Government, steadily pursued for nearly thirty years, in relation to the removal of the Indians beyond the white settlements is approaching to a happy consummation.”",
+     "s": "s2",
+     "held": "Look at the words he chose: “benevolent” and “happy”. They tell you how he wanted removal to be seen, not how the people removed saw it.",
+     "role": "officials"
+    },
+    {
+     "by": "President Martin Van Buren",
+     "when": "December 3, 1838",
+     "kind": "Message to Congress",
+     "text": "Said the Cherokees “have emigrated without any apparent reluctance.”",
+     "s": "s5",
+     "held": "More than 15,000 had protested the treaty, and soldiers had to round families up into stockades. [s1]",
+     "role": "officials"
+    }
+   ],
+   "two": [
+    {
+     "by": "John Ross, principal chief of the Cherokee Nation",
+     "when": "September 28, 1836",
+     "kind": "Letter to Congress",
+     "text": "Wrote that the Treaty of New Echota “is not the act of our Nation.”",
+     "s": "s3",
+     "held": "He was the elected leader, so he could speak for the Nation. He also had a strong interest in the outcome. The number of people who protested supports him. [s1]",
+     "role": "witnesses"
+    },
+    {
+     "by": "U.S. officials and a small group of Cherokees",
+     "when": "December 1835",
+     "kind": "Treaty of New Echota",
+     "text": "None of the Cherokees who signed were elected Cherokee officials. The Senate approved it by one vote.",
+     "s": "s1",
+     "held": "A signed treaty looks like agreement. You have to ask who signed, and who gave them the right to. [s1]",
+     "hide": 1,
+     "role": "records"
+    },
+    {
+     "by": "Cherokee people",
+     "when": "Before the removal",
+     "kind": "Protest against the treaty",
+     "text": "More than 15,000 protested it.",
+     "s": "s1",
+     "held": "This is the clearest sign of what the Nation as a whole wanted. [s1]",
+     "hide": 1,
+     "role": "witnesses"
+    },
+    {
+     "by": "Federal troops and state militias",
+     "when": "From May 1838",
+     "kind": "Military operation",
+     "text": "Rounded Cherokee families into stockades and forced them west.",
+     "s": "s1",
+     "held": "People who go willingly do not have to be rounded up. [s1]",
+     "hide": 1,
+     "role": "records"
+    }
+   ],
+   "answer": 1,
+   "shows": "The Nation refused. A small group signed without authority, and soldiers forced families out. [s1]",
+   "open": "No one knows the true number of deaths. The most cited estimate is about 4,000, and some historians argue it was higher. [s1]",
+   "people": "The Cherokee Nation, and the Muscogee (Creek), Chickasaw, Choctaw and Seminole nations removed under the same policy. The Cherokee Nation is still asking the House of Representatives to seat the delegate that the 1835 treaty promised. [s7]",
+   "gaps": [
+    {
+     "q": "What did the courts say about Cherokee land?",
+     "found": "The Supreme Court ruled that the Cherokee Nation was sovereign and that Georgia’s laws had no force there. Georgia ignored the ruling and Jackson did not enforce it. [s4]"
+    },
+    {
+     "q": "How many people died?",
+     "found": "No one knows the true number. A missionary doctor estimated more than 4,000. [s1]"
+    },
+    {
+     "q": "What did families say, in their own words, as they were taken?",
+     "found": ""
+    }
+   ]
+  },
+  "necessity": {
+   "record": "japanese-american-incarceration",
+   "title": "Military necessity",
+   "when": "1942 to 1944",
+   "grades": "Grades 7 to 12",
+   "content": "Forced removal and racism, with no graphic detail",
+   "scene": "After the attack on Pearl Harbor, about 120,000 people of Japanese ancestry on the West Coast are ordered from their homes. The Army says the country’s safety depends on it. The case reaches the Supreme Court.",
+   "question": "Was the removal a military necessity?",
+   "options": [
+    "Yes, there was real evidence of danger",
+    "No, officials had evidence against it",
+    "The evidence cannot settle it"
+   ],
+   "one": [
+    {
+     "by": "Gen. John DeWitt",
+     "when": "February 1942",
+     "kind": "Recommendation to remove people",
+     "text": "Said the lack of any sabotage so far was a “disturbing and confirming indication that such action will be taken.”",
+     "s": "s1",
+     "held": "Test the logic. If no sabotage proves danger, what would prove safety? The commission found “not a single documented act of espionage, sabotage or fifth column activity”. [s1]",
+     "role": "officials"
+    },
+    {
+     "by": "Gen. DeWitt’s Final Report",
+     "when": "Released January 1944",
+     "kind": "Published Army report",
+     "text": "“no ready means existed for determining the loyal and the disloyal with any degree of safety”.",
+     "s": "s5",
+     "held": "This was a changed version. The first one was burned, and it gave a different reason. [s5]",
+     "hide": 1,
+     "role": "officials"
+    },
+    {
+     "by": "The government’s lawyers",
+     "when": "1944",
+     "kind": "Case at the Supreme Court",
+     "text": "Claimed that Japanese Americans had used radio transmitters to contact enemy submarines.",
+     "s": "s4",
+     "held": "The FBI and the FCC had already discredited those claims. The Court was not told. [s4]",
+     "hide": 1,
+     "role": "officials"
+    }
+   ],
+   "two": [
+    {
+     "by": "The FBI and Naval Intelligence",
+     "when": "Early 1942",
+     "kind": "Advice inside the government",
+     "text": "Said the situation called for no more than watching suspicious people and reviewing individuals.",
+     "s": "s1",
+     "held": "These were the agencies whose job was to catch spies. The commission found that they were ignored. [s1]",
+     "role": "records"
+    },
+    {
+     "by": "Attorney General Francis Biddle",
+     "when": "Early 1942",
+     "kind": "Argument inside the government",
+     "text": "Argued that exclusion was unnecessary.",
+     "s": "s1",
+     "held": "He objected, but did not tell the president that, without military need, it would be unconstitutional. [s1]",
+     "role": "witnesses"
+    },
+    {
+     "by": "The first version of Gen. DeWitt’s report",
+     "when": "A surviving copy was found in 1982",
+     "kind": "Army document",
+     "text": "Said it was “impossible to establish the identity of the loyal and the disloyal,”.",
+     "s": "s5",
+     "held": "This undercut the claim that there had been too little time to tell. The first version was burned, but one copy survived. [s5]",
+     "hide": 1,
+     "role": "records"
+    }
+   ],
+   "answer": 1,
+   "shows": "The congressional commission found that the order “was not justified by military necessity”. It named “race prejudice, war hysteria and a failure of political leadership.” [s1]",
+   "open": "The Supreme Court upheld the exclusion in 1944. In 2018 Chief Justice Roberts wrote that the ruling “was gravely wrong the day it was decided.” [s3] What should happen when a court rules on facts it was not given?",
+   "people": "About 120,000 people, including children and the elderly. Many lost homes, farms and businesses. [s1] In 1988 the United States apologized and paid $20,000 to each surviving person. [s2]",
+   "gaps": [
+    {
+     "q": "Did each person get a hearing?",
+     "found": "No. They were sent to assembly centers and then camps, without charges or individual hearings. [s1]"
+    },
+    {
+     "q": "Did anyone warn that the Supreme Court was not being told everything?",
+     "found": "Yes. Justice Department attorneys warned that leaving out a Naval Intelligence report “might approximate the suppression of evidence.” [s4]"
+    },
+    {
+     "q": "When did leaders decide it was no longer needed?",
+     "found": "By spring 1943 the War Department’s leaders had concluded that exclusion was no longer justified. The president waited until after the November 1944 election. [s1]"
+    }
+   ]
+  },
+  "tonkin": {
+   "record": "gulf-of-tonkin-incident",
+   "title": "The night of August 4",
+   "when": "1964",
+   "grades": "Grades 9 to 12",
+   "content": "War, with no graphic detail",
+   "scene": "Two U.S. destroyers are off the coast of North Vietnam. Two days ago, on August 2, torpedo boats attacked one of them, the Maddox. Tonight, in darkness and bad weather, both ships report a second attack. Within days Congress will vote on giving the president broad power to use force.",
+   "question": "Was there a second attack on August 4?",
+   "options": [
+    "Yes, the ships were attacked again",
+    "No, the second attack did not happen",
+    "The evidence cannot settle it"
+   ],
+   "one": [
+    {
+     "by": "President Lyndon Johnson",
+     "when": "August 4, 1964",
+     "kind": "Speech to the nation",
+     "text": "Said that hostile boats had attacked “two U.S. destroyers with torpedoes” that day.",
+     "s": "s5",
+     "held": "The National Security Agency’s own historian later concluded that no attack took place on August 4. [s1]",
+     "role": "officials"
+    },
+    {
+     "by": "Defense Secretary Robert McNamara",
+     "when": "August 6, 1964",
+     "kind": "Statement to the Senate",
+     "text": "Said the Navy “was not aware of, any South Vietnamese actions.”",
+     "s": "s4",
+     "held": "U.S.-backed commandos had raided the coast days before. [s1] In private, McNamara had told Johnson there was “no question” that the raids had a bearing on the attack. [s4]",
+     "hide": 1,
+     "role": "officials"
+    },
+    {
+     "by": "The U.S. Senate and House",
+     "when": "August 7, 1964",
+     "kind": "Vote on a resolution",
+     "text": "Congress passed the resolution. Only two senators, Wayne Morse and Ernest Gruening, voted no.",
+     "s": "s3",
+     "held": "A vote shows what Congress believed or wanted. It does not show what happened at sea. Congress repealed the resolution in January 1971. [s7]",
+     "role": "officials"
+    }
+   ],
+   "two": [
+    {
+     "by": "Capt. John Herrick, on the USS Maddox",
+     "when": "August 4, 1964",
+     "kind": "Cable from the ship",
+     "text": "Reported that his review “makes many reported contacts and torpedoes fired appear doubtful.”",
+     "s": "s4",
+     "held": "This came from the officer on the spot, the same night. He later cabled that he was certain the first ambush that night was real, so his messages pull in two directions. [s4]",
+     "hide": 1,
+     "role": "witnesses"
+    },
+    {
+     "by": "James Stockdale, a Navy pilot over the scene",
+     "when": "Written years later",
+     "kind": "Later account",
+     "text": "Saw no enemy boats. He wrote that “our destroyers were just shooting at phantom targets.”",
+     "s": "s4",
+     "held": "He was an eyewitness from the air, though he wrote it down long afterward. It fits what the intercepts show. [s4]",
+     "hide": 1,
+     "role": "witnesses"
+    },
+    {
+     "by": "President Johnson",
+     "when": "Later, in private",
+     "kind": "Private remark",
+     "text": "Said that the sailors “were just shooting at flying fish.”",
+     "s": "s4",
+     "held": "It is a private remark, not proof of what happened. It does show doubt that the public did not hear. [s4]",
+     "hide": 1,
+     "role": "officials"
+    },
+    {
+     "by": "Robert Hanyok, historian at the National Security Agency",
+     "when": "Declassified in 2005",
+     "kind": "Study of the secret intercepts",
+     "text": "Found that officials were given only the reports that backed up an attack. Nearly 90 percent of the relevant intercepts were left out.",
+     "s": "s1",
+     "held": "This is the strongest evidence in the folder. The agency’s own historian worked from its own files, and the finding does not flatter the agency. [s1]",
+     "hide": 1,
+     "role": "records"
+    },
+    {
+     "by": "Gen. Vo Nguyen Giap of Vietnam, to McNamara",
+     "when": "November 1995",
+     "kind": "Meeting in Hanoi",
+     "text": "Told McNamara that on August 4 there was “absolutely nothing.”",
+     "s": "s6",
+     "held": "He led the other side, so he had reasons of his own. His answer counts for more because U.S. records say the same. [s6]",
+     "hide": 1,
+     "role": "witnesses"
+    }
+   ],
+   "answer": 1,
+   "shows": "The second attack did not happen. The intercepts, taken together, “would have told the story that no attack occurred.” [s4]",
+   "open": "People still argue about why. The agency’s history found that the intelligence was mishandled and presented selectively, but did not conclude that it was a deliberate fabrication from the top. [s1]",
+   "people": "The resolution became the legal basis for a much larger war in Vietnam. The people killed in it are counted in the Vietnam War record.",
+   "gaps": [
+    {
+     "q": "Did the defense secretary tell the president about the ship’s doubts?",
+     "found": "No. He did not tell President Johnson about them. [s3]"
+    },
+    {
+     "q": "Why did it take so long for the secret intercepts to come out?",
+     "found": "The NSA resisted releasing its files on the incident. They came out in 2005, 41 years after the vote. [s2]"
+    },
+    {
+     "q": "Did someone shape the reports on purpose?",
+     "found": "Still disputed. The agency’s own history did not conclude that it was a deliberate fabrication from the top. [s1]"
+    }
+   ]
+  },
+  "weapons": {
+   "record": "iraq-wmd-claims",
+   "title": "No doubt",
+   "when": "2002 to 2004",
+   "grades": "Grades 9 to 12",
+   "content": "The lead-up to a war, with no graphic detail",
+   "scene": "It is early 2003. U.S. leaders say Iraq has chemical and biological weapons and is rebuilding a nuclear program. Millions of people are trying to decide whether to believe them. A war may depend on it.",
+   "question": "How strong was the case that Iraq had these weapons?",
+   "options": [
+    "Strong, as officials said",
+    "Much weaker than the public was told",
+    "The evidence cannot settle it"
+   ],
+   "one": [
+    {
+     "by": "Secretary of State Colin Powell",
+     "when": "February 5, 2003",
+     "kind": "Speech to the United Nations",
+     "text": "“There can be no doubt that Saddam Hussein has biological weapons”.",
+     "s": "s9",
+     "held": "Inspectors found no stockpiles after the invasion. [s3] Doubts about a main source “never found their way to Secretary Powell.” [s4]",
+     "role": "officials"
+    },
+    {
+     "by": "U.S. intelligence agencies",
+     "when": "October 2002",
+     "kind": "National Intelligence Estimate",
+     "text": "Judged that Iraq had chemical and biological weapons and was rebuilding a nuclear program.",
+     "s": "s1",
+     "held": "The Senate found that most key judgments were “either overstated, or were not supported by, the underlying intelligence reporting.” [s1]",
+     "hide": 1,
+     "role": "officials"
+    },
+    {
+     "by": "Administration officials",
+     "when": "2002 and 2003",
+     "kind": "Public statements",
+     "text": "Said that Saddam Hussein was ready to give weapons to terrorists.",
+     "s": "s5",
+     "held": "A 2008 Senate report found this was “contradicted by available intelligence information.” [s5]",
+     "hide": 1,
+     "role": "officials"
+    }
+   ],
+   "two": [
+    {
+     "by": "Intelligence experts at the State Department",
+     "when": "October 2002",
+     "kind": "Dissent inside the same estimate",
+     "text": "Wrote that the evidence “does not add up to a compelling case for reconstitution” of a nuclear program.",
+     "s": "s1",
+     "held": "They were right about this. Their view was recorded as a dissent, and the main judgment said the opposite. [s1]",
+     "hide": 1,
+     "role": "witnesses"
+    },
+    {
+     "by": "Nuclear experts at the Energy Department",
+     "when": "2002",
+     "kind": "Dissent on Iraq’s aluminum tubes",
+     "text": "Said the tubes were “more likely for use in tactical rockets.”",
+     "s": "s4",
+     "held": "The Senate later agreed: the tubes were for “an Iraqi conventional rocket program and not a nuclear program.” [s1]",
+     "hide": 1,
+     "role": "witnesses"
+    },
+    {
+     "by": "WMD Commission",
+     "when": "March 2005",
+     "kind": "Official inquiry",
+     "text": "Found that “Serious doubts became known within the Intelligence Community about Curveball,” a main source on mobile weapons labs.",
+     "s": "s4",
+     "held": "The source was withdrawn as a fabricator in May 2004. [s4]",
+     "hide": 1,
+     "role": "records"
+    },
+    {
+     "by": "Iraq Survey Group",
+     "when": "October 2004",
+     "kind": "Findings of inspectors on the ground",
+     "text": "Found no evidence of weapons stockpiles before the war.",
+     "s": "s3",
+     "held": "This is the most direct evidence. Inspectors went and looked, and their finding went against the government that sent them. [s3]",
+     "hide": 1,
+     "role": "records"
+    }
+   ],
+   "answer": 1,
+   "shows": "The case was much weaker than the public was told. The WMD Commission’s verdict was, “These assessments were all wrong.” [s4]",
+   "open": "Did leaders lie, or believe faulty intelligence? The 2004 Senate report found no evidence that officials pressured analysts. [s1] The 2008 report found that officials’ public statements went beyond what the intelligence supported. [s5]",
+   "people": "Iraqis above all. Iraq Body Count has documented more than 200,000 civilian deaths from violence since 2003, in the war that followed. [s10]",
+   "gaps": [
+    {
+     "q": "Was Secretary Powell told about the doubts before he spoke?",
+     "found": "No. “These doubts never found their way to Secretary Powell.” [s4]"
+    },
+    {
+     "q": "Who checked his speech, and how well?",
+     "found": "The CIA. Much of what it supplied or cleared “was overstated, misleading, or incorrect.” [s1]"
+    },
+    {
+     "q": "Did anyone press the analysts to say it?",
+     "found": "The 2004 Senate report found no evidence that officials pressured analysts. [s1]"
+    }
+   ]
+  },
+  "treatment": {
+   "record": "tuskegee-syphilis-study",
+   "title": "Special free treatment",
+   "when": "1932 to 1972",
+   "grades": "Grades 9 to 12",
+   "content": "Medical abuse and racism",
+   "scene": "For years, government doctors have been examining hundreds of Black men in Macon County, Alabama. Letters promise the men free treatment. In July 1972 a newspaper story says the men were never treated at all. You have found a box of papers about the program.",
+   "question": "Who knew the men were going untreated, and when?",
+   "options": [
+    "Only the doctors running it, until a newspaper told the country in 1972",
+    "Officials and doctors beyond the program knew for years, and it went on",
+    "The evidence cannot settle it"
+   ],
+   "one": [
+    {
+     "by": "The health officials running the program",
+     "when": "No date on our copy",
+     "kind": "Letter sent to the men",
+     "text": "“Remember This Is Your Last Chance For Special Free Treatment.”",
+     "s": "s6",
+     "held": "The “treatment” was a spinal tap. Historian Allan Brandt describes it as a “purely diagnostic exam” that was often painful and risky. [s6]",
+     "hide": 1,
+     "role": "officials"
+    },
+    {
+     "by": "Photographer not named",
+     "when": "No date on our copy",
+     "kind": "Photograph kept by the National Archives",
+     "text": "A doctor draws blood from a man’s arm.",
+     "photo": 0,
+     "s": "s6",
+     "held": "The photograph is real, and it seems to show care. It cannot tell you what the man had been told, or that the doctors were recording his illness instead of curing it.",
+     "hide": 1,
+     "role": "records"
+    }
+   ],
+   "two": [
+    {
+     "by": "The Public Health Service and the local draft board",
+     "when": "1941",
+     "kind": "Wartime arrangement",
+     "text": "The Army ordered treatment for infected recruits. The service gave the board 256 names to leave out, and the board agreed.",
+     "s": "s6",
+     "held": "This is strong evidence of a choice. Treatment was on offer, and officials stepped in to stop it. [s6]",
+     "hide": 1,
+     "role": "records"
+    },
+    {
+     "by": "Dr. Irwin Schatz",
+     "when": "1965",
+     "kind": "Letter to the program’s senior author",
+     "text": "Wrote that he was “utterly astounded” that doctors would leave patients with a potentially fatal disease untreated.",
+     "s": "s7",
+     "held": "The study was published in medical journals, so an outside doctor could see the problem. It shows that ordinary medical judgment at the time was enough to see it. [s7]",
+     "hide": 1,
+     "role": "witnesses"
+    },
+    {
+     "by": "A co-author at the Centers for Disease Control",
+     "when": "1965",
+     "kind": "Memo filed with that letter",
+     "text": "“This is the first letter of this type we have received. I do not plan to answer this letter.”",
+     "s": "s7",
+     "held": "A private memo written with no public in mind. It shows that the warning was read and set aside. [s7]",
+     "hide": 1,
+     "role": "officials"
+    },
+    {
+     "by": "Peter Buxtun, Public Health Service",
+     "when": "1966 and 1968",
+     "kind": "Two letters to the Centers for Disease Control",
+     "text": "Wrote twice to say that the study was wrong.",
+     "s": "s8",
+     "held": "He was called to Atlanta in 1967 and scolded. Agency leaders repeatedly rejected his call to treat the men. [s4]",
+     "hide": 1,
+     "role": "witnesses"
+    },
+    {
+     "by": "Review committee at the Centers for Disease Control",
+     "when": "1969",
+     "kind": "Advice after a meeting",
+     "text": "“Treatment for these patients was not indicated unless they had signs of active syphilitic disease.”",
+     "s": "s5",
+     "held": "The committee met for three hours and ten minutes. One doctor argued for treating the men. “The consensus was to continue.” [s5][s6] Four years later a federal panel found that penicillin “should have been made available to the participants in this study not later than 1953.” [s5]",
+     "hide": 1,
+     "role": "officials"
+    }
+   ],
+   "answer": 1,
+   "shows": "Many people knew, and for a long time. The draft board agreed in 1941 to leave the men out of treatment. [s6] Doctors outside and inside the government objected in the 1960s. [s7][s8] In 1969 a committee was asked whether to go on, and “The consensus was to continue.” [s5][s6]",
+   "open": "The number of deaths is not known for certain. Allan Brandt wrote that at least 28, and perhaps more than 100, died directly from advanced syphilis. The study’s records are incomplete. [s6]",
+   "people": "600 Black men of Macon County, Alabama, with their wives and children. [s1] In 1997 President Clinton apologized to them for the nation: “What was done cannot be undone. But we can end the silence.” [s2]",
+   "gaps": [
+    {
+     "q": "What were the men told was wrong with them?",
+     "found": "They were told they were being treated for “bad blood” and were never told they had syphilis."
+    },
+    {
+     "q": "When could they have been cured?",
+     "found": "The 1973 federal panel found that they should have been given penicillin “not later than 1953.” [s5]"
+    },
+    {
+     "q": "How many men died because of it?",
+     "found": "Not known for certain. At least 28, and perhaps more than 100, died directly of syphilis. The study’s records are incomplete. [s6]"
+    },
+    {
+     "q": "What happened to their families?",
+     "found": "Children of several of the men were born with congenital syphilis. [s6] Wives, widows and children were added to a federal health program in 1975. [s1]"
+    }
+   ]
+  },
+  "village": {
+   "record": "my-lai-massacre",
+   "title": "The morning of March 16",
+   "when": "1968",
+   "grades": "Grades 11 and up",
+   "content": "Mass killing of civilians. The full record also mentions rape.",
+   "scene": "An American infantry company enters a group of hamlets in South Vietnam, expecting to fight an enemy battalion. Afterward the Army reports a victory. You have been asked to check the report.",
+   "question": "What happened in the hamlets?",
+   "options": [
+    "A battle, with some civilians killed by accident",
+    "A mass killing of civilians, which was then covered up",
+    "The evidence cannot settle it"
+   ],
+   "one": [
+    {
+     "by": "Public information office, 11th Brigade",
+     "when": "March 1968",
+     "kind": "Army press release",
+     "text": "Reported “killing 128 enemy in a running battle”.",
+     "s": "s10",
+     "held": "The Army’s own inquiry found that at least 175 to 200 villagers were killed, counting only what U.S. witnesses said. [s1]",
+     "role": "officials"
+    },
+    {
+     "by": "Col. Oran Henderson, the brigade commander",
+     "when": "1968",
+     "kind": "Report on the operation",
+     "text": "Said “20 noncombatants were inadvertently killed by artillery and by crossfire”.",
+     "s": "s9",
+     "held": "The inquiry called this the “so-called Report of Investigation” and said it “continued the original deception.” [s9]",
+     "hide": 1,
+     "role": "officials"
+    }
+   ],
+   "two": [
+    {
+     "by": "Hugh Thompson, helicopter pilot",
+     "when": "March 16, 1968",
+     "kind": "Report made when he returned to base",
+     "text": "Landed between advancing U.S. soldiers and Vietnamese civilians, gathered a group of women, children and elderly people, and reported what he had seen.",
+     "s": "s7",
+     "held": "He was there, he spoke up the same day, and he gained nothing by it. For years he was called unpatriotic. [s7]",
+     "hide": 1,
+     "role": "witnesses"
+    },
+    {
+     "by": "Ronald Ridenhour, Army veteran",
+     "when": "March 29, 1969",
+     "kind": "Letter to officials in Washington",
+     "text": "He had not been there, but kept hearing about it from friends who had. He asked Congress to “launch an investigation immediately”.",
+     "s": "s6",
+     "held": "He was open about what he knew only secondhand. That made his letter a good reason to investigate, not proof by itself. The investigation followed. [s5]",
+     "role": "witnesses"
+    },
+    {
+     "by": "Army inquiry led by Lt. Gen. William Peers",
+     "when": "Findings on the brigade’s report",
+     "kind": "Official inquiry",
+     "text": "Found that the brigade’s investigation “was little more than a pretense”.",
+     "s": "s8",
+     "held": "The Army was investigating itself and reached a finding against its own officers. That makes it hard to dismiss as an enemy’s story. [s8]",
+     "hide": 1,
+     "role": "records"
+    },
+    {
+     "by": "Army inquiry led by Lt. Gen. William Peers",
+     "when": "Findings on the Army’s own reporter and photographer",
+     "kind": "Official inquiry",
+     "text": "Both saw crimes being committed and neither reported them. The reporter wrote a misleading account, and the photographer held back evidence.",
+     "s": "s8",
+     "held": "The Army’s own witnesses stayed silent, so the false story stood. [s8]",
+     "hide": 1,
+     "role": "records"
+    }
+   ],
+   "answer": 1,
+   "shows": "U.S. soldiers killed unarmed men, women, children and elderly people. The Army’s inquiry found that “efforts were made at every level of command from company to division to withhold and suppress information.” [s1]",
+   "open": "The number killed is still given in different ways. The Army’s investigators estimated 347. The Vietnamese government’s figure is 504, which includes a neighboring hamlet. [s2] People also still argue about whether justice was done.",
+   "people": "The villagers of Sơn Mỹ, almost all of them not fighters. Hugh Thompson, who landed to protect some of them, was honored by the Army 30 years later. [s7]",
+   "gaps": [
+    {
+     "q": "Where did the pilot’s report go?",
+     "found": "Action on it was delayed and watered down at each level of command. [s8]"
+    },
+    {
+     "q": "Was anyone punished?",
+     "found": "Five men were tried. One was convicted. [s13]"
+    },
+    {
+     "q": "What did the villagers who lived through it say?",
+     "found": ""
+    }
+   ]
+  },
+  "apples": {
+   "record": "abu-ghraib",
+   "title": "A few bad apples",
+   "when": "2003 to 2008",
+   "grades": "Grade 12 and college",
+   "content": "Abuse of prisoners, forced nudity and sexual humiliation. This case shows no photographs.",
+   "scene": "In April 2004 photographs show U.S. soldiers abusing prisoners in Iraq. Officials promise to find out who is to blame. Your job is to find out how high the blame should go.",
+   "question": "Who was responsible for the abuse?",
+   "options": [
+    "A few soldiers acting on their own",
+    "Soldiers, and also failures and policies above them",
+    "The evidence cannot settle it"
+   ],
+   "one": [
+    {
+     "by": "Paul Wolfowitz, Deputy Secretary of Defense",
+     "when": "May 2004",
+     "kind": "Public statement",
+     "text": "Blamed a few “bad apples.”",
+     "s": "s5",
+     "held": "The Senate Armed Services Committee found in 2008 that the abuse “was not simply the result of a few soldiers acting on their own.” [s5]",
+     "hide": 1,
+     "role": "officials"
+    },
+    {
+     "by": "Donald Rumsfeld, Secretary of Defense",
+     "when": "May 7, 2004",
+     "kind": "Testimony to the Senate",
+     "text": "“These events occurred on my watch. As secretary of Defense, I am accountable for them. I take full responsibility.”",
+     "s": "s3",
+     "held": "He accepted responsibility in general. The Senate committee later pointed to something specific, his approval of aggressive techniques on December 2, 2002. [s5]",
+     "role": "officials"
+    }
+   ],
+   "two": [
+    {
+     "by": "The International Committee of the Red Cross",
+     "when": "2003",
+     "kind": "Warnings to U.S. officials",
+     "text": "Made “repeated requests to the coalition authorities that they take corrective action.”",
+     "s": "s7",
+     "held": "The Red Cross visits prisons in many wars and usually reports in private. It told officials months before the photographs were public. [s8]",
+     "role": "witnesses"
+    },
+    {
+     "by": "The officer in charge, to Red Cross visitors",
+     "when": "October 2003",
+     "kind": "Reply reported by the visitors",
+     "text": "Asked about naked prisoners held in dark, empty cells, the officer said it was “part of the process.”",
+     "s": "s8",
+     "held": "This is secondhand, reported by the visitors. If it is accurate, the abuse was not hidden from officers. [s8]",
+     "hide": 1,
+     "role": "witnesses"
+    },
+    {
+     "by": "Army inquiry led by Maj. Gen. Antonio Taguba",
+     "when": "March 2004",
+     "kind": "Official inquiry",
+     "text": "Found that military police “had received no training in detention/internee operations.”",
+     "s": "s1",
+     "held": "The Army’s own general found failures by commanders as well as crimes by soldiers. [s1]",
+     "hide": 1,
+     "role": "records"
+    },
+    {
+     "by": "Army inquiry known as the Fay-Jones report",
+     "when": "August 2004",
+     "kind": "Official inquiry",
+     "text": "Traced confusion over techniques to guidance from other places, including a Pentagon memo that allowed removing clothing and using dogs.",
+     "s": "s2",
+     "held": "It links what soldiers did to written guidance. Compare the memo’s words with the abuse in the photographs. [s2]",
+     "hide": 1,
+     "role": "records"
+    }
+   ],
+   "answer": 1,
+   "shows": "Soldiers committed the abuse, and several were convicted. The Senate committee also tied it to policies approved by senior officials. [s5]",
+   "open": "How far up the blame should reach is still argued. The records name failures at several levels. Which of them should have led to punishment?",
+   "people": "Iraqi prisoners, many of whom were never charged with any crime. Some won $42 million from a contractor in 2024 and lost it on appeal in 2026. [s12]",
+   "gaps": [
+    {
+     "q": "Were some prisoners hidden from inspectors?",
+     "found": "Yes. Some were held “without accounting for them” and moved around the prison to avoid a visiting Red Cross team. [s1]"
+    },
+    {
+     "q": "Did anyone senior face a court?",
+     "found": "As of January 2008, no officer or civilian leader had been held criminally responsible. [s9]"
+    },
+    {
+     "q": "What did the prisoners themselves say?",
+     "found": ""
+    }
+   ]
+  }
+ }
+}
