@@ -5443,6 +5443,10 @@
       {
         "date": "2026-12-23",
         "change": "Verified: reopened every source on Dec 23 and gave every sentence its own citation. Fixed: Nakba figure (UNHCR: 750,000 to 900,000) and refugees in Gaza (AFP); 2008-09 and 2012 wars cut (no source in hand); October 7 toll now HRW's 1,195 with 815 civilians; 'dismissed warnings' now attributed to the New York Times report, with the army's own inquiry; destruction and displacement now give UN figures; famine area corrected to Gaza Governorate. Added Israeli leaders' own words with setting and translation (Gallant, Herzog, Katz, Netanyahu, Smotrich), their clarifications, what the ICJ, the UN inquiry and HRW made of them, and a said-vs-records section. Evidence strength stays 'contested': the ICJ has not ruled on the merits and Israel rejects the finding."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Stronger sources: Israel's own figures added (the army's count of at least 22,000 combatants killed; COGAT's July 2026 aid report, beside AP's analysis of COGAT data). Original documents added for B'Tselem's report, the genocide scholars' resolution and Israel's statement on the UN inquiry."
       }
     ],
     "id": "gaza-genocide-allegation",
@@ -5503,8 +5507,8 @@
     "evidence_strength": "contested",
     "sections": {
       "what_happened": "The war in Gaza did not begin in 2023. During the 1947 to 1949 war, some 750,000 to 900,000 Palestinians fled or were expelled from what became Israel (the Nakba; see linked events), and the UN resolution on their return was never carried out. [s31] Around 180,000 of them fled to Gaza, and by 2023 more than two-thirds of Gaza's 2.4 million people were registered refugees. [s32] Israel has occupied Palestinian territory since 1967, and in July 2024 the International Court of Justice (ICJ) advised that Israel's continued presence in the Occupied Palestinian Territory is unlawful. [s34] After Hamas took over Gaza in June 2007, Israel tightened its restrictions into a blockade, and Gaza went through recurrent rounds of fighting, including the 2014 war and the May 2021 escalation. [s33] On October 7, 2023, Hamas-led fighters attacked southern Israel, killing 1,195 people, 815 of them civilians, and taking 251 hostages. [s35] Israeli intelligence had obtained Hamas's attack plan more than a year earlier, and analysts' warnings that Hamas was rehearsing it were dismissed, according to the New York Times. [s36] The army's own inquiry later found it had underestimated Hamas's capabilities. [s37] Israel answered with an intense bombardment and then a ground invasion, cut off essential services, and blocked all but a trickle of fuel and aid. [s35] By October 2025, about 81 percent of all structures in Gaza were damaged or destroyed, according to UN satellite analysis. [s38] By July 2024, about 1.9 million of Gaza's roughly 2.1 million people had been displaced, many of them several times. [s39] In August 2025 the UN-backed famine monitor confirmed famine in Gaza Governorate, which includes Gaza City, and the World Health Organization blamed severe restrictions on humanitarian access. [s40] A ceasefire took effect on October 10, 2025 and the 20 remaining living hostages were freed, but Israeli strikes went on: about 1,450 Palestinians were killed in the following year, and Israeli forces held about 70 percent of the territory. [s16]",
-      "who_was_affected": "Palestinians in Gaza. The Gaza Ministry of Health recorded 74,808 people killed as of December 2, 2026 (UN OCHA). [s2] A peer-reviewed study in The Lancet estimated 64,260 violent deaths by June 30, 2024, about 41 percent more than the ministry had recorded then, with about 59 percent women, children and older people. [s13] An Israeli military intelligence database reported by +972 Magazine and the Guardian listed about 8,900 named militants as dead when the ministry's toll was about 53,000, implying at least 83 percent of the dead were civilians; the army called those figures incorrect. [s14] Journalists were among the dead: the UN Human Rights Office verified 289 Palestinian journalists killed in Gaza [s22], and the Committee to Protect Journalists (CPJ), which uses a narrower definition, counts 187 killed by Israel there. [s17]",
-      "what_the_records_show": "International Court of Justice: in South Africa v. Israel, the Court found on January 26, 2024 that at least some of the rights South Africa sought to protect under the Genocide Convention were plausible. [s4] It ordered Israel, 15 votes to 2, to take all measures to prevent genocidal acts, and 16 to 1 to prevent and punish incitement to genocide and to enable humanitarian aid. [s4] A finding of plausibility is not a finding that genocide happened. [s4] Israel filed its Counter-Memorial in March 2026 with objections to the Court's jurisdiction, and an order of May 21, 2026 gave South Africa until November 22, 2027 for its Reply and Israel until May 22, 2029 for its Rejoinder, so no ruling on the merits is expected before then. [s5] International Criminal Court: on November 21, 2024, after rejecting Israel's challenges to its jurisdiction, it issued arrest warrants for Prime Minister Benjamin Netanyahu and former Defense Minister Yoav Gallant for the war crime of starvation as a method of warfare and the crimes against humanity of murder, persecution and other inhumane acts, from at least October 8, 2023 to at least May 20, 2024. [s6] UN Commission of Inquiry: on September 16, 2025 it concluded that Israel has committed genocide, finding four of the five acts in the Convention. [s1] In October 2026 it reported that Israel was continuing to commit genocidal acts despite the ceasefire. [s15] Human rights groups: Amnesty International concluded in December 2024 that Israel has committed and is continuing to commit genocide. [s7] B'Tselem and Physicians for Human Rights Israel reached the same conclusion in July 2025, the first Israeli groups to do so. [s49] Human Rights Watch found in December 2024 the crime against humanity of extermination and acts of genocide, and said the policy may amount to the crime of genocide, without concluding that it does. [s50] The International Association of Genocide Scholars resolved in September 2025, with 86 percent of voting members in favor, that Israel's actions meet the legal definition of genocide. [s10]",
+      "who_was_affected": "Palestinians in Gaza. The Gaza Ministry of Health recorded 74,808 people killed as of December 2, 2026 (UN OCHA). [s2] A peer-reviewed study in The Lancet estimated 64,260 violent deaths by June 30, 2024, about 41 percent more than the ministry had recorded then, with about 59 percent women, children and older people. [s13] An Israeli military intelligence database reported by +972 Magazine and the Guardian listed about 8,900 named militants as dead when the ministry's toll was about 53,000, implying at least 83 percent of the dead were civilians; the army called those figures incorrect. [s14] Before the October 2025 ceasefire, the Israeli military said it had killed at least 22,000 combatants in Gaza, plus about 1,600 attackers inside Israel on October 7. [s18] Journalists were among the dead: the UN Human Rights Office verified 289 Palestinian journalists killed in Gaza [s22], and the Committee to Protect Journalists (CPJ), which uses a narrower definition, counts 187 killed by Israel there. [s17]",
+      "what_the_records_show": "International Court of Justice: in South Africa v. Israel, the Court found on January 26, 2024 that at least some of the rights South Africa sought to protect under the Genocide Convention were plausible. [s4] It ordered Israel, 15 votes to 2, to take all measures to prevent genocidal acts, and 16 to 1 to prevent and punish incitement to genocide and to enable humanitarian aid. [s4] A finding of plausibility is not a finding that genocide happened. [s4] Israel filed its Counter-Memorial in March 2026 with objections to the Court's jurisdiction, and an order of May 21, 2026 gave South Africa until November 22, 2027 for its Reply and Israel until May 22, 2029 for its Rejoinder, so no ruling on the merits is expected before then. [s5] International Criminal Court: on November 21, 2024, after rejecting Israel's challenges to its jurisdiction, it issued arrest warrants for Prime Minister Benjamin Netanyahu and former Defense Minister Yoav Gallant for the war crime of starvation as a method of warfare and the crimes against humanity of murder, persecution and other inhumane acts, from at least October 8, 2023 to at least May 20, 2024. [s6] UN Commission of Inquiry: on September 16, 2025 it concluded that Israel has committed genocide, finding four of the five acts in the Convention. [s1] In October 2026 it reported that Israel was continuing to commit genocidal acts despite the ceasefire. [s15] Human rights groups: Amnesty International concluded in December 2024 that Israel has committed and is continuing to commit genocide. [s7] B'Tselem and Physicians for Human Rights Israel reached the same conclusion in July 2025, the first Israeli groups to do so. [s53] [s49] Human Rights Watch found in December 2024 the crime against humanity of extermination and acts of genocide, and said the policy may amount to the crime of genocide, without concluding that it does. [s50] The International Association of Genocide Scholars resolved in September 2025, with 86 percent of voting members in favor, that Israel's actions meet the legal definition of genocide. [s54] [s10]",
       "what_those_responsible_said": [
         {
           "date": "2023-10-09",
@@ -5604,9 +5608,9 @@
         },
         {
           "date": "2025-09-16",
-          "speaker": "Israeli Ministry of Foreign Affairs, on the UN Commission of Inquiry (as reported)",
-          "quote": "categorically rejects this distorted and false report",
-          "source_id": "s3"
+          "speaker": "Permanent Mission of Israel to the UN in Geneva, on the UN Commission of Inquiry's genocide finding",
+          "quote": "Israel categorically rejects the libelous rant published today by the Commission of Inquiry",
+          "source_id": "s55"
         }
       ],
       "what_is_disputed": [
@@ -5644,6 +5648,10 @@
             },
             {
               "view": "In January 2026 a senior Israeli military official told reporters the army believed about 70,000 had been killed; the military spokesman said the next day that the published details did not reflect official data.",
+              "source_id": "s18"
+            },
+            {
+              "view": "The Israeli military said before the October 2025 ceasefire that it had killed at least 22,000 combatants in Gaza; it has not published the names or the method behind that figure.",
               "source_id": "s18"
             },
             {
@@ -5687,6 +5695,19 @@
             {
               "view": "The UN Commission of Inquiry reported in October 2026 that genocidal acts were continuing; Israel's mission called the report part of a misinformation campaign.",
               "source_id": "s15"
+            }
+          ]
+        },
+        {
+          "question": "How much aid did Israel let into Gaza?",
+          "positions": [
+            {
+              "view": "COGAT, the Israeli agency that oversees aid, says about 1.78 million tons of food entered Gaza from October 2025 to June 7, 2026, nearly three times the World Food Programme's benchmark, and blames Hamas taxation and aid diversion for shortages.",
+              "source_id": "s51"
+            },
+            {
+              "view": "An AP analysis of COGAT's own data found an average of 459 trucks a day entered from October 12 to early December 2025, short of the 600 a day Israel agreed to in the ceasefire; COGAT said the number was above 600 but did not release raw data.",
+              "source_id": "s52"
             }
           ]
         }
@@ -5870,8 +5891,8 @@
         "publisher": "Times of Israel",
         "url": "https://www.timesofisrael.com/idf-believes-70000-gazans-killed-in-war-as-claimed-by-hamas/",
         "archived_url": "https://web.archive.org/web/20261216160248/https://www.timesofisrael.com/idf-believes-70000-gazans-killed-in-war-as-claimed-by-hamas/",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
       },
       {
         "id": "s19",
@@ -6189,6 +6210,56 @@
         "title": "Israel's Crime of Extermination, Acts of Genocide in Gaza (news release, 19 December 2024)",
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2024/12/19/israels-crime-extermination-acts-genocide-gaza",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s51",
+        "tier": 1,
+        "title": "Humanitarian Situation Report During the Ceasefire, October 2025 to June 2026 (9 July 2026)",
+        "publisher": "COGAT, Israel's Coordinator of Government Activities in the Territories (copy at Jewish Virtual Library)",
+        "url": "https://jewishvirtuallibrary.org/storage/humanitarian-situation-report-during-the-ceasefire-cogat-july-2026.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s52",
+        "tier": 2,
+        "title": "Aid flow into Gaza falls short of ceasefire terms, analysis of Israeli figures shows (10 December 2025)",
+        "publisher": "Associated Press (via ClickOrlando)",
+        "url": "https://www.clickorlando.com/news/world/2025/12/10/aid-flow-into-gaza-falls-short-of-ceasefire-terms-analysis-of-israeli-figures-shows/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s53",
+        "tier": 1,
+        "title": "Our Genocide: executive summary (July 2025)",
+        "publisher": "B'Tselem",
+        "url": "https://www.btselem.org/sites/default/files/publications/202507_our_genocide_summary_eng.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s54",
+        "tier": 1,
+        "title": "IAGS Resolution on the Situation in Gaza (31 August 2025, text as posted by Genocide Watch)",
+        "publisher": "International Association of Genocide Scholars (via Genocide Watch)",
+        "url": "https://www.genocidewatch.com/single-post/iags-resolution-on-the-situation-in-gaza",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s55",
+        "tier": 1,
+        "title": "Israel categorically rejects the libelous rant published today by the Commission of Inquiry (16 September 2025)",
+        "publisher": "Permanent Mission of Israel to the UN in Geneva (via UN UNISPAL)",
+        "url": "https://www.un.org/unispal/document/israel-categorically-rejects-the-libelous-rant-published-today-by-the-commission-of-inquiry-non-un-document",
         "archived_url": "",
         "checked": "2026-12-23",
         "link_status": "opened and read; claims checked 2026-12-23"
