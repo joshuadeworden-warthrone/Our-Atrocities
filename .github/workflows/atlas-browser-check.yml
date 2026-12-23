@@ -50,6 +50,11 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-6.log 2>&1 &
           sleep 1
           node scripts/test_classroom.mjs
+      - name: Exercise the Report a mistake form and the corrections list
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-6.log 2>&1 &
+          sleep 1
+          node scripts/test_report_form.mjs
       - name: Exercise the Historical Web
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-3.log 2>&1 &
