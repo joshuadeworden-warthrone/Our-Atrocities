@@ -166,7 +166,7 @@
     }
     function figureHtml(e, small, img) {
       var m = img || (ctx.media[e.id] || [])[0]; if (!m) return '';
-      return '<figure class="' + (small ? 'thumb' : 'photo') + '"><img src="' + esc(m.src) + '" alt="' + esc(m.alt || '') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()">' +
+      return '<figure class="' + (small ? 'thumb' : 'photo') + '"><img src="' + esc(small ? m.src.replace(/^(assets\/photos\/.+)\.webp$/, '$1-small.webp') : m.src) + '" alt="' + esc(m.alt || '') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()">' +
         (small ? '' : '<figcaption>' + esc(m.caption || '') + ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.credit || 'Source') + '</a></figcaption>') + '</figure>';
     }
     function personCard(p) {

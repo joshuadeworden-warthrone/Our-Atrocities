@@ -11,7 +11,7 @@ const {OAStory: Story, OAResearch: Research} = page, {esc} = Story;
 
 const events = Story.merge(data('events'), data('expansion', []), data('good', null), data('current-patches', null));
 const people = data('people', {people: []}).people, media = data('media', {}).events || {}, learning = data('learning', {}).events || {};
-const portraits = data('portraits', {}), cards = data('card-photos', {photos: {}, skip: {}}), near = data('web-near', {near: {}, webs: {}});
+const portraits = data('portraits', {}), photoFiles = data('photos', {}), near = data('web-near', {near: {}, webs: {}});
 const base = (data('site', {}).base_url || '').replace(/\/*$/, '/');
 people.forEach(p => { if (portraits[p.id]) p.portrait = portraits[p.id]; });
 const S = Story.create({events, people, media, learning, page: true, base});
@@ -44,9 +44,9 @@ function sections(html, menu, used) {
 function photo(e) {
   const m = (media[e.id] || [])[0];
   if (!m) return '';
-  // Our own copy loads faster and does not depend on another site. Pictures not cleared for cards keep their original address.
-  const card = cards.photos[e.id], own = card && !cards.skip[e.id] && card.src === m.src && existsSync(new URL(`assets/cards/${e.id}.webp`, root));
-  const src = own ? `src="assets/cards/${esc(e.id)}.webp" width="${card.w}" height="${card.h}"` : `src="${esc(m.src)}" referrerpolicy="no-referrer"`;
+  // Our own copy (scripts/build_photos.py). Phones get the small one.
+  const own = photoFiles[m.src];
+  const src = own ? `src="${esc(m.src)}" srcset="${esc(m.src.replace('.webp', '-small.webp'))} ${Math.round(own.w * Math.min(1, 640 / own.w, 1280 / own.h))}w, ${esc(m.src)} ${own.w}w" sizes="(max-width: 900px) 100vw, 520px" width="${own.w}" height="${own.h}"` : `src="${esc(m.src)}" referrerpolicy="no-referrer"`;
   return `<figure class="record-photo"><img ${src} alt="${esc(m.alt || '')}" onerror="this.closest('figure').remove()"><figcaption>${esc(m.caption || '')} <a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.credit || 'Source')}</a></figcaption></figure>`;
 }
 
