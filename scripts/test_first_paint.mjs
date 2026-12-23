@@ -6,8 +6,6 @@ import fs from 'node:fs';
 import {chromium} from 'playwright';
 const base=process.env.OA_BASE||'http://127.0.0.1:8765/';
 const read=f=>{const d=JSON.parse(fs.readFileSync(f,'utf8'));return Array.isArray(d)?d:d.events||d.people;};
-const good=read('data/good.json').find(e=>e.kind==='positive'||e.kind==='good')||read('data/good.json')[0];
-const claim=read('data/events.json').concat(read('data/expansion.json')).find(e=>e.evidence_strength==='disproven');
 const person=read('data/people.json').find(p=>p.content_warning);
 const browser=await chromium.launch({headless:true,...(process.env.OA_CHROMIUM?{executablePath:process.env.OA_CHROMIUM}:{}),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const failures=[],check=(ok,msg)=>{if(!ok)failures.push(msg);console.log((ok?'ok   ':'FAIL ')+msg);};
@@ -28,10 +26,12 @@ async function held(path,opts={}){
   await page.goto(base+path,{waitUntil:'commit'});await page.waitForSelector('.foot',{state:'attached'});await page.waitForTimeout(400);
   return {page,open,done:()=>context.close()};
 }
+// Asks the page every 100 ms. Playwright's own "visible" waits for animation frames, which the software-drawn globe can hold up for many seconds.
+const storyOpen=page=>page.waitForFunction(()=>{const s=document.querySelector('#story[data-story="abu-ghraib"]');return s&&!s.hidden&&s.offsetHeight>0&&getComputedStyle(s).visibility==='visible';},null,{timeout:10000,polling:100}).then(()=>true,()=>false);
 const appReady=page=>page.waitForFunction(()=>document.querySelectorAll('#f-type input').length>0&&window.OurAtrocities,null,{timeout:60000});
 
 const jobs=[];
-for(const [w,h] of [[1280,800],[1000,800],[768,1024],[390,844],[320,640]])for(const [path,tab] of [['atlas.html','History'],['events/abu-ghraib.html','History'],[`events/${good.id}.html`,'Acts of Humanity'],[`events/${claim.id}.html`,'Claims Observatory'],[`people/${person.id}.html`,'History'],['atlas.html#section=covert','Secrets Exposed']])jobs.push(async()=>{
+for(const [w,h] of [[1280,800],[1000,800],[768,1024],[390,844],[320,640]])for(const [path,tab] of [['atlas.html','History'],[`people/${person.id}.html`,'History'],['atlas.html#section=covert','Secrets Exposed']])jobs.push(async()=>{
   const tag=`${path} at ${w}`,{page,open,done}=await held(path,{w,h});
   const a=await frame(page),tabA=await pressed(page);
   check(!/Facts & Atrocities/.test(await page.textContent('body')),`${tag}: no old section names`);
@@ -42,28 +42,40 @@ for(const [w,h] of [[1280,800],[1000,800],[768,1024],[390,844],[320,640]])for(co
   const z=await frame(page),moved=Object.keys(z).filter(k=>a[k]!==z[k]);
   check(!moved.length,`${tag}: nothing in the frame changes when scripts finish${moved.map(k=>`\n       ${k}: ${a[k]} -> ${z[k]}`).join('')}`);
   check(await pressed(page)===tab,`${tag}: ${tab} stays marked`);
-  if(/^(events|people)/.test(path)){   // the full story takes over: its content note works and its title has its own size
+  if(/^people/.test(path)){   // the full story takes over: its content note works and its title has its own size
     const ack=page.locator('#ack');if(await ack.count()){check(await ack.isVisible(),`${tag}: Continue reading can be pressed`);await ack.click({timeout:5000}).catch(()=>{});}
     check(await page.$eval('#story h2',h=>parseFloat(getComputedStyle(h).fontSize)>=28&&h.offsetHeight>0),`${tag}: the full story keeps its title style`);
   }
   await done();
 });
 // The reading page and Spanish must be right from the start too.
-jobs.push(async()=>{const {page,done}=await held('events/abu-ghraib.html?view=text');
+jobs.push(async()=>{const {page,done}=await held(`people/${person.id}.html?view=text`);
   check(await page.$eval('.oa-mapbar',e=>getComputedStyle(e).display==='none')&&await page.$eval('#story',e=>e.getBoundingClientRect().width>700),'text page: reading layout in the first paint');await done();});
 jobs.push(async()=>{const {page,done}=await held('atlas.html',{locale:'es-ES'});
   const t=await page.evaluate(()=>['.oa-institution-nav','.section-btn','#oa-atlas-loading','#toggle-filters'].map(s=>document.querySelector(s).textContent.trim()).join(' '));
   check(/Bóveda de evidencias/.test(t)&&/Historia\b/.test(t)&&/Cargando el Atlas/.test(t)&&/Filtros/.test(t)&&!/History|Evidence Vault|Loading|Filters/.test(t),`Spanish: first paint is in Spanish (${t.slice(0,90)}…)`);await done();});
-// A refresh of an event page returns to the globe, so the story must not appear for a moment first.
+// A Vault record page: finished header, title and content note before any script, and nothing moves afterwards.
+for(const w of [1280,390])jobs.push(async()=>{const context=await browser.newContext({viewport:{width:w,height:800}}),page=await context.newPage();
+  let open;const gate=new Promise(r=>{open=r;});await page.route(isScript,async r=>{if(!/\/(prefs|record)\.js/.test(r.request().url()))await gate;await r.continue().catch(()=>{});});
+  const look=()=>page.evaluate(()=>['.site-header','.wordmark','.site-nav','#open-settings','.record-crumbs','.record-head h1','.record-go','.warning','.record-facts'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return s+' '+[r.x,r.y,r.width].map(Math.round).join(' ');}).join('|'));
+  await page.goto(base+'events/abu-ghraib.html',{waitUntil:'commit'});await page.waitForSelector('.record-foot',{state:'attached'});await page.waitForTimeout(500);
+  const a=await look();check(await page.isVisible('.warning')&&!await page.isVisible('.record-text'),`record page at ${w}: the content note is there before the scripts`);
+  open();await page.waitForLoadState('load');await page.waitForTimeout(900);const z=await look();check(a===z,`record page at ${w}: nothing moves when scripts finish\n${a===z?'':a+'\n'+z}`);await context.close();});
+// A refresh of a person's page returns to the globe, so the story must not appear for a moment first.
 jobs.push(async()=>{const context=await browser.newContext({viewport:{width:1280,height:800}}),page=await context.newPage();
   let hold=false,open;const gate=new Promise(r=>{open=r;});
   await page.route(isScript,async r=>{if(hold&&!early.test(r.request().url()))await gate;await r.continue().catch(()=>{});});
-  await page.goto(base+'events/abu-ghraib.html',{waitUntil:'commit'});await page.waitForSelector('.foot',{state:'attached'});hold=true;
+  await page.goto(base+`people/${person.id}.html`,{waitUntil:'commit'});await page.waitForSelector('.foot',{state:'attached'});hold=true;
   await page.reload({waitUntil:'commit'});await page.waitForSelector('.foot',{state:'attached'});await page.waitForTimeout(300);
   check(!await page.isVisible('#story'),'refresh: the story does not flash before the globe');
-  open();await appReady(page);await page.waitForTimeout(500);check(!await page.isVisible('#story')&&/atlas\.html/.test(page.url()),'refresh: ends on the globe');
+  open();await appReady(page);await page.waitForFunction(()=>!document.documentElement.classList.contains('oa-fresh'),null,{timeout:60000});check(!await page.isVisible('#story')&&/atlas\.html/.test(page.url()),'refresh: ends on the globe');
   await page.evaluate(()=>window.OurAtrocities.openStory?window.OurAtrocities.openStory('abu-ghraib'):(location.hash='event=abu-ghraib'));
-  check(await page.waitForSelector('#story',{state:'visible',timeout:10000}).then(()=>true,()=>false),'refresh: a story can still be opened afterwards');await context.close();});
+  check(await storyOpen(page),'refresh: a story can still be opened afterwards');await context.close();});
+// The map redraws while a story link is being followed: the link must win. The page used to write its own address over it.
+jobs.push(async()=>{const context=await browser.newContext({viewport:{width:1280,height:800}}),page=await context.newPage();
+  await page.goto(base+'atlas.html',{waitUntil:'commit'});await appReady(page);
+  await page.evaluate(()=>{location.hash='event=abu-ghraib';document.querySelector('#f-type input').dispatchEvent(new Event('change',{bubbles:true}));});
+  check(await storyOpen(page),'a story link opens even if the map redraws at that moment');await context.close();});
 // Scripts that never arrive: the page still says what happened and leads somewhere.
 for(const [name,re] of [['no script arrives',/\.m?js(\?|$)/],['the starting script fails',/boot\.mjs/],['the atlas script fails',/atlas-ux\.js/],['the app script fails',/\/app\.js/]])jobs.push(async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage();await page.route(re,r=>r.abort());

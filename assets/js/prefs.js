@@ -44,6 +44,12 @@
     'Copy link to this evidence': 'Copiar enlace a esta prueba', 'Link copied': 'Enlace copiado', 'How statements are checked': 'Cómo se comprueban las afirmaciones',
     'Close evidence': 'Cerrar pruebas', '(opens in a new tab)': '(se abre en una pestaña nueva)',
     'Shows the passage from the source that supports this statement.': 'Muestra el pasaje de la fuente que respalda esta afirmación.',
+    // Record pages in the Evidence Vault (scripts/render_records.mjs, record.js).
+    'Back to results': 'Volver a los resultados', 'Back to the Vault': 'Volver a la Bóveda', 'Back to the collection': 'Volver a la colección', 'Search the Evidence Vault…': 'Buscar en la Bóveda de evidencias…', 'Search the Evidence Vault': 'Buscar en la Bóveda de evidencias',
+    'See it on the Atlas': 'Verlo en el Atlas', 'See it on the Historical Web': 'Verlo en la Red histórica', 'Read the full record': 'Leer el registro completo', 'Full record page': 'Página completa del registro',
+    'In this record': 'En este registro', 'Where to go next': 'Para seguir', 'Location': 'Ubicación', 'Legal record': 'Registro judicial', 'Source citations': 'Citas de fuentes', 'Primary records': 'Registros primarios', 'Archived links': 'Enlaces archivados',
+    'Not separately classified': 'Sin clasificación aparte', 'See court record below': 'Ver los procesos judiciales más abajo', 'Key facts': 'Datos clave', 'Print': 'Imprimir', 'Skip to the record': 'Ir al registro', 'How this connects': 'Cómo se conecta',
+    'Citation coverage in this record': 'Citas en este registro', 'Understand these classifications': 'Qué significan estas clasificaciones', 'What location precision means': 'Qué significa la precisión del lugar', 'Save to workspace': 'Guardar en mi espacio',
     'Our': 'Nuestras', 'Atrocities': 'Atrocidades',
     'Documented history, with the evidence attached.': 'Historia documentada, con las pruebas adjuntas.',
     'Ask Theia': 'Pregunta a Theia', 'sees the record': 've el registro',
