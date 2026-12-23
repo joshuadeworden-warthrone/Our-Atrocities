@@ -121,7 +121,7 @@ def body(data, recs):
 <section class="gt-tool" aria-labelledby="gt-gap-h"><h2 id="gt-gap-h">What this page cannot show</h2>
 <ul class="gt-gaps"><li><b>Two different counts of displaced communities.</b> {note("The UN counts 137 communities where people were displaced since January 2023, 51 of them now empty [west-bank-settler-violence:s1].")} B’Tselem starts at October 7, 2023 and lists places the UN may count differently. The map uses B’Tselem because it publishes names, dates and locations.</li>
 <li><b>Palestinian attacks on settlers.</b> The UN tracks these, but its public chart would not open when we checked, so there is no yearly count here. The number of Israelis killed is shown instead.</li>
-<li><b>East Jerusalem.</b> Neither list includes settlements there, so the map does too.</li>
+<li><b>East Jerusalem.</b> Neither list includes settlements there, so the map leaves them out.</li>
 <li><b>Settlements that were removed.</b> The map shows what is on the two lists now. Settlements and outposts taken down in earlier years are missing, so past years may show too few.</li>
 <li><b>Outposts with a doubtful location ({len(missing_o)}).</b> The list gives places that do not agree with each other or with the settlement named beside them. They are counted but not drawn: {names(missing_o)}.</li>
 <li><b>Settlements counted another way.</b> The map uses Israel’s own list, which has {len(data["settlements"])} settlements and ends in 2023, so any approved since then are missing. Peace Now counts 146, and includes places the official list does not, such as Shvut Rachel and Nofei Prat. Israeli homes inside the city of Hebron are not on the official list either.</li>
