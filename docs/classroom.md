@@ -1,6 +1,13 @@
-# Classrooms in the Research Workspace
+# Classrooms: the Research Workspace and the page for teachers
 
-`workspace.html` has five rooms: My research, Investigate, Evidence board, Assignments and For teachers. The address after `#` picks the room.
+Students and teachers have separate pages.
+
+- `workspace.html` is for students. Its four rooms are My research, Investigate, Evidence board and Assignments. The address after `#` picks the room. Nothing in it may link to the teachers' page or name it.
+- `teachers.html` is for teachers: lessons, a page for each lesson (`#lesson/us`), cases, the skills chart, handouts, the assignment builder (`#build`) and everything that prints with answers (`#print/...`). The site has no sign-in, so a student who has the address can still open it.
+- **Its name** is written in the `<title>` and `<h1>` of `teachers.html` (Spanish in `data-es`). The menu has its own copy in `scripts/build_pages.py`.
+- Both pages use `assets/js/classroom.js`. `elsewhere()` moves an address to the page it belongs to, so old `workspace.html#teach` links still arrive. The teachers' screens are in `assets/js/teachers.js` and `assets/css/teachers.css`.
+- **Pictures** on the teachers' page are `hero` and each guide's `cover` in `data/classroom.json`. Never use one that shows someone being harmed or dead, and use only pictures that are free for commercial use. `at` and `zoom` crop them.
+- White paper on that page is always a real printed page, drawn small. Cream paper is always a document from a case.
 
 - **No accounts and no server.** A teacher's assignment is stored inside its own link (`#assignment=...`). A student's answers and evidence boards stay in their browser. Never add anything that sends student work or names anywhere.
 - **Words in a link are not ours.** They are escaped, capped in length and labeled as written by the sender (`clean()` in `assets/js/classroom.js`).
