@@ -247,7 +247,7 @@ try{
  await visible('#story h2');
  const warning=page.locator('#ack');if(await warning.isVisible())await warning.click();
  await visible('.oa-person-portrait');
- assert.ok((await page.locator('.oa-person-portrait img').getAttribute('src')).includes('Fred_Korematsu.jpg'));
+ assert.ok((await page.locator('.oa-person-portrait img').getAttribute('src')).startsWith('assets/photos/fred-korematsu-'));
  await open('events/civil-rights-act-1964.html?view=text');await visible('#story h2');
  const ack=page.locator('#ack');if(await ack.isVisible())await ack.click();
  await visible('.oa-reading-progress');await visible('.oa-citation-coverage summary');

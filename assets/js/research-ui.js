@@ -41,11 +41,11 @@ function sectionLabel(id){return {'history':'History','covert':'Secrets Exposed'
 
 try{saved=new Set(JSON.parse(localStorage.getItem('oa-saved-records')||'[]'));}catch(e){}
 function recordImage(e){
- var entries=media[e.id]||[],m=entries.find(function(x){return x&&/^https:\/\//i.test(x.src||'')&&/^https:\/\//i.test(x.link||'')&&x.credit&&x.alt;});
+ var entries=media[e.id]||[],m=entries.find(function(x){return x&&/^(https:\/\/|assets\/)/i.test(x.src||'')&&/^https:\/\//i.test(x.link||'')&&x.credit&&x.alt;});
  var tr=window.OAResearch?window.OAResearch.tr:function(en){return en;};
  var fallback='<div class="record-image-fallback"><span aria-hidden="true">▤</span><span>'+esc(tr('No archival image catalogued','Sin imagen de archivo catalogada'))+'</span></div>';
  if(!m)return '<div class="record-media record-media-missing">'+fallback+'</div>';
- return '<figure class="record-media"><a class="record-image-link" href="'+eventURL(e)+'" aria-label="'+esc(tr('Read record: ','Leer registro: ')+e.title)+'"><img src="'+esc(m.src)+'" alt="'+esc(m.alt)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+fallback+'</a><figcaption><span title="'+esc(m.caption||m.alt)+'">'+esc(m.caption||m.alt)+'</span><a href="'+esc(m.link)+'" target="_blank" rel="noopener noreferrer">'+esc(m.credit)+'</a></figcaption></figure>';
+ return '<figure class="record-media"><a class="record-image-link" href="'+eventURL(e)+'" aria-label="'+esc(tr('Read record: ','Leer registro: ')+e.title)+'"><img src="'+esc(m.src.replace(/^(assets\/photos\/.+)\.webp$/, '$1-small.webp'))+'" alt="'+esc(m.alt)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+fallback+'</a><figcaption><span title="'+esc(m.caption||m.alt)+'">'+esc(m.caption||m.alt)+'</span><a href="'+esc(m.link)+'" target="_blank" rel="noopener noreferrer">'+esc(m.credit)+'</a></figcaption></figure>';
 }
 function bindRecordImages(root){
  root.querySelectorAll('.record-image-link img').forEach(function(img){

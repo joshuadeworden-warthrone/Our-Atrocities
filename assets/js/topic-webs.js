@@ -414,7 +414,7 @@
   }
   function photoCard(w) { // a credited picture, the years and one fact that opens its own evidence
     var c = w.card, i = c.img;
-    return '<article class="tw-card is-photo"><figure><img src="' + esc(i.src.replace(/width=1200$/, 'width=500')) + '" alt="' + esc(i.alt) + '" loading="lazy" decoding="async"><details><summary aria-label="About this picture">i</summary><figcaption>' + esc(i.caption) + ' <a href="' + esc(i.link) + '" target="_blank" rel="noopener">' + esc(i.credit) + '</a></figcaption></details></figure><div class="tw-card-text"><small>' + esc(w.when) + '</small><h3><a href="#web=' + w.id + '">' + esc(w.title) + '</a></h3><p class="tw-fact">' + esc(c.says) + ' <a href="#web=' + w.id + '&point=' + encodeURIComponent(c.point) + '">' + esc(c.by.split(', copy hosted')[0]) + '</a></p></div></article>';
+    return '<article class="tw-card is-photo"><figure><img src="' + esc(i.src.replace(/^(assets\/photos\/.+)\.webp$/, '$1-small.webp')) + '" alt="' + esc(i.alt) + '" loading="lazy" decoding="async"><details><summary aria-label="About this picture">i</summary><figcaption>' + esc(i.caption) + ' <a href="' + esc(i.link) + '" target="_blank" rel="noopener">' + esc(i.credit) + '</a></figcaption></details></figure><div class="tw-card-text"><small>' + esc(w.when) + '</small><h3><a href="#web=' + w.id + '">' + esc(w.title) + '</a></h3><p class="tw-fact">' + esc(c.says) + ' <a href="#web=' + w.id + '&point=' + encodeURIComponent(c.point) + '">' + esc(c.by.split(', copy hosted')[0]) + '</a></p></div></article>';
   }
   function drawGallery() {
     var inChain = {}; webs['americas-wars'].strands[0].points.forEach(function (p) { if (p.web) inChain[p.web] = 1; });
