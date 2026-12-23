@@ -256,7 +256,7 @@ function showPeople(){
  function years(s){return (String(s||'').match(/\b(1[6-9]\d\d|20\d\d)\b/g)||[]).map(Number);}
  function active(l){var y=years(l.kind==='president'?l.term:l.office);if(!y.length)y=years(l.life).map(function(v,i){return i?v:v+20;});if(!y.length)return null;return [Math.min.apply(null,y),y.length>1&&!/[–-]\s*$|present/.test(String(l.kind==='president'?l.term:l.office||''))?Math.max.apply(null,y):NOW];}
  var TIMES=[[0,1899,'Before 1900'],[1900,1945,'1900 to 1945'],[1946,1990,'1946 to 1990'],[1991,9999,'Since 1991']];
- var THEMES=[['genocide','Genocide'],['war','War and massacres'],['prison','Prison, torture and disappearance'],['slavery','Slavery and forced labor'],['children','Children taken from home'],['health','Experiments and poisoning'],['racism','Racism and segregation'],['protest','Protest and speaking out'],['secrets','Secrets and cover-ups']];
+ var THEMES=[['genocide','Genocide'],['war','War and massacres'],['prison','Prison, torture and disappearance'],['slavery','Slavery and forced labor'],['displaced','Forced from home'],['children','Children taken from home'],['health','Experiments and poisoning'],['racism','Racism and segregation'],['protest','Protest and speaking out'],['secrets','Secrets and cover-ups']];
  function timeOf(y){return TIMES.filter(function(t){return y>=t[0]&&y<=t[1];}).map(function(t){return String(t[0]);});}
  var ROLE={president:['president','Presidents'],figure:['figure','Political figures'],justice:['justice','Supreme Court justices'],cabinet:['cabinet','Cabinet and officials'],world:['world','World leaders']};
  var byId={};evs.forEach(function(e){byId[e.id]=e;});
