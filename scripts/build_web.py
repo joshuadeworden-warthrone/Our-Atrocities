@@ -111,7 +111,7 @@ def build(check_only=False):
             return
         ev = records[rid]
         nodes[rid] = {"id": rid, "name": ev["title"], "kind": record_kind(ev), "about": ". ".join(x for x in (ev["date"].get("display"), ev["location"].get("name")) if x),
-                      "url": f"events/{rid}.html?view=text", "status": ev["status"]}
+                      "url": f"events/{rid}.html", "status": ev["status"]}
 
     def add_link(a, b, relation, level, evidence, stage=None, review=False):
         key = (a, relation, b)
@@ -681,7 +681,7 @@ def write_lessons(graph, topics, check_only=False):
 
 def link_of(ev):
     """Where a student can read the evidence."""
-    return f"events/{ev['rec']}.html?view=text" if ev.get("rec") else f"people/{ev['who']}.html" if ev.get("who") else ev["s"][0]["u"]
+    return f"events/{ev['rec']}.html" if ev.get("rec") else f"people/{ev['who']}.html" if ev.get("who") else ev["s"][0]["u"]
 
 
 def write_near(graph, topics):

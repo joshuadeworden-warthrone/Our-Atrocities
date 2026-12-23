@@ -39,7 +39,7 @@ try{
  const page=await browser.newPage();
  for(const [old,now] of [
   ['#event=my-lai-massacre','atlas.html#event=my-lai-massacre'],['index.html#from=1950&to=1975','atlas.html#from=1950&to=1975'],
-  ['#lesson=genocide-law','atlas.html#lesson=genocide-law'],['#lessons','atlas.html#lessons'],['index.html?view=text#event=mkultra','atlas.html?view=text#event=mkultra'],
+  ['#lesson=genocide-law','atlas.html#lesson=genocide-law'],['#lessons','atlas.html#lessons'],['index.html?view=text#event=mkultra','events/mkultra.html'],
   ['library.html?category=covert&out=leaked','index.html?category=covert&out=leaked'],['library.html','index.html'],['library.html?q=bhopal','index.html?q=bhopal']]){
   await page.goto('about:blank');await page.goto(base+old,{waitUntil:'commit'});await page.waitForURL(u=>u.href.startsWith(base+now.split('#')[0])&&(!now.includes('#')||u.hash===('#'+now.split('#')[1])),{timeout:15000,waitUntil:'commit'});
  }

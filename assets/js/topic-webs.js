@@ -245,7 +245,7 @@
   }
   function evidence(list) {
     return '<div class="tw-ev">' + list.map(function (v) {
-      var from = v.from === 'source' ? 'Quoted from the source, opened ' + esc(v.checked) + '.' : v.from === 'person' ? 'Checked line on the <a href="people/' + esc(v.who) + '.html">page about them</a>.' : 'From the record <a href="events/' + esc(v.rec) + '.html?view=text">' + esc(v.name) + '</a>' + (v.review ? ', which is still under review' : '') + (v.whole ? '. That record lists its sources together.' : '.');
+      var from = v.from === 'source' ? 'Quoted from the source, opened ' + esc(v.checked) + '.' : v.from === 'person' ? 'Checked line on the <a href="people/' + esc(v.who) + '.html">page about them</a>.' : 'From the record <a href="events/' + esc(v.rec) + '.html">' + esc(v.name) + '</a>' + (v.review ? ', which is still under review' : '') + (v.whole ? '. That record lists its sources together.' : '.');
       return '<blockquote>' + esc(v.q) + '</blockquote><p>' + (v.date ? 'Dated ' + esc(v.date) + '. ' : '') + (v.page ? '<b>Page ' + esc(v.page) + ' of the document.</b> ' : '') + from + '</p>' + sources(v.s);
     }).join('') + '</div>';
   }
@@ -267,7 +267,7 @@
     w = w || web; if (w.docs) return w.docs; var by = {};
     Object.keys(w.points).forEach(function (id) {
       w.points[id].ev.forEach(function (v) {
-        (v.whole ? [{ t: 'Archive record: ' + (v.name || 'page about them'), u: v.rec ? 'events/' + v.rec + '.html?view=text' : 'people/' + v.who + '.html', local: true }] : v.s).forEach(function (s) { var d = by[s.u] = by[s.u] || { t: s.t, p: s.p, u: s.u, a: s.a, r: s.r, local: s.local, on: {} }; d.on[id] = 1; });
+        (v.whole ? [{ t: 'Archive record: ' + (v.name || 'page about them'), u: v.rec ? 'events/' + v.rec + '.html' : 'people/' + v.who + '.html', local: true }] : v.s).forEach(function (s) { var d = by[s.u] = by[s.u] || { t: s.t, p: s.p, u: s.u, a: s.a, r: s.r, local: s.local, on: {} }; d.on[id] = 1; });
       });
     });
     w.docs = Object.keys(by).map(function (k) { var n = 5381, i = 0; for (; i < k.length; i++) n = (n * 33 ^ k.charCodeAt(i)) >>> 0; by[k].key = n.toString(36); return by[k]; }) // a key from the address, so a shared link survives new sources
@@ -287,7 +287,7 @@
   function steps() {
     var all = tale(), i = picked && picked.point ? all.indexOf(picked.point) : -1, end = i === all.length - 1; $('tw-steps').style.setProperty('--at', (i + 1) / all.length);
     if (web.index) return '<span>' + all.length + ' webs</span>';
-    if (i < 0) return (web.brief && !picked && web.record ? '<a class="btn" href="events/' + esc(web.record) + '.html?view=text">Read the full record</a>' : '<span>' + all.length + ' points</span>') + button('data-play', 'Play the story<small>' + length(all) + '</small>', true);
+    if (i < 0) return (web.brief && !picked && web.record ? '<a class="btn" href="events/' + esc(web.record) + '.html">Read the full record</a>' : '<span>' + all.length + ' points</span>') + button('data-play', 'Play the story<small>' + length(all) + '</small>', true);
     return button('data-step="-1"', 'Back', false, !i) + button('data-play', playing ? 'Pause' : 'Play', !end) + '<span>' + (i + 1) + ' of ' + all.length + '</span>' + (end && web.ledger ? '<a class="btn primary" href="#web=' + web.id + esc(money()) + '">' + (web.flows.length ? 'Follow the money' : 'Who paid?') + '</a>' : button('data-step="1"', 'Next', false, end));
   }
   function suggest(name) { // opens a form on GitHub; nothing is published until a person checks it
@@ -336,13 +336,13 @@
     } else if (picked) {
       var p = web.points[picked.point], other = p.web && webs[p.web];
       h = '<p class="tw-kind">' + (web.index ? 'Web' : web.chain ? (p.hinge ? 'Turning point' : 'War') : esc(p.strand.name) + ' · ' + (p.gap ? esc(p.gap) : KINDS[p.kind])) + '</p>' + (p.face ? '<img class="tw-face" src="' + esc(p.face) + '" alt="Portrait of ' + esc(p.name) + '">' : '') + '<h2>' + esc(p.name) + '</h2>' + (p.when ? '<p class="tw-when">' + esc(p.when) + '</p>' : '') + (p.amount ? '<p class="tw-amount">' + esc(p.amount) + '</p>' : '') +
-        '<p class="tw-says">' + esc(p.says || (other ? other.short : '')) + '</p>' + (p.proof ? proofLine(p.proof) : '') + (p.standing ? OAWebCase.badge(web, p.standing) : '') + (p.changed ? '<div class="tw-changed"><b>What changed, ' + day(p.changed.date) + '</b><p>' + esc(p.changed.says) + '</p></div>' : '') + (p.recheck ? '<div class="tw-changed"><b>Date to watch: ' + day(p.recheck.date) + '</b><p>' + esc(p.recheck.why) + '</p></div>' : '') + '<div class="tw-go">' + (other ? '<button type="button" class="btn primary" data-web="' + esc(other.id) + '">Open the web: ' + esc(other.title) + '</button>' : '') + (p.open ? '<a class="btn" href="events/' + esc(p.open) + '.html?view=text">Read the full record</a>' : '') + (p.person ? '<a class="btn" href="people/' + esc(p.person) + '.html">Read about them</a>' : '') + (web.chain || web.index ? '' : '<button type="button" class="btn" data-connect>How is this connected to…</button>') + '</div>' +
+        '<p class="tw-says">' + esc(p.says || (other ? other.short : '')) + '</p>' + (p.proof ? proofLine(p.proof) : '') + (p.standing ? OAWebCase.badge(web, p.standing) : '') + (p.changed ? '<div class="tw-changed"><b>What changed, ' + day(p.changed.date) + '</b><p>' + esc(p.changed.says) + '</p></div>' : '') + (p.recheck ? '<div class="tw-changed"><b>Date to watch: ' + day(p.recheck.date) + '</b><p>' + esc(p.recheck.why) + '</p></div>' : '') + '<div class="tw-go">' + (other ? '<button type="button" class="btn primary" data-web="' + esc(other.id) + '">Open the web: ' + esc(other.title) + '</button>' : '') + (p.open ? '<a class="btn" href="events/' + esc(p.open) + '.html">Read the full record</a>' : '') + (p.person ? '<a class="btn" href="people/' + esc(p.person) + '.html">Read about them</a>' : '') + (web.chain || web.index ? '' : '<button type="button" class="btn" data-connect>How is this connected to…</button>') + '</div>' +
         (p.doc ? figure(p) : '') + (p.ev.length ? '<h3>' + (p.gap ? 'How we know it is missing' : 'The evidence') + '</h3>' + evidence(p.ev) : '') + otherSide(p) + secret(p) + threads(p.id) + (p.doc ? '' : figure(p)) + (p.credit ? '<p class="tw-credit">Portrait: ' + esc(p.credit) + '</p>' : '') + suggest(p.name);
     } else {
       var near = {}; order.forEach(function (id) { var w = web.points[id].web; if (w && !web.chain && !web.index) near[w] = 1; });
       h = '<p class="tw-kind">' + esc(web.when) + (web.brief ? ' · The story in 30 seconds' : '') + '</p><h2>' + esc(web.question) + '</h2><p class="tw-says">' + esc(web.short) + '</p>' +
         (web.brief ? '<ul class="tw-brief">' + web.brief.map(function (b) { return '<li><button type="button" data-point="' + esc(b.point) + '"><small>' + esc(b.label) + '</small><span>' + esc(b.says) + '</span></button></li>'; }).join('') + '</ul>' : '') +
-        (web.record && !web.brief ? '<div class="tw-go"><a class="btn primary" href="events/' + esc(web.record) + '.html?view=text">Read the full record</a></div>' : '') + (web.brief ? '<details class="tw-about"><summary>About this web</summary>' : '') +
+        (web.record && !web.brief ? '<div class="tw-go"><a class="btn primary" href="events/' + esc(web.record) + '.html">Read the full record</a></div>' : '') + (web.brief ? '<details class="tw-about"><summary>About this web</summary>' : '') +
         (web.chain || web.index ? '<h3>Threads</h3><ul class="tw-ties">' + web.ties.map(function (t, i) { return '<li><button type="button" data-tie="' + i + '"><b>' + esc(web.points[t.a].name) + ' to ' + esc(web.points[t.b].name) + '</b><span>' + esc(t.says) + '</span></button></li>'; }).join('') + '</ul>' : '') +
         (Object.keys(near).length ? '<h3>This web leads to</h3><div class="tw-go">' + Object.keys(near).map(function (id) { return '<button type="button" class="web-linkbtn" data-web="' + id + '">' + esc(webs[id].title) + '</button>'; }).join('') + '</div>' : '') +
         (web.left_out ? '<h3>What is left out</h3><p>' + esc(web.left_out) + '</p>' : '') +

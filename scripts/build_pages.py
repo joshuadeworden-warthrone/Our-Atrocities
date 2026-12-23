@@ -1,9 +1,9 @@
-"""Generate a plain HTML page per event (events/<id>.html) plus events/index.html.
+"""Generate the pages made from the data: a record page per event (events/<id>.html), personal stories, leaders and histories.
 
-These pages let search engines and readers without JavaScript see every event.
-Run from the repository root:  python3 scripts/build_pages.py
+Every page can be read in full by search engines and by readers without JavaScript.
+Run from the repository root:  python3 scripts/build_pages.py  (needs Node for scripts/render_records.mjs)
 """
-import html, json, pathlib, re
+import html, json, pathlib, re, subprocess
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261226k"
+ASSET_V = "20261227k"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -52,11 +52,6 @@ def year(ev):
     m = re.search(r"-?\d{3,4}", str(ev["date"].get("start", "")))
     return int(m.group(0)) if m else 0
 
-def end_year(ev):
-    """Last year of the event, as endYear in assets/js/app.js."""
-    m = re.search(r"-?\d{3,4}", str(ev["date"].get("end") or ev["date"].get("start") or ""))
-    return int(m.group(0)) if m else 0
-
 def cited(ev, text):
     """Escape text and turn inline markers like [s3] into numbered source references."""
     return re.sub(r"\s*\[(s\d+)\]", lambda m: ref(ev, m.group(1)), e_(text))
@@ -65,26 +60,20 @@ NAV_LINKS = [("index.html", "Evidence Vault"), ("atlas.html", "Atlas of Humanity
 MORE_LINKS = [("power.html", "Power and Accountability"), ("collections.html", "Collections"), ("now.html", "Now · updates"), ("progress.html", "Acts of Humanity · progress &amp; repair"), ("history/index.html", "Country histories"),
               ("transparency.html", "Transparency"), ("methodology.html", "Evidence standard"), ("research.html", "Research sources"), ("about.html", "About our mission")]
 
-def site_header(root):
+def site_header(root, current="", tools=""):
     """The same Our Atrocities header (logo, wordmark, nav) used on the research pages. root is the path to the site root."""
-    nav = "".join(f'<a href="{root}{h}">{t}</a>' for h, t in NAV_LINKS)
+    here = lambda h: ' aria-current="page"' if h == current else ""
+    nav = "".join(f'<a href="{root}{h}"{here(h)}>{t}</a>' for h, t in NAV_LINKS)
     more = "".join(f'<a href="{root}{h}">{t}</a>' for h, t in MORE_LINKS)
     return (f'<header class="site-header"><div class="header-inner"><a class="wordmark" href="{root}index.html">'
             f'<span class="brand-symbol oa-logo" aria-hidden="true"></span><span>Our <strong>Atrocities</strong></span></a>'
-            f'<nav class="site-nav" aria-label="Main navigation">{nav}<details class="nav-more"><summary>More</summary><div>{more}</div></details></nav></div></header>')
+            f'<nav class="site-nav" aria-label="Main navigation">{nav}<details class="nav-more"><summary>More</summary><div>{more}</div></details></nav>{tools}</div></header>')
 
 def atlas_nav():
     """The same links in the Atlas header. More repeats the main links for phones, where the header has no room for them."""
     nav = "".join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == "atlas.html" else ""}>{t}</a>' for h, t in NAV_LINKS)
     more = "".join(f'<a class="oa-nav-dup" href="{h}">{t}</a>' for h, t in NAV_LINKS) + "".join(f'<a href="{h}">{t}</a>' for h, t in MORE_LINKS)
     return f'<nav class="oa-institution-nav" aria-label="Research navigation">{nav}<details class="oa-nav-more"><summary>More</summary><div>{more}</div></details></nav>'
-
-def section_of(ev):
-    """The Atlas tab an event opens under. Same rule as fitSectionToEvent in assets/js/app.js."""
-    if ev.get("kind") in ("positive", "good"): return "good"
-    if ev.get("evidence_strength") in ("unproven", "disproven"): return "claims"
-    types = [ev["type"]["primary"]] + ev["type"].get("secondary", [])
-    return "covert" if ev.get("theory") or ev.get("corporate") or {"covert-program", "human-experimentation", "covert-intervention"} & set(types) else ""
 
 def page(title, desc, body, canonical):
     return f"""<!DOCTYPE html>
@@ -100,162 +89,10 @@ def page(title, desc, body, canonical):
 </body></html>
 """
 
-def killed(ev):
-    k = (ev.get("scale") or {}).get("killed")
-    if not k: return "Not estimated"
-    lo, hi = k.get("low"), k.get("high")
-    if lo is None and hi is None: return "Not estimated"
-    if hi is None: return f"At least {lo:,}"
-    if lo is None: return f"Up to {hi:,}"
-    return f"{lo:,}" if lo == hi else f"{lo:,} to {hi:,}"
-
 def ref(ev, sid):
     ids = [s["id"] for s in ev.get("sources", [])]
     return f' <sup class="ref">[{ids.index(sid) + 1}]</sup>' if sid in ids else ""
 
-# Keep in step with OUTCOMES in assets/js/accountability.js (scripts/check_accountability.py compares them).
-OUTCOMES = {"convicted": "Convicted", "fined": "Fined", "paid": "Paid", "admitted": "Admitted wrong", "disciplined": "Disciplined, not tried",
-            "honor-removed": "Honors removed", "mixed": "Mixed", "dismissed": "Paid, then case dropped", "moved": "Moved to another post",
-            "acquitted": "Acquitted", "none": "Never charged", "promoted": "Promoted", "no-verdict": "No verdict",
-            "dropped": "Charges dismissed", "overturned": "Verdict overturned", "honored": "Later honored",
-            "pardoned": "Pardoned", "immunity": "Given immunity", "refused": "Refused to pay",
-            "sanctioned": "Under sanctions", "wanted": "Arrest warrant issued", "ordered": "Ordered to pay", "compensated": "Were paid instead", "released": "Held, then released", "uncharged": "No charges yet",
-            "absentia": "Sentenced, but had fled", "toolate": "Died before a ruling", "unpunished": "Not punished"}
-
-def accountability_html(ev):
-    """The `accountability` object as plain HTML, in the same three places app.js puts it."""
-    a = ev.get("accountability") or {}
-    c = lambda t: cited(ev, t)
-    when = lambda x: f"<b>{e_(x['when'])}.</b> " if x.get("when") else ""
-    out = {"story": [], "said": [], "end": []}
-    if a.get("warnings"):
-        out["story"].append("<h2>Warning signs ignored</h2><ol>" + "".join(f"<li>{when(x)}<b>{e_(x['who'])}.</b> {c(x['text'])} <b>What came of it:</b> {c(x['then'])}</li>" for x in a["warnings"]) + "</ol>")
-    if a.get("carried"):
-        out["story"].append(f"<h2>How it was carried out</h2><p>{c(a['carried']['intro'])}</p><ol>" + "".join(f"<li>{when(x)}<b>{e_(x['name'])}.</b> {c(x['text'])}</li>" for x in a["carried"]["steps"]) + "</ol>")
-    if a.get("failed"):
-        f = a["failed"]
-        out["story"].append(f"<h2>{e_(f.get('title') or 'How the system failed')}</h2><p>{c(f['intro'])}</p><ol>" + "".join(f"<li>{when(x)}<b>{e_(x['name'])}.</b> <b>What they had:</b> {c(x['had'])} <b>What they did:</b> {c(x['did'])}</li>" for x in f["steps"]) + "</ol>")
-    if a.get("said"):
-        out["said"].append("<h2>What they said, and what the records show</h2>" + "".join(f"<blockquote>{c(x['said'])}<br><span class='note'>{e_(x['who'])}{', ' + e_(x['when']) if x.get('when') else ''}</span></blockquote><p><b>The records show:</b> {c(x['record'])}</p>" for x in a["said"]))
-    if a.get("fates"):
-        out["end"].append("<h2>What happened to those responsible</h2><ul>" + "".join(f"<li><b>{e_(x['name'])}</b>{', ' + e_(x['role']) if x.get('role') else ''}. <b>{OUTCOMES[x['outcome']]}.</b> {c(x['text'])}</li>" for x in a["fates"]) + "</ul>")
-    if a.get("after"):
-        t = a["after"]
-        out["end"].append("<h2>What changed afterward</h2><ol>" + "".join(f"<li>{when(x)}{c(x['text'])}</li>" for x in t["changed"]) + "</ol>"
-                          + "".join(f"<p><b>What was never put right:</b> {c(x)}</p>" for x in t.get("never", []))
-                          + (f"<p><b>Protections today:</b> {c(t['today'])}</p>" if t.get("today") else ""))
-    return out
-
-def event_page(ev):
-    s = ev.get("sections", {})
-    types = [ev["type"]["primary"]] + ev["type"].get("secondary", [])
-    b = [f"<h1>{e_(ev['title'])}</h1>",
-         f"<p class='meta'>{e_(ev['date']['display'])} · {e_(ev['location']['name'])}<br>"
-         f"Responsible: {e_('; '.join(r['party'] + (' (' + r['unit'] + ')' if r.get('unit') else '') for r in ev.get('responsible', [])))}<br>"
-         f"Type: {e_(', '.join(TYPE_LABELS.get(t, t) for t in types))} · Evidence: {e_(ev.get('evidence_strength'))} · Killed: {e_(killed(ev))}</p>"]
-    if ev.get("content_warning"):
-        b.append("<p class='banner'>Content note: this account describes killing and abuse in factual detail.</p>")
-    ur = ev.get("us_role") or {}
-    if ur.get("bucket") in US_ROLES:
-        b.append(f"<p><b>U.S. relationship: {e_(US_ROLES[ur['bucket']])}.</b> {cited(ev, ur.get('text', ''))}{''.join(ref(ev, i) for i in ur.get('source_ids', []))}</p>")
-    if ev.get("status") != "published":
-        b.append("<p class='banner'>Draft under review. Facts and quotes are still being checked against the sources below.</p>")
-    for key, title in [("what_happened", "What happened"), ("who_was_affected", "Who was affected"), ("what_the_records_show", "What the records show")]:
-        if s.get(key): b.append(f"<h2>{title}</h2><p>{cited(ev, s[key])}</p>")
-    for c in ev.get("context") or []:
-        if c.get("title") and c.get("text"): b.append(f"<h2>{e_(c['title'])}</h2><p>{cited(ev, c['text'])}</p>")
-    acc = accountability_html(ev)
-    b.extend(acc["story"])
-    said = [q for q in s.get("what_those_responsible_said", []) if q.get("quote") or q.get("summary")]
-    if said:
-        b.append("<h2>What those responsible said</h2>")
-        for q in said:
-            body_ = f"“{e_(q['quote'])}”" if q.get("quote") else cited(ev, q["summary"])
-            b.append(f"<blockquote>{body_}<br><span class='note'>{e_(q['speaker'])}, {e_(q.get('date'))}{ref(ev, q.get('source_id'))}</span></blockquote>")
-    b.extend(acc["said"] + acc["end"])
-    disp = [d for d in s.get("what_is_disputed", []) if d.get("question")]
-    if disp:
-        b.append("<h2>What is disputed</h2>")
-        for d in disp:
-            b.append(f"<p><b>{e_(d['question'])}</b></p><ul>" + "".join(f"<li>{cited(ev, p['view'])}{ref(ev, p.get('source_id'))}</li>" for p in d.get("positions", [])) + "</ul>")
-    strength = ev.get("evidence_strength")
-    if strength == "disproven":
-        b.insert(2, "<p class='banner'><b>Disproven theory.</b> Official investigations and independent experts directly refute the core claim.</p>")
-    elif strength == "unproven":
-        b.insert(2, "<p class='banner'><b>Theory, not established fact.</b> The record does not settle the core claim either way.</p>")
-    rec = ev.get("record") or {}
-    LABELS = {"established": "Established", "well-documented": "Well documented", "contested": "Contested", "unproven": "Unproven", "disproven": "Disproven"}
-    def rlist(arr, k):
-        out = []
-        for x in arr:
-            if isinstance(x, str): out.append(f"<li>{cited(ev, x)}</li>"); continue
-            ids = x.get("sources_for") or ([x["source_id"]] if x.get("source_id") else [])
-            rel_ = f"<br><span class='note'><b>Reliability:</b> {cited(ev, x['reliability'])}</span>" if x.get("reliability") else ""
-            body_ = (x.get(k) or x.get('text') or '') + (x.get('reliability') or '')
-            out.append(f"<li>{cited(ev, x.get(k) or x.get('text') or '')}{rel_}{'' if re.search(r'\[s\d+\]', body_) else ''.join(ref(ev, i) for i in ids)}</li>")
-        return "<ul>" + "".join(out) + "</ul>"
-    if rec.get("description"):
-        b.insert(3 if strength in ("disproven", "unproven") else 2, f"<p><b>{cited(ev, rec['description'])}</b></p>")
-    if rec.get("background"): b.append(f"<h2>Historical background</h2><p>{cited(ev, rec['background'])}</p>")
-    if rec.get("origins"): b.append(f"<h2>Origins of the theory</h2><p>{cited(ev, rec['origins'])}</p>")
-    th = {} if rec else (ev.get("theory") or {})
-    def item(x):
-        if isinstance(x, str): return f"<li>{e_(x)}</li>"
-        ids = x.get("sources_for") or ([x["source_id"]] if x.get("source_id") else [])
-        return f"<li>{e_(x.get('text') or x.get('claim') or '')}{''.join(ref(ev, i) for i in ids)}</li>"
-    if th.get("claim"):
-        b.append(f"<h2>The claim</h2><p>{e_(th['claim'])}</p>")
-        if th.get("what_is_supported"): b.append("<h2>What the record supports</h2><ul>" + "".join(item(x) for x in th["what_is_supported"]) + "</ul>")
-        if th.get("what_is_not_supported"): b.append("<h2>What the record does not support</h2><ul>" + "".join(item(x) for x in th["what_is_not_supported"]) + "</ul>")
-    cl = [c for c in ev.get("claims", []) if c.get("claim")]
-    if cl:
-        b.append(f"<h2>{'Central allegations, assessed one by one' if rec else 'Claim by claim'}</h2>")
-        for c in cl:
-            ids = c.get("sources_for") or ([c["source_id"]] if c.get("source_id") else [])
-            lab = LABELS.get(c.get("label"), c.get("verdict") or "")
-            b.append(f"<h3>{e_(c['claim'])}{' · ' + e_(lab) if lab else ''}</h3>"
-                     + (f"<p><b>What believers say:</b> {e_(c['believers_say'])}</p>" if c.get("believers_say") else "")
-                     + (f"<p><b>What the evidence shows:</b> {cited(ev, c['evidence'])}{'' if re.search(r'\[s\d+\]', c['evidence']) else ''.join(ref(ev, i) for i in ids)}</p>" if c.get("evidence") else ""))
-    for key, title in [("documented_facts", "Documented facts"), ("proponent_evidence", "Evidence cited by proponents, and how reliable it is"),
-                       ("contradictory_evidence", "Contradictory evidence"), ("alternative_explanations", "Alternative explanations"), ("unanswered_questions", "Unanswered questions")]:
-        if rec.get(key): b.append(f"<h2>{title}</h2>" + rlist(rec[key], "evidence" if key == "proponent_evidence" else "text"))
-    xb = [x for x in ev.get("exposed_by", []) if x.get("name")]
-    if xb:
-        b.append("<h2>Who exposed it</h2>")
-        for x in xb:
-            b.append(f"<h3>{e_(x['name'])}{(' · ' + e_(x['role'])) if x.get('role') else ''}</h3>"
-                     + (f"<p>{cited(ev, x['what_they_did'])}</p>" if x.get("what_they_did") else "")
-                     + (f"<p><b>What happened to them:</b> {cited(ev, x['what_happened_after'])}</p>" if x.get("what_happened_after") else ""))
-    dc = [d for d in ev.get("declassified", []) if d.get("what")]
-    out = ev.get("came_out", [])
-    if out:
-        b.append("<h2>How it came to light</h2>" + "".join(f"<p><b>{e_(CAME_OUT[t['how']])}.</b> {e_(t['quote'])}</p>" for t in out))
-    if dc:
-        b.append(("" if out else "<h2>How it came to light</h2>") + "<ol>" + "".join(f"<li><b>{e_(d.get('date'))}</b> {e_(d['what'])}{ref(ev, d.get('source_id'))}</li>" for d in dc) + "</ol>")
-    tl = [t for t in ev.get("timeline", []) if t.get("event")]
-    if tl:
-        b.append((f"<h2>{'Chronological development' if rec else 'Key dates'}</h2><ol>") + "".join(f"<li><b>{e_(t.get('date'))}</b> {cited(ev, t['event'])}{ref(ev, t.get('source_id'))}</li>" for t in tl) + "</ol>")
-    if rec.get("assessment"): b.append(f"<h2>Current evidence assessment</h2><p>{cited(ev, rec['assessment'])}</p>")
-    qs = [q for q in ev.get("questions_to_consider", []) if q]
-    if qs:
-        b.append("<h2>Questions to consider</h2><ul>" + "".join(f"<li>{e_(q)}</li>" for q in qs) + "</ul>")
-    # Event pages carry <base href="../">, so links are relative to the site root.
-    rel = [r for r in ev.get("related", []) if r != ev["id"] and r in ALL_IDS]
-    if rel:
-        b.append("<h2>Related events</h2><ul>" + "".join(f"<li><a href='events/{e_(r)}.html'>{e_(ALL_IDS[r])}</a></li>" for r in rel) + "</ul>")
-    b.extend(claim_evidence_html(ev))
-    b.append("<h2>Check for yourself</h2><ol>")
-    for src in ev.get("sources", []):
-        arch = f" · <a href='{e_(src['archived_url'])}'>archived copy</a>" if src.get("archived_url") else ""
-        b.append(f"<li id='{e_(src['id'])}'><a href='{e_(src['url'])}'>{e_(src['title'])}</a>, {e_(src['publisher'])}. <span class='note'>{e_(TIERS.get(src.get('tier'), ''))}{arch}</span></li>")
-    b.append("</ol>")
-    log = [c for c in ev.get("changelog", []) if c.get("change")]
-    if log:
-        b.append("<h2>Change log</h2><ol>" + "".join(f"<li><b>{e_(c.get('date'))}</b> {e_(c['change'])}</li>" for c in log) + "</ol>")
-    b.append(f"<p class='note'>{'Last editorial review ' + e_(rec['last_reviewed']) + '. ' if rec.get('last_reviewed') else ''}Last checked {e_(ev.get('last_checked'))}.</p>")
-    return "\n".join(b), describe(ev.get("summary") or rec.get("description") or s.get("what_happened") or ev["title"])
-
-ALL_IDS = {}
 VERDICTS = {"supported": "Supported by the source", "partly-supported": "Partly supported", "not-found": "Not found in the source"}
 
 def claim_evidence_html(ev):
@@ -331,8 +168,8 @@ def vault_front(page_html, events, people):
         ev, (img, credit) = by_id[i], photo(i)
         src = ev.get("sources", [])
         first = sum(1 for s in src if s.get("tier") == 1)
-        days.append(f'<article class="vault-day" hidden><figure><a href="events/{e_(i)}.html?view=text" tabindex="-1" aria-hidden="true">{img}</a><figcaption>{credit}</figcaption></figure>'
-                    f'<div><p class="vault-when">{e_(ev["date"]["display"])}</p><h3><a href="events/{e_(i)}.html?view=text">{e_(ev["title"])}</a></h3><p>{e_(describe(ev["sections"]["what_happened"], 230))}</p>'
+        days.append(f'<article class="vault-day" hidden><figure><a href="events/{e_(i)}.html" tabindex="-1" aria-hidden="true">{img}</a><figcaption>{credit}</figcaption></figure>'
+                    f'<div><p class="vault-when">{e_(ev["date"]["display"])}</p><h3><a href="events/{e_(i)}.html">{e_(ev["title"])}</a></h3><p>{e_(describe(ev["sections"]["what_happened"], 230))}</p>'
                     f'<p class="vault-proof">{len(src)} {"source" if len(src) == 1 else "sources"}, {first} primary {"record" if first == 1 else "records"}</p></div></article>')
     persons = []
     for c in cfg["people"]:
@@ -369,7 +206,7 @@ def vault_front(page_html, events, people):
         if not n: raise SystemExit(f"index.html has lost its {name}:start and {name}:end markers")
     return page_html
 
-def clone(template, base, title, desc, path, image, start, static_html, jsonld, section="", gated=False, older=False):
+def clone(template, base, title, desc, path, image, start, static_html, jsonld, gated=False):
     """A copy of the app's atlas.html that opens at one story, with its own title and preview."""
     t = template.replace("<head>", '<head>\n<base href="../">', 1)
     t = re.sub(r"<title>.*?</title>", f"<title>{e_(title)} | Our Atrocities</title>", t, count=1, flags=re.S)
@@ -379,12 +216,36 @@ def clone(template, base, title, desc, path, image, start, static_html, jsonld, 
                lambda m: f'<article id="story" class="story static-story is-static{" gated" if gated else ""}"{m.group(1)}>{static_html}</article>', t, count=1)
     # The first paint must match what the scripts will show: the story is open, under its own tab.
     t = t.replace("<body>", '<body class="story-open">', 1)
-    if older:   # app.js moves the timeline back for these, which counts as one filter
-        t = t.replace('<span id="filter-count"></span>', '<span id="filter-count">(1)</span>', 1)
-    if section:
-        t = t.replace('data-section="" aria-pressed="true"', 'data-section="" aria-pressed="false"', 1).replace(f'data-section="{section}" aria-pressed="false"', f'data-section="{section}" aria-pressed="true"', 1)
     t = t.replace('<script type="module"', '<script>window.OA_START = ' + json.dumps(start) + ';</script>\n<script type="module"', 1)
     return t
+
+# The same Settings button as the Atlas header, so it is there from the first paint.
+SETTINGS_BUTTON = re.search(r'<button type="button" id="open-settings".*?</button>', (ROOT / "atlas.html").read_text(encoding="utf-8"), re.S).group(0)
+
+def record_page(ev, base, desc, body, jsonld):
+    """events/<id>.html: one record's reading page in the Evidence Vault. body comes from scripts/render_records.mjs."""
+    path, v = f"events/{ev['id']}.html", f"?v={ASSET_V}"
+    js = "".join(f'<script defer src="assets/js/{n}.js{v}"></script>' for n in ("shared-navigation", "research-tools", "accountability", "claim-evidence", "share-cards", "story", "web-kinds", "event-web"))
+    css = "".join(f'<link rel="stylesheet" href="assets/css/{n}.css{v}">' for n in ("site", "institution", "accountability", "site-header", "record"))
+    evidence = "".join(claim_evidence_html(ev))
+    if evidence: body = body.replace('<details class="oa-citation-coverage">', f'<noscript>{evidence}</noscript><details class="oa-citation-coverage">', 1)
+    return f"""<!DOCTYPE html>
+<html lang="en" class="oa-institution text-view record-page"><head>
+<base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e_(ev["title"])} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
+{seo_head(base, ev["title"], desc, path, og_image(base, ev["id"]), "article", jsonld)}
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">{css}
+<script src="assets/js/record.js{v}"></script><script src="assets/js/prefs.js{v}"></script>{js}
+</head><body>
+<a class="skip-link" href="{path}#story">Skip to the record</a>
+{site_header("", "index.html", f'<span id="settings-slot">{SETTINGS_BUTTON}</span>')}
+<main id="main" class="record-main">
+{body}
+</main>
+<footer class="record-foot"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Evidence standard</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Donate</a><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml">Suggest an event</a></nav></footer>
+</body></html>
+"""
 
 def person_body(p, events_by_id):
     b = [f"<h1>{e_(p['name'])}</h1>", f"<p class='meta'>{e_(p.get('role', ''))}{(' · ' + e_(p['life'])) if p.get('life') else ''}</p>"]
@@ -690,7 +551,7 @@ def leader_body(l, by_id, prev=None, nxt=None):
     def cite(ids):
         return "".join(f"<sup><a href='#src-{num[i]}' aria-label='Source {num[i]}'>[{num[i]}]</a></sup>" for i in ids if i in num)
     def recs(ids):
-        links = [f"<a href='../events/{e_(r)}.html?view=text'>{e_(by_id[r]['title'])}</a>" for r in ids or [] if r in by_id]
+        links = [f"<a href='../events/{e_(r)}.html'>{e_(by_id[r]['title'])}</a>" for r in ids or [] if r in by_id]
         return f"<span class='ledger-records'>On the map: {', '.join(links)}</span>" if links else ""
     def mark(it):
         c = it.get("check") or {}
@@ -741,11 +602,11 @@ def leader_body(l, by_id, prev=None, nxt=None):
         tl = in_office_events(l, by_id)
         if tl:
             out.append(f"<section class='hist-section' id='timeline'><div class='hist-section-head'><h2>On the map during their presidency</h2><p class='muted'>{len(tl)} records that began while they were in office, where the U.S. acted or backed it, or that happened in the U.S. Not every one was the president's decision.</p></div><ol class='leader-timeline'>"
-                       + "".join(f"<li class='{k}'><span class='lt-year'>{y}</span><a href='../events/{e_(e['id'])}.html?view=text'>{e_(e['title'])}</a><span class='lt-kind'>{ {'good': 'Acts of Humanity', 'protest': 'Protest', 'justice': 'Accountability'}.get(k, 'Harm') }</span></li>" for y, e, k in tl) + "</ol></section>")
+                       + "".join(f"<li class='{k}'><span class='lt-year'>{y}</span><a href='../events/{e_(e['id'])}.html'>{e_(e['title'])}</a><span class='lt-kind'>{ {'good': 'Acts of Humanity', 'protest': 'Protest', 'justice': 'Accountability'}.get(k, 'Harm') }</span></li>" for y, e, k in tl) + "</ol></section>")
     rel = [r for r in l.get("records", []) if r in by_id]
     if rel:
         out.append("<section class='hist-section' id='records'><div class='hist-section-head'><h2>Related records on the map</h2></div><ul class='ledger-list'>"
-                   + "".join(f"<li><a href='../events/{e_(r)}.html?view=text'>{e_(by_id[r]['title'])}</a></li>" for r in rel) + "</ul></section>")
+                   + "".join(f"<li><a href='../events/{e_(r)}.html'>{e_(by_id[r]['title'])}</a></li>" for r in rel) + "</ul></section>")
     out.append("<section class='hist-section' id='sources'><div class='hist-section-head'><h2>Sources</h2><p class='muted'>Read the originals. Tiers follow our <a href='../methodology.html'>evidence standard</a>.</p></div><ol class='hist-sources'>")
     for s in l.get("sources", []):
         chk = f"Checked {e_(s['checked'])}" if s.get("checked") else "Not yet checked"
@@ -775,7 +636,7 @@ def main():
     people_path = ROOT / "data" / "people.json"
     people = json.loads(people_path.read_text(encoding="utf-8")).get("people", []) if people_path.exists() else []
     base = site_url()
-    # index.html is the Evidence Vault (the home page). atlas.html is the globe, and the template for every event and story page.
+    # index.html is the Evidence Vault (the home page). atlas.html is the globe, and the template for every personal story page.
     atlas_path = ROOT / "atlas.html"
     atlas_html = re.sub(r"<!-- nav:start -->.*?<!-- nav:end -->", lambda m: f"<!-- nav:start -->{atlas_nav()}<!-- nav:end -->", atlas_path.read_text(encoding="utf-8"), count=1, flags=re.S)
     template = with_seo(atlas_html, base, "Atlas of Humanity: a documented world map", "atlas.html",
@@ -788,14 +649,22 @@ def main():
     home_path.write_text(vault_front(home, events, people), encoding="utf-8")
     OUT.mkdir(exist_ok=True)
     by_id = {e["id"]: e for e in events}
-    ALL_IDS.update({e["id"]: e["title"] for e in events})
+    # The web and its short lists come first: each record page says how the record connects.
+    import build_web
+    web = build_web.build()
+    topics = build_web.build_topics()
+    import build_web_front
+    build_web_front.write(topics, web)
+    build_web.write_near(web, topics)
+    build_web.write_lessons(web, topics)
+    print(f"Wrote data/web.json: {len(web['nodes'])} entries, {len(web['links'])} links")
+    bodies = json.loads(subprocess.run(["node", str(ROOT / "scripts" / "render_records.mjs")], capture_output=True, check=True, encoding="utf-8").stdout)
     for ev in events:
-        body, desc = event_page(ev)
+        desc = describe(ev.get("summary") or (ev.get("record") or {}).get("description") or ev.get("sections", {}).get("what_happened") or ev["title"])
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": ev["title"], "description": desc,
               "dateModified": ev.get("last_checked"), "about": {"@type": "Event", "name": ev["title"], "startDate": str(ev["date"].get("start")),
               "location": {"@type": "Place", "name": ev["location"].get("name")}}, "image": og_image(base, ev["id"])}
-        (OUT / f"{ev['id']}.html").write_text(clone(template, base, ev["title"], desc, f"events/{ev['id']}.html", og_image(base, ev["id"]),
-                                                   {"event": ev["id"]}, body, ld, section_of(ev), older=end_year(ev) < 1992), encoding="utf-8")
+        (OUT / f"{ev['id']}.html").write_text(record_page(ev, base, desc, bodies[ev["id"]], ld), encoding="utf-8")
     pdir = ROOT / "people"; pdir.mkdir(exist_ok=True)
     for p in people:
         desc = describe(p.get("summary") or (p.get("story") or [p["name"]])[0])
@@ -834,14 +703,6 @@ def main():
     print(f"Wrote {len(events)} event pages, {len(people)} people pages, {len(leaders)} leader pages and sitemap.xml")
     import build_theia_index
     n, m, size = build_theia_index.build()
-    import build_web
-    web = build_web.build()
-    topics = build_web.build_topics()
-    import build_web_front
-    build_web_front.write(topics, web)
-    build_web.write_near(web, topics)
-    build_web.write_lessons(web, topics)
-    print(f"Wrote data/web.json: {len(web['nodes'])} entries, {len(web['links'])} links")
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")
 
 if __name__ == "__main__":

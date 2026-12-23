@@ -434,13 +434,73 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .story-card .person-summary{margin:0;font-size:14px;line-height:1.55}
 .story-event{display:block;margin-bottom:8px;font:600 11px/1.35 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 .show-all{text-align:center;margin:-16px 0 40px}
-.exposed-list{list-style:none;margin:0;padding:0}
-.exposed-list li{display:grid;grid-template-columns:minmax(150px,1fr) 2fr minmax(180px,1.2fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px}
-.exposed-list span{color:#c1c8d1}
-@media(max-width:650px){.exposed-list li{grid-template-columns:1fr}.story-card .person-heading h3{font-size:22px}.story-card .role{margin-top:6px}}
+@media(max-width:650px){.story-card .person-heading h3{font-size:22px}.story-card .role{margin-top:6px}}
 .story-card .person-portrait{min-height:0}.story-card .person-portrait img,.story-card .person-portrait .portrait-missing{height:170px;min-height:0}
 /* the tag rows of the Evidence Vault: one colour per answer */
 .is-convicted,.is-established{--o:#9fdab4}.is-penalty{--o:#e8c583}.is-compensated{--o:#a9d3ef}.is-apology{--o:#cdbcf0}.is-removed{--o:#f0c39a}.is-undone,.is-contested{--o:#f1b48c}.is-pardoned{--o:#efb0cf}.is-nobody,.is-disproven{--o:#f0a4a0}
 .is-unproven{--o:#d3d7de}.is-well-documented{--o:#a9d3ef}
 
 :where(.library-out button){--o:#dcc9a3}
+
+/* Human Cost: the title, with the faces of people whose stories are here */
+.hc-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 56px;align-items:center;padding-top:52px}
+.hc-hero .hc-title{font-size:inherit;letter-spacing:-.02em}
+.hc-one{display:block;font-size:clamp(54px,7.4vw,108px);line-height:.95}
+.hc-two{display:flex;align-items:center;gap:.22em;margin-top:.12em;font-size:clamp(25px,3.1vw,45px);line-height:1.05;color:#d8d3c8}
+.hc-amp{font:italic 400 3.1em/.72 "Source Serif 4",Georgia,serif;color:var(--accent);margin-top:-.12em}
+.hc-faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hc-faces a{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:5px;background:#0c121b}
+.hc-faces img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.04);transition:filter .3s}
+.hc-faces a:hover img,.hc-faces a:focus-visible img{filter:none}
+.hc-faces span{position:absolute;inset:auto 0 0;padding:26px 10px 8px;background:linear-gradient(transparent,#060a10e6);color:#f3f0e9;font-size:12.5px;line-height:1.25}
+.hc-faces p{margin:0;display:flex;align-items:flex-end;padding:12px;border:1px solid var(--border);border-radius:5px;font:italic 15px/1.4 var(--serif);color:#c9c4b8}
+@media(max-width:950px){.hc-hero{grid-template-columns:1fr;gap:24px}.hc-faces{grid-template-columns:repeat(5,minmax(0,1fr))}.hc-faces p{grid-column:1/-1;padding:0;border:0;display:block;font-size:14px}}
+@media(max-width:650px){.hc-hero{padding-top:30px}.hc-faces{gap:5px}.hc-faces span{display:none}.hc-one{font-size:min(17.6vw,84px)}.hc-two{font-size:min(7.5vw,36px)}}
+
+/* Find a story */
+.finder{margin:0 0 26px;padding:28px 30px 30px;background:var(--surface);border:1px solid var(--border);border-radius:10px;scroll-margin-top:90px}
+.finder-head{margin-bottom:18px}.finder-head h2{font-size:clamp(32px,3.6vw,46px)}.finder-head p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.find-panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-areas:"what where" "when who";gap:24px 34px;margin-top:22px}
+.find-pane.is-theme{grid-area:what}.find-pane.is-time{grid-area:when}.find-pane.is-place{grid-area:where;display:flex;flex-direction:column}.find-who{grid-area:who}
+.find-pane h3{font:600 17px/1.3 var(--sans);letter-spacing:0;margin:0 0 10px}.find-pane .facet-on{font-size:13px;font-weight:500;margin-left:6px}.find-pane>.small{margin:-6px 0 8px}
+.find-tabs{display:none}
+.find-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.find-tile{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:104px;padding:12px;text-align:left;background:#0c121b;border:1px solid #303b49;border-radius:7px;transition:border-color .15s,background .15s}
+.find-tile-name{font:500 17px/1.2 var(--serif)}.find-tile-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:28px;font-size:12px;color:var(--muted)}
+.find-faces{display:flex;flex:none}.find-faces img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 15%;filter:grayscale(1);border:2px solid #0c121b;margin-left:-9px}
+.find-tile:hover,.find-era:hover{border-color:var(--accent)}
+.find-tile[aria-pressed=true],.find-era[aria-pressed=true]{background:#2a241a;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.find-tile[aria-pressed=true] .find-faces img{border-color:#2a241a;filter:none}
+.is-none{opacity:.42}
+.find-eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.find-era{display:grid;gap:2px;padding:12px;text-align:left;background:#0c121b;border:1px solid #303b49;border-radius:7px}.find-era b{font:500 16px/1.25 var(--serif)}.find-era>span:last-child{font-size:12px;color:var(--muted)}
+.find-bars{display:flex;align-items:flex-end;gap:3px;height:54px;margin-bottom:7px}.find-bars i{flex:1;background:#8a7550;border-radius:2px 2px 0 0}.find-era[aria-pressed=true] .find-bars i,.find-era:hover .find-bars i{background:var(--accent)}
+.find-map{position:relative;aspect-ratio:700/290;background:url(../img/world-dots.svg) center/100% 100% no-repeat;margin:2px 0 16px}
+.find-dot{position:absolute;width:var(--z);height:var(--z);transform:translate(-50%,-50%);padding:0;border-radius:50%;border:1.5px solid #e2c48f;background:#d1ae7599}.find-dot:hover{background:#f1d4a8;z-index:2}.find-dot[aria-pressed=true]{background:#fff1d6;border-color:#fff1d6;box-shadow:0 0 0 5px #d1ae7555;z-index:3}
+.find-more{border-style:dashed;color:var(--accent)}
+.find-who{display:flex;flex-wrap:wrap;gap:7px;align-items:center;align-content:center;padding:16px;border:1px solid var(--border);border-radius:7px}.find-who>span:not(.facet-n){font-size:13px;color:var(--muted);flex:1 1 100%}.find-who>span:not(:first-child){margin-top:8px}
+.find-preview{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:20px;padding:16px;background:#0b1119;border-radius:8px}
+.find-preview img,.find-initial{width:104px;height:124px;border-radius:5px;object-fit:cover;object-position:50% 15%}.find-initial{display:grid;place-items:center;background:var(--raised);color:var(--accent);font:400 58px/1 var(--serif)}
+.find-preview .eyebrow{margin-bottom:5px}.find-preview h3{font-size:26px}.find-preview h3 a{color:var(--text);text-decoration:none}.find-preview p{margin:3px 0 0}.find-line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#cdd2da;font-size:14.5px;line-height:1.5}
+.find-go{display:grid;gap:8px;min-width:190px}.find-all{font-size:13px;text-align:center;text-decoration:none;padding:4px}
+@media(max-width:1080px){.find-panes{grid-template-columns:minmax(0,1fr);grid-template-areas:"what" "when" "where" "who"}}
+@media(max-width:760px){.find-preview{grid-template-columns:auto minmax(0,1fr);gap:14px}.find-preview img,.find-initial{width:78px;height:96px}.find-go{grid-column:1/-1;grid-template-columns:1fr 1fr;min-width:0}.find-go .btn:only-of-type{grid-column:auto}.find-all{grid-column:1/-1}}
+@media(max-width:650px){.finder{padding:20px 14px 16px;margin-inline:-4px}.find-panes{display:block;margin-top:14px}
+.find-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:14px;border:1px solid #3d4958;border-radius:8px;overflow:hidden}.find-tabs button{min-height:46px;background:#0c121b;border:0;border-left:1px solid #3d4958;font-weight:600;font-size:14.5px}.find-tabs button:first-child{border-left:0}.find-tabs button[aria-pressed=true]{background:var(--accent);color:#10151b}.find-tabs button[aria-pressed=true] .facet-on{color:#10151b}
+.find-pane.is-theme,.find-pane.is-time,.find-pane.is-place{display:none}.find-pane[data-on]{display:block!important}.find-pane h3,.find-pane>.small{display:none}
+.find-tiles,.find-eras{grid-template-columns:1fr 1fr}.find-tile{min-height:86px;padding:10px}.find-tile-name{font-size:16px}.find-tile:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
+.find-who{margin-top:14px;padding:14px 0 0;border-width:1px 0 0;border-radius:0}.find-who .facet-chip{min-height:38px}.is-place .facet-chip{min-height:38px}}
+
+/* They exposed it */
+.exposed-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 48px;align-items:end;padding-top:34px;border-top:1px solid var(--accent);margin-bottom:18px}.exposed-head h2{font-size:clamp(40px,5vw,66px);line-height:1}.exposed-head p{margin:0;max-width:520px;color:#c9ced6;font:400 18px/1.5 var(--serif)}
+.exposed-kinds{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}.exposed-kinds .facet-chip{min-height:38px;padding:7px 14px;font-size:13.5px}
+.person.exposer{gap:12px;padding-top:20px}
+.exposer-id{display:flex;gap:16px;align-items:flex-start}.exposer-id img{flex:none;width:118px;height:148px;border-radius:5px;object-fit:cover;object-position:50% 20%;filter:grayscale(1)}
+.exposer-year{display:block;margin-bottom:8px;font:400 34px/1 var(--serif);color:var(--accent);font-variant-numeric:lining-nums}
+.exposer h3{font-size:24px}.exposer-credit{margin:-4px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted)}.exposer-credit a{color:inherit}
+.exposer .role{color:var(--muted);margin-top:4px;line-height:1.45}
+.exposer-line{margin:0;font:400 18.5px/1.42 var(--serif);color:var(--text)}
+.exposer blockquote{margin:0;font:italic 16.5px/1.45 var(--serif);color:#e6cf9f}.exposer cite{display:block;margin-top:4px;font:normal 12.5px/1.4 var(--sans);color:var(--muted)}
+.exposer-cost{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--border);font-size:14px;line-height:1.5;color:#c9ced6}.exposer-cost b{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.exposer details{font-size:14px;line-height:1.55;color:#c9ced6}.exposer summary{cursor:pointer;color:var(--accent);font-size:13px;padding:4px 0}.exposer details p{margin:8px 0 0}
+.person.exposer .record-actions{margin-top:0}
+@media(max-width:650px){.exposed-head{grid-template-columns:1fr;padding-top:26px}.exposed-head p{font-size:16.5px}}

@@ -259,7 +259,7 @@
   function linkRow(l, id) {
     var o = id && other(l, id), rec = l.ev[0].rec;
     return '<details class="web-link"><summary>' + sentence(l, id) + (l.stage || l.review ? '<br>' : '') + (l.stage ? '<span class="web-chip is-stage">' + esc(l.stage) + '</span>' : '') + (l.review ? '<span class="web-chip is-review">Record under review</span>' : '') + '</summary><div class="web-ev">' + evidence(l) +
-      '<div class="web-go">' + (o ? '<button type="button" class="web-linkbtn" data-open="' + esc(o.id) + '">Follow to ' + esc(o.name) + '</button>' : '') + (rec && rec !== id ? '<a href="events/' + esc(rec) + '.html?view=text">Read the full record</a>' : '') + '</div></div></details>';
+      '<div class="web-go">' + (o ? '<button type="button" class="web-linkbtn" data-open="' + esc(o.id) + '">Follow to ' + esc(o.name) + '</button>' : '') + (rec && rec !== id ? '<a href="events/' + esc(rec) + '.html">Read the full record</a>' : '') + '</div></div></details>';
   }
   function group(list, id) {
     var by = {}; list.forEach(function (l) { var k = other(l, id).kind; (by[k] = by[k] || []).push(l); });

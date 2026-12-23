@@ -216,9 +216,22 @@ try{
  assert.equal(await page.locator('#people-grid > section').first().getAttribute('id'),'stories');
  assert.equal(await page.locator('#stories .person').count(),stories.length);
  assert.equal(await page.locator('#voices .person').count(),voices.length);
- assert.equal(await page.locator('.person').count(),stories.length+voices.length);
+ const exposers=readData('events').flatMap(e=>e.exposed_by||[]);
+ assert.ok(await page.locator('#exposed .person').count()<exposers.length,'the exposers start short');
+ await page.locator('[data-show-exposed]').click();
+ assert.equal(await page.locator('#exposed .person').count(),exposers.length);
+ assert.equal(await page.locator('.person').count(),stories.length+voices.length+exposers.length);
+ await page.locator('#exposed [data-kind="doctor"]').click();
+ assert.equal(await page.locator('#exposed .person').count(),exposers.filter(x=>x.kind==='doctor').length);
+ await page.locator('#exposed [data-kind=""]').click();
+ // Find a story: one person to begin with, another on request, and a map that filters like the list.
+ const begin=await page.locator('#find-preview h3').innerText();await page.locator('[data-another]').click();
+ assert.notEqual(await page.locator('#find-preview h3').innerText(),begin);
+ await page.locator('.find-dot[data-value="Japan"]').click();assert.ok(page.url().includes('place=Japan'));
+ assert.equal(await page.locator('.facet-chip[data-value="Japan"]').getAttribute('aria-pressed'),'true');
+ await page.locator('#people-clear').click();
  await page.locator('[data-facet="theme"][data-value="genocide"]').click();
- assert.equal(await page.locator('.person').count(),stories.filter(p=>p.themes.includes('genocide')).length);
+ assert.equal(await page.locator('.person').count(),[...stories,...exposers].filter(p=>p.themes.includes('genocide')).length);
  assert.ok(page.url().includes('theme=genocide'));
  assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav');const primary=Array.from(n.children).filter(e=>e.tagName==='A'&&getComputedStyle(e).display!=='none').map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>primary.includes(e.href)).length;}),0,'More has no visible primary-link duplicates');
  const portraitIds=Object.keys(readData('portraits')),portraitCount=allLeaders.filter(l=>portraitIds.includes(l.id)).length;
@@ -248,7 +261,7 @@ try{
  const warning=page.locator('#ack');if(await warning.isVisible())await warning.click();
  await visible('.oa-person-portrait');
  assert.ok((await page.locator('.oa-person-portrait img').getAttribute('src')).includes('Fred_Korematsu.jpg'));
- await open('events/civil-rights-act-1964.html?view=text');await visible('#story h2');
+ await open('events/civil-rights-act-1964.html?view=text');await visible('#story h1');
  const ack=page.locator('#ack');if(await ack.isVisible())await ack.click();
  await visible('.oa-reading-progress');await visible('.oa-citation-coverage summary');
  assert.ok(await page.locator('.oa-reading-progress').getAttribute('aria-valuenow')!==null);

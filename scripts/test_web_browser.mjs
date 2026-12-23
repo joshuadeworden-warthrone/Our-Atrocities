@@ -233,7 +233,7 @@ try{
   await page.goto(base+'index.html?category=history&justice=pardoned');await page.waitForSelector('.record-card .oa-out.is-pardoned');assert.match(await page.locator('.record-card .oa-out.is-pardoned').first().getAttribute('title'),/From the record: “/);
   assert.equal(await page.locator('.library-out:visible').count(),1,'only the open category shows its tags');assert.deepEqual(page.errors,[]);await page.close();
   // The small web on an event page.
-  page=await browser.newPage();await page.goto(base+'events/my-lai-massacre.html?view=text');await page.click('#ack');await page.waitForSelector('.oa-mini-node',{state:'attached'});
+  page=await browser.newPage();await page.goto(base+'events/my-lai-massacre.html');await page.click('#ack');await page.waitForSelector('.oa-mini-node',{state:'attached'});
   assert.equal(await page.locator('.oa-mini-node').count(),near.near['my-lai-massacre'].p.length);assert.match(await page.locator('.oa-mini-guides a').first().getAttribute('href'),/web\.html#web=vietnam-war/);await page.close();
   console.log('Passed topic webs and event webs.');
   page=await open('',{width:1280,height:900},{reducedMotion:'reduce'});await page.click('[data-open="holocaust"]');assert.match(await page.textContent('#web-panel h2'),/Holocaust/);await page.close();
