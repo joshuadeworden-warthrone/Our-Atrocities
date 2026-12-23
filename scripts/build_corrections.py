@@ -67,7 +67,7 @@ def day(s):
 def item(c, rec):
     href = f"events/{rec['id']}.html" if rec else c["page"]
     title = rec["title"] if rec else c["title"]
-    found = "Found by our own fact-check" if c["found_by"] == "editors" else "Reported by " + (e_(c["credit"]) if c.get("credit") else "a reader")
+    found = "Found by our own fact-check" if c["found_by"] == "editors" else "Reported by a reader"
     src = "; ".join(f'<a href="{e_(s["url"])}" rel="noopener">{e_(s["title"])}</a>' for s in sources(c, rec))
     return (f'<li class="fix" id="{e_(c["id"])}" data-kind="{e_(c["kind"])}"><div class="fix-head"><time datetime="{c["date"]}">{day(c["date"])}</time>'
             f'<span class="fix-kind">{KINDS[c["kind"]]}</span></div><h3><a href="{e_(href)}">{e_(title)}</a></h3>'
