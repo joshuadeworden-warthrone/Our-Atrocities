@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261229b"
+ASSET_V = "20261229c"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -56,24 +56,41 @@ def cited(ev, text):
     """Escape text and turn inline markers like [s3] into numbered source references."""
     return re.sub(r"\s*\[(s\d+)\]", lambda m: ref(ev, m.group(1)), e_(text))
 
-NAV_LINKS = [("index.html", "Evidence Vault"), ("atlas.html", "Atlas of Humanity"), ("web.html", "Historical Web"), ("people/index.html", "Human Cost")]
-MORE_LINKS = [("power.html", "Power and Accountability"), ("collections.html", "Collections"), ("now.html", "Now · updates"), ("progress.html", "Acts of Humanity · progress &amp; repair"), ("history/index.html", "Country histories"),
-              ("transparency.html", "Transparency"), ("methodology.html", "Evidence standard"), ("research.html", "Research sources"), ("about.html", "About our mission")]
+# The header menu for every page. This is the only place it is written: change a name or the order here, then run this script.
+NAV_LINKS = [("index.html", "Evidence Vault"), ("atlas.html", "Atlas of Humanity"), ("web.html", "Historical Web"), ("people/index.html", "Human Cost"), ("now.html", "Now")]
+TEACHERS = "teachers.html" if (ROOT / "teachers.html").exists() else "workspace.html#teach"
+MORE_LINKS = [("workspace.html", "Research workspace"), ("progress.html", "Acts of Humanity"), ("power.html", "Power and Accountability"), ("history/index.html", "Country histories"),
+              ("collections.html", "Thematic collections"), (TEACHERS, "Teach This History"), ("methodology.html", "Methodology"), ("transparency.html", "Transparency"),
+              ("research.html", "Research sources"), ("about.html", "About Our Mission")]
+
+def menu_links(root="", current=""):
+    """The main links, then More. Narrow screens hide the main links in the header and show the copies at the top of the menu (class nav-main)."""
+    def links(items, cls=""):
+        return "".join(f'<a{cls} href="{root}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == current else ""}>{t}</a>' for h, t in items)
+    copies = links(NAV_LINKS, ' class="nav-main"')
+    return links(NAV_LINKS), ('<summary><span class="nav-wide">More</span><span class="nav-narrow">Menu</span></summary><div>'
+        f'<p class="nav-group nav-main">Main pages</p>{copies}<p class="nav-group nav-main">More</p>{links(MORE_LINKS)}</div>')
+
+def site_nav(root="", current=""):
+    main, more = menu_links(root, current)
+    return f'<nav class="site-nav" aria-label="Main navigation">{main}<details class="nav-more">{more}</details></nav>'
 
 def site_header(root, current="", tools=""):
     """The same Our Atrocities header (logo, wordmark, nav) used on the research pages. root is the path to the site root."""
-    here = lambda h: ' aria-current="page"' if h == current else ""
-    nav = "".join(f'<a href="{root}{h}"{here(h)}>{t}</a>' for h, t in NAV_LINKS)
-    more = "".join(f'<a href="{root}{h}">{t}</a>' for h, t in MORE_LINKS)
     return (f'<header class="site-header"><div class="header-inner"><a class="wordmark" href="{root}index.html">'
             f'<span class="brand-symbol oa-logo" aria-hidden="true"></span><span>Our <strong>Atrocities</strong></span></a>'
-            f'<nav class="site-nav" aria-label="Main navigation">{nav}<details class="nav-more"><summary>More</summary><div>{more}</div></details></nav>{tools}</div></header>')
+            f'{site_nav(root, current)}{tools}</div></header>')
 
 def atlas_nav():
-    """The same links in the Atlas header. More repeats the main links for phones, where the header has no room for them."""
-    nav = "".join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == "atlas.html" else ""}>{t}</a>' for h, t in NAV_LINKS)
-    more = "".join(f'<a class="oa-nav-dup" href="{h}">{t}</a>' for h, t in NAV_LINKS) + "".join(f'<a href="{h}">{t}</a>' for h, t in MORE_LINKS)
-    return f'<nav class="oa-institution-nav" aria-label="Research navigation">{nav}<details class="oa-nav-more"><summary>More</summary><div>{more}</div></details></nav>'
+    main, more = menu_links("", "atlas.html")
+    return f'<nav class="oa-institution-nav" aria-label="Research navigation">{main}<details class="oa-nav-more">{more}</details></nav>'
+
+def stamp_menus():
+    """Write the menu into the pages kept by hand, so no page can carry its own version."""
+    for path in sorted(ROOT.glob("*.html")) + [ROOT / "people" / "index.html"]:
+        text = path.read_text(encoding="utf-8")
+        new = re.sub(r'<nav class="site-nav".*?</nav>', lambda m: site_nav("", path.relative_to(ROOT).as_posix()), text, count=1, flags=re.S)
+        if new != text: path.write_text(new, encoding="utf-8")
 
 def page(title, desc, body, canonical):
     return f"""<!DOCTYPE html>
@@ -252,7 +269,7 @@ def record_page(ev, base, desc, body, jsonld):
 <main id="main" class="record-main">
 {body}
 </main>
-<footer class="record-foot"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Evidence standard</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Donate</a><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml">Suggest an event</a></nav></footer>
+<footer class="record-foot"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Donate</a><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml">Suggest an event</a></nav></footer>
 </body></html>
 """
 
@@ -652,6 +669,7 @@ def main():
     people_path = ROOT / "data" / "people.json"
     people = json.loads(people_path.read_text(encoding="utf-8")).get("people", []) if people_path.exists() else []
     base = site_url()
+    stamp_menus()
     # index.html is the Evidence Vault (the home page). atlas.html is the globe, and the template for every personal story page.
     atlas_path = ROOT / "atlas.html"
     atlas_html = re.sub(r"<!-- nav:start -->.*?<!-- nav:end -->", lambda m: f"<!-- nav:start -->{atlas_nav()}<!-- nav:end -->", atlas_path.read_text(encoding="utf-8"), count=1, flags=re.S)

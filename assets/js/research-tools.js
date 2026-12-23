@@ -226,9 +226,6 @@
    document.querySelectorAll('[data-oa-save]').forEach(function(a){if(a.dataset.oaSave===kind&&a.dataset.saveKey===id){a.setAttribute('aria-pressed',String(on));a.textContent=on?tr('Saved ✓','Guardado ✓'):tr('Save to workspace','Guardar');}});
    document.dispatchEvent(new CustomEvent('oa-workspace-change',{detail:{kind:kind,id:id,on:on}}));
   });}
-  document.querySelectorAll('.site-header .nav-more>div,.oa-nav-more>div').forEach(function(m){
-   [['workspace.html#teach',tr('For teachers','Para docentes')],['workspace.html',tr('Research workspace','Espacio de investigación')],['glossary.html',tr('Historical glossary','Glosario histórico')]].forEach(function(item){if(!Array.from(m.querySelectorAll('a')).some(function(a){return a.getAttribute('href')===item[0];})){var a=document.createElement('a');a.href=item[0];a.textContent=item[1];m.prepend(a);}});
-  });
  }
  // How a secret came out. Each tag on a record carries a sentence from that record (came_out in data/events.json, checked by build_pages.py).
  var cameOut=[

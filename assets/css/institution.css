@@ -152,8 +152,8 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution.text-view .story .oa-source-cards li{font:15px/1.6 var(--oa-sans)}
 .oa-institution.text-view .foot{position:static;height:auto;min-height:40px}
 @media(max-width:1200px){.oa-institution .topbar{gap:18px;padding:0 19px}.oa-institution-nav{gap:15px}.oa-institution .brand p{display:none}.oa-institution .theia{flex-basis:235px}.oa-institution .timeline{width:min(700px,calc(100% - 420px))}}
-@media(max-width:900px){.oa-institution .topbar{height:64px;gap:12px;padding:0 15px}.oa-institution .brand h1{font-size:15px}.oa-institution-nav{gap:12px}.oa-institution-nav>a:nth-of-type(n+3){display:none}.oa-mapbar{top:64px;height:54px;padding:0 13px}.oa-atlas-status{top:134px;left:14px}.oa-canvas-tools{top:132px;right:14px}.oa-institution .first-hint{display:none}.oa-institution .topics-pill{top:166px;left:14px}.oa-institution .filters,.oa-institution .story,.oa-institution .topics{top:125px}.oa-institution .timeline{width:calc(100% - 50px);bottom:83px}.oa-institution .otd-btn,.oa-institution .legend{bottom:44px}.oa-institution .foot{height:33px;font-size:10px;gap:5px}.oa-institution .foot>span{display:none}.oa-flat-map{inset:118px 0 0;padding:90px 15px 165px}}
-@media(max-width:650px){.oa-institution .topbar{height:63px;gap:7px;padding:0 12px}.oa-institution .brand h1{font-size:13px;letter-spacing:.02em}.oa-institution .brand{gap:5px}.oa-institution .brand-mark.logo-3d,.oa-institution .brand-mark.logo-3d canvas{width:20px!important;height:20px!important}.oa-institution .theia{flex:1 0 38px;min-width:38px;max-width:100px}.oa-institution-nav{gap:10px}.oa-institution-nav>a{display:none}.oa-institution #open-settings{width:34px;min-width:34px;height:34px;padding:5px}.oa-mapbar{top:63px;height:49px;padding:0 8px}.oa-institution .oa-mapbar .views{gap:7px;overflow:visible}.oa-institution .oa-mapbar .tabs{overflow-x:auto;scrollbar-width:none;flex:1 1 auto;gap:2px;min-width:0}.oa-institution .oa-mapbar .tabs .section-btn{padding:8px 10px;font-size:12px}.oa-institution .oa-mapbar .more-btn{display:inline-flex;width:34px;justify-content:center;font-size:19px}.oa-institution .oa-mapbar .more-menu{display:none;position:absolute;right:0;top:100%;padding:8px;background:#111722;border:1px solid var(--line);flex-direction:column;z-index:60}.oa-institution .oa-mapbar .more-open .more-menu{display:flex}.oa-institution .oa-mapbar button:not(.section-btn){padding:5px 9px;font-size:12px}.oa-atlas-status{top:123px;left:12px;font-size:11px;gap:6px}.oa-atlas-status a{display:none}.oa-canvas-tools{top:153px;right:12px}.oa-map-control button{height:38px;min-width:38px}.oa-institution .topics-pill{top:153px;left:12px;font-size:12px;padding:9px}.oa-institution .story{left:0;right:0;width:100%;top:auto;bottom:0;max-height:78dvh;padding:20px 18px;border-radius:12px 12px 0 0;z-index:45}.oa-institution .story h2{font-size:28px}.oa-institution .filters,.oa-institution .topics{left:7px;right:7px;top:120px;bottom:145px;width:auto;z-index:35}.oa-institution .timeline{bottom:77px;width:calc(100% - 24px);padding:10px;z-index:17}.oa-institution .otd-btn{left:12px;bottom:39px}.oa-institution .legend{right:12px;bottom:39px}.oa-institution .foot{display:none}.oa-institution .timeline .t-eras button{font-size:9px}.oa-cluster-tray{top:220px;left:12px;width:calc(100% - 75px);max-height:calc(100dvh - 370px)}.oa-institution body.story-open .oa-canvas-tools,.oa-institution body.filters-open .oa-canvas-tools{display:none}.oa-atlas-list{inset:204px 12px 180px}.oa-institution body.story-open .oa-atlas-list{right:12px}.oa-flat-map{inset:112px 0 0;padding:120px 5px 165px}.oa-institution.text-view .story{margin:77px auto 40px;padding:10px 3px;width:calc(100% - 30px);max-height:none}.oa-institution.text-view .story p:not(.meta):not(.notes):not(.oa-proof p):not(.oa-claim-intro p),.oa-institution.text-view .story li:not(.oa-proof li){font-size:17px}.oa-evidence-grid{gap:3px}.oa-evidence-grid>div{padding:7px}.oa-story-contents>div{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.oa-institution .topbar{height:64px;gap:12px;padding:0 15px}.oa-institution .brand h1{font-size:15px}.oa-institution-nav{gap:12px}.oa-mapbar{top:64px;height:54px;padding:0 13px}.oa-atlas-status{top:134px;left:14px}.oa-canvas-tools{top:132px;right:14px}.oa-institution .first-hint{display:none}.oa-institution .topics-pill{top:166px;left:14px}.oa-institution .filters,.oa-institution .story,.oa-institution .topics{top:125px}.oa-institution .timeline{width:calc(100% - 50px);bottom:83px}.oa-institution .otd-btn,.oa-institution .legend{bottom:44px}.oa-institution .foot{height:33px;font-size:10px;gap:5px}.oa-institution .foot>span{display:none}.oa-flat-map{inset:118px 0 0;padding:90px 15px 165px}}
+@media(max-width:650px){.oa-institution .topbar{height:63px;gap:7px;padding:0 12px}.oa-institution .brand h1{font-size:13px;letter-spacing:.02em}.oa-institution .brand{gap:5px}.oa-institution .brand-mark.logo-3d,.oa-institution .brand-mark.logo-3d canvas{width:20px!important;height:20px!important}.oa-institution .theia{flex:1 0 38px;min-width:38px;max-width:100px}.oa-institution-nav{gap:10px}.oa-institution #open-settings{width:34px;min-width:34px;height:34px;padding:5px}.oa-mapbar{top:63px;height:49px;padding:0 8px}.oa-institution .oa-mapbar .views{gap:7px;overflow:visible}.oa-institution .oa-mapbar .tabs{overflow-x:auto;scrollbar-width:none;flex:1 1 auto;gap:2px;min-width:0}.oa-institution .oa-mapbar .tabs .section-btn{padding:8px 10px;font-size:12px}.oa-institution .oa-mapbar .more-btn{display:inline-flex;width:34px;justify-content:center;font-size:19px}.oa-institution .oa-mapbar .more-menu{display:none;position:absolute;right:0;top:100%;padding:8px;background:#111722;border:1px solid var(--line);flex-direction:column;z-index:60}.oa-institution .oa-mapbar .more-open .more-menu{display:flex}.oa-institution .oa-mapbar button:not(.section-btn){padding:5px 9px;font-size:12px}.oa-atlas-status{top:123px;left:12px;font-size:11px;gap:6px}.oa-atlas-status a{display:none}.oa-canvas-tools{top:153px;right:12px}.oa-map-control button{height:38px;min-width:38px}.oa-institution .topics-pill{top:153px;left:12px;font-size:12px;padding:9px}.oa-institution .story{left:0;right:0;width:100%;top:auto;bottom:0;max-height:78dvh;padding:20px 18px;border-radius:12px 12px 0 0;z-index:45}.oa-institution .story h2{font-size:28px}.oa-institution .filters,.oa-institution .topics{left:7px;right:7px;top:120px;bottom:145px;width:auto;z-index:35}.oa-institution .timeline{bottom:77px;width:calc(100% - 24px);padding:10px;z-index:17}.oa-institution .otd-btn{left:12px;bottom:39px}.oa-institution .legend{right:12px;bottom:39px}.oa-institution .foot{display:none}.oa-institution .timeline .t-eras button{font-size:9px}.oa-cluster-tray{top:220px;left:12px;width:calc(100% - 75px);max-height:calc(100dvh - 370px)}.oa-institution body.story-open .oa-canvas-tools,.oa-institution body.filters-open .oa-canvas-tools{display:none}.oa-atlas-list{inset:204px 12px 180px}.oa-institution body.story-open .oa-atlas-list{right:12px}.oa-flat-map{inset:112px 0 0;padding:120px 5px 165px}.oa-institution.text-view .story{margin:77px auto 40px;padding:10px 3px;width:calc(100% - 30px);max-height:none}.oa-institution.text-view .story p:not(.meta):not(.notes):not(.oa-proof p):not(.oa-claim-intro p),.oa-institution.text-view .story li:not(.oa-proof li){font-size:17px}.oa-evidence-grid{gap:3px}.oa-evidence-grid>div{padding:7px}.oa-story-contents>div{grid-template-columns:1fr 1fr}}
 /* Preserve accessibility preferences over the new palette. */
 .oa-contrast{--text:#fff;--muted:#edf0f2;--line:#8994a3;--accent:#ffda94}
 .oa-reduce-motion *, .oa-reduce-motion *::before,.oa-reduce-motion *::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
@@ -171,7 +171,6 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution-nav a[aria-current]{color:#f0d6a6;background:linear-gradient(180deg,#d1ae7526,#d1ae7512);box-shadow:inset 0 0 0 1px #d1ae7566}
 .oa-nav-more a[aria-current]{box-shadow:none;background:#d1ae7518}
 .oa-nav-more>div{width:258px;top:43px;max-height:min(70vh,520px);overflow:auto;padding:8px}
-.oa-nav-more>div a:nth-child(-n+3){display:none}
 .oa-mapbar{background:#0b1018f5;border-bottom:1px solid #34404e}
 .oa-map-scope{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#8893a1;margin-right:7px;padding-right:12px;border-right:1px solid #394654}
 .oa-institution .oa-mapbar .tabs .section-btn{font-weight:600;min-height:37px;border-radius:7px;padding:7px clamp(8px,1vw,16px)}
@@ -208,15 +207,14 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-portrait-unavailable{padding:20px 16px;background:#101720;border:1px dashed #394654;color:#bac3ce;border-radius:8px;display:grid;gap:5px;margin:15px 0;font-size:12px}
 .oa-institution.text-view .story{max-width:900px}
 .oa-institution.text-view .story h2{font-size:clamp(30px,4vw,48px)}
-@media(max-width:900px){.oa-nav-more>div a:nth-child(2),.oa-nav-more>div a:nth-child(3){display:block}.oa-map-scope{display:none}.oa-atlas-status{top:133px}.oa-institution .topics-pill{top:176px}.oa-cluster-tray{top:219px}}
-@media(max-width:650px){.oa-institution .brand h1{font-size:13px}.oa-institution-nav>a,.oa-institution-nav summary{padding:0 5px;font-size:11px}.oa-nav-more>div a:first-child{display:block}.oa-institution .oa-mapbar .tabs .section-btn{font-size:11px;padding:6px 8px}.oa-atlas-status{top:133px;left:9px;max-width:calc(100% - 115px);padding:5px 6px;font-size:10px}.oa-atlas-status a{display:none}.oa-institution .topics-pill{top:173px;left:9px}.oa-cluster-tray{left:9px;right:9px;width:auto;top:auto;bottom:132px;max-height:53dvh;min-height:110px}.oa-provenance{padding:9px 0}.oa-provenance>div{padding:0 8px}.oa-provenance strong{font-size:18px}.oa-provenance span{font-size:10px}}
+@media(max-width:900px){.oa-map-scope{display:none}.oa-atlas-status{top:133px}.oa-institution .topics-pill{top:176px}.oa-cluster-tray{top:219px}}
+@media(max-width:650px){.oa-institution .brand h1{font-size:13px}.oa-institution-nav>a,.oa-institution-nav summary{padding:0 5px;font-size:11px}.oa-institution .oa-mapbar .tabs .section-btn{font-size:11px;padding:6px 8px}.oa-atlas-status{top:133px;left:9px;max-width:calc(100% - 115px);padding:5px 6px;font-size:10px}.oa-atlas-status a{display:none}.oa-institution .topics-pill{top:173px;left:9px}.oa-cluster-tray{left:9px;right:9px;width:auto;top:auto;bottom:132px;max-height:53dvh;min-height:110px}.oa-provenance{padding:9px 0}.oa-provenance>div{padding:0 8px}.oa-provenance strong{font-size:18px}.oa-provenance span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.oa-institution *{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 .oa-flat-map .oa-hide-borders .oa-world-path{stroke:none}
 .oa-evidence-explainer{margin:10px 0;color:#c6d0dc;font-size:12px;line-height:1.65;padding:11px 14px;border:1px solid #3a4756;border-radius:7px;background:#101720}
 .oa-evidence-explainer summary{cursor:pointer;color:#e5c795;font-weight:600}
 
 /* Atlas refinement: focused, map-anchored interaction and a stable inspector. */
-.oa-institution-nav[data-overflow-ready] .oa-nav-more>div>a{display:flex!important;align-items:center}
 .oa-cluster-anchor{position:relative;width:0;height:0;isolation:isolate}
 .oa-cluster-button{--cluster-size:38px;position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:var(--cluster-size);height:var(--cluster-size);min-width:var(--cluster-size);border:1px solid #e3c99c;background:radial-gradient(circle at 42% 32%,#344251 0,#14202d 60%,#0a1018 100%);box-shadow:0 0 0 3px #d4b27d38,0 0 0 6px #d4b27d12,0 4px 14px #000b;display:grid;place-items:center;padding:0;border-radius:50%;font:700 13px/1 system-ui;color:#fff4df;transition:box-shadow .16s,background .16s;pointer-events:auto}
 .oa-cluster-button::before{content:"";position:absolute;inset:3px;border:1px solid #e9c99830;border-radius:50%;pointer-events:none}
@@ -354,9 +352,8 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution .filters.open{transition:transform .2s ease,visibility 0s}
 .oa-institution .filters:not(.open){visibility:hidden}
 @media(max-width:900px){.oa-institution .filters:not(.open){transform:translateY(calc(100% + 100vh))}}
-/* Mobile header: brand, Ask Theia, More menu, settings. Primary links fold into More (shared-navigation.js moves hidden links there). */
+/* Mobile header: brand, Ask Theia, More menu, settings. The main pages sit at the top of the same menu. */
 @media(max-width:650px){
- .oa-institution .oa-institution-nav>a{display:none}
  .oa-institution .oa-institution-nav{margin-left:0}
  .oa-institution .theia{order:0;margin-left:auto;flex:none;min-width:0;max-width:none}
  .oa-institution .theia-toggle{white-space:nowrap}
@@ -491,9 +488,6 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution .story .oa-mini-guides .btn{display:inline-block;padding:9px 14px;border:1px solid #b8975f;border-radius:6px;color:#ecd2a0;font:600 13px/1.4 var(--oa-sans);text-decoration:none}
 .oa-institution .story .oa-mini-guides .btn:hover{background:#c9a46a1f}
 
-@media(max-width:1200px){.oa-institution .oa-institution-nav>a:nth-of-type(n+4){display:none}}
-/* Longer section names need room */
-@media(max-width:1280px){.oa-institution .oa-institution-nav>a:nth-of-type(n+4){display:none}}@media(max-width:780px){.oa-institution .oa-institution-nav>a:nth-of-type(n+2){display:none}}
 
 /* How a secret came out */
 .oa-outs{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}.oa-out{padding:2px 9px;border:1px solid var(--o);border-radius:5px;color:var(--o)!important;font-size:12.5px;line-height:1.55;font-weight:600;text-decoration:none!important}.oa-out:hover{background:color-mix(in srgb,var(--o) 16%,transparent)}
@@ -504,7 +498,6 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution .brand-mark:not(.logo-3d){--logo:26px;width:var(--logo);height:var(--logo);clip-path:none;filter:none;background:url(../img/logo-spin.webp) 0 0/calc(var(--logo)*48) var(--logo) no-repeat;animation:oa-mark-turn 2.86s steps(48) infinite}
 @keyframes oa-mark-turn{to{background-position:calc(var(--logo)*-48) 0}}
 .oa-reduce-motion .brand-mark:not(.logo-3d){animation:none!important;background-position:calc(var(--logo)*-8) 0!important}
-.oa-nav-dup{display:none!important}
 .oa-institution .timeline.is-loading>*{visibility:hidden}
 .oa-fresh .is-static{display:none}
 .oa-js .is-static.gated>.warning~*{display:none}
@@ -517,10 +510,23 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-failed .oa-canvas-tools,.oa-failed .oa-atlas-status,.oa-failed .timeline,.oa-basic .oa-canvas-tools,.oa-basic .oa-atlas-status,.oa-basic .oa-loader{display:none!important}
 .oa-failed .oa-loader a{margin:10px 9px 0}
 @media(max-width:900px){
- .oa-institution-nav:not([data-overflow-ready]) .oa-nav-dup{display:block!important}
  .oa-institution body.story-open .oa-loader{display:none}
 }
 @media(max-width:650px){
  .oa-institution .brand-mark:not(.logo-3d){--logo:20px}
  .oa-institution .is-static h1{font-size:28px}
 }
+
+/* The menu. Its list is written once, in scripts/build_pages.py, and never changes order.
+   Wide screens show the main pages in the header; narrow ones show all of them at the top of the same menu. */
+.oa-institution .oa-institution-nav .nav-main,.oa-institution .oa-institution-nav .nav-narrow{display:none}
+.oa-institution .oa-institution-nav .nav-group{margin:0;padding:9px 10px 4px;color:#a8b0bd;font:600 12px/1.4 Inter,system-ui,sans-serif}
+@media(max-width:1180px){
+ .oa-institution .oa-institution-nav>a,.oa-institution .oa-institution-nav .nav-wide{display:none}
+ .oa-institution .oa-institution-nav .nav-main{display:block}
+ .oa-institution .oa-institution-nav .nav-narrow{display:inline}
+ .oa-institution .oa-institution-nav summary{font-size:13px;padding:9px 11px}
+ .oa-institution .oa-institution-nav details>div{max-height:calc(100dvh - 84px)}
+}
+.oa-nav-more:has(a[aria-current]:not(.nav-main)) summary{color:#f0d6a6}
+@media(max-width:1440px){.oa-institution .topbar{gap:14px}.oa-institution-nav{gap:2px}.oa-institution-nav>a,.oa-institution-nav summary{padding:0 9px}.oa-institution .theia{flex:0 1 220px}}

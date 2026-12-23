@@ -120,7 +120,7 @@ function render(e) {
     fact('Legal record', (e.court || []).length ? 'See court record below' : 'Not separately classified') +
     fact('Source citations', `${sources.length} <span class="record-hint">${primary} ${primary === 1 ? 'primary record' : 'primary records'}</span> <span class="record-hint">${archived} ${archived === 1 ? 'archived link' : 'archived links'}</span>`, 'is-sources') + `</dl>` +
     `<details class="oa-evidence-explainer"><summary>Understand these classifications</summary><p>Evidence strength describes the support for the claim. Editorial status describes the archive’s own review process. Legal record indicates whether separate court material is present; it does not determine guilt or innocence. Source counts are not a measure of certainty.</p>` +
-    `<p>${e.last_checked ? `Recorded review date: ${esc(e.last_checked)}. ` : 'No recorded review date. '}</p><a href="methodology.html">Read the full evidence standard</a></details></section>`;
+    `<p>${e.last_checked ? `Recorded review date: ${esc(e.last_checked)}. ` : 'No recorded review date. '}</p><a href="methodology.html">Read our methodology</a></details></section>`;
   if (inShared) h += timelineBox(e);
   if (note) h += `<div class="warning"><p><b>Content note.</b> <span>This account describes killing and abuse in factual detail.</span></p><button type="button" id="ack">Continue reading</button></div>`;
   h += `<div class="oa-reading-progress" role="progressbar" aria-label="Reading position in this record" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span><small>0% through article</small></div>`;
