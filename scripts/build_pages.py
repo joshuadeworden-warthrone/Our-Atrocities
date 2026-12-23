@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261227w"
+ASSET_V = "20261227cx"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -143,6 +143,14 @@ def seo_head(base, title, desc, path, image, kind="article", jsonld=None):
     if jsonld: h.append('<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/") + '</script>')
     return "\n".join(h)
 
+def write_timeline(base):
+    """gaza-timeline.html: the timeline, map and yearly chart shared by the records in data/gaza-timeline.json."""
+    import build_timeline
+    title = "From the occupation to October 7 to Gaza"
+    desc = "One timeline, a year-by-year map of the West Bank and a chart of settler attacks since 2006, with the source and last-checked date for every number."
+    seo = seo_head(base, title, desc, "gaza-timeline.html", og_image(base, "west-bank-settler-violence"))
+    return build_timeline.build(site_header(""), seo, ASSET_V)
+
 def with_seo(page_html, base, title, path, desc, jsonld=None):
     head = "<!-- seo:start -->\n" + seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website", jsonld) + "\n<!-- seo:end -->"
     out, n = re.subn(r"<!-- seo:start -->.*?<!-- seo:end -->", lambda m: head, page_html, count=1, flags=re.S)
@@ -227,6 +235,7 @@ def record_page(ev, base, desc, body, jsonld):
     path, v = f"events/{ev['id']}.html", f"?v={ASSET_V}"
     js = "".join(f'<script defer src="assets/js/{n}.js{v}"></script>' for n in ("shared-navigation", "research-tools", "accountability", "claim-evidence", "share-cards", "cite", "story", "web-kinds", "event-web"))
     css = "".join(f'<link rel="stylesheet" href="assets/css/{n}.css{v}">' for n in ("site", "institution", "accountability", "site-header", "record"))
+    if 'class="record-timeline"' in body: css += f'<link rel="stylesheet" href="assets/css/gaza-timeline.css{v}">'
     evidence = "".join(claim_evidence_html(ev))
     if evidence: body = body.replace('<details class="oa-citation-coverage">', f'<noscript>{evidence}</noscript><details class="oa-citation-coverage">', 1)
     return f"""<!DOCTYPE html>
@@ -703,13 +712,14 @@ def main():
     ibody, iscript = history_index(hist, states, events)
     (hdir / "index.html").write_text(hist_page("Country histories", "Sourced turning points in each country's and U.S. state's history, with the events on the map tied to it.", ibody, "history/index.html", script=iscript), encoding="utf-8")
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}about.html", f"{base}history/index.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}history/index.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
     print(f"Wrote {len(events)} event pages, {len(people)} people pages, {len(leaders)} leader pages and sitemap.xml")
     import build_corrections
     print(f"Wrote corrections.html: {build_corrections.build()} corrections")
+    print(f"Wrote gaza-timeline.html: {write_timeline(base)} events")
     import build_theia_index
     n, m, size = build_theia_index.build()
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")
