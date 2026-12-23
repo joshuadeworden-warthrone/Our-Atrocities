@@ -1,0 +1,15 @@
+/* The "Cite this page" box, on every page that has one. */
+.oa-cite{width:min(640px,calc(100vw - 28px));max-height:calc(100dvh - 40px);padding:0;border:1px solid #6d5d40;border-radius:12px;background:#111923;color:#f0eee8;font:15px/1.6 Inter,system-ui,sans-serif;overflow:auto}
+.oa-cite::backdrop{background:#04070cd0}
+.oa-cite-in{padding:22px 24px}
+.oa-cite header,.oa-cite section>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.oa-cite h2{margin:0;font:500 27px/1.2 "Source Serif 4",Georgia,serif;color:#f0eee8}
+.oa-cite h3{margin:0;font:600 13px/1.3 Inter,system-ui,sans-serif;color:#d9bd8b;letter-spacing:0;text-transform:none}
+.oa-cite section{padding:14px 0;border-top:1px solid #2f3b49;margin-top:14px}
+.oa-cite section p{margin:8px 0 0;overflow-wrap:anywhere;user-select:all;color:#f0eee8;font-size:15px}
+.oa-cite button{min-height:40px;padding:0 15px;border:1px solid #4b5969;border-radius:7px;background:#1b2632;color:#f0eee8;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.oa-cite button:hover{border-color:#c9a46a}
+.oa-cite [data-cite-close]{width:40px;padding:0;font-size:21px}
+.oa-cite-note{margin:16px 0 0;padding-top:14px;border-top:1px solid #2f3b49;color:#b8c1cd;font-size:14px}
+.oa-cite-status{min-height:1.6em;margin:6px 0 0;color:#b6d7c2;font-size:14px}
+@media print{.oa-cite{display:none}}

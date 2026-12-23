@@ -81,7 +81,7 @@ function render(e) {
     `<p class="record-when">${esc(e.date.display)} <span aria-hidden="true">·</span> ${esc(e.location.name)}</p>` +
     `<div class="record-actions"><a class="record-go" href="atlas.html#event=${encodeURIComponent(e.id)}"><span class="record-ico ico-atlas" aria-hidden="true"></span><span>See it on the Atlas</span></a>` +
     (webLink ? `<a class="record-go" href="${webLink}"><span class="record-ico ico-web" aria-hidden="true"></span><span>See it on the Historical Web</span></a>` : '') + `</div>` +
-    `<div class="record-tools">${Research.saveButton('record', e.id)}<button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button><button type="button" data-print="1">Print</button></div></div>` +
+    `<div class="record-tools">${Research.saveButton('record', e.id)}<button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button><button type="button" data-print="1">Print</button><button type="button" data-cite-title="${esc(e.title)}" data-cite-path="events/${esc(e.id)}.html" data-cite-date="${esc((e.changelog || []).map(c => c.date || '').sort().pop() || '')}">Cite this page</button><a class="record-board" href="workspace.html#board&add=${encodeURIComponent(e.id)}">Use as evidence</a></div></div>` +
     photo(e) + `</header>`;
   h += `<section class="record-facts" aria-label="Key facts"><dl>` +
     (good ? fact('Helped', esc(helped)) : fact('Killed', esc(killed), killed === 'Not estimated' ? 'is-none' : 'is-toll')) +

@@ -856,7 +856,7 @@
     h += '<h3>Sources and references</h3><ol class="oa-source-cards">' + (p.sources || []).map(function (s) {
       return '<li id="src-' + esc(p.id) + '-' + esc(s.id) + '"><a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.title) + '</a>, ' + esc(s.publisher || '') + '. <span class="notes">' + esc(TIER_NAMES[s.tier] || '') + '</span></li>';
     }).join('') + '</ol>';
-    h += '<div class="story-nav"><button type="button" data-card="1">Share card</button></div>';
+    h += '<div class="story-nav"><button type="button" data-card="1">Share card</button><button type="button" data-cite-title="' + esc(p.name) + '" data-cite-path="people/' + esc(p.id) + '.html" data-cite-date="' + esc((p.changelog || []).map(function (c) { return c.date || ''; }).sort().pop() || '') + '">Cite this page</button></div>';
     h += '<p class="notes">' + (p.last_checked ? 'Last checked ' + esc(p.last_checked) + '. ' : '') +
       '<a href="' + reportUrl(p.name, 'people/' + p.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
     return h;
