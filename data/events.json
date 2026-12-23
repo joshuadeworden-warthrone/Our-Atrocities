@@ -28813,7 +28813,7 @@
   },
   {
     "status": "published",
-    "last_checked": "2026-12-22",
+    "last_checked": "2026-12-23",
     "content_warning": true,
     "related": [
       "gaza-genocide-allegation",
@@ -28831,6 +28831,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: added the July 31, 1946 Commons statement (Hansard, Tier 1) on casualties; Hoffman's study carries the rest; each sentence cited. Non-state perpetrators are allowed (Joshua, Dec 17)."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Added from Joshua's research, where sources support it: the British raid and arrests beforehand (Hansard), the Haganah's approval and its hope to destroy seized documents, its denunciation afterward, and the 2006 plaque dispute (Hoffman). The claim that the Haganah cancelled its approval is in additions until a strong source is found."
       }
     ],
     "id": "king-david-hotel-bombing",
@@ -28868,7 +28872,7 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "The Irgun, a Jewish underground militia fighting British rule in Mandatory Palestine, bombed the wing of the King David Hotel in Jerusalem that housed the British civil administration and army headquarters [s1]. Irgun fighters, one of them posing as an Arab laborer, arrived in a stolen delivery truck and planted the explosives [s1].",
+      "what_happened": "The Irgun, a Jewish underground militia fighting British rule in Mandatory Palestine, bombed the wing of the King David Hotel in Jerusalem that housed the British civil administration and army headquarters [s1]. Irgun fighters, one of them posing as an Arab laborer, arrived in a stolen delivery truck and planted the explosives [s1]. The month before, British forces had carried out a major operation against the Jewish leadership and seized highly sensitive documents implicating the Haganah and the Jewish Agency [s1]. Between June 29 and July 16, 2,675 Jews were arrested in Palestine, and 1,998 were still held on July 16 [s3]. The Haganah, the main Jewish underground force, had ordered and approved the bombing and hoped it would destroy those documents, which it believed were kept in British offices in the hotel [s1]. After the deaths, the Haganah publicly denounced the heavy loss of life caused by the Irgun's operation [s1].",
       "who_was_affected": "91 people were killed and nearly 70 injured, most of them civilians: 41 Arabs, 28 Britons, 17 Jews and five others, including clerks, typists and hotel staff [s1].",
       "what_the_records_show": "Historian Bruce Hoffman writes that it was the most lethal terrorist attack in history until the 1983 Beirut Marine barracks bombing [s1]. On July 31, 1946 Home Secretary Herbert Morrison told the House of Commons that 84 men and women, Arabs, Jews and British, had been killed, 46 injured and 22 were still missing, and that 446 Jews had been arrested afterward [s2]. The Irgun said it gave phone warnings that were ignored; Hoffman finds the calls came about ten and five minutes before the 12:37 blast, reached the hotel switchboard and assistant manager, and never reached anyone in authority in time [s1].",
       "what_those_responsible_said": [],
@@ -28896,8 +28900,8 @@
         "publisher": "University of St Andrews research repository",
         "url": "https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/24114/Hoffman_2020_SWI_BombingKingDavid_AAM.pdf?sequence=1",
         "archived_url": "",
-        "checked": "2026-12-22",
-        "link_status": "opened earlier; claims attributed to Hoffman 2026-12-22"
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
       },
       {
         "id": "s2",
@@ -28908,6 +28912,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Written answer on Jews arrested in Palestine since 29 June 1946 (HC Deb 17 July 1946)",
+        "publisher": "Hansard, UK Parliament",
+        "url": "https://api.parliament.uk/historic-hansard/written-answers/1946/jul/17/jews-arrests",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
       }
     ],
     "review_notes": [],
@@ -28915,7 +28929,16 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-22"
+    "verified_on": "2026-12-23",
+    "context": [
+      {
+        "title": "The 2006 plaque",
+        "text": "For the bombing's 60th anniversary in July 2006, a plaque was unveiled at the hotel. The British ambassador in Tel Aviv and consul-general in Jerusalem protested that an act of terrorism should not be commemorated, and the city replaced the plaque with an amended version [s1]."
+      }
+    ],
+    "additions": [
+      "Some accounts say the Haganah cancelled or asked to postpone its approval before the attack and the Irgun says the message did not reach it in time; Hoffman's article says the Haganah ordered and approved the operation. Add the cancellation account only with a strong source that says it."
+    ]
   },
   {
     "status": "review",
