@@ -233,7 +233,7 @@ try{
  await page.locator('[data-facet="theme"][data-value="genocide"]').click();
  assert.equal(await page.locator('.person').count(),[...stories,...exposers].filter(p=>p.themes.includes('genocide')).length);
  assert.ok(page.url().includes('theme=genocide'));
- assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav');const primary=Array.from(n.children).filter(e=>e.tagName==='A'&&getComputedStyle(e).display!=='none').map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>primary.includes(e.href)).length;}),0,'More has no visible primary-link duplicates');
+ assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav'),shown=e=>getComputedStyle(e).display!=='none',primary=Array.from(n.children).filter(e=>e.tagName==='A'&&shown(e)).map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>shown(e)&&primary.includes(e.href)).length;}),0,'More has no visible primary-link duplicates');
  const portraitIds=Object.keys(readData('portraits')),portraitCount=allLeaders.filter(l=>portraitIds.includes(l.id)).length;
  // Links made before the split still open the right people, with their filters.
  for(const [old,want] of [['#presidents','#presidents'],['?role=president,world&sort=bad','role=president%2Cworld'],['?filter=justices','role=justice'],['?has=portrait','has=portrait']]){
