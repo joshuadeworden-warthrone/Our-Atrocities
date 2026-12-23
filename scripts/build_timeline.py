@@ -1,6 +1,7 @@
 """Write gaza-timeline.html from data/gaza-timeline.json: one timeline, map and yearly chart shared by the occupation, West Bank,
 October 7 and Gaza records. The timeline cites the records' own sources, so each date shown is the day that source was last read.
 Run alone, or through build_pages.py."""
+import hashlib
 import html
 import json
 import re
@@ -91,8 +92,6 @@ def body(data, recs):
     comm = "".join(f'<tr data-c="{i}"><th scope="row">{e_(c["name"])}</th><td>{day(c["date"])}</td><td>{"Everyone" if c["k"] != "P" else "Some families"}</td><td>{c["people"] if c["people"] is not None else "Not listed"}</td><td>{c["minors"] if c["minors"] is not None else "Not listed"}</td><td><button type="button" data-show="{i}">Show on map</button></td></tr>'
                    for i, c in sorted(enumerate(data["communities"]), key=lambda x: x[1]["date"]))
     missing_o = [o[0] for o in data["outposts"] if o[3] is None]
-    missing_s = [s[0] for s in data["settlements"] if s[2] is None]
-    undated = [s[0] for s in data["settlements"] if s[1] is None]
     whole = [c for c in data["communities"] if c["k"] == "E"]
     part = [c for c in data["communities"] if c["k"] == "P"]
     recs_nav = "".join(f'<li><a href="events/{r["id"]}.html"><small>{e_(recs[r["id"]]["date"]["display"])}</small><b>{e_(r["short"])}</b><span>Read the full record</span></a></li>' for r in data["records"])
@@ -122,12 +121,14 @@ def body(data, recs):
 <section class="gt-tool" aria-labelledby="gt-gap-h"><h2 id="gt-gap-h">What this page cannot show</h2>
 <ul class="gt-gaps"><li><b>Two different counts of displaced communities.</b> {note("The UN counts 137 communities where people were displaced since January 2023, 51 of them now empty [west-bank-settler-violence:s1].")} B’Tselem starts at October 7, 2023 and lists places the UN may count differently. The map uses B’Tselem because it publishes names, dates and locations.</li>
 <li><b>Palestinian attacks on settlers.</b> The UN tracks these, but its public chart would not open when we checked, so there is no yearly count here. The number of Israelis killed is shown instead.</li>
-<li><b>East Jerusalem.</b> Peace Now’s list leaves out settlements there, so the map does too.</li>
-<li><b>Settlements that were removed.</b> The map shows what is on Peace Now’s list today. Settlements and outposts taken down in earlier years are missing, so past years may show too few.</li>
+<li><b>East Jerusalem.</b> Neither list includes settlements there, so the map does too.</li>
+<li><b>Settlements that were removed.</b> The map shows what is on the two lists now. Settlements and outposts taken down in earlier years are missing, so past years may show too few.</li>
 <li><b>Outposts with a doubtful location ({len(missing_o)}).</b> The list gives places that do not agree with each other or with the settlement named beside them. They are counted but not drawn: {names(missing_o)}.</li>
-<li><b>Settlements with no location ({len(missing_s)}) or no year ({len(undated)}) in the list.</b> No location, so counted but not drawn: {names(missing_s)}. No year, so left out: {names(undated)}.</li>
+<li><b>Settlements counted another way.</b> The map uses Israel’s own list, which has {len(data["settlements"])} settlements and ends in 2023, so any approved since then are missing. Peace Now counts 146, and includes places the official list does not, such as Shvut Rachel and Nofei Prat. Israeli homes inside the city of Hebron are not on the official list either.</li>
+<li><b>Founding years that differ.</b> The official year can be much later than Peace Now’s: 2013 instead of 1991 for Rehelim, 2013 instead of 1999 for Sansana, and 2023 instead of 2000 for Tel Tsiyon. Sha’ar Shomron appears in 2022, when two older settlements were joined.</li>
+<li><b>Years between settler counts.</b> The population is shown for the years printed in the bureau’s tables. In other years the page shows the last count before it, with its year.</li>
 <li><b>Gaza.</b> There is no map of Gaza here yet.</li></ul></section>
-<section class="gt-tool" aria-labelledby="gt-src-h"><h2 id="gt-src-h">Where the map and chart numbers come from</h2><ul class="gt-sources">{src}</ul><p class="gt-small">These are the groups’ own findings. Peace Now and B’Tselem are Israeli groups that oppose the settlements. We credit each source and do not speak for any of them.</p></section>"""
+<section class="gt-tool" aria-labelledby="gt-src-h"><h2 id="gt-src-h">Where the map and chart numbers come from</h2><ul class="gt-sources">{src}</ul><p class="gt-small">These are the sources’ own findings. Peace Now and B’Tselem are Israeli groups that oppose the settlements. We credit each source and do not speak for any of them.</p></section>"""
 
 
 def build(header="", seo="", version=""):
@@ -135,6 +136,8 @@ def build(header="", seo="", version=""):
     recs, data = records(), json.loads(DATA.read_text(encoding="utf-8"))
     check(data, recs)
     v = f"?v={version}"
+    # The script is only used here, so it carries its own version and a change to it does not touch every other page.
+    js = "?v=" + hashlib.sha256((ROOT / "assets/js/gaza-timeline.js").read_bytes()).hexdigest()[:10]
     keep = {k: data[k] for k in ("years", "attacks", "attacks_2023", "killed_palestinians", "killed_israelis", "partial_year", "displaced_by_settlers", "settler_population", "settlements", "outposts", "communities", "outline", "cities")}
     keep["checked"] = {k: day(s["checked"]) for k, s in data["sources"].items()}
     keep["urls"] = {k: s["url"] for k, s in data["sources"].items()}
@@ -146,7 +149,7 @@ def build(header="", seo="", version=""):
 <main class="container" id="main">
 {body(data, recs)}
 </main><footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer>
-<script type="application/json" id="gt-data">{blob}</script><script defer src="assets/js/gaza-timeline.js{v}"></script><script defer src="assets/js/theia.js{v}"></script><script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
+<script type="application/json" id="gt-data">{blob}</script><script defer src="assets/js/gaza-timeline.js{js}"></script><script defer src="assets/js/theia.js{v}"></script><script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
 """, encoding="utf-8")
     return len(data["timeline"])
 
