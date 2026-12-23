@@ -13,7 +13,7 @@ var covert=function(e){return !theory(e)&&!good(e)&&([e.type.primary].concat(e.t
 var country=function(e){return String(e.location&&e.location.country||'').split(';').map(function(s){return s.trim();}).filter(Boolean);};
 var year=function(e){var m=String(e.date&&e.date.start||'').match(/^-?\d+/);return m?Number(m[0]):null;};
 var status=function(e){return e.status==='published'?'Published':'Under review';};
-var eventURL=function(e){return 'events/'+encodeURIComponent(e.id)+'.html?view=text';};
+var eventURL=function(e){return 'events/'+encodeURIComponent(e.id)+'.html';};
 var mapURL=function(e){return 'atlas.html#event='+encodeURIComponent(e.id);};
 function get(path,required){return fetch(path).then(function(r){if(!r.ok)throw new Error(path);return r.json();}).catch(function(e){if(required)throw e;return null;});}
 function asArray(x,k){return Array.isArray(x)?x:(x&&x[k])||[];}
@@ -172,7 +172,25 @@ function library(){
  $('library-prev').addEventListener('click',function(){currentPage--;render(false);$('library-count').scrollIntoView({block:'start'});});
  $('library-next').addEventListener('click',function(){currentPage++;render(false);$('library-count').scrollIntoView({block:'start'});});
  $('library-results').addEventListener('click',function(ev){var cite=ev.target.closest('button[data-citation]');if(cite){var e=evs.find(function(x){return x.id===cite.dataset.citation;});if(e){var str='Our Atrocities. “'+e.title+'.” '+(e.date&&e.date.display||'')+'. '+(e.status==='published'?'Published record.':'Record under editorial review.')+' '+new URL(eventURL(e),document.baseURI).href;if(navigator.clipboard)navigator.clipboard.writeText(str).then(function(){cite.textContent='Copied';setTimeout(function(){cite.textContent='Copy citation';},1800);}).catch(function(){prompt('Copy citation',str);});else prompt('Copy citation',str);}return;}var b=ev.target.closest('button[data-save]');if(!b)return;var id=b.dataset.save;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem('oa-saved-records',JSON.stringify(Array.from(saved)));}catch(e){}if($('filter-saved').value){render(false);}else{b.setAttribute('aria-pressed',String(saved.has(id)));b.textContent=saved.has(id)?'Saved ✓':'Save record';b.setAttribute('aria-label',saved.has(id)?'Remove saved record':'Save to research workspace');}});
- render(false);
+ // A record remembers this view, so its "Back to results" link (record.js) returns to the same search, filters and card.
+ var RETURN='oa-vault-return';
+ document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('a[href^="events/"]');if(!a)return;
+  var card=a.closest('.record-card'),spot=card||a;
+  try{sessionStorage.setItem(RETURN,JSON.stringify({url:location.href.split('#')[0],record:a.getAttribute('href'),card:!!card,top:spot.getBoundingClientRect().top,y:scrollY}));}catch(e){}
+ });
+ function returnToCard(){
+  var back=null,nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+  try{back=JSON.parse(sessionStorage.getItem(RETURN));}catch(e){}
+  if(!back||back.url!==location.href.split('#')[0]||!(back.back||nav==='back_forward'))return;
+  back.back=false;try{sessionStorage.setItem(RETURN,JSON.stringify(back));}catch(e){}
+  var link=back.card&&Array.from(document.querySelectorAll('.record-card h3 a')).find(function(a){return a.getAttribute('href')===back.record;});
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.scrollTo({top:link?link.closest('.record-card').getBoundingClientRect().top+scrollY-back.top:back.y,behavior:'instant'});
+  if(link)link.focus({preventScroll:true});
+  if('scrollRestoration' in history)setTimeout(function(){history.scrollRestoration='auto';},500);
+ }
+ render(false).then(returnToCard);
 }
 function showCollections(){
  var groups=[{title:'Systems and consequences',key:'systems',ids:['colonialism','labor','displacement','repression','mass-violence','famine','medical','environment']},{title:'Rights, resistance and repair',key:'rights',ids:['rights','justice','prevention','gender','disability']},{title:'Evidence and accountability',key:'evidence',ids:['documents','claims','press']}];
