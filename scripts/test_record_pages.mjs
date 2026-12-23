@@ -23,7 +23,8 @@ try{
   const others=await Promise.all([1,2,3].map(async()=>{const p=await page.context().newPage();await p.goto(base+'atlas.html');await p.waitForFunction(()=>window.OurAtrocities&&document.querySelector('#result-count')?.textContent);return p;})),pages=[page,...others];
   const stories=Object.assign({},...await Promise.all(pages.map((p,n)=>p.evaluate(async ids=>{const out={};
    const text=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),t=[];while(w.nextNode()){const s=w.currentNode.nodeValue.replace(/\s+/g,' ').trim();if(s)t.push(s);}return t;};
-   for(const id of ids){location.hash='from=all&event='+id;const until=Date.now()+15000;while(!document.querySelector('#story .oa-story-actions a[href="events/'+id+'.html"]')){if(Date.now()>until)throw Error('the Atlas did not open '+id+' '+location.hash+' '+document.querySelector('#story .oa-story-actions a')?.href);await new Promise(r=>setTimeout(r,5));}
+   for(const id of ids){const ask=()=>{location.hash='from=all&event='+id;};ask();const until=Date.now()+15000;while(!document.querySelector('#story .oa-story-actions a[href="events/'+id+'.html"]')){if(Date.now()>until)throw Error('the Atlas did not open '+id+' '+location.hash+' '+document.querySelector('#story .oa-story-actions a')?.href);await new Promise(r=>setTimeout(r,5));if(!location.hash.endsWith('event='+id))ask();   // the app was still writing the last story's address
+    }
     const el=document.querySelector('#story');el.querySelector('#ack')?.click();const copy=el.cloneNode(true);
     copy.querySelectorAll('.oa-story-contents,.oa-reading-progress,.oa-mini-web,.oa-claim-intro,.close').forEach(x=>x.remove());
     out[id]=text(copy);}

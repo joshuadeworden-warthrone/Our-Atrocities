@@ -592,5 +592,53 @@
     "link": "https://commons.wikimedia.org/wiki/File:SettelaSteinbach1944.jpeg",
     "license": "Public domain",
     "license_url": ""
+  },
+  "roger-casement": {
+    "src": "assets/portraits/roger-casement.jpg",
+    "alt": "Portrait photograph of Roger Casement, bearded, in a jacket and tie",
+    "credit": "Bain News Service; Library of Congress (cropped)",
+    "link": "https://www.loc.gov/item/2014699528/",
+    "license": "No known restrictions on publication",
+    "license_url": ""
+  },
+  "daniel-ellsberg": {
+    "src": "assets/portraits/daniel-ellsberg.jpg",
+    "alt": "Daniel Ellsberg speaking at a press conference in New York, 1972",
+    "credit": "Bernard Gotfryd, 1972; Library of Congress (cropped)",
+    "link": "https://www.loc.gov/item/2006679791/",
+    "license": "No known restrictions on publication",
+    "license_url": ""
+  },
+  "ed-morel": {
+    "src": "assets/portraits/ed-morel.jpg",
+    "alt": "E. D. Morel at his desk in front of a map of Africa, about 1905",
+    "credit": "LSE Library, about 1905, via Wikimedia Commons (cropped)",
+    "link": "https://commons.wikimedia.org/wiki/File:E._D._Morel,_c1905_(6950307678).jpg",
+    "license": "No known copyright restrictions",
+    "license_url": ""
+  },
+  "jan-karski": {
+    "src": "assets/portraits/jan-karski.jpg",
+    "alt": "Two men hold up a plaque as Jan Karski receives a B'nai B'rith award, 1988",
+    "credit": "Bernard Gotfryd, 1988; Library of Congress (cropped)",
+    "link": "https://www.loc.gov/item/2020731649/",
+    "license": "No known restrictions on publication",
+    "license_url": ""
+  },
+  "edward-snowden": {
+    "src": "assets/portraits/edward-snowden.jpg",
+    "alt": "Edward Snowden speaking to a conference by video, 2021",
+    "credit": "Gage Skidmore, 2021, via Wikimedia Commons (cropped)",
+    "link": "https://commons.wikimedia.org/wiki/File:Edward_Snowden_(51366786947).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "ida-b-wells": {
+    "src": "assets/portraits/ida-b-wells.jpg",
+    "alt": "Engraved portrait of Ida B. Wells, 1891",
+    "credit": "Library of Congress, Prints and Photographs Division (cropped)",
+    "link": "https://www.loc.gov/item/93505758/",
+    "license": "No known restrictions on publication",
+    "license_url": ""
   }
 }
