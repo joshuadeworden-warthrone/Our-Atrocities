@@ -123,8 +123,11 @@ Every search bar on the site uses Theia. On this page `OAConnect.wire` connects 
 
 ## The front page
 
-The order is fixed: Theia with three examples, the featured webs, the map of the whole archive, then every web by topic in rows of four.
+`web.html` opens on a landing page of plain HTML, so it shows at once. `scripts/build_web_front.py` writes it between the `<!-- name:start -->` markers, and `scripts/build_pages.py` runs that script. Do not edit the page between the markers.
 
-- `front.examples` in `data/topic-webs.json` are the examples under the search box: `ask` is the text, `from` and `to` are points written as `web/point`. A browser test fails if an example has no documented route.
-- `card` on a web is what its photo card shows. `point` is the point its fact comes from, and the card links to that evidence. `says` is under 125 characters, and every figure in it must be on that point. `photo` is a record id, which reuses the first credited picture of that record in `data/media.json`, or an object with `src`, `alt`, `caption`, `credit` and `link` for a file in `assets/webs/`.
-- Use real, licensed pictures. When a picture is older than the story, or is a cartoon, the caption says so. If a picture cannot load, the card shows the drawing of the web.
+- What it shows is under `front` in `data/topic-webs.json`: `wall` (the pictures on both sides of the search and the threads between them), `examples` (the three joined pairs), `questions` (six big questions), `groups` and `timeline`.
+- Every thread on the wall must be a documented thread of that web. Place the pictures so that no thread passes behind a third one, because that would look like a link the records do not show.
+- Each web is on the page once: as a question, in a group, or among the wars. The build stops if one is missing.
+- `card` on each web is its picture and one fact. The fact is under 125 characters, and every figure in it must be on the point it opens. `photo` is a record id, or an object with `src`, `alt`, `caption`, `credit` and `link`. When a picture is older than the story, or is a cartoon, the caption says so. `crop` keeps part of a picture (left, top, right, bottom, from 0 to 1) and `cut` a square (middle x, middle y, width).
+- Pictures come from `assets/cards`, `assets/portraits` or `assets/webs`, so they must already be cleared and credited. After changing one, run `python3 scripts/build_web_front.py` (needs Pillow), then `python3 scripts/build_pages.py`. The small copies are in `assets/webs/front`.
+- The styles are in `assets/css/web-front.css`. `assets/js/web-front.js` only lights a thread and shows its sentence; every thread, picture and card is a plain link without it.

@@ -106,6 +106,7 @@
 
   /* ---------- URL state ---------- */
   function readHash() {
+    knownHash = location.hash;
     var s = defaultState();
     var raw = location.hash.replace(/^#/, '');
     // Pre-rendered pages (people/<id>.html) start the app at their story.
@@ -132,7 +133,11 @@
     s.covert = s.section === 'covert';
     return s;
   }
+  // The address as last read or written here. If it differs, a link was just followed and "hashchange" is on its
+  // way: writing now would erase that link, so the story it names would never open.
+  var knownHash = null;
   function writeHash() {
+    if (knownHash !== null && location.hash !== knownHash) return;
     var p = new URLSearchParams();
     if (state.ask) p.set('ask', state.ask);
     if (state.q) p.set('q', state.q);
@@ -155,6 +160,7 @@
     if (state.section) p.set('section', state.section);
     var h = p.toString();
     history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
+    knownHash = location.hash;
   }
 
   /* ---------- Filtering ---------- */
@@ -1130,7 +1136,7 @@
     var c = markerColor(e), m = (media[e.id] || [])[0], rv = revealedYear(e);
     return '<article class="lesson-card file-card" style="--c:' + c + '">' +
       '<div class="lesson-art"><span class="lesson-glyph">' + esc(glyph(e)) + '</span>' +
-      (m ? '<img src="' + esc(m.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+      (m ? '<img src="' + esc(m.src.replace(/^(assets\/photos\/.+)\.webp$/, '$1-small.webp')) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
       '<span class="file-badge badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span></div>' +
       '<div class="lesson-info"><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' +
       '<h3>' + esc(e.title) + '</h3><p class="record-teaser" title="'+esc(teaser(e))+'">' + esc(teaser(e)) + '</p>' +
@@ -1445,7 +1451,7 @@
       var g = window.OAIcons ? window.OAIcons.glyphs[l.def.icon] || '◆' : '◆';
       var cover = lessonCover(l);
       var art = '<div class="lesson-art" style="--c:' + color(l.def.icon) + '"><span class="lesson-glyph">' + esc(g) + '</span>' +
-        (cover ? '<img src="' + esc(cover.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+        (cover ? '<img src="' + esc(cover.src.replace(/^(assets\/photos\/.+)\.webp$/, '$1-small.webp')) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
         (p.done ? '<span class="lesson-done">Completed</span>' : '') + '</div>';
       var chapters = [];
       l.steps.forEach(function (s) { if (s.chapter && chapters.indexOf(s.chapter) === -1) chapters.push(s.chapter); });
@@ -2019,6 +2025,7 @@
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     if (lessonLink) startTour(lessonLink, true);
     window.addEventListener('hashchange', function () {
+      knownHash = location.hash;
       var link = lessonFromHash();
       if (link) { startTour(link, true); return; }
       if (tour.active) endTour();

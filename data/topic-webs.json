@@ -5044,7 +5044,13 @@
    "card": {
     "point": "ships",
     "says": "More Americans died on British prison ships than were recorded killed in battle.",
-    "photo": "american-revolutionary-war"
+    "photo": "american-revolutionary-war",
+    "crop": [
+     0.01,
+     0.12,
+     0.97,
+     0.98
+    ]
    }
   },
   {
@@ -6492,7 +6498,13 @@
    "card": {
     "point": "mainecause",
     "says": "The Navy blamed a mine for sinking the Maine. A 1976 study found a fire on board more likely.",
-    "photo": "spanish-american-war"
+    "photo": "spanish-american-war",
+    "crop": [
+     0.03,
+     0.05,
+     0.97,
+     0.87
+    ]
    }
   },
   {
@@ -6918,7 +6930,13 @@
    "card": {
     "point": "civilians",
     "says": "The German army killed some 6,500 Belgian and French civilians.",
-    "photo": "world-war-i"
+    "photo": "world-war-i",
+    "crop": [
+     0,
+     0.29,
+     1,
+     0.71
+    ]
    }
   },
   {
@@ -11360,7 +11378,18 @@
       }
      ]
     }
-   ]
+   ],
+   "card": {
+    "point": "sackler",
+    "says": "The Sackler family took more than $12.2 billion out of the company behind OxyContin.",
+    "photo": "purdue-pharma-oxycontin",
+    "crop": [
+     0.04,
+     0.2,
+     0.96,
+     1
+    ]
+   }
   },
   {
    "id": "who-owns-the-media",
@@ -13737,7 +13766,13 @@
    "card": {
     "point": "kingtapes",
     "says": "A court locked away what the FBI recorded of Martin Luther King Jr. for 50 years.",
-    "photo": "march-on-washington-and-selma"
+    "photo": "march-on-washington-and-selma",
+    "crop": [
+     0,
+     0.36,
+     1,
+     0.86
+    ]
    }
   },
   {
@@ -15090,7 +15125,13 @@
    "card": {
     "point": "cotton",
     "says": "By 1840 Southern cotton earned more than all other U.S. exports combined.",
-    "photo": "slavery-united-states"
+    "photo": "slavery-united-states",
+    "crop": [
+     0.2,
+     0.06,
+     0.92,
+     0.88
+    ]
    }
   },
   {
@@ -16780,22 +16821,296 @@
   }
  ],
  "front": {
+  "_note": "What the landing page of the Historical Web shows. scripts/build_web_front.py writes it into web.html and makes the small pictures. photo is a record with a picture cleared for cards, or portrait:<file name in assets/portraits>. cut is the square to keep: middle x, middle y and width, as parts of the picture. Every thread on the wall must be a documented thread of that web.",
+  "wall": {
+   "left": {
+    "nodes": [
+     {
+      "point": "civil-rights-movement/boycott",
+      "name": "Montgomery bus boycott",
+      "x": 24,
+      "y": 11,
+      "photo": "montgomery-bus-boycott",
+      "cut": [
+       0.62,
+       0.38,
+       0.72
+      ]
+     },
+     {
+      "point": "civil-rights-movement/king",
+      "name": "Martin Luther King Jr.",
+      "x": 72,
+      "y": 21,
+      "photo": "portrait:martin-luther-king-jr",
+      "cut": [
+       0.56,
+       0.3,
+       0.5
+      ]
+     },
+     {
+      "point": "civil-rights-movement/selma",
+      "name": "Selma",
+      "x": 22,
+      "y": 42,
+      "photo": "march-on-washington-and-selma",
+      "cut": [
+       0.5,
+       0.62,
+       0.95
+      ]
+     },
+     {
+      "point": "civil-rights-movement/hoover",
+      "name": "J. Edgar Hoover",
+      "x": 73,
+      "y": 53,
+      "photo": "portrait:j-edgar-hoover",
+      "cut": [
+       0.56,
+       0.33,
+       0.6
+      ]
+     },
+     {
+      "point": "civil-rights-movement/cointelpro",
+      "name": "COINTELPRO",
+      "x": 25,
+      "y": 74,
+      "photo": "cointelpro",
+      "cut": [
+       0.5,
+       0.27,
+       0.8
+      ]
+     },
+     {
+      "point": "civil-rights-movement/hampton",
+      "name": "Fred Hampton",
+      "x": 72,
+      "y": 85,
+      "photo": "fred-hampton",
+      "cut": [
+       0.5,
+       0.38,
+       0.9
+      ]
+     }
+    ],
+    "threads": [
+     [
+      "king",
+      "boycott"
+     ],
+     [
+      "king",
+      "selma"
+     ],
+     [
+      "hoover",
+      "king"
+     ],
+     [
+      "hoover",
+      "cointelpro"
+     ],
+     [
+      "cointelpro",
+      "hampton"
+     ]
+    ]
+   },
+   "right": {
+    "nodes": [
+     {
+      "point": "cia-coups/nixon",
+      "name": "Richard Nixon",
+      "x": 28,
+      "y": 85,
+      "photo": "portrait:richard-nixon",
+      "cut": [
+       0.5,
+       0.36,
+       0.62
+      ]
+     },
+     {
+      "point": "cia-coups/castro",
+      "name": "Fidel Castro",
+      "x": 76,
+      "y": 11,
+      "photo": "portrait:fidel-castro",
+      "cut": [
+       0.52,
+       0.38,
+       0.8
+      ]
+     },
+     {
+      "point": "cia-coups/allende",
+      "name": "Salvador Allende",
+      "x": 76,
+      "y": 74,
+      "photo": "portrait:salvador-allende",
+      "cut": [
+       0.5,
+       0.36,
+       0.9
+      ]
+     },
+     {
+      "point": "cia-coups/pinochet",
+      "name": "The 1973 coup in Chile",
+      "x": 27,
+      "y": 53,
+      "photo": "chile-coup-1973",
+      "cut": [
+       0.62,
+       0.45,
+       0.55
+      ]
+     },
+     {
+      "point": "cia-coups/church",
+      "name": "Church Committee",
+      "x": 77,
+      "y": 42,
+      "photo": "cia-assassination-plots",
+      "cut": [
+       0.52,
+       0.33,
+       0.85
+      ]
+     },
+     {
+      "point": "cia-coups/kissinger",
+      "name": "Henry Kissinger",
+      "x": 28,
+      "y": 21,
+      "photo": "portrait:henry-kissinger",
+      "cut": [
+       0.49,
+       0.36,
+       0.56
+      ]
+     }
+    ],
+    "threads": [
+     [
+      "nixon",
+      "allende"
+     ],
+     [
+      "allende",
+      "pinochet"
+     ],
+     [
+      "kissinger",
+      "pinochet"
+     ],
+     [
+      "church",
+      "pinochet"
+     ],
+     [
+      "church",
+      "castro"
+     ]
+    ]
+   },
+   "lit": "civil-rights-movement/hoover-king"
+  },
   "examples": [
    {
     "ask": "Henry Kissinger and the coup in Chile",
     "from": "cia-coups/kissinger",
-    "to": "cia-coups/pinochet"
+    "to": "cia-coups/pinochet",
+    "photos": [
+     "portrait:henry-kissinger",
+     "chile-coup-1973"
+    ]
    },
    {
     "ask": "J. Edgar Hoover and Fred Hampton",
     "from": "civil-rights-movement/hoover",
-    "to": "civil-rights-movement/hampton"
+    "to": "civil-rights-movement/hampton",
+    "photos": [
+     "portrait:j-edgar-hoover",
+     "fred-hampton"
+    ]
    },
    {
     "ask": "George W. Bush and the Islamic State",
     "from": "iraq-war/bush",
-    "to": "iraq-war/isis"
+    "to": "iraq-war/isis",
+    "photos": [
+     "portrait:george-w-bush",
+     "war-against-isis"
+    ]
    }
-  ]
+  ],
+  "cuts": {
+   "portrait:george-w-bush": [
+    0.55,
+    0.35,
+    0.7
+   ],
+   "war-against-isis": [
+    0.6,
+    0.45,
+    0.65
+   ]
+  },
+  "questions": [
+   {
+    "web": "jeffrey-epstein",
+    "ask": "How did Jeffrey Epstein go on for so long?"
+   },
+   {
+    "web": "follow-the-money",
+    "ask": "Who paid, who profited, and what was hidden?"
+   },
+   {
+    "web": "who-owns-the-media",
+    "ask": "Who controls what America reads and watches?"
+   },
+   {
+    "web": "americas-wars",
+    "ask": "How did one war lead to the next?",
+    "thread": 6,
+    "says": "In 1950 one statement sent U.S. forces to Korea and more military aid to France in Indochina.",
+    "photo": "gulf-of-tonkin-incident"
+   },
+   {
+    "web": "cia-coups",
+    "ask": "Which governments did the CIA try to remove?"
+   },
+   {
+    "web": "civil-rights-movement",
+    "ask": "Who tried to stop the civil rights movement?"
+   }
+  ],
+  "groups": [
+   {
+    "id": "money",
+    "title": "Money and power",
+    "sub": "Who holds the markets, who changed sides, where money hides, and what cotton was worth.",
+    "webs": [
+     "monopolies",
+     "revolving-door",
+     "europe-money",
+     "slavery-to-jim-crow"
+    ]
+   }
+  ],
+  "timeline": {
+   "photos": {
+    "soviet-afghan-war": "soviet-afghan-war",
+    "september-11": "september-11-attacks",
+    "isis-war": "war-against-isis"
+   },
+   "lit": 13
+  }
  }
 }

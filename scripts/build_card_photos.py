@@ -10,7 +10,7 @@ data/card-photos.json: {"photos": {id: {"w", "h", "focus": [x, y], "src"}}, "ski
   zoom   optional, above 1 to crop past a mount or a caption printed on the image. Also kept.
   skip   images not suited to a card shown without warning in a social feed. The card draws a globe instead.
 
-Run from the repository root:  python3 scripts/build_card_photos.py   (only fetches what is new or changed)
+Run scripts/build_photos.py first. From the repository root:  python3 scripts/build_card_photos.py   (only fetches what is new or changed)
 Then: node scripts/build_og.js && python3 scripts/build_pages.py
 """
 import io, json, pathlib, re, time, urllib.parse, urllib.request
@@ -41,6 +41,8 @@ def fetch(url):
 
 
 def load(item):
+    if not item["src"].startswith("http"):  # our own copy, made by build_photos.py
+        return (ROOT / item["src"]).read_bytes()
     name = commons_file(item)
     if not name:
         return fetch(item["src"])
@@ -83,7 +85,8 @@ def main():
         im.thumbnail((860, 860), Image.LANCZOS)
         im.save(path, quality=66, method=6)
         photos[oid] = {"w": im.width, "h": im.height, "focus": [0.5, 0.38], "src": item["src"]}
-        time.sleep(0.6)
+        if item["src"].startswith("http"):
+            time.sleep(0.6)
     for oid in list(photos):
         if oid not in wanted:
             photos.pop(oid); (OUT / f"{oid}.webp").unlink(missing_ok=True)
