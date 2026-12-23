@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261225p"
+ASSET_V = "20261226c"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -50,6 +50,11 @@ ERAS = [(-10000, 1491, "Before 1492"), (1492, 1775, "1492 to 1775"), (1776, 1899
 
 def year(ev):
     m = re.search(r"-?\d{3,4}", str(ev["date"].get("start", "")))
+    return int(m.group(0)) if m else 0
+
+def end_year(ev):
+    """Last year of the event, as endYear in assets/js/app.js."""
+    m = re.search(r"-?\d{3,4}", str(ev["date"].get("end") or ev["date"].get("start") or ""))
     return int(m.group(0)) if m else 0
 
 def cited(ev, text):
@@ -67,6 +72,19 @@ def site_header(root):
     return (f'<header class="site-header"><div class="header-inner"><a class="wordmark" href="{root}index.html">'
             f'<span class="brand-symbol oa-logo" aria-hidden="true"></span><span>Our <strong>Atrocities</strong></span></a>'
             f'<nav class="site-nav" aria-label="Main navigation">{nav}<details class="nav-more"><summary>More</summary><div>{more}</div></details></nav></div></header>')
+
+def atlas_nav():
+    """The same links in the Atlas header. More repeats the main links for phones, where the header has no room for them."""
+    nav = "".join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == "atlas.html" else ""}>{t}</a>' for h, t in NAV_LINKS)
+    more = "".join(f'<a class="oa-nav-dup" href="{h}">{t}</a>' for h, t in NAV_LINKS) + "".join(f'<a href="{h}">{t}</a>' for h, t in MORE_LINKS)
+    return f'<nav class="oa-institution-nav" aria-label="Research navigation">{nav}<details class="oa-nav-more"><summary>More</summary><div>{more}</div></details></nav>'
+
+def section_of(ev):
+    """The Atlas tab an event opens under. Same rule as fitSectionToEvent in assets/js/app.js."""
+    if ev.get("kind") in ("positive", "good"): return "good"
+    if ev.get("evidence_strength") in ("unproven", "disproven"): return "claims"
+    types = [ev["type"]["primary"]] + ev["type"].get("secondary", [])
+    return "covert" if ev.get("theory") or ev.get("corporate") or {"covert-program", "human-experimentation", "covert-intervention"} & set(types) else ""
 
 def page(title, desc, body, canonical):
     return f"""<!DOCTYPE html>
@@ -351,14 +369,20 @@ def vault_front(page_html, events, people):
         if not n: raise SystemExit(f"index.html has lost its {name}:start and {name}:end markers")
     return page_html
 
-def clone(template, base, title, desc, path, image, start, static_html, jsonld):
+def clone(template, base, title, desc, path, image, start, static_html, jsonld, section="", gated=False, older=False):
     """A copy of the app's atlas.html that opens at one story, with its own title and preview."""
     t = template.replace("<head>", '<head>\n<base href="../">', 1)
     t = re.sub(r"<title>.*?</title>", f"<title>{e_(title)} | Our Atrocities</title>", t, count=1, flags=re.S)
     t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e_(desc)}">', t, count=1)
     t = re.sub(r"<!-- seo:start -->.*?<!-- seo:end -->", "<!-- seo:start -->\n" + seo_head(base, title, desc, path, image, "article", jsonld) + "\n<!-- seo:end -->", t, count=1, flags=re.S)
     t = re.sub(r'<article id="story" class="story" hidden([^>]*)></article>',
-               lambda m: f'<article id="story" class="story static-story"{m.group(1)}>{static_html}</article>', t, count=1)
+               lambda m: f'<article id="story" class="story static-story is-static{" gated" if gated else ""}"{m.group(1)}>{static_html}</article>', t, count=1)
+    # The first paint must match what the scripts will show: the story is open, under its own tab.
+    t = t.replace("<body>", '<body class="story-open">', 1)
+    if older:   # app.js moves the timeline back for these, which counts as one filter
+        t = t.replace('<span id="filter-count"></span>', '<span id="filter-count">(1)</span>', 1)
+    if section:
+        t = t.replace('data-section="" aria-pressed="true"', 'data-section="" aria-pressed="false"', 1).replace(f'data-section="{section}" aria-pressed="false"', f'data-section="{section}" aria-pressed="true"', 1)
     t = t.replace('<script type="module"', '<script>window.OA_START = ' + json.dumps(start) + ';</script>\n<script type="module"', 1)
     return t
 
@@ -366,6 +390,9 @@ def person_body(p, events_by_id):
     b = [f"<h1>{e_(p['name'])}</h1>", f"<p class='meta'>{e_(p.get('role', ''))}{(' · ' + e_(p['life'])) if p.get('life') else ''}</p>"]
     ev = events_by_id.get(p.get("event"))
     if ev: b.append(f"<p class='meta'>Part of {e_(ev['title'])}</p>")
+    # Same content note as openPerson in app.js. With scripts it covers the account from the first paint; without them the account simply follows it.
+    if p.get("content_warning"):
+        b.append(f'<div class="warning"><p>This story describes violence and loss.</p><button type="button" onclick="window.OA_READ=\'{e_(p["id"])}\';this.closest(\'.gated\').classList.remove(\'gated\')">Continue reading</button></div>')
     b += [f"<p>{cited(p, x)}</p>" for x in p.get("story", [])]
     if p.get("afterward"): b.append(f"<h2>Afterward</h2><p>{e_(p['afterward'])}</p>")
     b.append("<h2>Sources</h2><ol>" + "".join(f"<li><a href='{e_(s_['url'])}'>{e_(s_['title'])}</a>, {e_(s_.get('publisher', ''))}</li>" for s_ in p.get("sources", [])) + "</ol>")
@@ -750,7 +777,8 @@ def main():
     base = site_url()
     # index.html is the Evidence Vault (the home page). atlas.html is the globe, and the template for every event and story page.
     atlas_path = ROOT / "atlas.html"
-    template = with_seo(atlas_path.read_text(encoding="utf-8"), base, "Atlas of Humanity: a documented world map", "atlas.html",
+    atlas_html = re.sub(r"<!-- nav:start -->.*?<!-- nav:end -->", lambda m: f"<!-- nav:start -->{atlas_nav()}<!-- nav:end -->", atlas_path.read_text(encoding="utf-8"), count=1, flags=re.S)
+    template = with_seo(atlas_html, base, "Atlas of Humanity: a documented world map", "atlas.html",
                         "A free public 3D globe of documented atrocities, war crimes, covert programs and the good governments did, with every claim linked to its source.")
     atlas_path.write_text(template, encoding="utf-8")
     home_path = ROOT / "index.html"
@@ -767,13 +795,13 @@ def main():
               "dateModified": ev.get("last_checked"), "about": {"@type": "Event", "name": ev["title"], "startDate": str(ev["date"].get("start")),
               "location": {"@type": "Place", "name": ev["location"].get("name")}}, "image": og_image(base, ev["id"])}
         (OUT / f"{ev['id']}.html").write_text(clone(template, base, ev["title"], desc, f"events/{ev['id']}.html", og_image(base, ev["id"]),
-                                                   {"event": ev["id"]}, body, ld), encoding="utf-8")
+                                                   {"event": ev["id"]}, body, ld, section_of(ev), older=end_year(ev) < 1992), encoding="utf-8")
     pdir = ROOT / "people"; pdir.mkdir(exist_ok=True)
     for p in people:
         desc = describe(p.get("summary") or (p.get("story") or [p["name"]])[0])
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["name"], "description": desc, "about": {"@type": "Person", "name": p["name"]}, "image": og_image(base, p["id"])}
         (pdir / f"{p['id']}.html").write_text(clone(template, base, p["name"] + " — personal story", desc, f"people/{p['id']}.html", og_image(base, p["id"]),
-                                                   {"person": p["id"]}, person_body(p, by_id), ld), encoding="utf-8")
+                                                   {"person": p["id"]}, person_body(p, by_id), ld, gated=bool(p.get("content_warning"))), encoding="utf-8")
     GOOD_IDS.update(e["id"] for e in (g if isinstance(g, list) else g.get("events", []))) if good_path.exists() else None
     leaders_path = ROOT / "data" / "leaders.json"
     leaders = json.loads(leaders_path.read_text(encoding="utf-8")).get("leaders", []) if leaders_path.exists() else []
