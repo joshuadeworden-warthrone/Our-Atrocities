@@ -343,8 +343,8 @@
     $('f-has').addEventListener('change', function () {
       state.has = Array.prototype.filter.call(this.querySelectorAll('input'), function (i) { return i.checked; }).map(function (i) { return i.value; }); update();
     });
-    if (events.some(isGood)) $('toggle-good').hidden = false;
-    if (events.some(isNow)) $('toggle-now').hidden = false;
+    $('toggle-good').hidden = !events.some(isGood);
+    $('toggle-now').hidden = !events.some(isNow);
     Array.prototype.forEach.call(document.querySelectorAll('.section-btn'), function (b) {
       b.addEventListener('click', function () { setSection(state.section === b.getAttribute('data-section') ? '' : b.getAttribute('data-section')); });
     });
@@ -789,6 +789,7 @@
     if (window.OAIcons) window.OAIcons.setActive(id);
     kickLabelLoop();
     var el = $('story');
+    el.classList.remove('is-static', 'gated');   // the built page's own text gives way to the full story
     if (e.content_warning && !acknowledged[id]) {
       el.innerHTML = storyHead(e) + '<div class="warning"><p><b>Content note.</b> This account describes killing and abuse in factual detail.</p>' +
         '<button type="button" id="ack">Continue reading</button></div>';
@@ -868,6 +869,8 @@
     state.person = id; state.event = ''; writeHash();
     if (window.OAIcons) window.OAIcons.setActive(ev ? ev.id : null);
     var el = $('story');
+    if (window.OA_READ === id) acknowledged['p:' + id] = true;   // they pressed Continue before the scripts arrived
+    el.classList.remove('is-static', 'gated');
     if (p.content_warning && !acknowledged['p:' + id]) {
       el.innerHTML = '<button type="button" class="icon close" aria-label="Close">&times;</button><div class="warning"><h2>' + esc(p.name) + '</h2><p>This story describes violence and loss.</p><button type="button" id="ack">Continue reading</button></div>';
     } else el.innerHTML = personHtml(p);
@@ -1044,6 +1047,7 @@
     $('t-from').value = state.from != null ? yearToPos(state.from) : 0;
     $('t-to').value = state.to != null ? yearToPos(state.to) : TL_MAX;
     syncSel();
+    $('timeline').classList.remove('is-loading');
   }
   function renderHistogram() {
     var counts = new Array(BINS).fill(0), on = new Array(BINS).fill(false);
@@ -1996,6 +2000,7 @@
     var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
     if (nav.type === 'reload' && !TEXT_VIEW && !window.OA_START && (state.event || state.person)) { state.event = ''; state.person = ''; writeHash(); }
     if (state.event) openStory(state.event); else if (state.person) openPerson(state.person); else $('story').hidden = true;
+    document.documentElement.classList.remove('oa-fresh');
     showTopics(false);
     setupOnThisDay();
     setupLegend();

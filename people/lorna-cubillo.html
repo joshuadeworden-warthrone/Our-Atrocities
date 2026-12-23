@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="oa-institution">
 <head>
 <base href="../">
 <meta charset="utf-8">
@@ -24,28 +24,39 @@
 <meta name="twitter:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/lorna-cubillo.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lorna Cubillo", "description": "Lorna Cubillo was taken from her family as a small child and raised in a mission home where she was beaten. She took the Australian government to court.", "about": {"@type": "Person", "name": "Lorna Cubillo"}, "image": "https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/lorna-cubillo.jpg"}</script>
 <!-- seo:end -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261227b">
-<link rel="stylesheet" href="assets/css/theia.css?v=20261227b">
-<link rel="stylesheet" href="assets/css/institution.css?v=20261227b">
-<link rel="stylesheet" href="assets/css/accountability.css?v=20261227b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261227c">
+<link rel="stylesheet" href="assets/css/theia.css?v=20261227c">
+<link rel="stylesheet" href="assets/css/institution.css?v=20261227c">
+<link rel="stylesheet" href="assets/css/accountability.css?v=20261227c">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
 <link rel="preload" href="data/events.json" as="fetch" crossorigin>
 <link rel="preload" href="data/good.json" as="fetch" crossorigin>
 <link rel="preload" href="data/people.json" as="fetch" crossorigin>
 <link rel="preload" href="data/tours.json" as="fetch" crossorigin>
-<script src="assets/js/prefs.js?v=20261227b"></script>
+<script>
+/* Runs before anything is drawn, so the first paint is already the right view. */
+(function(){var h=document.documentElement,n=(window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+h.classList.add('oa-js');
+if(/[?&]view=text\b/.test(location.search))h.classList.add('text-view');
+else if(n.type==='reload')h.classList.add('oa-fresh');   /* a refresh returns to the globe (app.js), so keep the story from flashing up first */
+/* The scripts did not arrive. Say so, keep any story readable, and offer a way on. */
+window.OAFail=function(){var l=document.getElementById('oa-atlas-loading');if(window.OAAtlasReady||!l||h.classList.contains('oa-failed'))return;
+h.classList.add('oa-failed');h.classList.remove('oa-fresh');var es=h.lang==='es';
+l.innerHTML='<h2>'+(es?'El Atlas no está disponible':'Atlas unavailable')+'</h2><p>'+(es?'El globo no terminó de cargar. Puedes volver a intentarlo o seguir con los registros.':'The globe did not finish loading. You can try again or carry on with the records.')+'</p><a href="'+location.pathname+location.search+location.hash+'" onclick="location.reload();return false">'+(es?'Reintentar':'Try again')+'</a><a href="index.html">'+(es?'Abrir la Bóveda de evidencias':'Open the Evidence Vault')+'</a><a href="events/index.html">'+(es?'Lista de todos los eventos':'List of every event')+'</a>';};})();
+</script>
+<script src="assets/js/prefs.js?v=20261227c"></script>
 </head>
-<body>
+<body class="story-open">
 <a class="skip-link" href="index.html">Skip to the Evidence Vault</a>
 <header class="topbar">
-  <div class="brand">
+  <a class="oa-brand-link" href="index.html" aria-label="Our Atrocities home"><div class="brand">
     <span class="brand-mark" aria-hidden="true"></span>
     <div>
       <h1>Our <span>Atrocities</span></h1>
-      <p>Committed to documenting history through evidence.</p>
+      <p>History, documented through evidence.</p>
     </div>
-  </div>
+  </div></a>
   <div id="theia" class="theia" role="search">
     <button type="button" id="theia-toggle" class="theia-toggle" aria-label="Search the globe with Theia"><span class="theia-eye" aria-hidden="true"></span><span class="theia-toggle-text">Ask Theia</span></button>
     <form id="theia-form" class="theia-form" autocomplete="off">
@@ -55,21 +66,32 @@
       <kbd class="theia-kbd" aria-hidden="true">/</kbd>
     </form>
   </div>
+  <!-- nav:start --><nav class="oa-institution-nav" aria-label="Research navigation"><a href="index.html">Evidence Vault</a><a href="atlas.html" aria-current="page">Atlas of Humanity</a><a href="web.html">Historical Web</a><a href="people/index.html">Human Cost</a><details class="oa-nav-more"><summary>More</summary><div><a class="oa-nav-dup" href="index.html">Evidence Vault</a><a class="oa-nav-dup" href="atlas.html">Atlas of Humanity</a><a class="oa-nav-dup" href="web.html">Historical Web</a><a class="oa-nav-dup" href="people/index.html">Human Cost</a><a href="power.html">Power and Accountability</a><a href="collections.html">Collections</a><a href="now.html">Now · updates</a><a href="progress.html">Acts of Humanity · progress &amp; repair</a><a href="history/index.html">Country histories</a><a href="transparency.html">Transparency</a><a href="methodology.html">Evidence standard</a><a href="research.html">Research sources</a><a href="about.html">About our mission</a></div></details></nav><!-- nav:end -->
+  <button type="button" id="open-settings" class="action-btn settings-btn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+</header>
+<div id="oa-mapbar" class="oa-mapbar">
   <nav class="views" aria-label="View">
     <div class="tabs" role="group" aria-label="Sections">
-    <button type="button" id="toggle-facts" class="section-btn" data-section="" aria-pressed="true">Facts &amp; Atrocities</button>
-    <button type="button" id="toggle-covert" class="section-btn" data-section="covert" aria-pressed="false" title="Documented secret programs and cover-ups">Secrets Exposed</button>
-    <button type="button" id="toggle-good" class="section-btn" data-section="good" aria-pressed="false" hidden title="Things the U.S. government did that helped people">Acts of Humanity</button>
-    <button type="button" id="toggle-now" class="section-btn" data-section="now" aria-pressed="false" hidden title="Current events and cases in court">Now</button>
+    <button type="button" id="toggle-facts" class="section-btn" data-section="" aria-pressed="true" title="Documented historical records">History</button>
+    <button type="button" id="toggle-covert" class="section-btn" data-section="covert" aria-pressed="false" title="Documented covert operations and cover-ups">Secrets Exposed</button>
+    <button type="button" id="toggle-claims" class="section-btn" data-section="claims" aria-pressed="false">Claims Observatory</button>
+    <button type="button" id="toggle-good" class="section-btn" data-section="good" aria-pressed="false" title="Acts of Humanity · progress, prevention and repair">Acts of Humanity</button>
+    <button type="button" id="toggle-now" class="section-btn" data-section="now" aria-pressed="false" title="Current events and cases in court">Now</button>
     </div>
     <div id="more-menu" class="more-menu">
     <button type="button" id="start-tour-top" class="action-btn"><span class="btn-ico ico-play" aria-hidden="true"></span>Lessons</button>
-    <button type="button" id="open-about" class="action-btn">About</button>
+    <button type="button" id="open-about" class="action-btn" title="About the atlas">About</button>
     </div>
     <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters">Filters <span id="filter-count"></span></button>
     <button type="button" id="more-btn" class="more-btn" aria-expanded="false" aria-controls="more-menu" aria-label="More: lessons, about, settings">&#8943;</button>
   </nav>
-</header>
+</div>
+<script>
+/* Mark the section a link asks for, and drop the space kept for a story when a refresh is about to close it. */
+(function(){var m=/[#&]section=(\w+)/.exec(location.hash),b=m&&document.querySelector('.section-btn[data-section="'+m[1]+'"]');
+if(b)document.querySelectorAll('.section-btn').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+if(document.documentElement.classList.contains('oa-fresh'))document.body.classList.remove('story-open');})();
+</script>
 
 <aside id="filters" class="filters" aria-label="Filters">
   <div class="filters-head">
@@ -137,7 +159,7 @@
 <main>
   <div id="globe" role="img" aria-label="Globe showing event locations. Every event also has a text page, listed at events/index.html."></div>
   <div id="legend" class="legend" aria-hidden="true"></div>
-  <section id="timeline" class="timeline" aria-label="Timeline">
+  <section id="timeline" class="timeline is-loading" aria-label="Timeline">
     <div class="t-head"><span class="t-range"><b id="t-from-label"></b> &ndash; <b id="t-to-label"></b></span><span id="t-count" class="t-count"></span><button type="button" id="t-all" class="t-all">All years</button></div>
     <div class="t-track">
       <div id="histogram" class="histogram" aria-hidden="true"></div>
@@ -150,6 +172,9 @@
     <div id="t-eras" class="t-eras" role="group" aria-label="Eras: choose one to show it"></div>
   </section>
 </main>
+<div id="oa-canvas-tools" class="oa-canvas-tools"><div class="oa-view-switch" role="group" aria-label="View mode"><button data-view="globe" aria-pressed="true">3D</button><button data-view="map" aria-pressed="false">2D</button><button data-view="list" aria-pressed="false">List</button></div><div class="oa-map-control" role="group" aria-label="Map controls"><button data-map-action="plus" aria-label="Zoom in" title="Zoom in">+</button><button data-map-action="minus" aria-label="Zoom out" title="Zoom out">−</button><button data-map-action="home" aria-label="Reset map" title="Reset map">⌂</button><button data-map-action="labels" aria-label="Toggle geographic labels" title="Toggle geographic labels" aria-pressed="true">Aa</button><button data-map-action="borders" aria-label="Toggle present-day borders" title="Toggle present-day borders" aria-pressed="true">▧</button><button data-map-action="markers" aria-label="Switch between symbols and 3D icons" title="Toggle 3D marker icons" aria-pressed="false">◇</button><button data-map-action="rotate" aria-label="Toggle globe rotation" title="Toggle globe rotation" aria-pressed="false">↻</button></div><details class="oa-layer-panel" id="oa-layer-panel"><summary aria-label="Atlas layers">Layers</summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><h3>Map appearance</h3><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><input type="checkbox" id="oa-layer-precision" checked> Indicate geographic uncertainty</label><p class="oa-layer-hint">Clusters stay local to the mapped country and, where known, state. Large groups occur only at the same mapped coordinates.</p><p class="oa-layer-hint">Dashed symbols indicate a location not recorded as exact. No precise radius is inferred.</p><h3>Historical boundaries</h3><p class="oa-layer-hint">Import an attributed polygon GeoJSON snapshot or a simplified date-stamped dataset. If it contains startdate and enddate fields, choose a date (YYYY-MM-DD) to see only matching outlines. Files stay on this device. Modern borders remain a separate layer.</p><a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener">CShapes historical mapping source ↗</a><p class="oa-layer-hint">CShapes is licensed CC BY-NC-SA 4.0. Use the publisher’s citation and respect its licensing terms. No historical boundary dataset is distributed with this archive.</p><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950-01-01"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No historical layer loaded. Present-day boundaries are shown.</p></div></details></div>
+<div id="oa-atlas-status" class="oa-atlas-status" role="status"><span class="oa-status-dot"></span><span id="oa-atlas-status-text">Preparing the atlas…</span><a href="transparency.html">Coverage &amp; verification</a></div>
+<div id="oa-atlas-loading" class="oa-loader" role="status"><span class="oa-loader-ring" aria-hidden="true"></span><h2>Loading the Atlas of Humanity</h2><p>Preparing the globe and its records.</p><a href="index.html">Open the Evidence Vault instead</a></div>
 
 <aside id="topics" class="topics" hidden aria-label="Topics">
   <div class="topics-head">
@@ -178,9 +203,10 @@
   </div>
 </div>
 
-<article id="story" class="story static-story" aria-live="polite" tabindex="-1"><h1>Lorna Cubillo</h1>
+<article id="story" class="story static-story is-static gated" aria-live="polite" tabindex="-1"><h1>Lorna Cubillo</h1>
 <p class='meta'>Aboriginal woman taken as a child who sued the Australian government · 1938 – 2020</p>
 <p class='meta'>Part of Stolen Generations</p>
+<div class="warning"><p>This story describes violence and loss.</p><button type="button" onclick="window.OA_READ='lorna-cubillo';this.closest('.gated').classList.remove('gated')">Continue reading</button></div>
 <p>Lorna Cubillo was born at Banka Banka Station in the Northern Territory and taken from there at about five. <sup class="ref">[2]</sup> In 1947 she and fifteen other children were driven away from the Phillip Creek settlement to the Retta Dixon Home in Darwin. <sup class="ref">[1]</sup></p>
 <p>She and Peter Gunner brought a landmark case against the Commonwealth. <sup class="ref">[2]</sup> In August 2000 the Federal Court dismissed it. The judge accepted that a missionary at the home had viciously assaulted her and that she had been &#x27;starved for affection&#x27;. But the records of why the children were removed were missing and the officials were dead, so he could not decide what the reasons had been. <sup class="ref">[1]</sup></p>
 <p>In 2008 she travelled to Canberra to hear the Prime Minister apologize to the Stolen Generations. Her nephew wrote that sorry was enough for her. She died in Darwin in September 2020. <sup class="ref">[2]</sup></p>
@@ -228,21 +254,24 @@
 </footer>
 
 <noscript>
+  <style>.oa-loader,.oa-canvas-tools,.oa-atlas-status,.oa-mapbar,.timeline{display:none!important}</style>
   <p class="noscript">The interactive map needs JavaScript. Every event also has its own page: see <a href="events/">the event index</a>.</p>
 </noscript>
 
+<script>setTimeout(function(){OAFail();},25000);</script>
 <script>window.OA_START = {"person": "lorna-cubillo"};</script>
-<script type="module" src="assets/js/boot.mjs?v=20261227b"></script>
-<script nomodule src="assets/vendor/globe.gl.min.js?v=20261227b"></script>
-<script nomodule src="assets/vendor/topojson-client.min.js?v=20261227b"></script>
-<script nomodule src="assets/js/claim-evidence.js?v=20261227b"></script>
-<script nomodule src="assets/js/lesson-lab.js?v=20261227b"></script>
-<script nomodule src="assets/js/share-cards.js?v=20261227b"></script>
-<script nomodule src="assets/js/web-kinds.js?v=20261227b"></script>
-<script nomodule src="assets/js/event-web.js?v=20261227b"></script>
-<script nomodule src="assets/js/lesson-web.js?v=20261227b"></script>
-<script nomodule src="assets/js/story.js?v=20261227b"></script>
-<script nomodule src="assets/js/app.js?v=20261227b"></script>
-<script nomodule src="assets/js/theia.js?v=20261227b"></script>
+<script type="module" src="assets/js/boot.mjs?v=20261227c" onerror="OAFail()"></script>
+<script nomodule>document.documentElement.className+=' oa-basic';</script>
+<script nomodule src="assets/vendor/globe.gl.min.js?v=20261227c"></script>
+<script nomodule src="assets/vendor/topojson-client.min.js?v=20261227c"></script>
+<script nomodule src="assets/js/claim-evidence.js?v=20261227c"></script>
+<script nomodule src="assets/js/lesson-lab.js?v=20261227c"></script>
+<script nomodule src="assets/js/share-cards.js?v=20261227c"></script>
+<script nomodule src="assets/js/web-kinds.js?v=20261227c"></script>
+<script nomodule src="assets/js/event-web.js?v=20261227c"></script>
+<script nomodule src="assets/js/lesson-web.js?v=20261227c"></script>
+<script nomodule src="assets/js/story.js?v=20261227c"></script>
+<script nomodule src="assets/js/app.js?v=20261227c"></script>
+<script nomodule src="assets/js/theia.js?v=20261227c"></script>
 </body>
 </html>
