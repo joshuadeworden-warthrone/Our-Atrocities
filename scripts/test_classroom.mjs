@@ -6,7 +6,7 @@ import {chromium} from 'playwright';
 const base=process.env.OA_BASE||'http://127.0.0.1:8765/',json=p=>JSON.parse(readFileSync(new URL('../data/'+p+'.json',import.meta.url),'utf8')),shots=process.env.OA_SHOTS;
 if(shots)mkdirSync(shots,{recursive:true});
 // The guides name only published records and known standards, and every lesson has one.
-const good=json('good'),events=[...json('events'),...(good.events||good)],byId=Object.fromEntries(events.map(e=>[e.id,e])),room=json('classroom'),tours=json('tours');
+const good=json('good'),events=[...json('events'),...(good.events||good)],byId=Object.fromEntries(events.map(e=>[e.id,e])),room=json('classroom'),slides=json('slides'),tours=json('tours');
 assert.deepEqual(Object.keys(room.guides).sort(),Object.keys(tours).sort());
 for(const [k,g] of Object.entries(room.guides)){g.core.forEach(id=>assert.equal(byId[id]?.status,'published',k+' uses '+id));assert(Object.keys(g.standards).length>4);for(const [s,w] of Object.entries(g.standards)){assert(room.standards[s]?.text&&room.standards[s].look,s);for(const [,n] of w.matchAll(/Day (\d)/g))assert(+n<=g.periods,k+' '+w);for(const x of w.split('; ')){const m=x.match(/^Day (\d), (.+)$/);if(m)m[2].split(' and ').forEach(y=>assert(g.plan.some(p=>p[0]==='Day '+m[1]&&p[1]===y),k+': no step '+x));}}
  const days={};g.plan.forEach(p=>days[p[0]]=(days[p[0]]||0)+p[2]);assert.equal(Object.keys(days).length,g.periods,k+' periods');Object.values(days).forEach(n=>assert.equal(n,45,k+' minutes'));}
@@ -102,6 +102,28 @@ try{
   const s=await c.newPage();await s.goto(link);await s.waitForSelector('.work-q');assert.match(await s.textContent('#desk-content'),/Was there a second attack[\s\S]*Choose any 1/);await s.click('a[href="workspace.html#cases/tonkin"]');await s.waitForSelector('.exhibit');
   for(const k of Object.keys(tours))for(const h of ['preview','home']){await page.goto(base+'teachers.html#print/'+h+'/'+k);await page.waitForFunction(x=>document.querySelector('#paper')&&location.hash.endsWith(x),k);assert(!/undefined|\[s\d/.test(await page.textContent('#paper')),h+' '+k);}
   await page.goto(base+'teachers.html#print/preview/us');await page.waitForFunction(()=>/hardest/.test(document.querySelector('#paper').textContent));await shot(page,'preview',true);await page.goto(base+'teachers.html#print/home/treatment');await page.waitForFunction(()=>/Dear families/.test(document.querySelector('#paper').textContent));await shot(page,'home',true);
+ });
+ await run('Start here is ready in ten minutes and its slides, papers and link exist',laptop,async(page,c)=>{
+  const S=room.start,add=x=>x.reduce((n,y)=>n+y[0],0);assert.equal(add(S.prep),10);assert.equal(add(S.class),45);assert.equal(byId[cases[S.case].record].status,'published');
+  await page.goto(base+'teachers.html');await page.click('#begin .btn');await page.waitForFunction(t=>document.querySelector('#desk-title').textContent===t,S.title);assert.equal(await page.locator('.t-steps li').count(),S.prep.length+S.class.length);
+  await page.locator('[data-frame]').nth(2).click();assert.match(await page.getAttribute('#film-big','src'),/start-here-3\.webp$/);assert.equal(await page.locator('[data-frame][aria-pressed="true"]').count(),1);
+  await page.click('[data-room="from-case"]');await page.waitForSelector('#b-title');
+  // Every lesson has a deck, and every deck on the page is a PowerPoint file that is there.
+  assert.deepEqual(Object.keys(slides).sort(),['start-here',...Object.keys(tours)].sort());await page.goto('about:blank');await page.goto(base+'teachers.html');await page.waitForSelector('.t-decks a');const files=await page.$$eval('.t-decks a',x=>x.map(a=>a.href));assert.equal(files.length,Object.keys(slides).length);
+  for(const f of files){const r=await c.request.get(f);assert.equal(r.status(),200,f);assert.equal((await r.body()).subarray(0,2).toString(),'PK',f);}
+  for(const k of Object.keys(slides))for(let n=1;n<7;n++)assert(readFileSync(new URL(`../assets/slides/${k}-${n}.webp`,import.meta.url)).length>1000);
+ });
+ await run('the letter to principals and parents fits one page in both languages',laptop,async page=>{
+  for(const l of ['en','es']){await page.goto(base+'teachers.html#print/letter');await page.waitForSelector('#paper .p-letter');if(l==='es'){await page.goto(base+'teachers.html');await page.waitForSelector('#t-form');await page.selectOption('.desk-language select','es');await page.goto(base+'teachers.html#print/letter');await page.waitForFunction(()=>/A la dirección/.test(document.querySelector('#paper')?.textContent));}
+   const pdf=(await page.pdf({format:'Letter',preferCSSPageSize:true})).toString('latin1');assert.equal((pdf.match(/\/Type\s*\/Page\b/g)||[]).length,1,l);}
+ });
+ await run('a teacher can say how it went, and is never quoted without asking',phone,async page=>{
+  const sent=[];let ok=false;await page.route('https://api.web3forms.com/**',r=>{sent.push(r.request().postDataJSON());return r.fulfill({json:{success:ok}});});
+  await page.goto(base+'teachers.html#feedback');await page.waitForSelector('#t-form');assert.match(await page.textContent('#feedback'),/leave out students’ names/);
+  await page.click('#t-form .btn');assert.equal(sent.length,0);
+  await page.selectOption('[name=lesson]',{index:1});await page.locator('.t-form fieldset label').first().click();await page.fill('[name=worked]','The letter');await page.check('[name=may_quote]');await page.fill('[name=describe_as]','Teacher, Ohio');await page.uncheck('[name=may_quote]');assert(await page.locator('#t-as').isHidden());
+  await page.click('#t-form .btn');await page.waitForFunction(()=>/not sent/.test(document.querySelector('#t-sent').textContent));assert.equal(await page.inputValue('[name=worked]'),'The letter');
+  ok=true;await page.click('#t-form .btn');await page.waitForSelector('.t-thanks');assert.equal(sent.length,2);assert.equal(sent[1].may_quote,'No');assert(!('describe_as' in sent[1])&&!('email' in sent[1]));assert.equal(sent[1].worked,'The letter');assert(await wide(page)<=0);
  });
  await run('students and teachers have separate pages, and old links still arrive',laptop,async page=>{
   // Nothing a student sees leads to the teachers' page. The site menu is the one exception, and it is not part of the workspace.
