@@ -24424,7 +24424,7 @@
   },
   {
     "status": "published",
-    "last_checked": "2026-12-22",
+    "last_checked": "2026-12-23",
     "content_warning": true,
     "changelog": [
       {
@@ -24446,6 +24446,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: U.S. role now cited to the President's October 9, 2023 statement (Tier 1); the Hamad quote (single MEMRI translation) removed until confirmed; each sentence cited to the sources checked earlier."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Answered the 'let it happen on purpose' question in full: six points assessed one by one, Charlie Kirk's October 12, 2023 remarks quoted from the original recording, 16 sources added, and the December 2026 state inquiry noted."
       }
     ],
     "id": "october-7-attack",
@@ -24525,12 +24529,13 @@
           "question": "Did Israel's leaders let the attack happen on purpose?",
           "positions": [
             {
-              "view": "Israel's own inquiries, the Shin Bet and press investigations document ignored warnings and a policy of containing Hamas, including allowing Qatari cash into Gaza. These show failure and a deliberate strategy of managing Hamas, but no record shows that anyone chose to let the attack happen. The claim that it was deliberately allowed is unproven.",
-              "source_id": "s6"
+              "view": "Unproven. Inquiries and reporting document ignored warnings and a policy of containing Hamas, but no record checked for this page shows that anyone chose to let the attack happen. [s6] [s7] [s9]"
             },
             {
-              "view": "Prime Minister Netanyahu's office blamed the security services, saying the Shin Bet chief 'did not see fit to wake the Prime Minister', and he has resisted a state commission of inquiry.",
-              "source_id": "s7"
+              "view": "Netanyahu's office blamed the security services, saying the Shin Bet chief 'did not see fit to wake the Prime Minister'. [s7] As prime minister he resisted a state commission of inquiry. When the next government approved one on December 14, 2026, he called it a 'political whitewash commission whose conclusions are predetermined'. [s12]"
+            },
+            {
+              "view": "Former army chief Herzi Halevi said the attack could have been prevented, but that 'there was absolutely no betrayal'. [s21]"
             }
           ]
         }
@@ -24636,6 +24641,172 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "Netanyahu rejects Oct. 7 state inquiry as a 'political whitewash'; bereaved families welcome probe (14 December 2026)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/netanyahu-rejects-oct-7-state-inquiry-as-a-political-whitewash-bereaved-families-welcome-probe/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "Before Oct. 7, Netanyahu was repeatedly told internal rift emboldening enemies: report (8 October 2026)",
+        "publisher": "The Times of Israel, on a Channel 12 report",
+        "url": "https://www.timesofisrael.com/before-oct-7-netanyahu-was-repeatedly-told-internal-rift-emboldening-enemies-report/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Reports what Channel 12 said the letters contain. The full letters have not been published."
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "IDF confirms Netanyahu got 4 strategic warnings prior to Oct. 7 (23 May 2024)",
+        "publisher": "Israel Hayom",
+        "url": "https://www.israelhayom.com/2024/05/23/idf-confirms-netanyahu-got-4-strategic-warnings-prior-to-oct-7/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s15",
+        "tier": 2,
+        "title": "Top US lawmaker affirms Cairo warned Israel days before onslaught (11 October 2023)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/top-us-lawmaker-affirms-cairo-warned-israel-days-before-onslaught/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s16",
+        "tier": 2,
+        "title": "Days before Oct. 7, UAE leader warned Netanyahu Hamas was planning war, but PM did nothing with info: report (8 September 2026)",
+        "publisher": "The Times of Israel, on a Haaretz report",
+        "url": "https://www.timesofisrael.com/days-before-oct-7-uae-leader-warned-netanyahu-hamas-was-planning-war-but-pm-did-nothing-with-the-info-report/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Rests on a book and unnamed sources. Netanyahu's office denies it, and the UAE has not confirmed or denied it."
+      },
+      {
+        "id": "s17",
+        "tier": 2,
+        "title": "Netanyahu: Egyptian intel chief was in Israel before Oct. 7, he didn't meet with me (13 October 2026)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/liveblog_entry/netanyahu-egyptian-intel-chief-was-in-israel-before-oct-7-he-didnt-meet-with-me",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s18",
+        "tier": 2,
+        "title": "'Buying quiet': Inside the Israeli plan that propped up Hamas (12 December 2023)",
+        "publisher": "The New York Times, published by The Irish Times",
+        "url": "https://www.irishtimes.com/world/middle-east/2023/12/12/buying-quiet-inside-the-israeli-plan-that-propped-up-hamas",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s19",
+        "tier": 2,
+        "title": "Hours before Hamas attack, IDF noticed dozens of terrorists activating Israeli SIMs (26 February 2024)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/hours-before-hamas-attack-idf-noticed-hundreds-of-terrorists-activating-israeli-sims/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s20",
+        "tier": 2,
+        "title": "Report that the Shin Bet chief urged killing Sinwar days before Oct. 7, and the Prime Minister's Office denial (February 2025)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/shin-bet-chief-urged-killing-sinwar-days-before-oct-7-netanyahu-objected-report/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Sets out two opposing accounts of the same meeting. Neither side has published the minutes."
+      },
+      {
+        "id": "s21",
+        "tier": 2,
+        "title": "Oct. 7 was 'preventable failure,' but there was 'absolutely no betrayal' from within, former IDF chief says (2 November 2026)",
+        "publisher": "JNS",
+        "url": "https://www.jns.org/news/israel-news/oct-7-was-preventable-failure-but-there-was-absolutely-no-betrayal-from-within-former-idf-chief-says",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Halevi led the army on October 7, so he is speaking about his own command."
+      },
+      {
+        "id": "s22",
+        "tier": 2,
+        "title": "Shin Bet chief: 'No betrayal' by security forces on Oct. 7 (26 February 2026)",
+        "publisher": "Ynet",
+        "url": "https://www.ynetnews.com/article/bjude11000wl",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The Shin Bet is speaking about its own conduct."
+      },
+      {
+        "id": "s23",
+        "tier": 2,
+        "title": "PBD Podcast, episode 314, with Charlie Kirk (12 October 2023), 26:34 to 29:39",
+        "publisher": "Valuetainment, original recording",
+        "url": "https://www.youtube.com/watch?v=wPx1muBhjZc",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The original broadcast, used only for what Kirk said. Checked against the video's own transcript. It is a commentator's opinion, not evidence about the attack."
+      },
+      {
+        "id": "s24",
+        "tier": 2,
+        "title": "What Charlie Kirk said about Israel (19 September 2025)",
+        "publisher": "Newsweek",
+        "url": "https://www.newsweek.com/charlie-kirk-israel-gaza-benjamin-netanyahu-2132583",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s25",
+        "tier": 2,
+        "title": "Israel lacked binding national security doctrine before October 7, State Comptroller finds (11 November 2025)",
+        "publisher": "Ynet",
+        "url": "https://www.ynetnews.com/article/s10jwtee11l",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s26",
+        "tier": 2,
+        "title": "Netanyahu admits Egyptian intelligence chief visited before Oct. 7, but his account doesn't add up (14 October 2026)",
+        "publisher": "Ynet",
+        "url": "https://www.ynetnews.com/article/b1lx572sgx",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s27",
+        "tier": 2,
+        "title": "High Court rules state comptroller exceeded his authority in several Oct. 7 probes (29 June 2026)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/high-court-rules-state-comptroller-exceeded-his-authority-in-several-oct-7-probes/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
       }
     ],
     "review_notes": [],
@@ -24646,9 +24817,56 @@
         "s11"
       ]
     },
-    "verified_on": "2026-12-22",
+    "verified_on": "2026-12-23",
     "additions": [
       "Restore Ghazi Hamad's October 24, 2023 LBC remarks only with the broadcast itself or a second independent translation."
+    ],
+    "context": [
+      {
+        "title": "Did Israel's leaders let the attack happen on purpose?",
+        "text": "That claim is unproven. The records checked for this page show warnings that were not acted on, a policy that let Hamas grow stronger, and wrong assumptions about what Hamas wanted [s7] [s9] [s18]. They do not show that anyone knew the attack was coming and chose to allow it. The claim comes in two opposite forms: one accuses Prime Minister Benjamin Netanyahu, and the other, spread by some of his allies, says defense officials knew and chose not to act [s13]. Herzi Halevi, who led the army that day, said in November 2026 that the attack could have been prevented but that \"there was absolutely no betrayal\" [s21]. The Shin Bet's current chief, David Zini, also said in February 2026 that there was no betrayal, while calling October 7 a \"grave professional failure\" [s22]. Both were speaking about their own institutions, so their word does not settle it. No independent state inquiry has reported yet. In June 2026 the High Court stopped the State Comptroller from publishing four probes, including those on the Qatari money and on how warnings were handled, ruling that they went beyond his authority [s27]. On December 14, 2026 a new Israeli government approved a state commission of inquiry, with first findings due within a year [s12]. The six main parts of the question are assessed one at a time under \"Claim by claim\" below."
+      },
+      {
+        "title": "What Charlie Kirk said about it",
+        "text": "Charlie Kirk, the American conservative commentator who founded Turning Point USA, raised the question five days after the attack, on the PBD Podcast of October 12, 2023. He said he had been to the Gaza border and found the story \"very hard to believe\" [s23]. In his words: \"I think some questions need to be asked. Was there a stand-down order? Was there a stand-down order? Six hours? I don't believe it.\" [s23] He called it \"a legitimate non-conspiracy question\" [s23]. He also said he was not willing to go so far as to say that Netanyahu knew, and he offered other explanations: that the government was double-crossed, that there were traitors inside it, or that officials got a tip and did not expect an attack on that scale [s23]. He described himself in the same conversation as \"very pro-Israel\" [s23] [s24]. This is a commentator's question, not evidence. He offered no proof of a stand-down order, and the published accounts of the army and Shin Bet inquiries cited here do not report one [s7] [s9]. They do support part of what puzzled him: it took the army hours to regain control [s9]."
+      }
+    ],
+    "claims": [
+      {
+        "claim": "Israel's leaders knew the attack was coming and let it happen.",
+        "label": "unproven",
+        "evidence": "No document, testimony or inquiry finding checked for this page shows this. The army's inquiry found that it misjudged Hamas's intentions and underestimated what it could do [s9]. The Shin Bet found that it held Hamas's battle plans and did not treat them as a real threat [s7]. Those findings describe failure, not intent. They come from the institutions that failed, and the state inquiry approved in December 2026 has not reported [s12]."
+      },
+      {
+        "claim": "Known warnings went unacted upon.",
+        "label": "well-documented",
+        "evidence": "Israel obtained versions of Hamas's battle plan in 2018 and 2022, and signs in the months before the attack were dismissed [s7]. In July 2023 an intelligence analyst warned that Hamas had narrowed the gap between the plan and its abilities; the New York Times reporter who broke the story said it was not clear how far up her warnings went [s6]. Surveillance soldiers on the border also reported Hamas drills [s8]. The army has confirmed that it warned Netanyahu several times in 2023 that Israel's enemies saw the country's internal rift as weakness [s14]. Those letters were about general danger. Netanyahu's Likud party says he \"did not receive any early warning before October 7 of an attack from the Gaza Strip or Hamas\" [s13]."
+      },
+      {
+        "claim": "Egypt and the United Arab Emirates warned Israel beforehand.",
+        "label": "contested",
+        "evidence": "Egypt: on October 11, 2023, U.S. Representative Michael McCaul, who chaired the House Foreign Affairs Committee, said Egypt had warned Israel three days earlier that \"an event like this could happen\" [s15]. Egyptian media close to that country's intelligence services quoted security sources denying it [s15]. In October 2026 Netanyahu confirmed that Egypt's intelligence chief had flown to Israel shortly before the attack, but said \"he didn't meet with me, he didn't speak with me\" and that no early message came from Egypt [s17]. Press reports say the Egyptian chief did deliver a warning, and who he met has not been established [s26]. UAE: in September 2026 Haaretz reported that the UAE's president had warned Netanyahu by phone about ten days before the attack. An Emirati source confirmed it to the Times of Israel; Netanyahu's office called it \"a total lie\"; the UAE's foreign ministry said it does not comment on such reports [s16]."
+      },
+      {
+        "claim": "Israeli policy toward Gaza helped Hamas grow stronger.",
+        "label": "well-documented",
+        "evidence": "For years Israel let Qatar send millions of dollars a month into Gaza, and Netanyahu encouraged the payments [s18]. The Shin Bet concluded that the policy of keeping calm allowed a \"massive buildup\" and that the money was diverted to Hamas's military wing [s7]. Qatar denies that its aid went to Hamas [s7]. Netanyahu has called the suggestion that he tried to empower Hamas \"ridiculous\", and his office says the money was allowed for humanitarian reasons and that he led three military operations against the group [s18]. The evidence shows a choice to contain Hamas. It does not show a choice to permit this attack."
+      },
+      {
+        "claim": "Leaders wrongly assumed Hamas was deterred.",
+        "label": "well-documented",
+        "evidence": "The army's inquiry named as a central misconception the belief that Hamas was more interested in governing Gaza than in fighting Israel [s9]. The Shin Bet wrongly thought Hamas was focused on stirring up the West Bank, and Israel believed its Gaza barrier was stronger than it was [s7]. Halevi said the army, the Shin Bet and the political leadership all shared the view that Hamas did not want a major war, and that Hamas worked to encourage it [s21]. The State Comptroller found in November 2025 that Israel had never formally approved a national security doctrine; the Prime Minister's Office answered that a draft was presented to the Security Cabinet and that no law requires one [s25]."
+      },
+      {
+        "claim": "Signals were missed on the night of the attack.",
+        "label": "well-documented",
+        "evidence": "At about 1:00 a.m. the Shin Bet reported emergency preparations by Hamas but judged that it did not want to escalate [s7]. At 3:03 a.m. it alerted other security bodies, including the Prime Minister's National Security Council, that Hamas units were activating phone networks and that this \"could point to Hamas offensive activity\" [s7]. Forty-five Israeli SIM cards had been switched on since October 5, but a similar number had been activated a year earlier without an attack [s7]. A claim that 1,000 were activated at once was denied by the army and the Shin Bet as \"false and far from reality\" [s19]. After a 4:30 a.m. briefing a team was sent south, which was not enough [s7]. Netanyahu's office says the Shin Bet chief \"did not see fit to wake the Prime Minister\" [s7]. One report says his military secretary called him at 6:29 a.m., as the attack was starting [s20]."
+      },
+      {
+        "claim": "Friction between leaders weakened Israel before the attack.",
+        "label": "well-documented",
+        "evidence": "In March 2023 Defense Minister Yoav Gallant warned publicly that the rift over the government's judicial overhaul endangered national security. Netanyahu fired him, then reinstated him after mass protests [s13]. The Shin Bet later listed the perception that Israeli society had weakened as one of three reasons Hamas attacked when it did [s7]. Leaders still give opposite accounts of a meeting on October 1, 2023: one report says Shin Bet chief Ronen Bar urged killing Hamas leader Yahya Sinwar and Netanyahu ignored him, while Netanyahu's office calls that \"a complete lie\" and says Bar proposed benefits for Hamas in return for calm [s20]. The friction is documented. How much it affected the response that morning has not been settled."
+      }
     ]
   },
   {
