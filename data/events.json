@@ -24620,6 +24620,10 @@
       {
         "date": "2026-12-23",
         "change": "Answered the 'let it happen on purpose' question in full: six points assessed one by one, Charlie Kirk's October 12, 2023 remarks quoted from the original recording, 16 sources added, and the December 2026 state inquiry noted."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Added what was attacked, what Hamas says it wanted, what captured documents show and what researchers conclude, each kept separate; two statements from Hamas's own English booklets; 20 sources."
       }
     ],
     "id": "october-7-attack",
@@ -24671,7 +24675,20 @@
       "what_happened": "On October 7, 2023, fighters led by Hamas's armed wing broke through the Gaza perimeter fence and attacked Israeli army posts, kibbutzim, towns and the Nova music festival [s1] [s2]. They killed about 1,200 people, most of them civilians, and took 251 people to Gaza as hostages [s2].",
       "who_was_affected": "Israeli civilians, including children and older people, foreign workers, and soldiers and police [s2]. HRW, using AFP data, counts 815 civilians among 1,195 killed [s2]. 251 civilians and security personnel were taken hostage; the last 20 living hostages were released in October 2025 [s2] [s10].",
       "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes [s1]. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack [s2]. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped [s3]. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024 [s5]. Israel had warnings [s6]. More than a year before the attack, Israeli intelligence obtained Hamas's roughly 40-page battle plan, code-named 'Jericho Wall', which officials judged aspirational; in July 2023 a veteran analyst warned that the gap had narrowed and Hamas might carry out part of the plan after a training exercise, and her warnings were not heeded (New York Times, December 2023) [s6]. Female surveillance soldiers at the Nahal Oz base reported Hamas drills near the fence, including training to kidnap soldiers, and say they got no response; 15 of them were killed and seven taken on October 7 [s8]. Israel's Shin Bet security agency concluded in March 2025 that a policy of keeping calm with Hamas had allowed a massive buildup, that Qatari money meant for Gaza's civil government was diverted to Hamas's military wing, and that warning signs in the hours before the attack were dismissed [s7]. The army's own inquiries, released February 27, 2025, found it had misjudged Hamas's intentions, underestimated its capabilities and was unprepared for a surprise attack [s9].",
-      "what_those_responsible_said": [],
+      "what_those_responsible_said": [
+        {
+          "speaker": "Hamas, 'Our Narrative' booklet",
+          "date": "January 2024",
+          "quote": "The Palestinian fighters only targeted the occupation soldiers and those who carried weapons against our people.",
+          "source_id": "s44"
+        },
+        {
+          "speaker": "Hamas, second 'Our Narrative' booklet",
+          "date": "December 2025",
+          "quote": "Killing civilians is not part of our religion, morality, or education; and we avoid it whenever we can.",
+          "source_id": "s45"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Did Hamas target civilians and commit sexual violence?",
@@ -24679,6 +24696,9 @@
             {
               "view": "Hamas told HRW its forces were instructed not to target civilians and to follow international law. HRW found evidence to the contrary in many cases.",
               "source_id": "s2"
+            },
+            {
+              "view": "Hamas's January 2024 booklet said 'maybe some faults happened' and that any targeting of civilians was accidental. [s43] An Israeli research institute that studied the December 2025 booklet found that some of its claims are inaccurate or false and that it does not take responsibility. [s46]"
             },
             {
               "view": "Hamas denies the sexual violence allegations; the UN team found reasonable grounds to believe they occurred.",
@@ -24977,6 +24997,218 @@
         "archived_url": "",
         "checked": "2026-12-23",
         "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s28",
+        "tier": 1,
+        "title": "Detailed findings on attacks carried out on and after 7 October 2023 in Israel (A/HRC/56/CRP.3, 10 June 2024)",
+        "publisher": "UN Independent International Commission of Inquiry, copy hosted by ecoi.net",
+        "url": "https://www.ecoi.net/en/file/local/2112478/a-hrc-56-crp-3.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Israel did not answer the Commission's requests for information or access."
+      },
+      {
+        "id": "s29",
+        "tier": 2,
+        "title": "Behind Hamas's Bloody Gambit to Create a 'Permanent' State of War (8 November 2023)",
+        "publisher": "The New York Times, copy posted by U.S. Representative Lou Correa",
+        "url": "https://correa.house.gov/news/in-the-news/behind-hamass-bloody-gambit-to-create-a-permanent-state-of-war",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Hamas leaders' words appear in the newspaper's English version, so this page describes them instead of quoting them."
+      },
+      {
+        "id": "s30",
+        "tier": 2,
+        "title": "Hamas envisioned deeper attacks, aiming to provoke an Israeli war (13 November 2023)",
+        "publisher": "The Washington Post, published by Stars and Stripes",
+        "url": "https://stripes.com/theaters/middle_east/2023-11-12/hamas-invasion-plans-israel-war-12030280.html",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Relies largely on unnamed officials, captured documents and interrogations."
+      },
+      {
+        "id": "s31",
+        "tier": 2,
+        "title": "Reports: Hamas delayed Oct. 7 attack to enlist Iran, Hezbollah (12 October 2024)",
+        "publisher": "The Times of Israel, on New York Times, Washington Post and Wall Street Journal reports",
+        "url": "https://www.timesofisrael.com/reports-hamas-delayed-oct-7-attack-to-enlist-iran-hezbollah-plotted-9-11-style-bombing/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The New York Times said it verified the meeting minutes. The Washington Post and Wall Street Journal said they could not verify theirs."
+      },
+      {
+        "id": "s32",
+        "tier": 2,
+        "title": "Secret documents show Hamas tried to persuade Iran to join Oct. 7 attack on Israel (12 October 2024)",
+        "publisher": "The New York Times, published by The Spokesman-Review",
+        "url": "https://spokesman.com/stories/2024/oct/12/captured-documents-reveal-hamas-broader-ambition-t",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s33",
+        "tier": 2,
+        "title": "Hamas documents: Oct. 7 aimed to block Israel-Saudi peace (18 May 2025)",
+        "publisher": "JNS, on a Wall Street Journal report",
+        "url": "https://www.jns.org/israel-news/hamas-docs-oct-7-aimed-to-block-israel-saudi-peace",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Second-hand account of minutes recovered by the Israeli army. It does not describe any independent verification."
+      },
+      {
+        "id": "s34",
+        "tier": 2,
+        "title": "Burn towns, slaughter, broadcast: 2022 Sinwar memo said to detail Hamas plan for Oct. 7 (11 October 2025)",
+        "publisher": "The Times of Israel, on a New York Times report",
+        "url": "https://www.timesofisrael.com/burn-towns-slaughter-broadcast-2022-sinwar-memo-said-to-detail-hamas-plan-for-oct-7/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The memo was found by the Israeli army, and unnamed Israeli officials attribute it to Sinwar."
+      },
+      {
+        "id": "s35",
+        "tier": 2,
+        "title": "Hamas 'abduction manual' shows hostage-taking was a central aim of attack (October 2023)",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/news/investigations/hamas-abduction-manual-shows-hostage-taking-was-central-aim-attack-rcna121794",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The manual was supplied by the Israeli army. NBC found witness accounts consistent with it."
+      },
+      {
+        "id": "s36",
+        "tier": 2,
+        "title": "Hamas drew detailed attack plans for years with help of spies, IDF says (4 December 2023)",
+        "publisher": "The Guardian, published by Yahoo News UK",
+        "url": "https://uk.news.yahoo.com/hamas-drew-detailed-attack-plans-190240714.html",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The material was shown to reporters by Israeli military intelligence."
+      },
+      {
+        "id": "s37",
+        "tier": 2,
+        "title": "Hamas papers reveal deadlier plot against Israel than Oct. 7 (13 October 2024)",
+        "publisher": "Israel Hayom, on a Washington Post report",
+        "url": "https://israelhayom.com/2024/10/13/hamas-papers-reveal-deadlier-plot-against-israel-than-oct-7",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The documents could not be independently verified."
+      },
+      {
+        "id": "s38",
+        "tier": 2,
+        "title": "How Hamas broke through Israel's border defenses (27 October 2023)",
+        "publisher": "The Washington Post, published by Stars and Stripes",
+        "url": "https://www.stripes.com/theaters/middle_east/2023-10-27/how-hamas-broke-israel-defenses-11849996.html",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s39",
+        "tier": 2,
+        "title": "The Road to October 7: Hamas' Long Game, Clarified (28 November 2023)",
+        "publisher": "Devorah Margolin and Matthew Levitt, CTC Sentinel, Combating Terrorism Center at West Point",
+        "url": "https://ctc.westpoint.edu/the-road-to-october-7-hamas-long-game-clarified/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s40",
+        "tier": 2,
+        "title": "Why Hamas Attacked When It Did (6 December 2023)",
+        "publisher": "Daniel Byman and Mackenzie Holtz, Center for Strategic and International Studies",
+        "url": "https://www.csis.org/analysis/why-hamas-attacked-when-it-did",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s41",
+        "tier": 2,
+        "title": "The Strategic Origins of Hamas's October 7 Attack (2026)",
+        "publisher": "Daniel Sobelman, Studies in Conflict & Terrorism; university summary",
+        "url": "https://www.eurekalert.org/news-releases/1128733",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "abstract and university summary read 2026-12-23; full article not read"
+      },
+      {
+        "id": "s42",
+        "tier": 2,
+        "title": "Yahya Sinwar's story: From deterred Hamas leader to gambling mass murderer (2 April 2024), on former intelligence chief Tamir Hayman's account",
+        "publisher": "The Jerusalem Post",
+        "url": "https://www.jpost.com/israel-hamas-war/article-795001",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s43",
+        "tier": 2,
+        "title": "Hamas says October 7 attack was a 'necessary step', admits to 'some faults' (21 January 2024)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2024/1/21/hamas-says-october-7-attack-was-a-necessary-step-admits-to-some-faults",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Quotes Hamas's own booklet. Reliable for what Hamas claimed, not for whether it is true."
+      },
+      {
+        "id": "s44",
+        "tier": 2,
+        "title": "Hamas releases report clarifying Operation Al-Aqsa Flood (January 2024)",
+        "publisher": "Anadolu Agency",
+        "url": "https://www.aa.com.tr/en/middle-east/hamas-releases-report-clarifying-operation-al-aqsa-flood/3115099",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Quotes Hamas's own booklet. Reliable for what Hamas claimed, not for whether it is true."
+      },
+      {
+        "id": "s45",
+        "tier": 2,
+        "title": "Our Narrative: Al-Aqsa Flood, Two Years of Steadfastness and the Will for Liberation (December 2025), English text",
+        "publisher": "Hamas, copy hosted by mohammedamin.com",
+        "url": "https://www.mohammedamin.com/Downloads/Hamas-2025-document-on-Gaza-Flood.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Hamas's own account. Reliable for what Hamas claimed, not for whether it is true."
+      },
+      {
+        "id": "s46",
+        "tier": 2,
+        "title": "Hamas's New Document: A Narrative of Confidence, Disregard for Criticism, and an Attempt to Return to Routine (7 January 2026)",
+        "publisher": "Yohanan Tzoreff, Institute for National Security Studies, Tel Aviv",
+        "url": "https://www.inss.org.il/publication/hamas-papers/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s47",
+        "tier": 2,
+        "title": "Hamas calls on Israel to allow impartial investigation into 7 October (26 December 2025)",
+        "publisher": "Middle East Eye",
+        "url": "https://www.middleeasteye.net/news/hamas-calls-israel-allow-impartial-investigation-7-october",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
       }
     ],
     "review_notes": [],
@@ -24992,6 +25224,22 @@
       "Restore Ghazi Hamad's October 24, 2023 LBC remarks only with the broadcast itself or a second independent translation."
     ],
     "context": [
+      {
+        "title": "What was attacked",
+        "text": "The plan struck military defenses and civilian communities together. On the military side, snipers and armed drones disabled cameras, sensors, remote-controlled guns and communications at army posts along the fence, and a regional command center near Kibbutz Re'im was hit [s38]. The UN Commission of Inquiry counted at least eight military bases and outposts attacked [s28]. On the civilian side, the Commission listed 24 localities [s28]. Human Rights Watch counted at least 19 kibbutzim, five other farming villages, two cities, two music festivals and a beach party [s2]."
+      },
+      {
+        "title": "What Hamas says it wanted",
+        "text": "In interviews published in November 2023, Khalil al-Hayya, a senior Hamas leader, told the New York Times that the attack was not about fuel or work permits or improving life in Gaza. He said it was meant to overturn the whole situation and put the Palestinian cause back before the world [s29]. Hamas's January 2024 booklet called the attack \"a necessary step\" and named Israeli settlement building, Al-Aqsa Mosque and the blockade of Gaza among its reasons [s43] [s44]. A second booklet, published in December 2025, repeats that case [s45] [s47]. Both booklets say Hamas does not target civilians [s43] [s45]. The evidence contradicts that: the UN Commission found that armed groups deliberately killed civilians, and Human Rights Watch found that killing civilians and taking hostages were central aims of the plan [s1] [s2]."
+      },
+      {
+        "title": "What captured documents show",
+        "text": "Israeli forces seized the documents described here, and most reached the public through Israeli officials or newspapers. Some have not been independently verified. Regional war: minutes of ten Hamas leadership meetings, which the New York Times says it verified, show that Hamas delayed the attack while it tried to bring in Iran and Hezbollah, and then went ahead without them [s31]. They describe Hamas asking an Iranian commander for help with the opening strike; Iran's UN mission denied it [s32]. Saudi Arabia: minutes dated October 2, 2023, reported by the Wall Street Journal, have Gaza leader Yahya Sinwar saying an extraordinary act was needed to stop a deal between Israel and Saudi Arabia. The account checked for this page does not say those minutes were independently verified [s33]. Hostages: a manual that the Israeli army says it found on dead attackers explains how to seize, separate and guard captives [s35]. Fighters also carried phrasebooks with commands in Hebrew, according to Israeli intelligence [s36]. Civilians: a memo dated August 24, 2022, which Israeli officials attribute to Sinwar, calls for attacking civilian communities, burning neighborhoods and broadcasting the violence [s34]. Bigger targets: a planning document from late 2022 discussed Tel Aviv skyscrapers, and shopping malls were also among the targets discussed. The Washington Post could not verify those papers [s31] [s37]."
+      },
+      {
+        "title": "What researchers conclude about Hamas's aims",
+        "text": "These are judgments, not settled facts. A regional war: political scientist Daniel Sobelman, working from the seized documents, argues that Hamas hoped to pull Iran and Hezbollah into a war that would bring about Israel's collapse, and that both were surprised by the attack's timing and scale [s41]. Stopping normalization: analysts at the Center for Strategic and International Studies wrote that Hamas wanted to change the regional picture and gained when Israeli-Saudi talks stalled, but they were cautious about its exact motives [s40]. Provoking Israel: Margolin and Levitt, writing for West Point's Combating Terrorism Center, say the attack was designed to draw a \"disproportionate\" response from Israel [s39]. Hamas official Basem Naim said, \"We knew there was going to be a violent reaction\" [s30]. A former Israeli intelligence chief, Tamir Hayman, disagrees in part: he thinks Sinwar expected airstrikes, not a long ground invasion [s42]."
+      },
       {
         "title": "Did Israel's leaders let the attack happen on purpose?",
         "text": "That claim is unproven. The records checked for this page show warnings that were not acted on, a policy that let Hamas grow stronger, and wrong assumptions about what Hamas wanted [s7] [s9] [s18]. They do not show that anyone knew the attack was coming and chose to allow it. The claim comes in two opposite forms: one accuses Prime Minister Benjamin Netanyahu, and the other, spread by some of his allies, says defense officials knew and chose not to act [s13]. The six main parts of the question are assessed one at a time under \"Claim by claim\" below."
