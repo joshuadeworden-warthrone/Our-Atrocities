@@ -102,10 +102,11 @@
   $('exhibition-next').addEventListener('click',function(){page++;render();tools.scrollIntoView({block:'start'});});
 
   async function render(){
+   if(window.Theia&&window.Theia.orderFor)window.Theia.orderFor(query,$('exhibition-sort'),tr('Best match','Más relevantes'));
    var version=++request,q=query.value.trim(),matches=null,status=$('exhibition-status').value,place=$('exhibition-country').value,sort=$('exhibition-sort').value,p=R.periods.find(function(x){return x.id===activePeriod;});
-   if(q&&window.Theia&&window.Theia.searchScoped){$('collection-match-count').textContent=tr('Theia is searching…','Theia está buscando…');try{matches=new Set(await window.Theia.searchScoped(q,list.map(function(e){return e.id;})));}catch(e){}if(version!==request)return;}
+   if(q&&window.Theia&&window.Theia.searchScoped){$('collection-match-count').textContent=tr('Theia is searching…','Theia está buscando…');try{matches=new Map((await window.Theia.searchScoped(q,list.map(function(e){return e.id;}))).map(function(id,i){return [id,i];}));}catch(e){}if(version!==request)return;}
    var filtered=list.filter(function(e){return (!status||(status==='published'?e.status==='published':e.status!=='published'))&&(!place||opts.country(e).includes(place))&&(!p||R.inPeriod(e,p))&&(!q||(matches?matches.has(e.id):opts.searchText(e).includes(q.toLowerCase())));});
-   filtered.sort(function(a,b){return sort==='title'?a.title.localeCompare(b.title):((R.startYear(a)||0)-(R.startYear(b)||0))*(sort==='recent'?-1:1)||a.title.localeCompare(b.title);});
+   filtered.sort(function(a,b){if(sort==='match'&&matches)return matches.get(a.id)-matches.get(b.id);return sort==='title'?a.title.localeCompare(b.title):((R.startYear(a)||0)-(R.startYear(b)||0))*(sort==='recent'?-1:1)||a.title.localeCompare(b.title);});
    var pages=Math.max(1,Math.ceil(filtered.length/limit));page=Math.min(Math.max(1,page),pages);
    $('collection-match-count').textContent=filtered.length+' '+tr(filtered.length===1?'matching record':'matching records','registros coincidentes');
    $('exhibition-page').textContent=tr('Page','Página')+' '+page+' / '+pages;$('exhibition-prev').disabled=page===1;$('exhibition-next').disabled=page===pages;pager.hidden=pages===1;

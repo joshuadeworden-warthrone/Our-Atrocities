@@ -196,11 +196,11 @@ function showCollections(){
   var id=++generation,q=query.value.trim(),ids=null;
   if(q&&window.Theia&&window.Theia.searchScoped){
    $('collection-match-count').textContent='Theia is searching…';
-   try{ids=new Set(await window.Theia.searchScoped(q,(detail?members.get(detail.id):evs).map(function(e){return e.id;})));}catch(err){}
+   try{ids=new Map((await window.Theia.searchScoped(q,(detail?members.get(detail.id):evs).map(function(e){return e.id;}))).map(function(id,i){return [id,i];}));}catch(err){}
    if(id!==generation)return;
   }
   if(detail){
-   var list=members.get(detail.id).filter(function(e){return e.status==='published'&&(!q||(ids?ids.has(e.id):searchText(e).includes(normalize(q))));}).sort(function(a,b){return (year(a)||0)-(year(b)||0)||a.title.localeCompare(b.title);});
+   var list=members.get(detail.id).filter(function(e){return e.status==='published'&&(!q||(ids?ids.has(e.id):searchText(e).includes(normalize(q))));}).sort(function(a,b){return ids?ids.get(a.id)-ids.get(b.id):(year(a)||0)-(year(b)||0)||a.title.localeCompare(b.title);});
    $('collection-match-count').textContent=list.length+' published records'+(list.length>12?' · previewing 12':'');g.className='result-list';g.innerHTML=list.slice(0,12).map(function(e){return '<article class="record-card"><div class="record-kind">'+esc(categoryName(e))+'</div><h3><a href="'+eventURL(e)+'">'+esc(e.title)+'</a></h3><div class="record-date">'+esc(e.date.display)+' · '+esc(country(e).join(', '))+'</div><div class="record-bottom"><span class="chip published">Published</span><span class="chip">'+esc(labels[e.evidence_strength]||'Not assessed')+'</span></div><div class="record-actions"><a href="'+eventURL(e)+'">Read record ↗</a><a href="'+mapURL(e)+'">On globe</a></div></article>';}).join('')||'<p class="empty">No published records match this search. Open the Evidence Vault to explore records under review.</p>';
    return;
   }
@@ -285,7 +285,7 @@ function showPeople(){
  $('people-query').value=state.q;$('people-sort').value=state.sort;
  function syncURL(){var u=new URLSearchParams();if(state.q)u.set('q',state.q);KEYS.forEach(function(k){if(state.sel[k].length)u.set(k,state.sel[k].join(','));});if(state.sort)u.set('sort',state.sort);var s=u.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
  var foundFor=null,foundIds={},listed=all.map(function(x){return {name:x.p.name,find:hay(x.p),p:x.p};});
- function found(p){if(foundFor!==state.q){foundFor=state.q;foundIds={};window.Theia.rankList(state.q,listed).items.forEach(function(x){foundIds[x.p.id]=1;});}return foundIds[p.id];}
+ function found(p){if(foundFor!==state.q){foundFor=state.q;foundIds={};window.Theia.rankList(state.q,listed).items.forEach(function(x,i){foundIds[x.p.id]=i+1;});}return foundIds[p.id];}
  function ok(x,skip){if(state.q&&!found(x.p))return false;
   for(var i=0;i<KEYS.length;i++){var k=KEYS[i],want=state.sel[k];if(k===skip||!want.length)continue;
    if(k==='tag'){if(!want.every(function(t){return x.f.tag.indexOf(t)>-1;}))return false;continue;}
@@ -324,7 +324,9 @@ function showPeople(){
   if(!POWER&&state.q){var others=leaders.filter(function(l){return !l.spoke_up;}).map(function(l){return {name:l.name,find:hay(l),p:l};}),hits=window.Theia.rankList(state.q,others).items.length;
    if(hits)$('people-count').insertAdjacentHTML('beforeend',' <a href="power.html?q='+encodeURIComponent(state.q)+'">'+hits+(hits===1?' match':' matches')+' in Power and Accountability</a>');}
   var html;
-  if(state.sort&&SORTS[state.sort]){html='<section class="people-group" id="results"><div class="people-group-head"><h2>'+esc($('people-sort').selectedOptions[0].textContent)+'</h2><p class="small">Everyone who matches, in one list.</p></div><div class="people-grid">'+list.slice().sort(SORTS[state.sort]).map(card).join('')+'</div></section>';}
+  // A search is one list, best match first: names that say it, then people whose record mentions it.
+  if(state.q&&!state.sort&&list.length){html='<section class="people-group" id="results"><div class="people-group-head"><h2>Best matches <span class="group-n">'+list.length+'</span></h2><p class="small">Matching names first, then people whose record mentions it.</p></div><div class="people-grid">'+list.slice().sort(function(a,b){return found(a.p)-found(b.p);}).map(card).join('')+'</div></section>';}
+  else if(state.sort&&SORTS[state.sort]){html='<section class="people-group" id="results"><div class="people-group-head"><h2>'+esc($('people-sort').selectedOptions[0].textContent)+'</h2><p class="small">Everyone who matches, in one list.</p></div><div class="people-grid">'+list.slice().sort(SORTS[state.sort]).map(card).join('')+'</div></section>';}
   else{var by=function(r){return list.filter(function(x){return x.f.role[0]===r;});};
    if(POWER)html=group('presidents','U.S. presidents','In order of office. Grover Cleveland and Donald Trump each served two non-consecutive terms, so 47 presidencies are held by 45 people.',by('president').sort(function(a,b){return a.p.number[0]-b.p.number[0];}))+group('officials','Cabinet and officials','Secretaries and officials who carried out U.S. policy.',by('cabinet').sort(SORTS.name))+group('justices','Supreme Court justices','Justices whose rulings and votes changed people\'s rights, for better and worse.',by('justice').sort(SORTS.name))+group('figures','Political figures','Others who used public office, for better and worse.',by('figure').sort(SORTS.name))+group('world','World leaders','Heads of government and leaders outside the United States, measured by the same evidence standard.',by('world').sort(SORTS.name))+group('voices','Those who spoke up','Activists and reformers. They are also on the <a href="people/index.html#voices">Human Cost</a> page.',by('voice').sort(SORTS.name));
    else{var st=by('story').sort(SORTS.early),cut=small.matches&&!showAll&&!on&&st.length>FIRST+2;
