@@ -158,12 +158,16 @@
   /* ---------- the opening view: the name in the middle and four key points. A click grows the rest of the web. ---------- */
   function opening() { return !!(grown && !grown.root); }
   function layOpening(svg, list) {
-    stage.style.minHeight = ''; var W = stage.clientWidth, H = stage.clientHeight, turn = Math.PI / 3; size = [W, H]; places = {};
+    stage.style.minHeight = ''; stage.classList.add('is-growing', 'is-seed'); // the labels are measured below as they will look
+    var tall = web.brief.map(function (b) { return list.querySelector('[data-point="' + b.point + '"]').offsetHeight; }), need = Math.ceil((Math.max(tall[0] + tall[2], tall[1] + tall[3]) - 14) / .81);
+    if (need > stage.clientHeight) stage.style.minHeight = need + 'px'; // room for an upper and a lower label on each side
+    var W = stage.clientWidth, H = stage.clientHeight, turn = Math.PI / 3, uppers = []; size = [W, H]; places = {};
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     silk(svg, { spokes: [0, 1, 2, 3, 4, 5].map(function (i) { return { from: i * turn, to: (i + 1) * turn }; }) }, W, H);
     web.brief.forEach(function (b, i) {
       var button = list.querySelector('[data-point="' + b.point + '"]'), side = W < 760 ? .17 : .2, at = [W * (i % 2 ? 1 - side : side), H * (i < 2 ? .19 : .665)], p = web.points[b.point], way, over;
       button.style.left = at[0] + 'px'; button.style.top = at[1] + 'px';
+      if (i > 1) { over = uppers[i - 2].getBoundingClientRect().bottom + 12 - button.getBoundingClientRect().top; if (over > 0) { at[1] += over; button.style.top = at[1] + 'px'; } } else uppers.push(button);
       over = button.getBoundingClientRect().bottom + 8 - stage.getBoundingClientRect().bottom; if (over > 0) { at[1] -= over; button.style.top = at[1] + 'px'; } // a long name stays inside
       places[b.point] = at; way = bow([W / 2, H / 2], at, (i === 0 || i === 3 ? 1 : -1) * .12);
       touch(svg, way.d, 'point', b.point); thread(svg, 'tw-thread is-key', way.d, COLOURS[p.kind], [b.point], 150 + i * 130);
