@@ -5409,7 +5409,7 @@
   },
   {
     "status": "review",
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-23",
     "content_warning": true,
     "changelog": [
       {
@@ -5435,6 +5435,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Added journalists killed in Gaza: UN, CPJ and RSF counts, why they differ, the Costs of War comparison with earlier wars, Israel's statements, and the dispute over targeting."
       }
     ],
     "id": "gaza-genocide-allegation",
@@ -5490,12 +5494,12 @@
         "note": "Gaza Ministry of Health count reported by UN OCHA as of 2 December 2026. A Lancet study found the ministry undercounted violent deaths by about 41% through June 2024."
       },
       "affected": null,
-      "notes": "Most of Gaza's 2.1 million people were displaced. CPJ counts 187 Palestinian journalists killed in Gaza. The war followed the Hamas-led attack of October 7, 2023 (see linked event)."
+      "notes": "Most of Gaza's 2.1 million people were displaced. Palestinian journalists killed in Gaza: 187 killed by Israel (CPJ, as of December 2, 2026) to 289 (UN Human Rights Office, report covering the period to October 31, 2025). The war followed the Hamas-led attack of October 7, 2023 (see linked event)."
     },
     "evidence_strength": "contested",
     "sections": {
       "what_happened": "The war in Gaza did not begin in 2023. During the 1947 to 1949 war, more than 700,000 Palestinians fled or were expelled from what became Israel, and many of them took refuge in Gaza (the Nakba; see linked events). Israel has occupied Gaza, the West Bank and East Jerusalem since 1967; the ICJ found in 2024 that this occupation is unlawful. After Hamas took control of Gaza in 2007, Israel and Egypt imposed a blockade, and Gaza went through wars in 2008 to 2009, 2012, 2014 and 2021, along with the Great March of Return protests of 2018 to 2019. On October 7, 2023, Hamas-led fighters attacked southern Israel, killing about 1,200 people and taking 251 hostages, after Israeli intelligence and political leaders had dismissed warnings of exactly such an attack. Israel then declared war on Hamas and imposed a full siege on Gaza. Bombardment and ground operations over two years destroyed most of Gaza's buildings and displaced most of its population, repeatedly. Israel restricted and at times halted the entry of food, fuel and medicine, and in August 2025 the UN-backed famine monitor confirmed famine in Gaza City. A US-brokered ceasefire took effect on October 10, 2025 and the remaining living hostages were released, but Israeli strikes continued: Gaza's health ministry reported about 1,450 Palestinians killed in the following year, and Israeli forces held about 70 percent of the territory.",
-      "who_was_affected": "Palestinians in Gaza. The Gaza Ministry of Health recorded 74,808 people killed as of December 2, 2026 (UN OCHA). A peer-reviewed study in The Lancet estimated 64,260 violent deaths by June 30, 2024, about 41 percent more than the ministry had recorded then, with about 59 percent women, children and older people. An Israeli military intelligence database reported by +972 Magazine and the Guardian listed about 8,900 named militants as dead when the ministry's toll was about 53,000, implying at least 83 percent of the dead were civilians; the army called those figures incorrect. CPJ counts 187 Palestinian journalists killed in Gaza.",
+      "who_was_affected": "Palestinians in Gaza. The Gaza Ministry of Health recorded 74,808 people killed as of December 2, 2026 (UN OCHA). A peer-reviewed study in The Lancet estimated 64,260 violent deaths by June 30, 2024, about 41 percent more than the ministry had recorded then, with about 59 percent women, children and older people. An Israeli military intelligence database reported by +972 Magazine and the Guardian listed about 8,900 named militants as dead when the ministry's toll was about 53,000, implying at least 83 percent of the dead were civilians; the army called those figures incorrect. Journalists were among the dead: the UN Human Rights Office verified 289 Palestinian journalists killed in Gaza, and the Committee to Protect Journalists (CPJ), which uses a narrower definition, counts 187 killed by Israel there. [s22] [s17]",
       "what_the_records_show": "International Court of Justice: in South Africa v. Israel, the Court found on January 26, 2024 that at least some of the rights South Africa sought to protect under the Genocide Convention were plausible, and ordered Israel 15 to 2 to take all measures to prevent genocidal acts, and 16 to 1 to enable humanitarian aid and to punish incitement. Israel filed its Counter-Memorial in March 2026 with objections to jurisdiction; an order of May 21, 2026 set South Africa's Reply for November 2027 and Israel's Rejoinder for May 2029, so no ruling on the merits is expected before then. International Criminal Court: on November 21, 2024 it issued arrest warrants for Prime Minister Benjamin Netanyahu and former Defense Minister Yoav Gallant for the war crime of starvation as a method of warfare and the crimes against humanity of murder, persecution and other inhumane acts, from at least October 8, 2023 to May 20, 2024. UN Commission of Inquiry: concluded on September 16, 2025 that Israel has committed genocide, finding four of the five acts in the Convention, and in October 2026 that Israel was continuing to commit genocidal acts despite the ceasefire. Human rights groups: Amnesty International (December 2024), B'Tselem and Physicians for Human Rights Israel (July 2025) concluded Israel is committing genocide; Human Rights Watch (December 2024) found the crime against humanity of extermination and acts of genocide, without concluding that genocidal intent was established. The International Association of Genocide Scholars resolved in September 2025, with 86 percent of voting members in favor, that Israel's actions meet the legal definition of genocide.",
       "what_those_responsible_said": [
         {
@@ -5515,6 +5519,18 @@
           "speaker": "Israeli Prime Minister's Office, on the ICC warrants",
           "quote": "The antisemitic decision of the International Criminal Court is a modern Dreyfus trial - and will end the same way.",
           "source_id": "s11"
+        },
+        {
+          "date": "2025-08-25",
+          "speaker": "Israeli military, after strikes on Nasser Hospital killed 20 people, five of them journalists (as reported by AFP)",
+          "quote": "regrets any harm to uninvolved individuals and does not target journalists as such",
+          "source_id": "s28"
+        },
+        {
+          "date": "2025-08-25",
+          "speaker": "Prime Minister Benjamin Netanyahu, on the same strikes (as reported by AFP)",
+          "quote": "Israel values the work of journalists, medical staff, and all civilians",
+          "source_id": "s28"
         },
         {
           "date": "2025-09-16",
@@ -5567,6 +5583,27 @@
             {
               "view": "Israeli military data reported by +972 and the Guardian implied at least 83 percent of the dead were civilians; the IDF said the figures were incorrect.",
               "source_id": "s14"
+            }
+          ]
+        },
+        {
+          "question": "Has Israel deliberately targeted journalists?",
+          "positions": [
+            {
+              "view": "The UN Human Rights Office said the pattern of the August 25, 2025 strikes on Nasser Hospital strongly indicated that journalists were deliberately targeted.",
+              "source_id": "s22"
+            },
+            {
+              "view": "CPJ has confirmed 74 journalists and media workers murdered by Israel in Gaza, Lebanon, Iran and Yemen.",
+              "source_id": "s17"
+            },
+            {
+              "view": "The Israeli military says it has no policy of targeting media staff, and put the number of deaths down to the scale of the bombardment. A senior spokesperson also said there was no difference between working for Hamas's Al-Aqsa media and belonging to its armed wing.",
+              "source_id": "s29"
+            },
+            {
+              "view": "Israel said it did target Al Jazeera's Anas al-Sharif in August 2025, calling him the head of a Hamas cell. CPJ says Israel has accused journalists of terrorism without credible proof.",
+              "source_id": "s30"
             }
           ]
         },
@@ -5795,6 +5832,96 @@
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17",
         "id": "s21"
+      },
+      {
+        "id": "s22",
+        "tier": 1,
+        "title": "Report of the UN High Commissioner for Human Rights on the Occupied Palestinian Territory (A/HRC/61/26, 16 February 2026), paragraph 46",
+        "publisher": "UN Human Rights Office (via UNISPAL)",
+        "url": "https://www.un.org/unispal/wp-content/uploads/2026/02/a-hrc-61-26-auv-en.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; journalist figures and wording checked 2026-12-23"
+      },
+      {
+        "id": "s23",
+        "tier": 2,
+        "title": "Israeli military violence soars: 24 times as many journalists killed (RSF statement, 10 November 2026)",
+        "publisher": "Reporters Without Borders (via Asia Pacific Report)",
+        "url": "https://asiapacificreport.nz/2026/11/10/israeli-military-violence-soars-24-times-as-many-journalists-killed-rsf-condemns-impunity/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; journalist figures and wording checked 2026-12-23"
+      },
+      {
+        "id": "s24",
+        "tier": 2,
+        "title": "FAQ: How CPJ documents journalist deaths in the war",
+        "publisher": "Committee to Protect Journalists",
+        "url": "https://cpj.org/2024/05/faq-how-cpj-documents-journalist-deaths-in-the-war/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; journalist figures and wording checked 2026-12-23"
+      },
+      {
+        "id": "s25",
+        "tier": 2,
+        "title": "CPJ undertakes review of its documentation of journalists killed in Israel-Gaza war since 2023 (25 June 2026)",
+        "publisher": "Committee to Protect Journalists",
+        "url": "https://cpj.org/2026/06/cpj-undertakes-review-of-its-documentation-of-journalists-killed-in-israel-gaza-war-since-2023/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; journalist figures and wording checked 2026-12-23"
+      },
+      {
+        "id": "s26",
+        "tier": 2,
+        "title": "CPJ completes review of journalists killed in Israel and the Occupied Palestinian Territory (24 September 2026)",
+        "publisher": "Committee to Protect Journalists",
+        "url": "https://cpj.org/2026/09/cpj-completes-review-of-journalists-killed-in-israel-and-the-occupied-palestinian-territory/?noamp=mobile",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; journalist figures and wording checked 2026-12-23"
+      },
+      {
+        "id": "s27",
+        "tier": 2,
+        "title": "News Graveyards: How Dangers to War Reporters Endanger the World (Nick Turse, April 2025)",
+        "publisher": "Costs of War project, Brown University",
+        "url": "https://costsofwar.watson.brown.edu/sites/default/files/papers/Turse_Costs-of-War_The-Reporting-Graveyard-4-2-25.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; the comparison and footnotes 3, 6, 7 and 17 checked 2026-12-23"
+      },
+      {
+        "id": "s28",
+        "tier": 2,
+        "title": "Five journalists among 20 killed in Israeli strikes on Gaza hospital (25 August 2025)",
+        "publisher": "Al-Monitor (AFP)",
+        "url": "https://www.al-monitor.com/originals/2025/08/five-journalists-among-20-killed-israeli-strikes-gaza-hospital",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; journalist figures and wording checked 2026-12-23"
+      },
+      {
+        "id": "s29",
+        "tier": 2,
+        "title": "'The grey zone': how IDF views some journalists in Gaza as legitimate targets (25 June 2024)",
+        "publisher": "The Guardian (via Yahoo News)",
+        "url": "https://uk.news.yahoo.com/grey-zone-hamas-linked-journalists-040005632.html",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; journalist figures and wording checked 2026-12-23"
+      },
+      {
+        "id": "s30",
+        "tier": 2,
+        "title": "Israel kills Al Jazeera journalists in targeted Gaza City airstrike (August 2025)",
+        "publisher": "Committee to Protect Journalists",
+        "url": "https://cpj.org/2025/08/israel-kills-al-jazeera-journalists-in-targeted-gaza-city-airstrike/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; names, IDF quote, CPJ statements confirmed 2026-12-17"
       }
     ],
     "review_notes": [
@@ -5804,7 +5931,24 @@
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s20] [s21]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-17",
+    "context": [
+      {
+        "title": "Journalists killed in Gaza",
+        "text": "The UN Human Rights Office verified the killing of 289 Palestinian journalists in Gaza from October 7, 2023, 249 men and 40 women, in a report covering the period to October 31, 2025. It called Gaza the deadliest place in the world to be a journalist. [s22] CPJ counts 187 Palestinian journalists and media workers killed by Israel in Gaza as of December 2, 2026. Adding deaths in Israeli detention, Lebanon, Yemen and Iran, its count of those killed by Israel is 239. [s17] CPJ says that is more than any other government has killed since its records began in 1992. [s17] Reporters Without Borders (RSF) said in November 2026 that the Israeli military had killed nearly 210 journalists in Gaza and Lebanon since October 7, 2023. [s23]"
+      },
+      {
+        "title": "Why the counts of journalists differ",
+        "text": "Each group counts something different. CPJ lists a death only when it has reasonable grounds to believe it was connected to the person's work, confirmed by at least two sources, and it leaves out anyone found to have been fighting. [s24] [s25] In June 2026, after Hamas and Palestinian Islamic Jihad published obituaries naming some people on its list as fighters, CPJ said it had removed eight people as combatants and twelve for other reasons. [s25] When it finished the review in September 2026, it had removed 22 names in all and put six back. [s26] A smaller number is the journalists killed because of their work. CPJ has confirmed that Israel murdered 74 journalists and media workers in Gaza, Lebanon, Iran and Yemen, and says the true number may be far higher. [s17] RSF counts at least 71 killed in connection with their work, 63 of them in Gaza. [s23]"
+      },
+      {
+        "title": "How this compares with other wars",
+        "text": "A 2025 study by Brown University's Costs of War project found that the war in Gaza had killed more journalists than these wars combined: the U.S. Civil War, both World Wars, the Korean War, the Vietnam War (with Cambodia and Laos), the wars in Yugoslavia, and the war in Afghanistan after September 11, 2001. It used a count of 232 journalists and media workers killed in Gaza by March 26, 2025. [s27] The study's list does not include every war. It notes that more were killed in Iraq, 285, but over 22 years: about 13 a year, against about 13 a month in Gaza. [s27] It also says that the deaths of non-Western journalists, especially before the 1990s, are largely undocumented, so the totals for older wars may be too low. [s27]"
+      }
+    ],
+    "additions": [
+      "Journalists: the International Federation of Journalists keeps its own, longer list, but its page could not be opened on 2026-12-23. Add its figure once it can be read."
+    ]
   },
   {
     "status": "review",
