@@ -187,6 +187,7 @@ Based on the Government Accountability Project's guides for journalists and publ
 
 **Who exposed it (optional `exposed_by` field)**
 - List the people who revealed the event: `name`, `role`, `what_they_did`, `what_happened_after` (each with `[sN]` markers). Shown as "Who exposed it" on the story panel and event page.
+- For the Human Cost page each entry also has `id`, `kind` (insider, reporter, doctor, witness), `year`, `headline` (what they did, one line), `cost` (what happened to them, one line), `themes` (same keys as the stories) and an optional `quote` {`text`, `source`, `by`}. The short lines must say no more than the two cited fields do. A portrait, if one is free to use, goes in `data/portraits.json` under the `id`.
 - Name a whistleblower only when they are already publicly identified by themselves, a court, an inquiry or major outlets with named reporters. Never identify an anonymous source, and never guess who one is.
 - Record retaliation (firing, prosecution, threats, ostracism) and any later vindication only as the sources state it.
 
