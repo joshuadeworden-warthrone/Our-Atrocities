@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261227n"
+ASSET_V = "20261227nr"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -339,7 +339,7 @@ def hist_page(title, desc, body, canonical, root="../", script="", dated=""):
 <main class="container" id="main">
 {body}{cite_button(title, canonical, dated)}
 </main>
-<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="{root}methodology.html">Methodology</a><a href="{root}transparency.html">Transparency</a><a href="{root}research.html">Research sources</a><a href="{root}about.html#support">Support</a><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml">Report an error</a></nav></footer>
+<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="{root}methodology.html">Methodology</a><a href="{root}transparency.html">Transparency</a><a href="{root}research.html">Research sources</a><a href="{root}about.html#support">Support</a><a href="{root}report.html">Report a mistake</a><a href="{root}corrections.html">Corrections</a></nav></footer>
 <script defer src="{root}assets/js/shared-navigation.js?v={ASSET_V}"></script><script defer src="{root}assets/js/cite.js?v={ASSET_V}"></script>{script}
 </body></html>
 """
@@ -418,7 +418,7 @@ def history_body(name, h, events, state=False, prev=None, nxt=None):
                  + (f"<a href='{pre}{slug(prev)}.html'><small>Previous</small>{e_(prev)}</a>" if prev else "<span></span>")
                  + "<a href='index.html' class='hist-all'>All histories</a>"
                  + (f"<a href='{pre}{slug(nxt)}.html' class='next'><small>Next</small>{e_(nxt)}</a>" if nxt else "<span></span>") + "</nav>")
-    b.append("<p class='hist-note muted'>Spotted an error or a missing turning point? <a href='https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml'>Tell us</a>.</p>")
+    b.append("<p class='hist-note muted'>Spotted an error or a missing turning point? <a href='../report.html'>Tell us</a>.</p>")
     return "\n".join(b)
 
 def history_index(hist, states, events):
@@ -625,7 +625,7 @@ def leader_body(l, by_id, prev=None, nxt=None):
                    + (f"<a href='{e_(prev['id'])}.html'><small>Previous</small>{e_(prev['name'])}</a>" if prev else "<span></span>")
                    + f"<a href='{home}#{anchor}' class='hist-all'>All: {group_name}</a>"
                    + (f"<a href='{e_(nxt['id'])}.html' class='next'><small>Next</small>{e_(nxt['name'])}</a>" if nxt else "<span></span>") + "</nav>")
-    out.append("<p class='hist-note muted'>Spotted an error or something missing? <a href='https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml'>Tell us</a>.</p>")
+    out.append("<p class='hist-note muted'>Spotted an error or something missing? <a href='../report.html'>Tell us</a>.</p>")
     return "\n".join(out)
 
 def main():
@@ -703,11 +703,13 @@ def main():
     ibody, iscript = history_index(hist, states, events)
     (hdir / "index.html").write_text(hist_page("Country histories", "Sourced turning points in each country's and U.S. state's history, with the events on the map tied to it.", ibody, "history/index.html", script=iscript), encoding="utf-8")
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}about.html", f"{base}history/index.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}about.html", f"{base}history/index.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
     print(f"Wrote {len(events)} event pages, {len(people)} people pages, {len(leaders)} leader pages and sitemap.xml")
+    import build_corrections
+    print(f"Wrote corrections.html: {build_corrections.build()} corrections")
     import build_theia_index
     n, m, size = build_theia_index.build()
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")
