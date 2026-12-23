@@ -111,7 +111,8 @@ The Epstein web sets the pattern. Any web can use the same fields in `data/topic
 - **`mentions`** turns on "What a mention means". Every person and company in that web then needs a `standing`: `convicted`, `finding`, `charged`, `investigated`, `settled`, `testified`, `business` or `survivor`, with one sentence and its own evidence where the point's evidence does not cover it. The build stops without it. Use the strongest label that the record supports today, and add the person's denial under `other`.
 - **Nobody is added because their name is in the files.** A flight log, a contact book, a photo, an email or a tip is not enough.
 - **`paths`** adds pages. `kind: "failed"` lists what each institution had, what happened, and its answer. `kind: "voices"` is for survivors.
-- **Survivors are named only if they chose to speak in public under their own name.** They get no portrait. Quote only words they said on the record. Never name someone because a release, a lawsuit or another site exposed them, and never link to a raw file that could show a name.
+- **Survivors are named only if they chose to speak in public under their own name.** They get no portrait. A survivor who is not a point of the web carries her own `standing` on the step, with evidence that she spoke under her name. Quote only words they said on the record. Never name someone because a release, a lawsuit or another site exposed them, and never link to a raw file that could show a name.
+- **`rest`** on a `voices` page says how many people are not named: `figure`, `says` and `counts`. Each count has a `figure`, `who` counted, `what` they counted and evidence that holds the number. Never add counts together.
 - **`page`** on a quote is the page number printed in the document. **`dated`** on a source is the date of the document.
 - Sites that collect the files, such as epsteinnetwork.org, are for leads only. Cite the official record.
 

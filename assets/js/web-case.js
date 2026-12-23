@@ -63,11 +63,14 @@
   }
 
   /* ---------- survivors first ---------- */
+  function rest(r) { // how many people are not named here, and who counted them
+    return r ? '<p>' + esc(r.says) + '</p><h4>Who counted, and what they counted</h4><ul class="cs-counts">' + r.counts.map(function (c) { return '<li><b>' + esc(c.figure) + '</b><div><strong>' + esc(c.who) + '</strong><p>' + esc(c.what) + '</p>' + proof(c.ev, 'Read the evidence') + '</div></li>'; }).join('') + '</ul>' : '';
+  }
   function voices(web, path) {
     fill('<div class="cs-head"><h2>' + esc(path.title) + '</h2><p>' + esc(path.intro) + '</p></div>' +
       '<section class="cs-safe"><h3>How this site protects survivors</h3><ul><li>We name only people who chose to speak in public under their own name.</li><li>Everyone else stays unnamed, even if a government release or another site exposed them.</li><li>We show no photos of survivors, and no details that could help someone find them.</li><li>If you find a survivor’s name in the files, please do not share it.</li></ul></section>' +
       '<ol class="cs-voices">' + path.steps.map(function (x) { return '<li><span class="cs-year">' + esc(x.when) + '</span><div><h3>' + esc(x.name) + '</h3>' + (x.words ? '<blockquote>' + esc(x.words.says) + '</blockquote>' : '') + '<p>' + esc(x.says) + '</p>' + proof(x.words ? x.words.ev.concat(x.ev) : x.ev, 'Read the evidence') + link(web, x.point, 'See it in the web') + '</div></li>'; }).join('') +
-      '<li class="cs-rest"><span class="cs-year">Unnamed</span><div><h3>Everyone else</h3><p>Most survivors have never been named, and many never want to be. They do not owe anyone their story.</p></div></li></ol>' +
+      '<li class="cs-rest"><span class="cs-year">Unnamed</span><div><h3>Everyone else</h3>' + (path.rest ? '<p class="cs-rest-n">' + esc(path.rest.figure) + '</p>' : '') + '<p>Most survivors have never been named, and many never want to be. They do not owe anyone their story.</p>' + rest(path.rest) + '</div></li></ol>' +
       '<section class="cs-help"><h3>If this is close to home</h3><p>In the United States, the National Sexual Assault Hotline is free and open day and night: call <a href="tel:18006564673">800-656-4673</a>, text HOPE to 64673, or <a href="https://rainn.org/help-and-healing/hotline/" target="_blank" rel="noopener">chat online</a>. You do not have to give your name.</p></section>');
   }
 
