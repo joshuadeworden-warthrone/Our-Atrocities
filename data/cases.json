@@ -1,5 +1,5 @@
 {
- "_note": "Be the investigator: cases for the Research Workspace, shown by assets/js/cases.js. one = what officials said, two = what else was known. Every quote must be word for word in the record, beside the source named in s. held = how the document held up, shown at the end. hide = do not link the source until the end, because its title or page gives the answer away. role = which team reads it in class. gaps = what is missing from the file, with what the record says about it (empty when the record does not answer). people = who was harmed. timeline = points shown at the end, marked x where someone could have acted. words = hard words explained. photo = a picture from data/media.json. The documents in two arrive one at a time. scripts/test_classroom.mjs checks all of this.",
+ "_note": "Be the investigator: cases for the Research Workspace, shown by assets/js/cases.js. one = what officials said, two = what else was known. Every quote must be word for word in the record, beside the source named in s. held = how the document held up, shown at the end. hide = do not link the source until the end, because its title or page gives the answer away. role = which team reads it in class. gaps = what is missing from the file, with what the record says about it (empty when the record does not answer). people = who was harmed. timeline = points shown at the end, marked x where someone could have acted. words = hard words explained. photo = a picture from data/media.json. The documents in two arrive one at a time. scripts/test_classroom.mjs checks all of this. Optional pictures, which must be free for commercial use: cover (the opening), scan on a document (a picture of the original, with its words in read), peoplePhoto, and originals (shown only at the end, because they give the answer away). Add them with a web address in src, then run scripts/build_photos.py.",
  "cases": {
   "president": {
    "record": "watergate-cover-up",
@@ -530,7 +530,23 @@
      "s": "s6",
      "held": "The “treatment” was a spinal tap. Historian Allan Brandt describes it as a “purely diagnostic exam” that was often painful and risky. [s6]",
      "hide": 1,
-     "role": "officials"
+     "role": "officials",
+     "scan": {
+      "src": "assets/photos/tuskegeeletter-56d7bb.webp",
+      "alt": "A typed form letter from the Macon County Health Department. Its full words are below the picture.",
+      "caption": "The letter itself. The archive keeps it with a letter dated April 21, 1933.",
+      "credit": "National Archives, public domain, via Wikimedia Commons",
+      "link": "https://commons.wikimedia.org/wiki/File:Tuskegeeletter.jpg"
+     },
+     "read": [
+      "Macon County Health Department",
+      "Alabama State Board of Health and U.S. Public Health Service cooperating with Tuskegee Institute",
+      "Dear Sir:",
+      "Some time ago you were given a thorough examination and since that time we hope you have gotten a great deal of treatment for bad blood. You will now be given your last chance to get a second examination. This examination is a very special one and after it is finished you will be given a special treatment if it is believed you are in a condition to stand it.",
+      "If you want this special examination and treatment you must meet the nurse at ____ on ____ at ____ M. She will bring you to the Tuskegee Institute Hospital for this free treatment. We will be very busy when these examinations and treatments are being given, and will have lots of people to wait on. You will remember that you had to wait for some time when you had your last good examination, and we wish to let you know that because we expect to be so busy it may be necessary for you to remain in the hospital over one night. If this is necessary you will be furnised [sic] your meals and a bed, as well the examination and treatment without cost.",
+      "REMEMBER THIS IS YOUR LAST CHANCE FOR SPECIAL FREE TREATMENT. BE SURE TO MEET THE NURSE.",
+      "Macon County Health Department"
+     ]
     },
     {
      "by": "Photographer not named",
@@ -687,6 +703,55 @@
      "Consensus",
      "What most of a group agrees on."
     ]
+   ],
+   "place": "Macon County, Alabama",
+   "cover": {
+    "src": "assets/photos/tuskegee-syphilis-study-subjects-talking-to-nurs-7e724d.webp",
+    "alt": "Four men in work clothes and hats stand outside a wooden building with a nurse in a dark uniform.",
+    "caption": "Men in the program with nurse Eunice Rivers, around 1953.",
+    "credit": "U.S. Department of Health, Education, and Welfare, public domain, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Tuskegee-syphilis-study_subjects-talking-to-nurse-eunice-rivers.jpg"
+   },
+   "peoplePhoto": {
+    "src": "assets/photos/tuskegee-syphilis-test-subjects-picking-cotton-e87951.webp",
+    "alt": "People in hats pick cotton in a wide field under a blue sky, dragging long white sacks.",
+    "caption": "Picking cotton. The archive copy is labeled as showing people in the study.",
+    "credit": "National Archives, public domain, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Tuskegee-syphilis-test-subjects_picking-cotton.gif"
+   },
+   "originals": [
+    {
+     "year": "1940",
+     "src": "assets/photos/tuskegee-syphilis-study-autopsy-request-55b861.webp",
+     "alt": "A yellowed typed page headed Autopsies, with taped corners, crossed-out names and a note in pencil.",
+     "caption": "Instructions for the autopsies. The page says who gets a copy of the report when a man in the study dies.",
+     "credit": "National Archives, public domain, via Wikimedia Commons",
+     "link": "https://commons.wikimedia.org/wiki/File:Tuskegee-syphilis-study_autopsy-request.gif"
+    },
+    {
+     "year": "1949",
+     "src": "assets/photos/tuskegee-syphilis-experiment-draft-report-1-dbeecc.webp",
+     "alt": "A typed draft headed Alabama Untreated Syphilis Study, covered in handwritten changes.",
+     "caption": "A draft of the fourth paper about the men. It speaks of syphilis “uninfluenced by treatment.”",
+     "credit": "National Archives, public domain, via Wikimedia Commons",
+     "link": "https://commons.wikimedia.org/wiki/File:Tuskegee-syphilis-experiment_draft_report_1.gif"
+    },
+    {
+     "year": "1958",
+     "src": "assets/photos/tuskegee-syphilis-experiment-thank-you-letter-d4303d.webp",
+     "alt": "A certificate from the U.S. Public Health Service with a large number 25, a seal and the Surgeon General’s signature.",
+     "caption": "A certificate thanking a man for “25 years of active participation.” It does not name the disease.",
+     "credit": "National Archives, public domain, via Wikimedia Commons",
+     "link": "https://commons.wikimedia.org/wiki/File:Tuskegee-syphilis-experiment_thank-you-letter.gif"
+    },
+    {
+     "year": "1972",
+     "src": "assets/photos/tuskegee-syphilis-study-termination-memo-edc359.webp",
+     "alt": "A one-page typed memorandum dated November 16, 1972, signed by Merlin K. DuVal, M.D.",
+     "caption": "The memo that ended the study, dated November 16, 1972. It is one paragraph long.",
+     "credit": "National Archives, public domain, via Wikimedia Commons",
+     "link": "https://commons.wikimedia.org/wiki/File:Tuskegee-syphilis-study_termination-memo.gif"
+    }
    ]
   },
   "village": {

@@ -16,6 +16,8 @@ for(const [k,c] of Object.entries(cases)){const e=byId[c.record];assert.equal(e?
  assert.equal(c.options.length,3);assert(c.options[c.answer]);assert(c.one.length>1&&c.two.length>2&&c.gaps.length>2,k);
  for(const t of [c.shows,c.open,c.people,...c.gaps.map(g=>g.found),...docs.flatMap(d=>[d.text,d.held])]){for(const [,x] of t.matchAll(/“([^”]+)”/g)){const y=strip(x).replace(/[.,]$/,'');assert(all.some(s=>s.includes(y.replace(/^… /,''))),`${k}: not in the record: ${x}`);}for(const [,s] of t.matchAll(/\[(s\d+)\]/g))assert(ids.has(s),`${k}: no source ${s}`);}
  for(const d of docs){assert(ids.has(d.s),k);assert(['officials','records','witnesses'].includes(d.role),k);if(d.photo!=null)assert(media[c.record][d.photo],k);}}
+// The skill map for the cases covers the same standards as their list, and only real steps.
+assert.deepEqual(Object.keys(room.caseAt).sort(),Object.keys(room.caseStandards).sort());for(const at of Object.values(room.caseAt))assert(at.length&&at.every(i=>room.caseSteps[i]));
 const browser=await chromium.launch({args:['--no-sandbox']});
 const run=async(name,opts,fn)=>{if(!name.includes(process.env.OA_ONLY||''))return;const c=await browser.newContext({deviceScaleFactor:shots?2:1,permissions:['clipboard-read','clipboard-write'],...opts});await c.route(/wikimedia|loc\.gov/,r=>r.abort());const page=await c.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  try{await fn(page,c);assert.deepEqual(errors,[]);console.log('Passed '+name);}catch(e){e.message=name+' at '+page.url().slice(0,200)+': '+e.message;throw e;}finally{await c.close();}};
@@ -61,7 +63,8 @@ try{
   await open(page,'cases');assert.equal(await page.locator('.lesson').count(),Object.keys(cases).length);await shot(page,'cases');
   await open(page,'cases/treatment');const T=cases.treatment,docs=[...T.one,...T.two],text=()=>page.textContent('#desk-content');
   // Nothing on the page gives the answer away before the end.
-  assert.equal(await page.locator('.exhibit').count(),2);assert(!(await text()).includes('Buxtun'));assert(!(await text()).includes('What the records show'));await shot(page,'case-start',true);
+  assert.equal(await page.locator('.exhibit').count(),2);assert(!(await text()).includes('Buxtun'));assert(!(await text()).includes('What the records show'));assert.equal(await page.locator('.case-originals').count(),0);assert.equal(await page.locator('.case-cover a,.doc a').count(),0,'a picture link gives the answer away');
+  assert.equal(await page.locator('.case-rail [data-n]:disabled').count(),docs.length-1);await page.click('.zoom.is-scan');await page.waitForSelector('#case-zoom[open]');await page.keyboard.press('Escape');assert.equal(await page.locator('#case-zoom[open]').count(),0);await shot(page,'case-start',true);
   await page.click('[data-case="open"]');assert.match(await page.textContent('#desk-status'),/first answer/);
   await page.check('[data-trust="1"][value="doubt"]');await page.check('[data-sign="1"][value="gain"]');await page.fill('[data-case-why="1"]','They needed the men to <b>come</b>.');
   await page.check('[data-case-answer="first"][value="2"]');await page.click('[data-case="open"]');assert.equal(await page.locator('.exhibit').count(),3);
@@ -71,6 +74,7 @@ try{
   await page.check('[data-case-gap="0"]');await page.fill('[data-case-ask]','Who signed the letters?');await page.check('[data-case-answer="final"][value="1"]');await page.fill('[data-case-because="final"]','The memo was private.');
   for(const n of [1,3,5])await page.check(`[data-case-key="${n}"]`);await page.locator('[data-case-key="6"]').click();assert.equal(await page.locator('[data-case-key]:checked').count(),3);
   await page.click('[data-case="done"]');const t=await text();for(const x of [/What the records show/,/Document 4 \([^)]*draft board\) moved you to/,/When it could have been stopped/,/You leaned on document 1/,/You asked for this/,/Who signed the letters/,/come<\/b>/])assert.match(t,x);
+  assert.equal(await page.locator('.originals figure').count(),T.originals.length);assert.equal(await page.locator('.trail-draw i').count(),T.two.length+2);await page.click('.case-rail [data-n="4"]');assert.equal(await page.evaluate(()=>document.activeElement.dataset.doc),'4');
   await page.evaluate(()=>scrollTo(0,300));await shot(page,'case-reveal',true);
   await page.click('.case-shows a[href*="print/case/"]');await page.waitForSelector('.paper');assert.match(await page.textContent('.paper'),/How my thinking moved[\s\S]*The memo was private|The memo was private[\s\S]*How my thinking moved/);
   // The backup carries the case; the board takes its key evidence.
@@ -122,6 +126,8 @@ try{
   await page.waitForFunction(()=>/merged/i.test(document.querySelector('#desk-status').textContent));await open(page,'board');await page.waitForSelector('.ev-card');assert.equal(await page.locator('.ev-card').count(),5);
  });
  await run('every handout opens and prints alone on white paper',laptop,async page=>{
+  // Every standard a lesson lists is marked at one step or more of its plan.
+  for(const k of [...Object.keys(tours),'cases']){await page.goto(base+'workspace.html#print/standards/'+k);await page.waitForFunction(n=>document.querySelectorAll('.p-map:not(.p-chart) tbody tr').length===n,Object.keys(k==='cases'?room.caseStandards:room.guides[k].standards).length);assert.equal(await page.locator('.p-map tbody tr:not(:has(.is-on))').count(),0,k);}
   for(const h of [...Object.keys(tours).flatMap(k=>['guide/'+k,'quiz/'+k]),'packet/my-lai-massacre','said/gulf-of-tonkin-incident','source','organizer']){await open(page,'print/'+h);await page.waitForSelector('.paper h1');const t=await page.textContent('.paper');assert(!/undefined|\[object|\[s\d/.test(t),h);}
   if(shots){await page.goto(base+'workspace.html#print/guide/secrets');await page.waitForSelector('.paper');await shot(page,'classroom-guide',true);await page.goto(base+'workspace.html#print/said/gulf-of-tonkin-incident');await page.waitForFunction(()=>/They said, the/.test(document.querySelector('.paper h1').textContent));await shot(page,'classroom-said',true);}
   await page.emulateMedia({media:'print'});for(const s of ['.site-header','.footer','.paper-bar'])assert.equal(await page.locator(s).isVisible(),false,s);assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(255, 255, 255)');
