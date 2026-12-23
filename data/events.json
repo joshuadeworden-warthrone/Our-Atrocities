@@ -13601,7 +13601,7 @@
     "content_warning": true,
     "sections": {
       "what_happened": "The U.S. Public Health Service began a study in 1932 to record the natural course of untreated syphilis in Black men in Macon County, Alabama. The men were told they were being treated for 'bad blood' and were never told they had syphilis. Penicillin was the treatment of choice by 1943, but it was not offered to the men. The study continued for 40 years until Public Health Service employee Peter Buxtun leaked the story, and the Associated Press, which published it in July 1972.",
-      "who_was_affected": "600 Black men: 399 with syphilis and 201 without, as a comparison group [s1]. By the time the study ended, at least 28, and perhaps more than 100, had died directly of syphilis [s6], and the children of several were born with congenital syphilis [s6]. Wives, widows and children were added to the Tuskegee Health Benefit Program in 1975 [s1].",
+      "who_was_affected": "600 Black men: 399 with syphilis and 201 without, as a comparison group [s1]. By the time the study ended, at least 28, and perhaps more than 100, had died directly of syphilis [s6], and the children of several were born with congenital syphilis [s6]. Wives, widows and children were added to the Tuskegee Health Benefit Program in 1975 [s1]. Charles Pollard, a farmer who was one of the men, told a reporter in July 1972 that “they never mention syphilis to me, not even once.” [s10]",
       "what_the_records_show": "A federal advisory panel in 1973 found the study 'ethically unjustified.' A 1974 class-action settlement of $10 million provided payments and lifetime medical benefits to participants and later their families. In 1997 President Clinton issued a formal apology at the White House. The study led directly to the 1974 National Research Act and the rules on informed consent that govern U.S. research today.",
       "what_those_responsible_said": [
         {
@@ -13712,6 +13712,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Survivor of '32 Syphilis Study Recalls a Diagnosis (James T. Wooten, July 27, 1972), reprint",
+        "publisher": "The New York Times, via Encyclopedia.com",
+        "url": "https://encyclopedia.com/science/medical-magazines/survivor-32-syphilis-study-recalls-diagnosis",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
       }
     ],
     "related": [
@@ -13738,6 +13748,10 @@
       {
         "date": "2026-12-22",
         "change": "Verified: death figures moved from History.com to Brandt (1978) and the CDC timeline; unsourced 40 wives / 19 children moved to additions."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Added the doctors' 1933 decision and the 1936 report from Brandt (1978), and Charles Pollard's own words from the New York Times."
       }
     ],
     "theory": {
@@ -13849,6 +13863,18 @@
       "failed": {
         "intro": "The study was published in medical journals and known inside the government. These are points where it could have been stopped.",
         "steps": [
+          {
+            "when": "1933",
+            "name": "The doctors running the study",
+            "had": "A choice about what to do with the men once the first tests were done.",
+            "did": "They decided to keep watching instead of treating. Dr. O. C. Wenger wrote that “we have no further interest in these patients until they die.” [s6]"
+          },
+          {
+            "when": "1936",
+            "name": "The medical profession",
+            "had": "The first report on the study, read at the American Medical Association’s annual meeting. More papers followed every four to six years through the 1960s. [s6]",
+            "did": "The study went on. The first known letter of protest from a doctor came in 1965. [s7]"
+          },
           {
             "when": "1941",
             "name": "The Army and the draft board",

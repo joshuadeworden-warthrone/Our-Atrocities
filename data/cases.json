@@ -1,5 +1,5 @@
 {
- "_note": "Be the investigator: cases for the Research Workspace, shown by assets/js/cases.js. one = what officials said, two = what else was known. Every quote must be word for word in the record, beside the source named in s. held = how the document held up, shown at the end. hide = do not link the source until the end, because its title or page gives the answer away. role = which team reads it in class. gaps = what is missing from the file, with what the record says about it (empty when the record does not answer). people = who was harmed. photo = a picture from data/media.json. The documents in two arrive one at a time. scripts/test_classroom.mjs checks all of this.",
+ "_note": "Be the investigator: cases for the Research Workspace, shown by assets/js/cases.js. one = what officials said, two = what else was known. Every quote must be word for word in the record, beside the source named in s. held = how the document held up, shown at the end. hide = do not link the source until the end, because its title or page gives the answer away. role = which team reads it in class. gaps = what is missing from the file, with what the record says about it (empty when the record does not answer). people = who was harmed. timeline = points shown at the end, marked x where someone could have acted. words = hard words explained. photo = a picture from data/media.json. The documents in two arrive one at a time. scripts/test_classroom.mjs checks all of this.",
  "cases": {
   "president": {
    "record": "watergate-cover-up",
@@ -513,7 +513,7 @@
    "title": "Special free treatment",
    "when": "1932 to 1972",
    "grades": "Grades 9 to 12",
-   "content": "Medical abuse and racism",
+   "content": "Medical abuse, racism and deaths. Names a sexually transmitted disease",
    "scene": "For years, government doctors have been examining hundreds of Black men in Macon County, Alabama. Letters promise the men free treatment. In July 1972 a newspaper story says the men were never treated at all. You have found a box of papers about the program.",
    "question": "Who knew the men were going untreated, and when?",
    "options": [
@@ -546,6 +546,16 @@
    ],
    "two": [
     {
+     "by": "Dr. O. C. Wenger, one of the doctors in the program",
+     "when": "About 1933",
+     "kind": "Reply to the doctor in charge",
+     "text": "Wrote that “we have no further interest in these patients until they die.”",
+     "s": "s6",
+     "role": "records",
+     "held": "This is a doctor writing privately to a colleague. It settles what the program was for. The doctors meant to watch the men until they died, and then study their bodies. [s6]",
+     "hide": 1
+    },
+    {
      "by": "The Public Health Service and the local draft board",
      "when": "1941",
      "kind": "Wartime arrangement",
@@ -556,22 +566,12 @@
      "role": "records"
     },
     {
-     "by": "Dr. Irwin Schatz",
-     "when": "1965",
-     "kind": "Letter to the program’s senior author",
-     "text": "Wrote that he was “utterly astounded” that doctors would leave patients with a potentially fatal disease untreated.",
-     "s": "s7",
-     "held": "The study was published in medical journals, so an outside doctor could see the problem. It shows that ordinary medical judgment at the time was enough to see it. [s7]",
-     "hide": 1,
-     "role": "witnesses"
-    },
-    {
      "by": "A co-author at the Centers for Disease Control",
      "when": "1965",
-     "kind": "Memo filed with that letter",
-     "text": "“This is the first letter of this type we have received. I do not plan to answer this letter.”",
+     "kind": "Memo about a doctor’s letter",
+     "text": "A doctor had written to say he was “utterly astounded” that patients with a potentially fatal disease were left untreated. The memo says: “This is the first letter of this type we have received. I do not plan to answer this letter.”",
      "s": "s7",
-     "held": "A private memo written with no public in mind. It shows that the warning was read and set aside. [s7]",
+     "held": "The doctor, Irwin Schatz, only had to read a published paper to see the problem. The memo was private, so its writer had no reason to put on a show. It proves that the warning was read and set aside. [s7]",
      "hide": 1,
      "role": "officials"
     },
@@ -594,16 +594,26 @@
      "held": "The committee met for three hours and ten minutes. One doctor argued for treating the men. “The consensus was to continue.” [s5][s6] Four years later a federal panel found that penicillin “should have been made available to the participants in this study not later than 1953.” [s5]",
      "hide": 1,
      "role": "officials"
+    },
+    {
+     "by": "Charles Pollard, a farmer near Tuskegee",
+     "when": "July 1972",
+     "kind": "Interview with a newspaper",
+     "text": "Said that doctors kept telling him he had bad blood. “… they never mention syphilis to me, not even once.”",
+     "s": "s10",
+     "role": "witnesses",
+     "held": "He is the only person in this file who was in the program. He had no papers to prove it, but the letter in document 1 fits what he says: it never names the disease. [s10]",
+     "hide": 1
     }
    ],
    "answer": 1,
-   "shows": "Many people knew, and for a long time. The draft board agreed in 1941 to leave the men out of treatment. [s6] Doctors outside and inside the government objected in the 1960s. [s7][s8] In 1969 a committee was asked whether to go on, and “The consensus was to continue.” [s5][s6]",
+   "shows": "Many people knew, and for a long time. The study was reported to the American Medical Association in 1936. [s6] The draft board agreed in 1941 to leave the men out of treatment. [s6] Doctors objected in the 1960s. [s7][s8] In 1969 a committee was asked whether to go on, and “The consensus was to continue.” [s5][s6] The people who were not told were the men themselves. [s10]",
    "open": "The number of deaths is not known for certain. Allan Brandt wrote that at least 28, and perhaps more than 100, died directly from advanced syphilis. The study’s records are incomplete. [s6]",
    "people": "600 Black men of Macon County, Alabama, with their wives and children. [s1] In 1997 President Clinton apologized to them for the nation: “What was done cannot be undone. But we can end the silence.” [s2]",
    "gaps": [
     {
-     "q": "What were the men told was wrong with them?",
-     "found": "They were told they were being treated for “bad blood” and were never told they had syphilis."
+     "q": "Was the program kept secret?",
+     "found": "Not from doctors. The first report was read at the American Medical Association’s annual meeting in 1936. More papers followed every four to six years through the 1960s. [s6]"
     },
     {
      "q": "When could they have been cured?",
@@ -617,6 +627,66 @@
      "q": "What happened to their families?",
      "found": "Children of several of the men were born with congenital syphilis. [s6] Wives, widows and children were added to a federal health program in 1975. [s1]"
     }
+   ],
+   "timeline": [
+    [
+     "1932",
+     "The program begins.",
+     ""
+    ],
+    [
+     "1933",
+     "The doctors decide to watch the men until they die. [s6]",
+     "x"
+    ],
+    [
+     "1936",
+     "The first report is read to the American Medical Association. [s6]",
+     "x"
+    ],
+    [
+     "1941",
+     "The draft board agrees not to treat the men. [s6]",
+     "x"
+    ],
+    [
+     "1953",
+     "By now the men should have been given penicillin, a federal panel later finds. [s5]",
+     "x"
+    ],
+    [
+     "1965",
+     "A doctor protests. His letter is not answered. [s7]",
+     "x"
+    ],
+    [
+     "1969",
+     "A committee votes to go on. [s5]",
+     "x"
+    ],
+    [
+     "1972",
+     "A newspaper tells the country, and the program ends.",
+     ""
+    ]
+   ],
+   "words": [
+    [
+     "Syphilis",
+     "A disease passed on mostly through sex, and from mother to child before birth. Without treatment it can damage the heart and brain, and it can kill."
+    ],
+    [
+     "Penicillin",
+     "The medicine that cures it. Doctors could get it easily by the early 1950s."
+    ],
+    [
+     "Draft board",
+     "A local office that decided who had to join the Army."
+    ],
+    [
+     "Consensus",
+     "What most of a group agrees on."
+    ]
    ]
   },
   "village": {
