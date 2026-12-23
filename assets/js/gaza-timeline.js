@@ -20,7 +20,7 @@
   svg('path', { d: 'M' + D.outline.map(function (p) { return X(p[0]) + ' ' + Y(p[1]); }).join('L') + 'Z', class: 'm-land' }, map);
   var gs = svg('g', {}, map), go = svg('g', {}, map), gc = svg('g', {}, map), gt = svg('g', { class: 'm-cities' }, map), ring = svg('circle', { r: 17, class: 'm-ring', visibility: 'hidden' }, map);
   var dots = [];
-  D.settlements.forEach(function (s) { if (s[1] && s[2] != null) dots.push({ t: 's', y: s[1], lat: s[2], lng: s[3], n: s[0], node: svg('rect', { x: X(s[3]) - 5, y: Y(s[2]) - 5, width: 10, height: 10, class: 'm-s' }, gs) }); });
+  D.settlements.forEach(function (s) { if (s[1] && s[2] != null) dots.push({ t: 's', y: s[1], lat: s[2], lng: s[3], n: s[0], pop: s[4], node: svg('rect', { x: X(s[3]) - 5, y: Y(s[2]) - 5, width: 10, height: 10, class: 'm-s' }, gs) }); });
   D.outposts.forEach(function (o) { if (o[3] != null) { var x = X(o[4]), y = Y(o[3]); dots.push({ t: 'o', y: o[1], lat: o[3], lng: o[4], n: o[0], farm: o[2], node: svg('path', { d: 'M' + x + ' ' + (y - 7) + 'l6.5 11.5h-13z', class: 'm-o' }, go) }); } });
   D.communities.forEach(function (c, i) { dots.push({ t: 'c', y: +c.date.slice(0, 4), lat: c.lat, lng: c.lng, n: c.name, c: c, i: i, node: svg('circle', { cx: X(c.lng), cy: Y(c.lat), r: 8, class: 'm-c' + (c.k === 'P' ? ' is-part' : '') }, gc) }); });
   D.cities.forEach(function (c) { svg('circle', { cx: X(c[2]), cy: Y(c[1]), r: 3.5 }, gt); svg('text', { x: X(c[2]) + 9, y: Y(c[1]) + 7 }, gt, c[0]); });
@@ -30,20 +30,22 @@
     if (!d) { ring.setAttribute('visibility', 'hidden'); return; }
     ring.setAttribute('cx', X(d.lng)); ring.setAttribute('cy', Y(d.lat)); ring.setAttribute('visibility', 'visible');
     var close = el('button', 'gt-close', '×', box); close.type = 'button'; close.setAttribute('aria-label', 'Close'); close.addEventListener('click', function () { card(null); });
-    var src = d.t === 'c' ? 'btselem' : 'peacenow_list';
+    var src = { c: 'btselem', s: 'cbs_list', o: 'peacenow_list' }[d.t], from = { c: 'B’Tselem’s list', s: 'Israel’s Central Bureau of Statistics', o: 'Peace Now’s list' }[d.t];
     el('small', 'gt-kind', d.t === 's' ? 'Israeli settlement' : d.t === 'o' ? (d.farm ? 'Israeli farm outpost' : 'Israeli outpost') : 'Displaced Palestinian community', box);
     el('h3', '', d.n, box);
     if (d.c) {
       var c = d.c, who = c.people == null ? '' : c.families + (c.families === 1 ? ' family, ' : ' families, ') + c.people + ' people' + (c.minors == null ? '' : c.minors === 0 ? ', no children listed' : ', ' + c.minors + ' of them children');
       el('p', '', (c.k === 'P' ? 'Some families were forced out by ' : 'The whole community was gone by ') + longDate(c.date) + '.', box);
       el('p', '', who ? who + '.' : 'B’Tselem’s map gives no number of people for this one.', box);
-    } else el('p', '', (d.t === 's' ? 'Peace Now lists it as established in ' : 'Peace Now lists it as set up in ') + d.y + '.', box);
-    var p = el('p', 'gt-small', '', box), a = el('a', '', d.t === 'c' ? 'B’Tselem’s list' : 'Peace Now’s list', p); a.href = D.urls[src]; a.target = '_blank'; a.rel = 'noopener';
+    } else el('p', '', (d.t === 's' ? 'Israel’s statistics bureau gives its founding year as ' : 'Peace Now lists it as set up in ') + d.y + '.', box);
+    if (d.pop) el('p', '', fmt(d.pop) + ' people lived there at the end of 2023.', box);
+    var p = el('p', 'gt-small', '', box), a = el('a', '', from, p); a.href = D.urls[src]; a.target = '_blank'; a.rel = 'noopener';
     p.appendChild(document.createTextNode(' · Last checked ' + D.checked[src]));
   }
-  // The nearest visible mark within reach of the pointer, so small marks are easy to touch.
+  // The nearest visible mark within reach of the pointer, so small marks are easy to touch. The drawing can be narrower than
+  // its box, so the pointer is placed through the drawing's own matrix, not the box.
   function nearest(ev) {
-    var b = map.getBoundingClientRect(), k = W / b.width, px = (ev.clientX - b.left) * k, py = (ev.clientY - b.top) * k, best = null, far = Math.max(14, 20 * k);
+    var m = map.getScreenCTM(), k = 1 / m.a, px = (ev.clientX - m.e) * k, py = (ev.clientY - m.f) * k, best = null, far = Math.max(14, 20 * k);
     dots.forEach(function (d) { if (!layers[d.t] || d.y > year) return; var q = Math.hypot(X(d.lng) - px, Y(d.lat) - py) - (d.t === 'c' ? 2 : 0); if (q < far) { far = q; best = d; } });
     return best;
   }
@@ -107,10 +109,10 @@
   function stats() {
     var dl = $('gt-stats'), by = function (list) { return list.filter(function (x) { return x[1] && x[1] <= year; }).length; };
     dl.textContent = '';
-    stat(dl, fmt(by(D.settlements)), 'Settlements', 'On Peace Now’s list, started by ' + year + '.', 'peacenow_list');
+    stat(dl, fmt(by(D.settlements)), 'Settlements', 'On Israel’s official list for 2023, founded by ' + year + (year > 2023 ? '. Newer ones are missing.' : '.'), 'cbs_list');
     stat(dl, fmt(by(D.outposts)), 'Outposts', 'On Peace Now’s list, set up by ' + year + '.', 'peacenow_list');
     var py = Object.keys(D.settler_population).map(Number).filter(function (y) { return y <= year; }).pop();
-    stat(dl, py ? fmt(D.settler_population[py]) : 'No count', 'Settlers', py ? 'Israeli government count for ' + py + ', without East Jerusalem.' : 'The first count is for 1972.', 'peacenow_pop');
+    stat(dl, py ? fmt(D.settler_population[py]) : 'No count', 'Settlers', py ? 'Israeli government count for ' + py + ', without East Jerusalem.' : 'The first count is for 1972.', 'cbs_pop');
     var gone = D.communities.filter(function (c) { return c.k !== 'P' && +c.date.slice(0, 4) <= year; });
     stat(dl, year < 2018 ? 'No count' : fmt(gone.length), 'Palestinian communities emptied', year < 2018 ? 'The map’s first dated one is in 2018.' : 'In B’Tselem’s records, by the end of ' + (year === 2026 ? 'November 2026' : year) + '.', 'btselem');
     var a = D.attacks[year]; stat(dl, a == null ? 'No count' : fmt(a), 'Settler attacks that year', a == null ? 'The UN count starts in 2006.' : 'Counted by the UN' + (String(year) === partial ? ', to ' + D.partial_year.through : '') + '.', 'ocha');
