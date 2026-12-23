@@ -187,11 +187,11 @@
       var n = pick[i]; if ((hover || lane) && !near[n.id]) break;
       var x = sx(n.x), y = sy(n.y), size = Math.min(17, 13 + n.r * .28); if (x < 0 || x > W || y < 0 || y > H) continue;
       ctx.font = '500 ' + size + 'px "Source Serif 4",Georgia,serif';
-      var text = clip(n.name, 210), w = ctx.measureText(text).width, r = radius(n), flip = x + r + 6 + w > W - 4, left = flip ? x - r - 6 - w : x + r + 6;
+      var text = clip(n.name.replace(/ \([^)]*\)$|(?<=\S{4}.*): .*$/g, ''), 230), w = ctx.measureText(text).width, r = radius(n), flip = x + r + 6 + w > W - 4, left = flip ? x - r - 6 - w : x + r + 6;
       if (left < 2) continue;
       var box = [left - 4, y - size * .75, left + w + 4, y + size * .75];
       if (used.some(function (u) { return u[0] < box[2] && u[2] > box[0] && u[1] < box[3] && u[3] > box[1]; })) continue;
-      used.push(box); count++; write(text, left, y, 'left', 1);
+      used.push(box); count++; ctx.globalAlpha = .74; ctx.fillStyle = '#0a0e15'; ctx.fillRect(left - 3, box[1], w + 6, box[3] - box[1]); write(text, left, y, 'left', 1);
     }
   }
   function resize() {
@@ -259,7 +259,7 @@
   function linkRow(l, id) {
     var o = id && other(l, id), rec = l.ev[0].rec;
     return '<details class="web-link"><summary>' + sentence(l, id) + (l.stage || l.review ? '<br>' : '') + (l.stage ? '<span class="web-chip is-stage">' + esc(l.stage) + '</span>' : '') + (l.review ? '<span class="web-chip is-review">Record under review</span>' : '') + '</summary><div class="web-ev">' + evidence(l) +
-      '<div class="web-go">' + (o ? '<button type="button" class="web-linkbtn" data-open="' + esc(o.id) + '">Follow to ' + esc(o.name) + '</button>' : '') + (rec && rec !== id ? '<a href="events/' + esc(rec) + '.html?view=text">Read the record</a>' : '') + '</div></div></details>';
+      '<div class="web-go">' + (o ? '<button type="button" class="web-linkbtn" data-open="' + esc(o.id) + '">Follow to ' + esc(o.name) + '</button>' : '') + (rec && rec !== id ? '<a href="events/' + esc(rec) + '.html">Read the full record</a>' : '') + '</div></div></details>';
   }
   function group(list, id) {
     var by = {}; list.forEach(function (l) { var k = other(l, id).kind; (by[k] = by[k] || []).push(l); });
