@@ -26,6 +26,8 @@ async function held(path,opts={}){
   await page.goto(base+path,{waitUntil:'commit'});await page.waitForSelector('.foot',{state:'attached'});await page.waitForTimeout(400);
   return {page,open,done:()=>context.close()};
 }
+// Asks the page every 100 ms. Playwright's own "visible" waits for animation frames, which the software-drawn globe can hold up for many seconds.
+const storyOpen=page=>page.waitForFunction(()=>{const s=document.querySelector('#story[data-story="abu-ghraib"]');return s&&!s.hidden&&s.offsetHeight>0&&getComputedStyle(s).visibility==='visible';},null,{timeout:10000,polling:100}).then(()=>true,()=>false);
 const appReady=page=>page.waitForFunction(()=>document.querySelectorAll('#f-type input').length>0&&window.OurAtrocities,null,{timeout:60000});
 
 const jobs=[];
@@ -68,12 +70,12 @@ jobs.push(async()=>{const context=await browser.newContext({viewport:{width:1280
   check(!await page.isVisible('#story'),'refresh: the story does not flash before the globe');
   open();await appReady(page);await page.waitForFunction(()=>!document.documentElement.classList.contains('oa-fresh'),null,{timeout:60000});check(!await page.isVisible('#story')&&/atlas\.html/.test(page.url()),'refresh: ends on the globe');
   await page.evaluate(()=>window.OurAtrocities.openStory?window.OurAtrocities.openStory('abu-ghraib'):(location.hash='event=abu-ghraib'));
-  check(await page.waitForSelector('#story',{state:'visible',timeout:10000}).then(()=>true,()=>false),'refresh: a story can still be opened afterwards');await context.close();});
+  check(await storyOpen(page),'refresh: a story can still be opened afterwards');await context.close();});
 // The map redraws while a story link is being followed: the link must win. The page used to write its own address over it.
 jobs.push(async()=>{const context=await browser.newContext({viewport:{width:1280,height:800}}),page=await context.newPage();
   await page.goto(base+'atlas.html',{waitUntil:'commit'});await appReady(page);
   await page.evaluate(()=>{location.hash='event=abu-ghraib';document.querySelector('#f-type input').dispatchEvent(new Event('change',{bubbles:true}));});
-  check(await page.waitForSelector('#story[data-story="abu-ghraib"]',{state:'visible',timeout:10000}).then(()=>true,()=>false),'a story link opens even if the map redraws at that moment');await context.close();});
+  check(await storyOpen(page),'a story link opens even if the map redraws at that moment');await context.close();});
 // Scripts that never arrive: the page still says what happened and leads somewhere.
 for(const [name,re] of [['no script arrives',/\.m?js(\?|$)/],['the starting script fails',/boot\.mjs/],['the atlas script fails',/atlas-ux\.js/],['the app script fails',/\/app\.js/]])jobs.push(async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage();await page.route(re,r=>r.abort());
