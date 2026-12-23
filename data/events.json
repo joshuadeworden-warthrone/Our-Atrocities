@@ -20536,13 +20536,13 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Counts differ by what was counted: more than 30 girls in a 2021 court opinion, about 150 people approved for compensation, and more than 1,000 victims in a 2025 Justice Department memo."
+      "notes": "Counts differ by what was counted: at least 35 girls in the first police case, more than 30 girls in a 2021 court opinion, about 150 people approved for compensation, and more than 1,000 victims in a 2025 Justice Department memo."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
       "what_happened": "Jeffrey Epstein was a wealthy financier who sexually abused girls and young women for years, with other people helping him find them. A federal appeals court wrote that he and his co-conspirators abused more than 30 girls between 1999 and 2007, some of them not yet 15, in Palm Beach, Florida, and elsewhere. [s8] His associate Ghislaine Maxwell was convicted of helping him recruit, groom and abuse girls from at least 1994 to about 2004. [s7][s9] Police attention began when the parents of a 14-year-old girl complained that Epstein had paid her for a massage. [s1] In May 2007 a federal prosecutor in Florida drafted a 60-count indictment. [s1] In September 2007, the U.S. Attorney's Office signed an agreement not to prosecute him federally if he pleaded guilty to state charges. [s1][s8] The victims were not told before it was signed. [s1] He served less than 13 months, with work release. [s1] In 2018 the Miami Herald published the accounts of survivors it had tracked down. [s16] In July 2019 federal prosecutors in New York charged Epstein with sex trafficking of minors. [s10] He was found dead in his jail cell on August 10, 2019, before any trial. [s3] Maxwell was convicted in December 2021 and sentenced to 20 years. [s7] The Supreme Court declined her appeal in October 2025. [s6]",
-      "who_was_affected": "Girls and young women, some as young as 14. [s9][s10] There is no single agreed count, because each source counted something different. The 2021 appeals court opinion says more than 30 girls. [s8] The Miami Herald's reporter identified 80 survivors. [s16] A victims' compensation fund received about 225 claims and found about 150 people eligible. [s17] The Justice Department and FBI said in 2025 that Epstein harmed over one thousand victims. [s3] Survivors were harmed again when their names appeared in the government's own releases. One survivor, who had stayed anonymous as a Jane Doe, said her name appeared more than 500 times. [s28]",
+      "who_was_affected": "Girls and young women, some as young as 14. [s9][s10] There is no single agreed count, because each source counted something different. Palm Beach police identified at least 35 girls in the first case. [s30] The 2021 appeals court opinion says more than 30 girls. [s8] The Miami Herald's reporter identified 80 survivors. [s16] A victims' compensation fund received about 225 claims and found about 150 people eligible. [s17] The Justice Department and FBI said in 2025 that Epstein harmed over one thousand victims. [s3] A later department letter gave a figure of over 1,200, but that number counts victims and their relatives together. [s31] Survivors were harmed again when their names appeared in the government's own releases. One survivor, who had stayed anonymous as a Jane Doe, said her name appeared more than 500 times. [s28]",
       "what_the_records_show": "The deal. The Justice Department's own review found that the 2007 agreement protected Epstein, four named co-conspirators and \"any potential co-conspirators\" from federal charges in southern Florida. [s1] It found that U.S. Attorney Alexander Acosta used \"poor judgment\", but not professional misconduct, and it found no evidence of corruption. [s1] In 2021 the appeals court said the facts \"tell a tale of national disgrace\" and that victims were left \"in the dark\", but ruled that the law gave them no way to sue. [s8] The death. The New York City medical examiner ruled it a suicide by hanging. [s22] In 2023 the Justice Department's Inspector General found that jail staff left Epstein without a required cellmate and falsified the records of their rounds, and that nearly all the cameras around his unit were not recording. It found no evidence contradicting the FBI's conclusion that no crime caused the death. [s2] The missed chances. A Republican-led House committee reported in November 2026, after 19 interviews and depositions, that Epstein's crimes after 2005 could have been prevented. [s12] It said the government's release of the files failed to protect survivors and did not include every record the law required. [s12]",
       "what_those_responsible_said": [
         {
@@ -20935,13 +20935,134 @@
         "checked": "2026-12-21",
         "link_status": "opened and read; cited claims checked 2026-12-21",
         "reliability": "A partisan outlet, used only for its direct quotes from the House interview transcript."
+      },
+      {
+        "id": "s30",
+        "tier": 2,
+        "title": "FBI concluded Jeffrey Epstein wasn’t running a sex trafficking ring for powerful men, files show (February 8, 2026)",
+        "publisher": "Associated Press, via WDBJ",
+        "url": "https://www.wdbj7.com/2026/02/08/fbi-concluded-jeffrey-epstein-wasnt-running-sex-trafficking-ring-powerful-men-files-show/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; cited claims checked 2026-12-23",
+        "reliability": "Built on internal FBI and prosecution records in the released files. It reports what investigators could prove, which is not the same as everything that happened."
+      },
+      {
+        "id": "s31",
+        "tier": 2,
+        "title": "Justice Department letter on its review of the Epstein files (December 19, 2025)",
+        "publisher": "Fox News",
+        "url": "https://www.foxnews.com/politics/epstein-files-explode-open-doj-details-discovery-powerful-figures-more-than-1200-victims.print",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; cited claims checked 2026-12-23",
+        "reliability": "News report quoting the department’s letter to Congress. The number covers relatives as well as victims."
+      },
+      {
+        "id": "s32",
+        "tier": 2,
+        "title": "Prosecutors, sheriff's office cleared in probe of Epstein's work release privileges (May 2021)",
+        "publisher": "WPEC CBS12, via WJLA",
+        "url": "https://wjla.com/news/nation-world/prosecutors-sheriffs-office-cleared-in-connection-to-epsteins-work-release-privileges",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; cited claims checked 2026-12-23",
+        "reliability": "Summarizes a Florida state police investigation."
+      },
+      {
+        "id": "s33",
+        "tier": 2,
+        "title": "Lawsuits offer details, including abuse on work release (August 21, 2019)",
+        "publisher": "WLRN",
+        "url": "https://www.wlrn.org/news/2019-08-21/jeffrey-epstein-lawsuits-offer-sordid-details-including-sex-while-on-work-release",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; cited claims checked 2026-12-23",
+        "reliability": "Reports what a lawsuit alleged. The claims were not proved in court."
+      },
+      {
+        "id": "s34",
+        "tier": 2,
+        "title": "Survivor's account in the BBC's modeling investigation (November 2026)",
+        "publisher": "International Business Times UK",
+        "url": "https://www.ibtimes.co.uk/former-model-alleges-epstein-rape-bbc-investigation-1832345",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; cited claims checked 2026-12-23",
+        "reliability": "A second-hand summary. The BBC film, The Model Trap, could not be opened from here."
+      },
+      {
+        "id": "s35",
+        "tier": 2,
+        "title": "Report on the 'torture video' email (February 2026)",
+        "publisher": "Newsweek",
+        "url": "https://www.newsweek.com/sultan-ahmed-bin-sulayem-dp-world-epstein-emails-torture-video-11518506",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; cited claims checked 2026-12-23",
+        "reliability": "Quotes the released email in full and says what is not known about it."
+      },
+      {
+        "id": "s36",
+        "tier": 2,
+        "title": "New photos and videos of Jeffrey Epstein's island released by House Democrats (December 3, 2025)",
+        "publisher": "NBC News, via Rep. Robert Garcia",
+        "url": "https://robertgarcia.house.gov/media/in-the-news/nbc-news-new-photos-and-videos-jeffrey-epsteins-island-released-house-democrats",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; cited claims checked 2026-12-23",
+        "reliability": "Describes the photos. It gives no explanation of the rooms."
+      },
+      {
+        "id": "s37",
+        "tier": 2,
+        "title": "Epstein reportedly told prominent scientists he wanted to seed the human race with his DNA (July 31, 2019)",
+        "publisher": "Yahoo News, on reporting by The New York Times",
+        "url": "https://news.yahoo.com/jeffrey-epstein-reportedly-told-prominent-194853219.html",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; cited claims checked 2026-12-23",
+        "reliability": "A summary of the original New York Times report, which is behind a paywall."
+      },
+      {
+        "id": "s38",
+        "tier": 2,
+        "title": "Epstein's emails about improving human DNA (2026)",
+        "publisher": "Futurism",
+        "url": "https://futurism.com/health-medicine/epstein-improve-human-dna",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; cited claims checked 2026-12-23",
+        "reliability": "Quotes emails in the Justice Department release and links to them."
+      },
+      {
+        "id": "s39",
+        "tier": 2,
+        "title": "The lawsuits are starting. When could we see more Epstein files? (December 21, 2026)",
+        "publisher": "NPR, via Jefferson Public Radio",
+        "url": "https://www.ijpr.org/npr-news/2026-12-21/the-lawsuits-are-starting-when-could-we-see-more-epstein-files",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; cited claims checked 2026-12-23",
+        "reliability": "News report on lawsuits that had only just been filed."
+      },
+      {
+        "id": "s40",
+        "tier": 2,
+        "title": "23 of Jeffrey Epstein's accusers get their day in court (August 2019)",
+        "publisher": "TIME",
+        "url": "https://time.com/5662688/jeffrey-epstein-accusers-court",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; cited claims checked 2026-12-23",
+        "reliability": "Court reporting. Not every speaker was named."
       }
     ],
     "related": [
       "pizzagate",
       "qanon"
     ],
-    "last_checked": "2026-12-21",
+    "last_checked": "2026-12-23",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -20958,6 +21079,10 @@
       {
         "date": "2026-12-21",
         "change": "Published after Joshua approved it."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Added 11 sources, how he drew girls in, what happened after 2008, the police and Justice Department counts, three more labelled claims (the 'torture video' email, the island rooms, his talk about DNA), the AP report on what the FBI could prove, and the December 2026 lawsuits."
       }
     ],
     "declassified": [
@@ -21012,11 +21137,19 @@
       "bucket": "backed",
       "text": "The crimes were committed by Epstein and his network, not by the government. The U.S. role was failure: federal prosecutors agreed not to charge him or his potential co-conspirators in southern Florida and did not tell the victims first [s1], and federal jail staff failed to watch him properly before he died awaiting trial [s2]."
     },
-    "verified_on": "2026-12-21",
+    "verified_on": "2026-12-23",
     "context": [
       {
         "title": "How the network worked",
         "text": "Money and access held it together. Epstein paid employees to find girls and bring them to him, and paid some victims to recruit others. [s8] The House report says he looked for girls and young women who lacked support. [s11] Maxwell groomed girls and gave him access to them. [s7] The abuse took place at his homes in New York, Florida and New Mexico and at Maxwell's home in London. [s9] The U.S. Virgin Islands government alleged that crimes also took place on his private island, Little St. James; his estate settled that case for more than $105 million without admitting wrongdoing. [s19] The House report faults JPMorgan Chase and Deutsche Bank for keeping him as a client after his 2008 conviction. [s11] Survivors reached settlements of $290 million with JPMorgan and $75 million with Deutsche Bank. [s18]"
+      },
+      {
+        "title": "How he drew girls in",
+        "text": "The Palm Beach case shows the pattern. Epstein paid high school students $200 or $300 for massages that became sexual abuse. [s30] Some girls were then paid to bring others. [s8] In August 2019, 17 days after his death, a judge in New York let survivors speak in open court. Twenty-three women gave statements, and 14 of them were there in person. [s40]"
+      },
+      {
+        "title": "After his 2008 conviction",
+        "text": "The abuse did not stop. The House report says Epstein went on recruiting young women and girls from vulnerable circumstances. [s11] It also says several survivors described abuse at his office in Florida while he was on work release from jail. [s11] A 2019 lawsuit made a similar claim. [s33] Florida's state police looked into it and said there was not enough evidence, because the two women who made the claim did not take part in the investigation. [s32] Modeling was one route. The House report says he connected young aspiring models to a French modeling agent with promises of work. [s11] For a November 2026 film, the BBC spoke to more than 100 models from 14 countries. [s34]"
       },
       {
         "title": "Who is named here, and why",
@@ -21049,7 +21182,7 @@
       {
         "claim": "Other men abused the girls and were never charged.",
         "believers_say": "Powerful friends took part, and officials looked away.",
-        "evidence": "The Eleventh Circuit wrote that girls were abused by Epstein or by others he allowed. [s8] The House committee sent the Justice Department allegations against two associates in 2026. [s12] No one but Epstein and Maxwell has been charged in the federal case, and officials said the claims against men named in a 2019 internal memo were uncorroborated or not credible. [s14] The specific allegations have not been tested in court.",
+        "evidence": "The Eleventh Circuit wrote that girls were abused by Epstein or by others he allowed. [s8] The House committee sent the Justice Department allegations against two associates in 2026. [s12] No one but Epstein and Maxwell has been charged in the federal case, and officials said the claims against men named in a 2019 internal memo were uncorroborated or not credible. [s14] In February 2026 the Associated Press reported that the FBI had found ample proof that Epstein abused girls, but little evidence that he ran a trafficking ring for powerful men. Four or five accusers who named other abusers were referred to local police. [s30] The specific allegations have not been tested in court.",
         "label": "contested"
       },
       {
@@ -21068,6 +21201,24 @@
         "claim": "Epstein worked for an intelligence agency.",
         "believers_say": "Acosta was told to back off because Epstein \"belonged to intelligence\".",
         "evidence": "Acosta told House investigators in 2025, \"I have no knowledge of his membership in the intelligence community.\" Asked about foreign agencies, he said he did not know. [s29] None of the official reports cited on this page finds that he did.",
+        "label": "unproven"
+      },
+      {
+        "claim": "The 'torture video' email shows that Epstein tortured someone.",
+        "believers_say": "He wrote that he loved a torture video, so he must have made it or taken part.",
+        "evidence": "The email is real. On April 24, 2009, Epstein wrote to an Emirati businessman, \"where are you? are you ok, I loved the torture video\". The reply was only about travel. Nobody has established what the video showed, who made it or whether it involved anyone Epstein harmed. [s35] The email proves only that he wrote those words.",
+        "label": "unproven"
+      },
+      {
+        "claim": "He decorated rooms strangely so that nobody would believe survivors.",
+        "believers_say": "A room with a dental chair and masks on the wall would make any description of it sound invented.",
+        "evidence": "The room is real. Photos released in December 2025 show a dental chair with masks of men's faces, and a blackboard with words such as \"power\", \"truth\" and \"deception\". [s36] The reports we read give no reason for the decoration, and we found no record or official finding that supports this explanation.",
+        "label": "unproven"
+      },
+      {
+        "claim": "Epstein ran a secret breeding or cloning program.",
+        "believers_say": "He was trying to spread his own DNA and create superior people.",
+        "evidence": "He talked about it. The New York Times reported in 2019 that he told scientists he hoped to have 20 women at a time impregnated at his New Mexico ranch, and that there was no evidence he acted on it. [s37] In 2018 emails about changing the genes of embryos, he wrote, \"i have no issue with investing.\" [s38] The talk is documented. A working program is not.",
         "label": "unproven"
       },
       {
@@ -21152,6 +21303,11 @@
         "date": "2026-12-17",
         "event": "Congress overrides President Trump's veto, 415-5 in the House and 98-1 in the Senate. The new law lets survivors, state attorneys general and members of Congress sue for the files.",
         "source_id": "s15"
+      },
+      {
+        "date": "2026-12-21",
+        "event": "Survivors and Oklahoma's attorney general have sued for the files or over exposed names. The attorney general, Todd Blanche, says he will challenge the new law in court.",
+        "source_id": "s39"
       }
     ],
     "additions": [

@@ -1761,6 +1761,78 @@
    "checked": "2026-12-22",
    "dated": "December 10, 2026",
    "archived_url": ""
+  },
+  "epstate": {
+   "title": "United States v. Maxwell, victims’ statements filed for sentencing (Document 674)",
+   "publisher": "U.S. District Court, Southern District of New York, via CourtListener",
+   "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.539612/gov.uscourts.nysd.539612.674.0.pdf",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "eptime": {
+   "title": "Epstein’s accusers get their day in court (August 2019)",
+   "publisher": "TIME",
+   "url": "https://time.com/5662688/jeffrey-epstein-accusers-court",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "epvoa": {
+   "title": "“I will not let him win”: Epstein victims testify weeks after his suicide (August 2019)",
+   "publisher": "Voice of America",
+   "url": "https://www.voanews.com/amp/usa_i-will-not-let-him-win-epstein-victims-testify-weeks-after-his-suicide/6174687.html",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "epmarsh": {
+   "title": "Release of Epstein files marks milestone for survivors (December 19, 2025)",
+   "publisher": "Marsh Law Firm, Maria Farmer’s lawyers",
+   "url": "https://www.jamesmarshlaw.com/release-of-epstein-files-marks-milestone-for-survivors/",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "epdn": {
+   "title": "Epstein survivors speak outside the Capitol (September 4, 2025)",
+   "publisher": "Democracy Now!",
+   "url": "https://www.democracynow.org/2025/9/4/epstein_survivors",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "epcrec2": {
+   "title": "Congressional Record, page E490: written testimony of survivors",
+   "publisher": "U.S. Congress, via GovInfo",
+   "url": "https://www.govinfo.gov/link/crec/172/e/490",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "epnpr": {
+   "title": "The lawsuits are starting. When could we see more Epstein files? (December 21, 2026)",
+   "publisher": "NPR, via Jefferson Public Radio",
+   "url": "https://www.ijpr.org/npr-news/2026-12-21/the-lawsuits-are-starting-when-could-we-see-more-epstein-files",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "epap": {
+   "title": "FBI concluded Jeffrey Epstein wasn’t running a sex trafficking ring for powerful men, files show (February 8, 2026)",
+   "publisher": "Associated Press, via WDBJ",
+   "url": "https://www.wdbj7.com/2026/02/08/fbi-concluded-jeffrey-epstein-wasnt-running-sex-trafficking-ring-powerful-men-files-show/",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "epblanche": {
+   "title": "Justice Department letter on its review of the Epstein files (December 19, 2025)",
+   "publisher": "Fox News",
+   "url": "https://www.foxnews.com/politics/epstein-files-explode-open-doj-details-discovery-powerful-figures-more-than-1200-victims.print",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
   }
  },
  "chain": {
@@ -3731,7 +3803,16 @@
          "record": "jeffrey-epstein-case",
          "quote": "released in December 2025, describes a complaint"
         }
-       ]
+       ],
+       "words": {
+        "says": "“This is a moment for which I have waited three decades, over half of my life.”",
+        "evidence": [
+         {
+          "source": "epmarsh",
+          "quote": "This is a moment for which I have waited three decades, over half of my life."
+         }
+        ]
+       }
       },
       {
        "year": 2008,
@@ -3774,6 +3855,144 @@
          "source": "epgiuffre",
          "quote": "a fierce warrior in the fight against sexual abuse and sex trafficking."
         }
+       ],
+       "words": {
+        "says": "“I will not stop standing up and speaking out.”",
+        "evidence": [
+         {
+          "source": "epstate",
+          "quote": "I will not stop standing up and speaking out",
+          "page": "9"
+         }
+        ]
+       }
+      },
+      {
+       "standing": {
+        "is": "survivor",
+        "says": "She chose to speak in public under her own name.",
+        "evidence": [
+         {
+          "source": "eptime",
+          "quote": "Well, I’ve found my voice now."
+         }
+        ]
+       },
+       "year": 2019,
+       "when": "2019",
+       "name": "Chauntae Davies",
+       "says": "She spoke at a New York court hearing after Epstein died, and again outside the Capitol in 2025.",
+       "words": {
+        "says": "“Well, I’ve found my voice now.”",
+        "evidence": [
+         {
+          "source": "eptime",
+          "quote": "Well, I’ve found my voice now."
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "eptime",
+         "quote": "Twenty three women came forward Tuesday to give statements"
+        },
+        {
+         "source": "epdn",
+         "quote": "We cannot heal without justice."
+        }
+       ]
+      },
+      {
+       "standing": {
+        "is": "survivor",
+        "says": "She chose to speak in public under her own name.",
+        "evidence": [
+         {
+          "source": "eptime",
+          "quote": "Please please finish what you have started."
+         }
+        ]
+       },
+       "year": 2019,
+       "when": "2019",
+       "name": "Sarah Ransome",
+       "says": "She asked the court to keep the investigation going after Epstein’s death.",
+       "words": {
+        "says": "“Please please finish what you have started.”",
+        "evidence": [
+         {
+          "source": "eptime",
+          "quote": "Please please finish what you have started."
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "eptime",
+         "quote": "Twenty three women came forward Tuesday to give statements"
+        }
+       ]
+      },
+      {
+       "standing": {
+        "is": "survivor",
+        "says": "She chose to speak in public under her own name.",
+        "evidence": [
+         {
+          "source": "epvoa",
+          "quote": "The fact that I will never have a chance to face my predator in court eats away at my soul"
+         }
+        ]
+       },
+       "year": 2019,
+       "when": "2019",
+       "name": "Jennifer Araoz",
+       "says": "She spoke at the same hearing, 17 days after his death ended the case against him.",
+       "words": {
+        "says": "“The fact that I will never have a chance to face my predator in court eats away at my soul”",
+        "evidence": [
+         {
+          "source": "epvoa",
+          "quote": "The fact that I will never have a chance to face my predator in court eats away at my soul"
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "eptime",
+         "quote": "Twenty three women came forward Tuesday to give statements"
+        }
+       ]
+      },
+      {
+       "standing": {
+        "is": "survivor",
+        "says": "She chose to speak in public under her own name.",
+        "evidence": [
+         {
+          "source": "eptime",
+          "quote": "He could not even begin to fathom what he took from us."
+         }
+        ]
+       },
+       "year": 2019,
+       "when": "2019",
+       "name": "Anouska De Georgiou",
+       "says": "She spoke at the same hearing.",
+       "words": {
+        "says": "“He could not even begin to fathom what he took from us.”",
+        "evidence": [
+         {
+          "source": "eptime",
+          "quote": "He could not even begin to fathom what he took from us."
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "eptime",
+         "quote": "Twenty three women came forward Tuesday to give statements"
+        }
        ]
       },
       {
@@ -3787,6 +4006,146 @@
         {
          "source": "epannie",
          "quote": "the only accuser to testify using her full name"
+        }
+       ],
+       "words": {
+        "says": "“The number of people harmed is impossible to measure.”",
+        "evidence": [
+         {
+          "source": "epstate",
+          "quote": "The number of people harmed is impossible to measure.",
+          "page": "3"
+         }
+        ]
+       }
+      },
+      {
+       "standing": {
+        "is": "survivor",
+        "says": "She chose to speak in public under her own name.",
+        "evidence": [
+         {
+          "source": "epstate",
+          "quote": "Remember my face. Hear my voice. Remember my name.",
+          "page": "13"
+         }
+        ]
+       },
+       "year": 2022,
+       "when": "2022",
+       "name": "Teresa Helm",
+       "says": "She wrote this to Ghislaine Maxwell, in a statement for the judge at Maxwell’s sentencing.",
+       "words": {
+        "says": "“Remember my face. Hear my voice. Remember my name.”",
+        "evidence": [
+         {
+          "source": "epstate",
+          "quote": "Remember my face. Hear my voice. Remember my name.",
+          "page": "13"
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "epstate",
+         "quote": "I will forever fight for the freedom that you callously stole from me.",
+         "page": "12"
+        }
+       ]
+      },
+      {
+       "standing": {
+        "is": "survivor",
+        "says": "She chose to speak in public under her own name.",
+        "evidence": [
+         {
+          "source": "epstate",
+          "quote": "All of the victims, including myself, are eternally grateful for everyone that has helped expose these criminals.",
+          "page": "14"
+         }
+        ]
+       },
+       "year": 2022,
+       "when": "2022",
+       "name": "Juliette Bryant",
+       "says": "She thanked the people who helped expose Epstein and Maxwell, in a statement for the same judge.",
+       "words": {
+        "says": "“All of the victims, including myself, are eternally grateful for everyone that has helped expose these criminals.”",
+        "evidence": [
+         {
+          "source": "epstate",
+          "quote": "All of the victims, including myself, are eternally grateful for everyone that has helped expose these criminals.",
+          "page": "14"
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "epstate",
+         "quote": "Thinking about them still gives me frequent panic attacks and night terrors.",
+         "page": "14"
+        }
+       ]
+      },
+      {
+       "standing": {
+        "is": "survivor",
+        "says": "She chose to speak in public under her own name.",
+        "evidence": [
+         {
+          "source": "epdn",
+          "quote": "For the first time, I feel like I matter as an American."
+         }
+        ]
+       },
+       "year": 2025,
+       "when": "2025",
+       "name": "Marina Lacerda",
+       "says": "She spoke in public for the first time outside the Capitol in September 2025.",
+       "words": {
+        "says": "“For the first time, I feel like I matter as an American.”",
+        "evidence": [
+         {
+          "source": "epdn",
+          "quote": "For the first time, I feel like I matter as an American."
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "epdn",
+         "quote": "Today is the first time that I ever speak publicly about what happened to me."
+        }
+       ]
+      },
+      {
+       "standing": {
+        "is": "survivor",
+        "says": "She chose to speak in public under her own name.",
+        "evidence": [
+         {
+          "source": "epdn",
+          "quote": "The police treated me like a criminal."
+         }
+        ]
+       },
+       "year": 2025,
+       "when": "2025",
+       "name": "Haley Robson",
+       "says": "She said she told the police the truth when she was still a minor.",
+       "words": {
+        "says": "“The police treated me like a criminal.”",
+        "evidence": [
+         {
+          "source": "epdn",
+          "quote": "The police treated me like a criminal."
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "epdn",
+         "quote": "I had told them the truth, despite the fact that I was a teenager and a minor"
         }
        ]
       },
@@ -3815,8 +4174,131 @@
          "quote": "until the court appoints a special master to oversee the redaction process."
         }
        ]
+      },
+      {
+       "standing": {
+        "is": "survivor",
+        "says": "She chose to speak in public under her own name.",
+        "evidence": [
+         {
+          "source": "epcrec2",
+          "quote": "It has taken me many years to find my voice."
+         }
+        ]
+       },
+       "year": 2026,
+       "when": "2026",
+       "name": "Jena-Lisa Jones",
+       "says": "She gave testimony to members of Congress in May 2026.",
+       "words": {
+        "says": "“It has taken me many years to find my voice.”",
+        "evidence": [
+         {
+          "source": "epcrec2",
+          "quote": "It has taken me many years to find my voice."
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "epcrec2",
+         "quote": "Do not blame their survivors for the crime of abusers."
+        }
+       ]
+      },
+      {
+       "standing": {
+        "is": "survivor",
+        "says": "She chose to speak in public under her own name.",
+        "evidence": [
+         {
+          "source": "epnpr",
+          "quote": "This new law allows our fight for justice to continue."
+         }
+        ]
+       },
+       "year": 2026,
+       "when": "2026",
+       "name": "Lara Blume McGee",
+       "says": "She sued the Justice Department in December 2026, asking a judge to rule that it had broken the first files law.",
+       "words": {
+        "says": "“This new law allows our fight for justice to continue.”",
+        "evidence": [
+         {
+          "source": "epnpr",
+          "quote": "This new law allows our fight for justice to continue."
+         }
+        ]
+       },
+       "evidence": [
+        {
+         "source": "epabc",
+         "quote": "by refusing to publicly disclose all Epstein Files as required."
+        }
+       ]
       }
-     ]
+     ],
+     "rest": {
+      "figure": "More than 1,000",
+      "says": "Nobody has one agreed number. The largest official count of people harmed comes from the Justice Department and the FBI. Each count below measured something different, so they cannot be added together.",
+      "counts": [
+       {
+        "figure": "Over 1,000",
+        "who": "Justice Department and FBI, 2025",
+        "what": "People harmed by Epstein, after a review of all their files.",
+        "evidence": [
+         {
+          "record": "jeffrey-epstein-case",
+          "quote": "harmed over one thousand victims"
+         }
+        ]
+       },
+       {
+        "figure": "Over 1,200",
+        "who": "Justice Department, December 2025",
+        "what": "Names found in the files. This count includes relatives of victims, so it is not a count of survivors.",
+        "evidence": [
+         {
+          "source": "epblanche",
+          "quote": "over 1,200 names being identified as victims or their relatives"
+         }
+        ]
+       },
+       {
+        "figure": "About 150",
+        "who": "Compensation fund, 2021",
+        "what": "People approved for payment, out of about 225 who applied.",
+        "evidence": [
+         {
+          "record": "jeffrey-epstein-case",
+          "quote": "received about 225 claims and found about 150 people eligible"
+         }
+        ]
+       },
+       {
+        "figure": "80",
+        "who": "Miami Herald, 2018",
+        "what": "Survivors that one reporter was able to identify.",
+        "evidence": [
+         {
+          "record": "jeffrey-epstein-case",
+          "quote": "identified 80 survivors"
+         }
+        ]
+       },
+       {
+        "figure": "At least 35",
+        "who": "Palm Beach police, 2005 and 2006",
+        "what": "Girls in the first police case alone.",
+        "evidence": [
+         {
+          "source": "epap",
+          "quote": "at least 35 girls with similar stories"
+         }
+        ]
+       }
+      ]
+     }
     },
     {
      "id": "failed",
