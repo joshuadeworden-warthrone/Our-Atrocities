@@ -7,6 +7,10 @@ Students and teachers have separate pages.
 - **Its name** is written in the `<title>` and `<h1>` of `teachers.html` (Spanish in `data-es`). The menu has its own copy in `scripts/build_pages.py`.
 - Both pages use `assets/js/classroom.js`. `elsewhere()` moves an address to the page it belongs to, so old `workspace.html#teach` links still arrive. The teachers' screens are in `assets/js/teachers.js` and `assets/css/teachers.css`.
 - **Pictures** on the teachers' page are `hero` and each guide's `cover` in `data/classroom.json`. Never use one that shows someone being harmed or dead, and use only pictures that are free for commercial use. `at` and `zoom` crop them.
+- **Start here** (`#start`) is one ready class. Its steps are `start` in `data/classroom.json`: `prep` adds up to 10 minutes and `class` to 45. The documents come from the case it names.
+- **Slides** are made, not drawn: `node scripts/build_slides.mjs` writes `assets/slides/*.pptx`, six previews of each and `data/slides.json` from the lessons, records and `data/classroom.json`. It needs pptxgenjs, sharp, LibreOffice and pdftoppm. Name decks after the command to make only those. Run it again after changing a lesson, a guide or a core record, and look at every slide. `slides.noPhoto` lists records shown without a picture.
+- **The letter** (`#print/letter`) speaks for a teacher, so each sentence about the site must be true. Check it against `methodology.html` before changing it. It must fit one page.
+- **How did it go?** (`#feedback`) sends to the same inbox as `report.html`. Show a teacher's words on the site only when `may_quote` is Yes, and never with a name or an email. Until then the page shows none.
 - White paper on that page is always a real printed page, drawn small. Cream paper is always a document from a case.
 
 - **No accounts and no server.** A teacher's assignment is stored inside its own link (`#assignment=...`). A student's answers and evidence boards stay in their browser. Never add anything that sends student work or names anywhere.
