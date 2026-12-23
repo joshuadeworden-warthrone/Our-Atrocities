@@ -66,7 +66,7 @@ jobs.push(async()=>{const context=await browser.newContext({viewport:{width:1280
   await page.goto(base+`people/${person.id}.html`,{waitUntil:'commit'});await page.waitForSelector('.foot',{state:'attached'});hold=true;
   await page.reload({waitUntil:'commit'});await page.waitForSelector('.foot',{state:'attached'});await page.waitForTimeout(300);
   check(!await page.isVisible('#story'),'refresh: the story does not flash before the globe');
-  open();await appReady(page);await page.waitForTimeout(500);check(!await page.isVisible('#story')&&/atlas\.html/.test(page.url()),'refresh: ends on the globe');
+  open();await appReady(page);await page.waitForFunction(()=>!document.documentElement.classList.contains('oa-fresh'),null,{timeout:60000});check(!await page.isVisible('#story')&&/atlas\.html/.test(page.url()),'refresh: ends on the globe');
   await page.evaluate(()=>window.OurAtrocities.openStory?window.OurAtrocities.openStory('abu-ghraib'):(location.hash='event=abu-ghraib'));
   check(await page.waitForSelector('#story',{state:'visible',timeout:10000}).then(()=>true,()=>false),'refresh: a story can still be opened afterwards');await context.close();});
 // Scripts that never arrive: the page still says what happened and leads somewhere.
