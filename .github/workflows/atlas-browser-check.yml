@@ -20,6 +20,7 @@ jobs:
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
           python -m py_compile scripts/build_pages.py scripts/build_web.py
           python scripts/build_web.py --check
+          pip install --quiet pillow && python scripts/build_photos.py --check
           python scripts/check_accountability.py
       - name: Install browser test dependencies
         run: |
@@ -44,6 +45,11 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-5.log 2>&1 &
           sleep 1
           node scripts/test_record_pages.mjs
+      - name: Exercise the classroom tools
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-6.log 2>&1 &
+          sleep 1
+          node scripts/test_classroom.mjs
       - name: Exercise the Report a mistake form and the corrections list
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-6.log 2>&1 &

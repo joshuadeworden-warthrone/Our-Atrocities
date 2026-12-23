@@ -863,7 +863,7 @@
     h += '<h3>Sources and references</h3><ol class="oa-source-cards">' + (p.sources || []).map(function (s) {
       return '<li id="src-' + esc(p.id) + '-' + esc(s.id) + '"><a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.title) + '</a>, ' + esc(s.publisher || '') + '. <span class="notes">' + esc(TIER_NAMES[s.tier] || '') + '</span></li>';
     }).join('') + '</ol>';
-    h += '<div class="story-nav"><button type="button" data-card="1">Share card</button></div>';
+    h += '<div class="story-nav"><button type="button" data-card="1">Share card</button><button type="button" data-cite-title="' + esc(p.name) + '" data-cite-path="people/' + esc(p.id) + '.html" data-cite-date="' + esc((p.changelog || []).map(function (c) { return c.date || ''; }).sort().pop() || '') + '">Cite this page</button></div>';
     h += '<p class="notes">' + (p.last_checked ? 'Last checked ' + esc(p.last_checked) + '. ' : '') +
       '<a href="' + reportUrl(p.name, 'people/' + p.id + '.html') + '" rel="noopener" target="_blank">Report a mistake</a></p>';
     return h;
@@ -1136,7 +1136,7 @@
     var c = markerColor(e), m = (media[e.id] || [])[0], rv = revealedYear(e);
     return '<article class="lesson-card file-card" style="--c:' + c + '">' +
       '<div class="lesson-art"><span class="lesson-glyph">' + esc(glyph(e)) + '</span>' +
-      (m ? '<img src="' + esc(m.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+      (m ? '<img src="' + esc(m.src.replace(/^(assets\/photos\/.+)\.webp$/, '$1-small.webp')) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
       '<span class="file-badge badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span></div>' +
       '<div class="lesson-info"><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' +
       '<h3>' + esc(e.title) + '</h3><p class="record-teaser" title="'+esc(teaser(e))+'">' + esc(teaser(e)) + '</p>' +
@@ -1451,7 +1451,7 @@
       var g = window.OAIcons ? window.OAIcons.glyphs[l.def.icon] || '◆' : '◆';
       var cover = lessonCover(l);
       var art = '<div class="lesson-art" style="--c:' + color(l.def.icon) + '"><span class="lesson-glyph">' + esc(g) + '</span>' +
-        (cover ? '<img src="' + esc(cover.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+        (cover ? '<img src="' + esc(cover.src.replace(/^(assets\/photos\/.+)\.webp$/, '$1-small.webp')) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
         (p.done ? '<span class="lesson-done">Completed</span>' : '') + '</div>';
       var chapters = [];
       l.steps.forEach(function (s) { if (s.chapter && chapters.indexOf(s.chapter) === -1) chapters.push(s.chapter); });

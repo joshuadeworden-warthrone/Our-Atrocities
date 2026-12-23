@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261227kr"
+ASSET_V = "20261227nr"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -225,7 +225,7 @@ SETTINGS_BUTTON = re.search(r'<button type="button" id="open-settings".*?</butto
 def record_page(ev, base, desc, body, jsonld):
     """events/<id>.html: one record's reading page in the Evidence Vault. body comes from scripts/render_records.mjs."""
     path, v = f"events/{ev['id']}.html", f"?v={ASSET_V}"
-    js = "".join(f'<script defer src="assets/js/{n}.js{v}"></script>' for n in ("shared-navigation", "research-tools", "accountability", "claim-evidence", "share-cards", "story", "web-kinds", "event-web"))
+    js = "".join(f'<script defer src="assets/js/{n}.js{v}"></script>' for n in ("shared-navigation", "research-tools", "accountability", "claim-evidence", "share-cards", "cite", "story", "web-kinds", "event-web"))
     css = "".join(f'<link rel="stylesheet" href="assets/css/{n}.css{v}">' for n in ("site", "institution", "accountability", "site-header", "record"))
     evidence = "".join(claim_evidence_html(ev))
     if evidence: body = body.replace('<details class="oa-citation-coverage">', f'<noscript>{evidence}</noscript><details class="oa-citation-coverage">', 1)
@@ -318,7 +318,14 @@ def tp_span(tps):
     a, b = end(tps[0], True), end(tps[-1], False)
     return "" if a == b else f"{a}–{b}"
 
-def hist_page(title, desc, body, canonical, root="../", script=""):
+def last_change(x):
+    """The day a record last changed, from its change log. The day it was last checked is not a change."""
+    return max([c.get("date", "") for c in x.get("changelog") or []] or [""])
+
+def cite_button(title, path, date=""):
+    return f'<p class="cite-row"><button type="button" class="btn" data-cite-title="{e_(title)}" data-cite-path="{e_(path)}" data-cite-date="{e_(date)}">Cite this page</button></p>'
+
+def hist_page(title, desc, body, canonical, root="../", script="", dated=""):
     """A history page in the site's research design (same header, fonts and colours as the Library and Collections)."""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -330,10 +337,10 @@ def hist_page(title, desc, body, canonical, root="../", script=""):
 <a class="skip" href="#main">Skip to content</a>
 {site_header(root)}
 <main class="container" id="main">
-{body}
+{body}{cite_button(title, canonical, dated)}
 </main>
 <footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="{root}methodology.html">Methodology</a><a href="{root}transparency.html">Transparency</a><a href="{root}research.html">Research sources</a><a href="{root}about.html#support">Support</a><a href="{root}report.html">Report a mistake</a><a href="{root}corrections.html">Corrections</a></nav></footer>
-<script defer src="{root}assets/js/shared-navigation.js?v={ASSET_V}"></script>{script}
+<script defer src="{root}assets/js/shared-navigation.js?v={ASSET_V}"></script><script defer src="{root}assets/js/cite.js?v={ASSET_V}"></script>{script}
 </body></html>
 """
 
@@ -679,7 +686,7 @@ def main():
         group.sort(key=(lambda l: l["number"][0]) if kind == "president" else (lambda l: l["name"].split()[-1]))
         for i, l in enumerate(group):
             title = l["name"] + (": the good and the bad of a presidency" if kind == "president" else ": the good and the bad")
-            (pdir / f"{l['id']}.html").write_text(hist_page(title, describe(l.get("summary", l["name"])), leader_body(l, by_id, group[i-1] if i else None, group[i+1] if i + 1 < len(group) else None), f"people/{l['id']}.html"), encoding="utf-8")
+            (pdir / f"{l['id']}.html").write_text(hist_page(title, describe(l.get("summary", l["name"])), leader_body(l, by_id, group[i-1] if i else None, group[i+1] if i + 1 < len(group) else None), f"people/{l['id']}.html", dated=last_change(l)), encoding="utf-8")
     hist_path = ROOT / "data" / "history.json"
     hdata = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else {}
     hist, states = hdata.get("countries", {}), hdata.get("us_states", {})

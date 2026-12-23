@@ -66,7 +66,7 @@ console.log(all.length+' events, '+extra.length+' research drafts; '+data('colle
 const portraits=data('portraits'),people=data('people').people,leaders=data('leaders').leaders;
 for(const [id,p] of Object.entries(portraits)){
  assert.ok(people.some(x=>x.id===id)||leaders.some(x=>x.id===id)||data('events').some(e=>(e.exposed_by||[]).some(x=>x.id===id)),'portrait refers to a real profile');
- const local=p.src.startsWith('assets/portraits/');
+ const local=p.src.startsWith('assets/');
  assert.ok((p.src.startsWith('https://')||(local&&fs.existsSync(path.join(base,p.src))))&&p.link.startsWith('https://')&&p.alt&&p.credit&&p.license,'portrait provenance');
 }
 for(const l of leaders){ // each line sits under one heading only, and every tag points at a line that exists
