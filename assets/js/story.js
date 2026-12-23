@@ -390,7 +390,7 @@
       if (log.length) h += '<details class="changelog"><summary>Change log (' + log.length + ')</summary><ol>' + log.map(function (c) { return '<li><b>' + esc(c.date) + '</b> ' + esc(c.change) + '</li>'; }).join('') + '</ol></details>';
       h += '<p class="notes">' + (rec && rec.last_reviewed ? 'Last editorial review ' + esc(rec.last_reviewed) + '. ' : '') + 'Last checked ' + esc(e.last_checked) + '. ' +
         (PAGE ? '' : '<a href="events/' + esc(e.id) + '.html">Full record page</a> · ') +
-        '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
+        '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report a mistake</a></p>';
       out.foot = h;
       return out;
     }
@@ -403,7 +403,7 @@
     }
     function siteBase() { if (ctx.base) return ctx.base; var m = document.querySelector('meta[name="oa-site"]'); if (m && m.content) return m.content; return (document.baseURI || location.href).split('#')[0].split('?')[0].replace(/[^/]*$/, ''); }
     function reportUrl(title, path) {
-      return REPO + '/issues/new?template=report-error.yml&title=' + encodeURIComponent('Correction: ' + title) + '&page=' + encodeURIComponent(title + ' (' + siteBase() + path + ')');
+      return 'report.html?page=' + encodeURIComponent(path) + '&title=' + encodeURIComponent(title);
     }
     function share(e, btn) {
       var url = siteBase() + 'events/' + e.id + '.html';
