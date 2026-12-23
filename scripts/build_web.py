@@ -450,10 +450,25 @@ def build_topics(check_only=False):
                         step[part] = {"says": s[part]["says"], "ev": evidence(f"{where} ({part})", s[part])}
                 if s.get("words") and s["words"]["says"].strip("“”. ") not in " ".join(e["q"] for e in step["words"]["ev"]):
                     problems.append(f"{where}: those are not the survivor's exact words")
-                if path["kind"] == "voices" and points.get(s.get("point"), {}).get("standing", {}).get("is") != "survivor":
+                own = s.get("standing") or {}  # a survivor who is not a point of the web proves here that she spoke under her own name
+                shown = own.get("is") if own.get("says") and own.get("evidence") else points.get(s.get("point"), {}).get("standing", {}).get("is")
+                if own.get("evidence"):
+                    evidence(f"{where} (standing)", own)
+                if path["kind"] == "voices" and shown != "survivor":
                     problems.append(f"{where}: only a survivor who chose to speak publicly may be named here")
                 steps.append(step)
-            out.append({**{k: path[k] for k in ("id", "kind", "tab", "title", "intro")}, "steps": steps})
+            page = {**{k: path[k] for k in ("id", "kind", "tab", "title", "intro")}, "steps": steps}
+            if path.get("rest"):  # everyone who is not named: how many, who counted them, and what the count measured
+                counts = []
+                for c in path["rest"]["counts"]:
+                    where = f"{w['id']} path {path['id']}, count {c['figure']}"
+                    ev = evidence(where, c)
+                    said = " ".join(e["q"] for e in ev).replace("one thousand", "1,000")
+                    if not all(n in said for n in re.findall(r"\d[\d,]*", c["figure"])):
+                        problems.append(f"{where}: the number is not in the quoted evidence")
+                    counts.append({"figure": c["figure"], "who": c["who"], "what": c["what"], "ev": ev})
+                page["rest"] = {"figure": path["rest"]["figure"], "says": path["rest"]["says"], "counts": counts}
+            out.append(page)
         return out
 
     media = load("media.json")["events"]
