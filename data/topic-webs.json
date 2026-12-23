@@ -1833,6 +1833,252 @@
    "tier": 2,
    "checked": "2026-12-23",
    "archived_url": ""
+  },
+  "blavatnik": {
+   "title": "Brian Roberts to sell Versant stake to Warner Music Group owner Len Blavatnik",
+   "publisher": "TheWrap, via Yahoo Finance",
+   "url": "https://finance.yahoo.com/media-advertising/articles/brian-roberts-sell-versant-stake-142512722.html",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2026-12-22"
+  },
+  "newsproxy": {
+   "title": "News Corp 2026 proxy statement (Form DEF 14A)",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000110465926109969/tm2624691-1_def14a.htm",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "newsdeal": {
+   "title": "News Corp announces resolution of Murdoch Family Trust matter",
+   "publisher": "News Corp (company press release)",
+   "url": "https://www.businesswire.com/news/home/20250908174511/en/News-Corp-Announces-Resolution-of-Murdoch-Family-Trust-Matter",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2025-09-08"
+  },
+  "news10k": {
+   "title": "News Corp annual report for fiscal 2026 (Form 10-K)",
+   "publisher": "News Corp, copy hosted by StockTitan",
+   "url": "https://www.stocktitan.net/sec-filings/NWS/10-k-news-corp-files-annual-report-01563f8f9750.html",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "disney10k": {
+   "title": "The Walt Disney Company annual report for fiscal 2026 (Form 10-K)",
+   "publisher": "The Walt Disney Company",
+   "url": "https://s206.q4cdn.com/979796730/files/content_files/q4-fy26-10k.pdf",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "nbcsplit": {
+   "title": "Comcast plans to spin off NBCUniversal and Sky into a separate media company",
+   "publisher": "PBS NewsHour",
+   "url": "https://www.pbs.org/newshour/economy/comcast-plans-to-spin-off-nbcuniversal-and-sky-into-a-separate-media-company",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2026-06-29"
+  },
+  "nbcsale": {
+   "title": "Comcast rules out NBCUniversal sale, says spinoff still on track",
+   "publisher": "Quartz",
+   "url": "https://qz.com/comcast-nbcuniversal-sale-spinoff-cavanagh-121026",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2026-12-10"
+  },
+  "google10k": {
+   "title": "Alphabet annual report for 2025 (Form 10-K)",
+   "publisher": "Alphabet Inc.",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "spacex10q": {
+   "title": "SpaceX quarterly report, September 30, 2026 (Form 10-Q)",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "spacexs1": {
+   "title": "SpaceX prospectus for its stock offering, June 2026 (Form S-1/A)",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026040364/spaceexplorationtechnologib.htm",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "yahoo": {
+   "title": "Is Yahoo ready for another IPO?",
+   "publisher": "MediaPost",
+   "url": "https://www.mediapost.com/publications/article/412982/is-yahoo-ready-for-another-ipo.html?edition=141694",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2026-02-23"
+  },
+  "latimes": {
+   "title": "Los Angeles Times moves closer to a public stock offering",
+   "publisher": "San Francisco Examiner",
+   "url": "https://www.sfexaminer.com/los-angeles-times-moves-closer-to-a-public-stock-offering/article_f3299dcd-a7c6-524e-acaa-f29b4188befe.html",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "lateditor": {
+   "title": "Los Angeles Times editor resigns after newspaper withholds presidential endorsement",
+   "publisher": "Associated Press, via ABC News",
+   "url": "https://abcnews.go.com/US/wireStory/los-angeles-times-editor-resigns-after-newspaper-withholds-115089431",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "globe": {
+   "title": "Why John Henry probably won’t bail like Bezos on the Globe",
+   "publisher": "Axios Boston",
+   "url": "https://www.axios.com/local/boston/2026/02/25/john-henry-boston-globe-jeff-bezos-washington-post",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2026-02-25"
+  },
+  "bloomberg88": {
+   "title": "Michael Bloomberg isn’t on the Bloomberg Billionaires Index",
+   "publisher": "Inc.",
+   "url": "https://www.inc.com/victoria-salves/michael-bloomberg-isnt-on-bloomberg-billionaires-index-where-would-he-rank/91414611",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2026-10-06"
+  },
+  "bloombergmemo": {
+   "title": "Bloomberg News outlines how it will cover Mike Bloomberg’s candidacy",
+   "publisher": "Axios",
+   "url": "https://www.axios.com/2019/11/24/bloomberg-news-coverage-campaign",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2019-11-24"
+  },
+  "gray": {
+   "title": "Gray Media filing on the stations it bought from Allen Media (Form 8-K/A, Exhibit 99.1)",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "url": "https://www.sec.gov/Archives/edgar/data/43196/000143774926023725/ex_988451.htm",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "usatoday10k": {
+   "title": "USA TODAY Co. annual report for 2025",
+   "publisher": "USA TODAY Co. (formerly Gannett)",
+   "url": "https://irp.cdn-website.com/d6c3afba/files/uploaded/26-CORP-002_AnnualReport_2025.pdf",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "hoffmann": {
+   "title": "This billionaire wants to save America’s newspapers",
+   "publisher": "Forbes, via Yahoo Finance",
+   "url": "https://finance.yahoo.com/sectors/technology/articles/billionaire-wants-save-america-newspapers-103000486.html",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2026-04-06"
+  },
+  "leepages": {
+   "title": "Lee Enterprises tells its papers to run front-page profile of chairman David Hoffmann",
+   "publisher": "Poynter",
+   "url": "https://www.poynter.org/reporting-editing/2026/lee-enterprises-tells-its-papers-to-run-front-page-profile-of-chairman-and-billionaire-david-hoffmann-this-weekend/",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2026-07-02"
+  },
+  "sinclairstudy": {
+   "title": "Media consolidation means less local news, more right wing slant",
+   "publisher": "Stanford Graduate School of Business",
+   "url": "https://gsb.stanford.edu/insights/media-consolidation-means-less-local-news-more-right-wing-slant",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2019-07-30"
+  },
+  "journalists": {
+   "title": "The American Journalist Under Attack: Key Findings 2022",
+   "publisher": "Syracuse University, Newhouse School",
+   "url": "https://www.theamericanjournalist.org/_files/ugd/46a507_4fe1c4d6ec6d4c229895282965258a7a.pdf",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "influencers": {
+   "title": "America’s News Influencers",
+   "publisher": "Pew Research Center",
+   "url": "https://www.pewresearch.org/journalism/2024/11/18/americas-news-influencers/",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2024-11-18"
+  },
+  "bbcpaper": {
+   "title": "The BBC Royal Charter Review white paper",
+   "publisher": "UK Government",
+   "url": "https://www.gov.uk/government/publications/our-national-broadcaster-personal-local-universal-the-bbc-royal-charter-review-white-paper/our-national-broadcaster-personal-local-universal-the-bbc-royal-charter-review-white-paper",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2026-12-16"
+  },
+  "tvfees": {
+   "title": "Funding public broadcasting: should households pay a fee for owning a television?",
+   "publisher": "Law Library of Congress",
+   "url": "https://blogs.loc.gov/law/2018/01/funding-public-broadcasting-should-households-pay-a-fee-for-owning-a-television/",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": "",
+   "dated": "2018-01"
+  },
+  "cbc": {
+   "title": "Canadian Broadcasting Corporation/Radio-Canada",
+   "publisher": "State Media Monitor",
+   "url": "https://statemediamonitor.com/2026/06/canadian-broadcasting-corporation-radio-canada-cbc/",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "abcau": {
+   "title": "Australian Broadcasting Corporation",
+   "publisher": "State Media Monitor",
+   "url": "https://statemediamonitor.com/2026/06/australian-broadcasting-corporation-abc/",
+   "tier": 2,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "fccfiles": {
+   "title": "About public inspection files",
+   "publisher": "Federal Communications Commission",
+   "url": "https://publicfiles.fcc.gov/about",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
+  },
+  "edgar": {
+   "title": "Using EDGAR to research investments",
+   "publisher": "SEC, Investor.gov",
+   "url": "https://www.investor.gov/introduction-investing/getting-started/researching-investments/using-edgar-research-investments",
+   "tier": 1,
+   "checked": "2026-12-23",
+   "archived_url": ""
   }
  },
  "chain": {
@@ -11902,7 +12148,7 @@
      "says": "Fox paid about $787 million over false election claims."
     }
    ],
-   "left_out": "This is not a list of every outlet. A claim that an owner ordered a story, or that owners act together in secret, is left out unless a document shows it.",
+   "left_out": "This is not a list of every outlet, and ownership changes often. Each point shows the date its source was checked. A claim that an owner ordered a story, or that owners act together in secret, is left out unless a document or the owner’s own words show it.",
    "strands": [
     {
      "name": "Who holds the votes",
@@ -11912,7 +12158,7 @@
        "name": "Lachlan Murdoch",
        "kind": "person",
        "when": "2025",
-       "says": "A family deal gave him control of Fox. The company that holds his family’s stake had about 38.8% of Fox’s voting shares in 2026.",
+       "says": "A family deal gave him sole say over how the family’s shares in Fox and News Corp are voted. Those were about 38.8% of Fox’s voting shares in 2026.",
        "evidence": [
         {
          "source": "murdoch",
@@ -11921,6 +12167,33 @@
         {
          "source": "fox10k",
          "quote": "approximately 38.8% of the voting power of the FOX Class B Common Stock entitled to vote"
+        },
+        {
+         "source": "newsproxy",
+         "quote": "by the managing director of Cruden 2 appointed by Lachlan Murdoch",
+         "page": "23"
+        },
+        {
+         "source": "newsdeal",
+         "quote": "voting control with respect to the News Corp and Fox Corporation shares owned by LGC Holdco"
+        }
+       ],
+       "other": [
+        {
+         "kind": "response",
+         "says": "News Corp says he “does not control” the family company itself. On most other decisions there, his side has one vote of three.",
+         "evidence": [
+          {
+           "source": "newsproxy",
+           "quote": "Mr. Murdoch does not control LGC Holdco",
+           "page": "23"
+          },
+          {
+           "source": "newsproxy",
+           "quote": "has only one of three votes in most decisions involving LGC Holdco",
+           "page": "23"
+          }
+         ]
         }
        ]
       },
@@ -11956,6 +12229,31 @@
        ]
       },
       {
+       "id": "blavatnik",
+       "name": "Len Blavatnik",
+       "kind": "person",
+       "when": "December 2026",
+       "says": "The owner of Warner Music agreed to buy a third of the votes at Versant, the parent of MS NOW and CNBC, from Brian Roberts. Regulators must still clear the sale.",
+       "evidence": [
+        {
+         "source": "blavatnik",
+         "quote": "giving the billionaire a third of the voting power at the parent company of MS NOW and CNBC"
+        },
+        {
+         "source": "blavatnik",
+         "quote": "is subject to regulatory clearance and customary closing conditions"
+        },
+        {
+         "source": "blavatnik",
+         "quote": "is expected to close in the first quarter of 2027"
+        }
+       ],
+       "recheck": {
+        "date": "2027-03-31",
+        "why": "The sale is expected to close by now, if regulators clear it."
+       }
+      },
+      {
        "id": "sulzberger",
        "name": "The Ochs-Sulzberger family",
        "kind": "organization",
@@ -11971,21 +12269,12 @@
          "quote": "Holders of Class B stock have the right to elect approximately 70% of the Board of Directors."
         }
        ]
-      },
-      {
-       "id": "zuckerberg",
-       "name": "Mark Zuckerberg",
-       "kind": "person",
-       "when": "2025",
-       "says": "Meta’s founder holds most of the votes at the company that runs Facebook and Instagram.",
-       "evidence": [
-        {
-         "source": "meta10k",
-         "quote": "control of a majority of the voting power of our outstanding capital stock by our founder",
-         "page": "13"
-        }
-       ]
-      },
+      }
+     ]
+    },
+    {
+     "name": "Billionaire owners",
+     "points": [
       {
        "id": "bezos",
        "name": "Jeff Bezos",
@@ -12018,19 +12307,83 @@
        ]
       },
       {
-       "id": "musk",
-       "name": "Elon Musk",
+       "id": "soonshiong",
+       "name": "Patrick Soon-Shiong",
        "kind": "person",
-       "when": "2022",
-       "says": "He bought Twitter, now called X.",
+       "when": "2018",
+       "says": "The biotech billionaire bought the Los Angeles Times. In 2024 he stopped its editorial board from endorsing Kamala Harris, and the editorials editor quit.",
        "evidence": [
         {
-         "source": "twitter",
-         "quote": "Elon Musk has acquired Twitter for $44 billion at the agreed upon share price of $54.20 a share."
+         "source": "latimes",
+         "quote": "bought the Los Angeles Times in 2018 for $500 million"
+        },
+        {
+         "source": "lateditor",
+         "quote": "after the newspaper's owner blocked the editorial board's plans to endorse"
         }
        ],
-       "usd": 44000,
-       "amount": "$44 billion"
+       "usd": 500,
+       "amount": "$500 million",
+       "other": [
+        {
+         "kind": "response",
+         "says": "He said the board “chose to remain silent and I accepted their decision.”",
+         "evidence": [
+          {
+           "source": "lateditor",
+           "quote": "chose to remain silent and I accepted their decision"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "henry",
+       "name": "John Henry",
+       "kind": "person",
+       "when": "2013",
+       "says": "He bought The Boston Globe from The New York Times Company, which had paid $1.1 billion for it in 1993.",
+       "evidence": [
+        {
+         "source": "globe",
+         "quote": "He acquired the Globe in 2013 for $70 million, a fraction of the $1.1 billion the New York Times paid for the paper in 1993."
+        }
+       ],
+       "usd": 70,
+       "amount": "$70 million"
+      },
+      {
+       "id": "bloomberg",
+       "name": "Michael Bloomberg",
+       "kind": "person",
+       "when": "2026",
+       "says": "He owns 88% of the company behind Bloomberg News. When he ran for president in 2019, its editor said it would not investigate him, or the Democrats he was running against.",
+       "evidence": [
+        {
+         "source": "bloomberg88",
+         "quote": "The founder retains an 88 percent majority stake in the financial information and media conglomerate."
+        },
+        {
+         "source": "bloombergmemo",
+         "quote": "We will continue our tradition of not investigating Mike (and his family and foundation)"
+        },
+        {
+         "source": "bloombergmemo",
+         "quote": "we will extend the same policy to his rivals in the Democratic primaries"
+        }
+       ],
+       "other": [
+        {
+         "kind": "response",
+         "says": "The editor said the newsroom could not treat his rivals differently from him.",
+         "evidence": [
+          {
+           "source": "bloombergmemo",
+           "quote": "We cannot treat Mike's Democratic competitors differently from him."
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -12055,6 +12408,59 @@
        ]
       },
       {
+       "id": "newscorp",
+       "name": "News Corp",
+       "kind": "corporation",
+       "when": "2026",
+       "says": "It owns The Wall Street Journal, the New York Post and the book publisher HarperCollins. The Murdoch family company was to hold about 33.1% of the voting shares.",
+       "evidence": [
+        {
+         "source": "news10k",
+         "quote": "WSJ, Dow Jones’s flagship news product"
+        },
+        {
+         "source": "news10k",
+         "quote": "consists primarily of News Corp Australia, News UK and the New York Post"
+        },
+        {
+         "source": "news10k",
+         "quote": "the second largest consumer book publisher in the world"
+        },
+        {
+         "source": "newsdeal",
+         "quote": "approximately 33.1% of News Corp’s Class B common stock"
+        }
+       ]
+      },
+      {
+       "id": "disney",
+       "name": "Disney",
+       "kind": "corporation",
+       "when": "2026",
+       "says": "It owns the ABC network, eight local television stations and 72% of ESPN. The NFL now holds 10% of ESPN.",
+       "evidence": [
+        {
+         "source": "disney10k",
+         "quote": "Domestic: ABC Television Network (ABC Network)",
+         "page": "2"
+        },
+        {
+         "source": "disney10k",
+         "quote": "The Company owns eight television stations",
+         "page": "5"
+        },
+        {
+         "source": "disney10k",
+         "quote": "The entities within the Sports segment are generally owned 72% by the Company",
+         "page": "6"
+        },
+        {
+         "source": "disney10k",
+         "quote": "in exchange for a 10% noncontrolling interest in ESPN"
+        }
+       ]
+      },
+      {
        "id": "skydance",
        "name": "Skydance",
        "kind": "corporation",
@@ -12066,6 +12472,31 @@
          "quote": "two of the industry's most recognized news networks, CBS News and CNN"
         }
        ]
+      },
+      {
+       "id": "nbcu",
+       "name": "NBCUniversal",
+       "kind": "corporation",
+       "when": "December 2026",
+       "says": "Comcast owns NBC, Telemundo and Peacock. It plans to split them off into a separate company in 2027, and says they are not for sale.",
+       "evidence": [
+        {
+         "source": "nbcsplit",
+         "quote": "NBC and Telemundo networks, Peacock, and Bravo"
+        },
+        {
+         "source": "nbcsplit",
+         "quote": "The separation is expected to be completed in about a year."
+        },
+        {
+         "source": "nbcsale",
+         "quote": "the company will not entertain a sale of the unit"
+        }
+       ],
+       "recheck": {
+        "date": "2027-06-30",
+        "why": "Comcast expected the split to be finished about now."
+       }
       },
       {
        "id": "versant",
@@ -12081,23 +12512,6 @@
         {
          "source": "versant",
          "quote": "Versant became an independent public company following its spin-off"
-        }
-       ]
-      },
-      {
-       "id": "tiktok",
-       "name": "TikTok in the U.S.",
-       "kind": "corporation",
-       "when": "January 2026",
-       "says": "Oracle, Silver Lake and MGX each own 15% of the new American company. ByteDance of China kept 19.9%.",
-       "evidence": [
-        {
-         "source": "tiktok",
-         "quote": "has three managing investors, Silver Lake, Oracle and MGX, each holding 15%."
-        },
-        {
-         "source": "tiktok",
-         "quote": "ByteDance retains 19.9% of the Joint Venture."
         }
        ]
       },
@@ -12153,6 +12567,103 @@
      ]
     },
     {
+     "name": "Tech platforms",
+     "points": [
+      {
+       "id": "zuckerberg",
+       "name": "Mark Zuckerberg",
+       "kind": "person",
+       "when": "2025",
+       "says": "Meta’s founder holds most of the votes at the company that runs Facebook and Instagram.",
+       "evidence": [
+        {
+         "source": "meta10k",
+         "quote": "control of a majority of the voting power of our outstanding capital stock by our founder",
+         "page": "13"
+        }
+       ]
+      },
+      {
+       "id": "google",
+       "name": "Larry Page and Sergey Brin",
+       "kind": "person",
+       "when": "2025",
+       "says": "Google’s founders hold most of the votes at Alphabet, the company behind Google Search and YouTube.",
+       "evidence": [
+        {
+         "source": "google10k",
+         "quote": "As of December 31, 2025, Larry Page and Sergey Brin beneficially owned approximately 89.3% of our outstanding Class B stock, which represented approximately 52.7% of the voting power of our outstanding common stock",
+         "page": "21"
+        },
+        {
+         "source": "google10k",
+         "quote": "Search, and YouTube, with broad and growing adoption by users around the world",
+         "page": "4"
+        }
+       ]
+      },
+      {
+       "id": "musk",
+       "name": "Elon Musk",
+       "kind": "person",
+       "when": "2022",
+       "says": "He bought Twitter, now called X. It is now part of SpaceX, where he was set to hold about 82% of the votes after its 2026 stock offering.",
+       "evidence": [
+        {
+         "source": "twitter",
+         "quote": "Elon Musk has acquired Twitter for $44 billion at the agreed upon share price of $54.20 a share."
+        },
+        {
+         "source": "spacex10q",
+         "quote": "real-time information, entertainment, and free speech platform X"
+        },
+        {
+         "source": "spacexs1",
+         "quote": "will hold approximately 82.4% of the voting power of our common stock"
+        }
+       ],
+       "usd": 44000,
+       "amount": "$44 billion"
+      },
+      {
+       "id": "tiktok",
+       "name": "TikTok in the U.S.",
+       "kind": "corporation",
+       "when": "January 2026",
+       "says": "Oracle, Silver Lake and MGX each own 15% of the new American company. ByteDance of China kept 19.9%.",
+       "evidence": [
+        {
+         "source": "tiktok",
+         "quote": "has three managing investors, Silver Lake, Oracle and MGX, each holding 15%."
+        },
+        {
+         "source": "tiktok",
+         "quote": "ByteDance retains 19.9% of the Joint Venture."
+        }
+       ]
+      },
+      {
+       "id": "yahoo",
+       "name": "Yahoo",
+       "kind": "corporation",
+       "when": "2021",
+       "says": "Funds run by Apollo, a private equity firm, bought the web portal and its news pages. Verizon kept 10%.",
+       "evidence": [
+        {
+         "source": "yahoo",
+         "quote": "Apollo Global Management holds a 90% stake, with Verizon retaining the remaining 10%."
+        },
+        {
+         "source": "yahoo",
+         "quote": "in September 2021, for approximately $5 billion"
+        }
+       ],
+       "usd": 5000,
+       "amount": "$5 billion"
+      }
+     ]
+    },
+    {
      "name": "Local news",
      "points": [
       {
@@ -12198,6 +12709,19 @@
        "proof": "record"
       },
       {
+       "id": "gray",
+       "name": "Gray Media",
+       "kind": "corporation",
+       "when": "May 2026",
+       "says": "It has television stations in 120 local markets, which reach about 37% of American homes with a television.",
+       "evidence": [
+        {
+         "source": "gray",
+         "quote": "we served 120 full-power television markets that collectively reach approximately 37% of US television households"
+        }
+       ]
+      },
+      {
        "id": "alden",
        "name": "Alden Global Capital",
        "kind": "corporation",
@@ -12219,6 +12743,41 @@
        ],
        "usd": 633,
        "amount": "$633 million"
+      },
+      {
+       "id": "gannett",
+       "name": "USA TODAY Co.",
+       "kind": "corporation",
+       "when": "2025",
+       "says": "The chain once called Gannett owns USA TODAY and local papers in about 215 communities across 43 states.",
+       "evidence": [
+        {
+         "source": "usatoday10k",
+         "quote": "USA TODAY NETWORK had daily and weekly content brands in approximately 215 local communities across 43 states.",
+         "page": "5"
+        }
+       ]
+      },
+      {
+       "id": "lee",
+       "name": "David Hoffmann and Lee",
+       "kind": "person",
+       "when": "2026",
+       "says": "The billionaire took 53% of Lee Enterprises, which publishes more than 70 newspapers. Months later Lee told its papers to print a three-story profile of him.",
+       "evidence": [
+        {
+         "source": "hoffmann",
+         "quote": "owns 42 titles outright plus a 53% stake in Lee, which publishes 70-plus newspapers"
+        },
+        {
+         "source": "leepages",
+         "quote": "The package should run in your biggest weekend print edition"
+        },
+        {
+         "source": "leepages",
+         "quote": "This upcoming, three-story Hoffmann print spread — and its tone — would not have been our choice"
+        }
+       ]
       },
       {
        "id": "clear",
@@ -12470,6 +13029,25 @@
      ]
     },
     {
+     "name": "What we still don’t know",
+     "points": [
+      {
+       "id": "cianames",
+       "name": "The reporters’ names",
+       "kind": "unknown",
+       "when": "1976",
+       "says": "The CIA would not tell even the Senate committee which news companies its journalists worked for.",
+       "gap": "Withheld",
+       "evidence": [
+        {
+         "source": "ciapress",
+         "quote": "has refused to make public or even available to the Senate committee the names of affiliations"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "name": "When the news got it wrong",
      "points": [
       {
@@ -12569,7 +13147,101 @@
        "usd": 787,
        "amount": "$787 million",
        "proof": "record"
+      }
+     ]
+    },
+    {
+     "name": "What studies found",
+     "points": [
+      {
+       "id": "sinclairstudy",
+       "name": "A study of Sinclair’s stations",
+       "kind": "investigation",
+       "when": "2017",
+       "says": "Researchers compared 743 stations. After Sinclair bought one, national politics got about 25% more time, mostly at the cost of local politics, and the wording moved to the right.",
+       "evidence": [
+        {
+         "source": "sinclairstudy",
+         "quote": "local news coverage of 743 stations nationwide"
+        },
+        {
+         "source": "sinclairstudy",
+         "quote": "increased the time allocated to national politics by about 25%"
+        },
+        {
+         "source": "sinclairstudy",
+         "quote": "at the expense of local political news"
+        },
+        {
+         "source": "sinclairstudy",
+         "quote": "stations did indeed show a rightward political shift after Sinclair acquired them"
+        }
+       ]
       },
+      {
+       "id": "journalists",
+       "name": "Which party reporters pick",
+       "kind": "investigation",
+       "when": "2022",
+       "says": "In a survey of 1,600 American journalists, about 36% said they were Democrats and 3.4% Republicans. About half said they were independents.",
+       "evidence": [
+        {
+         "source": "journalists",
+         "quote": "The final sample consists of 1,600 journalists."
+        },
+        {
+         "source": "journalists",
+         "quote": "the percentage of full-time U.S. journalists who claim to be Democrats has increased 8 percentage points in 2022",
+         "page": "11"
+        },
+        {
+         "source": "journalists",
+         "quote": "to about 36 percent, a figure higher than the overall population percentage of 27 percent",
+         "page": "11"
+        },
+        {
+         "source": "journalists",
+         "quote": "Journalists who said they were Republicans",
+         "page": "11"
+        },
+        {
+         "source": "journalists",
+         "quote": "continued to drop from 18 percent in 2002 and 7.1 percent in 2013 to 3.4 percent in 2022",
+         "page": "11"
+        },
+        {
+         "source": "journalists",
+         "quote": "About half of all journalists (51.7 percent) said they were Independents",
+         "page": "11"
+        }
+       ]
+      },
+      {
+       "id": "influencers",
+       "name": "News influencers",
+       "kind": "investigation",
+       "when": "2024",
+       "says": "Among popular news influencers studied by Pew, 27% openly leaned right and 21% leaned left. About half showed no clear side.",
+       "evidence": [
+        {
+         "source": "influencers",
+         "quote": "Slightly more news influencers explicitly identify as Republican, conservative or pro-Donald Trump (27% of news influencers)"
+        },
+        {
+         "source": "influencers",
+         "quote": "than Democratic, liberal or pro-Kamala Harris (21%)"
+        },
+        {
+         "source": "influencers",
+         "quote": "About half of influencers do not express any clear political orientation."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "News with no private owner",
+     "points": [
       {
        "id": "ap",
        "name": "The Associated Press",
@@ -12581,23 +13253,117 @@
          "quote": "The Associated Press, or AP, is an American nonprofit news cooperative owned by 1,500 U.S. newspaper members."
         }
        ]
+      },
+      {
+       "id": "bbc",
+       "name": "The BBC",
+       "kind": "organization",
+       "when": "December 2026",
+       "says": "British households pay for it. The government now proposes £150 a year from every household, and to stop choosing board members, except the chair.",
+       "evidence": [
+        {
+         "source": "bbcpaper",
+         "quote": "an annual £150 national media licence, paid by all households"
+        },
+        {
+         "source": "bbcpaper",
+         "quote": "Ending government appointment of BBC Board members, aside from the Chair"
+        },
+        {
+         "source": "bbcpaper",
+         "quote": "The new Charter will take effect on 1 January 2028"
+        }
+       ],
+       "recheck": {
+        "date": "2028-01-01",
+        "why": "The BBC’s new charter is due to take effect."
+       }
+      },
+      {
+       "id": "fees",
+       "name": "Germany and Japan",
+       "kind": "organization",
+       "when": "2018",
+       "says": "Households pay a monthly fee for public broadcasters in Germany and for NHK in Japan. In 2018 the German fee was €17.50.",
+       "evidence": [
+        {
+         "source": "tvfees",
+         "quote": "Every household currently pays a monthly fee of €17.50"
+        },
+        {
+         "source": "tvfees",
+         "quote": "the state has to remain neutral"
+        },
+        {
+         "source": "tvfees",
+         "quote": "any household that owns a television must pay NHK reception fees"
+        },
+        {
+         "source": "tvfees",
+         "quote": "gives financial autonomy to NHK by imposing fees on people who own televisions"
+        }
+       ]
+      },
+      {
+       "id": "taxes",
+       "name": "Canada and Australia",
+       "kind": "organization",
+       "when": "2026",
+       "says": "Tax money pays for most of the CBC and Australia’s ABC. The law in each country protects their independence from the government that pays.",
+       "evidence": [
+        {
+         "source": "cbc",
+         "quote": "the Corporation’s primary revenue source is the parliamentary appropriation"
+        },
+        {
+         "source": "cbc",
+         "quote": "The Broadcasting Act 1991 guarantees CBC/Radio-Canada’s editorial independence in statutory terms."
+        },
+        {
+         "source": "abcau",
+         "quote": "accounting for more than 95% of its total income"
+        },
+        {
+         "source": "abcau",
+         "quote": "expressly forbidding government or political interference in programming decisions"
+        }
+       ],
+       "proof": "reported"
       }
      ]
     },
     {
-     "name": "What we still don’t know",
+     "name": "Check it yourself",
      "points": [
       {
-       "id": "cianames",
-       "name": "The reporters’ names",
-       "kind": "unknown",
-       "when": "1976",
-       "says": "The CIA would not tell even the Senate committee which news companies its journalists worked for.",
-       "gap": "Withheld",
+       "id": "fccfiles",
+       "name": "Look up a TV or radio station",
+       "kind": "government",
+       "says": "Broadcast stations report who owns them every other year, and when they are sold. Search the call letters at publicfiles.fcc.gov and open “Ownership Reports.”",
        "evidence": [
         {
-         "source": "ciapress",
-         "quote": "has refused to make public or even available to the Senate committee the names of affiliations"
+         "source": "fccfiles",
+         "quote": "reflect what entities and individuals hold \"attributable\" interests in a broadcast station"
+        },
+        {
+         "source": "fccfiles",
+         "quote": "These reports are filed every other year and in connection with the sale of a broadcast station"
+        }
+       ]
+      },
+      {
+       "id": "edgar",
+       "name": "Look up a public company",
+       "kind": "government",
+       "says": "Search its name on EDGAR, the SEC’s free site. The proxy statement (DEF 14A) lists everyone who holds more than 5% of a class of voting shares. The annual report (10-K) describes the business.",
+       "evidence": [
+        {
+         "source": "edgar",
+         "quote": "free public access to corporate information"
+        },
+        {
+         "source": "edgar",
+         "quote": "any person or group that beneficially owns more than five percent of any class of the company’s voting securities"
         }
        ]
       }
@@ -12747,6 +13513,85 @@
       {
        "source": "ciapress",
        "quote": "has refused to make public or even available to the Senate committee the names of affiliations"
+      }
+     ]
+    },
+    {
+     "from": "murdoch",
+     "to": "newscorp",
+     "says": "The family company votes its News Corp shares the way his side decides.",
+     "evidence": [
+      {
+       "source": "newsproxy",
+       "quote": "by the managing director of Cruden 2 appointed by Lachlan Murdoch",
+       "page": "23"
+      }
+     ]
+    },
+    {
+     "from": "roberts",
+     "to": "nbcu",
+     "says": "He holds a third of the votes at Comcast, which owns NBC.",
+     "evidence": [
+      {
+       "source": "comcast",
+       "quote": "had sole voting power over 33 1/3% of the combined voting power of our two classes of voting common stock",
+       "page": "15"
+      }
+     ]
+    },
+    {
+     "from": "roberts",
+     "to": "blavatnik",
+     "says": "He agreed to sell his Versant shares to Blavatnik.",
+     "evidence": [
+      {
+       "source": "blavatnik",
+       "quote": "Comcast chairman Brian Roberts has agreed to sell his stake in Versant to Warner Music Group owner Len Blavatnik"
+      }
+     ]
+    },
+    {
+     "from": "blavatnik",
+     "to": "versant",
+     "says": "If the sale is cleared, he will hold a third of the votes.",
+     "evidence": [
+      {
+       "source": "blavatnik",
+       "quote": "giving the billionaire a third of the voting power at the parent company of MS NOW and CNBC"
+      }
+     ]
+    },
+    {
+     "from": "disney",
+     "to": "abc15",
+     "says": "Disney’s network paid to settle the president’s lawsuit.",
+     "evidence": [
+      {
+       "source": "settle",
+       "quote": "ABC News agreed to pay $15 million toward Trump's presidential library"
+      }
+     ]
+    },
+    {
+     "from": "disney",
+     "to": "kimmel",
+     "says": "Disney’s network took the show off, then brought it back.",
+     "evidence": [
+      {
+       "source": "settle",
+       "quote": "By Monday, ABC said the show would be back on starting Tuesday."
+      }
+     ]
+    },
+    {
+     "from": "sinclair",
+     "to": "sinclairstudy",
+     "says": "The study followed stations that Sinclair bought in 2017.",
+     "evidence": [
+      {
+       "source": "sinclairstudy",
+       "quote": "increased the time allocated to national politics by about 25%"
       }
      ]
     }
@@ -17205,6 +18050,12 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-22",
+   "web": "who-owns-the-media",
+   "point": "blavatnik",
+   "says": "Len Blavatnik agreed to buy a third of the votes at the owner of MS NOW and CNBC."
+  },
   {
    "date": "2026-12-17",
    "web": "jeffrey-epstein",
