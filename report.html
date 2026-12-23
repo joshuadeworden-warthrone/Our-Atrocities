@@ -20,8 +20,7 @@
 <textarea id="report-source" name="source" rows="2" maxlength="2000" aria-describedby="hint-source"></textarea>
 <fieldset><legend>About you <span class="optional">Optional</span></legend>
 <label for="report-name">Name</label><input id="report-name" name="name" type="text" maxlength="100" autocomplete="name">
-<label for="report-email">Email</label><p class="hint" id="hint-email">Only if you want a reply. We never publish it.</p><input id="report-email" name="email" type="email" maxlength="200" autocomplete="email" aria-describedby="hint-email">
-<label class="report-check"><input id="report-credit" name="credit" type="checkbox" value="Yes, use my name on the corrections page"> <span>If you make the change, thank me by name on the corrections page.</span></label></fieldset>
+<label for="report-email">Email</label><p class="hint" id="hint-email">Only if you want a reply. We never publish it.</p><input id="report-email" name="email" type="email" maxlength="200" autocomplete="email" aria-describedby="hint-email"></fieldset>
 <div class="report-send"><button class="btn primary" id="report-submit" type="submit">Send report</button><p id="report-status" role="status"></p></div>
 <div id="report-failed" class="report-failed" tabindex="-1" hidden><h2>Your report was not confirmed</h2><p id="report-failed-why"></p><p>Nothing you wrote has been lost. Try again, or copy your report and <a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=report-error.yml" target="_blank" rel="noopener">post it on GitHub</a>, which is public and needs an account.</p><button class="btn secondary" type="button" id="report-copy">Copy my report</button></div>
 </form>
