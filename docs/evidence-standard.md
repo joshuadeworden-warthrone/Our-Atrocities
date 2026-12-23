@@ -9,6 +9,7 @@ An event is included when **all three** are true:
 1. **It happened, and the core facts are documented** by at least one Tier 1 or Tier 2 source (see section 2).
 2. **A state, or an organized group, was responsible**, or it is a protest or restriction tied to such an action. Non-state perpetrators (armed groups, militias, religious or political movements, criminal groups such as illegal miners) qualify when Tier 1 or 2 sources document their responsibility (Joshua, Dec 17 2026; this settles earlier questions about ISIS, the RSF and Haximu). Name the group as the responsible party, and note any state that armed, protected or failed to stop it.
    **Exception: documented corporate cover-ups.** A company or industry can be the responsible party when a court, government inquiry or the company's own released documents show that it knowingly hid serious harm to the public (for example the tobacco industry hiding the link between smoking and cancer). These appear in Covert & theories with the party named as the company or industry, never as a state.
+   **Private contractors (Joshua, Dec 23 2026).** Harm by a private contractor counts as a state's responsibility when that state hired the contractor and the harm happened while doing the job it was hired for. Name both: the company (and its staff) as one responsible party, and the state with the agency that hired and oversaw it as another. Example: Nisour Square (Blackwater guards on a State Department contract).
 3. **It falls into one of the event types** in section 4.
 
 Scale alone does not qualify an event. Size is recorded and filterable, not a gate.
@@ -234,3 +235,20 @@ How to apply it:
 - **Something that merely happened to a person** is not a fault and is not listed.
 
 Nothing is left out because it is mild. When a line moves, its references in `data/people-tags.json` move too (`b1` is the second line of The bad, `f0` the first of Criticism and faults).
+
+## 15. "Verify this" (Joshua, Dec 23 2026)
+
+Every record page has a "Verify this" button. It lists each statement in the record beside the source given for it. `scripts/verify_panel.mjs` writes it from the data each time the pages are built, so there is nothing extra to fill in.
+
+| Label | When it appears |
+|---|---|
+| Source's words shown | A passage was copied into `data/evidence/` (section 11), or the statement is a quotation from a source we read |
+| Source read, no passage saved yet | At least one source cited for the statement has a `link_status` that says it was opened and read |
+| Source cited, not fully read yet | A source is cited, but its `link_status` says it was not opened, only partly read, or is unclear |
+| No source linked yet | The sentence has no `[sN]` marker and its item has no source |
+
+Rules:
+- Never write a passage or a date to fill a gap. The gap is what the reader should see.
+- The date shown is the date in the source's `link_status`. It is when the source was read, not when that one sentence was checked. Only a claim record gives a date for a sentence.
+- Start `link_status` with "opened and read" only when that is true. Any other opening words count as not fully read.
+- To move a statement up, cite it with `[sN]`, read the source, then add a claim record with the passage.

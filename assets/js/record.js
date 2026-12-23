@@ -61,8 +61,28 @@
       if (wantsClaim) { wantsClaim = false; plainAddress(); }
       update();
     }
+    // "Verify this": every statement beside its source. The words are already in the page (scripts/verify_panel.mjs).
+    var verify = document.getElementById('verify'), waiting = false;
+    function openVerify() {
+      // The window repeats the account, so a content note is still answered first.
+      if (!open()) { waiting = true; var ack = document.getElementById('ack'); ack.scrollIntoView({ block: 'center' }); ack.focus({ preventScroll: true }); return; }
+      waiting = false; if (!verify.open) verify.showModal(); root.classList.add('is-verifying');
+      verify.querySelector('h2').focus({ preventScroll: true });
+    }
+    document.querySelectorAll('[data-verify]').forEach(function (a) { a.addEventListener('click', function (ev) { if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); ev.stopPropagation(); openVerify(); }); });
+    verify.addEventListener('close', function () { root.classList.remove('is-verifying'); if (location.hash === '#verify') try { history.replaceState(history.state, '', location.pathname); } catch (e) {} });
+    verify.addEventListener('click', function (ev) {
+      if (ev.target === verify || ev.target.closest('.verify-close')) { verify.close(); return; }
+      var src = ev.target.closest('[data-verify-ref]'), show = ev.target.closest('[data-verify-show]');
+      if (src) { ev.preventDefault(); ev.stopPropagation(); verify.close(); var li = document.getElementById(src.dataset.verifyRef); li.scrollIntoView({ block: 'center' }); li.focus({ preventScroll: true }); li.classList.add('flash'); setTimeout(function () { li.classList.remove('flash'); }, 1500); return; }
+      if (!show) return;
+      var want = show.dataset.verifyShow;
+      verify.querySelectorAll('[data-verify-show]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === show)); });
+      verify.querySelectorAll('.verify-row').forEach(function (r) { r.hidden = !!want && r.dataset.state !== want; });
+      verify.querySelectorAll('.verify-group').forEach(function (g) { g.hidden = !g.querySelector('.verify-row:not([hidden])'); });
+    });
     on('#ack', function () {
-      el.classList.add('is-read'); store.set(READ, (store.get(READ) || []).concat(id)); begin();
+      el.classList.add('is-read'); store.set(READ, (store.get(READ) || []).concat(id)); begin(); if (waiting) { openVerify(); return; }
       var target = location.hash && document.getElementById(location.hash.slice(1)), first = el.querySelector('.record-text h3') || el.querySelector('.record-text');
       if (target) target.scrollIntoView(); else { first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true }); }
     });
@@ -103,5 +123,6 @@
     window.addEventListener('beforeprint', function () { folded = [].filter.call(el.querySelectorAll('details:not([open]):not(.record-menu)'), function (d) { d.open = true; return true; }); });
     window.addEventListener('afterprint', function () { folded.forEach(function (d) { d.open = false; }); folded = []; });
     if (open()) begin();
+    if (location.hash === '#verify') openVerify();
   });
 })();
