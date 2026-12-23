@@ -5589,6 +5589,277 @@
       "themes": [
         "war"
       ]
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-23",
+      "changelog": [
+        {
+          "date": "2026-12-23",
+          "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        }
+      ],
+      "id": "mohamed-hadid",
+      "name": "Mohamed Hadid",
+      "event": "occupation-1967-settlements",
+      "role": "Says his family was locked out of its home in Safad by refugees it had taken in",
+      "life": "born November 1948 in Nazareth; later settled in the United States",
+      "location": {
+        "name": "Safad",
+        "lat": 32.966,
+        "lng": 35.496
+      },
+      "summary": "Mohamed Hadid says his parents gave shelter to Jewish refugees in their home in Safad, and that those guests locked the family out in 1948. It is the family's own account. The fall of Safad and the flight of its Arab residents are well documented, but the timing raises a question that is not settled.",
+      "story": [
+        "This is the family's account, as Mohamed Hadid has told it in public. He says that his father, Anwar, took in Jewish families who had come by ship to Haifa from Europe, and hosted them in the family's home in Safad. [s1] He has said that they stayed for two years. [s2]",
+        "Hadid was born in Nazareth in November 1948. [s3] He says that he was nine days old when his mother brought him and his sister back to Safad, and that the guests locked the family out. [s3] By his account she was refused even a blanket for the baby. [s1] [s3] The family became refugees in Syria. [s1] [s2] They later lived in Tunisia and Greece before they moved to the Washington area. [s4]",
+        "What the records show: Safad fell to Jewish forces on May 10 to 11, 1948, about six months before he was born. [s5] [s6] The town had about 10,000 Arab residents. A Palestinian memoir says that they were expelled. An Israeli-side history says that they fled despite assurances they would not be harmed. [s7] [s6] Nazareth surrendered on July 16, 1948, and its people were not driven out. [s7]",
+        "So his mother's return would have come about six months after nearly all of Safad's Arab residents had gone. No record that confirms or rules out the lockout was found for this page.",
+        "His tellings also differ. In 2023 he was reported as saying that the family was reunited in Syria after several days. [s1] In a later interview he said that his father was put on a truck to Egypt and that they were apart for a year and a half. [s8] A critic writing on a Times of Israel blog has pointed to contradictions between his versions, including an older magazine profile that tells the departure differently. [s9]",
+        "His daughters Bella and Gigi are among the best-known people to speak publicly about their Palestinian family. In November 2023 Bella shared her father's story on his birthday. [s3] In 2024 the sisters gave $1 million, split equally among Heal Palestine, the Palestine Children's Relief Fund, World Central Kitchen and the UN agency UNRWA. [s10] In January 2026 Bella and the actor Pedro Pascal hosted a concert that raised $5.5 million for medical and children's charities working in Sudan and Palestine. [s11] That November she gave $50,000 for winter tent kits for 100 families in Gaza. [s12]",
+        "Bella has said that companies stopped working with her because of her support for Palestinians. [s13] In July 2024 Adidas withdrew an ad that showed her in a shoe first made for the 1972 Munich Olympics, where Israeli athletes were killed. The American Jewish Committee had criticized the choice of what it called \"a vocal anti-Israel model.\" [s14] She said she would never knowingly take part in work linked to a tragedy, and Adidas apologized. [s15] [s14]",
+        "She has also been criticized for joining the chant \"From the river to the sea, Palestine will be free\" in May 2021. Israel's official account said that it calls for the elimination of Israel. Supporters say that it calls for Palestinian freedom. [s16] A newspaper ad that month said that she and Gigi had \"vilified the Jewish state.\" [s17] Bella wrote then, \"I will not stand to hear people talk badly about Jewish people through all of this.\" [s18]"
+      ],
+      "quotes": [
+        {
+          "quote": "They were our guest for 2 years till they made us refugees.",
+          "speaker": "Mohamed Hadid, on Instagram",
+          "date": "2015-12",
+          "source_id": "s2"
+        },
+        {
+          "quote": "And really, the downfall is what? That I lose my job?",
+          "speaker": "Bella Hadid, his daughter, to GQ",
+          "date": "2022-08",
+          "source_id": "s13"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1948-05-11",
+          "text": "Safad falls. Nearly all of its Arab residents leave.",
+          "source_id": "s5"
+        },
+        {
+          "date": "1948-07-16",
+          "text": "Nazareth surrenders.",
+          "source_id": "s7"
+        },
+        {
+          "date": "1948-11",
+          "text": "Mohamed Hadid is born in Nazareth. By his account, the family is locked out of its home in Safad nine days later.",
+          "source_id": "s3"
+        },
+        {
+          "date": "2015-12",
+          "text": "He describes the family's story on Instagram.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2024-06",
+          "text": "Bella and Gigi give $1 million to four aid groups.",
+          "source_id": "s10"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Mohamed Hadid, father of famed models, sees parallels between 1948 Nakba and modern-day Gaza (November 28, 2023)",
+          "publisher": "Anadolu Agency",
+          "url": "https://www.aa.com.tr/en/middle-east/mohamed-hadid-father-of-famed-models-sees-parallels-between-1948-nakba-and-modern-day-gaza/3066942",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Gigi Hadid's father details refugee history in Syria (December 31, 2015)",
+          "publisher": "Mondoweiss",
+          "url": "https://mondoweiss.net/2015/12/palestinian-details-refugee/",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Bella Hadid's birthday tribute to her father, Mohamed Hadid (November 7, 2023)",
+          "publisher": "Arab News",
+          "url": "https://www.arabnews.com/node/2404606/lifestyle",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s4",
+          "tier": 3,
+          "title": "Pathbreakers of Arab America: Mohamed Anwar Hadid (April 2, 2025)",
+          "publisher": "Arab America",
+          "url": "https://www.arabamerica.com/pathbreakers-of-arab-america-mohamed-anwar-hadid",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Operation Yiftach",
+          "publisher": "Interactive Encyclopedia of the Palestine Question (Institute for Palestine Studies)",
+          "url": "https://palquest.org/node/25297",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s6",
+          "tier": 3,
+          "title": "The War of Independence: Operation \"Yiftach\"",
+          "publisher": "Jewish Virtual Library",
+          "url": "https://jewishvirtuallibrary.org/politics-wing/peace-process/conflict-and-violence-military-operations-and-conflicts/operation-ldquo-yiftach-rdquo-april-1948",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Elias Srouji, The Last Days of \"Free Galilee\": Memories of 1948",
+          "publisher": "Institute for Palestine Studies",
+          "url": "https://www.palestine-studies.org/en/node/41376",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Interview with Mohamed Hadid",
+          "publisher": "Enigma",
+          "url": "https://www.enigma-mag.com/mohamed-hadid-2/",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s9",
+          "tier": 3,
+          "title": "Ilana K. Levinsky, Beware of a Wolf in Sheep's Clothing: Mohamed Hadid's Polemic on His Palestine (July 11, 2020, opinion)",
+          "publisher": "The Times of Israel Blogs",
+          "url": "https://blogs.timesofisrael.com/beware-of-a-wolf-in-sheeps-clothing-mohamed-hadids-polemic-on-his-palestine/",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Hadids donating $1 million to aid Palestinian families (June 1, 2024)",
+          "publisher": "RTÉ (PA news agency)",
+          "url": "https://www.rte.ie/entertainment/2024/0601/1452573-hadids-donating-1-million-to-aid-palestinian-families",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Mustafa's Artists for Aid concert in Los Angeles (January 2026)",
+          "publisher": "Billboard Canada",
+          "url": "https://ca.billboard.com/music/music-news/mustafa-artists-for-aid-los-angeles",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Shawn Mendes, Bella Hadid speak out on Gaza (November 13, 2026)",
+          "publisher": "Arab News",
+          "url": "https://www.arabnews.com/art-culture/shawn-mendes-bella-hadid-speak-out-on-gaza-3011596",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Bella Hadid on Palestine support and losing modelling jobs (August 18, 2022)",
+          "publisher": "Middle East Eye",
+          "url": "https://www.middleeasteye.net/news/bella-hadid-palestine-support-losing-modelling-jobs",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Adidas apologizes to Bella Hadid following backlash over shoe ad linked to 1972 Munich Olympics (July 2024)",
+          "publisher": "CBS News",
+          "url": "https://www.cbsnews.com/amp/news/adidas-apologizes-bella-hadid-sl72-1972-munich-olympics-ad-backlash-asap-nas-jules-kounde-suing-company",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Bella Hadid responds to backlash over controversial Adidas campaign (July 2024)",
+          "publisher": "Good Morning America",
+          "url": "https://www.goodmorningamerica.com/style/story/bella-hadid-responds-backlash-controversial-adidas-campaign-112398827",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Did Bella Hadid Use Antisemitic Language at Protest for Palestine? (May 2021)",
+          "publisher": "Snopes",
+          "url": "https://www.snopes.com/fact-check/bella-hadid-anti-semitic-palestine/",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "NYT Ad Slams Dua Lipa, Hadid Sisters for Anti-Israel Rhetoric (May 25, 2021)",
+          "publisher": "Jewish Journal",
+          "url": "https://jewishjournal.com/news/337030/nyt-ad-slams-dua-lipa-hadid-sisters-for-anti-israel-rhetoric/",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "Bella Hadid states she does not condone antisemitism after criticism for now-deleted post (May 2021)",
+          "publisher": "Yahoo News",
+          "url": "https://news.yahoo.com/bella-hadid-states-she-does-182211335.html",
+          "archived_url": "",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "contested",
+      "family_wishes": "",
+      "review_notes": [
+        "The lockout rests on the family's own account. Find an independent record of the family's home in Safad and when they left it.",
+        "Open the 1988 Regardie's profile and the 1989 Washington Post profile and obituary of Anwar Hadid (blocked here) and compare their accounts of 1948."
+      ],
+      "additions": [
+        "His birthday is given as November 6, 1948 by his daughter and as November 1 in one interview."
+      ],
+      "themes": [
+        "displaced",
+        "protest"
+      ],
+      "events": [
+        "nakba-1948"
+      ]
     }
   ]
 }
