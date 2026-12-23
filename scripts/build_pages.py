@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261227r"
+ASSET_V = "20261227kr"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -653,6 +653,8 @@ def main():
     import build_web
     web = build_web.build()
     topics = build_web.build_topics()
+    import build_web_front
+    build_web_front.write(topics, web)
     build_web.write_near(web, topics)
     build_web.write_lessons(web, topics)
     print(f"Wrote data/web.json: {len(web['nodes'])} entries, {len(web['links'])} links")
