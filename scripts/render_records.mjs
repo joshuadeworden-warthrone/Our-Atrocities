@@ -28,6 +28,27 @@ function section(e) {
 const plain = html => html.replace(/<[^>]*>/g, '').trim();
 const fact = (name, value, cls) => value ? `<div${cls ? ` class="${cls}"` : ''}><dt>${name}</dt><dd>${value}</dd></div>` : '';
 
+// The records that share one timeline, map and chart (gaza-timeline.html). On these, every passage with a number says when its sources were last read.
+const shared = data('gaza-timeline', {records: [], number_dates: {}});
+const day = iso => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'});
+function checkedLine(dates) {
+  const d = [...new Set(dates.filter(Boolean))].sort();
+  return d.length ? `Numbers last checked ${day(d[0])}${d.length > 1 ? ` to ${day(d[d.length - 1])}` : ''}` : '';
+}
+function withDates(e, html) {
+  const read = Object.fromEntries((e.sources || []).map(s => [`src-${e.id}-${s.id}`, s.checked]));
+  return html.replace(/<(p|li|blockquote)( [^>]*)?>((?:(?!<\/?(?:p|li|blockquote|ol|ul)[ >]).)*)<\/\1>/gs, (all, tag, attrs = '', text) => {
+    const refs = [...text.matchAll(/data-source-ref="([^"]+)"/g)].map(m => read[m[1]]);
+    if (!refs.length || !/\d/.test(text.replace(/<a [^>]*class="ref".*?<\/a>/gs, '').replace(/<cite>.*?<\/cite>/gs, '').replace(/<[^>]*>/g, ''))) return all;
+    return `<${tag}${attrs}>${text}<small class="num-checked">${checkedLine(refs)}</small></${tag}>`;
+  });
+}
+function timelineBox(e) {
+  return `<nav class="record-timeline" aria-label="Shared timeline"><b>One story across four records</b><ol>` +
+    shared.records.map(r => `<li>${r.id === e.id ? `<span aria-current="page">${esc(r.short)}</span>` : `<a href="events/${esc(r.id)}.html">${esc(r.short)}</a>`}</li>`).join('') +
+    `</ol><a class="record-timeline-go" href="gaza-timeline.html">See the shared timeline, map and yearly chart</a></nav>`;
+}
+
 // Gives each heading an address (#what-happened) and lists it for the menu, with the number of sources that section cites.
 function sections(html, menu, used) {
   return html.split(/(?=<h3>)/).map(part => {
@@ -51,8 +72,13 @@ function photo(e) {
   return `<figure class="record-photo"><img ${src} alt="${esc(m.alt || '')}" onerror="this.closest('figure').remove()"><figcaption>${esc(m.caption || '')} <a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.credit || 'Source')}</a></figcaption></figure>`;
 }
 
+const sources_checked = e => ((e.sources || []).find(s => s.id === shared.number_dates[e.id]) || {}).checked;
+
 function render(e) {
   const good = Story.isGood(e), parts = S.storyParts(e), [cat, catName] = section(e);
+  const inShared = shared.records.some(r => r.id === e.id);
+  if (inShared) for (const k of ['intro', 'body']) parts[k] = withDates(e, parts[k]);
+  const killedRead = inShared && sources_checked(e);
   const parent = e.parent && events.find(x => x.id === e.parent), sources = e.sources || [], place = Research.precision(e), web = near.near[e.id];
   const killed = Story.killedText(e), helped = good && Story.amountText(e.scale && e.scale.affected);
   const primary = sources.filter(s => s.tier === 1).length, archived = sources.filter(s => s.archived_url).length;
@@ -86,7 +112,7 @@ function render(e) {
     `<div class="record-tools">${Research.saveButton('record', e.id)}<button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button><button type="button" data-print="1">Print</button><button type="button" data-cite-title="${esc(e.title)}" data-cite-path="events/${esc(e.id)}.html" data-cite-date="${esc((e.changelog || []).map(c => c.date || '').sort().pop() || '')}">Cite this page</button><a class="record-board" href="workspace.html#board&add=${encodeURIComponent(e.id)}">Use as evidence</a></div></div>` +
     photo(e) + `</header>`;
   h += `<section class="record-facts" aria-label="Key facts"><dl>` +
-    (good ? fact('Helped', esc(helped)) : fact('Killed', esc(killed), killed === 'Not estimated' ? 'is-none' : 'is-toll')) +
+    (good ? fact('Helped', esc(helped)) : fact('Killed', esc(killed) + (killedRead ? `<small class="num-checked">${checkedLine([killedRead]).replace('Numbers last', 'Last')}</small>` : ''), killed === 'Not estimated' ? 'is-none' : 'is-toll')) +
     fact(good ? 'Done by' : 'Responsible', esc((e.responsible || []).map(r => r.party + (r.unit ? ` (${r.unit})` : '')).join('; ')), 'is-wide') +
     fact('Location', `<span class="${place.exact ? 'exact' : 'uncertain'}">${esc(place.label)}</span> <a class="record-hint" href="glossary.html">What location precision means</a>`) +
     fact('Evidence', esc(Story.evidenceLabel[e.evidence_strength] || 'Not assessed')) +
@@ -95,6 +121,7 @@ function render(e) {
     fact('Source citations', `${sources.length} <span class="record-hint">${primary} ${primary === 1 ? 'primary record' : 'primary records'}</span> <span class="record-hint">${archived} ${archived === 1 ? 'archived link' : 'archived links'}</span>`, 'is-sources') + `</dl>` +
     `<details class="oa-evidence-explainer"><summary>Understand these classifications</summary><p>Evidence strength describes the support for the claim. Editorial status describes the archive’s own review process. Legal record indicates whether separate court material is present; it does not determine guilt or innocence. Source counts are not a measure of certainty.</p>` +
     `<p>${e.last_checked ? `Recorded review date: ${esc(e.last_checked)}. ` : 'No recorded review date. '}</p><a href="methodology.html">Read the full evidence standard</a></details></section>`;
+  if (inShared) h += timelineBox(e);
   if (note) h += `<div class="warning"><p><b>Content note.</b> <span>This account describes killing and abuse in factual detail.</span></p><button type="button" id="ack">Continue reading</button></div>`;
   h += `<div class="oa-reading-progress" role="progressbar" aria-label="Reading position in this record" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span><small>0% through article</small></div>`;
   h += `<div class="record-body"><details class="record-menu" open><summary>In this record</summary><nav aria-label="In this record"><a class="menu-verify" href="${here}#verify" data-verify>Verify this</a><ol>${menu.map(line).join('')}</ol>` +
