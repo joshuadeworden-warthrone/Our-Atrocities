@@ -24926,6 +24926,10 @@
       {
         "date": "2026-12-23",
         "change": "Added what came before October 7, false claims about the attack beside the verified facts, and Hamas's statements beside the records. The two booklet quotes moved into that comparison. 28 new sources."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Replaced second-hand sources with originals where they could be opened: the Shin Bet's own statement, published translations of three captured Hamas documents and the army's Be'eri inquiry. Added that an outside panel found most army inquiries inadequate. The source list names the originals that could not be opened."
       }
     ],
     "id": "october-7-attack",
@@ -24981,7 +24985,7 @@
     "sections": {
       "what_happened": "On October 7, 2023, fighters led by Hamas's armed wing broke through the Gaza perimeter fence and attacked Israeli army posts, kibbutzim, towns and the Nova music festival [s1] [s2]. They killed about 1,200 people, most of them civilians, and took 251 people to Gaza as hostages [s2].",
       "who_was_affected": "Israeli civilians, including children and older people, foreign workers, and soldiers and police [s2]. HRW, using AFP data, counts 815 civilians among 1,195 killed [s2]. 251 civilians and security personnel were taken hostage; the last 20 living hostages were released in October 2025 [s2] [s10].",
-      "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes [s1]. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack [s2]. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped [s3]. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024 [s5]. Israel had warnings [s6]. More than a year before the attack, Israeli intelligence obtained Hamas's roughly 40-page battle plan, code-named 'Jericho Wall', which officials judged aspirational; in July 2023 a veteran analyst warned that the gap had narrowed and Hamas might carry out part of the plan after a training exercise, and her warnings were not heeded (New York Times, December 2023) [s6]. Female surveillance soldiers at the Nahal Oz base reported Hamas drills near the fence, including training to kidnap soldiers, and say they got no response; 15 of them were killed and seven taken on October 7 [s8]. Israel's Shin Bet security agency concluded in March 2025 that a policy of keeping calm with Hamas had allowed a massive buildup, that Qatari money meant for Gaza's civil government was diverted to Hamas's military wing, and that warning signs in the hours before the attack were dismissed [s7]. The army's own inquiries, released February 27, 2025, found it had misjudged Hamas's intentions, underestimated its capabilities and was unprepared for a surprise attack [s9].",
+      "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes [s1]. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack [s2]. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped [s3]. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024 [s5]. Israel had warnings [s6]. More than a year before the attack, Israeli intelligence obtained Hamas's roughly 40-page battle plan, code-named 'Jericho Wall', which officials judged aspirational; in July 2023 a veteran analyst warned that the gap had narrowed and Hamas might carry out part of the plan after a training exercise, and her warnings were not heeded (New York Times, December 2023) [s6]. Female surveillance soldiers at the Nahal Oz base reported Hamas drills near the fence, including training to kidnap soldiers, and say they got no response; 15 of them were killed and seven taken on October 7 [s8]. Israel's Shin Bet security agency concluded in March 2025 that a policy of keeping calm with Hamas had allowed a massive buildup, that Qatari money meant for Gaza's civil government was diverted to Hamas's military wing, and that warning signs in the hours before the attack were dismissed [s7] [s76]. Its chief wrote that the massacre would have been prevented if the agency had acted differently [s76]. The army's own inquiries, released February 27, 2025, found it had misjudged Hamas's intentions, underestimated its capabilities and was unprepared for a surprise attack [s9]. Its inquiry into Kibbutz Be'eri said the army “failed in its mission to protect the residents” [s80]. In November 2025 an outside panel chosen by the army chief judged most of the main army inquiries inadequate [s81].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -25104,7 +25108,8 @@
         "url": "https://www.pbs.org/newshour/world/israels-army-admits-failures-on-oct-7-and-says-it-underestimated-hamas-capabilities",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "reliability": "News report of the army's findings. Of the inquiries, only the one on Kibbutz Be'eri was found on the army's English site."
       },
       {
         "id": "s10",
@@ -25347,17 +25352,6 @@
         "link_status": "opened and read; claims checked 2026-12-23"
       },
       {
-        "id": "s33",
-        "tier": 2,
-        "title": "Hamas documents: Oct. 7 aimed to block Israel-Saudi peace (18 May 2025)",
-        "publisher": "JNS, on a Wall Street Journal report",
-        "url": "https://www.jns.org/israel-news/hamas-docs-oct-7-aimed-to-block-israel-saudi-peace",
-        "archived_url": "",
-        "checked": "2026-12-23",
-        "link_status": "opened and read; claims checked 2026-12-23",
-        "reliability": "Second-hand account of minutes recovered by the Israeli army. It does not describe any independent verification."
-      },
-      {
         "id": "s34",
         "tier": 2,
         "title": "Burn towns, slaughter, broadcast: 2022 Sinwar memo said to detail Hamas plan for Oct. 7 (11 October 2025)",
@@ -25439,7 +25433,8 @@
         "url": "https://www.eurekalert.org/news-releases/1128733",
         "archived_url": "",
         "checked": "2026-12-23",
-        "link_status": "abstract and university summary read 2026-12-23; full article not read"
+        "link_status": "abstract and university summary read 2026-12-23; full article not read",
+        "reliability": "Only the abstract and the university's summary were read. The publisher's site refused the full article."
       },
       {
         "id": "s42",
@@ -25785,6 +25780,82 @@
         "checked": "2026-12-23",
         "link_status": "opened and read; claims checked 2026-12-23",
         "reliability": "Second-hand account of the Haaretz investigation. The Haaretz article itself was not read."
+      },
+      {
+        "id": "s76",
+        "tier": 1,
+        "title": "Main findings of the Shin Bet's inquiry into October 7 (statement to the press, March 2025), in Hebrew",
+        "publisher": "Israel Security Agency (Shin Bet), copy hosted by Haaretz",
+        "url": "https://img.haarets.co.il/bs/00000195-621b-d593-a1b5-ee9b1e6e0000/bd/7f/ff144bea4e43b64f4f1ce80cabd1/%D7%A2%D7%99%D7%A7%D7%A8%D7%99-%D7%AA%D7%97%D7%A7%D7%99%D7%A8-%D7%A9%D7%91%D7%9B-%D7%A2%D7%9C-7-10.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The agency's own account of its failure. It is a public summary; most of the inquiry is classified. English wording here is our paraphrase."
+      },
+      {
+        "id": "s77",
+        "tier": 2,
+        "title": "The Israel-Saudi Arabia Normalization: A motive for the October 7, 2023 terrorist attack, reflected in documents from the Gaza Strip (15 June 2026)",
+        "publisher": "Amit Terrorism and Intelligence Research Institute",
+        "url": "https://www.terrorism-info.org.il/en/the-israel-saudi-arabia-normalization-a-motive-for-the-october-7-2023-terrorist-attack-and-massacre-reflected-in-documents-from-the-gaza-strip/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The documents were seized by the Israeli army. This institute belongs to Israel's Intelligence Heritage and Commemoration Center and uses its own translations. It does not say how the documents were authenticated."
+      },
+      {
+        "id": "s78",
+        "tier": 2,
+        "title": "Instructions Given by Yahya al-Sinwar for the October 7, 2023 Attack and Massacre (12 October 2025)",
+        "publisher": "Amit Terrorism and Intelligence Research Institute",
+        "url": "https://www.terrorism-info.org.il/en/instructions-given-by-yahya-al-sinwar-for-the-october-7-2023-attack-and-massacre/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The documents were seized by the Israeli army. This institute belongs to Israel's Intelligence Heritage and Commemoration Center and uses its own translations. It does not say how the documents were authenticated."
+      },
+      {
+        "id": "s79",
+        "tier": 2,
+        "title": "Yahya al-Sinwar's Strategic Concept on the Eve of October 7, 2023 (December 2026)",
+        "publisher": "Amit Terrorism and Intelligence Research Institute",
+        "url": "https://www.terrorism-info.org.il/en/yahya-al-sinwars-strategic-concept-on-the-eve-of-october-7-2023-according-to-a-document-retrieved-by-the-idf-during-the-gaza-strip-war/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The documents were seized by the Israeli army. This institute belongs to Israel's Intelligence Heritage and Commemoration Center and uses its own translations. It does not say how the documents were authenticated."
+      },
+      {
+        "id": "s80",
+        "tier": 1,
+        "title": "Battle of Kibbutz Be'eri: The Inquiry",
+        "publisher": "Israel Defense Forces",
+        "url": "https://www.idf.il/en/mini-sites/710-the-inquiries/all-of-the-710-inquiries/battle-of-kibbutz-beeri-the-inquiry/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The army's account of its own conduct."
+      },
+      {
+        "id": "s81",
+        "tier": 2,
+        "title": "External panel appointed by IDF chief finds most of army's Oct. 7 probes inadequate (10 November 2025)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/external-panel-appointed-by-idf-chief-finds-most-of-armys-oct-7-probes-inadequate/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s82",
+        "tier": 2,
+        "title": "Hamas Committed Documented Atrocities. But a Few False Stories Feed the Deniers (4 December 2023)",
+        "publisher": "Haaretz",
+        "url": "https://www.haaretz.com/israel-news/2023-12-04/ty-article-magazine/.premium/hamas-committed-documented-atrocities-but-a-few-false-stories-feed-the-deniers/0000018c-34f3-da74-afce-b5fbe24f0000",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "not opened: the site blocks automated reading; needs a person with access",
+        "reliability": "The original investigation. Its findings are given here as other outlets reported them."
       }
     ],
     "review_notes": [],
@@ -25798,7 +25869,7 @@
     "verified_on": "2026-12-23",
     "additions": [
       "Restore Ghazi Hamad's October 24, 2023 LBC remarks only with the broadcast itself or a second independent translation.",
-      "Read Le Monde's April 2024 investigation of the 'beheaded babies' story and Haaretz's December 3, 2023 report directly; both were seen only through other outlets."
+      "Have a person with access read three originals: Haaretz's December 4, 2023 investigation (s82), Sobelman's full article (s41) and Le Monde's April 2024 investigation of the 'beheaded babies' story."
     ],
     "context": [
       {
@@ -25873,7 +25944,7 @@
       },
       {
         "title": "What captured documents show",
-        "text": "Israeli forces seized the documents described here, and most reached the public through Israeli officials or newspapers. Some have not been independently verified. Regional war: minutes of ten Hamas leadership meetings, which the New York Times says it verified, show that Hamas delayed the attack while it tried to bring in Iran and Hezbollah, and then went ahead without them [s31]. They describe Hamas asking an Iranian commander for help with the opening strike; Iran's UN mission denied it [s32]. Saudi Arabia: minutes dated October 2, 2023, reported by the Wall Street Journal, have Gaza leader Yahya Sinwar saying an extraordinary act was needed to stop a deal between Israel and Saudi Arabia. The account checked for this page does not say those minutes were independently verified [s33]. Hostages: a manual that the Israeli army says it found on dead attackers explains how to seize, separate and guard captives [s35]. Fighters also carried phrasebooks with commands in Hebrew, according to Israeli intelligence [s36]. Civilians: a memo dated August 24, 2022, which Israeli officials attribute to Sinwar, calls for attacking civilian communities, burning neighborhoods and broadcasting the violence [s34]. Bigger targets: a planning document from late 2022 discussed Tel Aviv skyscrapers, and shopping malls were also among the targets discussed. The Washington Post could not verify those papers [s31] [s37]."
+        "text": "Israeli forces seized the documents described here, and most reached the public through Israeli officials or newspapers. Some have not been independently verified. Regional war: minutes of ten Hamas leadership meetings, which the New York Times says it verified, show that Hamas delayed the attack while it tried to bring in Iran and Hezbollah, and then went ahead without them [s31]. They describe Hamas asking an Iranian commander for help with the opening strike; Iran's UN mission denied it [s32]. In minutes dated August 12, 2023, Gaza leader Yahya Sinwar told Hamas's council that if a major campaign began, “several fronts will open against the enemy” [s79]. Saudi Arabia: in minutes dated October 2, 2023, Sinwar said a deal between Israel and Saudi Arabia would change the region and that an “extraordinary action” was needed [s77]. An Israeli intelligence-history institute published both sets of minutes in its own translation and does not say how they were authenticated [s77] [s79]. Hostages: a manual that the Israeli army says it found on dead attackers explains how to seize, separate and guard captives [s35]. Fighters also carried phrasebooks with commands in Hebrew, according to Israeli intelligence [s36]. Civilians: a memo dated August 24, 2022, which Israeli officials attribute to Sinwar, calls for attacking civilian communities [s34]. A published translation asks for operations “to burn entire neighborhoods” and for the images to be broadcast quickly [s78]. Bigger targets: a planning document from late 2022 discussed Tel Aviv skyscrapers, and shopping malls were also among the targets discussed. The Washington Post could not verify those papers [s31] [s37]."
       },
       {
         "title": "What researchers conclude about Hamas's aims",
@@ -25889,11 +25960,11 @@
           },
           {
             "head": "A baby burned in an oven",
-            "text": "Eli Beer, founder of the rescue group United Hatzalah, told this story to a Republican Jewish Coalition meeting on October 28, 2023. The rescue group ZAKA said it did not know of the case, and Beer stood by it [s52]. The Israeli newspaper Haaretz concluded that it was false, and a source at Beer's own group said a volunteer had been mistaken [s53]."
+            "text": "Eli Beer, founder of the rescue group United Hatzalah, told this story to a Republican Jewish Coalition meeting on October 28, 2023. The rescue group ZAKA said it did not know of the case, and Beer stood by it [s52]. The Israeli newspaper Haaretz concluded that it was false, and a source at Beer's own group said a volunteer had been mistaken [s53] [s82]."
           },
           {
             "head": "Dozens of children tied together and burned",
-            "text": "Netanyahu told Biden this, according to Haaretz, which found no evidence of any such group of children [s53]."
+            "text": "Netanyahu told Biden this, according to Haaretz, which found no evidence of any such group of children [s53] [s82]."
           },
           {
             "head": "A pregnant woman cut open",
@@ -25916,7 +25987,7 @@
             "text": "The clip was filmed over Gaza, not the festival [s57]. The UN inquiry could not confirm that helicopters fired on civilians at the festival [s58]. Separately, it reported that Israeli forces killed at least 14 Israeli civilians that day [s1]."
           }
         ],
-        "after": "Were the false stories spread on purpose? The sources checked here do not prove a plan. The Associated Press reported that some people say the ZAKA accounts were made up deliberately, that ZAKA disputes this, and that one researcher called them mistakes [s54]. Officials did go on making claims the public record does not support. In September 2024 Netanyahu told the UN that attackers “burned babies alive”, and AFP noted that some Israeli officials' claims are not backed by public data [s51]. Haaretz warned that false stories hand ammunition to people who deny the massacre [s75]."
+        "after": "Were the false stories spread on purpose? The sources checked here do not prove a plan. The Associated Press reported that some people say the ZAKA accounts were made up deliberately, that ZAKA disputes this, and that one researcher called them mistakes [s54]. Officials did go on making claims the public record does not support. In September 2024 Netanyahu told the UN that attackers “burned babies alive”, and AFP noted that some Israeli officials' claims are not backed by public data [s51]. Haaretz warned that false stories hand ammunition to people who deny the massacre [s75] [s82]."
       },
       {
         "title": "Did Israel's leaders let the attack happen on purpose?",
@@ -25935,12 +26006,12 @@
       {
         "claim": "Israel's leaders knew the attack was coming and let it happen.",
         "label": "unproven",
-        "evidence": "No document, testimony or inquiry finding checked for this page shows this. The army's inquiry found that it misjudged Hamas's intentions and underestimated what it could do [s9]. The Shin Bet found that it held Hamas's battle plans and did not treat them as a real threat [s7]. Those findings describe failure, not intent. They come from the institutions that failed, and the state inquiry approved in December 2026 has not reported [s12]."
+        "evidence": "No document, testimony or inquiry finding checked for this page shows this. The army's inquiry found that it misjudged Hamas's intentions and underestimated what it could do [s9]. The Shin Bet found that it held Hamas's battle plans and did not treat them as a real threat [s7] [s76]. Those findings describe failure, not intent. They come from the institutions that failed, and the state inquiry approved in December 2026 has not reported [s12]."
       },
       {
         "claim": "Known warnings went unacted upon.",
         "label": "well-documented",
-        "evidence": "Israel obtained versions of Hamas's battle plan in 2018 and 2022, and signs in the months before the attack were dismissed [s7]. In July 2023 an intelligence analyst warned that Hamas had narrowed the gap between the plan and its abilities; the New York Times reporter who broke the story said it was not clear how far up her warnings went [s6]. Surveillance soldiers on the border also reported Hamas drills [s8]. The army has confirmed that it warned Netanyahu several times in 2023 that Israel's enemies saw the country's internal rift as weakness [s14]. Those letters were about general danger. Netanyahu's Likud party says he \"did not receive any early warning before October 7 of an attack from the Gaza Strip or Hamas\" [s13]."
+        "evidence": "Israel obtained versions of Hamas's battle plan in 2018 and 2022 [s76]. Signs in the months before the attack were dismissed [s7]. In July 2023 an intelligence analyst warned that Hamas had narrowed the gap between the plan and its abilities; the New York Times reporter who broke the story said it was not clear how far up her warnings went [s6]. Surveillance soldiers on the border also reported Hamas drills [s8]. The army has confirmed that it warned Netanyahu several times in 2023 that Israel's enemies saw the country's internal rift as weakness [s14]. Those letters were about general danger. Netanyahu's Likud party says he \"did not receive any early warning before October 7 of an attack from the Gaza Strip or Hamas\" [s13]."
       },
       {
         "claim": "Egypt and the United Arab Emirates warned Israel beforehand.",
@@ -25950,22 +26021,22 @@
       {
         "claim": "Israeli policy toward Gaza helped Hamas grow stronger.",
         "label": "well-documented",
-        "evidence": "For years Israel let Qatar send millions of dollars a month into Gaza, and Netanyahu encouraged the payments [s18]. The Shin Bet concluded that the policy of keeping calm allowed a \"massive buildup\" and that the money was diverted to Hamas's military wing [s7]. Qatar denies that its aid went to Hamas [s7]. Netanyahu has called the suggestion that he tried to empower Hamas \"ridiculous\", and his office says the money was allowed for humanitarian reasons and that he led three military operations against the group [s18]. The evidence shows a choice to contain Hamas. It does not show a choice to permit this attack."
+        "evidence": "For years Israel let Qatar send millions of dollars a month into Gaza, and Netanyahu encouraged the payments [s18]. The Shin Bet concluded that the policy of keeping calm allowed a \"massive buildup\" and that the money was diverted to Hamas's military wing [s7] [s76]. Qatar denies that its aid went to Hamas [s7]. Netanyahu has called the suggestion that he tried to empower Hamas \"ridiculous\", and his office says the money was allowed for humanitarian reasons and that he led three military operations against the group [s18]. The evidence shows a choice to contain Hamas. It does not show a choice to permit this attack."
       },
       {
         "claim": "Leaders wrongly assumed Hamas was deterred.",
         "label": "well-documented",
-        "evidence": "The army's inquiry named as a central misconception the belief that Hamas was more interested in governing Gaza than in fighting Israel [s9]. The Shin Bet wrongly thought Hamas was focused on stirring up the West Bank, and Israel believed its Gaza barrier was stronger than it was [s7]. Halevi said the army, the Shin Bet and the political leadership all shared the view that Hamas did not want a major war, and that Hamas worked to encourage it [s21]. The State Comptroller found in November 2025 that Israel had never formally approved a national security doctrine; the Prime Minister's Office answered that a draft was presented to the Security Cabinet and that no law requires one [s25]."
+        "evidence": "The army's inquiry named as a central misconception the belief that Hamas was more interested in governing Gaza than in fighting Israel [s9]. The Shin Bet wrongly thought Hamas was focused on stirring up the West Bank, and Israel believed its Gaza barrier was stronger than it was [s7] [s76]. Halevi said the army, the Shin Bet and the political leadership all shared the view that Hamas did not want a major war, and that Hamas worked to encourage it [s21]. The State Comptroller found in November 2025 that Israel had never formally approved a national security doctrine; the Prime Minister's Office answered that a draft was presented to the Security Cabinet and that no law requires one [s25]."
       },
       {
         "claim": "Signals were missed on the night of the attack.",
         "label": "well-documented",
-        "evidence": "At about 1:00 a.m. the Shin Bet reported emergency preparations by Hamas but judged that it did not want to escalate [s7]. At 3:03 a.m. it alerted other security bodies, including the Prime Minister's National Security Council, that Hamas units were activating phone networks and that this \"could point to Hamas offensive activity\" [s7]. Forty-five Israeli SIM cards had been switched on since October 5, but a similar number had been activated a year earlier without an attack [s7]. A claim that 1,000 were activated at once was denied by the army and the Shin Bet as \"false and far from reality\" [s19]. After a 4:30 a.m. briefing a team was sent south, which was not enough [s7]. Netanyahu's office says the Shin Bet chief \"did not see fit to wake the Prime Minister\" [s7]. One report says his military secretary called him at 6:29 a.m., as the attack was starting [s20]."
+        "evidence": "At about 1:00 a.m. the Shin Bet reported emergency preparations by Hamas but judged that it did not want to escalate [s7] [s76]. At 3:03 a.m. it alerted other security bodies, including the Prime Minister's National Security Council, that Hamas units were activating phone networks and that this \"could point to Hamas offensive activity\" [s7]. Forty-five Israeli SIM cards had been switched on since October 5, but 38 had been activated in the autumn of 2022 and 37 in Ramadan 2023 without an attack [s76]. A claim that 1,000 were activated at once was denied by the army and the Shin Bet as \"false and far from reality\" [s19]. After a 4:30 a.m. briefing a team was sent south, which was not enough [s7]. Netanyahu's office says the Shin Bet chief \"did not see fit to wake the Prime Minister\" [s7]. One report says his military secretary called him at 6:29 a.m., as the attack was starting [s20]."
       },
       {
         "claim": "Friction between leaders weakened Israel before the attack.",
         "label": "well-documented",
-        "evidence": "In March 2023 Defense Minister Yoav Gallant warned publicly that the rift over the government's judicial overhaul endangered national security. Netanyahu fired him, then reinstated him after mass protests [s13]. The Shin Bet later listed the perception that Israeli society had weakened as one of three reasons Hamas attacked when it did [s7]. Leaders still give opposite accounts of a meeting on October 1, 2023: one report says Shin Bet chief Ronen Bar urged killing Hamas leader Yahya Sinwar and Netanyahu ignored him, while Netanyahu's office calls that \"a complete lie\" and says Bar proposed benefits for Hamas in return for calm [s20]. The friction is documented. How much it affected the response that morning has not been settled."
+        "evidence": "In March 2023 Defense Minister Yoav Gallant warned publicly that the rift over the government's judicial overhaul endangered national security. Netanyahu fired him, then reinstated him after mass protests [s13]. The Shin Bet later listed the perception that Israeli society had weakened among the things that pushed Hamas to act, along with clashes at the Al-Aqsa compound and the treatment of prisoners [s7] [s76]. Leaders still give opposite accounts of a meeting on October 1, 2023: one report says Shin Bet chief Ronen Bar urged killing Hamas leader Yahya Sinwar and Netanyahu ignored him, while Netanyahu's office calls that \"a complete lie\" and says Bar proposed benefits for Hamas in return for calm [s20]. The friction is documented. How much it affected the response that morning has not been settled."
       }
     ],
     "accountability": {
