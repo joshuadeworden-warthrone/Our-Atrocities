@@ -1,5 +1,5 @@
 {
- "_note": "Teacher guides for the lessons in data/tours.json, read by assets/js/classroom.js. core = the records a class should read, all of them published. scripts/test_classroom.mjs checks that every record and standard named here exists. standards: text = the published wording, checked word for word on 2026-12-23; g9 = the grade 9 to 10 wording; plain and look are ours. Each guide and caseStandards say where in the lesson the skill is practiced. A standard with no g9 is left out for grades 9 to 10, because the lessons do not practice that version. look9 = what to look for in those grades.",
+ "_note": "Teacher guides for the lessons in data/tours.json, read by assets/js/classroom.js. core = the records a class should read, all of them published. scripts/test_classroom.mjs checks that every record and standard named here exists. standards: text = the published wording, checked word for word on 2026-12-23; g9 = the grade 9 to 10 wording; plain and look are ours. Each guide and caseStandards say where in the lesson the skill is practiced. A standard with no g9 is left out for grades 9 to 10, because the lessons do not practice that version. look9 = what to look for in those grades. caseSteps and caseAt draw the skill map for the cases: which steps practice which standard.",
  "standardsLinks": {
   "C3": "https://history.appstate.edu/sites/history.appstate.edu/files/c3_framework_-_dimension_2_-_all_social_studies.pdf",
   "RH": "https://www.thecorestandards.org/ELA-Literacy/RH/11-12/",
@@ -718,5 +718,40 @@
   "RH.11-12.3": "The first answer, the changes of mind and the final answer",
   "RH.11-12.8": "Testing Folder 1 against Folder 2",
   "WHST.11-12.1": "The case report"
+ },
+ "caseSteps": [
+  "Folder 1",
+  "First answer",
+  "Folder 2",
+  "What is missing",
+  "Final answer",
+  "Case report"
+ ],
+ "caseAt": {
+  "D2.His.10.9-12": [
+   3
+  ],
+  "D2.His.11.9-12": [
+   0,
+   2
+  ],
+  "D2.His.16.9-12": [
+   4
+  ],
+  "RH.11-12.1": [
+   0,
+   2
+  ],
+  "RH.11-12.3": [
+   1,
+   2,
+   4
+  ],
+  "RH.11-12.8": [
+   2
+  ],
+  "WHST.11-12.1": [
+   5
+  ]
  }
 }
