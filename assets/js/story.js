@@ -247,7 +247,7 @@
       var sources=e.sources||[],primary=sources.filter(function(x){return x.tier===1;}).length,archived=sources.filter(function(x){return !!x.archived_url;}).length;
       h += '<div class="oa-provenance"><div><strong>'+sources.length+'</strong><span>Source citations</span></div><div><strong>'+primary+'</strong><span>Primary records</span></div><div><strong>'+archived+'</strong><span>Archived links</span></div></div><p class="oa-provenance-note">'+(e.last_checked?'Recorded review date: '+esc(e.last_checked)+'. ':'No recorded review date. ')+'Source counts are not a measure of certainty.</p>';
 
-      h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html">Read the full record</a><a href="index.html">Evidence Vault</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
+      h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html">Read the full record</a><a href="events/' + esc(e.id) + '.html#verify">Verify this</a><a href="index.html">Evidence Vault</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
       return h;
     }
     // The story in parts, so the Atlas panel and the Evidence Vault's record page show the same words in their own order.

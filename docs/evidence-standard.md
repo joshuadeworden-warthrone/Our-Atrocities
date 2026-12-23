@@ -233,3 +233,20 @@ How to apply it:
 - **Something that merely happened to a person** is not a fault and is not listed.
 
 Nothing is left out because it is mild. When a line moves, its references in `data/people-tags.json` move too (`b1` is the second line of The bad, `f0` the first of Criticism and faults).
+
+## 15. "Verify this" (Joshua, Dec 23 2026)
+
+Every record page has a "Verify this" button. It lists each statement in the record beside the source given for it. `scripts/verify_panel.mjs` writes it from the data each time the pages are built, so there is nothing extra to fill in.
+
+| Label | When it appears |
+|---|---|
+| Source's words shown | A passage was copied into `data/evidence/` (section 11), or the statement is a quotation from a source we read |
+| Source read, no passage saved yet | At least one source cited for the statement has a `link_status` that says it was opened and read |
+| Source cited, not fully read yet | A source is cited, but its `link_status` says it was not opened, only partly read, or is unclear |
+| No source linked yet | The sentence has no `[sN]` marker and its item has no source |
+
+Rules:
+- Never write a passage or a date to fill a gap. The gap is what the reader should see.
+- The date shown is the date in the source's `link_status`. It is when the source was read, not when that one sentence was checked. Only a claim record gives a date for a sentence.
+- Start `link_status` with "opened and read" only when that is true. Any other opening words count as not fully read.
+- To move a statement up, cite it with `[sN]`, read the source, then add a claim record with the passage.

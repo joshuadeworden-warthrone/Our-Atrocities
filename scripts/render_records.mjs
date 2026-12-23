@@ -2,6 +2,7 @@
 // scripts/build_pages.py runs this and adds the page around it. It prints JSON: {id: html}.
 import {readFileSync, existsSync} from 'node:fs';
 import vm from 'node:vm';
+import {verifyPanel} from './verify_panel.mjs';
 const root = new URL('../', import.meta.url), read = p => readFileSync(new URL(p, root), 'utf8');
 const data = (name, none) => existsSync(new URL(`data/${name}.json`, root)) ? JSON.parse(read(`data/${name}.json`)) : none;
 const page = vm.createContext({});
@@ -55,7 +56,7 @@ function render(e) {
   const parent = e.parent && events.find(x => x.id === e.parent), sources = e.sources || [], place = Research.precision(e), web = near.near[e.id];
   const killed = Story.killedText(e), helped = good && Story.amountText(e.scale && e.scale.affected);
   const primary = sources.filter(s => s.tier === 1).length, archived = sources.filter(s => s.archived_url).length;
-  const menu = [], used = new Set(['main', 'story', 'record-data']);
+  const menu = [], used = new Set(['main', 'story', 'record-data', 'verify', 'verify-title']);
   const intro = sections(parts.intro, menu, used), body = sections(parts.body, menu, used), list = sections(parts.sources, menu, used), next = [];
   let links = parts.links;
   // The small web is drawn by event-web.js. Leave it out, with its menu line and button, where there is nothing to draw.
@@ -80,7 +81,8 @@ function render(e) {
     (parent ? `<p class="part-of">Part of <a href="events/${esc(parent.id)}.html">${esc(parent.title)}</a></p>` : '') +
     `<p class="record-when">${esc(e.date.display)} <span aria-hidden="true">·</span> ${esc(e.location.name)}</p>` +
     `<div class="record-actions"><a class="record-go" href="atlas.html#event=${encodeURIComponent(e.id)}"><span class="record-ico ico-atlas" aria-hidden="true"></span><span>See it on the Atlas</span></a>` +
-    (webLink ? `<a class="record-go" href="${webLink}"><span class="record-ico ico-web" aria-hidden="true"></span><span>See it on the Historical Web</span></a>` : '') + `</div>` +
+    (webLink ? `<a class="record-go" href="${webLink}"><span class="record-ico ico-web" aria-hidden="true"></span><span>See it on the Historical Web</span></a>` : '') +
+    `<a class="record-go" href="${here}#verify" data-verify><span class="record-ico ico-verify" aria-hidden="true"></span><span>Verify this</span></a></div>` +
     `<div class="record-tools">${Research.saveButton('record', e.id)}<button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button><button type="button" data-print="1">Print</button></div></div>` +
     photo(e) + `</header>`;
   h += `<section class="record-facts" aria-label="Key facts"><dl>` +
@@ -95,12 +97,12 @@ function render(e) {
     `<p>${e.last_checked ? `Recorded review date: ${esc(e.last_checked)}. ` : 'No recorded review date. '}</p><a href="methodology.html">Read the full evidence standard</a></details></section>`;
   if (note) h += `<div class="warning"><p><b>Content note.</b> <span>This account describes killing and abuse in factual detail.</span></p><button type="button" id="ack">Continue reading</button></div>`;
   h += `<div class="oa-reading-progress" role="progressbar" aria-label="Reading position in this record" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span><small>0% through article</small></div>`;
-  h += `<div class="record-body"><details class="record-menu" open><summary>In this record</summary><nav aria-label="In this record"><ol>${menu.map(line).join('')}</ol>` +
+  h += `<div class="record-body"><details class="record-menu" open><summary>In this record</summary><nav aria-label="In this record"><a class="menu-verify" href="${here}#verify" data-verify>Verify this</a><ol>${menu.map(line).join('')}</ol>` +
     (next.length ? `<p>Where to go next</p><ol>${next.map(line).join('')}</ol>` : '') + `</nav></details><script>if(matchMedia('(max-width:900px)').matches)document.querySelector('.record-menu').open=false</script>`;
   h += `<div class="record-text">${intro}${body}<section class="record-sources">${list}${parts.foot}` +
     `<details class="oa-citation-coverage"><summary>Citation coverage in this record</summary><p></p></details></section></div></div>`;
   if (more) h += `<section class="record-next" aria-label="Where to go next">${more}</section>`;
-  h += `</article><script type="application/json" id="record-data">${JSON.stringify(keep).replace(/</g, '\\u003c')}</script>`;
+  h += `</article>${verifyPanel(e, Story)}<script type="application/json" id="record-data">${JSON.stringify(keep).replace(/</g, '\\u003c')}</script>`;
   // The page title is the h1, so the story's own h3 and h4 headings are read out as the levels below it.
   return h.replace(/<h3(?=[ >])/g, '<h3 aria-level="2"').replace(/<h4(?=[ >])/g, '<h4 aria-level="3"');
 }

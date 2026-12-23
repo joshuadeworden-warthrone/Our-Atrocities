@@ -1,7 +1,7 @@
 // The Evidence Vault's record pages: nothing the Atlas shows is missing, and the ways between the Vault, the Atlas and the web all work.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_record_pages.mjs
 import assert from 'node:assert/strict';
-import {readFileSync, existsSync} from 'node:fs';
+import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {chromium} from 'playwright';
 const base=process.env.OA_BASE||'http://127.0.0.1:8765/',root=new URL('../',import.meta.url);
 const file=p=>readFileSync(new URL(p,root),'utf8'),near=JSON.parse(file('data/web-near.json')).near;
@@ -30,7 +30,7 @@ try{
    return out;},ids.filter((x,i)=>i%pages.length===n)))));
   const problems=await page.evaluate(async ({stories,near})=>{const bad=[];
    // Said in other words on the record page.
-   const reworded=/^(Read the full record|Evidence Vault|Full record page|·|Killed|Helped|Recorded review date:.*|Responsible: .*|Done by: .*|Legal record|Primary records?|Archived links?|Source citations|\d+|.* · .*|.*Each has its own marker and full story\.)$/;
+   const reworded=/^(Read the full record|Verify this|Evidence Vault|Full record page|·|Killed|Helped|Recorded review date:.*|Responsible: .*|Done by: .*|Legal record|Primary records?|Archived links?|Source citations|\d+|.* · .*|.*Each has its own marker and full story\.)$/;
    await Promise.all(Object.keys(stories).map(async id=>{
     const doc=new DOMParser().parseFromString(await (await fetch('events/'+id+'.html')).text(),'text/html'),art=doc.querySelector('#story');
     if(!art){bad.push(id+': no record');return;}
@@ -79,6 +79,31 @@ try{
   assert.equal(await page.locator('.record-menu').evaluate(d=>d.open),false);await page.click('.record-menu summary');await page.click('.record-menu a >> text=What is disputed');
   await page.waitForTimeout(900);const top=(await page.locator('#what-is-disputed').boundingBox()).y;assert(top>60&&top<260,'the menu jumps to the section: '+top);assert.match(page.url(),/my-lai-massacre\.html#what-is-disputed$/);
   await page.reload();assert(await page.locator('.record-text').isVisible(),'the note is asked once a visit');
+ });
+ await run('Verify this',{viewport:{width:1366,height:850}},async page=>{
+  // Every source cited in the text is in the window, and nothing claims more than the data holds.
+  const bad=await page.goto(base+'about.html').then(()=>page.evaluate(async ids=>{const bad=[];await Promise.all(ids.map(async id=>{
+   const doc=new DOMParser().parseFromString(await (await fetch('events/'+id+'.html')).text(),'text/html'),v=doc.querySelector('dialog#verify');if(!v){bad.push(id+': no window');return;}
+   const shown=new Set([...v.querySelectorAll('.verify-proof [data-verify-ref]')].map(a=>a.dataset.verifyRef));
+   for(const r of doc.querySelectorAll('.record-text a.ref'))if(!shown.has(r.dataset.sourceRef))bad.push(id+': cited but missing '+r.dataset.sourceRef);
+   for(const r of v.querySelectorAll('.verify-row')){const s=r.dataset.state,li=r.querySelectorAll('.verify-proof li').length;
+    if((s==='none')!==(li===0))bad.push(id+': "'+s+'" with '+li+' sources');
+    if(s==='read'&&!r.querySelector('.is-yes'))bad.push(id+': says read, no source was');
+    if(s==='unread'&&r.querySelector('.is-yes'))bad.push(id+': says unread, a source was read');
+    if(s==='words'&&!r.querySelector('.verify-words')&&!/^“/.test(r.querySelector('.verify-claim p').textContent))bad.push(id+': no words shown');}
+   if(!doc.querySelector('.record-actions [data-verify]'))bad.push(id+': no button');}));return bad;},readdirSync(new URL('events/',root)).filter(f=>f.endsWith('.html')&&f!=='index.html').map(f=>f.slice(0,-5))));
+  assert.deepEqual(bad.slice(0,15),[],bad.length+' problems');
+  // The passages are the ones in the evidence file, word for word.
+  const proof=JSON.parse(file('data/evidence/federal-indian-boarding-schools.json')).claims.flatMap(c=>c.evidence.map(x=>x.excerpt.replace(/\s+/g,' ').trim())).sort();
+  await page.goto(base+'events/federal-indian-boarding-schools.html');await page.click('.record-actions [data-verify]');assert(await page.locator('#ack').evaluate(x=>x===document.activeElement),'the content note is answered first');assert(await page.locator('#verify').isHidden());
+  await page.click('#ack');assert(await page.locator('#verify').isVisible());
+  assert.deepEqual((await page.locator('.verify-words p').allTextContents()).map(x=>x.replace(/\s+/g,' ').trim()).sort(),proof);
+  await page.keyboard.press('Escape');assert(await page.locator('#verify').isHidden());
+  await page.goto(base+'events/tuskegee-syphilis-study.html');await read(page);await page.click('.record-menu [data-verify]');
+  const all=await page.locator('.verify-row:visible').count();await page.click('[data-verify-show=none]');const none=await page.locator('.verify-row:visible').count();assert(none>0&&none<all);assert((await page.textContent('[data-verify-show=none]')).endsWith(' '+none));
+  await page.click('[data-verify-show=""]');await page.locator('.verify-src a').first().click();assert(await page.locator('#verify').isHidden());assert(await page.evaluate(()=>document.activeElement.id.startsWith('src-')));
+  await page.goto('about:blank');await page.goto(base+'events/tuskegee-syphilis-study.html#verify');await page.waitForSelector('#verify[open]');await page.mouse.click(5,400);assert(await page.locator('#verify').isHidden());
+  await page.setViewportSize({width:320,height:700});await page.click('.record-actions [data-verify]');assert(await page.locator('.verify-scroll').evaluate(x=>x.scrollWidth<=x.clientWidth+1),'no sideways scrolling');
  });
  await run('without scripts the note comes first and everything is there',{javaScriptEnabled:false},async page=>{
   await page.goto(base+'events/federal-indian-boarding-schools.html');assert(await page.locator('.record-text').isVisible());assert(await page.locator('#ack').isHidden());
