@@ -42,9 +42,10 @@
     var p = el('p', 'gt-small', '', box), a = el('a', '', from, p); a.href = D.urls[src]; a.target = '_blank'; a.rel = 'noopener';
     p.appendChild(document.createTextNode(' · Last checked ' + D.checked[src]));
   }
-  // The nearest visible mark within reach of the pointer, so small marks are easy to touch.
+  // The nearest visible mark within reach of the pointer, so small marks are easy to touch. The drawing can be narrower than
+  // its box, so the pointer is placed through the drawing's own matrix, not the box.
   function nearest(ev) {
-    var b = map.getBoundingClientRect(), k = W / b.width, px = (ev.clientX - b.left) * k, py = (ev.clientY - b.top) * k, best = null, far = Math.max(14, 20 * k);
+    var m = map.getScreenCTM(), k = 1 / m.a, px = (ev.clientX - m.e) * k, py = (ev.clientY - m.f) * k, best = null, far = Math.max(14, 20 * k);
     dots.forEach(function (d) { if (!layers[d.t] || d.y > year) return; var q = Math.hypot(X(d.lng) - px, Y(d.lat) - py) - (d.t === 'c' ? 2 : 0); if (q < far) { far = q; best = d; } });
     return best;
   }
