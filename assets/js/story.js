@@ -269,9 +269,12 @@
       ['what_happened', 'who_was_affected', 'what_the_records_show'].forEach(function (k) {
         if (s[k]) h += '<h3>' + title(k) + '</h3><p data-claim-section="' + k + '">' + cited(e, s[k]) + '</p>';
       });
-      // Optional extra sections: [{title, text}] with inline [sN] citations (e.g. the Holocaust's "Why it can feel unknown").
+      // Optional extra sections: [{title, text, items, after}] with inline [sN] citations (e.g. the Holocaust's "Why it can feel unknown").
       (e.context || []).filter(function (c) { return c.title && c.text; }).forEach(function (c) {
         h += '<h3>' + esc(c.title) + '</h3><p>' + cited(e, c.text) + '</p>';
+        // items: [{head, text}], a dated or named list. after: a closing paragraph.
+        if ((c.items || []).length) h += '<ol class="key-dates">' + c.items.map(function (x) { return '<li><b>' + esc(x.head) + '</b> ' + cited(e, x.text) + '</li>'; }).join('') + '</ol>';
+        if (c.after) h += '<p>' + cited(e, c.after) + '</p>';
       });
       var account = window.OAAccountability ? OAAccountability.html(e, cited, esc) : { story: '', said: '', end: '' };
       h += account.story;
