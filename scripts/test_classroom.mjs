@@ -105,7 +105,7 @@ try{
  });
  await run('students and teachers have separate pages, and old links still arrive',laptop,async page=>{
   // Nothing a student sees leads to the teachers' page. The site menu is the one exception, and it is not part of the workspace.
-  for(const h of ['research','cases','cases/treatment','board','assignments']){await open(page,h);await page.waitForFunction(()=>document.querySelector('#desk-content').children.length);assert.equal(await page.locator('main a[href*="teachers.html"],main a[href*="#teach"]').count(),0,h);assert(!/for teachers/i.test(await page.textContent('main')),h);}
+  for(const h of ['research','cases','cases/treatment','board','assignments']){await open(page,h);await page.waitForFunction(()=>document.querySelector('#desk-content').children.length);assert.equal(await page.locator('main a[href*="teachers.html"],main a[href*="#teach"]').count(),0,h);assert(!/for teachers|teach this history/i.test(await page.textContent('main')),h);}
   assert.equal(await page.locator('.rooms a').count(),4);
   for(const [from,to] of [['workspace.html#teach','teachers.html'],['workspace.html#teach/build','teachers.html#build'],['workspace.html#print/guide/us','teachers.html#print/guide/us'],['teachers.html#cases/tonkin','workspace.html#cases/tonkin'],['teachers.html#board','workspace.html#board']]){await page.goto('about:blank');await page.goto(base+from);await page.waitForURL(base+to);}
   // Families are sent to the records, never to the guide or its answers.
