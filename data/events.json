@@ -24922,6 +24922,10 @@
       {
         "date": "2026-12-23",
         "change": "Named the West Point study beside the New York Times interview it cites for Khalil al-Hayya's account of Hamas's aims."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Added what came before October 7, false claims about the attack beside the verified facts, and Hamas's statements beside the records. The two booklet quotes moved into that comparison. 28 new sources."
       }
     ],
     "id": "october-7-attack",
@@ -24929,7 +24933,12 @@
     "related": [
       "gaza-genocide-allegation",
       "second-intifada-suicide-bombings",
-      "gaza-blockade"
+      "gaza-blockade",
+      "nakba-1948",
+      "occupation-1967-settlements",
+      "great-march-of-return",
+      "gaza-war-2008-2009",
+      "gaza-war-2014"
     ],
     "location": {
       "name": "Southern Israel near Gaza (marker at Kibbutz Be'eri)",
@@ -24973,20 +24982,7 @@
       "what_happened": "On October 7, 2023, fighters led by Hamas's armed wing broke through the Gaza perimeter fence and attacked Israeli army posts, kibbutzim, towns and the Nova music festival [s1] [s2]. They killed about 1,200 people, most of them civilians, and took 251 people to Gaza as hostages [s2].",
       "who_was_affected": "Israeli civilians, including children and older people, foreign workers, and soldiers and police [s2]. HRW, using AFP data, counts 815 civilians among 1,195 killed [s2]. 251 civilians and security personnel were taken hostage; the last 20 living hostages were released in October 2025 [s2] [s10].",
       "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes [s1]. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack [s2]. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped [s3]. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024 [s5]. Israel had warnings [s6]. More than a year before the attack, Israeli intelligence obtained Hamas's roughly 40-page battle plan, code-named 'Jericho Wall', which officials judged aspirational; in July 2023 a veteran analyst warned that the gap had narrowed and Hamas might carry out part of the plan after a training exercise, and her warnings were not heeded (New York Times, December 2023) [s6]. Female surveillance soldiers at the Nahal Oz base reported Hamas drills near the fence, including training to kidnap soldiers, and say they got no response; 15 of them were killed and seven taken on October 7 [s8]. Israel's Shin Bet security agency concluded in March 2025 that a policy of keeping calm with Hamas had allowed a massive buildup, that Qatari money meant for Gaza's civil government was diverted to Hamas's military wing, and that warning signs in the hours before the attack were dismissed [s7]. The army's own inquiries, released February 27, 2025, found it had misjudged Hamas's intentions, underestimated its capabilities and was unprepared for a surprise attack [s9].",
-      "what_those_responsible_said": [
-        {
-          "speaker": "Hamas, 'Our Narrative' booklet",
-          "date": "January 2024",
-          "quote": "The Palestinian fighters only targeted the occupation soldiers and those who carried weapons against our people.",
-          "source_id": "s44"
-        },
-        {
-          "speaker": "Hamas, second 'Our Narrative' booklet",
-          "date": "December 2025",
-          "quote": "Killing civilians is not part of our religion, morality, or education; and we avoid it whenever we can.",
-          "source_id": "s45"
-        }
-      ],
+      "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Did Hamas target civilians and commit sexual violence?",
@@ -25507,6 +25503,288 @@
         "archived_url": "",
         "checked": "2026-12-23",
         "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s48",
+        "tier": 2,
+        "title": "What we know about three widespread Israel-Hamas war claims (October 2023, updated 14 November 2023)",
+        "publisher": "FactCheck.org",
+        "url": "https://www.factcheck.org/2023/10/what-we-know-about-three-widespread-israel-hamas-war-claims/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s49",
+        "tier": 2,
+        "title": "White House walks back Biden's claim he saw children beheaded by Hamas (12 October 2023)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2023/10/12/white-house-walks-back-bidens-claim-he-saw-children-beheaded-by-hamas",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s50",
+        "tier": 2,
+        "title": "How Biden repeated the beheaded babies claim (14 December 2023)",
+        "publisher": "The Intercept",
+        "url": "https://theintercept.com/2023/12/14/israel-biden-beheaded-babies-false/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s51",
+        "tier": 2,
+        "title": "How many children were killed in Hamas's October 7 attack (12 October 2024)",
+        "publisher": "AFP, published by The Standard (Hong Kong)",
+        "url": "https://www.thestandard.com.hk/world/article/221419/How-many-children-were-killed-in-Hamass-October-7-attack",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s52",
+        "tier": 2,
+        "title": "Controversy surrounds reports of Israeli baby found burned alive in oven (October 2023)",
+        "publisher": "The Jerusalem Post",
+        "url": "https://www.jpost.com/israel-news/article-772181",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s53",
+        "tier": 2,
+        "title": "False information about the crimes of 7 October (4 December 2023), in French",
+        "publisher": "Middle East Eye, on a Haaretz investigation of 3 December 2023",
+        "url": "https://www.middleeasteye.net/fr/actu-et-enquetes/guerre-israel-palestine-fausses-informations-crimes-hamas-7-octobre",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Second-hand account of the Haaretz investigation. The Haaretz article itself was not read."
+      },
+      {
+        "id": "s54",
+        "tier": 2,
+        "title": "How 2 debunked accounts of sexual violence on Oct. 7 fueled a global dispute over Israel-Hamas war (22 May 2024)",
+        "publisher": "Associated Press, published by PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/world/how-2-debunked-accounts-of-sexual-violence-on-oct-7-fueled-a-global-dispute-over-israel-hamas-war",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s55",
+        "tier": 2,
+        "title": "Israel revises down toll from October 7 attack to 'around 1,200' (10 November 2023)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/amp/news/2023/11/10/israel-revises-death-toll-from-october-7-hamas-attack-to-1200-people",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s56",
+        "tier": 2,
+        "title": "Haaretz rebuts claims about its reporting on Israeli deaths (31 October 2023)",
+        "publisher": "PolitiFact",
+        "url": "https://www.politifact.com/factchecks/2023/oct/31/instagram-posts/haaretz-rebuts-claims-about-its-reporting-on-israe",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s57",
+        "tier": 2,
+        "title": "Video does not show Israeli helicopter shooting civilians at Supernova music festival (17 November 2023, updated 6 December 2023)",
+        "publisher": "Full Fact",
+        "url": "https://fullfact.org/news/israeli-helicopter-shooting-civilians-music-festival/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s58",
+        "tier": 1,
+        "title": "Report of the Independent International Commission of Inquiry (A/HRC/56/26, 27 May 2024)",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/unispal/?p=296830",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s59",
+        "tier": 2,
+        "title": "Hamas leader refuses to acknowledge killing of civilians in Israel (November 2023)",
+        "publisher": "BBC interview, published by Saudi Gazette",
+        "url": "https://saudigazette.com.sa/article/637458/World/Mena/Hamas-leader-refuses-to-acknowledge-killing-of-civilians-in-Israel",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s60",
+        "tier": 1,
+        "title": "Distressing conditions of Israeli hostages and Palestinian detainees (10 February 2025)",
+        "publisher": "UN Human Rights Office",
+        "url": "https://www.un.org/unispal/document/distressing-conditions-of-israeli-hostages-and-palestinian-detainees-un-human-rights-office",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s61",
+        "tier": 2,
+        "title": "Hebron Massacre, with extracts from the British commission's report of March 1930",
+        "publisher": "Terrorism: Essential Primary Sources, on Encyclopedia.com",
+        "url": "https://encyclopedia.com/politics/energy-government-and-defense-magazines/hebron-massacre",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s62",
+        "tier": 1,
+        "title": "History of the Question of Palestine",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/unispal/history/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s63",
+        "tier": 1,
+        "title": "The State of the World's Refugees 2006, Box 5.1",
+        "publisher": "UNHCR",
+        "url": "https://www.un.org/unispal/?p=204463",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s64",
+        "tier": 2,
+        "title": "Hamas backgrounder (2012)",
+        "publisher": "Council on Foreign Relations, published by PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/world/hamas-backgrounder",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s65",
+        "tier": 1,
+        "title": "Security Council resolution 904 (18 March 1994)",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/unispal/?p=189598",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s66",
+        "tier": 1,
+        "title": "Commission of Inquiry: Massacre at the Tomb of the Patriarchs in Hebron (26 June 1994)",
+        "publisher": "Israel Ministry of Foreign Affairs",
+        "url": "https://embassies.gov.il/MFA/AboutIsrael/state/Law/Pages/COMMISSION%20OF%20INQUIRY-%20MASSACRE%20AT%20THE%20TOMB%20OF%20THE.aspx",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s67",
+        "tier": 2,
+        "title": "Erased in a Moment: Suicide Bombing Attacks Against Israeli Civilians (15 October 2002)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/report/2002/10/15/erased-moment/suicide-bombing-attacks-against-israeli-civilians",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s68",
+        "tier": 1,
+        "title": "Gaza Strip: The humanitarian impact of 15 years of the blockade (June 2022)",
+        "publisher": "UN OCHA",
+        "url": "https://www.ochaopt.org/content/gaza-strip-humanitarian-impact-15-years-blockade-june-2022",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s69",
+        "tier": 1,
+        "title": "Gaza 2008-2009 conflict: Operation Cast Lead",
+        "publisher": "UN OCHA",
+        "url": "https://www.ochaopt.org/content/gaza-2008-2009-conflict-operation-cast-lead",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s70",
+        "tier": 1,
+        "title": "Key figures on the 2014 hostilities",
+        "publisher": "UN OCHA",
+        "url": "https://www.ochaopt.org/content/key-figures-2014-hostilities",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s71",
+        "tier": 1,
+        "title": "UN Commission of Inquiry on the 2018 Gaza protests (28 February 2019)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/node/1033742",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s72",
+        "tier": 1,
+        "title": "Protection of Civilians Report, 24-31 May 2021",
+        "publisher": "UN OCHA",
+        "url": "https://ochaopt.org/poc/24-31-may-2021",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s73",
+        "tier": 2,
+        "title": "More than 200 Palestinians, nearly 30 Israelis killed so far this year: UN (22 August 2023)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2023/8/22/more-than-200-palestinians-nearly-30-israelis-killed-so-far-this-year-un",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s74",
+        "tier": 1,
+        "title": "Summary of the Advisory Opinion of 19 July 2024",
+        "publisher": "International Court of Justice",
+        "url": "https://icj-cij.org/node/204176",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s75",
+        "tier": 2,
+        "title": "Haaretz exposes distortions of the truth by Israeli authorities about Hamas attacks (5 December 2023)",
+        "publisher": "Arab News, on the Haaretz investigation",
+        "url": "https://www.arabnews.com/media/haaretz-exposes-distortions-of-the-truth-by-israeli-authorities-about-hamas-attacks-2420326",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "Second-hand account of the Haaretz investigation. The Haaretz article itself was not read."
       }
     ],
     "review_notes": [],
@@ -25519,9 +25797,72 @@
     },
     "verified_on": "2026-12-23",
     "additions": [
-      "Restore Ghazi Hamad's October 24, 2023 LBC remarks only with the broadcast itself or a second independent translation."
+      "Restore Ghazi Hamad's October 24, 2023 LBC remarks only with the broadcast itself or a second independent translation.",
+      "Read Le Monde's April 2024 investigation of the 'beheaded babies' story and Haaretz's December 3, 2023 report directly; both were seen only through other outlets."
     ],
     "context": [
+      {
+        "title": "What came before",
+        "text": "The conflict did not begin on October 7, 2023. This short list gives turning points and killings on both sides. It is background. Nothing in it excuses killing civilians, on that day or any other.",
+        "items": [
+          {
+            "head": "August 1929",
+            "text": "In Hebron, 67 Jews were massacred during riots under British rule. Some survivors were hidden by Arab friends and neighbors [s61]."
+          },
+          {
+            "head": "1947 to 1949",
+            "text": "The UN proposed two states. In the war that followed, which drew in neighboring Arab states, Israel took 77 percent of the land and over half of the Palestinian Arabs fled or were expelled [s62]. Israel refused to let the refugees return [s63]."
+          },
+          {
+            "head": "June 1967",
+            "text": "Israel captured the West Bank, East Jerusalem and Gaza. The UN estimates that half a million more Palestinians fled or were displaced [s62]."
+          },
+          {
+            "head": "1987 to 1988",
+            "text": "A mass Palestinian uprising against the occupation began [s62]. Hamas was founded during it, and its 1988 charter called for the destruction of Israel [s64]."
+          },
+          {
+            "head": "1993",
+            "text": "Israel and the Palestine Liberation Organization recognized each other and signed the first Oslo agreement [s62]. Hamas carried out its first suicide bombing that April [s64]."
+          },
+          {
+            "head": "February 25, 1994",
+            "text": "Israeli settler Baruch Goldstein attacked Muslims at prayer in Hebron. An Israeli inquiry found that he acted alone [s66]. The UN Security Council said the massacre and its aftermath killed more than 50 Palestinian civilians [s65]."
+          },
+          {
+            "head": "September 2000 to August 2002",
+            "text": "Palestinian attackers killed more than 415 Israeli and other civilians, most in suicide bombings. Human Rights Watch called the bombings a crime against humanity [s67]."
+          },
+          {
+            "head": "2005 to 2007",
+            "text": "Israel withdrew its settlers and troops from Gaza but kept control of its borders, coast and airspace [s62]. Hamas won the 2006 election and took Gaza by force in 2007 [s64]. Israel then imposed a blockade [s62]. By 2022, 62 percent of people in Gaza needed food aid [s68]."
+          },
+          {
+            "head": "December 2008 to January 2009",
+            "text": "War in Gaza killed 1,383 Palestinians, 333 of them children. Three Israeli civilians and 10 soldiers were killed [s69]."
+          },
+          {
+            "head": "July to August 2014",
+            "text": "War in Gaza killed 2,251 Palestinians, including 1,462 civilians. In Israel, 67 soldiers and six civilians were killed [s70]."
+          },
+          {
+            "head": "2018",
+            "text": "Israeli forces shot dead more than 180 Palestinians at the Gaza fence protests, by the count of a UN inquiry [s71]."
+          },
+          {
+            "head": "May 2021",
+            "text": "Eleven days of fighting killed 256 Palestinians in Gaza, 66 of them children, and 13 people in Israel, two of them children [s72]."
+          },
+          {
+            "head": "January to August 2023",
+            "text": "More than 200 Palestinians and nearly 30 Israelis were killed in the West Bank and Israel. A UN envoy said it was already the deadliest year there since 2005 [s73]."
+          },
+          {
+            "head": "What a court later found",
+            "text": "In July 2024 the International Court of Justice said Israel's continued presence in the occupied Palestinian territory is unlawful and must end [s74]."
+          }
+        ]
+      },
       {
         "title": "What was attacked",
         "text": "The plan struck military defenses and civilian communities together. On the military side, snipers and armed drones disabled cameras, sensors, remote-controlled guns and communications at army posts along the fence, and a regional command center near Kibbutz Re'im was hit [s38]. The UN Commission of Inquiry counted at least eight military bases and outposts attacked [s28]. On the civilian side, the Commission listed 24 localities [s28]. Human Rights Watch counted at least 19 kibbutzim, five other farming villages, two cities, two music festivals and a beach party [s2]."
@@ -25537,6 +25878,45 @@
       {
         "title": "What researchers conclude about Hamas's aims",
         "text": "These are judgments, not settled facts. A regional war: political scientist Daniel Sobelman, working from the seized documents, argues that Hamas hoped to pull Iran and Hezbollah into a war that would bring about Israel's collapse, and that both were surprised by the attack's timing and scale [s41]. Stopping normalization: analysts at the Center for Strategic and International Studies wrote that Hamas wanted to change the regional picture and gained when Israeli-Saudi talks stalled, but they were cautious about its exact motives [s40]. Provoking Israel: Margolin and Levitt, writing for West Point's Combating Terrorism Center, say the attack was designed to draw a \"disproportionate\" response from Israel [s39]. Hamas official Basem Naim said, \"We knew there was going to be a violent reaction\" [s30]. A former Israeli intelligence chief, Tamir Hayman, disagrees in part: he thinks Sinwar expected airstrikes, not a long ground invasion [s42]."
+      },
+      {
+        "title": "False claims about October 7",
+        "text": "First, what is verified. Hamas-led fighters killed about 1,200 people, most of them civilians [s2]. A UN inquiry counted 40 children among the dead [s28]. It found that baby Mila Cohen was shot in her mother's arms, that several bodies were decapitated, and that one was a 12-year-old girl who had been shot in the head [s28]. The stories below are different. They spread widely and were unproven, wrong or later corrected. Some made the attack sound worse, and some denied it.",
+        "items": [
+          {
+            "head": "“Forty beheaded babies”",
+            "text": "On October 10, 2023, an i24NEWS reporter relayed soldiers' accounts that about 40 babies were dead and, separately, that babies had been beheaded. Online the two became one claim [s48]. A spokesman for Prime Minister Netanyahu repeated the beheading story, and President Biden said he had seen pictures. The White House said he had not [s49]. An Israeli official said on October 12 that the government had not confirmed it [s48]. Biden repeated versions of it in November and December [s50]. AFP's count, from Israeli data, is 37 minors killed, two of them babies [s51]. Israel's chief pathologist did say that some babies' bodies had no heads and that it was hard to tell when that happened [s48]."
+          },
+          {
+            "head": "A baby burned in an oven",
+            "text": "Eli Beer, founder of the rescue group United Hatzalah, told this story to a Republican Jewish Coalition meeting on October 28, 2023. The rescue group ZAKA said it did not know of the case, and Beer stood by it [s52]. The Israeli newspaper Haaretz concluded that it was false, and a source at Beer's own group said a volunteer had been mistaken [s53]."
+          },
+          {
+            "head": "Dozens of children tied together and burned",
+            "text": "Netanyahu told Biden this, according to Haaretz, which found no evidence of any such group of children [s53]."
+          },
+          {
+            "head": "A pregnant woman cut open",
+            "text": "ZAKA volunteer Yossi Landau told reporters this about Kibbutz Be'eri. A UN team called it unfounded. A fellow volunteer said he had told Landau it was wrong, and Landau went on telling it [s54]."
+          },
+          {
+            "head": "A teenager in Be'eri assumed to have been raped",
+            "text": "ZAKA volunteer Chaim Otmazgin withdrew this account. Soldiers had dragged the body to check for explosives, which pulled down the clothing [s54]. This does not cancel the other evidence: the UN team found reasonable grounds to believe that rape took place in the attack [s3] [s54]."
+          },
+          {
+            "head": "1,400 killed",
+            "text": "This was Israel's official count for a month. In November 2023 it was cut to about 1,200, because some unidentified bodies were thought to be attackers [s55]."
+          },
+          {
+            "head": "“Haaretz found the death toll was invented”",
+            "text": "Posts on October 28, 2023 said the newspaper had put the toll at 900. Haaretz said the claim had “absolutely no basis” in its reporting [s56]."
+          },
+          {
+            "head": "A video of Israeli helicopters killing festivalgoers",
+            "text": "The clip was filmed over Gaza, not the festival [s57]. The UN inquiry could not confirm that helicopters fired on civilians at the festival [s58]. Separately, it reported that Israeli forces killed at least 14 Israeli civilians that day [s1]."
+          }
+        ],
+        "after": "Were the false stories spread on purpose? The sources checked here do not prove a plan. The Associated Press reported that some people say the ZAKA accounts were made up deliberately, that ZAKA disputes this, and that one researcher called them mistakes [s54]. Officials did go on making claims the public record does not support. In September 2024 Netanyahu told the UN that attackers “burned babies alive”, and AFP noted that some Israeli officials' claims are not backed by public data [s51]. Haaretz warned that false stories hand ammunition to people who deny the massacre [s75]."
       },
       {
         "title": "Did Israel's leaders let the attack happen on purpose?",
@@ -25587,7 +25967,41 @@
         "label": "well-documented",
         "evidence": "In March 2023 Defense Minister Yoav Gallant warned publicly that the rift over the government's judicial overhaul endangered national security. Netanyahu fired him, then reinstated him after mass protests [s13]. The Shin Bet later listed the perception that Israeli society had weakened as one of three reasons Hamas attacked when it did [s7]. Leaders still give opposite accounts of a meeting on October 1, 2023: one report says Shin Bet chief Ronen Bar urged killing Hamas leader Yahya Sinwar and Netanyahu ignored him, while Netanyahu's office calls that \"a complete lie\" and says Bar proposed benefits for Hamas in return for calm [s20]. The friction is documented. How much it affected the response that morning has not been settled."
       }
-    ]
+    ],
+    "accountability": {
+      "said": [
+        {
+          "who": "Hamas, 'Our Narrative' booklet",
+          "when": "January 2024",
+          "said": "“The Palestinian fighters only targeted the occupation soldiers and those who carried weapons against our people.” [s44]",
+          "record": "Of 1,195 people killed, 815 were civilians [s2]. The UN Commission of Inquiry found that civilians were intentionally targeted and that the attack was premeditated [s58]."
+        },
+        {
+          "who": "Hamas, second 'Our Narrative' booklet",
+          "when": "December 2025",
+          "said": "“Killing civilians is not part of our religion, morality, or education; and we avoid it whenever we can.” [s45]",
+          "record": "Human Rights Watch found that killing civilians and taking hostages were central aims of the plan [s2]. In one home, attackers shot baby Mila Cohen in her mother's arms [s28]."
+        },
+        {
+          "who": "Moussa Abu Marzouk, senior Hamas official, to the BBC",
+          "when": "November 2023",
+          "said": "“Women, children and civilians were exempt” from the attack. [s59]",
+          "record": "The BBC said video from the attackers' own helmet cameras shows them shooting unarmed civilians in cars and homes [s59]. The UN inquiry counted 40 children among the dead [s28]."
+        },
+        {
+          "who": "Moussa Abu Marzouk, to the BBC",
+          "when": "November 2023",
+          "said": "Called the hostages “guests.” [s59]",
+          "record": "Taking hostages is a war crime, and the UN Commission found that Hamas and other groups committed it [s1]. In February 2025 the UN Human Rights Office saw signs of ill-treatment and severe malnourishment in released hostages [s60]."
+        },
+        {
+          "who": "Hamas",
+          "when": "",
+          "said": "Denies that its fighters committed sexual violence. [s54]",
+          "record": "A UN team found reasonable grounds to believe that rape and gang rape took place, and clear and convincing information that hostages were raped [s3]. The UN Commission also found some specific allegations false, and found no credible evidence that fighters were ordered to do it [s58]."
+        }
+      ]
+    }
   },
   {
     "status": "published",
