@@ -1,5 +1,5 @@
 {
- "_note": "Teacher guides for the lessons in data/tours.json, read by assets/js/classroom.js. core = the records a class should read, all of them published. scripts/test_classroom.mjs checks that every record and standard named here exists. standards: text = the published wording, checked word for word on 2026-12-23; g9 = the grade 9 to 10 wording; plain and look are ours. Each guide and caseStandards say where in the lesson the skill is practiced. A standard with no g9 is left out for grades 9 to 10, because the lessons do not practice that version. look9 = what to look for in those grades. caseSteps and caseAt draw the skill map for the cases: which steps practice which standard.",
+ "_note": "Teacher guides for the lessons in data/tours.json, read by assets/js/classroom.js. core = the records a class should read, all of them published. scripts/test_classroom.mjs checks that every record and standard named here exists. standards: text = the published wording, checked word for word on 2026-12-23; g9 = the grade 9 to 10 wording; plain and look are ours. Each guide and caseStandards say where in the lesson the skill is practiced. A standard with no g9 is left out for grades 9 to 10, because the lessons do not practice that version. look9 = what to look for in those grades. caseSteps and caseAt draw the skill map for the cases: which steps practice which standard. hero and cover = pictures on teachers.html; never one that shows someone being harmed or dead.",
  "standardsLinks": {
   "C3": "https://history.appstate.edu/sites/history.appstate.edu/files/c3_framework_-_dimension_2_-_all_social_studies.pdf",
   "RH": "https://www.thecorestandards.org/ELA-Literacy/RH/11-12/",
@@ -199,6 +199,15 @@
     "RH.11-12.1": "Day 1, Read; final task",
     "RH.11-12.8": "Day 2, Compare",
     "WHST.11-12.1": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/14738v-289dc2.webp",
+    "alt": "Burned ruins of buildings in the Greenwood district of Tulsa",
+    "caption": "Ruins after the massacre, Tulsa, Oklahoma, June 1921.",
+    "credit": "American National Red Cross collection, Library of Congress, no known restrictions",
+    "link": "https://www.loc.gov/item/2017679760/",
+    "at": "50% 55%",
+    "zoom": 1.12
    }
   },
   "native-nations": {
@@ -264,6 +273,14 @@
     "RH.11-12.6": "Day 2, Investigate",
     "RH.11-12.9": "Day 2, Investigate and Close",
     "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/bond-of-the-state-of-california-for-war-indebted-0bdc0a.webp",
+    "alt": "A printed California state war bond certificate from 1854",
+    "caption": "A California war bond signed by Governor John Bigler on March 31, 1854, issued to pay for \"Expeditions against the Indians.\" The state borrowed money to fund the militia campaigns. Oakland Museum of California.",
+    "credit": "Photo by Daderot via Wikimedia Commons, CC0",
+    "link": "https://commons.wikimedia.org/wiki/File:Bond_of_the_State_of_California_for_War_Indebtedness%2C_used_to_pay_for_%22Expeditions_against_the_Indians%22%2C_signed_by_Governor_John_Bigler%2C_the_State_Comptroller_and_State_Treasurer_on_31_March_1854%2C_DSC05145_%28cropped%29.JPG",
+    "at": "50% 40%"
    }
   },
   "slavery-race": {
@@ -335,6 +352,15 @@
     "RH.11-12.1": "Day 1, Read; discussion question 1",
     "RH.11-12.3": "Discussion question 2",
     "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/a-slave-coffle-passing-the-capitol-lccn98510280-59be53.webp",
+    "alt": "Engraving of enslaved people in chains marched past the U.S. Capitol",
+    "caption": "'A slave-coffle passing the Capitol': enslaved people marched in chains through Washington, D.C. (Library of Congress).",
+    "credit": "Library of Congress via Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:A_slave-coffle_passing_the_Capitol_LCCN98510280.jpg",
+    "at": "52% 45%",
+    "zoom": 1.5
    }
   },
   "empire-abroad": {
@@ -394,6 +420,14 @@
     "RH.11-12.3": "Discussion questions 1 and 2; final task",
     "RH.11-12.6": "Day 2, Weigh",
     "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/no-gun-ri-bullet-marks-dbddbc.webp",
+    "alt": "Bullet marks on the concrete of the No Gun Ri bridge",
+    "caption": "Investigators' white paint marks bullet strikes from U.S. Army gunfire on the No Gun Ri railroad bridge (photo 2008).",
+    "credit": "Cjthanley via Wikimedia Commons, CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:No_Gun_Ri_bullet_marks.jpg",
+    "at": "45% 45%"
    }
   },
   "secrets": {
@@ -459,6 +493,14 @@
     "RH.11-12.3": "Day 1, Discuss",
     "RH.11-12.8": "Day 1, Compare; final task",
     "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/northwoodsmemorandum-57dd3c.webp",
+    "alt": "First page of a typed Joint Chiefs of Staff memorandum stamped top secret",
+    "caption": "First page of the Operation Northwoods memorandum to the Secretary of Defense, March 13, 1962, titled \"Justification for U.S. Military Intervention in Cuba.\" Declassified in 1997.",
+    "credit": "U.S. Joint Chiefs of Staff, via National Security Archive and Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:NorthwoodsMemorandum.jpg",
+    "at": "40% 0%"
    }
   },
   "genocide-world": {
@@ -530,6 +572,14 @@
     "RH.11-12.1": "Day 1, Read; final task",
     "RH.11-12.9": "Day 3, Build; final task",
     "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/armeense-genocide-sfa002028271-3370b8.webp",
+    "alt": "A large crowd of Armenian refugees",
+    "caption": "A large group of Armenian refugees during the genocide.",
+    "credit": "Spaarnestad Photo, Nationaal Archief via Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:Armeense_genocide%2C_SFA002028271.jpg",
+    "at": "50% 40%"
    }
   },
   "secret-programs-home": {
@@ -589,6 +639,14 @@
     "RH.11-12.1": "Day 1, Read; discussion question 1",
     "RH.11-12.8": "Day 2, Test",
     "WHST.11-12.1": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/room-641a-exterior-64bc3e.webp",
+    "alt": "A plain door inside an office building",
+    "caption": "The door of Room 641A, photographed by AT&T technician Mark Klein.",
+    "credit": "Mark Klein, CC BY-SA 3.0, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Room_641A_exterior.jpg",
+    "at": "60% 50%"
    }
   },
   "whistleblowers": {
@@ -648,6 +706,14 @@
     "RH.11-12.1": "Day 1, Read; Day 2, Discuss",
     "RH.11-12.6": "Day 2, Read",
     "WHST.11-12.9": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/daniel-ellsberg-d47dc3.webp",
+    "alt": "An elderly man with white hair",
+    "caption": "Daniel Ellsberg in 2018. He died in 2023.",
+    "credit": "Kushal Das, CC BY-SA 4.0, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Daniel_Ellsberg.jpg",
+    "at": "50% 18%"
    }
   },
   "genocide-law": {
@@ -707,6 +773,15 @@
     "RH.11-12.3": "Day 2, Close; discussion question 2",
     "RH.11-12.9": "Day 2, Read; final task",
     "WHST.11-12.1": "Final task"
+   },
+   "cover": {
+    "src": "assets/photos/eleanor-roosevelt-and-united-nations-universal-d-c55aca.webp",
+    "alt": "Eleanor Roosevelt holding a large poster of the Declaration",
+    "caption": "Eleanor Roosevelt with a poster of the Universal Declaration of Human Rights, Lake Success, New York, November 1949.",
+    "credit": "U.S. National Archives via Wikimedia Commons, public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:Eleanor_Roosevelt_and_United_Nations_Universal_Declaration_of_Human_Rights%2C_Lake_Success%2C_New_York_-_DPLA_-_88c8658b95a92d79f8450045936d5683.jpg",
+    "at": "30% 30%",
+    "zoom": 1.12
    }
   }
  },
@@ -753,5 +828,12 @@
   "WHST.11-12.1": [
    5
   ]
+ },
+ "hero": {
+  "src": "assets/photos/manzanar-biology-class-1943.webp",
+  "alt": "Three teenage girls sit at school desks with open books. One is writing and two look toward the front of the room.",
+  "caption": "A biology class at Manzanar, California, in 1943. The U.S. government was holding these students because of their Japanese ancestry.",
+  "credit": "Ansel Adams, Library of Congress, no known restrictions",
+  "link": "https://www.loc.gov/item/2002697880/"
  }
 }

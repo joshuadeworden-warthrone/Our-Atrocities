@@ -22,7 +22,9 @@ const browser=await chromium.launch({args:['--no-sandbox']});
 const run=async(name,opts,fn)=>{if(!name.includes(process.env.OA_ONLY||''))return;const c=await browser.newContext({deviceScaleFactor:shots?2:1,permissions:['clipboard-read','clipboard-write'],...opts});await c.route(/wikimedia|loc\.gov/,r=>r.abort());const page=await c.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  try{await fn(page,c);assert.deepEqual(errors,[]);console.log('Passed '+name);}catch(e){e.message=name+' at '+page.url().slice(0,200)+': '+e.message;throw e;}finally{await c.close();}};
 const shot=async(page,name,full)=>{if(shots)await page.screenshot({path:`${shots}/${name}.png`,fullPage:!!full});};
-const open=async(page,h)=>{await page.goto(base+'workspace.html#'+h);await page.waitForSelector('.rooms,.paper');};
+// Each address belongs to one page: teachers.html for guides, handouts and the builder, workspace.html for what students do.
+const T='teachers.html#',forTeachers=h=>/^(teach|lesson|build|print\/(?!case\/|outline|work))/.test(h);
+const open=async(page,h)=>{await page.goto(base+(forTeachers(h)?T+h.replace(/^teach$/,''):'workspace.html#'+h));await page.waitForSelector('.rooms,.t-bar,#paper');};
 const laptop={viewport:{width:1440,height:900}},phone={viewport:{width:390,height:844},isMobile:true,hasTouch:true};
 const wide=page=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
 try{
@@ -35,7 +37,7 @@ try{
   assert.deepEqual(bad,[]);
  });
  await run('a teacher builds an assignment and a student answers it',laptop,async(page,c)=>{
-  await open(page,'teach');assert.equal(await page.locator('.lesson').count(),9);await shot(page,'classroom-teachers',true);
+  await open(page,'teach');assert.equal(await page.locator('.t-lesson').count(),9);await shot(page,'classroom-teachers',true);await open(page,'lesson/secrets');
   await page.click('[data-room="from-lesson"][data-id="secrets"]');await page.waitForSelector('#b-title');
   assert.equal(await page.inputValue('#b-title'),tours.secrets.title);
   await page.fill('#b-due','Friday');await page.fill('#b-note','Read two records.\n<img src=x onerror=alert(1)>');
@@ -50,7 +52,7 @@ try{
   await s.reload();await s.waitForSelector('.work-q');assert.equal(await s.locator('[data-answer="0"]').inputValue(),'By asking for the record.');
   await s.click('[data-room="work-board"]');await s.waitForSelector('#board-question');assert.equal(await s.inputValue('#board-question'),room.guides.secrets.question);
   await s.goto(base+'workspace.html#assignments');await s.waitForSelector('.desk-item');assert.match(await s.locator('.desk-item').textContent(),/1 of 4/);
-  await s.click('.desk-item a');await s.waitForSelector('.work-q');await s.locator('text=Print or save as PDF').click();await s.waitForSelector('.paper');assert.match(await s.textContent('.paper'),/A\. Student[\s\S]*By asking for the record/);
+  await s.click('.desk-item a');await s.waitForSelector('.work-q');await s.locator('text=Print or save as PDF').click();await s.waitForSelector('#paper');assert.match(await s.textContent('#paper'),/A\. Student[\s\S]*By asking for the record/);
   await s.goto(base+'workspace.html#assignments');await s.click('[data-room="clear"]');await s.click('[data-room="clear"]');assert.equal(await s.evaluate(()=>localStorage.getItem('oa-boards')||localStorage.getItem('oa-assignments')),null);
  });
  await run('broken and hostile assignment links are refused',laptop,async page=>{
@@ -76,29 +78,41 @@ try{
   await page.click('[data-case="done"]');const t=await text();for(const x of [/What the records show/,/Document 4 \([^)]*draft board\) moved you to/,/When it could have been stopped/,/You leaned on document 1/,/You asked for this/,/Who signed the letters/,/come<\/b>/])assert.match(t,x);
   assert.equal(await page.locator('.originals figure').count(),T.originals.length);assert.equal(await page.locator('.trail-draw i').count(),T.two.length+2);await page.click('.case-rail [data-n="4"]');assert.equal(await page.evaluate(()=>document.activeElement.dataset.doc),'4');
   await page.evaluate(()=>scrollTo(0,300));await shot(page,'case-reveal',true);
-  await page.click('.case-shows a[href*="print/case/"]');await page.waitForSelector('.paper');assert.match(await page.textContent('.paper'),/How my thinking moved[\s\S]*The memo was private|The memo was private[\s\S]*How my thinking moved/);
+  await page.click('.case-shows a[href*="print/case/"]');await page.waitForSelector('#paper');assert.match(await page.textContent('#paper'),/How my thinking moved[\s\S]*The memo was private|The memo was private[\s\S]*How my thinking moved/);
   // The backup carries the case; the board takes its key evidence.
   await open(page,'research');const [d]=await Promise.all([page.waitForEvent('download'),page.click('[data-desk-action="backup"]')]);const file=await d.path();
   await page.evaluate(()=>localStorage.clear());await page.reload();await page.waitForSelector('#desk-import');await page.setInputFiles('#desk-import',{name:'b.json',mimeType:'application/json',buffer:readFileSync(file)});await page.waitForFunction(()=>/merged/i.test(document.querySelector('#desk-status').textContent));
   await open(page,'cases/treatment');await page.waitForSelector('.case-shows');assert.match(await text(),/Document 4/);await page.click('[data-case="board"]');await page.waitForSelector('.ev-card');assert.equal(await page.locator('.ev-card').count(),3);
   await page.evaluate(()=>localStorage.clear());
-  for(const id of Object.keys(cases)){await open(page,'cases/'+id);assert.equal(await page.locator('.exhibit').count(),cases[id].one.length);for(const k of ['casefile','team','home']){await page.goto(base+'workspace.html#print/'+k+'/'+id);await page.waitForFunction(t=>document.querySelector('.paper h1')&&document.querySelector('.paper').textContent.includes(t),cases[id].title);assert(!/undefined|\[s\d/.test(await page.textContent('.paper')),k+' '+id);}}
-  await page.goto(base+'workspace.html#print/team/treatment');await page.waitForFunction(()=>/Team version/.test(document.querySelector('.paper').textContent));assert.equal(await page.locator('.paper .p-doc').count(),docs.length);
+  for(const id of Object.keys(cases)){await open(page,'cases/'+id);assert.equal(await page.locator('.exhibit').count(),cases[id].one.length);for(const k of ['casefile','team','home']){await page.goto(base+'teachers.html#print/'+k+'/'+id);await page.waitForFunction(t=>document.querySelector('#paper h1')&&document.querySelector('#paper').textContent.includes(t),cases[id].title);assert(!/undefined|\[s\d/.test(await page.textContent('#paper')),k+' '+id);}}
+  await page.goto(base+'teachers.html#print/team/treatment');await page.waitForFunction(()=>/Team version/.test(document.querySelector('#paper').textContent));assert.equal(await page.locator('#paper .p-doc').count(),docs.length);
   if(shots)await page.pdf({path:shots+'/team.pdf',format:'Letter'});
  });
  await run('a teacher sees what is in a lesson, saves work and assigns a case',laptop,async(page,c)=>{
-  await open(page,'teach');const n=await page.locator('.lesson').count();await page.check('[data-avoid="torture"]');assert((await page.locator('.lesson').count())<n);await page.uncheck('[data-avoid="torture"]');assert.equal(await page.locator('.lesson').count(),n);
-  await page.selectOption('#t-skill','D2.Civ.14.9-12');assert.equal(await page.locator('.lesson').count(),Object.values(room.guides).filter(g=>g.standards['D2.Civ.14.9-12']).length);await page.selectOption('#t-skill','');
-  await page.goto(base+'workspace.html#print/standards/secrets');await page.waitForSelector('#paper-band');assert.match(await page.textContent('.paper'),/RH\.11-12\.8/);await page.selectOption('#paper-band','9');await page.waitForFunction(()=>/RH\.9-10\.8/.test(document.querySelector('.paper').textContent));assert(!/undefined/.test(await page.textContent('.paper')));await shot(page,'standards',true);
-  for(const k of ['cases','']){await page.goto(base+'workspace.html#print/standards/'+k);await page.waitForFunction(x=>document.querySelector('.paper h1')?.textContent===x,k?'Standards for every case':'Standards chart');assert(!/undefined/.test(await page.textContent('.paper')));await shot(page,'standards-'+(k||'chart'),true);}
-  await open(page,'teach');
+  await open(page,'teach');const n=await page.locator('.t-lesson').count();await page.check('[data-avoid="torture"]');assert((await page.locator('.t-lesson').count())<n);await page.uncheck('[data-avoid="torture"]');assert.equal(await page.locator('.t-lesson').count(),n);
+  await page.selectOption('#t-skill','D2.Civ.14.9-12');assert.equal(await page.locator('.t-lesson').count(),Object.values(room.guides).filter(g=>g.standards['D2.Civ.14.9-12']).length);await page.selectOption('#t-skill','');
+  await page.click('[data-skill="D2.Civ.14.9-12"]');await page.waitForFunction(()=>location.hash==='#lessons');assert.equal(await page.inputValue('#t-skill'),'D2.Civ.14.9-12');assert.equal(await page.locator('.t-lesson').count(),2);
+  await page.goto(base+'teachers.html#print/standards/secrets');await page.waitForSelector('#paper-band');assert.match(await page.textContent('#paper'),/RH\.11-12\.8/);await page.selectOption('#paper-band','9');await page.waitForFunction(()=>/RH\.9-10\.8/.test(document.querySelector('#paper').textContent));assert(!/undefined/.test(await page.textContent('#paper')));await shot(page,'standards',true);
+  for(const k of ['cases','']){await page.goto(base+'teachers.html#print/standards/'+k);await page.waitForFunction(x=>document.querySelector('#paper h1')?.textContent===x,k?'Standards for every case':'Standards chart');assert(!/undefined/.test(await page.textContent('#paper')));await shot(page,'standards-'+(k||'chart'),true);}
+  await open(page,'lesson/us');
   const g=page.locator('[data-room="gentler"]').first(),k=await g.getAttribute('data-id');await g.click();await page.waitForSelector('#b-title');const kept=await page.locator('#b-records li').count();assert(kept>1&&kept<room.guides[k].core.length);
   await page.click('[data-room="keep"]');assert.equal(await page.locator('.kept li').count(),1);
   const first=await page.locator('#b-records li b').nth(1).textContent();await page.locator('[data-room="b-up-record"]').first().click();assert.equal(await page.locator('#b-records li b').first().textContent(),first);
   await page.selectOption('#b-choose','1');await page.selectOption('#b-case','tonkin');await shot(page,'builder',true);await page.click('[data-room="copy-link"]');const link=await page.evaluate(()=>navigator.clipboard.readText());
   const s=await c.newPage();await s.goto(link);await s.waitForSelector('.work-q');assert.match(await s.textContent('#desk-content'),/Was there a second attack[\s\S]*Choose any 1/);await s.click('a[href="workspace.html#cases/tonkin"]');await s.waitForSelector('.exhibit');
-  for(const k of Object.keys(tours))for(const h of ['preview','home']){await page.goto(base+'workspace.html#print/'+h+'/'+k);await page.waitForFunction(x=>document.querySelector('.paper')&&location.hash.endsWith(x),k);assert(!/undefined|\[s\d/.test(await page.textContent('.paper')),h+' '+k);}
-  await page.goto(base+'workspace.html#print/preview/us');await page.waitForFunction(()=>/hardest/.test(document.querySelector('.paper').textContent));await shot(page,'preview',true);await page.goto(base+'workspace.html#print/home/treatment');await page.waitForFunction(()=>/Dear families/.test(document.querySelector('.paper').textContent));await shot(page,'home',true);
+  for(const k of Object.keys(tours))for(const h of ['preview','home']){await page.goto(base+'teachers.html#print/'+h+'/'+k);await page.waitForFunction(x=>document.querySelector('#paper')&&location.hash.endsWith(x),k);assert(!/undefined|\[s\d/.test(await page.textContent('#paper')),h+' '+k);}
+  await page.goto(base+'teachers.html#print/preview/us');await page.waitForFunction(()=>/hardest/.test(document.querySelector('#paper').textContent));await shot(page,'preview',true);await page.goto(base+'teachers.html#print/home/treatment');await page.waitForFunction(()=>/Dear families/.test(document.querySelector('#paper').textContent));await shot(page,'home',true);
+ });
+ await run('students and teachers have separate pages, and old links still arrive',laptop,async page=>{
+  // Nothing a student sees leads to the teachers' page. The site menu is the one exception, and it is not part of the workspace.
+  for(const h of ['research','cases','cases/treatment','board','assignments']){await open(page,h);await page.waitForFunction(()=>document.querySelector('#desk-content').children.length);assert.equal(await page.locator('main a[href*="teachers.html"],main a[href*="#teach"]').count(),0,h);assert(!/for teachers/i.test(await page.textContent('main')),h);}
+  assert.equal(await page.locator('.rooms a').count(),4);
+  for(const [from,to] of [['workspace.html#teach','teachers.html'],['workspace.html#teach/build','teachers.html#build'],['workspace.html#print/guide/us','teachers.html#print/guide/us'],['teachers.html#cases/tonkin','workspace.html#cases/tonkin'],['teachers.html#board','workspace.html#board']]){await page.goto('about:blank');await page.goto(base+from);await page.waitForURL(base+to);}
+  // Families are sent to the records, never to the guide or its answers.
+  await open(page,'print/home/us');assert(!/teachers\.html|print\/guide/.test(await page.textContent('#paper')));
+  // Every lesson has a page with its own picture, five things to print and a way back from each.
+  for(const k of Object.keys(tours)){await open(page,'lesson/'+k);await page.waitForFunction(t=>document.querySelector('#desk-title').textContent===t,tours[k].title);assert.equal(await page.locator('.sheet').count(),5);assert.equal(await page.locator('.t-reads li').count(),room.guides[k].core.length);assert(await page.locator('.t-photo img').evaluate(i=>i.decode().then(()=>i.naturalWidth>300)));assert(!/undefined|\[object/.test(await page.textContent('main')),k);}
+  await open(page,'lesson/us');await page.click('.sheet a[href$="print/quiz/us"]');await page.waitForSelector('#paper');await page.click('.paper-bar a');await page.waitForSelector('.t-plan');
  });
  await run('the evidence board from record to outline',laptop,async(page,c)=>{
   await page.goto(base+'events/my-lai-massacre.html');await page.click('.record-board');await page.waitForSelector('.find-line');assert.match(await page.textContent('.find-title'),/My Lai/);
@@ -117,8 +131,8 @@ try{
   await open(page,'board&add=my-lai-massacre');await page.waitForSelector('#line-q');
   await page.fill('#line-q','Thompson');assert(await page.locator('.find-line:visible').count()<await page.locator('.find-line').count());await page.fill('#line-q','');
   await page.locator('#note-text').evaluate(e=>e.closest('details').open=true);await page.fill('#note-text','Why did it take a year?');await page.locator('details:has(#note-text) [data-to="context"]').click();assert.equal(await page.locator('.ev-card').count(),5);
-  await page.click('text=Make my outline');await page.waitForSelector('.paper');const t=await page.textContent('.paper');assert.match(t,/Works Cited/);assert.match(t,/“My Lai Massacre\.” Our Atrocities, 22 Dec\. 2026/);assert.match(t,/Ron Ridenhour/);
-  await page.selectOption('#paper-style','apa');await page.waitForFunction(()=>/References/.test(document.querySelector('.paper').textContent));assert.match(await page.textContent('.paper'),/Our Atrocities\. \(2026, December 22\)\. My Lai Massacre\. Retrieved/);await shot(page,'classroom-outline',true);
+  await page.click('text=Make my outline');await page.waitForSelector('#paper');const t=await page.textContent('#paper');assert.match(t,/Works Cited/);assert.match(t,/“My Lai Massacre\.” Our Atrocities, 22 Dec\. 2026/);assert.match(t,/Ron Ridenhour/);
+  await page.selectOption('#paper-style','apa');await page.waitForFunction(()=>/References/.test(document.querySelector('#paper').textContent));assert.match(await page.textContent('#paper'),/Our Atrocities\. \(2026, December 22\)\. My Lai Massacre\. Retrieved/);await shot(page,'classroom-outline',true);
   await page.click('[data-room="copy-paper"]');await page.waitForFunction(()=>/Copied/.test(document.querySelector('#desk-status').textContent));assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/How did the truth/);
   // The backup in "My research" carries the board, and brings it back.
   await open(page,'research');const [d]=await Promise.all([page.waitForEvent('download'),page.click('[data-desk-action="backup"]')]);const file=await d.path();
@@ -127,9 +141,9 @@ try{
  });
  await run('every handout opens and prints alone on white paper',laptop,async page=>{
   // Every standard a lesson lists is marked at one step or more of its plan.
-  for(const k of [...Object.keys(tours),'cases']){await page.goto(base+'workspace.html#print/standards/'+k);await page.waitForFunction(n=>document.querySelectorAll('.p-map:not(.p-chart) tbody tr').length===n,Object.keys(k==='cases'?room.caseStandards:room.guides[k].standards).length);assert.equal(await page.locator('.p-map tbody tr:not(:has(.is-on))').count(),0,k);}
-  for(const h of [...Object.keys(tours).flatMap(k=>['guide/'+k,'quiz/'+k]),'packet/my-lai-massacre','said/gulf-of-tonkin-incident','source','organizer']){await open(page,'print/'+h);await page.waitForSelector('.paper h1');const t=await page.textContent('.paper');assert(!/undefined|\[object|\[s\d/.test(t),h);}
-  if(shots){await page.goto(base+'workspace.html#print/guide/secrets');await page.waitForSelector('.paper');await shot(page,'classroom-guide',true);await page.goto(base+'workspace.html#print/said/gulf-of-tonkin-incident');await page.waitForFunction(()=>/They said, the/.test(document.querySelector('.paper h1').textContent));await shot(page,'classroom-said',true);}
+  for(const k of [...Object.keys(tours),'cases']){await page.goto(base+'teachers.html#print/standards/'+k);await page.waitForFunction(n=>document.querySelectorAll('.p-map:not(.p-chart) tbody tr').length===n,Object.keys(k==='cases'?room.caseStandards:room.guides[k].standards).length);assert.equal(await page.locator('.p-map tbody tr:not(:has(.is-on))').count(),0,k);}
+  for(const h of [...Object.keys(tours).flatMap(k=>['guide/'+k,'quiz/'+k]),'packet/my-lai-massacre','said/gulf-of-tonkin-incident','source','organizer']){await open(page,'print/'+h);await page.waitForSelector('#paper h1');const t=await page.textContent('#paper');assert(!/undefined|\[object|\[s\d/.test(t),h);}
+  if(shots){await page.goto(base+'teachers.html#print/guide/secrets');await page.waitForSelector('#paper');await shot(page,'classroom-guide',true);await page.goto(base+'teachers.html#print/said/gulf-of-tonkin-incident');await page.waitForFunction(()=>/They said, the/.test(document.querySelector('#paper h1').textContent));await shot(page,'classroom-said',true);}
   await page.emulateMedia({media:'print'});for(const s of ['.site-header','.footer','.paper-bar'])assert.equal(await page.locator(s).isVisible(),false,s);assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(255, 255, 255)');
   if(shots)await page.pdf({path:shots+'/said.pdf',format:'Letter'});
  });
@@ -140,7 +154,7 @@ try{
    await page.click('[data-cite-copy="mla"]');await page.waitForFunction(()=>/copied/.test(document.querySelector('.oa-cite-status').textContent));assert.match(await page.evaluate(()=>navigator.clipboard.readText()),m);await page.click('[data-cite-close]');assert.equal(await page.locator('.oa-cite').isVisible(),false);}
  });
  await run('nothing runs off a phone screen',phone,async page=>{
-  for(const h of ['research','board&add=my-lai-massacre','assignments','teach','teach/build','cases','cases/treatment','cases/tonkin','print/guide/us','print/preview/us','print/standards/us','print/standards','print/team/treatment','print/organizer']){await open(page,h);await page.waitForTimeout(150);assert((await wide(page))<=0,h+' is '+await wide(page)+'px too wide');}
-  await open(page,'board&add=my-lai-massacre');await page.waitForSelector('.find-line');await page.locator('[data-to="for"]').first().click();await shot(page,'classroom-phone-board');await open(page,'teach');await page.waitForSelector('.lesson');await shot(page,'classroom-phone-teachers');
+  for(const h of ['research','board&add=my-lai-massacre','assignments','teach','build','lesson/us','lesson/secrets','cases','cases/treatment','cases/tonkin','print/guide/us','print/preview/us','print/standards/us','print/standards','print/team/treatment','print/organizer']){await open(page,h);await page.waitForTimeout(150);assert((await wide(page))<=0,h+' is '+await wide(page)+'px too wide');}
+  await open(page,'board&add=my-lai-massacre');await page.waitForSelector('.find-line');await page.locator('[data-to="for"]').first().click();await shot(page,'classroom-phone-board');await open(page,'teach');await page.waitForSelector('.t-lesson');await shot(page,'classroom-phone-teachers');
  });
 }finally{await browser.close();}
