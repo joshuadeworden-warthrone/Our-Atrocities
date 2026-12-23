@@ -5443,6 +5443,10 @@
       {
         "date": "2026-12-23",
         "change": "Verified: reopened every source on Dec 23 and gave every sentence its own citation. Fixed: Nakba figure (UNHCR: 750,000 to 900,000) and refugees in Gaza (AFP); 2008-09 and 2012 wars cut (no source in hand); October 7 toll now HRW's 1,195 with 815 civilians; 'dismissed warnings' now attributed to the New York Times report, with the army's own inquiry; destruction and displacement now give UN figures; famine area corrected to Gaza Governorate. Added Israeli leaders' own words with setting and translation (Gallant, Herzog, Katz, Netanyahu, Smotrich), their clarifications, what the ICJ, the UN inquiry and HRW made of them, and a said-vs-records section. Evidence strength stays 'contested': the ICJ has not ruled on the merits and Israel rejects the finding."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Stronger sources: Israel's own figures added (the army's count of at least 22,000 combatants killed; COGAT's July 2026 aid report, beside AP's analysis of COGAT data). Original documents added for B'Tselem's report, the genocide scholars' resolution and Israel's statement on the UN inquiry."
       }
     ],
     "id": "gaza-genocide-allegation",
@@ -5503,8 +5507,8 @@
     "evidence_strength": "contested",
     "sections": {
       "what_happened": "The war in Gaza did not begin in 2023. During the 1947 to 1949 war, some 750,000 to 900,000 Palestinians fled or were expelled from what became Israel (the Nakba; see linked events), and the UN resolution on their return was never carried out. [s31] Around 180,000 of them fled to Gaza, and by 2023 more than two-thirds of Gaza's 2.4 million people were registered refugees. [s32] Israel has occupied Palestinian territory since 1967, and in July 2024 the International Court of Justice (ICJ) advised that Israel's continued presence in the Occupied Palestinian Territory is unlawful. [s34] After Hamas took over Gaza in June 2007, Israel tightened its restrictions into a blockade, and Gaza went through recurrent rounds of fighting, including the 2014 war and the May 2021 escalation. [s33] On October 7, 2023, Hamas-led fighters attacked southern Israel, killing 1,195 people, 815 of them civilians, and taking 251 hostages. [s35] Israeli intelligence had obtained Hamas's attack plan more than a year earlier, and analysts' warnings that Hamas was rehearsing it were dismissed, according to the New York Times. [s36] The army's own inquiry later found it had underestimated Hamas's capabilities. [s37] Israel answered with an intense bombardment and then a ground invasion, cut off essential services, and blocked all but a trickle of fuel and aid. [s35] By October 2025, about 81 percent of all structures in Gaza were damaged or destroyed, according to UN satellite analysis. [s38] By July 2024, about 1.9 million of Gaza's roughly 2.1 million people had been displaced, many of them several times. [s39] In August 2025 the UN-backed famine monitor confirmed famine in Gaza Governorate, which includes Gaza City, and the World Health Organization blamed severe restrictions on humanitarian access. [s40] A ceasefire took effect on October 10, 2025 and the 20 remaining living hostages were freed, but Israeli strikes went on: about 1,450 Palestinians were killed in the following year, and Israeli forces held about 70 percent of the territory. [s16]",
-      "who_was_affected": "Palestinians in Gaza. The Gaza Ministry of Health recorded 74,808 people killed as of December 2, 2026 (UN OCHA). [s2] A peer-reviewed study in The Lancet estimated 64,260 violent deaths by June 30, 2024, about 41 percent more than the ministry had recorded then, with about 59 percent women, children and older people. [s13] An Israeli military intelligence database reported by +972 Magazine and the Guardian listed about 8,900 named militants as dead when the ministry's toll was about 53,000, implying at least 83 percent of the dead were civilians; the army called those figures incorrect. [s14] Journalists were among the dead: the UN Human Rights Office verified 289 Palestinian journalists killed in Gaza [s22], and the Committee to Protect Journalists (CPJ), which uses a narrower definition, counts 187 killed by Israel there. [s17]",
-      "what_the_records_show": "International Court of Justice: in South Africa v. Israel, the Court found on January 26, 2024 that at least some of the rights South Africa sought to protect under the Genocide Convention were plausible. [s4] It ordered Israel, 15 votes to 2, to take all measures to prevent genocidal acts, and 16 to 1 to prevent and punish incitement to genocide and to enable humanitarian aid. [s4] A finding of plausibility is not a finding that genocide happened. [s4] Israel filed its Counter-Memorial in March 2026 with objections to the Court's jurisdiction, and an order of May 21, 2026 gave South Africa until November 22, 2027 for its Reply and Israel until May 22, 2029 for its Rejoinder, so no ruling on the merits is expected before then. [s5] International Criminal Court: on November 21, 2024, after rejecting Israel's challenges to its jurisdiction, it issued arrest warrants for Prime Minister Benjamin Netanyahu and former Defense Minister Yoav Gallant for the war crime of starvation as a method of warfare and the crimes against humanity of murder, persecution and other inhumane acts, from at least October 8, 2023 to at least May 20, 2024. [s6] UN Commission of Inquiry: on September 16, 2025 it concluded that Israel has committed genocide, finding four of the five acts in the Convention. [s1] In October 2026 it reported that Israel was continuing to commit genocidal acts despite the ceasefire. [s15] Human rights groups: Amnesty International concluded in December 2024 that Israel has committed and is continuing to commit genocide. [s7] B'Tselem and Physicians for Human Rights Israel reached the same conclusion in July 2025, the first Israeli groups to do so. [s49] Human Rights Watch found in December 2024 the crime against humanity of extermination and acts of genocide, and said the policy may amount to the crime of genocide, without concluding that it does. [s50] The International Association of Genocide Scholars resolved in September 2025, with 86 percent of voting members in favor, that Israel's actions meet the legal definition of genocide. [s10]",
+      "who_was_affected": "Palestinians in Gaza. The Gaza Ministry of Health recorded 74,808 people killed as of December 2, 2026 (UN OCHA). [s2] A peer-reviewed study in The Lancet estimated 64,260 violent deaths by June 30, 2024, about 41 percent more than the ministry had recorded then, with about 59 percent women, children and older people. [s13] An Israeli military intelligence database reported by +972 Magazine and the Guardian listed about 8,900 named militants as dead when the ministry's toll was about 53,000, implying at least 83 percent of the dead were civilians; the army called those figures incorrect. [s14] Before the October 2025 ceasefire, the Israeli military said it had killed at least 22,000 combatants in Gaza, plus about 1,600 attackers inside Israel on October 7. [s18] Journalists were among the dead: the UN Human Rights Office verified 289 Palestinian journalists killed in Gaza [s22], and the Committee to Protect Journalists (CPJ), which uses a narrower definition, counts 187 killed by Israel there. [s17]",
+      "what_the_records_show": "International Court of Justice: in South Africa v. Israel, the Court found on January 26, 2024 that at least some of the rights South Africa sought to protect under the Genocide Convention were plausible. [s4] It ordered Israel, 15 votes to 2, to take all measures to prevent genocidal acts, and 16 to 1 to prevent and punish incitement to genocide and to enable humanitarian aid. [s4] A finding of plausibility is not a finding that genocide happened. [s4] Israel filed its Counter-Memorial in March 2026 with objections to the Court's jurisdiction, and an order of May 21, 2026 gave South Africa until November 22, 2027 for its Reply and Israel until May 22, 2029 for its Rejoinder, so no ruling on the merits is expected before then. [s5] International Criminal Court: on November 21, 2024, after rejecting Israel's challenges to its jurisdiction, it issued arrest warrants for Prime Minister Benjamin Netanyahu and former Defense Minister Yoav Gallant for the war crime of starvation as a method of warfare and the crimes against humanity of murder, persecution and other inhumane acts, from at least October 8, 2023 to at least May 20, 2024. [s6] UN Commission of Inquiry: on September 16, 2025 it concluded that Israel has committed genocide, finding four of the five acts in the Convention. [s1] In October 2026 it reported that Israel was continuing to commit genocidal acts despite the ceasefire. [s15] Human rights groups: Amnesty International concluded in December 2024 that Israel has committed and is continuing to commit genocide. [s7] B'Tselem and Physicians for Human Rights Israel reached the same conclusion in July 2025, the first Israeli groups to do so. [s53] [s49] Human Rights Watch found in December 2024 the crime against humanity of extermination and acts of genocide, and said the policy may amount to the crime of genocide, without concluding that it does. [s50] The International Association of Genocide Scholars resolved in September 2025, with 86 percent of voting members in favor, that Israel's actions meet the legal definition of genocide. [s54] [s10]",
       "what_those_responsible_said": [
         {
           "date": "2023-10-09",
@@ -5604,9 +5608,9 @@
         },
         {
           "date": "2025-09-16",
-          "speaker": "Israeli Ministry of Foreign Affairs, on the UN Commission of Inquiry (as reported)",
-          "quote": "categorically rejects this distorted and false report",
-          "source_id": "s3"
+          "speaker": "Permanent Mission of Israel to the UN in Geneva, on the UN Commission of Inquiry's genocide finding",
+          "quote": "Israel categorically rejects the libelous rant published today by the Commission of Inquiry",
+          "source_id": "s55"
         }
       ],
       "what_is_disputed": [
@@ -5644,6 +5648,10 @@
             },
             {
               "view": "In January 2026 a senior Israeli military official told reporters the army believed about 70,000 had been killed; the military spokesman said the next day that the published details did not reflect official data.",
+              "source_id": "s18"
+            },
+            {
+              "view": "The Israeli military said before the October 2025 ceasefire that it had killed at least 22,000 combatants in Gaza; it has not published the names or the method behind that figure.",
               "source_id": "s18"
             },
             {
@@ -5687,6 +5695,19 @@
             {
               "view": "The UN Commission of Inquiry reported in October 2026 that genocidal acts were continuing; Israel's mission called the report part of a misinformation campaign.",
               "source_id": "s15"
+            }
+          ]
+        },
+        {
+          "question": "How much aid did Israel let into Gaza?",
+          "positions": [
+            {
+              "view": "COGAT, the Israeli agency that oversees aid, says about 1.78 million tons of food entered Gaza from October 2025 to June 7, 2026, nearly three times the World Food Programme's benchmark, and blames Hamas taxation and aid diversion for shortages.",
+              "source_id": "s51"
+            },
+            {
+              "view": "An AP analysis of COGAT's own data found an average of 459 trucks a day entered from October 12 to early December 2025, short of the 600 a day Israel agreed to in the ceasefire; COGAT said the number was above 600 but did not release raw data.",
+              "source_id": "s52"
             }
           ]
         }
@@ -5870,8 +5891,8 @@
         "publisher": "Times of Israel",
         "url": "https://www.timesofisrael.com/idf-believes-70000-gazans-killed-in-war-as-claimed-by-hamas/",
         "archived_url": "https://web.archive.org/web/20261216160248/https://www.timesofisrael.com/idf-believes-70000-gazans-killed-in-war-as-claimed-by-hamas/",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
       },
       {
         "id": "s19",
@@ -6189,6 +6210,56 @@
         "title": "Israel's Crime of Extermination, Acts of Genocide in Gaza (news release, 19 December 2024)",
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2024/12/19/israels-crime-extermination-acts-genocide-gaza",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s51",
+        "tier": 1,
+        "title": "Humanitarian Situation Report During the Ceasefire, October 2025 to June 2026 (9 July 2026)",
+        "publisher": "COGAT, Israel's Coordinator of Government Activities in the Territories (copy at Jewish Virtual Library)",
+        "url": "https://jewishvirtuallibrary.org/storage/humanitarian-situation-report-during-the-ceasefire-cogat-july-2026.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s52",
+        "tier": 2,
+        "title": "Aid flow into Gaza falls short of ceasefire terms, analysis of Israeli figures shows (10 December 2025)",
+        "publisher": "Associated Press (via ClickOrlando)",
+        "url": "https://www.clickorlando.com/news/world/2025/12/10/aid-flow-into-gaza-falls-short-of-ceasefire-terms-analysis-of-israeli-figures-shows/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s53",
+        "tier": 1,
+        "title": "Our Genocide: executive summary (July 2025)",
+        "publisher": "B'Tselem",
+        "url": "https://www.btselem.org/sites/default/files/publications/202507_our_genocide_summary_eng.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s54",
+        "tier": 1,
+        "title": "IAGS Resolution on the Situation in Gaza (31 August 2025, text as posted by Genocide Watch)",
+        "publisher": "International Association of Genocide Scholars (via Genocide Watch)",
+        "url": "https://www.genocidewatch.com/single-post/iags-resolution-on-the-situation-in-gaza",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s55",
+        "tier": 1,
+        "title": "Israel categorically rejects the libelous rant published today by the Commission of Inquiry (16 September 2025)",
+        "publisher": "Permanent Mission of Israel to the UN in Geneva (via UN UNISPAL)",
+        "url": "https://www.un.org/unispal/document/israel-categorically-rejects-the-libelous-rant-published-today-by-the-commission-of-inquiry-non-un-document",
         "archived_url": "",
         "checked": "2026-12-23",
         "link_status": "opened and read; claims checked 2026-12-23"
@@ -24926,6 +24997,10 @@
       {
         "date": "2026-12-23",
         "change": "Added what came before October 7, false claims about the attack beside the verified facts, and Hamas's statements beside the records. The two booklet quotes moved into that comparison. 28 new sources."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Replaced second-hand sources with originals where they could be opened: the Shin Bet's own statement, published translations of three captured Hamas documents and the army's Be'eri inquiry. Added that an outside panel found most army inquiries inadequate. The source list names the originals that could not be opened."
       }
     ],
     "id": "october-7-attack",
@@ -24981,7 +25056,7 @@
     "sections": {
       "what_happened": "On October 7, 2023, fighters led by Hamas's armed wing broke through the Gaza perimeter fence and attacked Israeli army posts, kibbutzim, towns and the Nova music festival [s1] [s2]. They killed about 1,200 people, most of them civilians, and took 251 people to Gaza as hostages [s2].",
       "who_was_affected": "Israeli civilians, including children and older people, foreign workers, and soldiers and police [s2]. HRW, using AFP data, counts 815 civilians among 1,195 killed [s2]. 251 civilians and security personnel were taken hostage; the last 20 living hostages were released in October 2025 [s2] [s10].",
-      "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes [s1]. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack [s2]. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped [s3]. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024 [s5]. Israel had warnings [s6]. More than a year before the attack, Israeli intelligence obtained Hamas's roughly 40-page battle plan, code-named 'Jericho Wall', which officials judged aspirational; in July 2023 a veteran analyst warned that the gap had narrowed and Hamas might carry out part of the plan after a training exercise, and her warnings were not heeded (New York Times, December 2023) [s6]. Female surveillance soldiers at the Nahal Oz base reported Hamas drills near the fence, including training to kidnap soldiers, and say they got no response; 15 of them were killed and seven taken on October 7 [s8]. Israel's Shin Bet security agency concluded in March 2025 that a policy of keeping calm with Hamas had allowed a massive buildup, that Qatari money meant for Gaza's civil government was diverted to Hamas's military wing, and that warning signs in the hours before the attack were dismissed [s7]. The army's own inquiries, released February 27, 2025, found it had misjudged Hamas's intentions, underestimated its capabilities and was unprepared for a surprise attack [s9].",
+      "what_the_records_show": "The UN Commission of Inquiry found in June 2024 that members of Hamas's military wing and other armed groups deliberately killed and injured civilians, took hostages and committed sexual and gender-based violence, which constitute war crimes [s1]. Human Rights Watch concluded in July 2024 that the attack involved war crimes and crimes against humanity, and that killing civilians and taking hostages were central aims of the planned attack [s2]. A UN team led by the Special Representative on Sexual Violence in Conflict found reasonable grounds to believe rape and gang rape occurred, and clear and convincing information that hostages were raped [s3]. The ICC issued an arrest warrant for Hamas military commander Mohammed Deif in November 2024; Israel says he was killed in July 2024 [s5]. Israel had warnings [s6]. More than a year before the attack, Israeli intelligence obtained Hamas's roughly 40-page battle plan, code-named 'Jericho Wall', which officials judged aspirational; in July 2023 a veteran analyst warned that the gap had narrowed and Hamas might carry out part of the plan after a training exercise, and her warnings were not heeded (New York Times, December 2023) [s6]. Female surveillance soldiers at the Nahal Oz base reported Hamas drills near the fence, including training to kidnap soldiers, and say they got no response; 15 of them were killed and seven taken on October 7 [s8]. Israel's Shin Bet security agency concluded in March 2025 that a policy of keeping calm with Hamas had allowed a massive buildup, that Qatari money meant for Gaza's civil government was diverted to Hamas's military wing, and that warning signs in the hours before the attack were dismissed [s7] [s76]. Its chief wrote that the massacre would have been prevented if the agency had acted differently [s76]. The army's own inquiries, released February 27, 2025, found it had misjudged Hamas's intentions, underestimated its capabilities and was unprepared for a surprise attack [s9]. Its inquiry into Kibbutz Be'eri said the army “failed in its mission to protect the residents” [s80]. In November 2025 an outside panel chosen by the army chief judged most of the main army inquiries inadequate [s81].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -25104,7 +25179,8 @@
         "url": "https://www.pbs.org/newshour/world/israels-army-admits-failures-on-oct-7-and-says-it-underestimated-hamas-capabilities",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "link_status": "opened and read; claims checked 2026-12-17",
+        "reliability": "News report of the army's findings. Of the inquiries, only the one on Kibbutz Be'eri was found on the army's English site."
       },
       {
         "id": "s10",
@@ -25347,17 +25423,6 @@
         "link_status": "opened and read; claims checked 2026-12-23"
       },
       {
-        "id": "s33",
-        "tier": 2,
-        "title": "Hamas documents: Oct. 7 aimed to block Israel-Saudi peace (18 May 2025)",
-        "publisher": "JNS, on a Wall Street Journal report",
-        "url": "https://www.jns.org/israel-news/hamas-docs-oct-7-aimed-to-block-israel-saudi-peace",
-        "archived_url": "",
-        "checked": "2026-12-23",
-        "link_status": "opened and read; claims checked 2026-12-23",
-        "reliability": "Second-hand account of minutes recovered by the Israeli army. It does not describe any independent verification."
-      },
-      {
         "id": "s34",
         "tier": 2,
         "title": "Burn towns, slaughter, broadcast: 2022 Sinwar memo said to detail Hamas plan for Oct. 7 (11 October 2025)",
@@ -25439,7 +25504,8 @@
         "url": "https://www.eurekalert.org/news-releases/1128733",
         "archived_url": "",
         "checked": "2026-12-23",
-        "link_status": "abstract and university summary read 2026-12-23; full article not read"
+        "link_status": "abstract and university summary read 2026-12-23; full article not read",
+        "reliability": "Only the abstract and the university's summary were read. The publisher's site refused the full article."
       },
       {
         "id": "s42",
@@ -25785,6 +25851,82 @@
         "checked": "2026-12-23",
         "link_status": "opened and read; claims checked 2026-12-23",
         "reliability": "Second-hand account of the Haaretz investigation. The Haaretz article itself was not read."
+      },
+      {
+        "id": "s76",
+        "tier": 1,
+        "title": "Main findings of the Shin Bet's inquiry into October 7 (statement to the press, March 2025), in Hebrew",
+        "publisher": "Israel Security Agency (Shin Bet), copy hosted by Haaretz",
+        "url": "https://img.haarets.co.il/bs/00000195-621b-d593-a1b5-ee9b1e6e0000/bd/7f/ff144bea4e43b64f4f1ce80cabd1/%D7%A2%D7%99%D7%A7%D7%A8%D7%99-%D7%AA%D7%97%D7%A7%D7%99%D7%A8-%D7%A9%D7%91%D7%9B-%D7%A2%D7%9C-7-10.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The agency's own account of its failure. It is a public summary; most of the inquiry is classified. English wording here is our paraphrase."
+      },
+      {
+        "id": "s77",
+        "tier": 2,
+        "title": "The Israel-Saudi Arabia Normalization: A motive for the October 7, 2023 terrorist attack, reflected in documents from the Gaza Strip (15 June 2026)",
+        "publisher": "Amit Terrorism and Intelligence Research Institute",
+        "url": "https://www.terrorism-info.org.il/en/the-israel-saudi-arabia-normalization-a-motive-for-the-october-7-2023-terrorist-attack-and-massacre-reflected-in-documents-from-the-gaza-strip/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The documents were seized by the Israeli army. This institute belongs to Israel's Intelligence Heritage and Commemoration Center and uses its own translations. It does not say how the documents were authenticated."
+      },
+      {
+        "id": "s78",
+        "tier": 2,
+        "title": "Instructions Given by Yahya al-Sinwar for the October 7, 2023 Attack and Massacre (12 October 2025)",
+        "publisher": "Amit Terrorism and Intelligence Research Institute",
+        "url": "https://www.terrorism-info.org.il/en/instructions-given-by-yahya-al-sinwar-for-the-october-7-2023-attack-and-massacre/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The documents were seized by the Israeli army. This institute belongs to Israel's Intelligence Heritage and Commemoration Center and uses its own translations. It does not say how the documents were authenticated."
+      },
+      {
+        "id": "s79",
+        "tier": 2,
+        "title": "Yahya al-Sinwar's Strategic Concept on the Eve of October 7, 2023 (December 2026)",
+        "publisher": "Amit Terrorism and Intelligence Research Institute",
+        "url": "https://www.terrorism-info.org.il/en/yahya-al-sinwars-strategic-concept-on-the-eve-of-october-7-2023-according-to-a-document-retrieved-by-the-idf-during-the-gaza-strip-war/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The documents were seized by the Israeli army. This institute belongs to Israel's Intelligence Heritage and Commemoration Center and uses its own translations. It does not say how the documents were authenticated."
+      },
+      {
+        "id": "s80",
+        "tier": 1,
+        "title": "Battle of Kibbutz Be'eri: The Inquiry",
+        "publisher": "Israel Defense Forces",
+        "url": "https://www.idf.il/en/mini-sites/710-the-inquiries/all-of-the-710-inquiries/battle-of-kibbutz-beeri-the-inquiry/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23",
+        "reliability": "The army's account of its own conduct."
+      },
+      {
+        "id": "s81",
+        "tier": 2,
+        "title": "External panel appointed by IDF chief finds most of army's Oct. 7 probes inadequate (10 November 2025)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/external-panel-appointed-by-idf-chief-finds-most-of-armys-oct-7-probes-inadequate/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s82",
+        "tier": 2,
+        "title": "Hamas Committed Documented Atrocities. But a Few False Stories Feed the Deniers (4 December 2023)",
+        "publisher": "Haaretz",
+        "url": "https://www.haaretz.com/israel-news/2023-12-04/ty-article-magazine/.premium/hamas-committed-documented-atrocities-but-a-few-false-stories-feed-the-deniers/0000018c-34f3-da74-afce-b5fbe24f0000",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "not opened: the site blocks automated reading; needs a person with access",
+        "reliability": "The original investigation. Its findings are given here as other outlets reported them."
       }
     ],
     "review_notes": [],
@@ -25798,7 +25940,7 @@
     "verified_on": "2026-12-23",
     "additions": [
       "Restore Ghazi Hamad's October 24, 2023 LBC remarks only with the broadcast itself or a second independent translation.",
-      "Read Le Monde's April 2024 investigation of the 'beheaded babies' story and Haaretz's December 3, 2023 report directly; both were seen only through other outlets."
+      "Have a person with access read three originals: Haaretz's December 4, 2023 investigation (s82), Sobelman's full article (s41) and Le Monde's April 2024 investigation of the 'beheaded babies' story."
     ],
     "context": [
       {
@@ -25873,7 +26015,7 @@
       },
       {
         "title": "What captured documents show",
-        "text": "Israeli forces seized the documents described here, and most reached the public through Israeli officials or newspapers. Some have not been independently verified. Regional war: minutes of ten Hamas leadership meetings, which the New York Times says it verified, show that Hamas delayed the attack while it tried to bring in Iran and Hezbollah, and then went ahead without them [s31]. They describe Hamas asking an Iranian commander for help with the opening strike; Iran's UN mission denied it [s32]. Saudi Arabia: minutes dated October 2, 2023, reported by the Wall Street Journal, have Gaza leader Yahya Sinwar saying an extraordinary act was needed to stop a deal between Israel and Saudi Arabia. The account checked for this page does not say those minutes were independently verified [s33]. Hostages: a manual that the Israeli army says it found on dead attackers explains how to seize, separate and guard captives [s35]. Fighters also carried phrasebooks with commands in Hebrew, according to Israeli intelligence [s36]. Civilians: a memo dated August 24, 2022, which Israeli officials attribute to Sinwar, calls for attacking civilian communities, burning neighborhoods and broadcasting the violence [s34]. Bigger targets: a planning document from late 2022 discussed Tel Aviv skyscrapers, and shopping malls were also among the targets discussed. The Washington Post could not verify those papers [s31] [s37]."
+        "text": "Israeli forces seized the documents described here, and most reached the public through Israeli officials or newspapers. Some have not been independently verified. Regional war: minutes of ten Hamas leadership meetings, which the New York Times says it verified, show that Hamas delayed the attack while it tried to bring in Iran and Hezbollah, and then went ahead without them [s31]. They describe Hamas asking an Iranian commander for help with the opening strike; Iran's UN mission denied it [s32]. In minutes dated August 12, 2023, Gaza leader Yahya Sinwar told Hamas's council that if a major campaign began, “several fronts will open against the enemy” [s79]. Saudi Arabia: in minutes dated October 2, 2023, Sinwar said a deal between Israel and Saudi Arabia would change the region and that an “extraordinary action” was needed [s77]. An Israeli intelligence-history institute published both sets of minutes in its own translation and does not say how they were authenticated [s77] [s79]. Hostages: a manual that the Israeli army says it found on dead attackers explains how to seize, separate and guard captives [s35]. Fighters also carried phrasebooks with commands in Hebrew, according to Israeli intelligence [s36]. Civilians: a memo dated August 24, 2022, which Israeli officials attribute to Sinwar, calls for attacking civilian communities [s34]. A published translation asks for operations “to burn entire neighborhoods” and for the images to be broadcast quickly [s78]. Bigger targets: a planning document from late 2022 discussed Tel Aviv skyscrapers, and shopping malls were also among the targets discussed. The Washington Post could not verify those papers [s31] [s37]."
       },
       {
         "title": "What researchers conclude about Hamas's aims",
@@ -25889,11 +26031,11 @@
           },
           {
             "head": "A baby burned in an oven",
-            "text": "Eli Beer, founder of the rescue group United Hatzalah, told this story to a Republican Jewish Coalition meeting on October 28, 2023. The rescue group ZAKA said it did not know of the case, and Beer stood by it [s52]. The Israeli newspaper Haaretz concluded that it was false, and a source at Beer's own group said a volunteer had been mistaken [s53]."
+            "text": "Eli Beer, founder of the rescue group United Hatzalah, told this story to a Republican Jewish Coalition meeting on October 28, 2023. The rescue group ZAKA said it did not know of the case, and Beer stood by it [s52]. The Israeli newspaper Haaretz concluded that it was false, and a source at Beer's own group said a volunteer had been mistaken [s53] [s82]."
           },
           {
             "head": "Dozens of children tied together and burned",
-            "text": "Netanyahu told Biden this, according to Haaretz, which found no evidence of any such group of children [s53]."
+            "text": "Netanyahu told Biden this, according to Haaretz, which found no evidence of any such group of children [s53] [s82]."
           },
           {
             "head": "A pregnant woman cut open",
@@ -25916,7 +26058,7 @@
             "text": "The clip was filmed over Gaza, not the festival [s57]. The UN inquiry could not confirm that helicopters fired on civilians at the festival [s58]. Separately, it reported that Israeli forces killed at least 14 Israeli civilians that day [s1]."
           }
         ],
-        "after": "Were the false stories spread on purpose? The sources checked here do not prove a plan. The Associated Press reported that some people say the ZAKA accounts were made up deliberately, that ZAKA disputes this, and that one researcher called them mistakes [s54]. Officials did go on making claims the public record does not support. In September 2024 Netanyahu told the UN that attackers “burned babies alive”, and AFP noted that some Israeli officials' claims are not backed by public data [s51]. Haaretz warned that false stories hand ammunition to people who deny the massacre [s75]."
+        "after": "Were the false stories spread on purpose? The sources checked here do not prove a plan. The Associated Press reported that some people say the ZAKA accounts were made up deliberately, that ZAKA disputes this, and that one researcher called them mistakes [s54]. Officials did go on making claims the public record does not support. In September 2024 Netanyahu told the UN that attackers “burned babies alive”, and AFP noted that some Israeli officials' claims are not backed by public data [s51]. Haaretz warned that false stories hand ammunition to people who deny the massacre [s75] [s82]."
       },
       {
         "title": "Did Israel's leaders let the attack happen on purpose?",
@@ -25935,12 +26077,12 @@
       {
         "claim": "Israel's leaders knew the attack was coming and let it happen.",
         "label": "unproven",
-        "evidence": "No document, testimony or inquiry finding checked for this page shows this. The army's inquiry found that it misjudged Hamas's intentions and underestimated what it could do [s9]. The Shin Bet found that it held Hamas's battle plans and did not treat them as a real threat [s7]. Those findings describe failure, not intent. They come from the institutions that failed, and the state inquiry approved in December 2026 has not reported [s12]."
+        "evidence": "No document, testimony or inquiry finding checked for this page shows this. The army's inquiry found that it misjudged Hamas's intentions and underestimated what it could do [s9]. The Shin Bet found that it held Hamas's battle plans and did not treat them as a real threat [s7] [s76]. Those findings describe failure, not intent. They come from the institutions that failed, and the state inquiry approved in December 2026 has not reported [s12]."
       },
       {
         "claim": "Known warnings went unacted upon.",
         "label": "well-documented",
-        "evidence": "Israel obtained versions of Hamas's battle plan in 2018 and 2022, and signs in the months before the attack were dismissed [s7]. In July 2023 an intelligence analyst warned that Hamas had narrowed the gap between the plan and its abilities; the New York Times reporter who broke the story said it was not clear how far up her warnings went [s6]. Surveillance soldiers on the border also reported Hamas drills [s8]. The army has confirmed that it warned Netanyahu several times in 2023 that Israel's enemies saw the country's internal rift as weakness [s14]. Those letters were about general danger. Netanyahu's Likud party says he \"did not receive any early warning before October 7 of an attack from the Gaza Strip or Hamas\" [s13]."
+        "evidence": "Israel obtained versions of Hamas's battle plan in 2018 and 2022 [s76]. Signs in the months before the attack were dismissed [s7]. In July 2023 an intelligence analyst warned that Hamas had narrowed the gap between the plan and its abilities; the New York Times reporter who broke the story said it was not clear how far up her warnings went [s6]. Surveillance soldiers on the border also reported Hamas drills [s8]. The army has confirmed that it warned Netanyahu several times in 2023 that Israel's enemies saw the country's internal rift as weakness [s14]. Those letters were about general danger. Netanyahu's Likud party says he \"did not receive any early warning before October 7 of an attack from the Gaza Strip or Hamas\" [s13]."
       },
       {
         "claim": "Egypt and the United Arab Emirates warned Israel beforehand.",
@@ -25950,22 +26092,22 @@
       {
         "claim": "Israeli policy toward Gaza helped Hamas grow stronger.",
         "label": "well-documented",
-        "evidence": "For years Israel let Qatar send millions of dollars a month into Gaza, and Netanyahu encouraged the payments [s18]. The Shin Bet concluded that the policy of keeping calm allowed a \"massive buildup\" and that the money was diverted to Hamas's military wing [s7]. Qatar denies that its aid went to Hamas [s7]. Netanyahu has called the suggestion that he tried to empower Hamas \"ridiculous\", and his office says the money was allowed for humanitarian reasons and that he led three military operations against the group [s18]. The evidence shows a choice to contain Hamas. It does not show a choice to permit this attack."
+        "evidence": "For years Israel let Qatar send millions of dollars a month into Gaza, and Netanyahu encouraged the payments [s18]. The Shin Bet concluded that the policy of keeping calm allowed a \"massive buildup\" and that the money was diverted to Hamas's military wing [s7] [s76]. Qatar denies that its aid went to Hamas [s7]. Netanyahu has called the suggestion that he tried to empower Hamas \"ridiculous\", and his office says the money was allowed for humanitarian reasons and that he led three military operations against the group [s18]. The evidence shows a choice to contain Hamas. It does not show a choice to permit this attack."
       },
       {
         "claim": "Leaders wrongly assumed Hamas was deterred.",
         "label": "well-documented",
-        "evidence": "The army's inquiry named as a central misconception the belief that Hamas was more interested in governing Gaza than in fighting Israel [s9]. The Shin Bet wrongly thought Hamas was focused on stirring up the West Bank, and Israel believed its Gaza barrier was stronger than it was [s7]. Halevi said the army, the Shin Bet and the political leadership all shared the view that Hamas did not want a major war, and that Hamas worked to encourage it [s21]. The State Comptroller found in November 2025 that Israel had never formally approved a national security doctrine; the Prime Minister's Office answered that a draft was presented to the Security Cabinet and that no law requires one [s25]."
+        "evidence": "The army's inquiry named as a central misconception the belief that Hamas was more interested in governing Gaza than in fighting Israel [s9]. The Shin Bet wrongly thought Hamas was focused on stirring up the West Bank, and Israel believed its Gaza barrier was stronger than it was [s7] [s76]. Halevi said the army, the Shin Bet and the political leadership all shared the view that Hamas did not want a major war, and that Hamas worked to encourage it [s21]. The State Comptroller found in November 2025 that Israel had never formally approved a national security doctrine; the Prime Minister's Office answered that a draft was presented to the Security Cabinet and that no law requires one [s25]."
       },
       {
         "claim": "Signals were missed on the night of the attack.",
         "label": "well-documented",
-        "evidence": "At about 1:00 a.m. the Shin Bet reported emergency preparations by Hamas but judged that it did not want to escalate [s7]. At 3:03 a.m. it alerted other security bodies, including the Prime Minister's National Security Council, that Hamas units were activating phone networks and that this \"could point to Hamas offensive activity\" [s7]. Forty-five Israeli SIM cards had been switched on since October 5, but a similar number had been activated a year earlier without an attack [s7]. A claim that 1,000 were activated at once was denied by the army and the Shin Bet as \"false and far from reality\" [s19]. After a 4:30 a.m. briefing a team was sent south, which was not enough [s7]. Netanyahu's office says the Shin Bet chief \"did not see fit to wake the Prime Minister\" [s7]. One report says his military secretary called him at 6:29 a.m., as the attack was starting [s20]."
+        "evidence": "At about 1:00 a.m. the Shin Bet reported emergency preparations by Hamas but judged that it did not want to escalate [s7] [s76]. At 3:03 a.m. it alerted other security bodies, including the Prime Minister's National Security Council, that Hamas units were activating phone networks and that this \"could point to Hamas offensive activity\" [s7]. Forty-five Israeli SIM cards had been switched on since October 5, but 38 had been activated in the autumn of 2022 and 37 in Ramadan 2023 without an attack [s76]. A claim that 1,000 were activated at once was denied by the army and the Shin Bet as \"false and far from reality\" [s19]. After a 4:30 a.m. briefing a team was sent south, which was not enough [s7]. Netanyahu's office says the Shin Bet chief \"did not see fit to wake the Prime Minister\" [s7]. One report says his military secretary called him at 6:29 a.m., as the attack was starting [s20]."
       },
       {
         "claim": "Friction between leaders weakened Israel before the attack.",
         "label": "well-documented",
-        "evidence": "In March 2023 Defense Minister Yoav Gallant warned publicly that the rift over the government's judicial overhaul endangered national security. Netanyahu fired him, then reinstated him after mass protests [s13]. The Shin Bet later listed the perception that Israeli society had weakened as one of three reasons Hamas attacked when it did [s7]. Leaders still give opposite accounts of a meeting on October 1, 2023: one report says Shin Bet chief Ronen Bar urged killing Hamas leader Yahya Sinwar and Netanyahu ignored him, while Netanyahu's office calls that \"a complete lie\" and says Bar proposed benefits for Hamas in return for calm [s20]. The friction is documented. How much it affected the response that morning has not been settled."
+        "evidence": "In March 2023 Defense Minister Yoav Gallant warned publicly that the rift over the government's judicial overhaul endangered national security. Netanyahu fired him, then reinstated him after mass protests [s13]. The Shin Bet later listed the perception that Israeli society had weakened among the things that pushed Hamas to act, along with clashes at the Al-Aqsa compound and the treatment of prisoners [s7] [s76]. Leaders still give opposite accounts of a meeting on October 1, 2023: one report says Shin Bet chief Ronen Bar urged killing Hamas leader Yahya Sinwar and Netanyahu ignored him, while Netanyahu's office calls that \"a complete lie\" and says Bar proposed benefits for Hamas in return for calm [s20]. The friction is documented. How much it affected the response that morning has not been settled."
       }
     ],
     "accountability": {
@@ -29188,6 +29330,10 @@
       {
         "date": "2026-12-23",
         "change": "Created from Joshua's research notes. Every figure was checked against the original source and dated; figures that rested on social media posts were replaced with the UN's own reports."
+      },
+      {
+        "date": "2026-12-23",
+        "change": "Stronger sources: the UN's own counts of people killed replace figures quoted by Human Rights Watch; the outpost estimate, the November 2026 court ruling and the EU listing now cite the original publishers. Added Canada's sanctions and the 2026 Hathaleen indictment."
       }
     ],
     "id": "west-bank-settler-violence",
@@ -29232,7 +29378,7 @@
     "evidence_strength": "established",
     "sections": {
       "what_happened": "Israeli settlers have attacked Palestinians, their homes, animals, crops and water across the West Bank, and the UN has recorded these attacks since 2006 [s3]. The UN counts an attack when it injures or kills someone or damages property. It recorded more than 1,800 in 2025, about five a day and the highest daily average to that point [s5]. From January 1 to October 19, 2026 it recorded 2,159, or 7.4 a day [s2]. October 2026 had 467, the most in any month on record [s3]. One of the worst single attacks came on February 26, 2023. After a gunman believed to be Palestinian shot dead two Israeli brothers in Huwara, settlers attacked the town and nearby villages. A Palestinian man was shot dead by settlers or soldiers, at least 37 inhabited homes were damaged and 55 private vehicles were burned [s8].",
-      "who_was_affected": "Palestinian villagers, farmers and herders, above all Bedouin and herding communities. Between January 2023 and mid-November 2026, settler attacks and related access restrictions displaced about 6,800 Palestinians, including more than 3,200 children, from 137 communities. Of those communities, 51 are now empty [s1]. In 2025 settlers killed nine Palestinians and injured 838 [s5]. From January to July 24, 2026 the UN recorded at least 15 Palestinians killed by settlers, two of them children [s12]. On November 16, 2026 a settler shot and killed a 72-year-old Palestinian woman near Jericho; Palestinian witnesses and Israeli sources gave conflicting accounts of what led up to it [s1]. Israeli and foreign activists and journalists who accompany Palestinians have also been hurt [s2] [s3].",
+      "who_was_affected": "Palestinian villagers, farmers and herders, above all Bedouin and herding communities. Between January 2023 and mid-November 2026, settler attacks and related access restrictions displaced about 6,800 Palestinians, including more than 3,200 children, from 137 communities. Of those communities, 51 are now empty [s1]. In 2025 settlers killed nine Palestinians and injured 838 [s5]. From January 2025 through August 2026 the UN counted 25 Palestinians killed by settlers, and 13 more killed by either settlers or Israeli forces [s31]. On November 16, 2026 a settler shot and killed a 72-year-old Palestinian woman near Jericho; Palestinian witnesses and Israeli sources gave conflicting accounts of what led up to it [s1]. Israeli and foreign activists and journalists who accompany Palestinians have also been hurt [s2] [s3].",
       "what_the_records_show": "In July 2024 the International Court of Justice found that 'Israel's systematic failure to prevent or to punish attacks by settlers against the life or bodily integrity of Palestinians' is 'inconsistent with its obligations' [s10]. A UN Human Rights Office report covering the year to October 31, 2025 said settler violence continued 'in a coordinated, strategic and largely unchallenged manner, with Israeli authorities playing the central role in directing, participating in or enabling this conduct' [s11]. The Israeli rights group Yesh Din has followed police files on these offenses since 2005. It reports that 93.6% ended without an indictment and 3% led to a full or partial conviction. These are the files it monitored, not every case [s13]. Human Rights Watch reported in August 2026 that attacks often happen alongside army units or with soldiers standing by [s12].",
       "what_those_responsible_said": [
         {
@@ -29277,15 +29423,15 @@
           "question": "How many Palestinians have settlers killed?",
           "positions": [
             {
-              "view": "The UN recorded at least 15 killed by settlers from January to July 24, 2026.",
-              "source_id": "s12"
+              "view": "The UN counted 18 Palestinians killed in settler attacks from January 1 to July 20, 2026: 12 by settlers, three by Israeli forces and three where it is disputed which of them fired.",
+              "source_id": "s30"
             },
             {
-              "view": "Israeli security figures give seven killed from January to November 2026.",
+              "view": "Israeli security figures give seven Palestinians killed from January to November 2026, and four in all of 2025.",
               "source_id": "s14"
             },
             {
-              "view": "Regavim, a pro-settlement group, reviewed 59 deaths the UN linked to settlers from 2016 to 2026. It says most were attackers or people shot by soldiers, and that only one was proven to come from violence started by Jewish civilians. [s21] The EU sanctioned Regavim in May 2026 for lobbying to have Palestinian property demolished. [s26] The UN says it sorts each incident by who started it, so a Palestinian killed while attacking a settler is counted as an attack on settlers. [s9]"
+              "view": "Regavim, a pro-settlement group, reviewed 59 deaths the UN linked to settlers from 2016 to 2026. It says most were attackers or people shot by soldiers, and that only one was proven to come from violence started by Jewish civilians. [s21] The EU sanctioned Regavim in May 2026 for lobbying to have Palestinian property demolished. [s25] The UN says it sorts each incident by who started it, so a Palestinian killed while attacking a settler is counted as an attack on settlers. [s9]"
             }
           ]
         },
@@ -29314,11 +29460,11 @@
       },
       {
         "title": "Outposts and land",
-        "text": "Outposts are small settlements built without Israeli government permits, so they are illegal under Israeli law as well as international law, though the government often approves them later [s12]. The Israeli groups Peace Now and Kerem Navot estimated in July 2026 that they effectively control more than 1 million dunams (about 250,000 acres), roughly 18% of the West Bank [s12]. The UN recorded one settler attack in two communities near Jericho between January 2020 and July 2024. After a farm outpost was set up nearby in August 2024, it recorded 28 by mid-November 2026 [s1]."
+        "text": "Outposts are small settlements built without Israeli government permits, so they are illegal under Israeli law as well as international law, though the government often approves them later [s12]. The Israeli groups Peace Now and Kerem Navot say that farm outposts, most of them used for grazing herds, effectively control about 1.1 million dunams (roughly 270,000 acres), or about 18% of the West Bank. They say about 750,000 dunams of that was taken after the government that took office in December 2022 came to power [s32]. The UN recorded one settler attack in two communities near Jericho between January 2020 and July 2024. After a farm outpost was set up nearby in August 2024, it recorded 28 by mid-November 2026 [s1]."
       },
       {
         "title": "How Israeli authorities have responded",
-        "text": "Some attackers have been punished. Amiram Ben-Uliel received three life terms for the 2015 firebombing that killed three members of a Palestinian family in Duma, and Israel's Supreme Court rejected his appeal in 2022 [s20]. Such cases are rare: Human Rights Watch, citing the Guardian, said in August 2026 that just one Israeli had been charged with killing a Palestinian in the West Bank since 2019 [s12]. About two years before December 2026, Defense Minister Israel Katz stopped using administrative detention, which means holding a suspect without charge, against Jewish Israelis. He kept using it against Palestinians [s14]. On November 15, 2026, Israel's High Court ruled in a case from the Jordan Valley. According to the rights group that brought the case, the court found that the authorities had failed in their duty to protect Palestinian residents [s1]. In December 2026 a new defense minister, Avigdor Liberman, said he would bring administrative detention back for Jewish suspects [s14] and ordered outposts cleared from Areas A and B of the West Bank [s15]. On December 22, 2026, forces cleared an outpost in Area A and detained eight suspects. The same outpost had been cleared before and rebuilt [s16]. It is too early to say whether this will last."
+        "text": "Some attackers have been punished. Amiram Ben-Uliel received three life terms for the 2015 firebombing that killed three members of a Palestinian family in Duma, and Israel's Supreme Court rejected his appeal in 2022 [s20]. In August 2026 prosecutors charged the settler Yinon Levy with reckless homicide over the shooting of the Palestinian activist Awdah Hathaleen in July 2025. Hathaleen's brother called the killing intentional and said the charge was not enough [s35]. Levy has not been convicted. About two years before December 2026, Defense Minister Israel Katz stopped using administrative detention, which means holding a suspect without charge, against Jewish Israelis. He kept using it against Palestinians [s14]. On November 15, 2026, Israel's Supreme Court ruled for 12 Palestinian farmers in the Jordan Valley. It held that the state had failed in its legal duty to protect them, and ordered the army to keep the settler Moshe Sharvit out of their homes and fields [s33] [s34]. In December 2026 a new defense minister, Avigdor Liberman, said he would bring administrative detention back for Jewish suspects [s14] and ordered outposts cleared from Areas A and B of the West Bank [s15]. On December 22, 2026, forces cleared an outpost in Area A and detained eight suspects. The same outpost had been cleared before and rebuilt [s16]. It is too early to say whether this will last."
       },
       {
         "title": "Palestinian attacks on Israelis in the West Bank",
@@ -29326,7 +29472,7 @@
       },
       {
         "title": "Sanctions by other governments",
-        "text": "The United Kingdom sanctioned four settlers in February 2024 [s24]. In May 2026 the European Union sanctioned four organizations and three people, including the Nachala Settlement Movement and its director, Daniella Weiss [s25] [s26]. Israel condemned the EU sanctions and said Jews have the right to settle in the West Bank [s26]. The United States imposed sanctions in 2024 and removed them in January 2025 [s22] [s23]."
+        "text": "The United Kingdom sanctioned four settlers in February 2024 [s24]. Canada followed in May 2024, and by June 2026 it had listed 19 people and 12 organizations [s36] [s37]. In May 2026 the European Union sanctioned four organizations and three people, including the Nachala Settlement Movement and its director, Daniella Weiss [s25]. Israel condemned the EU sanctions and said Jews have the right to settle in the West Bank [s26]. The United States imposed sanctions in 2024 and removed them in January 2025 [s22] [s23]."
       }
     ],
     "sources": [
@@ -29619,6 +29765,86 @@
         "archived_url": "",
         "checked": "2026-12-23",
         "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s30",
+        "tier": 1,
+        "title": "Humanitarian Situation Report, 23 July 2026",
+        "publisher": "UN Office for the Coordination of Humanitarian Affairs (OCHA)",
+        "url": "https://www.ochaopt.org/content/humanitarian-situation-report-23-july-2026",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s31",
+        "tier": 1,
+        "title": "West Bank snapshot, 14 September 2026 (casualties and displacement, January 2025 to August 2026)",
+        "publisher": "UN Office for the Coordination of Humanitarian Affairs (OCHA)",
+        "url": "https://www.ochaopt.org/sites/default/files/West%20Bank_info-graphic_14_September_2026.pdf",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "partly read: the figures for people killed, 2026-12-23"
+      },
+      {
+        "id": "s32",
+        "tier": 2,
+        "title": "Annus Mirabilis: Actions by the Israeli Government to Annex the West Bank, 2023-2025 (2026)",
+        "publisher": "Peace Now and Kerem Navot",
+        "url": "https://peacenow.org.il/en/annus-mirabilis",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read (the summary page; the 18% is on pages 3 and 23 of the linked PDF); claims checked 2026-12-23"
+      },
+      {
+        "id": "s33",
+        "tier": 2,
+        "title": "HCJ 66192-06-25, Zamel v. Commander of IDF Forces in the West Bank: the petition and the November 15, 2026 judgment",
+        "publisher": "Association for Civil Rights in Israel (ACRI), which brought the case",
+        "url": "https://www.english.acri.org.il/post/remove-a-violent-settler-from-the-west-bank-and-ensure-palestinian-farmers-are-protected",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s34",
+        "tier": 2,
+        "title": "Israel's Supreme Court Criticizes the State's Role in Settler Violence (2026)",
+        "publisher": "Lawfare",
+        "url": "https://www.lawfaremedia.org/article/israel-s-supreme-court-criticizes-the-state-s-role-in-settler-violence",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s35",
+        "tier": 2,
+        "title": "Extremist settler charged with reckless homicide over death of Palestinian activist (6 August 2026)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/extremist-settler-charged-with-reckless-homicide-over-death-of-palestinian-activist/",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s36",
+        "tier": 1,
+        "title": "Canada imposes sanctions on perpetrators of extremist settler violence against civilians in West Bank (16 May 2024)",
+        "publisher": "Global Affairs Canada",
+        "url": "https://www.canada.ca/en/global-affairs/news/2024/05/canada-imposes-sanctions-on-perpetrators-of-extremist-settler-violence-against-civilians-in-west-bank.html",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
+      },
+      {
+        "id": "s37",
+        "tier": 1,
+        "title": "Canada imposes fifth round of sanctions on facilitators of extremist settler violence against civilians in West Bank (9 June 2026)",
+        "publisher": "Global Affairs Canada",
+        "url": "https://www.canada.ca/en/global-affairs/news/2026/06/canada-imposes-fifth-round-of-sanctions-on-facilitators-of-extremist-settler-violence-against-civilians-in-west-bank.html",
+        "archived_url": "",
+        "checked": "2026-12-23",
+        "link_status": "opened and read; claims checked 2026-12-23"
       }
     ],
     "review_notes": [],
@@ -29633,7 +29859,8 @@
     "verified_on": "2026-12-23",
     "additions": [
       "Recheck in early 2027: whether administrative detention orders are actually signed for Jewish suspects, and OCHA's full-year 2026 totals.",
-      "Canada's and the EU's 2024 sanctions are left out until their own notices can be opened."
+      "Cite the EU's 2024 sanctions once its own notices can be opened.",
+      "Update the Hathaleen case when the court rules."
     ]
   },
   {
