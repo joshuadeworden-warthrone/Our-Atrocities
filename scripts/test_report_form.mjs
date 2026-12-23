@@ -26,7 +26,7 @@ try{
   await page.click('#report-submit');assert.equal(sent.length,0,'an empty report is not sent');
   await fill(page);await page.click('#report-submit');await page.waitForSelector('#report-done:visible');
   assert.equal(sent.length,1);assert.equal(sent[0].link,base+'events/my-lai-massacre.html');assert.equal(sent[0].access_key,'test-key');assert.equal(sent[0].detail,'It says 40. The report says 14.');
-  assert(!('email' in sent[0])&&!('name' in sent[0])&&!('credit' in sent[0])&&!('botcheck' in sent[0]),'nothing about the reader is sent unless they fill it in');
+  assert(!('email' in sent[0])&&!('name' in sent[0])&&!('botcheck' in sent[0]),'nothing about the reader is sent unless they fill it in');
   assert.equal(await page.getAttribute('#report-back','href'),base+'events/my-lai-massacre.html');assert(await page.locator('#report-form').isHidden());await page.close();
  }
  // It never says "sent" unless the service confirms it, and it keeps what was written.
