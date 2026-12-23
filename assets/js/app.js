@@ -986,7 +986,7 @@
     if (log.length) h += '<details class="changelog"><summary>Change log (' + log.length + ')</summary><ol>' + log.map(function (c) { return '<li><b>' + esc(c.date) + '</b> ' + esc(c.change) + '</li>'; }).join('') + '</ol></details>';
     h += '<p class="notes">' + (rec && rec.last_reviewed ? 'Last editorial review ' + esc(rec.last_reviewed) + '. ' : '') + 'Last checked ' + esc(e.last_checked) + '. ' +
       (TEXT_VIEW ? '<a href="events/' + esc(e.id) + '.html">View on the globe</a>' : '<a href="events/' + esc(e.id) + '.html?view=text" target="_blank" rel="noopener">Text-only page</a>') + ' · ' +
-      '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
+      '<a href="' + reportUrl(e.title, 'events/' + e.id + '.html') + '" rel="noopener" target="_blank">Report a mistake</a></p>';
     return h;
   }
   function shareButtons() {
@@ -1149,7 +1149,7 @@
     }).join('') + '</ol>';
     h += '<div class="story-nav"><button type="button" data-card="1">Share card</button></div>';
     h += '<p class="notes">' + (p.last_checked ? 'Last checked ' + esc(p.last_checked) + '. ' : '') +
-      '<a href="' + reportUrl(p.name, 'people/' + p.id + '.html') + '" rel="noopener" target="_blank">Report an error</a></p>';
+      '<a href="' + reportUrl(p.name, 'people/' + p.id + '.html') + '" rel="noopener" target="_blank">Report a mistake</a></p>';
     return h;
   }
   function openPerson(id, opts) {
@@ -1178,7 +1178,7 @@
   /* ---------- Share cards (image for social media) ---------- */
   var REPO = 'https://github.com/joshuadeworden-warthrone/Our-Atrocities';
   function reportUrl(title, path) {
-    return REPO + '/issues/new?template=report-error.yml&title=' + encodeURIComponent('Correction: ' + title) + '&page=' + encodeURIComponent(title + ' (' + siteBase() + path + ')');
+    return 'report.html?page=' + encodeURIComponent(path) + '&title=' + encodeURIComponent(title);
   }
   function siteBase() { var m = document.querySelector('meta[name="oa-site"]'); if (m && m.content) return m.content; return (document.baseURI || location.href).split('#')[0].split('?')[0].replace(/[^/]*$/, ''); }
   function sourceNames(x) {

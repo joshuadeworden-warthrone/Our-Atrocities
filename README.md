@@ -16,6 +16,8 @@ Clicking an event opens the full story: what happened, who was affected, what th
 - `data/web-links.json`: hand-checked links for the Historical Web (`web.html`); `python3 scripts/build_web.py` checks them and writes `data/web.json` (see `docs/historical-web.md`)
 - `data/topic-webs.json`: the guided webs (Epstein, the wars, follow the money); the same script checks every quote and writes `data/topics.json` and `data/web-near.json`
 - `docs/master-plan.md`: the development plan, with its audit in `docs/master-plan-audit.md`
+- `data/corrections.json`: the public corrections list; `python3 scripts/build_corrections.py` checks it and writes `corrections.html`
+- `report.html`: the "Report a mistake" form. Web3Forms delivers reports by email; its public access key is the `report-key` field in that file
 - `data/media.json`: public-domain pictures per event (image URL, caption, credit, source link)
 - `index.html`: the Evidence Vault, the home page. Its featured records, lesson and people are chosen in `data/vault-front.json`; run `python3 scripts/build_pages.py` after a change
 - `atlas.html`, `assets/`: the globe (no build step; libraries and Earth images are stored in `assets/vendor` and `assets/img`)

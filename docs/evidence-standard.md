@@ -90,6 +90,8 @@ The paragraph follows the same rules as the rest of the entry: every claim needs
 
 - Every event shows "Last checked" and a change log.
 - Anyone can report an error. Reports are reviewed against this standard, and accepted corrections are logged publicly with the date and reason.
+- Reports come in through `report.html`. When one is accepted, fix the record, add a line to its `changelog`, and add an entry to `data/corrections.json` with what the page said, what it says now, why, and a source. Never publish a reader's name unless they asked for credit, and never their email.
+- Corrections we find ourselves go on the same list.
 
 ## 9. Personal stories (data/people.json)
 
