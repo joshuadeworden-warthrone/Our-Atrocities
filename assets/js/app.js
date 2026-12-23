@@ -106,6 +106,7 @@
 
   /* ---------- URL state ---------- */
   function readHash() {
+    knownHash = location.hash;
     var s = defaultState();
     var raw = location.hash.replace(/^#/, '');
     // Pre-rendered pages (people/<id>.html) start the app at their story.
@@ -132,7 +133,11 @@
     s.covert = s.section === 'covert';
     return s;
   }
+  // The address as last read or written here. If it differs, a link was just followed and "hashchange" is on its
+  // way: writing now would erase that link, so the story it names would never open.
+  var knownHash = null;
   function writeHash() {
+    if (knownHash !== null && location.hash !== knownHash) return;
     var p = new URLSearchParams();
     if (state.ask) p.set('ask', state.ask);
     if (state.q) p.set('q', state.q);
@@ -155,6 +160,7 @@
     if (state.section) p.set('section', state.section);
     var h = p.toString();
     history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
+    knownHash = location.hash;
   }
 
   /* ---------- Filtering ---------- */
@@ -2019,6 +2025,7 @@
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     if (lessonLink) startTour(lessonLink, true);
     window.addEventListener('hashchange', function () {
+      knownHash = location.hash;
       var link = lessonFromHash();
       if (link) { startTour(link, true); return; }
       if (tour.active) endTour();
