@@ -207,8 +207,9 @@
   function parse(q) {
     var p = { raw: q, terms: [], types: [], entities: [], regions: [], usrole: '', usstate: '', from: null, to: null, sort: '', theories: false, onlyDisproven: false,
       good: false, verified: false, now: false, count: false, disputed: false, understood: [] };
+    var spent = {}; // words that set a date, an order or a kind of record, so they are not part of the subject
     var s = ' ' + expandAliases(norm(q)) + ' ';
-    var take = function (re, fn) { s = s.replace(re, function () { fn.apply(null, arguments); return ' '; }); };
+    var take = function (re, fn) { s = s.replace(re, function (m) { tokens(m).forEach(function (t) { spent[t] = 1; }); fn.apply(null, arguments); return ' '; }); };
     var thisYear = new Date().getFullYear();
     take(/ (?:verified only|verified records only|published only|published records only|only verified|only published)(?= )/g,function(){p.verified=true;});
 
@@ -242,6 +243,11 @@
     take(/ (good things?|did right|got right|positive|helped|good)(?= )/g, function () { p.good = true; });
     take(/ (apologi[sz]e|apologi[sz]ed)(?= )/g, function () { p.good = true; p.types.push('redress-apology'); });
 
+    // What was typed, kept for comparing with titles: "gaza" also means the place Palestine below, but a title that says Gaza comes first.
+    p.phrase = norm(String(q).replace(/\b(?:verified|published)(?: records)? only\b|\bonly (?:verified|published)\b/gi, ' '));
+    p.typed = tokens(p.phrase);
+    p.subject = p.typed.filter(function (t) { return !spent[t]; });
+    p.core = p.phrase.split(' ').filter(function (w) { return w && !STOPSET[w] && !spent[stem(w)]; }).join(' ');
     // Phrase matching for types, places, parties and U.S. states (longest first).
     var padded = ' ' + s.replace(/\s+/g, ' ').trim() + ' ';
     phraseKeys.forEach(function (k) {
@@ -355,36 +361,52 @@
     if (name === 'Korea') return countries(e).some(function (c) { return /Korea/.test(c); }) || parties(e).some(function (c) { return /Korea/.test(c); });
     return parties(e).indexOf(name) !== -1 || countries(e).indexOf(name) !== -1;
   }
+  // How well a title answers what was typed: 4 is the title itself, 3 starts with it, 2 has the phrase, 1 has every word, 0 does not.
+  function titleMatch(d, words, phrase) {
+    if (!words.length || !words.every(function (t) { return d.tf.title[t]; })) return 0;
+    var title = ' ' + d.titleNorm + ' ', at = title.indexOf(' ' + phrase + ' ');
+    return title === ' ' + phrase + ' ' ? 4 : at === 0 ? 3 : at > 0 ? 2 : 1;
+  }
   function search(p, live) {
     var terms = fuzzTerms(live ? prefixTerms(p.terms) : p.terms, live ? null : p);
     var hasFilters = p.types.length || p.entities.length || p.regions.length || p.usrole || p.usstate || p.from != null || p.to != null || p.now || p.good || p.theories || p.disputed || p.verified;
     var regionOf = window.OurAtrocities && window.OurAtrocities.region || indexedRegion;
     var out = [];
+    // With nothing left to look up but filters, results are still ordered by how much they are about what was typed.
+    var about = p.subject.concat(tokens(p.entities.join(' ')).filter(function (t) { return p.subject.indexOf(t) === -1; }));
+    function passes(e) {
+      // Personal stories match by name and text only; filters are about events.
+      if (isPerson(e) && ((!terms.length)||p.types.length||p.entities.length||p.regions.length||p.usrole||p.usstate||p.from!=null||p.to!=null||p.now||p.good||p.theories||p.disputed)) return false;
+      if(p.verified && e.status!=='published')return false;
+      if (p.usrole && (!e.us_role || e.us_role.bucket !== p.usrole)) return false;
+      if (p.regions.length && regionOf && e.location && p.regions.indexOf(regionOf(e)) === -1) return false;
+      if (p.types.length && !typesOf(e).some(function (t) { return p.types.indexOf(t) !== -1; })) return false;
+      if (p.entities.length && !p.entities.every(function (n) { return entityMatch(e, n); })) return false;
+      if (p.usstate && (e.location.country !== 'United States' || norm(e.location.name).indexOf(norm(p.usstate)) === -1)) return false;
+      if (p.from != null && endYear(e) != null && endYear(e) < p.from) return false;
+      if (p.to != null && startYear(e) != null && startYear(e) > p.to) return false;
+      if (p.now && !isNow(e)) return false;
+      if (p.disputed && e.evidence_strength !== 'contested' && !((e.sections || {}).what_is_disputed || []).length) return false;
+      if (p.theories && !isTheory(e) && !e.theory) return false;
+      if (p.onlyDisproven && e.evidence_strength !== 'disproven') return false;
+      // Theories and good actions only join a browse-style answer when asked for; a direct text match still finds them.
+      if (!terms.length) {
+        if (isTheory(e) && !p.theories && !p.scopedIds) return false;
+        if (isGood(e) && !p.good && !p.scopedIds && !p.types.some(function (t) { return typesOf(e).indexOf(t) !== -1; })) return false;
+      }
+      if (p.good && !isGood(e) && !p.types.length) return false;
+      return true;
+    }
     docs.forEach(function (d) {
       var e = d.e;
       if (p.scopedIds && !p.scopedIds.has(e.id)) return;
-      // Personal stories match by name and text only; filters are about events.
-      if (isPerson(e) && ((!terms.length)||p.types.length||p.entities.length||p.regions.length||p.usrole||p.usstate||p.from!=null||p.to!=null||p.now||p.good||p.theories||p.disputed)) return;
-      if(p.verified && e.status!=='published')return;
-      if (p.usrole && (!e.us_role || e.us_role.bucket !== p.usrole)) return;
-      if (p.regions.length && regionOf && e.location && p.regions.indexOf(regionOf(e)) === -1) return;
-      if (p.types.length && !typesOf(e).some(function (t) { return p.types.indexOf(t) !== -1; })) return;
-      if (p.entities.length && !p.entities.every(function (n) { return entityMatch(e, n); })) return;
-      if (p.usstate && (e.location.country !== 'United States' || norm(e.location.name).indexOf(norm(p.usstate)) === -1)) return;
-      if (p.from != null && endYear(e) != null && endYear(e) < p.from) return;
-      if (p.to != null && startYear(e) != null && startYear(e) > p.to) return;
-      if (p.now && !isNow(e)) return;
-      if (p.disputed && e.evidence_strength !== 'contested' && !((e.sections || {}).what_is_disputed || []).length) return;
-      if (p.theories && !isTheory(e) && !e.theory) return;
-      if (p.onlyDisproven && e.evidence_strength !== 'disproven') return;
-      // Theories and good actions only join a browse-style answer when asked for; a direct text match still finds them.
-      if (!terms.length) {
-        if (isTheory(e) && !p.theories && !p.scopedIds) return;
-        if (isGood(e) && !p.good && !p.scopedIds && !p.types.some(function (t) { return typesOf(e).indexOf(t) !== -1; })) return;
-      }
-      if (p.good && !isGood(e) && !p.types.length) return;
-      var score = terms.length ? bm25(d, terms) : 1;
-      if (terms.length && !score) return;
+      // A title with every typed word is always a result, even where a word also reads as a filter ("Opium Wars", "Chinese Exclusion Act").
+      var named = titleMatch(d, p.typed, p.phrase), whole = p.typed.length > 1 && named > 1 ? named : 0;
+      if (isPerson(e) && !whole) named = 0;
+      if (named ? p.verified && e.status !== 'published' : !passes(e)) return;
+      var title = (named ? 10 : 0) + Math.max(named, titleMatch(d, p.subject, p.core));
+      var score = bm25(d, terms.length ? terms : about);
+      if (terms.length && !score && !title) return;
       // Phrase bonus: the whole question appears in the title.
       var qn = norm(p.raw);
       if (qn.length > 3 && d.titleNorm.indexOf(qn) !== -1) score += 25;
@@ -393,27 +415,21 @@
       if (qn.length > 5 && norm(e.location && e.location.name).indexOf(qn) !== -1) score += 12;
       // On a plain name search, the event itself leads and its apology or settlement follows as a connection.
       if (isGood(e) && !p.good && terms.length) score *= 0.85;
-      out.push({ e: e, score: score });
+      out.push({ e: e, score: score, title: title, whole: whole });
     });
-    if (!hasFilters && !terms.length) return [];
-    var sortFn;
-    if (p.sort === 'deadliest' || (p.count && !terms.length)) sortFn = function (a, b) { return (startYear(a.e)||0)-(startYear(b.e)||0)||a.e.title.localeCompare(b.e.title); };
-    else if (p.sort === 'newest') sortFn = function (a, b) { return (startYear(b.e) || 0) - (startYear(a.e) || 0); };
-    else if (p.sort === 'oldest' || (!terms.length && (p.from != null || p.to != null))) sortFn = function (a, b) { return (startYear(a.e) || 0) - (startYear(b.e) || 0); };
-    else if (!terms.length) sortFn = function (a, b) { return (startYear(a.e)||0)-(startYear(b.e)||0)||a.e.title.localeCompare(b.e.title); };
-    else sortFn = function (a, b) { return b.score - a.score; };
-    if (p.types.length && !terms.length) {
-      var base = sortFn;
-      sortFn = function (a, b) {
-        var pa = p.types.indexOf(a.e.type.primary) !== -1 ? 0 : 1, pb = p.types.indexOf(b.e.type.primary) !== -1 ? 0 : 1;
-        return pa - pb || base(a, b);
-      };
-    }
+    if (!hasFilters && !terms.length) out = out.filter(function (r) { return r.title; });
+    var byYear = function (a, b) { return (startYear(a.e) || 0) - (startYear(b.e) || 0) || a.e.title.localeCompare(b.e.title); };
+    var typeFirst = function (r) { return p.types.length && !terms.length && p.types.indexOf(r.e.type.primary) === -1 ? 1 : 0; };
+    var byType = !p.entities.length && !p.regions.length && !p.usstate, sortFn;
+    // An order the reader asked for wins, unless the words are part of a title ("First Jewish-Roman War").
+    if (p.sort) sortFn = function (a, b) { return b.whole - a.whole || (p.sort === 'newest' ? byYear(b, a) : byYear(a, b)); };
+    // Otherwise titles with the typed words come first, then the records most about them.
+    else sortFn = function (a, b) { return b.title - a.title || (byType ? typeFirst(a) - typeFirst(b) : 0) || b.score - a.score || typeFirst(a) - typeFirst(b) || byYear(a, b); };
     out.sort(sortFn);
     if (terms.length && !p.sort) {
-      // Drop weak tail matches: keep results scoring at least a quarter of the best.
-      var top = out.length ? out[0].score : 0;
-      out = out.filter(function (r) { return r.score >= top * 0.25; });
+      // Drop weak tail matches: keep results scoring at least a quarter of the best, and every title match.
+      var top = out.reduce(function (m, r) { return Math.max(m, r.score); }, 0);
+      out = out.filter(function (r) { return r.title || r.score >= top * 0.25; });
     }
     return out;
   }
@@ -534,6 +550,7 @@
       items.forEach(function (it, i) {
         var got = 0, score = 0; terms.forEach(function (t, j) { var s = wordScore(ds[i], t); /* a loose match counts whole words only (14 in the name, 4 in the text) */ if (share < 1 && s !== 14 && s !== 4) s = 0; if (s) { got += weight[j]; score += s; } });
         if (got < total * share - 1e-9 || !got) return;
+        if (share === 1 && terms.every(function (t) { return ds[i].name.some(function (w) { return w === t || (t.length > 2 && w.indexOf(t) === 0); }); })) score += 50; // the name itself says it, not just the text under it
         if (ds[i].norm === whole) score += 60; else if (ds[i].norm.indexOf(whole) === 0) score += 30;
         rows.push([score + (share < 1 ? got * 10 : 0) + (bonus ? bonus(it) : 0), it]);
       });
@@ -562,7 +579,15 @@
     return fixed.length > 1 ? done(run(fixed, 0.6), read) : empty;
   }
 
-  window.Theia = { rankList: rankList, warm: load,
+  // A sort menu beside a search box: "Best match" is offered, and chosen, only while there is a search. A sort the reader picked is left alone.
+  function orderFor(input, select, label) {
+    var first = select.options[0], on = !!input.value.trim(), best = first.value === 'match';
+    if (on === best) return;
+    if (on) { var untouched = select.value === first.value; select.add(new Option(label, 'match'), 0); if (untouched) select.value = 'match'; }
+    else { var was = select.value; select.remove(0); if (was === 'match') select.selectedIndex = 0; }
+  }
+
+  window.Theia = { rankList: rankList, orderFor: orderFor, warm: load,
     // The records that answer a question, for lists whose entries quote records.
     records: function (q, n) { return load().then(function () { return answer(q).r.filter(function (r) { return !isPerson(r.e); }).slice(0, n || 4).map(function (r) { return { id: r.e.id, title: r.e.title }; }); }); },
     parse: function (q) { return load().then(function () { return parse(q); }); }, edit: function () { if (box) expand(); },
