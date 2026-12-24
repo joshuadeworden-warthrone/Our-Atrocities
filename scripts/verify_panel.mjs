@@ -63,7 +63,9 @@ export function statements(e, Story) {
   for (const [key, title] of [['what_happened', 'What happened'], ['who_was_affected', good ? 'Who benefited' : 'Who was affected'], ['what_the_records_show', 'What the records show']]) {
     const c = claims(key); group(title, c.length ? c.map(proven) : say(s[key]));
   }
-  (e.context || []).forEach(c => c.title && group(c.title, [say(c.text), (c.items || []).map(x => say(x.text, [], x.head)).flat(), say(c.after)]));
+  (e.context || []).forEach(c => c.title && group(c.title, [say(c.text), (c.items || []).map(x => say(x.text, [], x.head)).flat(), (c.groups || []).map(g => g.items.map(x => say(x.text, [], x.head))),
+    c.bars ? [c.bars.rows.map(r => ({label: c.bars.title, text: `${r.label}: ${r.value.toLocaleString('en-US')}`, ids: marks(r.text || '')})), say(c.bars.note)] : [],
+    c.table ? c.table.rows.map(r => [r.counts, r.again_text, r.out].filter(x => /\[s\d+\]/.test(x || '')).map((x, i) => say(x, [], r.name))) : [], say(c.after)]));
   const a = e.accountability || {};
   group('Warning signs ignored', (a.warnings || []).map(x => [say(x.text, [], [x.who, x.when].filter(Boolean).join(', ')), say(x.then, [], 'What came of it')]));
   if (a.carried) group('How it was carried out', [say(a.carried.intro), a.carried.steps.map(x => say(x.text, [], x.name)).flat()]);
