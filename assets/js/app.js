@@ -848,7 +848,7 @@
       (p.portrait.license_url?' · <a href="'+esc(p.portrait.license_url)+'" target="_blank" rel="noopener">'+esc(p.portrait.license)+'</a>':' · '+esc(p.portrait.license||'Rights information at source'))+'</figcaption></figure>';
     else h += '<div class="oa-portrait-unavailable"><strong>Portrait not yet cleared</strong><span>The archive has not established a suitable, rights-cleared image of this person.</span></div>';
     h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>'+esc(evidenceLabel[p.evidence_strength]||'Not assessed')+'</b></div><div><small>Editorial review</small><b>'+(p.status==='published'?'Published':'Under review')+'</b></div><div><small>Source citations</small><b>'+(p.sources||[]).length+'</b></div></div>';
-    h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html'+(TEXT_VIEW?'">View on globe':'?view=text">Read full profile ↗')+'</a><a href="people/index.html">Human Cost</a></div>';
+    h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html">Read the full profile ↗</a><a href="people/index.html">Human Cost</a></div>';
     if (p.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
     (p.story || []).forEach(function (para) { h += '<p class="person-para">' + cited(p, para) + '</p>'; });
     (p.quotes || []).filter(function (q) { return q.quote; }).forEach(function (q) {

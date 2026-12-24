@@ -1,6 +1,6 @@
 // Initialize the research interface before expensive graphics. The atlas's list and
 // library remain available when WebGL, textures, or the 3D library fail.
-const VERSION = '?v=20261231p';
+const VERSION = '?v=20261231r';
 // A page saved by the browser before the header moved into atlas.html has no frame for these scripts. Fetch the current page once.
 if (!document.getElementById('oa-canvas-tools')) {
   let tried = true; try { tried = sessionStorage.getItem('oa-refetched') === VERSION; sessionStorage.setItem('oa-refetched', VERSION); } catch (e) {}

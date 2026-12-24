@@ -1,0 +1,71 @@
+/* Personal profiles (people/<id>.html) and the Remembrance Wall (remembrance.html). Both load after research.css. */
+.profile-page .container,.wall-page .container{padding-bottom:72px}
+.pf-crumbs{padding:20px 0 14px;font-size:14.5px}.pf-crumbs a{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--accent);text-decoration:none}.pf-crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.pf-head{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:end}
+.pf-head.no-face{grid-template-columns:minmax(0,1fr)}
+.pf-portrait{margin:0}.pf-portrait img{display:block;width:100%;max-height:460px;object-fit:cover;object-position:50% 20%;border-radius:4px;filter:grayscale(1) contrast(1.03)}
+.pf-portrait figcaption{margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--muted)}.pf-portrait a{color:inherit}
+.pf-groups{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px;font-size:14.5px}.pf-groups a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+.pf-head h1{margin:0;font:500 clamp(42px,6.4vw,88px)/1 var(--serif);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:break-word}
+.pf-life{margin:18px 0 0;font-size:15px;color:var(--muted)}
+.pf-role{margin:8px 0 0;max-width:34em;font:400 21px/1.45 var(--serif);color:#dcd8ce}
+.pf-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pf-go>*{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border:1px solid #4a5665;border-radius:6px;background:none;color:var(--text);font:500 14.5px var(--sans);text-decoration:none;cursor:pointer}.pf-go>*:hover{border-color:var(--accent);color:#fff}
+.pf-noface{max-width:44em;margin:18px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.pf-note{margin-top:34px;padding:26px 28px;border:1px solid var(--border);border-radius:6px}.pf-note p{margin:0 0 16px;font:400 20px/1.5 var(--serif)}
+.js .is-noted:not(.is-read) .pf-body{display:none}.is-read .pf-note,html:not(.js) .pf-note button{display:none}
+
+.pf-body{display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 clamp(32px,6vw,92px);margin-top:44px;padding-top:36px;border-top:1px solid var(--border)}
+.pf-menu{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto}
+.pf-menu ol{list-style:none;margin:0;padding:0}.pf-menu a{display:block;padding:7px 0;color:var(--muted);font-size:14.5px;line-height:1.4;text-decoration:none}.pf-menu a:hover{color:var(--text)}.pf-menu a[aria-current]{color:var(--accent);font-weight:600}
+.pf-text:focus{outline:none}
+.pf-text>p,.pf-part>p,.pf-end p{max-width:39em}
+.pf-summary{margin:0;font:400 clamp(21px,2.1vw,26px)/1.48 var(--serif);color:var(--text)}
+.pf-review{margin:0 0 22px;padding:12px 16px;border:1px solid #8a6a3a;border-radius:6px;font-size:14.5px}
+.pf-part{margin-top:52px;scroll-margin-top:92px}
+.pf-part h2{margin:0 0 16px;font:500 clamp(27px,2.8vw,36px)/1.15 var(--serif);letter-spacing:-.012em}
+.pf-part h3{margin:30px 0 12px;font:600 16px/1.4 var(--sans)}
+.pf-part>p{margin:0 0 16px;font-size:17px;line-height:1.72;color:#dde1e7}
+.profile-page a.ref{margin-left:3px;font-size:12px;vertical-align:.35em;line-height:0;color:var(--accent);text-decoration:none}.profile-page a.ref:hover{text-decoration:underline}
+.pf-part blockquote{max-width:27em;margin:0 0 30px;padding:0;border:0;background:none;font:400 clamp(23px,2.5vw,31px)/1.36 var(--serif);color:#f0dfbd;hanging-punctuation:first}
+.pf-part cite{display:block;margin-top:8px;font:normal 14px/1.5 var(--sans);color:var(--muted)}
+.pf-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:34px 28px;list-style:none;margin:0;padding:0}
+.pf-docs figure{margin:0}.pf-frame{display:block;height:280px;border-radius:4px;overflow:hidden;background:#0c121b}.pf-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.pf-docs figcaption{margin-top:12px;font-size:14.5px;line-height:1.55}.pf-docs b{display:block;font:500 20px/1.3 var(--serif)}.pf-docs span{color:var(--muted)}.pf-docs p{margin:8px 0;color:#dde1e7}.pf-docs small{font-size:12.5px;color:var(--muted)}.pf-docs small a{color:inherit}
+.pf-dates{list-style:none;margin:0;padding:0;max-width:46em}.pf-dates li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:4px 22px;padding:11px 0;border-top:1px solid #26303d;line-height:1.55}.pf-dates b{font-weight:600;font-size:14.5px;color:var(--accent)}
+.pf-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px 28px;list-style:none;margin:0;padding:0}
+.pf-links a{display:flex;gap:14px;align-items:center;color:var(--text);text-decoration:none}.pf-links img{flex:none;width:92px;height:68px;object-fit:cover;border-radius:4px;filter:grayscale(1)}.is-people img{width:56px;height:68px;object-position:50% 20%}
+.pf-links b{display:block;font:500 18px/1.3 var(--serif)}.pf-links a:hover b{color:var(--accent)}.pf-links small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--muted)}
+.pf-sources{max-width:46em;margin:0;padding-left:1.5em;line-height:1.55}.pf-sources li{padding:7px 0 7px 4px;scroll-margin:120px}.pf-sources li:focus{outline:none;background:#d1ae7524}.pf-sources span{display:block;font-size:13.5px;color:var(--muted)}
+.pf-end{margin-top:52px;padding-top:20px;border-top:1px solid var(--border);font-size:14.5px;color:var(--muted)}.pf-end a{margin-right:12px}.pf-gap a{margin:0}
+
+/* The Remembrance Wall */
+.wall-head{padding:clamp(48px,8vw,110px) 0 clamp(36px,5vw,64px)}
+.wall-head h1{margin:0;font:400 clamp(46px,8.4vw,118px)/.98 var(--serif);letter-spacing:-.03em}
+.wall-head p{margin:20px 0 0;font:400 clamp(20px,2.2vw,28px)/1.4 var(--serif);color:#cfc8b9}
+.wall{list-style:none;margin:0;padding:0;border-top:1px solid #2b3542}
+.wall li{border-bottom:1px solid #2b3542}
+.wall a{display:grid;grid-template-columns:88px minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"face name line" "face years line";gap:4px clamp(18px,3vw,44px);align-items:start;padding:22px 0;color:var(--text);text-decoration:none}
+.wall img{grid-area:face;width:88px;height:112px;object-fit:cover;object-position:50% 20%;border-radius:3px;filter:grayscale(1)}
+.wall-name{grid-area:name;font:400 clamp(28px,3.9vw,54px)/1.06 var(--serif);letter-spacing:-.018em;overflow-wrap:break-word}
+.wall-years{grid-area:years;font-size:14.5px;color:var(--muted)}
+.wall-line{grid-area:line;padding-top:.5em;font:400 19px/1.5 var(--serif);color:#d6d2c8}
+.wall a:hover .wall-name,.wall a:focus-visible .wall-name{color:var(--accent)}
+.wall-unnamed{margin-top:80px}.wall-unnamed h2{margin:0 0 14px;font:400 clamp(30px,4vw,52px)/1.1 var(--serif);letter-spacing:-.02em}.wall-unnamed p{max-width:36em;font-size:17px;line-height:1.65}
+.wall-unnamed ul{columns:2 320px;list-style:none;margin:22px 0 0;padding:0}.wall-unnamed li{padding:7px 0;font:400 20px/1.4 var(--serif);break-inside:avoid}.wall-unnamed a{color:#e6d3ac;text-underline-offset:4px;text-decoration-thickness:1px}
+.wall-how{margin-top:64px;padding-top:22px;border-top:1px solid var(--border);font-size:15px;line-height:1.6;color:var(--muted)}.wall-how p{max-width:44em}.wall-how p a{margin-right:14px}.wall-how summary{cursor:pointer;min-height:32px}.wall-how ul{font-size:13px}
+
+@media(max-width:900px){
+ .pf-body{display:block;margin-top:32px;padding-top:28px}.pf-menu{display:none}
+ .pf-head{grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:26px}
+}
+@media(max-width:650px){
+ .pf-head{display:block}.pf-portrait{margin-bottom:24px}.pf-portrait img{max-height:400px}
+ .pf-role{font-size:19px}.pf-go>*{flex:1 1 auto;justify-content:center}
+ .pf-part{margin-top:42px}.pf-dates li{grid-template-columns:minmax(0,1fr)}
+ .pf-note{padding:20px}
+ .wall a{grid-template-columns:72px minmax(0,1fr);grid-template-areas:"face name" "face years" "face line";gap:3px 16px;padding:18px 0}
+ .wall li:not(.has-face) a{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "years" "line"}
+ .wall img{width:72px;height:92px}.wall-line{padding-top:6px;font-size:17px}
+}
+@media print{.site-header,.footer,.pf-crumbs,.pf-go,.pf-menu,.pf-note{display:none!important}.pf-body{display:block!important}.profile-page,.wall-page{background:#fff}.profile-page *,.wall-page *{color:#111!important}}

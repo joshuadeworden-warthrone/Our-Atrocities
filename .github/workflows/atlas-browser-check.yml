@@ -50,6 +50,11 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-9.log 2>&1 &
           sleep 1
           node scripts/test_progress.mjs
+      - name: Exercise Human Cost, the profiles and the Remembrance Wall
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-people.log 2>&1 &
+          sleep 1
+          node scripts/test_people.mjs
       - name: Exercise Power and Accountability
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-power.log 2>&1 &
