@@ -39,3 +39,48 @@
   .ac-fates>li{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
   .ac-after>li{grid-template-columns:130px minmax(0,1fr)}.ac-after .ac-when{padding-top:2px}
 }
+
+/* Extra sections inside a story: numbered steps, two bars, the counting table and the checklists (story.js contextExtras). */
+.story .oa-steps{list-style:none;margin:18px 0;padding:0;counter-reset:step}
+.oa-institution .story .oa-steps li{position:relative;margin:0;padding:0 0 20px 50px;max-width:70ch;counter-increment:step}
+.oa-steps li::before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border:1px solid var(--accent);border-radius:50%;background:#0e141d;font:600 15px/30px var(--oa-sans);text-align:center;color:#f0eee8}
+.oa-steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:34px;bottom:0;width:1px;background:var(--line)}
+.oa-steps li b{display:block;color:#f0eee8}
+.oa-bars,.oa-counts,.oa-checks{margin:20px 0;border:1px solid var(--line);border-radius:8px;background:#0e141d;font-family:var(--oa-sans);container-type:inline-size}
+.oa-bars{padding:16px 18px}
+.oa-bars figcaption,.oa-counts caption{font:600 15px/1.45 var(--oa-sans);color:#f0eee8;text-align:left}
+.oa-bars dl{margin:14px 0 0;display:grid;gap:14px}
+.oa-bars dt{font-size:14px;line-height:1.4;color:#b2bac5}
+.oa-bars dd{margin:5px 0 0;display:flex;align-items:center;gap:10px;font-size:15px;color:#e0e1de}
+.oa-bars dd i{display:block;flex:0 1 auto;height:18px;border-radius:0 4px 4px 0;background:#5b94d6}
+.oa-bars dd span{flex:none}
+.oa-institution .story .oa-bars p{margin:14px 0 0;font:15px/1.6 var(--oa-sans)!important;color:#c9d0d9}
+.oa-counts table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;color:#e0e1de}
+.oa-counts caption{padding:14px 16px 10px}
+.oa-counts :is(th,td){padding:11px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.oa-counts thead th{font-weight:500;font-size:13px;color:#b2bac5}
+.oa-counts tbody th{font-weight:600;color:#f0eee8}
+.oa-counts td small{display:none}.oa-counts td span{display:block;color:#b2bac5}
+.oa-again{display:block;position:relative;padding-left:20px;font-weight:600;color:#f0eee8}
+.oa-again::before{content:"";box-sizing:border-box;position:absolute;left:0;top:5px;width:12px;height:12px;border:2px solid #5b94d6;border-radius:50%}
+.oa-again.yes::before{background:#5b94d6}
+.oa-again.both::before{background:linear-gradient(90deg,#5b94d6 50%,transparent 50%)}
+.oa-again.unknown::before{border:2px dashed #8f99a6}
+.oa-again.none::before{border:0;border-radius:0;height:2px;top:10px;background:#5b94d6}
+@container (max-width:560px){
+ .oa-counts thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .oa-counts :is(table,tbody,tr,th,td,caption){display:block}
+ .oa-counts tbody tr{padding:13px 16px;border-top:1px solid var(--line)}
+ .oa-counts tbody :is(th,td){padding:0;border:0}
+ .oa-counts tbody th{font-size:16px}.oa-counts td{margin-top:9px}
+ .oa-counts td small{display:block;font-size:13px;color:#b2bac5}
+}
+.oa-checks{padding:16px 18px 6px}
+.oa-institution .story .oa-checks h4{margin:0 0 12px;font:600 17px/1.35 var(--oa-sans);letter-spacing:0;text-transform:none;color:#f0eee8}
+.story .oa-checks ul{list-style:none;margin:0;padding:0}
+.oa-institution .story .oa-checks li{position:relative;margin:0 0 14px;padding-left:30px;max-width:70ch;font:15px/1.6 var(--oa-sans)!important}
+.oa-checks li b{color:#f0eee8}
+.oa-checks li::before{position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;font:700 13px/20px var(--oa-sans);text-align:center;color:#0b1018}
+.oa-checks.warn{border-left:3px solid #e0a458}.oa-checks.warn li::before{content:"!";background:#e0a458}
+.oa-checks.help{border-left:3px solid #6fb58a}.oa-checks.help li::before{content:"\2713";background:#6fb58a}
+@media print{.oa-bars,.oa-counts,.oa-checks{background:none;break-inside:auto}.oa-steps li,.oa-counts tr,.oa-checks li{break-inside:avoid}.oa-steps li::before{background:none}.oa-bars dd i{print-color-adjust:exact}}
