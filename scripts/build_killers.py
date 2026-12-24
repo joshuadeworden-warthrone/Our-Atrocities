@@ -1,0 +1,195 @@
+"""Write serial-killers.html and one page for each case in serial-killers/, from data/serial-killers.json.
+
+The people who were killed come first on every page. Cases are listed by date, never by number of victims, and the four kinds of
+count (proven in court, official finding, claimed, estimated) are never added together. scripts/build_pages.py runs this.
+Rules: docs/evidence-standard.md, section 17.
+"""
+import html, json, math, random, re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+KINDS = {"medical": ("Medical", "Sanitario", "A doctor or nurse who killed people in their care."),
+         "street": ("Street", "Callejero", "Someone who killed strangers or people they met outside medical care."),
+         "other": ("Neither", "Ninguno", "Neither fits. Holmes killed people he knew.")}
+OUTCOMES = {"convicted": ("Convicted", "Condenado"), "unidentified": ("Never identified", "Nunca identificado"), "doubted": ("Convictions in doubt", "Condenas en duda")}
+COUNTS = {  # name, Spanish, what it means
+    "court": ("Proven in court", "Probado en juicio", "A court convicted someone of this many killings."),
+    "official": ("Official finding", "Hallazgo oficial", "An inquiry, police force or prosecutor named this many."),
+    "claimed": ("Claimed or confessed", "Confesado", "What the person said. It can be false."),
+    "estimate": ("Estimate", "Estimación", "What historians, reporters or an inquiry think is likely."),
+}
+ERAS = [(0, 1949, "Before 1950", "Antes de 1950"), (1950, 1975, "1950 to 1975", "1950 a 1975"), (1976, 9999, "Since 1976", "Desde 1976")]
+TIERS = {1: "Primary record", 2: "Investigation or scholarship", 3: "Reference"}
+PARTS = [("happened", "What happened"), ("missed", "What was missed"), ("courts", "What the courts decided"), ("changed", "What changed afterwards"), ("unsettled", "What is not settled")]
+MYTHS = [  # case, the number people repeat, what we found
+    ("harold-shipman", "“Convicted of 215 murders”", "He was convicted of 15. The 215 comes from the public inquiry two years later."),
+    ("h-h-holmes", "“Up to 200 victims”", "The number comes from a 1940 book. He was convicted of one murder, and a historian counts about nine."),
+    ("zodiac", "“37 victims”", "That is what the killer claimed. Police attribute five killings to him."),
+    ("fernando-hernandez-leyva", "“Convicted of 33 murders”", "We found no court record. He was arrested 13 years after the date the lists give."),
+    ("luis-garavito", "“193 victims”", "None of the six reports we opened gives that number. They say 138, 143 or at least 190."),
+    ("henry-lee-lucas", "“600 victims”", "He made it up. Three killings can be firmly tied to him."),
+]
+LISTS = [("Nobody agrees who counts.", "The FBI counts anyone who unlawfully kills two or more people in separate events. Other lists ask for three, or leave out nurses, contract killers or anyone before 1900.", "FBI", "https://www.fbi.gov/stats-services/publications/serial-murder"),
+         ("Good records look like more killers.", "One research database lists 3,802 serial killers in the United States since 1900, and 188 in England. The professor behind it says the United States is better at tracking cases and has more public records.", "Mental Floss, on the Radford and Florida Gulf Coast University report", "https://www.mentalfloss.com/geography/countries-most-documented-serial-killers-ranked"),
+         ("Some deaths were never called murder.", "Many of the women Samuel Little killed were first recorded as overdoses or accidents. A list can only hold the deaths somebody looked into.", "Al Jazeera", "https://www.aljazeera.com/amp/news/2019/10/7/fbi-confirms-samuel-little-is-uss-most-prolific-serial-killer"),
+         ("Confessions can be false.", "Police closed 210 cases on the word of Henry Lee Lucas.", "A&E", "https://www.aetv.com/articles/henry-lee-lucas-confession-killer-confessed-hundreds-murders-only-committed-three")]
+
+def curly(s):
+    s = re.sub(r'(^|[\s(])"', r"\1“", str(s if s is not None else "")).replace('"', "”")
+    return re.sub(r"(^|\s)'", r"\1‘", s).replace("'", "’")
+e_ = lambda s: html.escape(curly(s), quote=True)
+es = lambda en, spanish: f'<span data-es="{e_(spanish)}">{en}</span>'
+
+def load():
+    cases = json.loads((ROOT / "data" / "serial-killers.json").read_text(encoding="utf-8"))["cases"]
+    for c in cases:
+        ids = [s["id"] for s in c["sources"]]
+        used = set(re.findall(r"\[(s\d+)\]", json.dumps(c))) | {x["source"] for x in c["counts"].values()}
+        problems = [f"cites {s}, which is not in its sources" for s in used - set(ids)]
+        if len(ids) != len(set(ids)): problems.append("repeats a source id")
+        if any("wikipedia.org" in s["url"] for s in c["sources"]): problems.append("cites Wikipedia")
+        if c["kind"] not in KINDS or c["outcome"] not in OUTCOMES or not set(c["counts"]) <= set(COUNTS) or "court" not in c["counts"]: problems.append("has an unknown label, or no court count")
+        if c["status"] == "published" and (c.get("open") or not any(s["tier"] == 1 for s in c["sources"])): problems.append("cannot be published without a primary record, or with a check still open")
+        if c["status"] != "published" and not c.get("open"): problems.append("is under review but does not say why")
+        if not c["victims"] and not c.get("named_note"): problems.append("has no names and does not say why")
+        if problems: raise SystemExit(f"data/serial-killers.json: {c['id']} " + "; ".join(problems))
+    return sorted(cases, key=lambda c: (c["start"], c["name"]))
+
+def cited(c, text):
+    names = {s["id"]: s for s in c["sources"]}
+    link = lambda m: f'<a class="sk-ref" href="serial-killers/{c["id"]}.html#{m[1]}" title="{e_(names[m[1]]["publisher"])}: {e_(names[m[1]]["title"])}">{m[1][1:]}</a>'
+    return re.sub(r"\s*\[(s\d+)\]", link, e_(text))
+
+def dots(n, kind, size=6):
+    """One mark for each person."""
+    if not n: return '<span class="sk-nodots" aria-hidden="true"></span>'
+    cols = max(5, math.ceil(math.sqrt(n * 2.6))) if n > 5 else n
+    rows, gap = math.ceil(n / cols), size
+    r = size * (.34 if kind in ("court", "estimate") else .3)
+    marks = "".join(f'<circle cx="{(i % cols + .5) * gap:g}" cy="{(i // cols + .5) * gap:g}" r="{r:.2f}"/>' for i in range(n))
+    return f'<svg class="sk-dots is-{kind}" viewBox="0 0 {cols * gap} {rows * gap}" width="{cols * gap}" height="{rows * gap}" aria-hidden="true">{marks}</svg>'
+
+def number(x): return e_(x.get("label") or x["n"])
+
+def counts_html(c, size=6):
+    out = []
+    for k, (name, spanish, meaning) in COUNTS.items():
+        x = c["counts"].get(k)
+        if not x:
+            out.append(f'<div class="sk-count is-empty"><dt title="{meaning}">{es(name, spanish)}</dt><dd>{es("None found", "Sin datos")}</dd></div>'); continue
+        doubt = f' <em>{es("in doubt", "en duda")}</em>' if x.get("doubted") else ""
+        out.append(f'<div class="sk-count is-{k}"><dt title="{meaning}">{es(name, spanish)}</dt><dd><b{" class=is-words" if len(str(number(x))) > 4 else ""}>{number(x)}</b>{doubt}{dots(x["n"], k, size)}<p>{cited(c, x["text"] + " [" + x["source"] + "]")}</p></dd></div>')
+    return f'<dl class="sk-counts">{"".join(out)}</dl>'
+
+def names_line(c, limit):
+    names = [v["name"] for v in c["victims"]]
+    if len(names) == limit + 1: limit += 1  # never "and 1 more names"
+    if not names: return f'<p class="sk-withheld">{e_(c["named_note"])}</p>'
+    return f'<p class="sk-names{" is-one" if len(names) == 1 else " is-few" if len(names) < 7 else ""}">' + "".join(f"<span>{e_(n)}</span> " for n in names[:limit]) + (f'<i>{es(f"and {len(names) - limit} more names", f"y {len(names) - limit} nombres más")}</i>' if len(names) > limit else "") + "</p>"
+
+def tags(c):
+    review = "" if c["status"] == "published" else f'<span class="now-review">{es("Under review", "En revisión")}</span>'
+    return f'<p class="now-tags"><span class="sk-kind is-{c["kind"]}">{es(*KINDS[c["kind"]][:2])}</span><span class="sk-outcome">{es(*OUTCOMES[c["outcome"]])}</span>{review}</p>'
+
+def proven(cases):
+    """The killings a court proved, leaving out convictions in doubt and Garavito's, where the reports disagree."""
+    return [c for c in cases if c["outcome"] == "convicted" and not c["counts"]["court"].get("label") and c["counts"]["court"]["n"]]
+
+def lights(cases):
+    """The opening picture: one light for each person whose murder a court proved. Named lights carry the name."""
+    people = []
+    for c in proven(cases):
+        named = [v["name"] for v in c["victims"] if v.get("court") or not any(w.get("court") for w in c["victims"])]
+        n = c["counts"]["court"]["n"]
+        if c["id"] in ("samuel-little", "jeffrey-dahmer"): named = []  # these names include deaths outside the convictions
+        people += [(name, c["place"]) for name in named[:n]] + [("", "")] * (n - len(named[:n]))
+    rnd, spots, tries = random.Random(273), [], 0
+    while len(spots) < len(people):
+        tries += 1
+        p = (rnd.uniform(18, 982), rnd.uniform(20, 730))
+        if all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 > (38 if tries < 60000 else 30) ** 2 for q in spots): spots.append(p)
+    rnd.shuffle(people)
+    marks = "".join(f'<i style="left:{x / 10:.1f}%;top:{y / 7.5:.1f}%;--s:{rnd.uniform(5, 8.5):.1f}px;--o:{rnd.uniform(.55, 1):.2f}"' + (f' class="is-named" data-name="{e_(name)}" data-place="{e_(place)}"' if name else "") + "></i>" for (name, place), (x, y) in zip(people, spots))
+    return len(people), f'<div class="sk-sky"><div class="sk-lights" aria-hidden="true">{marks}</div><p id="sk-name" aria-hidden="true"></p></div>'
+
+def shell(title, desc, header, seo, version, body, scripts, root=""):
+    v = f"?v={version}"
+    base = f'<base href="{root}">' if root else ""
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">{base}<meta name="viewport" content="width=device-width,initial-scale=1"><title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
+{seo}
+<link rel="icon" href="assets/img/favicon.svg"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"><link rel="stylesheet" href="assets/css/killers.css{v}"></head>
+{body}<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer>{"".join(f'<script defer src="assets/js/{s}.js{v}"></script>' for s in scripts)}</body></html>
+"""
+
+def era(c): return next(i for i, (a, b, _, _) in enumerate(ERAS) if a <= c["start"] <= b)
+
+def main_page(cases, header, seo, version):
+    n, sky = lights(cases)
+    by_id = {c["id"]: c for c in cases}
+    rows = "".join(f'<li><header><h3><a href="serial-killers/{c["id"]}.html">{e_(c["name"])}</a></h3><p>{e_(c["years"])}. {e_(c["place"])}</p></header>{counts_html(c)}</li>' for c in cases)
+    cards = []
+    for c in cases:
+        words = " ".join([c["name"], c["known_as"], c["place"], c["country"], KINDS[c["kind"]][0], OUTCOMES[c["outcome"]][0], c["summary"]] + [v["name"] for v in c["victims"]])
+        court = c["counts"]["court"]
+        shown = f'<b>{number(court)}</b> {es("proven in court", "probados en juicio") if not court.get("doubted") else es("convictions, now in doubt", "condenas, hoy en duda")}' if court["n"] else es("No murder proven in court" if court["n"] == 0 else "No conviction confirmed", "Ningún asesinato probado en juicio" if court["n"] == 0 else "Ninguna condena confirmada")
+        cards.append(f'<article class="now-card sk-card" data-id="{c["id"]}" data-kind="{c["kind"]}" data-place="{e_(c["country"])}" data-era="{era(c)}" data-outcome="{c["outcome"]}" data-review="{"published" if c["status"] == "published" else "review"}" data-words="{e_(words.lower())}">'
+                     f'<a class="sk-wall" href="serial-killers/{c["id"]}.html" tabindex="-1" aria-hidden="true">{names_line(c, 9)}</a>{tags(c)}<h3><a href="serial-killers/{c["id"]}.html">{e_(c["name"])}</a></h3><p class="now-place">{e_(c["country"])} · {e_(c["years"])}</p><p class="sk-summary">{e_(c["summary"])}</p><p class="sk-court">{shown}</p></article>')
+    pick = lambda name, label, spanish, everything, every_es, options: f'<label><span data-es="{spanish}">{label}</span><select id="now-{name}" name="{name}"><option value="" data-es="{every_es}">{everything}</option>' + "".join(f'<option value="{e_(v)}"{f""" data-es="{e_(s)}" """ if s else ""}>{e_(t)}</option>' for v, t, s in options) + "</select></label>"
+    tabs = f'<button type="button" data-status="" aria-pressed="true">{es("All cases", "Todos")} <b>{len(cases)}</b></button>' + "".join(f'<button type="button" data-status="{k}" aria-pressed="false" title="{e_(m)}">{es(a, s)} <b>{sum(c["kind"] == k for c in cases)}</b></button>' for k, (a, s, m) in KINDS.items())
+    missed = [("harold-shipman", 0), ("jeffrey-dahmer", 0), ("john-wayne-gacy", 0), ("samuel-little", 1), ("charles-cullen", 1), ("andrei-chikatilo", 0)]
+    missed_html = "".join(f'<li><h3><a href="serial-killers/{i}.html">{e_(by_id[i]["name"])}</a></h3><p>{cited(by_id[i], by_id[i]["missed"][k])}</p></li>' for i, k in missed)
+    myths = "".join(f'<li><p class="sk-said">{e_(said)}</p><p>{e_(found)} <a href="serial-killers/{i}.html">{e_(by_id[i]["name"])}</a></p></li>' for i, said, found in MYTHS if by_id[i])
+    waiting = sum(c["status"] != "published" for c in cases)
+    body = f"""<body data-category="serial-killers"><!-- Written by scripts/build_killers.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
+<main class="now-page sk-page" id="main">
+<section class="sk-hero" aria-labelledby="sk-title">{sky}<div class="now-intro"><h1 id="sk-title" data-es="Asesinos en serie">Serial Killers</h1><p class="now-lede" data-es="Las personas asesinadas van primero. Después, lo que un tribunal probó y lo que solo se dijo.">The people who were killed come first. Then what a court proved, and what was only claimed.</p>
+<p class="now-note" data-es="Cada luz es una persona cuyo asesinato probó un tribunal: {n} en {len(proven(cases))} casos.">Each light is one person whose murder was proven in court: {n} people, in {len(proven(cases))} cases.</p></div></section>
+<section class="now-records" id="records" aria-labelledby="records-h"><h2 id="records-h" data-es="Los casos">The cases</h2><p class="sk-note" data-es="Por fecha, nunca por número de víctimas. Estas páginas describen asesinatos, sin detalles gráficos.">Listed by date, never by number of victims. These pages describe murder, without graphic detail.</p>
+<form class="now-refine" role="search" aria-label="Refine the cases"><div class="now-tabs" data-key="kind" role="group" aria-label="Kind of case">{tabs}</div>
+<span class="theia-input-wrap"><span class="theia-eye" aria-hidden="true"></span><input type="search" id="now-q" name="q" autocomplete="off" aria-label="Search these cases" placeholder="Search a victim, place or case" data-es-placeholder="Busque una víctima, un lugar o un caso"></span>
+<div class="now-picks">{pick("place", "Country", "País", "Everywhere", "Todo el mundo", [(p, p, "") for p in sorted({c["country"] for c in cases})])}
+{pick("era", "Began", "Comenzó", "Any time", "Cualquier época", [(str(i), a, s) for i, (_, _, a, s) in enumerate(ERAS)])}
+{pick("outcome", "Outcome", "Resultado", "Any outcome", "Cualquiera", [(k, a, s) for k, (a, s) in OUTCOMES.items()])}
+{pick("review", "Review", "Revisión", "Any stage", "Cualquiera", [("published", "Published", "Publicado"), ("review", "Under review", "En revisión")])}
+<label><span data-es="Orden">Sort</span><select id="now-sort" name="sort"><option value="" data-es="Más antiguo">Earliest first</option><option value="latest" data-es="Más reciente">Latest first</option><option value="title" data-es="Nombre A–Z">Name A–Z</option></select></label></div></form>
+<div class="now-found"><p id="now-count" role="status">{len(cases)} cases</p><button type="button" id="now-clear" hidden data-es="Quitar filtros">Clear filters</button><button type="button" id="now-copy" data-es="Copiar enlace">Copy link to this view</button></div>
+<div class="now-grid" data-one="case" data-one-es="caso" data-many="cases" data-many-es="casos">{"".join(cards)}</div>
+<button type="button" class="btn now-all" id="now-all" hidden></button>
+<div class="now-none" hidden><p data-es="Ningún caso coincide.">No case matches that.</p><a id="now-vault" href="index.html" data-es="Buscar en toda la Bóveda">Search the whole Evidence Vault</a></div></section>
+<section class="sk-compare" aria-labelledby="compare-h"><h2 id="compare-h" data-es="Un caso, hasta cuatro números">One case, up to four numbers</h2><p class="sk-note">Most lists mix these together. Each mark is one person. The four numbers overlap, so they are never added up.</p>
+<dl class="sk-key">{"".join(f'<div><dt class="is-{k}">{dots(3, k, 9)}{es(a, s)}</dt><dd>{m}</dd></div>' for k, (a, s, m) in COUNTS.items())}</dl><ol class="sk-rows">{rows}</ol></section>
+<section class="sk-missed" aria-labelledby="missed-h"><h2 id="missed-h" data-es="Quién dio la alarma, y quién no escuchó">The warnings that were missed</h2><ul>{missed_html}</ul></section>
+<section class="sk-myths" aria-labelledby="myths-h"><h2 id="myths-h" data-es="Números que no se sostienen">Numbers that do not hold up</h2><ul>{myths}</ul></section>
+<section class="sk-lists" aria-labelledby="lists-h"><h2 id="lists-h" data-es="Por qué ninguna lista está completa">Why no list is complete</h2><ul>{"".join(f'<li><h3>{a}</h3><p>{b} <a class="now-source" href="{u}" target="_blank" rel="noopener">{e_(p)}</a></p></li>' for a, b, p, u in LISTS)}</ul></section>
+<section class="now-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo tratamos estos casos">How we handle these cases</h2><dl>{"".join(f"<div><dt>{es(a, s)}</dt><dd>{m}</dd></div>" for a, s, m in KINDS.values())}</dl>
+<div><p>We show no portraits of killers and rank nobody. We do not name survivors or suspects who were never charged. Where the dead were children and we do not know their families' wishes, we leave out their names.</p><p>{waiting} of the {len(cases)} cases are still under review. Each one says what we still need to see.</p>
+<p><a href="report.html">Report a mistake</a> <a href="corrections.html">See our corrections</a> <a href="methodology.html">How we check records</a></p>
+<label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label></div></section>
+</main>"""
+    return shell("Serial Killers", "Serial murder cases with the victims first, and what was proven in court kept apart from what was only claimed.", header, seo, version, body, ["research-tools", "theia", "now", "killers", "shared-navigation"])
+
+def case_page(c, before, after, header, seo, version):
+    names = "".join(f'<li>{e_(v["name"])}{f"""<span class="sk-age">{v["age"]}</span>""" if v.get("age") else ""}</li>' for v in c["victims"]) + "".join(f'<li class="is-unknown">{es("Not yet identified", "Sin identificar")}</li>' for _ in range(c.get("unnamed", 0)))
+    parts = "".join(f'<section><h2>{title}</h2>{"".join(f"<p>{cited(c, t)}</p>" for t in c[key])}</section>' for key, title in PARTS if c.get(key))
+    sources = "".join(f'<li id="{s["id"]}" value="{s["id"][1:]}"><a href="{e_(s["url"])}" target="_blank" rel="noopener">{e_(s["title"])}</a><span>{e_(s["publisher"])}. {TIERS[s["tier"]]}</span></li>' for s in sorted(c["sources"], key=lambda s: int(s["id"][1:])))
+    step = lambda x, label, spanish: f'<a href="serial-killers/{x["id"]}.html"><span>{es(label, spanish)}</span>{e_(x["name"])}</a>' if x else "<span></span>"
+    body = f"""<body><!-- Written by scripts/build_killers.py from data/serial-killers.json. Do not edit by hand. --><a class="skip" href="serial-killers/{c["id"]}.html#main">Skip to content</a>{header}
+<main class="now-page sk-case" id="main"><header><a class="sk-back" href="serial-killers.html">{es("All serial killer cases", "Todos los casos")}</a><h1>{e_(c["name"])}</h1><p class="now-place">{e_(c["place"])}. {e_(c["years"])}.</p>{tags(c)}<p class="now-lede">{e_(c["summary"])}</p>{f'''<p class="sk-open"><b>Still to check.</b> {e_(c["open"])}</p>''' if c.get("open") else ""}</header>
+<section class="sk-people"><h2 data-es="Las personas asesinadas">The people who were killed</h2>{f'<ul>{names}</ul>' if names else ""}{f'<p class="sk-note">{e_(c["named_note"])}</p>' if c.get("named_note") else ""}<div>{"".join(f"<p>{cited(c, t)}</p>" for t in c["victims_text"])}</div></section>
+<section class="sk-numbers"><h2 data-es="Qué se cuenta">What is counted</h2><p class="sk-note">Each mark is one person. The numbers overlap, so they are not added up.</p>{counts_html(c, 8)}</section>
+<div class="sk-text">{parts}<section class="sk-sources"><h2 data-es="Compruébelo usted">Check for yourself</h2><ol>{sources}</ol><p><a href="report.html">Report a mistake</a></p></section></div>
+<nav class="sk-steps" aria-label="Other cases">{step(before, "Earlier case", "Caso anterior")}{step(after, "Later case", "Caso siguiente")}</nav></main>"""
+    return shell(c["name"], c["summary"], header, seo, version, body, ["research-tools", "killers", "shared-navigation"], "../")
+
+def write(header, seo, version):
+    """seo(title, desc, path) writes the preview tags. Returns the paths written, for the sitemap."""
+    cases = load()
+    desc = "Serial murder cases with the victims first, and what was proven in court kept apart from what was only claimed."
+    (ROOT / "serial-killers.html").write_text(main_page(cases, header, seo("Serial Killers", desc, "serial-killers.html"), version), encoding="utf-8")
+    out = ROOT / "serial-killers"; out.mkdir(exist_ok=True)
+    for old in out.glob("*.html"):
+        if old.stem not in {c["id"] for c in cases}: old.unlink()
+    for i, c in enumerate(cases):
+        path = f"serial-killers/{c['id']}.html"
+        (ROOT / path).write_text(case_page(c, cases[i - 1] if i else None, cases[i + 1] if i + 1 < len(cases) else None, header, seo(c["name"], c["summary"], path), version), encoding="utf-8")
+    return ["serial-killers.html"] + [f"serial-killers/{c['id']}.html" for c in cases]

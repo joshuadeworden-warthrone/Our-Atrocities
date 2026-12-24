@@ -296,3 +296,15 @@ Rules:
 - Changing a category goes in the record's changelog.
 
 `node scripts/check_classification.mjs` checks all of this for every record and runs on every pull request.
+
+## 17. Serial murder cases (Dec 24 2026)
+
+Cases live in `data/serial-killers.json`, not in `events.json`, because they are crimes by individuals and not by a state or an organized group. `scripts/build_killers.py` writes `serial-killers.html` and a page for each case.
+
+- **The people who were killed come first**, on the page, in the cards and in the opening picture.
+- **No ranking.** Cases are listed by date or by name. Never add a sort by number of victims, and never call anyone the "most prolific" in our own words.
+- **Four counts, never added together:** `court` (killings a court found proven), `official` (named by an inquiry, police force or prosecutor), `claimed` (what the person said) and `estimate`. Each has its own source. Add `"doubted": true` when the count is seriously questioned. Write `"n": null` with a label when a conviction cannot be confirmed.
+- **Kinds:** `medical` (killed people in their care), `street` (killed strangers or people met outside medical care), `other`.
+- **No portraits of killers**, no graphic detail, and no names of survivors or of suspects who were never charged.
+- **Names of the dead** need a source. Leave out the names of children when we do not know their families' wishes, and say so in `named_note`.
+- `published` needs a Tier 1 source and nothing left to check. Otherwise the case is under review and `open` tells the reader what is missing. The build stops if this is broken.
