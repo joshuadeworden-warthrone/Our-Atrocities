@@ -112,6 +112,11 @@ The paragraph follows the same rules as the rest of the entry: every claim needs
 - Cite the story sentence by sentence with `[sN]` markers, and give each person at least one of the `themes` listed in `assets/js/research-ui.js` (they drive the filters on Human Cost).
 - Say when an account is the person's own ("she said", "by her account"), and give any official denial or dispute.
 - A story resting on one source stays under review until a second, independent one is found.
+- Never make or use a fictional portrait, a drawing or a generated image to fill a missing photograph. `portrait_note` says why there is none, but only for someone who has died: for a survivor who may be living the page simply shows no picture.
+- A full profile adds `profile`: `background`, `family`, `work`, `acts` (resistance, advocacy, contributions) and `remembrance`, each a list of paragraphs with an `[sN]` marker in every one. Leave out a part the sources do not cover. The page says what is still unwritten.
+- `documents` holds letters, photographs and papers: `kind`, `title`, `date`, `src`, `alt`, `text`, `credit`, `link`, `license`, `license_url`. Each needs the same licence basis as a portrait and shows nobody else who may be a living survivor (crop, and say so).
+- `data/people-groups.json` puts everyone in one or more of ten sections. The first is where their card appears. Every section stands for something the record says they did or lived through. The build stops if someone is in none.
+- The Remembrance Wall (`wall` in the same file) names only people who have died and whose story is on the site. The line says who the person was, from their own story. The order is alphabetical, and there are no counts, votes, candles or visit numbers.
 - Human Cost holds victims, survivors and people who spoke up (`"spoke_up": true` in `data/leaders.json`). Everyone else in that file appears on `power.html`, Power and Accountability.
 
 ## 10. Claims archive records (Joshua, Dec 18 2026)

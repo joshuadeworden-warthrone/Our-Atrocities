@@ -206,7 +206,7 @@
     }
     function personCard(p) {
       var img = p.portrait && p.portrait.src ? '<img src="' + esc(p.portrait.src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'initials\',textContent:\'' + esc(initials(p.name)) + '\'}))">' : '<span class="initials">' + esc(initials(p.name)) + '</span>';
-      var open = PAGE ? '<a class="person-card" href="people/' + esc(p.id) + '.html?view=text">' : '<button type="button" class="person-card" data-person="' + esc(p.id) + '">';
+      var open = PAGE ? '<a class="person-card" href="people/' + esc(p.id) + '.html">' : '<button type="button" class="person-card" data-person="' + esc(p.id) + '">';
       return open + '<span class="portrait">' + img + '</span>' +
         '<span class="person-text"><b>' + esc(p.name) + '</b><span class="role">' + esc(p.role || '') + '</span>' +
         (p.summary ? '<span class="teaser">' + esc(p.summary) + '</span>' : '') + '<span class="read">Read their story &rarr;</span></span>' + (PAGE ? '</a>' : '</button>');
