@@ -512,6 +512,12 @@
     "how": "convicted",
     "quote": "Two men have been convicted on terrorism and property charges"
    }
+  ],
+  "orphanage-trafficking": [
+   {
+    "how": "convicted",
+    "quote": "sentenced to 210 years in May 2025"
+   }
   ]
  },
  "topic": {
@@ -718,6 +724,9 @@
   ],
   "vaccines-autism-claim": [
    "science-health"
+  ],
+  "missing-children-secret-network-claims": [
+   "secret-groups"
   ]
  }
 }

@@ -27,7 +27,7 @@ OUTCOMES = {  # the names the Evidence Vault uses (assets/js/research-ui.js)
 REGIONS = {
     "Africa": ("África", "Algeria;Benin;Democratic Republic of the Congo;Egypt;Eritrea;Ethiopia;Kenya;Liberia;Libya;Mali;Namibia;Nigeria;Rwanda;Senegal;Somalia;South Africa;Sudan;Tanzania;Tunisia;Uganda"),
     "Americas": ("América", "Argentina;Brazil;Canada;Chile;Cuba;Dominican Republic;El Salvador;Guatemala;Haiti;Jamaica;Mexico;Nicaragua;Panama;Peru;United States;Venezuela"),
-    "Asia and the Pacific": ("Asia y el Pacífico", "Afghanistan;Australia;Bangladesh;Cambodia;China;India;Indonesia;Japan;Kazakhstan;Laos;Marshall Islands;Mongolia;Myanmar;New Zealand;North Korea;Pakistan;Philippines;South Korea;Sri Lanka;Thailand;Timor-Leste;Turkmenistan;Uzbekistan;Vietnam"),
+    "Asia and the Pacific": ("Asia y el Pacífico", "Afghanistan;Australia;Bangladesh;Cambodia;China;India;Indonesia;Japan;Kazakhstan;Laos;Marshall Islands;Mongolia;Myanmar;Nepal;New Zealand;North Korea;Pakistan;Philippines;South Korea;Sri Lanka;Thailand;Timor-Leste;Turkmenistan;Uzbekistan;Vietnam"),
     "Europe": ("Europa", "Belgium;Bosnia and Herzegovina;Cyprus;Czechia;Denmark;Finland;France;Germany;Greece;Iceland;Ireland;Italy;Kosovo;Luxembourg;Netherlands;Poland;Portugal;Russia;Serbia;Spain;Sweden;Switzerland;Ukraine;United Kingdom"),
     "Middle East": ("Oriente Medio", "Bahrain;Iran;Iraq;Israel;Kuwait;Lebanon;Palestine;Saudi Arabia;Syria;Turkey;United Arab Emirates;Yemen"),
 }

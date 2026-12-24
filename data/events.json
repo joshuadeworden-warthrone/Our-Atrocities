@@ -36501,7 +36501,8 @@
     "status": "published",
     "related": [
       "trail-of-tears",
-      "dawes-act-allotment"
+      "dawes-act-allotment",
+      "orphanage-trafficking"
     ],
     "last_checked": "2026-12-18",
     "changelog": [
@@ -63013,7 +63014,8 @@
     "related": [
       "pizzagate",
       "deep-state-theory",
-      "new-world-order"
+      "new-world-order",
+      "missing-children-secret-network-claims"
     ],
     "last_checked": "2026-12-18",
     "verified_on": "2026-12-18",
@@ -63205,7 +63207,8 @@
       }
     ],
     "related": [
-      "qanon"
+      "qanon",
+      "missing-children-secret-network-claims"
     ],
     "last_checked": "2026-12-18",
     "verified_on": "2026-12-18",
@@ -69120,5 +69123,836 @@
       "Check whether Khatallah has received his third sentence and whether a trial date is set for al-Bakoush.",
       "Read the rest of House Report 114-848, including the minority views, and cite it directly for the military response."
     ]
+  },
+  {
+    "status": "review",
+    "related": [
+      "missing-children-secret-network-claims",
+      "federal-indian-boarding-schools",
+      "canada-residential-schools",
+      "family-separation-2018"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created from Joshua's research. Each figure was traced to the report behind it; figures that could not be traced were left out."
+      }
+    ],
+    "id": "orphanage-trafficking",
+    "title": "Orphanage trafficking: children with living parents passed off as orphans",
+    "summary": "In Nepal, Cambodia and Haiti, recruiters have taken children from poor parents with promises of school, and orphanages have presented them as orphans to raise money from foreign donors and visitors.",
+    "location": {
+      "name": "Nepal, Cambodia, Haiti and other countries (marker at Kathmandu, Nepal)",
+      "country": "Nepal; Cambodia; Haiti",
+      "lat": 27.72,
+      "lng": 85.32,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2005",
+      "end": "",
+      "display": "Documented from 2005 to today"
+    },
+    "responsible": [
+      {
+        "party": "Orphanage operators and child recruiters",
+        "unit": "Private operators in several countries, often paid for by foreign donors. Governments are named for weak oversight."
+      }
+    ],
+    "type": {
+      "primary": "enslavement-forced-labor",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": "No count of trafficked children exists. UNICEF says over 2 million children live in residential care of every kind, and living in one does not mean a child was trafficked."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "Recruiters, often called child finders, go to poor villages and promise parents that their children will get schooling, food and health care [s1]. Some orphanages then use the children to raise money [s1]. In Nepal, researchers found that false records were made to show that a child's parents were dead, which is why these children are called “paper orphans” [s2][s3]. In Haiti, the charity Lumos found that orphanage directors paid child finders to bring children in [s4]. The U.S. State Department says some orphanages in Cambodia buy children from poor families and keep them malnourished in unclean conditions to attract donations [s5]. It says some children's homes in Nepal keep children destitute for the same reason [s6].",
+      "who_was_affected": "Children from poor families, and the parents who were misled. In Nepal, about 80 percent of the nearly 11,000 children in registered homes have at least one living parent [s6]. Haiti's government gave the same share, 80 percent, for an estimated 30,000 children in about 750 orphanages [s7]. A Cambodian government survey published in 2017 counted 16,579 children in 406 residential care institutions; it cites a study in which as many as 79 percent of residents aged 13 to 17 had a living parent [s8]. Having a living parent does not by itself mean that a child was trafficked. Poverty and lack of schooling also put children in homes.",
+      "what_the_records_show": "UNICEF says over 2 million children live in residential care worldwide, and that most have at least one living parent or close relative [s9]. That covers every kind of home, including small group homes. In its 2018 trafficking report, the U.S. State Department said orphanages have kept children in poor health to draw more sympathy and money, and that background checks on volunteers are rare [s1]. In December 2019 the UN General Assembly asked governments to prevent harm from volunteering in orphanages, including through tourism, because it can lead to trafficking [s10]. In Uganda, a 2015 survey of homes in selected districts found that 64 percent of the children had a living parent and that over 80 percent of the money for private homes came from abroad [s11]. An official there said some founders open homes to exploit children, not to help them [s12]. The Ugandan sources read for this record do not show children being starved on purpose.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many children live in institutions?",
+          "positions": [
+            {
+              "view": "UNICEF: over 2 million in residential care [s9].",
+              "source_id": "s9"
+            },
+            {
+              "view": "A 2020 paper in a Lancet journal: between 5 and 6 million in institutions, based on scarce data [s13].",
+              "source_id": "s13"
+            }
+          ]
+        },
+        {
+          "question": "Should orphanage trafficking be its own crime?",
+          "positions": [
+            {
+              "view": "An Australian parliamentary inquiry in 2017 asked for measures aimed at it, and legal scholars say prosecutions in Nepal remain low [s3][s14].",
+              "source_id": "s3"
+            },
+            {
+              "view": "Australia's government answered that its slavery and trafficking offenses already cover orphanages, and that a separate crime was not needed [s14].",
+              "source_id": "s14"
+            }
+          ]
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "date": "2005",
+        "event": "A fact-finding mission on children taken from Humla, Nepal, reports that officials had prepared false death certificates for living parents.",
+        "source_id": "s3"
+      },
+      {
+        "date": "2014",
+        "event": "The group Next Generation Nepal reports that orphanage volunteering by foreigners is feeding child trafficking.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2017-02",
+        "event": "Cambodia's government publishes a survey of every residential care home in the country.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2018-06",
+        "event": "The U.S. State Department gives orphanages a special section in its yearly trafficking report.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2018-06",
+        "event": "Australia's Modern Slavery Bill goes to parliament. Its explanatory notes count the exploitation of children in orphanages as modern slavery, according to a legal scholar.",
+        "source_id": "s15"
+      },
+      {
+        "date": "2019-12-18",
+        "event": "The UN General Assembly adopts a resolution that warns about volunteering programs in orphanages.",
+        "source_id": "s10"
+      },
+      {
+        "date": "2021-06",
+        "event": "Cambodia reports 59 percent fewer children in residential care since 2016.",
+        "source_id": "s16"
+      },
+      {
+        "date": "2025-05-23",
+        "event": "The American founder of a Haitian boys’ home is sentenced to 210 years in prison.",
+        "source_id": "s17"
+      }
+    ],
+    "accountability": {
+      "failed": {
+        "intro": "Many homes ran without registration or inspection.",
+        "steps": [
+          {
+            "when": "2024",
+            "name": "Haiti's child welfare agency",
+            "had": "A rule that every private orphanage must be registered.",
+            "did": "Only 179 of 754 known homes were registered. [s18]"
+          },
+          {
+            "when": "2017",
+            "name": "Cambodia's social affairs ministry",
+            "had": "The power to inspect and license homes.",
+            "did": "38 percent of institutions had never been inspected by the ministry before its survey, and 12 percent were not registered with any government body. [s8]"
+          },
+          {
+            "when": "2025",
+            "name": "Nepal's authorities",
+            "had": "Laws against trafficking and minimum standards for homes.",
+            "did": "Operators of unregistered homes “often evaded prosecution,” and about a third of registered homes did not meet the standards. [s6]"
+          },
+          {
+            "when": "2018",
+            "name": "Programs that send volunteers",
+            "had": "Direct access to children for their volunteers.",
+            "did": "The State Department said it was rare for volunteers to have a background check. [s1]"
+          }
+        ]
+      },
+      "fates": [
+        {
+          "name": "Michael Geilenfeld",
+          "role": "American founder of St. Joseph's Home for Boys, Haiti",
+          "outcome": "convicted",
+          "text": "Convicted of sexually abusing six boys in his care between 2005 and 2010, and sentenced to 210 years in May 2025. The case was about abuse, not about false orphans. [s17]"
+        },
+        {
+          "name": "Matthew Durham",
+          "role": "American volunteer at Upendo Children's Home, Kenya",
+          "outcome": "convicted",
+          "text": "Sentenced in March 2016 to 40 years in a U.S. prison for sexually abusing children at the home. [s19]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "2016 to 2021",
+            "text": "Cambodia set out to return children to their families. By June 2021 it had 43 percent fewer residential institutions and 59 percent fewer children in residential care. [s16]"
+          },
+          {
+            "when": "2019",
+            "text": "The UN General Assembly named the harm done by orphanage volunteering in a resolution. [s10]"
+          }
+        ],
+        "never": [
+          "Haiti’s government reported no trafficking investigations, prosecutions or convictions of any kind in 2024. [s18]",
+          "In Nepal, researchers wrote in 2023 that “prosecutions remain low.” [s3]"
+        ]
+      }
+    },
+    "us_role": {
+      "bucket": "response",
+      "text": "The U.S. State Department named orphanage trafficking in its yearly report [s1], and U.S. courts convicted two Americans who abused children in homes in Haiti and Kenya [s17][s19]. American money is also part of the story: Lumos found that 92 percent of the funders it identified for Haitian orphanages were in the United States [s7]. These were private donors, not the U.S. government.",
+      "source_ids": [
+        "s1",
+        "s7",
+        "s17",
+        "s19"
+      ]
+    },
+    "classification": {
+      "subject": "crime",
+      "misconduct": [
+        {
+          "kind": "hiding",
+          "quote": "false records were made to show that a child's parents were dead"
+        },
+        {
+          "kind": "neglect",
+          "quote": "keep them malnourished in unclean conditions to attract donations"
+        },
+        {
+          "kind": "sexual",
+          "quote": "Convicted of sexually abusing six boys in his care"
+        }
+      ],
+      "legal": [
+        {
+          "status": "convicted",
+          "by": "U.S. federal court, Florida (2025)",
+          "quote": "sentenced to 210 years in May 2025"
+        },
+        {
+          "status": "convicted",
+          "by": "U.S. federal court (2016)",
+          "quote": "Sentenced in March 2016 to 40 years in a U.S. prison"
+        }
+      ]
+    },
+    "questions_to_consider": [
+      "Why might a photo of a child in need raise more money than help for that child’s parents?",
+      "What could a donor ask before giving to an orphanage?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Trafficking in Persons Report, June 2018: “Child Institutionalization and Human Trafficking” (pp. 22-23)",
+        "publisher": "U.S. Department of State, copy held by the U.S. Department of Justice",
+        "url": "https://www.justice.gov/eoir/page/file/1176716/download",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Paradox of Orphanage Volunteering: Combating Child Trafficking Through Ethical Voluntourism (2014)",
+        "publisher": "Next Generation Nepal, via Better Care Network",
+        "url": "https://bettercarenetwork.org/sites/default/files/Paradox-of-Orphanage-Volunteering.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "van Doore, K. E., Nhep, R. and Pun, A., “Prosecuting Orphanage Trafficking in Nepal,” Institutionalised Children: Explorations and Beyond (2023)",
+        "publisher": "Griffith University research repository",
+        "url": "https://research-repository.griffith.edu.au/server/api/core/bitstreams/9f2d1793-bb8f-4cf6-ad8f-76eed9445ca7/content",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Orphanage Entrepreneurs: The Trafficking of Haiti’s Invisible Children (November 2016)",
+        "publisher": "Lumos Foundation",
+        "url": "https://wearelumos.org/wp-content/uploads/2024/03/Haiti_Trafficking_Report_ENG_WEB_NOV16.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "2025 Trafficking in Persons Report: Cambodia",
+        "publisher": "U.S. Department of State, via ecoi.net",
+        "url": "https://www.ecoi.net/en/document/2130534.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "2025 Trafficking in Persons Report: Nepal",
+        "publisher": "U.S. Department of State, via ecoi.net",
+        "url": "https://www.ecoi.net/en/document/2130665.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Funding Haitian Orphanages at the Cost of Children’s Rights: executive summary (2017)",
+        "publisher": "Lumos Foundation",
+        "url": "https://wearelumos.org/wp-content/uploads/2024/03/Funding_Haiti_Orphanages_Executive_Summary_Digital_Version.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Mapping of Residential Care Facilities in the Capital and 24 Provinces of the Kingdom of Cambodia (February 2017)",
+        "publisher": "Ministry of Social Affairs, Veterans and Youth Rehabilitation, Cambodia, via Better Care Network",
+        "url": "https://bettercarenetwork.org/sites/default/files/Mapping-of-Residential-Care-in-Cambodia.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Children in alternative care",
+        "publisher": "UNICEF",
+        "url": "https://www.unicef.org/protection/children-in-alternative-care",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Rights of the child, General Assembly resolution 74/133 (December 18, 2019), paragraphs 27 and 35",
+        "publisher": "United Nations",
+        "url": "https://digitallibrary.un.org/record/3848250/files/A_RES_74_133-EN.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "Walakira, E., Ddumba-Nyanzi, I. and Bukenya, B., Child Care Institutions in Selected Districts in Uganda and the Situation of Children in Care (2015)",
+        "publisher": "Terre des Hommes Netherlands, via Better Care Network",
+        "url": "https://bettercarenetwork.org/sites/default/files/Child-Care-Institutions-in-Selected-Districts-in-Uganda-and-the-Situation-of-Children-in-Care.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "Good Intentions, Questionable Results: Uganda Cracks Down on Unlicensed Children’s Homes",
+        "publisher": "Global Press Journal",
+        "url": "https://globalpressjournal.com/africa/uganda/good-intentions-questionable-results-uganda-cracks-unlicensed-childrens-homes/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "Goldman, P. S. and others, “Institutionalisation and deinstitutionalisation of children 2,” The Lancet Child & Adolescent Health (2020)",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7311356",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+      },
+      {
+        "id": "s14",
+        "tier": 1,
+        "title": "Australian Government response to the inquiry report Hidden in Plain Sight",
+        "publisher": "Department of Home Affairs, Australia",
+        "url": "https://www.homeaffairs.gov.au/reports-and-pubs/files/government-response-jscfadt-report.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+      },
+      {
+        "id": "s15",
+        "tier": 2,
+        "title": "van Doore, K., “Australian law set to tackle orphanage trafficking in travel company supply chains” (June 29, 2018)",
+        "publisher": "Griffith University",
+        "url": "https://news.griffith.edu.au/2018/06/29/australian-law-set-to-tackle-orphanage-trafficking-in-travel-company-supply-chains/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s16",
+        "tier": 1,
+        "title": "New online resource for improving child protection launched as report finds 59 per cent fewer children in residential care (June 25, 2021)",
+        "publisher": "UNICEF Cambodia",
+        "url": "https://www.unicef.org/cambodia/press-releases/new-online-resource-improving-child-protection-launched-report-finds-59-fewer",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s17",
+        "tier": 1,
+        "title": "Founder of Haitian Orphanage Sentenced to 210 Years in Prison for Sexually Abusing Boys in his Care (May 23, 2025)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/opa/pr/founder-haitian-orphanage-sentenced-210-years-prison-sexually-abusing-boys-his-care",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s18",
+        "tier": 1,
+        "title": "2025 Trafficking in Persons Report: Haiti",
+        "publisher": "U.S. Department of State, via ecoi.net",
+        "url": "https://www.ecoi.net/en/document/2130608.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s19",
+        "tier": 2,
+        "title": "Former US missionary jailed for abusing Kenya orphans (March 8, 2016)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/amp/news/2016/3/8/former-us-missionary-jailed-for-abusing-kenya-orphans",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "review_notes": [
+      "New record: waiting for Joshua to read it.",
+      "Read in full the long reports marked “opened in part” before publishing.",
+      "Read the explanatory memorandum to Australia’s Modern Slavery Bill 2018 itself; s15 describes it."
+    ],
+    "additions": [
+      "No photo was added: pictures of orphanages usually show children who can be recognized."
+    ],
+    "verified_on": ""
+  },
+  {
+    "status": "review",
+    "related": [
+      "orphanage-trafficking",
+      "qanon",
+      "pizzagate",
+      "jeffrey-epstein-case"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created from Joshua's research. The UK figure in the draft (112,853) is an older estimate with no year; it was replaced with the National Crime Agency count for 2023-24."
+      }
+    ],
+    "id": "missing-children-secret-network-claims",
+    "title": "Missing children and the “secret global network” claim",
+    "location": {
+      "name": "Worldwide (spread mostly online)",
+      "country": "Various",
+      "lat": 38.9,
+      "lng": -77.03,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2017",
+      "end": "",
+      "display": "2017 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the theory: unnamed elites, said to run one hidden network that abducts children worldwide; not supported"
+      }
+    ],
+    "type": {
+      "primary": "claim",
+      "secondary": []
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Posts online use large missing-child totals as proof that a single secret network is abducting children, sometimes holding them in tunnels [s1][s2]. The totals are real, but they count police reports. Most are teenagers who left home or care, and most are found [s3][s4].",
+      "who_was_affected": "Children who are missing or trafficked, whose cases rarely look like the story told online, and people falsely accused.",
+      "what_the_records_show": "Police and child-protection agencies in several countries publish their own counts. They use different rules, so the numbers cannot be ranked or added together [s5]. Trafficking of children is real. One well-documented form of it is open and commercial: see the record on orphanage trafficking.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "The claim treats yearly missing-child totals as children taken by one hidden network; the totals are police reports, mostly of runaways who are found.",
+      "background": "No verified worldwide count of missing children exists. The International Centre for Missing & Exploited Children says countries share no common definition of a missing child, and many publish no figures at all [s5].",
+      "origins": "One source of the claim is a real U.S. study. It estimated 797,500 missing children for 1999, later rounded to 800,000 and repeated as if that many vanished every year [s1]. In April 2020, online videos claimed that the military had rescued more than 35,000 caged children from tunnels under U.S. cities [s2]. The QAnon movement had been spreading a similar story about a hidden cabal since 2017 (see the QAnon record). A historian of the “blood libel,” the centuries-old lie that Jews kidnapped children for their blood, says the same idea runs through QAnon [s13].",
+      "documented_facts": [
+        {
+          "text": "How to read these counts: some are reports, some are cases and some are children. A child who runs away five times may be counted once or five times. A higher number can mean better reporting, not more danger.",
+          "sources_for": [
+            "s5",
+            "s1"
+          ]
+        },
+        {
+          "text": "United States, 2024: 349,557 reports of missing people under 18 were entered in the FBI’s national database.",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "United Kingdom, April 2023 to March 2024: 66,665 children in 196,645 separate incidents.",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Germany, 2025: about 107,100 cases, of which 19,253 were children aged 13 or under. Police had resolved 96.5 percent of those younger children’s cases. Another report of the same police data gives 108,900 in all.",
+          "sources_for": [
+            "s5",
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "text": "India, 2024: 98,375 children reported missing, 75,603 of them girls. In the same year 98,826 children were traced, some of them missing since earlier years.",
+          "sources_for": [
+            "s8"
+          ]
+        },
+        {
+          "text": "France, 2024: 38,477 reports, of which 36,439 were runaways.",
+          "sources_for": [
+            "s9"
+          ]
+        },
+        {
+          "text": "Canada, 2025: 34,189 children. 70 percent were runaways, 91 percent of reports were closed within a week, and 13 children were recorded as taken by a stranger.",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "Australia: about 50,000 reports a year for people of all ages, about half of them aged 13 to 17.",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Africa, June 2020: the Red Cross had nearly 44,000 open cases of missing people, and 45 percent were children when they disappeared. Most came from countries at war. This is a list of cases families brought to the Red Cross, not a yearly total.",
+          "sources_for": [
+            "s10"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Missing-child totals in the hundreds of thousands.",
+          "reliability": "The numbers are real but are misread. They count reports, including repeat runaways, and most children are found [s1][s4].",
+          "sources_for": [
+            "s1",
+            "s4"
+          ]
+        },
+        {
+          "evidence": "Videos from 2020 that described mass rescues from tunnels.",
+          "reliability": "One man’s account, with no rescued child, record or location that could be checked [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "Proven cases of trafficking and abuse by wealthy or trusted people.",
+          "reliability": "Real, and recorded elsewhere on this site. Each was shown with victims, records and named defendants. None shows a single worldwide network. See the records on Jeffrey Epstein and on orphanage trafficking.",
+          "sources_for": []
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "In the United States in 2024, 258,849 entries for all ages gave a reason. Of these, 245,818 were runaways, 2,366 were taken by a parent without custody, and 293 were taken by a stranger.",
+          "sources_for": [
+            "s3"
+          ]
+        },
+        {
+          "text": "A U.S. Justice Department study estimated that 105 children were victims of the classic stranger kidnapping in 2011. 92 percent were recovered alive.",
+          "sources_for": [
+            "s12"
+          ]
+        },
+        {
+          "text": "The Pentagon said it had never heard of an underground child abduction ring. That is a denial by one of the bodies named in the story, so it does not settle the question alone.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "Teenagers leaving home or care account for most reports in the countries that publish reasons.",
+          "sources_for": [
+            "s3",
+            "s4",
+            "s9"
+          ]
+        },
+        {
+          "text": "War, displacement and migration separate children from their families in much of Africa.",
+          "sources_for": [
+            "s10"
+          ]
+        },
+        {
+          "text": "Trafficking that has been documented is often open and done for money, such as orphanages that recruit children to attract donations.",
+          "sources_for": [
+            "s11"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How many children are missing worldwide? No one knows, because many countries publish nothing.",
+        "How many missing children are being exploited? Police totals do not say, and a child marked as a runaway can still be in danger."
+      ],
+      "assessment": "Unproven. We found no evidence of a single secret network behind these totals. A hidden network cannot be fully ruled out by statistics, so this record does not call that part disproven. What the records do disprove is the reading of the totals: they are not counts of children who vanished [s1][s3][s4].",
+      "group_note": "Stories of a hidden group stealing children have long been used against Jewish people. That accusation is an old antisemitic lie. No people or religion is behind the numbers on this page.",
+      "inquiry": {
+        "claim": "That one secret worldwide network is abducting the hundreds of thousands of children reported missing each year.",
+        "independent": "partly",
+        "verified": "What the totals contain. Police in separate countries, including the United States, Canada and France, each report that most cases are runaways [s3][s4][s9].",
+        "missing": "A worldwide count, and any victim, defendant, payment or place that ties cases in different countries to one network.",
+        "would_strengthen": "Court evidence that links abductions in several countries to the same organizers.",
+        "would_weaken": "Published outcomes for every case, so that readers could see how each missing child was found and why they left."
+      },
+      "last_reviewed": "2026-12-24"
+    },
+    "claims": [
+      {
+        "claim": "One secret global network is abducting children on a mass scale.",
+        "believers_say": "The size of the missing-child totals proves it.",
+        "evidence": "No victim, record or court case read for this page points to one network. The totals mostly count runaways [s3][s4].",
+        "label": "unproven",
+        "sources_for": [
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "claim": "About 800,000 U.S. children vanish every year.",
+        "believers_say": "The figure comes from official data.",
+        "evidence": "It is a rounded estimate for 1999 that included runaways and brief absences. Most missing children are found [s1].",
+        "label": "disproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The military rescued 35,000 children from tunnels under U.S. cities.",
+        "believers_say": "Videos in 2020 described the rescues.",
+        "evidence": "No child, record or place was ever produced. The Pentagon denied it, but it is a party to the claim [s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s2"
+        ]
+      },
+      {
+        "claim": "Children are trafficked for profit through orphanages in several countries.",
+        "believers_say": "",
+        "evidence": "Documented by the U.S. State Department, the United Nations and researchers. It is a trade by many separate operators, not one network [s11].",
+        "label": "established",
+        "sources_for": [
+          "s11"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2002",
+        "event": "A U.S. study estimates 797,500 missing children for 1999, the origin of the “800,000” figure.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2020-04",
+        "event": "Videos claim that children were rescued from tunnels. The Pentagon says it knows of no such ring.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2020-08-26",
+        "event": "The Red Cross publishes its count of missing people in Africa.",
+        "source_id": "s10"
+      },
+      {
+        "date": "2026-05",
+        "event": "India’s 2024 figures show 98,375 children reported missing and 98,826 traced.",
+        "source_id": "s8"
+      }
+    ],
+    "questions_to_consider": [
+      "What is the difference between a report and a child?",
+      "Why might a country with good records look worse than one with none?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Fact Check: 800,000 Is NOT An Accurate Number Of Kids Who Vanish Every Year In The US (August 2020)",
+        "publisher": "Lead Stories",
+        "url": "https://leadstories.com/hoax-alert/2020/08/fact-check-800,000-is-not-an-accurate-number-of-kids-who-vanish-every-year-in-the-us.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Fact Check: Over 35,000 “Malnourished, Caged Children” NOT Rescued Out Of US Tunnels By Military (May 2020)",
+        "publisher": "Lead Stories",
+        "url": "https://leadstories.com/hoax-alert/2020/05/fact-check-over-35000-malnourished-caged-children-not-rescued-out-of-us-tunnels-by-military.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "2024 NCIC Missing Person and Unidentified Person Statistics",
+        "publisher": "Federal Bureau of Investigation",
+        "url": "https://www.fbi.gov/file-repository/cjis/2024-ncic-missing-and-unidentified-person-statistics.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "2025 Fast Fact Sheet: Canada’s Missing",
+        "publisher": "Royal Canadian Mounted Police",
+        "url": "https://canadasmissing.ca/pubs/2025/index-eng.htm",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Missing Children Statistics (gathers each country’s own figures, including those of the UK National Crime Agency, the German federal police and the Australian Federal Police)",
+        "publisher": "International Centre for Missing & Exploited Children",
+        "url": "https://www.icmec.org/missing-children-statistics/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Mehr Kinder als vermisst gemeldet: Das steckt dahinter (May 2026, in German)",
+        "publisher": "Nordkurier",
+        "url": "https://www.nordkurier.de/panorama/mehr-kinder-als-vermisst-gemeldet-4597778",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "BKA lenkt den Blick auf ungeklärte Vermisstenfälle von Kindern (in German)",
+        "publisher": "MS Aktuell",
+        "url": "https://ms-aktuell.de/welt/bka-kampagne-spurlos-verschwunden-vermisste/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "98,375 kids went missing in India in 2024 (May 7, 2026), reporting Crime in India 2024 by the National Crime Records Bureau",
+        "publisher": "ThePrint",
+        "url": "https://theprint.in/india/98375-kids-went-missing-in-india-in-2024-an-8-jump-from-2023-but-theres-a-silver-lining/2924633/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Les disparitions de mineurs en France en 2024 (in French), with Interior Ministry figures",
+        "publisher": "116 000 Enfants Disparus",
+        "url": "https://onpe.france-enfance-protegee.fr/wp-content/uploads/2025/06/116000_rapport_les-disparitions-de-mineurs-en-france-en-2024_vdef.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Africa: 44,000 people registered missing on the continent, nearly half of them children (August 26, 2020)",
+        "publisher": "International Committee of the Red Cross",
+        "url": "https://www.icrc.org/en/document/africa-44000-people-registered-missing-continent-nearly-half-them-children",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "Trafficking in Persons Report, June 2018: “Child Institutionalization and Human Trafficking” (pp. 22-23)",
+        "publisher": "U.S. Department of State, copy held by the U.S. Department of Justice",
+        "url": "https://www.justice.gov/eoir/page/file/1176716/download",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+      },
+      {
+        "id": "s12",
+        "tier": 1,
+        "title": "Child Victims of Stereotypical Kidnappings Known to Law Enforcement in 2011",
+        "publisher": "U.S. Department of Justice, Office of Justice Programs",
+        "url": "https://www.ojp.gov/ncjrs/virtual-library/abstracts/child-victims-stereotypical-kidnappings-known-law-enforcement-2011",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "QAnon is an old form of anti-Semitism in a new package, experts say (September 18, 2020)",
+        "publisher": "Jewish Telegraphic Agency",
+        "url": "https://www.jta.org/2020/09/18/politics/qanon-is-an-old-form-of-anti-semitism-in-a-new-package-experts-say",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "review_notes": [
+      "New record: waiting for Joshua to read it.",
+      "Open the UK National Crime Agency and German federal police reports directly; their sites could not be read, so both figures come through ICMEC and news reports."
+    ],
+    "classification": {
+      "subject": "claim"
+    },
+    "verified_on": ""
   }
 ]
