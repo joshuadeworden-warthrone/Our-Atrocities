@@ -1,4 +1,4 @@
-// Serial Killers (serial-killers.html and its case pages): the lights in the opening picture say whose they are.
+// Stolen Lives (serial-killers.html and its case pages): the lights in the opening picture say whose they are.
 (function(){
 'use strict';
 if(window.OAResearch&&OAResearch.lang()==='es')document.querySelectorAll('[data-es]').forEach(function(el){el.textContent=el.dataset.es;});

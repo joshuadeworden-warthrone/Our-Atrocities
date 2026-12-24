@@ -1,4 +1,4 @@
-// The Serial Killers section: opening picture, filters, the four counts and the case pages.
+// The Stolen Lives section: opening picture, filters, the four counts and the case pages.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_killers.mjs
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -28,6 +28,9 @@ try{
  const page=await browser.newPage({viewport:{width:1366,height:900}});
  await page.goto(base+'serial-killers.html');
  assert.equal(await page.locator('.sk-lives li').count(),9);
+ assert.equal((await page.locator('h1').textContent()).trim(),'Stolen Lives Serial Killers and the People They Killed');
+ assert.deepEqual((await page.locator('main h2').allTextContents()).slice(0,4),['The cases','Names Before Killers','Unheard','The Warnings Missed']);
+ assert.equal(await page.locator('.sk-unheard li').count(),6);assert.equal(await page.locator('.sk-unheard li .sk-ref').count()>5,true,'every quote has its source');
  for(const row of await page.locator('.sk-went li').all()){const n=+await row.locator('.sk-tally b').textContent();assert.equal(await row.locator('.is-on').count(),n);assert(n>0);}
  const sorts=await page.locator('#now-sort option').allTextContents();assert.deepEqual(sorts,['Earliest first','Latest first','Name A\u2013Z'],'no ranking by number of victims');
  const starts=await page.locator('.sk-card').evaluateAll(l=>l.map(c=>c.dataset.id));
@@ -45,7 +48,7 @@ try{
   const broken=await page.evaluate(()=>[...document.querySelectorAll('.sk-ref')].filter(a=>!document.getElementById(a.hash.slice(1))).length);assert.equal(broken,0,c.id+': every citation has its source');
   for(const [k,v] of Object.entries(c.counts))if(v.n)assert.equal(await page.locator(`.sk-count .sk-dots.is-${k} circle`).count(),v.n,c.id+' '+k+': one mark for each person');
  }
- await page.goto(base+'serial-killers.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent==='Asesinos en serie');
+ await page.goto(base+'serial-killers.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent.startsWith('Vidas robadas'));
  // The share window, on a case page that has no site.css.
  for(const width of [1366,360]){
   await page.setViewportSize({width,height:800});await page.goto(base+'serial-killers/stephen-port.html');await page.click('#sk-share');await page.waitForSelector('#share-modal img[src]');
@@ -56,10 +59,20 @@ try{
  // Theia: a case is found by its name, another name for it, a typo or a victim, and an ordinary search is left alone.
  await page.goto(base+'index.html');await page.waitForFunction(()=>window.Theia);const ask=q=>page.evaluate(q=>Theia.cases(q).then(l=>l.map(c=>c.id)),q);
  for(const [q,id] of [['Shipman','harold-shipman'],['jack the ripper','whitechapel-1888'],['Chikatillo','andrei-chikatilo'],['Konerak Sinthasomphone','jeffrey-dahmer'],['murders in Bowraville','bowraville']])assert.equal((await ask(q))[0],id,q);
- assert.equal((await ask('serial killers')).length,cases.length);assert.deepEqual((await ask('serial killers in Canada')).sort(),cases.filter(c=>c.country==='Canada').map(c=>c.id).sort());
+ for(const q of ['serial killers','Stolen Lives'])assert.equal((await ask(q)).length,cases.length,q);assert.deepEqual((await ask('serial killers in Canada')).sort(),cases.filter(c=>c.country==='Canada').map(c=>c.id).sort());
  for(const q of ['Canada','Germany','Holocaust','Vietnam War','massacre','young','park','Emmett Till'])assert.deepEqual(await ask(q),[],q);
  await page.goto(base+'index.html?q=Bowraville');await page.waitForSelector('#library-cases li');assert.match(await page.locator('#library-cases a').first().getAttribute('href'),/bowraville/);
  await page.fill('#library-query','holocaust');await page.waitForFunction(()=>document.getElementById('library-cases').hidden);
+ // The Evidence Vault's own Stolen Lives filter: cases only, never counted as records.
+ await page.evaluate(()=>localStorage.clear());
+ for(const width of [1366,360]){
+  await page.setViewportSize({width,height:900});await page.goto(base+'index.html');await page.waitForSelector('.record-card');const records=await page.textContent('#library-count');assert.equal(await page.locator('.murder-card').count(),0);
+  await page.click('[data-library-category="killers"]');await page.waitForSelector('.murder-card');assert.equal(await page.textContent('#library-count'),cases.length+' cases');assert(await wide(page));assert.match(page.url(),/category=killers/);
+  await page.click('#library-case [data-case="medical"]');assert.equal(await page.textContent('#library-count'),cases.filter(c=>c.kind==='medical').length+' cases');
+  await page.goto(base+'index.html?category=killers&how=ignored&country=Canada');await page.waitForSelector('.murder-card');assert.equal(await page.locator('.murder-card').count(),cases.filter(c=>c.country==='Canada'&&(c.how||[]).some(h=>h.why==='ignored')).length);
+  await page.goto(base+'index.html?category=killers&q=Konerak');await page.waitForSelector('.murder-card');assert.equal(await page.locator('.murder-card').count(),1);assert.match(await page.locator('.murder-card h3 a').getAttribute('href'),/jeffrey-dahmer/);
+  await page.click('.vault-home');await page.waitForSelector('.record-card:not(.murder-card)');assert.equal(await page.textContent('#library-count'),records,'the records are counted as before');
+ }
  const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+'serial-killers.html');assert.equal(await shown(plain),cases.length,'every case shows without scripts');
- console.log('Passed the Serial Killers section.');
+ console.log('Passed the Stolen Lives section.');
 }finally{await browser.close();}
