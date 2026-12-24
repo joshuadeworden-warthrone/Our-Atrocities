@@ -104,7 +104,6 @@
 .searchbar .theia-field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .theia-identity{display:flex;align-items:center;gap:12px;color:#aeb8c5;font-size:11px;letter-spacing:.015em}
 .theia-wordmark{display:inline-flex;align-items:center;gap:6px;color:#e4c78e;font-size:17px;font-weight:650;letter-spacing:.025em}
-.theia-wordmark::before{content:"";display:block;width:16px;height:16px;border:1.5px solid #d1ae75;border-radius:50%;background:radial-gradient(circle,#d1ae75 0 2.5px,transparent 3.5px)}
 .searchbar .theia-field input{height:55px;min-width:0;font-size:15px;background:linear-gradient(100deg,#0a121d,#0d1621);border:1px solid #475667;box-shadow:0 4px 14px #0002;padding:13px 15px}
 .searchbar .theia-field input:focus{outline:2px solid #d1ae7540;outline-offset:1px}
 .searchbar>.btn{min-height:55px;padding-inline:20px}
@@ -514,3 +513,8 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .community-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:34px 40px}
 .community h3{margin:0;font:500 25px/1.2 var(--serif)}.community h3 a{color:var(--text);text-decoration:none}.community h3 a:hover{color:var(--accent)}
 .community p{margin:8px 0 0;line-height:1.6}.community-who{font-size:14.5px}.community-who a{margin-right:14px}
+
+.claims-note{flex:1 1 100%;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.claims-note summary{cursor:pointer;font-weight:600}.claims-note ol{margin:10px 0;padding-left:22px;columns:2 280px;column-gap:28px}.claims-note li{break-inside:avoid;margin:3px 0}.claims-note p{margin:8px 0 0}
+/* A phone zooms the whole page in when a search box has text under 16px. */
+@media(max-width:700px){.theia-field input,.searchbar .theia-field input,.library-immersive .theia-input-wrap input,.theia-input-wrap input{font-size:16px!important}}

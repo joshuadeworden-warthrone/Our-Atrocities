@@ -33,6 +33,8 @@ try{
   // Click a point in the drawing.
   // Opening the evidence can leave the page scrolled so that the fixed header covers this part of the map. Bring the map back into view, as a reader would.
   await page.evaluate(()=>document.querySelector('#web-stage canvas').scrollIntoView({block:'center',behavior:'instant'}));
+  // A record opens as six branches. Its institutions are inside one of them.
+  await page.waitForFunction(()=>window.OAWeb.still()&&window.OAWeb.at('+institutions'));await page.mouse.click(...await page.evaluate(()=>window.OAWeb.at('+institutions')));assert.match(page.url(),/group=institutions/);
   // Wait until the drawing has stopped and the point keeps its place on the screen; a fixed pause is too short on a busy machine.
   const [x,y]=await page.evaluate(async()=>{let last='',same=0;for(let i=0;i<600&&same<12;i++){await new Promise(requestAnimationFrame);const now=window.OAWeb.at('fbi').join();same=window.OAWeb.still()&&now===last?same+1:0;last=now;}return window.OAWeb.at('fbi');});
   await page.evaluate(()=>{window.taps=[];for(const t of ['pointerdown','pointerup','pointercancel'])document.addEventListener(t,e=>window.taps.push([t,e.target.id||e.target.className||e.target.tagName,Math.round(e.clientX),Math.round(e.clientY),Math.round(scrollY)].join(' ')),true);});
@@ -40,7 +42,7 @@ try{
   assert.match(await page.textContent('#web-panel h2'),/Federal Bureau of Investigation/,`a click on the point at ${Math.round(x)}, ${Math.round(y)} opens it: `+await page.evaluate(()=>[...window.taps,'now at '+window.OAWeb.at('fbi').map(Math.round),'scroll '+Math.round(scrollY)].join('; ')));
   assert.match(await page.textContent('#web-panel h2'),/Federal Bureau of Investigation/);assert.match(page.url(),/node=fbi/);
   await page.goBack();await page.waitForFunction(()=>document.querySelector('#web-panel h2').textContent.startsWith('COINTELPRO'));
-  await page.click('#web-back');assert.match(await page.textContent('#web-panel h2'),/Start with a story/);
+  await page.click('#web-back');assert(!page.url().includes('group='),'out of the branch first');await page.click('#web-back');assert.match(await page.textContent('#web-panel h2'),/Start with a story/);
   // Records under review stay hidden until asked for.
   // nothing in the archive map may be cut off: every tag sits inside the frame and the stories scroll to their end
   const frame=page.viewportSize();
@@ -177,7 +179,7 @@ try{
   await page.click('#tr-play');await page.waitForSelector('.tr-coins g',{state:'attached',timeout:9000});await page.waitForFunction(()=>/Step 2/.test(document.querySelector('#tr-count').textContent));assert.equal(await page.locator('.tr-pipes .is-full').count(),1,'the pipe fills behind the money');
   await page.click('#tr-play');await page.locator('.tr-stage button').last().click();assert.equal(await page.textContent('#tr-play'),'Play again');assert(await page.locator('[data-trail-move="1"]').isDisabled());
   await page.click('[data-trail-end]');assert.equal(await page.evaluate(()=>document.activeElement.id),'lg-end','the trail ends on who benefited, who paid');await page.waitForFunction(()=>Math.abs(document.querySelector('#lg-end').getBoundingClientRect().top)<200);
-  assert.equal(await page.locator('.tw-tabs a').count(),2,'the trail and the panel share one tab');assert.equal(await page.textContent('.lg-top>strong'),money.ledger[money.ledger.headline[0]][money.ledger.headline[1]].figure);assert.equal(await page.locator('.lg-after>ul>li').count(),money.ledger.after.length);
+  assert.equal(await page.locator('.tw-tabs a').count(),3,'the trail and the panel share one tab');assert.equal(await page.textContent('.lg-top>strong'),money.ledger[money.ledger.headline[0]][money.ledger.headline[1]].figure);assert.equal(await page.locator('.lg-after>ul>li').count(),money.ledger.after.length);
   assert.equal(await page.locator('.lg path').count(),await page.locator('.lg-side>ul>li').count(),'one thread for each row');await page.locator('.lg summary').first().click();assert(await page.locator('.lg blockquote').first().isVisible());
   await page.goto(base+'web.html#web=gulf-war&ledger=1');await page.waitForSelector('.lg');assert.equal(await page.locator('.tr-stage').count(),0,'a web with no payment records shows only the panel');assert.match(await page.textContent('.lg-after'),/Unknown/);
   await page.goto(base+'web.html#web=follow-the-money&ledger=1');await page.waitForSelector('.tr-stage');assert(await page.evaluate(()=>scrollY>200),'the panel address opens at the panel');await page.reload();await page.waitForSelector('.lg');await page.click('.tw-tabs a:first-child');await page.click('[data-grow="all"]');await page.waitForSelector('.tw-knot');assert(await page.locator('#tw-page').isHidden());assert(await page.locator('.tw-point.is-unknown').count()>=2);
@@ -206,7 +208,7 @@ try{
   await page.click('[data-hub]');await page.waitForSelector('.tw-stage:not(.is-seed)');assert.equal(await page.locator('.tw-strand>h3:visible').count(),ep.strands.length);assert.equal(await visible(),4,'the key points stay');
   const cash=ep.strands.findIndex(s=>s.name==='The banks'),key=ep.brief.filter(b=>!ep.strands[cash].points.some(p=>p.id===b.point)).length;await page.click(`[data-strand="${cash}"]`);assert.equal(await visible(),ep.strands[cash].points.length+key,'a part opens its own points');
   await page.click('.tw-point[data-point="jpmorgan"]');const grownTo=await visible();assert(grownTo>ep.strands[cash].points.length+key,'a point draws what it connects to');assert.match(await page.textContent('.cs-badge'),/not a finding of guilt/);
-  await page.locator('.tw-knot:visible').first().click();assert.match(await page.textContent('#tw-body .tw-kind'),/Why this link exists/);assert(await page.locator('#tw-body blockquote').count()>0);
+  await page.locator('.tw-knot:visible').first().click();assert.match(await page.textContent('#tw-body .tw-kind'),/Why are these connected/);assert(await page.locator('#tw-body blockquote').count()>0);
   await page.click('[data-grow="back"]');assert(await visible()<grownTo,'Back takes away the last ring');await page.click('[data-grow="all"]');assert.equal(await visible(),epPoints.length);
   await page.goto(base+'web.html#web=jeffrey-epstein&thread='+ep.ties.findIndex(t=>t.a==='black'));await page.reload();await page.waitForFunction(()=>/Page 10 of the document/.test(document.querySelector('#tw-body').textContent));
   await page.click('.tw-tabs a:has-text("What a mention means")');await page.waitForSelector('.cs-ladder');const ladder=await page.textContent('.cs-ladder');assert(named.filter(p=>p.standing.is!=='survivor').every(p=>ladder.includes(p.name)));assert(speakers.every(n=>!ladder.includes(n)),'survivors are not ranked with the others');

@@ -14,7 +14,13 @@
     now: { eyebrow: 'Now', title: 'Current Events and Cases in Court', sub: 'Ongoing events, with dated updates and where the courts stand.' }
   };
   var FACTS_CFG = { eyebrow: 'Facts & Atrocities', title: 'Documented Atrocities', sub: 'Built from primary records, investigations and scholarship. Each card is a marker on the globe.' };
-  var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention'];
+  var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention', 'concealment', 'criminal-case'];
+  // The filters that come from each record's classification (classification.js). An allegation never counts as documented misconduct.
+  var Classes = window.OAClasses, classFields = [
+    { k: 'subject', list: Classes.SUBJECTS, of: function (e) { return [Classes.of(e).subject]; } },
+    { k: 'conduct', list: Classes.CONDUCT, of: function (e) { return Classes.conduct(e).map(function (m) { return m.kind; }); } },
+    { k: 'legal', list: Classes.LEGAL, of: function (e) { return (Classes.of(e).legal || []).map(function (x) { return x.status; }); } }
+  ];
 
   var $ = function (id) { return document.getElementById(id); };
   var events = [];
@@ -51,7 +57,7 @@
   var DEFAULT_FROM = 1992;
 
   function defaultState() {
-    return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', region: '', has: [], killed: 0, evidence: [], out: [], event: '', color: 'type', covert: false, section: '' };
+    return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', subject: '', conduct: '', legal: '', region: '', has: [], killed: 0, evidence: [], out: [], event: '', color: 'type', covert: false, section: '' };
   }
 
   // Region from the event's country (first listed); a few cross-border entries fall back to coordinates.
@@ -126,6 +132,7 @@
     s.color = p.get('color') === 'party' ? 'party' : 'type';
     s.usstate = p.get('state') || '';
     s.usrole = US_ROLE[p.get('us')] ? p.get('us') : '';
+    classFields.forEach(function (f) { var v = p.get(f.k); s[f.k] = f.list.some(function (x) { return x[0] === v; }) ? v : ''; });
     s.region = REGIONS[p.get('region')] ? p.get('region') : '';
     s.has = (p.get('has') || '').split(',').filter(function (k) { return ['t1', 'dc', 'ps', 'sub'].indexOf(k) !== -1; });
     s.out = (p.get('out') || '').split(',').filter(function (k) { return outWays().some(function (w) { return w[0] === k; }); });
@@ -136,7 +143,8 @@
   // The address as last read or written here. If it differs, a link was just followed and "hashchange" is on its
   // way: writing now would erase that link, so the story it names would never open.
   var knownHash = null;
-  function writeHash() {
+  // opening: a story is about to show, so Back should close it. A closed story leaves its entry behind, and the next one reuses it.
+  function writeHash(opening) {
     if (knownHash !== null && location.hash !== knownHash) return;
     var p = new URLSearchParams();
     if (state.ask) p.set('ask', state.ask);
@@ -154,13 +162,33 @@
     if (state.color === 'party') p.set('color', 'party');
     if (state.usstate) p.set('state', state.usstate);
     if (state.usrole) p.set('us', state.usrole);
+    classFields.forEach(function (f) { if (state[f.k]) p.set(f.k, state[f.k]); });
     if (state.region) p.set('region', state.region);
     if (state.has.length) p.set('has', state.has.join(','));
     if (state.out.length) p.set('out', state.out.join(','));
     if (state.section) p.set('section', state.section);
     var h = p.toString();
-    history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
+    var url = location.pathname + location.search + (h ? '#' + h : ''), was = (history.state || {}).oa;
+    if (opening) history[was === 'closed' ? 'replaceState' : 'pushState']({ oa: 'story' }, '', url);
+    else history.replaceState(was ? { oa: state.event || state.person ? was : 'closed' } : null, '', url);
     knownHash = location.hash;
+  }
+  // The keyboard goes back to whatever opened a story once it closes. Lists and markers are redrawn, so find it by its record.
+  var storyOpener = null;
+  function rememberOpener() {
+    var el = document.activeElement;
+    if (!$('story').hidden || !el || el === document.body) return;
+    storyOpener = { el: el, record: el.getAttribute('data-record') };
+  }
+  function returnFocus() {
+    var from = storyOpener; storyOpener = null;
+    if (from) setTimeout(function () { giveFocus(from); }, 0);   // after the list has been redrawn
+  }
+  function giveFocus(from) {
+    var el = from.el, now = document.activeElement;
+    if (now && now !== document.body && now !== el && now.isConnected && !now.closest('#story')) return;
+    if (!el.isConnected && from.record) el = Array.prototype.find.call(document.querySelectorAll('[data-record]'), function (x) { return x.getAttribute('data-record') === from.record && x.getClientRects().length; });   // the views not on screen hold markers too
+    if (el && el.isConnected && el.focus) el.focus({ preventScroll: true });
   }
 
   /* ---------- Filtering ---------- */
@@ -211,6 +239,7 @@
   function filterRest(e) {
     if (state.usstate && e._state !== state.usstate) return false;
     if (state.usrole && usRole(e) !== state.usrole) return false;
+    if (classFields.some(function (f) { return state[f.k] && f.of(e).indexOf(state[f.k]) === -1; })) return false;
     if (state.region && regionOf(e) !== state.region) return false;
     if (state.out.length && !(e.came_out || []).some(function (t) { return state.out.indexOf(t.how) !== -1; })) return false;
     for (var hi = 0; hi < state.has.length; hi++) if (!hasFeature(e, state.has[hi])) return false;
@@ -241,6 +270,7 @@
     if (state.country) n++;
     if (state.usstate) n++;
     if (state.usrole) n++;
+    classFields.forEach(function (f) { if (state[f.k]) n++; });
     if (state.region) n++;
     n += state.has.length + state.out.length;
     if (state.killed) n++;
@@ -292,6 +322,13 @@
     $('f-state-field').hidden = !Object.keys(ss).length;
     $('f-usrole-field').hidden = good || !pool.some(usRole);
     if ($('f-usrole-field').hidden) state.usrole = '';
+    classFields.forEach(function (f) {
+      var used = {}, sel = $('f-' + f.k), off = good || state.section === 'claims';
+      if (!off) pool.forEach(function (e) { f.of(e).forEach(function (v) { used[v] = 1; }); });
+      sel.innerHTML = '<option value="">Any</option>' + f.list.filter(function (x) { return used[x[0]]; }).map(function (x) { return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
+      sel.closest('label').hidden = off;
+      if (!used[state[f.k]]) state[f.k] = '';
+    });
     var cfg = SECTIONS[state.section] || FACTS_CFG;
     $('filters-title').textContent = 'Filter: ' + cfg.eyebrow;
   }
@@ -309,6 +346,7 @@
     $('f-color').value = state.color;
     $('f-state').value = state.usstate;
     $('f-usrole').value = state.usrole;
+    classFields.forEach(function (f) { $('f-' + f.k).value = state[f.k]; });
     $('f-region').value = state.region;
     Array.prototype.forEach.call($('f-has').querySelectorAll('input'), function (i) { i.checked = state.has.indexOf(i.value) !== -1; });
     document.body.classList.toggle('covert-mode', state.covert);
@@ -322,6 +360,7 @@
     Array.prototype.forEach.call($('f-evidence').querySelectorAll('input'), function (i) { i.checked = state.evidence.indexOf(i.value) !== -1; });
     Array.prototype.forEach.call($('f-out').querySelectorAll('input'), function (i) { i.checked = state.out.indexOf(i.value) !== -1; });
   }
+  var closeFilters;   // set by setupFilters()
   function setupFilters() {
     buildChecks($('f-type'), [], 'types', true);
     buildChecks($('f-evidence'), [], 'evidence', false);
@@ -343,6 +382,7 @@
     $('f-party').addEventListener('change', function () { state.party = this.value; update(); });
     $('f-country').addEventListener('change', function () { state.country = this.value; update(); });
     $('f-state').addEventListener('change', function () { state.usstate = this.value; update(); });
+    classFields.forEach(function (f) { $('f-' + f.k).addEventListener('change', function () { state[f.k] = this.value; update(); }); });
     $('f-usrole').addEventListener('change', function () { state.usrole = this.value; update(); });
     $('f-region').innerHTML = '<option value="">Anywhere</option>' + Object.keys(REGIONS).map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('');
     $('f-region').addEventListener('change', function () { state.region = this.value; update(); });
@@ -366,14 +406,18 @@
       if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () { prompt('Copy this link', location.href); });
       else prompt('Copy this link', location.href);
     });
-    var toggle = function (open) {
+    var layers = $('oa-layer-panel');
+    var toggle = closeFilters = function (open) {
+      open = open === true;
       $('filters').classList.toggle('open', open);
       document.body.classList.toggle('filters-open', open);
-      if (open && window.innerWidth <= 700) { $('story').hidden = true; showTopics(false); }
+      if (open && window.innerWidth <= 700) { if (!$('story').hidden) closeStory(); showTopics(false); }
+      if (open && layers) layers.open = false;
       $('toggle-filters').setAttribute('aria-expanded', open ? 'true' : 'false');
     };
     $('toggle-filters').addEventListener('click', function () { toggle(!$('filters').classList.contains('open')); });
-    $('close-filters').addEventListener('click', function () { toggle(false); });
+    $('close-filters').addEventListener('click', function () { toggle(false); $('toggle-filters').focus(); });
+    if (layers) layers.addEventListener('toggle', function () { if (layers.open) toggle(false); });
   }
 
   /* ---------- Globe ---------- */
@@ -790,7 +834,9 @@
       // Opening an older event moves the timeline back far enough to show it.
       state.from = null; $('f-from').value = ''; syncTimeline(); update();
     }
-    state.event = id; writeHash(); if(globe) renderClustered(true); if(window.OAAtlas)window.OAAtlas.update(shown,id);
+    rememberOpener();
+    var opening = state.event !== id && !tour.active;
+    state.event = id; writeHash(opening); if(globe) renderClustered(true); if(window.OAAtlas)window.OAAtlas.update(shown,id);
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.toggle('active', k === id); });
     if (window.OAIcons) window.OAIcons.setActive(id);
     kickLabelLoop();
@@ -804,7 +850,7 @@
       if (window.OAEventWeb) window.OAEventWeb.draw(el);
     }
     el.setAttribute('data-story', e.id);
-    if (window.innerWidth <= 700) { $('filters').classList.remove('open'); $('toggle-filters').setAttribute('aria-expanded', 'false'); }
+    if (window.innerWidth <= 700) closeFilters();
     if (tour.active && window.innerWidth <= 700) $('tour').hidden = true;
     el.hidden = false;
     el.scrollTop = 0;
@@ -872,7 +918,9 @@
     var p = people.find(function (x) { return x.id === id; });
     if (!p) return;
     var ev = events.find(function (x) { return x.id === personEvents(p)[0]; });
-    state.person = id; state.event = ''; writeHash();
+    rememberOpener();
+    var opening = state.person !== id && !tour.active;
+    state.person = id; state.event = ''; writeHash(opening);
     if (window.OAIcons) window.OAIcons.setActive(ev ? ev.id : null);
     var el = $('story');
     if (window.OA_READ === id) acknowledged['p:' + id] = true;   // they pressed Continue before the scripts arrived
@@ -881,7 +929,7 @@
       el.innerHTML = '<button type="button" class="icon close" aria-label="Close">&times;</button><div class="warning"><h2>' + esc(p.name) + '</h2><p>This story describes violence and loss.</p><button type="button" id="ack">Continue reading</button></div>';
     } else el.innerHTML = personHtml(p);
     el.setAttribute('data-story', 'person:' + id);
-    if (window.innerWidth <= 700) { $('filters').classList.remove('open'); }
+    if (window.innerWidth <= 700) closeFilters();
     el.hidden = false; el.scrollTop = 0; el.focus();
     var ack = $('ack');
     if (ack) ack.addEventListener('click', function () { acknowledged['p:' + id] = true; openPerson(id, { noFly: true }); });
@@ -958,6 +1006,7 @@
     state.event = ''; writeHash(); if(globe)renderClustered(true); if(window.OAAtlas)window.OAAtlas.update(shown,'');
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); });
     if (window.OAIcons) window.OAIcons.setActive(null);
+    if (wasOpen) returnFocus();
   }
 
   /* ---------- Timeline ---------- */
@@ -1107,7 +1156,7 @@
   /* ---------- Topic cards (Covert & theories) ---------- */
   var TOPIC_GROUPS = [
     ['Corporate Cover-ups', function (e) { return !isTheory(e) && (e.corporate || /tobacco/i.test(e.id)); }],
-    ['Political Cover-ups', function (e) { return !isTheory(e) && /watergate|nayirah|iran-contra|iraq-wmd/i.test(e.id); }],
+    ['Political Cover-ups', function (e) { return !isTheory(e) && (e.type.primary === 'concealment' || /iran-contra/i.test(e.id)); }],
     ['Documented Secret Programs', function (e) { return !isTheory(e) && e.type.primary === 'covert-program'; }],
     ['Human Experimentation', function (e) { return !isTheory(e) && e.type.primary === 'human-experimentation'; }],
     ['Covert Interventions Abroad', function (e) { return !isTheory(e) && e.type.primary === 'covert-intervention'; }],
@@ -1336,7 +1385,7 @@
     }
     var el = $('story');
     el.innerHTML = h;
-    if (window.innerWidth <= 700) { $('filters').classList.remove('open'); }
+    if (window.innerWidth <= 700) closeFilters();
     el.hidden = false; el.scrollTop = 0; el.focus();
     el.querySelector('.close').addEventListener('click', closeStory);
     Array.prototype.forEach.call(el.querySelectorAll('[data-go]'), function (b) {
@@ -2030,7 +2079,7 @@
       if (link) { startTour(link, true); return; }
       if (tour.active) endTour();
       state = readHash(); refreshFilterOptions(); fitSectionToEvent(); syncControls(); renderLegend(); refreshColors(); update();
-      if (state.event) openStory(state.event); else if (state.person) openPerson(state.person); else $('story').hidden = true;
+      if (state.event) openStory(state.event); else if (state.person) openPerson(state.person); else if (!$('story').hidden) closeStory();
       showTopics(!state.event && !state.person);
     });
     document.addEventListener('keydown', function (ev) {
@@ -2038,7 +2087,7 @@
       var sm = $('share-modal'), od = $('otd');
       if (sm && !sm.hidden) { window.OACards.close(); return; }
       if (od && !od.hidden) { od.hidden = true; return; }
-      if (!$('about').hidden) closeAbout(); else if (!$('lessons').hidden) $('lessons').hidden = true; else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
+      if (!$('about').hidden) closeAbout(); else if (!$('lessons').hidden) $('lessons').hidden = true; else if ($('filters').classList.contains('open')) { closeFilters(); $('toggle-filters').focus(); } else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
     });
   }
 

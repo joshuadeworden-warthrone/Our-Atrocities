@@ -8,6 +8,7 @@ Each main category has its own row of tags. A tag is shown only where the record
 | Secrets Exposed | How it came out | `came_out` on the record in `data/events.json` |
 | Claims Observatory | Has a part rated | the labels on the record's own claims |
 | Claims Observatory | What it is about | `topic` in `data/vault-tags.json` |
+| Claims Observatory | Independently verified | `record.inquiry.independent` in the record |
 | Acts of Humanity | The kind of good | the record's type |
 
 ## Adding a tag for what happened to those responsible

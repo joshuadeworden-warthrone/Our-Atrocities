@@ -6,6 +6,7 @@
   var TYPES = [
     ['genocide', 'Genocide', '#d7263d'],
     ['massacre', 'Massacre', '#f46036'],
+    ['war', 'War or military campaign', '#a9886b'],
     ['war-crime', 'War crime', '#e0a458'],
     ['torture-detention', 'Torture and detention abuse', '#c45bd6'],
     ['forced-removal', 'Forced removal and internment', '#4f9dde'],
@@ -15,6 +16,10 @@
     ['covert-intervention', 'Covert intervention', '#8a8fa3'],
     ['protest-resistance', 'Protest and resistance', '#f2e94e'],
     ['covert-program', 'Covert program', '#5fd3c6'],
+    ['concealment', 'Cover-up or deception', '#6f8fd6'],
+    ['industrial-disaster', 'Industrial or health disaster', '#d9d08a'],
+    ['criminal-case', 'Criminal case', '#d08c8c'],
+    ['claim', 'Claim or allegation under examination', '#b8bcc8'],
     ['human-experimentation', 'Human experimentation', '#e86fa5'],
     ['conquest-occupation', 'Conquest and occupation', '#b07cf0'],
     ['rights-law', 'Rights and laws', '#6fd08c'],
@@ -29,6 +34,12 @@
   var NOW_STATUS = { ongoing: 'Ongoing', 'in-court': 'In court', recent: 'Recent' };
   var THEORY_LEVELS = ['unproven', 'disproven'];
   // The five evidence labels, used per allegation on claim cards (Joshua, Dec 18).
+  // record.inquiry.independent: whether someone with no stake in the claim has checked the facts the assessment rests on.
+  var CHECKED = {
+    yes: ['Checked independently.', 'Someone with no stake in the claim has confirmed the main facts.'],
+    partly: ['Partly checked.', 'Some of the main facts rest on a party to the claim, or on one source.'],
+    no: ['Not checked independently.', 'The main facts come from one side, or there is nothing yet to check.']
+  };
   var CLAIM_LABELS = { established: 'Established', 'well-documented': 'Well documented', contested: 'Contested', unproven: 'Unproven', disproven: 'Disproven' };
   var EVIDENCE = [
     ['established', 'Established'],
@@ -110,6 +121,7 @@
 
   // ctx: events, people, media and learning (read live, so they may load later), page (true on a record page: links instead of
   // buttons that open the panel), color(e) and glyph(e) for markers, answered() after a quiz answer, base (site address outside a browser).
+  var CLASS_NOTE = '<p>Subject type says what the record is about, and never implies blame. Documented misconduct names specific acts, each with the record’s own words. Legal status lists only what a named court or official body decided; no entry does not mean that nobody was responsible. Evidence strength describes the support for the record. Editorial status describes the archive’s own review process.</p>';
   function create(ctx) {
     var PAGE = !!ctx.page, color = ctx.color || typeColor;
     var glyph = ctx.glyph || function (e) { return window.OAAtlas ? window.OAAtlas.markerGlyph(e) : '◆'; };
@@ -137,6 +149,29 @@
       var r = e.us_role, ids = r.source_ids || [];
       return '<div class="us-role"><span class="tag us-' + b + '">' + esc(US_ROLE[b][1]) + '</span>' +
         (r.text ? '<p><b>The U.S. role.</b> ' + cited(e, r.text) + ids.map(function (id) { return sourceRef(e, id); }).join('') + '</p>' : '') + '</div>';
+    }
+    function datesHtml(e, list) {
+      return '<ol class="key-dates">' + list.map(function (t) {
+        return '<li><b>' + esc(t.date) + '</b> ' + cited(e, t.event) + sourceRef(e, t.source_id) + '</li>';
+      }).join('') + '</ol>';
+    }
+    // Claims Observatory records answer the same seven questions, in the same order (docs/evidence-standard.md section 10).
+    function inquiryHtml(e, rec, claimCards, recList) {
+      var q = rec.inquiry || {}, tl = (e.timeline || []).filter(function (t) { return t.event; }), n = 0;
+      var ask = function (question, answer) { n += 1; return '<h3><span class="oa-q" aria-hidden="true">' + n + '</span> ' + question + '</h3>' + answer; };
+      var part = function (title, body) { return body ? '<h4>' + title + '</h4>' + body : ''; };
+      var say = function (text) { return text ? '<p>' + cited(e, text) + '</p>' : ''; };
+      var list = function (arr, k) { return (arr || []).length ? recList(arr, k) : ''; };
+      var how = CHECKED[q.independent];
+      return '<p class="oa-inquiry-note">Every claim in the Observatory answers the same seven questions. <a href="methodology.html#claims">How we investigate a claim</a></p>' +
+        ask('What exactly is being claimed?', (q.claim ? '<p class="oa-exact-claim">' + cited(e, q.claim) + '</p>' : '') + part('Each allegation, rated separately', claimCards)) +
+        ask('Where did the claim come from?', say(rec.origins) + part('Historical background', say(rec.background)) + part('How it developed', tl.length ? datesHtml(e, tl) : '')) +
+        ask('What evidence is offered in support?', list(rec.proponent_evidence, 'evidence')) +
+        ask('What evidence goes against it?', list(rec.contradictory_evidence, 'text') + part('Other explanations', list(rec.alternative_explanations, 'text'))) +
+        ask('What has been independently verified?', (how ? '<p class="oa-checked is-' + esc(q.independent) + '"><b>' + how[0] + '</b> ' + how[1] + '</p>' : '') + say(q.verified) + part('Documented facts', list(rec.documented_facts, 'text'))) +
+        ask('What is missing?', say(q.missing) + part('Unanswered questions', list(rec.unanswered_questions, 'text'))) +
+        ask('What would change this assessment?', (q.would_strengthen ? '<dl class="oa-would"><div><dt>Would make the claim stronger</dt><dd>' + cited(e, q.would_strengthen) + '</dd></div><div><dt>Would make it weaker, or settle it</dt><dd>' + cited(e, q.would_weaken) + '</dd></div></dl>' : '')) +
+        (rec.assessment ? '<div class="oa-assessment"><h3>Current evidence assessment</h3>' + say(rec.assessment) + '</div>' : '');
     }
     function linkList(ids) {
       return '<ul class="place-events">' + ids.map(function (id) {
@@ -224,9 +259,9 @@
     function saveStudy() { try { localStorage.setItem('oa-learning', JSON.stringify(study)); } catch (e) {} }
     // Title, date, place, responsible party and tags: shown on the story and above a content note.
     function storyHead(e) {
-      var good = isGood(e);
+      var good = isGood(e), C = root.OAClasses;
       var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
-      h += '<h2><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
+      h += '<h2><span class="eyebrow">' + esc((!good && C && C.subject(e)) || (typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
       var par = e.parent && ctx.events.find(function (x) { return x.id === e.parent; });
       if (par) h += '<p class="part-of">Part of <button type="button" class="link" data-go="' + esc(par.id) + '">' + esc(par.title) + '</button></p>';
       h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
@@ -241,9 +276,10 @@
         return '<span class="tag" style="border-color:' + ti.color + '">' + esc(ti.label) + '</span>';
       }).join('') + '</div>';
       h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>' + esc(evidenceLabel[e.evidence_strength] || 'Not assessed') + '</b></div>' +
-        '<div><small>Editorial review</small><b>' + (e.status === 'published' ? 'Published' : 'Under review') + '</b></div>' +
-        '<div><small>Legal record</small><b>' + ((e.court || []).length ? 'See court record below' : 'Not separately classified') + '</b></div></div>' +
-        '<details class="oa-evidence-explainer"><summary>Understand these classifications</summary><p>Evidence strength describes the support for the claim. Editorial status describes the archive’s own review process. Legal record indicates whether separate court material is present; it does not determine guilt or innocence.</p><a href="methodology.html">Read our methodology ↗</a></details>';
+        '<div><small>Editorial status</small><b>' + (e.status === 'published' ? 'Published' : 'Under review') + '</b></div>' +
+        (C && C.subject(e) ? '<div><small>Subject type</small><b>' + esc(C.subject(e)) + '</b></div>' : '') +
+        (C && C.detailed(e) ? '<div><small>Legal status</small><b>' + esc(C.legalList(e).join('; ')) + '</b></div>' : '') + '</div>' +
+        '<details class="oa-evidence-explainer"><summary>Understand these classifications</summary>' + CLASS_NOTE + '<a href="methodology.html">Read our methodology ↗</a></details>';
       var sources=e.sources||[],primary=sources.filter(function(x){return x.tier===1;}).length,archived=sources.filter(function(x){return !!x.archived_url;}).length;
       h += '<div class="oa-provenance"><div><strong>'+sources.length+'</strong><span>Source citations</span></div><div><strong>'+primary+'</strong><span>Primary records</span></div><div><strong>'+archived+'</strong><span>Archived links</span></div></div><p class="oa-provenance-note">'+(e.last_checked?'Recorded review date: '+esc(e.last_checked)+'. ':'No recorded review date. ')+'Source counts are not a measure of certainty.</p>';
 
@@ -261,6 +297,7 @@
       else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
       var rec = e.record || null;
       if (rec && rec.description) h += '<p class="oa-record-lede">' + cited(e, rec.description) + '</p>';
+      if (rec && rec.group_note) h += '<p class="oa-group-note">' + cited(e, rec.group_note) + '</p>';
       if (e.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
 
       h += usRoleHtml(e);
@@ -297,7 +334,8 @@
           }).join('') + '</ul>';
         });
       }
-      // Claims archive records (docs/evidence-standard.md section 9): fixed research headings, in order.
+      // Lists inside Claims records.
+      if (root.OAClasses) h += root.OAClasses.html(e, esc);
       var recList = function (arr, k) {
         return '<ul>' + arr.map(function (x) {
           if (typeof x === 'string') return '<li>' + cited(e, x) + '</li>';
@@ -308,10 +346,7 @@
           return '<li>' + body + (inline ? '' : ids.map(function (id) { return sourceRef(e, id); }).join('')) + '</li>';
         }).join('') + '</ul>';
       };
-      if (rec) {
-        if (rec.background) h += '<h3>Historical background</h3><p>' + cited(e, rec.background) + '</p>';
-        if (rec.origins) h += '<h3>Origins of the theory</h3><p>' + cited(e, rec.origins) + '</p>';
-      } else if (e.theory && e.theory.claim) {
+      if (!rec && e.theory && e.theory.claim) {
         var item = function (x) {
           if (typeof x === 'string') return '<li>' + esc(x) + '</li>';
           var ids = x.sources_for || (x.source_id ? [x.source_id] : []);
@@ -322,9 +357,10 @@
         if ((e.theory.what_is_not_supported || []).length) h += '<div class="verdict no"><b>What the record does not support</b><ul>' + e.theory.what_is_not_supported.map(item).join('') + '</ul></div>';
       }
       var cl = (e.claims || []).filter(function (c) { return c.claim; });
+      var claimCards = '';
       if (cl.length) {
         var vClass = function (v) { v = String(v || '').toLowerCase(); return /confirmed|true$/.test(v) && !/partly/.test(v) ? 'confirmed' : /partly/.test(v) ? 'partly' : /unresolved|unknown|disputed/.test(v) ? 'unresolved' : /explained|misquoted/.test(v) ? 'explained' : 'false'; };
-        h += '<h3>' + (rec ? 'Central allegations, assessed one by one' : 'Claim by claim') + '</h3><div class="claims">' + cl.map(function (c) {
+        claimCards = '<div class="claims">' + cl.map(function (c) {
           var ids = c.sources_for || (c.source_id ? [c.source_id] : []);
           var chip = c.label ? '<span class="verdict-chip label-' + esc(c.label) + '">' + esc(CLAIM_LABELS[c.label] || c.label) + '</span>'
             : c.verdict ? '<span class="verdict-chip ' + vClass(c.verdict) + '">' + esc(c.verdict) + '</span>' : '';
@@ -333,14 +369,9 @@
             (c.evidence ? '<p><span class="claim-label">What the evidence shows</span>' + (/\[s\d+\]/.test(c.evidence) ? cited(e, c.evidence) : esc(c.evidence) + ids.map(function (id) { return sourceRef(e, id); }).join('')) + '</p>' : '') +
             '</div>';
         }).join('') + '</div>';
+        if (!rec) h += '<h3>Claim by claim</h3>' + claimCards;
       }
-      if (rec) {
-        if ((rec.documented_facts || []).length) h += '<h3>Documented facts</h3>' + recList(rec.documented_facts, 'text');
-        if ((rec.proponent_evidence || []).length) h += '<h3>Evidence cited by proponents, and how reliable it is</h3>' + recList(rec.proponent_evidence, 'evidence');
-        if ((rec.contradictory_evidence || []).length) h += '<h3>Contradictory evidence</h3>' + recList(rec.contradictory_evidence, 'text');
-        if ((rec.alternative_explanations || []).length) h += '<h3>Alternative explanations</h3>' + recList(rec.alternative_explanations, 'text');
-        if ((rec.unanswered_questions || []).length) h += '<h3>Unanswered questions</h3>' + recList(rec.unanswered_questions, 'text');
-      }
+      if (rec) h += inquiryHtml(e, rec, claimCards, recList);
       var xb = (e.exposed_by || []).filter(function (x) { return x.name; });
       if (xb.length) {
         h += '<h3>Who exposed it</h3>' + xb.map(function (x) {
@@ -358,12 +389,7 @@
         }).join('') + '</ol>';
       }
       var tl = (e.timeline || []).filter(function (t) { return t.event; });
-      if (tl.length) {
-        h += '<h3>' + (rec ? 'Chronological development' : 'Key dates') + '</h3><ol class="key-dates">' + tl.map(function (t) {
-          return '<li><b>' + esc(t.date) + '</b> ' + cited(e, t.event) + sourceRef(e, t.source_id) + '</li>';
-        }).join('') + '</ol>';
-      }
-      if (rec && rec.assessment) h += '<div class="oa-assessment"><h3>Current evidence assessment</h3><p>' + cited(e, rec.assessment) + '</p></div>';
+      if (tl.length && !rec) h += '<h3>Key dates</h3>' + datesHtml(e, tl);
       var qs = (e.questions_to_consider || []).filter(Boolean);
       if (qs.length) {
         h += '<h3>Questions to consider</h3><ul class="questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';
@@ -432,7 +458,7 @@
       facts.push(['Sources', !primary ? String(total) : primary < total ? total + ' (' + primary + ' primary)' : total === 1 ? '1 primary record' : total + ', all primary']);
       if (e.status !== 'published' && facts.length < 3) facts.push(['Status', 'Under review']);
       return { id: e.id, url: siteBase() + 'events/' + e.id + '.html', title: e.title, when: e.date.display,
-        kicker: (theory ? 'Checked against the record' : (typeInfo[e.type.primary] || {}).label || '') + (e.status === 'published' ? '' : ' · Draft'),
+        kicker: (theory ? 'Checked against the record' : (!isGood(e) && root.OAClasses && root.OAClasses.subject(e)) || (typeInfo[e.type.primary] || {}).label || '') + (e.status === 'published' ? '' : ' · Draft'),
         verdict: verdict, verdictColor: e.evidence_strength === 'disproven' ? '#ff8d85' : '#e6c384',
         meta: [e.date.display, e.location.name].filter(Boolean).join(' · '), color: theory ? '#b8bcc8' : (typeInfo[e.type.primary] || {}).color || '#e0a458',
         text: theory && e.theory && e.theory.claim ? 'The claim: ' + e.theory.claim.replace(/([^.!?])$/, '$1.') + (e.evidence_strength === 'disproven' ? ' The available record contradicts it.' : ' The available record does not establish it.') : sec.what_happened || teaser(e),
@@ -440,5 +466,5 @@
     }
     return { study: study, usRole: usRole, typeColor: typeColor, sourceRef: sourceRef, cited: cited, usRoleHtml: usRoleHtml, linkList: linkList, nowHtml: nowHtml, figureHtml: figureHtml, personCard: personCard, peopleFor: peopleFor, quizHtml: quizHtml, reflectHtml: reflectHtml, learningHtml: learningHtml, bindLearning: bindLearning, saveStudy: saveStudy, storyHead: storyHead, teaser: teaser, siteBase: siteBase, reportUrl: reportUrl, share: share, killedShort: killedShort, eventCardData: eventCardData, storyParts: storyParts, storyHtml: storyHtml };
   }
-  root.OAStory = { create: create, merge: merge, TYPES: TYPES, COURT_STAGES: COURT_STAGES, NOW_STATUS: NOW_STATUS, THEORY_LEVELS: THEORY_LEVELS, EVIDENCE: EVIDENCE, TIER_NAMES: TIER_NAMES, US_ROLES: US_ROLES, US_ROLE: US_ROLE, typeInfo: typeInfo, evidenceLabel: evidenceLabel, esc: esc, fmt: fmt, isTheory: isTheory, isGood: isGood, killedText: killedText, amountText: amountText, initials: initials, personEvents: personEvents, sourceNames: sourceNames };
+  root.OAStory = { create: create, CLASS_NOTE: CLASS_NOTE, merge: merge, TYPES: TYPES, COURT_STAGES: COURT_STAGES, NOW_STATUS: NOW_STATUS, THEORY_LEVELS: THEORY_LEVELS, EVIDENCE: EVIDENCE, TIER_NAMES: TIER_NAMES, US_ROLES: US_ROLES, US_ROLE: US_ROLE, typeInfo: typeInfo, evidenceLabel: evidenceLabel, esc: esc, fmt: fmt, isTheory: isTheory, isGood: isGood, killedText: killedText, amountText: amountText, initials: initials, personEvents: personEvents, sourceNames: sourceNames };
 })(typeof window !== 'undefined' ? window : globalThis);

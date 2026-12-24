@@ -5,11 +5,11 @@ var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 var page=document.currentScript.dataset.page, evs=[], people=[], collections=[], queue=[], portraits={},guides={},media={};
 var labels={established:'Established','well-documented':'Well documented',contested:'Contested',unproven:'Unproven claim',disproven:'Disproven claim'};
-var types={'genocide':'Genocide','massacre':'Massacre','war-crime':'War crime','torture-detention':'Torture and detention abuse','forced-removal':'Forced removal and internment','enslavement-forced-labor':'Enslavement and forced labor','repression':'Repression','famine':'Famine','covert-intervention':'Covert intervention','protest-resistance':'Protest and resistance','covert-program':'Covert program','human-experimentation':'Human experimentation','conquest-occupation':'Conquest and occupation','rights-law':'Rights and laws','welfare-opportunity':'Welfare and opportunity','humanitarian-aid':'Humanitarian aid','environment-health':'Environment and health','redress-apology':'Redress and apology','justice-accountability':'Justice and accountability','science-security':'Science and security'};
+var types={'genocide':'Genocide','massacre':'Massacre','war':'War or military campaign','concealment':'Cover-up or deception','industrial-disaster':'Industrial or health disaster','criminal-case':'Criminal case','claim':'Claim or allegation under examination','war-crime':'War crime','torture-detention':'Torture and detention abuse','forced-removal':'Forced removal and internment','enslavement-forced-labor':'Enslavement and forced labor','repression':'Repression','famine':'Famine','covert-intervention':'Covert intervention','protest-resistance':'Protest and resistance','covert-program':'Covert program','human-experimentation':'Human experimentation','conquest-occupation':'Conquest and occupation','rights-law':'Rights and laws','welfare-opportunity':'Welfare and opportunity','humanitarian-aid':'Humanitarian aid','environment-health':'Environment and health','redress-apology':'Redress and apology','justice-accountability':'Justice and accountability','science-security':'Science and security'};
 var normalize=function(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
 var theory=function(e){return ['unproven','disproven'].includes(e.evidence_strength);};
 var good=function(e){return ['positive','good'].includes(e.kind);};
-var covert=function(e){return !theory(e)&&!good(e)&&([e.type.primary].concat(e.type.secondary||[]).some(function(t){return ['covert-program','covert-intervention','human-experimentation'].includes(t);})||e.corporate||!!e.theory);};
+var covert=function(e){return !theory(e)&&!good(e)&&([e.type.primary].concat(e.type.secondary||[]).some(function(t){return ['covert-program','covert-intervention','human-experimentation','concealment','criminal-case'].includes(t);})||e.corporate||!!e.theory);};
 var country=function(e){return String(e.location&&e.location.country||'').split(';').map(function(s){return s.trim();}).filter(Boolean);};
 var year=function(e){var m=String(e.date&&e.date.start||'').match(/^-?\d+/);return m?Number(m[0]):null;};
 var status=function(e){return e.status==='published'?'Published':'Under review';};
@@ -27,11 +27,11 @@ function option(select,value,label){var o=document.createElement('option');o.val
 function periodHas(e,p){if(!p)return true;var y=year(e),ranges={ancient:[-99999,1499],early:[1500,1799],1800:[1800,1899],1900:[1900,1945],cold:[1946,1991],modern:[1992,99999]};return y!==null&&ranges[p]&&y>=ranges[p][0]&&y<=ranges[p][1];}
 var tags={justice:{},topic:{}};
 var saved=new Set(), currentPage=1, layout='grid', pageSize=24;
-var categoryName=function(e){return theory(e)?'Claim check':good(e)?'Acts of Humanity':types[e.type.primary]||e.type.primary;};
+var categoryName=function(e){return theory(e)?'Claim check':good(e)?'Acts of Humanity':(window.OAClasses&&OAClasses.subject(e))||types[e.type.primary]||e.type.primary;};
 function countSources(e){var src=e.sources||[];return {total:src.length,primary:src.filter(function(s){return s.tier===1;}).length,archived:src.filter(function(s){return !!s.archived_url;}).length};}
 function searchText(e){
  var sections=e.sections||{},flatten=function(x){return typeof x==='string'?x:Array.isArray(x)?x.map(flatten).join(' '):x&&typeof x==='object'?Object.values(x).map(flatten).join(' '):'';};
- return normalize([e.title,e.id,(e.location||{}).name,country(e).join(' '),(e.responsible||[]).map(function(r){return r.party;}).join(' '),types[e.type.primary],flatten(sections),(e.sources||[]).map(function(x){return [x.publisher,x.title].join(' ');}).join(' ')].join(' '));
+ return normalize([e.title,e.id,(e.location||{}).name,country(e).join(' '),(e.responsible||[]).map(function(r){return r.party;}).join(' '),types[e.type.primary],window.OAClasses?[OAClasses.subject(e)].concat(OAClasses.conductList(e)):'',flatten(sections),(e.sources||[]).map(function(x){return [x.publisher,x.title].join(' ');}).join(' ')].join(' '));
 }
 // With no search, published history comes first, then acts of humanity, then claim checks.
 function relevance(e,q){if(!q)return (e.status==='published'?4:0)-(theory(e)?3:good(e)?1:0);var t=normalize(e.title),w=q.split(/\s+/);return (t===q?100:0)+(t.includes(q)?30:0)+w.filter(function(x){return t.includes(x);}).length*8+(e.status==='published'?2:0);}
@@ -86,14 +86,33 @@ function library(){
   {k:'justice',cat:'history',title:tr('What happened to those responsible','Qué pasó con los responsables'),any:tr('Any outcome','Cualquier resultado'),opts:justice(tr),has:function(e,x){return (tags.justice[e.id]||[]).some(function(t){return t.how===x;});}},
   {k:'label',cat:'claims',title:tr('Has a part rated','Tiene una parte calificada como'),any:tr('Any rating','Cualquiera'),opts:[['disproven',tr('Disproven','Refutado'),tr('Evidence shows that part is false','La evidencia muestra que esa parte es falsa')],['unproven',tr('Unproven','Sin pruebas'),tr('No evidence shows that part is true','Ninguna prueba muestra que esa parte sea cierta')],['contested',tr('Contested','En disputa'),tr('Qualified people still disagree about that part','Los expertos aún no se ponen de acuerdo')],['well-documented',tr('Well documented','Bien documentado'),tr('Strong records support that part','Registros sólidos respaldan esa parte')],['established',tr('Established','Establecido'),tr('That part is true','Esa parte es cierta')]],has:function(e,x){return e.evidence_strength===x||(e.claims||[]).some(function(c){return c.label===x;});}},
   {k:'topic',cat:'claims',title:tr('What it is about','De qué trata'),any:tr('Any topic','Cualquier tema'),opts:[['secret-groups',tr('Secret groups','Grupos secretos')],['governments',tr('Governments','Gobiernos')],['science-health',tr('Science and health','Ciencia y salud')],['space-aliens',tr('Space and aliens','Espacio y extraterrestres')],['ancient',tr('Ancient history','Historia antigua')],['deaths-mysteries',tr('Deaths and mysteries','Muertes y misterios')]],has:function(e,x){return (tags.topic[e.id]||[]).includes(x);}},
+  {k:'checked',cat:'claims',title:tr('Independently verified','Verificado de forma independiente'),any:tr('Any answer','Cualquiera'),opts:[['yes',tr('Yes','Sí'),tr('Someone with no stake in the claim has confirmed the main facts','Alguien ajeno a la afirmación ha confirmado los hechos principales')],['partly',tr('Partly','En parte'),tr('Some main facts rest on a party to the claim, or on one source','Algunos hechos dependen de una de las partes o de una sola fuente')],['no',tr('Not yet','Todavía no'),tr('The main facts come from one side, or there is nothing yet to check','Los hechos vienen de una sola parte, o aún no hay nada que comprobar')]],has:function(e,x){return ((e.record||{}).inquiry||{}).independent===x;}},
   {k:'kind',cat:'good',title:tr('The kind of good','El tipo de bien'),any:tr('Any kind','Cualquiera'),opts:[['rights-law',tr('Rights','Derechos')],['justice-accountability',tr('Justice','Justicia')],['environment-health',tr('Health and nature','Salud y naturaleza')],['welfare-opportunity',tr('Schools, jobs and support','Escuelas, empleo y apoyo')],['humanitarian-aid',tr('Rescue and aid','Rescate y ayuda')],['science-security',tr('Science and safety','Ciencia y seguridad')],['redress-apology',tr('Apology and repair','Disculpa y reparación')]],has:function(e,x){return e.type.primary===x||(e.type.secondary||[]).includes(x);}}
- ],after=$('library-categories'),afterField=$('filter-category').closest('label');
+ ],after=$('library-categories');
+ // The five separate fields of a record's classification (classification.js). These are lists in the filter panel, without a row of buttons.
+ var K=window.OAClasses,past=['','history','covert','now'],any=tr('Any','Cualquiera');
+ if(K)facets=[
+  {k:'subject',cats:past,title:tr('Subject type','Tipo de tema'),any:any,list:K.SUBJECTS,has:function(e,x){return K.of(e).subject===x;}},
+  {k:'conduct',cats:past,title:tr('Documented misconduct','Conducta indebida documentada'),any:any,list:K.CONDUCT,has:function(e,x){return K.conduct(e).some(function(m){return m.kind===x;});}},
+  {k:'legal',cats:past,title:tr('Legal status','Situación jurídica'),any:any,list:K.LEGAL,has:function(e,x){return (K.of(e).legal||[]).some(function(l){return l.status===x;});}}
+ ].map(function(t){t.opts=t.list.filter(function(w){return evs.some(function(e){return t.has(e,w[0]);});}).map(function(w){return [w[0],tr(w[1],w[2])];});return t;}).concat(facets);
+ var after=$('library-categories'),afterField=$('filter-category').closest('label');
  facets.forEach(function(t){
   t.field=document.createElement('label');t.field.innerHTML='<span class="filter-caption">'+t.title+'</span><select id="filter-'+t.k+'"><option value="">'+t.any+'</option>'+t.opts.map(function(w){return '<option value="'+w[0]+'">'+esc(w[1])+'</option>';}).join('')+'</select>';
   afterField.after(t.field);afterField=t.field;filters.splice(filters.indexOf('country'),0,t.k);
+  if(t.cats)return;
   t.bar=document.createElement('div');t.bar.className='library-out';t.bar.id='library-'+t.k;t.bar.setAttribute('role','group');t.bar.setAttribute('aria-label',t.title);after.after(t.bar);after=t.bar;
   t.bar.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var s=$('filter-'+t.k),v=b.dataset[t.k];s.value=s.value===v?'':v;render(true);var again=t.bar.querySelector('[data-'+t.k+'="'+v+'"]');if(again)again.focus();});
  });
+ // The seven questions, above the results when the Claims Observatory is open.
+ var claimsNote=null;
+ if(page==='library'){
+  claimsNote=document.createElement('details');claimsNote.className='claims-note';claimsNote.id='claims-note';claimsNote.hidden=true;
+  claimsNote.innerHTML='<summary>'+tr('Every claim here answers the same seven questions','Cada afirmación responde a las mismas siete preguntas')+'</summary><ol>'+[
+   ['What exactly is being claimed?','¿Qué se afirma exactamente?'],['Where did the claim come from?','¿De dónde viene la afirmación?'],['What evidence is offered in support?','¿Qué pruebas se ofrecen a favor?'],['What evidence goes against it?','¿Qué pruebas hay en contra?'],['What has been independently verified?','¿Qué se ha verificado de forma independiente?'],['What is missing?','¿Qué falta?'],['What would change this assessment?','¿Qué cambiaría esta evaluación?']
+  ].map(function(q){return '<li>'+tr(q[0],q[1])+'</li>';}).join('')+'</ol><p>'+tr('A claim is not false because it is a theory, and not credible because it is popular. The same standard applies whoever is accused.','Una afirmación no es falsa por ser una teoría, ni creíble por ser popular. Se aplica la misma norma sin importar a quién se acuse.')+' <a href="methodology.html#claims">'+tr('How we investigate a claim','Cómo investigamos una afirmación')+'</a></p>';
+  after.after(claimsNote);
+ }
  var index=new Map(evs.map(function(e){return [e.id,searchText(e)];}));
 
  collections.forEach(function(c){option($('filter-collection'),c.id,c.title);});
@@ -117,7 +136,7 @@ function library(){
   var q=normalize($('library-query').value.trim()),c=collections.find(function(x){return x.id===$('filter-collection').value;}),f={};
   filters.forEach(function(k){f[k]=$('filter-'+k).value;});
   facets.forEach(function(t){
-   var on=t.cat===f.category;t.field.hidden=t.bar.hidden=!on;if(!on){f[t.k]=$('filter-'+t.k).value='';return;}
+   var on=t.cats?t.cats.includes(f.category):t.cat===f.category;t.field.hidden=!on;if(t.bar)t.bar.hidden=!on;if(!on)f[t.k]=$('filter-'+t.k).value='';if(!on||!t.bar)return;
    t.bar.innerHTML='<span>'+t.title+'</span>'+t.opts.map(function(w){var n=evs.filter(function(e){return categoryHas(e,t.cat)&&t.has(e,w[0]);}).length;return n?'<button type="button" data-'+t.k+'="'+w[0]+'" class="is-'+w[0]+'" aria-pressed="'+(f[t.k]===w[0])+'"'+(w[2]?' title="'+esc(w[2])+'"':'')+'>'+esc(w[1])+' <small>'+n+'</small></button>':'';}).join('');
   });
   var results=evs.filter(function(e){
@@ -141,6 +160,7 @@ function library(){
   $('library-count').textContent=results.length+' '+(results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+c.title:'');
   var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
   var indicator=$('library-filter-count');if(indicator){var n=filters.filter(function(k){return !!f[k];}).length;indicator.textContent=n;indicator.hidden=!n;}
+  if(claimsNote)claimsNote.hidden=f.category!=='claims';
   document.querySelectorAll('[data-library-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.libraryCategory===f.category));});
 
   $('library-results').classList.toggle('table-view',layout==='table');

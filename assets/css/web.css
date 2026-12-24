@@ -99,3 +99,116 @@
  .web-tip{display:none}
  .web-stage canvas{touch-action:pan-y}
 }
+
+/* What a connection means. The first choice shows only that one. The mark's shape differs as well as its color. */
+.web-mean{display:inline-flex;align-items:baseline;gap:7px;font-size:13px;line-height:1.4;font-weight:600;color:var(--text)}
+.web-mean i{align-self:center}.web-mean i,.web-means i{flex:none;width:18px;height:0;border-top:3px solid var(--m)}
+.web-mean i.is-related,.web-means i.is-related{border-top-width:1px}
+.web-mean i.is-alleged,.web-means i.is-alleged{border-top-style:dotted}
+.web-link summary .web-mean{color:var(--text);margin:5px 10px 0 0}
+.web-link summary .web-mean+.web-chip{margin-left:0}
+.web-sift{margin:0 0 18px}
+.web-sift h2{font-size:24px;margin:0}
+.web-sift>p{margin:4px 0 12px;font-size:15px;color:var(--muted);max-width:80ch}
+.web-means{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.web-means button{display:grid;grid-template-columns:18px 1fr;column-gap:10px;align-items:center;align-content:start;text-align:left;padding:10px 12px;border:1px solid #2c3644;border-radius:7px;background:#0c121b;color:var(--text)}
+.web-means button b{font-size:15px;font-weight:600}
+.web-means button span{grid-column:2;font-size:13px;line-height:1.4;color:var(--muted)}
+.web-means button:hover{border-color:#6f6147}
+.web-means button[aria-pressed=true]{border-color:var(--m);background:#151d29}
+.web-sift.is-sifted .web-means:has([aria-pressed=true]) button[aria-pressed=false]{opacity:.62}
+.web-sift-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:12px}
+.web-proof{display:flex;flex-wrap:wrap;gap:6px}
+.web-proof button{display:flex;align-items:center;gap:9px;min-height:36px;padding:4px 11px;border:1px solid #2c3644;border-radius:6px;background:none;color:var(--text);font-size:13px}
+.web-proof svg{width:30px;height:6px;fill:none;stroke:#d1ae75}
+.web-proof button:hover{border-color:#6f6147}
+.web-proof button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.web-years{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.web-main .web-years input{width:88px;height:36px;font-size:14px;padding:4px 10px}
+#web-clear-sift{min-height:36px;padding:5px 13px}#web-clear-sift[hidden]{display:none}
+.web-tools{display:flex;align-items:center;gap:10px;flex:none}
+.web-tools .btn{min-height:36px;padding:5px 13px}
+.web-tools .btn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.web-saved{font-size:13px;color:var(--muted)}
+.web-modes{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.web-modes button{min-height:34px;padding:0 12px;border:0;border-left:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;white-space:nowrap}
+.web-modes button:first-child{border-left:0}
+.web-modes button[aria-pressed=true]{background:var(--accent);color:#14100a;font-weight:600}
+.web-modes button:focus-visible{outline-offset:-3px}
+.web-body{flex:1 1 0;min-height:0;display:flex}
+.web-stage .web-body canvas{flex:1 1 0;width:0;min-width:0;height:auto}
+.web-side{flex:0 0 min(44%,400px);overflow:auto;border-left:1px solid #232c38;padding:14px 16px 20px;background:#0b1019;scrollbar-width:thin;scrollbar-color:#6f6147 transparent;outline-offset:-3px}
+.web-side[hidden]{display:none}
+.web-side h3{font:500 20px/1.3 var(--serif);margin:0}
+.web-side h4{font:600 15px/1.4 var(--sans);margin:22px 0 0}.web-side h4 small{color:var(--muted);font-weight:400}
+.web-stage[data-mode=list] canvas,.web-stage[data-mode=list] .web-zoom{display:none}
+.web-stage[data-mode=list] .web-side{flex:1 1 100%;border-left:0;padding:18px 22px 24px}
+.web-def{font-size:13px;line-height:1.45;color:var(--muted);margin:2px 0 8px}
+.web-line{list-style:none;margin:8px 0 0;padding:0}
+.web-line li{margin:0;border-top:1px solid #1e2734}
+.web-line button{display:block;width:100%;text-align:left;padding:10px 4px;background:none;border:0;color:var(--text);font-size:14px;line-height:1.45}
+.web-line button>*{display:block}.web-line button>.web-mean{display:flex;margin:2px 0}
+.web-line b{font-weight:600;font-variant-numeric:tabular-nums;color:#e4c78e}.web-line small{font-size:12px;color:var(--muted);font-weight:400}.web-line b small{margin-left:4px}
+.web-line button:hover,.web-line button:focus-visible{background:#141c28}
+.web-line .web-track{position:relative;height:3px;margin:5px 0;background:#1e2734;border-radius:2px}
+.web-span{position:absolute;top:-2px;height:7px;min-width:7px;border-radius:4px;background:var(--m);transform:translateX(-3px)}
+.web-stage[data-mode=list] .web-line button{display:grid;grid-template-columns:120px 170px minmax(0,1fr) 180px;gap:4px 14px;align-items:baseline}
+.web-era{border-top:1px solid #1e2734}
+.web-era summary{display:flex;align-items:center;gap:10px;padding:11px 2px;cursor:pointer;list-style:none}
+.web-era summary::-webkit-details-marker{display:none}
+.web-era summary b{font-weight:600;font-size:14px;min-width:116px}
+.web-era summary i{height:8px;border-radius:4px;background:#97896d}.web-era summary small{color:var(--muted);font-size:13px}
+.web-tip .web-mean{margin-top:3px}.web-tip>span:not(.web-mean){display:block}.web-tip em{display:block;font-style:normal;color:var(--accent);margin-top:3px}
+.web-why{margin:0 0 14px;display:grid;gap:9px}
+.web-why dt{font-size:12.5px;color:var(--muted)}.web-why dd{margin:0;font-size:14px;line-height:1.5}
+.web-why dd>span:not(.web-mean){color:var(--muted)}.web-why .web-mean{margin-right:5px;font-size:14px}
+.web-ev h4{font:600 14px/1.4 var(--sans);margin:14px 0 6px}.web-ev>h4:first-child{margin-top:2px}
+.web-ev.is-open{border-top:1px solid #283341;padding-top:14px}
+.web-panel h2 span{color:var(--muted);font-size:.8em}
+.web-says{font:18px/1.45 var(--serif)!important;color:var(--text)!important}
+.web-ev .web-said blockquote{border-left-color:#8fc3ee}
+.web-panel .web-views,.web-panel .web-facts,.web-panel .web-ends{list-style:none;margin:6px 0 0;padding:0}
+.web-views>li,.web-facts>li{padding:9px 0;border-top:1px solid #283341;font-size:14px;line-height:1.5;margin:0}
+.web-views ul{margin:4px 0 0;padding-left:16px}.web-views li li{color:#c9ced6;margin:0 0 5px;list-style:disc}.web-views small{color:var(--muted)}
+.web-facts p{margin:3px 0 6px;font-size:14px}.web-facts ul{padding:0;margin:0;list-style:none}.web-facts li li{font-size:13px}.web-facts small{display:block;color:var(--muted)}
+.web-panel .web-branch{font:500 21px/1.3 var(--serif);margin:4px 0 2px}
+.web-panel .web-profile{border-top:1px solid #283341;padding-top:2px}
+.web-profile h4{font:600 14px/1.4 var(--sans);margin:16px 0 4px}.web-profile p{font-size:13px;color:var(--muted);margin:10px 0 0}.web-profile p a{display:inline-block;margin:0 12px 4px 0;font-size:14px}
+.web-panel h3 small{vertical-align:baseline;font-size:13px}
+.web-bars{list-style:none;margin:8px 0 0;padding:0}
+.web-panel h3 small{vertical-align:baseline;font-size:13px}
+.web-bars li{display:grid;grid-template-columns:170px minmax(0,1fr) 36px;gap:10px;align-items:center;margin:0;padding:3px 0;font-size:13.5px}
+.web-bars i{height:9px;border-radius:2px;width:var(--w);background:var(--m)}.web-bars b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.web-ends li{font-size:14px;line-height:1.45;margin:0 0 7px}
+.web-directory{margin-top:30px}.web-directory h2{font-size:27px;margin:0}.web-directory>.muted{margin:4px 0 12px;max-width:75ch}
+.web-directory details{border-top:1px solid #2c3644}.web-directory details:last-child{border-bottom:1px solid #2c3644}
+.web-directory summary{display:flex;align-items:center;gap:10px;padding:13px 2px;cursor:pointer;font-weight:600;font-size:16px;list-style:none}.web-directory summary::-webkit-details-marker{display:none}
+.web-directory summary::after{content:"+";margin-left:auto;color:var(--accent);font-size:20px}.web-directory [open]>summary::after{content:"−"}
+.web-directory summary svg{width:14px;height:14px}.web-directory summary small{font-weight:400;color:var(--muted)}
+.web-directory ul{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 30px}
+.web-directory li{margin:0}.web-directory li button{width:100%;height:100%;text-align:left;background:none;border:0;border-top:1px solid #1e2734;padding:11px 0;color:var(--text)}
+.web-directory li b{display:block;font:500 18px/1.3 var(--serif)}.web-directory li span{display:block;font-size:13.5px;color:var(--muted)}.web-directory li small{display:block;font-size:12.5px;color:#c4ab7c;margin-top:3px}
+.web-directory li button:hover b{color:var(--accent)}
+@media(max-width:1240px){
+ .web-bar{flex-wrap:wrap}
+}
+@media(max-width:980px){
+ .web-means{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .web-stage[data-mode=time]{height:auto;min-height:0}.web-stage[data-mode=time] .web-body{display:block;flex:none}.web-stage[data-mode=time] canvas{width:100%;height:min(56vh,430px)}
+ .web-stage[data-mode=time] .web-side{max-height:60vh;border-left:0;border-top:1px solid #232c38}
+ .web-stage[data-mode=list]{height:min(80vh,760px)}
+ .web-stage[data-mode=list] .web-line button{display:block}
+}
+@media(max-width:650px){
+ .web-means{gap:6px}.web-means button{padding:9px 10px}.web-means button b{font-size:14px}.web-means button span{grid-column:1/-1;font-size:12.5px;margin-top:3px}
+ .web-proof button,.web-main .web-years input,#web-clear-sift,.web-tools .btn,.web-modes button{min-height:44px}
+ .web-tools{flex-wrap:wrap;width:100%}.web-saved{order:9;flex-basis:100%}.web-saved:empty{display:none}
+ .web-modes{order:-1;flex:1 0 100%}.web-modes button{flex:1;padding:0 6px}.web-tools>.btn{flex:none}
+ .web-stage .web-body{display:block;flex:none}.web-stage .web-body canvas{width:100%;height:min(56vh,430px)}
+ .web-stage[data-mode=list]{height:auto}.web-stage[data-mode=list] .web-side{max-height:75vh;padding:14px 14px 20px}
+}
+.web-ev>.web-chip.is-stage{display:inline-block;margin:0 0 12px}
+/* The opening section is 100vw wide, which includes the scrollbar, so the page was a scrollbar's width too wide.
+   Only the maps, tabs and tables inside the page may scroll sideways. */
+html,body{overflow-x:clip}
+.web-panel,.tw-tabs,.tw-found{overscroll-behavior-x:contain}

@@ -70,7 +70,6 @@
 .ch-hows ul{margin:9px 0!important}.ch-hows li{padding:2px 0}.ch-hows li b{display:inline-block;min-width:1.7em;font-variant-numeric:tabular-nums}
 .ch-met{columns:3 250px;column-gap:36px;font-size:15px}.ch-met li{padding:4px 0;break-inside:avoid}.ch-met a{color:var(--text)}
 
-.ch-all .now-refine input{margin:0}
 .ch-page .ch-key{display:flex;flex-wrap:wrap;gap:4px 18px}.ch-key li{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
 .ch-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px)}
 .ch-row{display:flex;flex-direction:column;padding:18px 0 20px!important;border-top:1px solid var(--line);position:relative}

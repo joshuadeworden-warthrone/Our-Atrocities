@@ -17,11 +17,13 @@ jobs:
         run: |
           node scripts/test_institution.mjs
           node scripts/test_theia_ranking.mjs
+          python3 scripts/check_claims_records.py
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
           python -m py_compile scripts/build_pages.py scripts/build_web.py
           python scripts/build_web.py --check
           pip install --quiet pillow && python scripts/build_photos.py --check
           python scripts/check_accountability.py
+          node scripts/check_classification.mjs
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false playwright@1.62.1
@@ -80,6 +82,11 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-7.log 2>&1 &
           sleep 1
           node scripts/test_menu.mjs
+      - name: Check page width, headers, Theia bars and Atlas controls
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-10.log 2>&1 &
+          sleep 1
+          node scripts/test_polish.mjs
       - name: Exercise the classroom tools
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-6.log 2>&1 &
@@ -105,6 +112,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-3.log 2>&1 &
           sleep 1
           node scripts/test_web_browser.mjs
+          node scripts/test_web_meanings.mjs
       - name: Exercise sentence-level evidence
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-2.log 2>&1 &

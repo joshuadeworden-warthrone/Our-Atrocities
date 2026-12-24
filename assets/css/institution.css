@@ -75,10 +75,20 @@ button{cursor:pointer}
 .oa-institution .story p,.oa-institution .story li{font-size:15px;line-height:1.7;color:#e0e1de}
 .oa-institution .story .meta,.oa-institution .story .notes{color:var(--muted);font-family:var(--oa-sans);font-size:13px}
 .oa-institution .story .tag{font-size:11px;border-radius:4px;padding:4px 6px;border-color:#3a4554}
-.oa-evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0 7px}
+.oa-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:13px 0 7px}
 .oa-evidence-grid>div{background:#0c121b;border:1px solid #293241;border-radius:5px;padding:9px}
 .oa-evidence-grid small{display:block;color:var(--muted);font-size:10px;line-height:1.2;margin-bottom:5px}
 .oa-evidence-grid b{font-size:12px;line-height:1.3;display:block;font-weight:600;overflow-wrap:anywhere}
+/* How this record is classified (classification.js) */
+.oa-classes{margin:14px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-family:var(--oa-sans);container-type:inline-size}
+.oa-classes>div{padding:13px 16px 14px;background:#0e141d}.oa-classes>div+div{border-top:1px solid var(--line)}
+.oa-classes dt{font-size:13px;line-height:1.45;color:var(--muted)}
+.oa-classes dd{margin:4px 0 0;min-width:0;font-size:15px;line-height:1.5;color:#e0e1de}
+.oa-institution .story .oa-classes ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.oa-institution .story .oa-classes :is(li,p){margin:0;padding:0;max-width:none;font:15px/1.5 var(--oa-sans)!important;color:inherit}
+.oa-classes b{font-weight:600;color:#f0eee8}
+.oa-classes :is(small,q){display:block;font-size:14px;line-height:1.5;color:#b2bac5}
+@container (min-width:520px){.oa-classes>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 20px}.oa-classes dd{margin:0}}
 .oa-method-link{font-size:12px}
 .oa-story-actions{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;font-size:13px}
 .oa-story-actions a:first-child{padding:9px 11px;border:1px solid #786548;text-decoration:none;background:#c9a46a18;border-radius:4px;color:#f0eee8}
@@ -358,7 +368,7 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
  .oa-institution .theia{order:0;margin-left:auto;flex:none;min-width:0;max-width:none}
  .oa-institution .theia-toggle{white-space:nowrap}
 }
-@media(max-width:380px){
+@media(max-width:389px){
  .oa-institution .theia-toggle{padding:5px;width:38px;height:38px;justify-content:center}
  .oa-institution .theia-toggle-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
@@ -482,6 +492,7 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-institution .oa-mini-node{position:absolute;width:30%;max-width:150px;transform:translate(-50%,-22px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-decoration:none;color:#f3f0e9}
 .oa-mini-node i{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--k);color:var(--k);background:#0f1520;box-shadow:0 0 0 4px #0c121b,0 0 18px color-mix(in srgb,var(--k) 30%,transparent)}
 .oa-mini-node svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.oa-mini-node small{font-size:12px;line-height:1.3;color:#d1ae75;text-shadow:0 1px 5px #06080d}
 .oa-mini-node b{font:500 14px/1.2 var(--oa-serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 5px #06080d}
 .oa-mini-node:hover b{color:#ecc987}
 .oa-mini-guides{display:flex;flex-wrap:wrap;gap:8px}
@@ -530,3 +541,30 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 }
 .oa-nav-more:has(a[aria-current]:not(.nav-main)) summary{color:#f0d6a6}
 @media(max-width:1440px){.oa-institution .topbar{gap:14px}.oa-institution-nav{gap:2px}.oa-institution-nav>a,.oa-institution-nav summary{padding:0 9px}.oa-institution .theia{flex:0 1 220px}}
+/* Panels on the right leave the timeline in the free space beside them, instead of covering it. */
+@media(min-width:901px){
+ .oa-cluster-tray{top:141px}.oa-institution body.filters-open .first-hint,.oa-institution body.cluster-open .first-hint{display:none}
+ .oa-institution body.filters-open{--oa-side:345px}.oa-institution body.cluster-open{--oa-side:calc(min(535px,44vw) + 18px)}
+ .oa-institution body.filters-open:not(.story-open) .timeline,.oa-institution body.cluster-open:not(.story-open) .timeline{left:215px;right:calc(var(--oa-side) + 22px);width:auto;max-width:800px;margin-inline:auto;transform:none}
+ .oa-institution body.filters-open:not(.story-open) .oa-atlas-list{right:calc(var(--oa-side) + 22px)}
+}
+@media(min-width:901px) and (max-width:1250px){
+ .oa-institution body.filters-open:not(.story-open) .timeline,.oa-institution body.cluster-open:not(.story-open) .timeline{left:24px}
+ .oa-institution body.filters-open .otd-btn,.oa-institution body.cluster-open .otd-btn{display:none}
+}
+/* Tablet header: the same order as on a phone, and Filters always within reach. */
+@media(min-width:651px) and (max-width:900px){
+ .oa-institution .theia{order:0;margin-left:auto;flex:none;max-width:none}.oa-institution .oa-institution-nav{margin-left:0}
+ .oa-institution .oa-mapbar .views{gap:7px}.oa-institution .oa-mapbar .tabs{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+ .oa-institution .oa-mapbar .more-btn{display:inline-flex;width:38px;justify-content:center;font-size:19px}
+ .oa-institution .oa-mapbar .more-menu{display:none;position:absolute;right:0;top:100%;padding:8px;background:#111722;border:1px solid var(--line);flex-direction:column;z-index:60}
+ .oa-institution .oa-mapbar .more-open .more-menu{display:flex}
+}
+@media(max-width:650px){.oa-institution .topbar{gap:7px}.oa-institution .theia{flex:none}.oa-institution .oa-institution-nav summary{padding:9px 6px}}
+@media(min-width:390px) and (max-width:420px){.oa-institution .theia-toggle{gap:5px;padding:5px 8px}}
+@media(max-width:700px){.oa-institution .theia-form input,.oa-theia-search input,.oa-cluster-tools .oa-theia-search input{font-size:16px}}
+/* The 2D map fills a phone screen; the reader drags it sideways. */
+@media(max-width:650px){
+ .oa-flat-map{padding:0 0 185px}.oa-map-frame{width:100%;height:100%;display:flex;flex-direction:column}
+ #oa-map-svg{flex:1 1 0;min-height:0;aspect-ratio:auto;border-width:0 0 1px;border-radius:0}
+}
