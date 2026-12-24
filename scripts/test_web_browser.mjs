@@ -34,7 +34,9 @@ try{
   // Opening the evidence can leave the page scrolled so that the fixed header covers this part of the map. Bring the map back into view, as a reader would.
   await page.evaluate(()=>document.querySelector('#web-stage canvas').scrollIntoView({block:'center',behavior:'instant'}));
   // A record opens as six branches. Its institutions are inside one of them.
-  await page.waitForFunction(()=>window.OAWeb.still()&&window.OAWeb.at('+institutions'));await page.mouse.click(...await page.evaluate(()=>window.OAWeb.at('+institutions')));assert.match(page.url(),/group=institutions/);
+  await page.waitForFunction(()=>window.OAWeb.still()&&window.OAWeb.at('+institutions'));await page.mouse.click(...await page.evaluate(()=>window.OAWeb.at('+institutions')));
+  // The browser reports a new address a moment after the click, so wait for it instead of reading it at once.
+  await page.waitForURL(/group=institutions/,{timeout:5000,waitUntil:'commit'});
   // Wait until the drawing has stopped and the point keeps its place on the screen; a fixed pause is too short on a busy machine.
   const [x,y]=await page.evaluate(async()=>{let last='',same=0;for(let i=0;i<600&&same<12;i++){await new Promise(requestAnimationFrame);const now=window.OAWeb.at('fbi').join();same=window.OAWeb.still()&&now===last?same+1:0;last=now;}return window.OAWeb.at('fbi');});
   await page.evaluate(()=>{window.taps=[];for(const t of ['pointerdown','pointerup','pointercancel'])document.addEventListener(t,e=>window.taps.push([t,e.target.id||e.target.className||e.target.tagName,Math.round(e.clientX),Math.round(e.clientY),Math.round(scrollY)].join(' ')),true);});
@@ -42,7 +44,7 @@ try{
   assert.match(await page.textContent('#web-panel h2'),/Federal Bureau of Investigation/,`a click on the point at ${Math.round(x)}, ${Math.round(y)} opens it: `+await page.evaluate(()=>[...window.taps,'now at '+window.OAWeb.at('fbi').map(Math.round),'scroll '+Math.round(scrollY)].join('; ')));
   assert.match(await page.textContent('#web-panel h2'),/Federal Bureau of Investigation/);assert.match(page.url(),/node=fbi/);
   await page.goBack();await page.waitForFunction(()=>document.querySelector('#web-panel h2').textContent.startsWith('COINTELPRO'));
-  await page.click('#web-back');assert(!page.url().includes('group='),'out of the branch first');await page.click('#web-back');assert.match(await page.textContent('#web-panel h2'),/Start with a story/);
+  await page.click('#web-back');await page.waitForURL(u=>!u.href.includes('group='),{timeout:5000,waitUntil:'commit'});await page.click('#web-back');assert.match(await page.textContent('#web-panel h2'),/Start with a story/);
   // Records under review stay hidden until asked for.
   // nothing in the archive map may be cut off: every tag sits inside the frame and the stories scroll to their end
   const frame=page.viewportSize();
