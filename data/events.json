@@ -11270,7 +11270,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "last_checked": "2026-12-22",
-    "related": [],
+    "related": [
+      "benghazi-attack-2012"
+    ],
     "changelog": [
       {
         "date": "2026-12-16",
@@ -67755,6 +67757,578 @@
         "date": "2026-12-21",
         "change": "Created from Joshua's Dec 21 list. All nine sources opened and claims checked."
       }
+    ]
+  },
+  {
+    "status": "published",
+    "related": [
+      "libya-2011",
+      "september-11-attacks"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created from Joshua's research. Every statement was checked against the source cited beside it; later court rulings and a third prosecution were added."
+      }
+    ],
+    "id": "benghazi-attack-2012",
+    "title": "Benghazi attack",
+    "summary": "On September 11 and 12, 2012, armed militants attacked two U.S. government compounds in Benghazi, Libya, and killed four Americans, including Ambassador J. Christopher Stevens.",
+    "location": {
+      "name": "Benghazi, Libya",
+      "country": "Libya",
+      "lat": 32.07,
+      "lng": 20.09,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2012-09-11",
+      "end": "2012-09-12",
+      "display": "September 11 to 12, 2012"
+    },
+    "responsible": [
+      {
+        "party": "Armed militias in Benghazi",
+        "unit": "Members of several groups, including Ansar al-Sharia and Ubaydah bin Jarrah, a militia led by Ahmed Abu Khatallah"
+      }
+    ],
+    "type": {
+      "primary": "massacre",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "attack",
+      "misconduct": [
+        {
+          "kind": "killing",
+          "quote": "Four Americans were killed"
+        },
+        {
+          "kind": "destruction",
+          "quote": "set buildings on fire"
+        },
+        {
+          "kind": "failure",
+          "quote": "“grossly inadequate to deal with the attack that took place”"
+        }
+      ],
+      "legal": [
+        {
+          "status": "convicted",
+          "by": "U.S. District Court in Washington (2017 and 2019)",
+          "quote": "Two men have been convicted on terrorism and property charges"
+        },
+        {
+          "status": "inquiry",
+          "by": "State Department Accountability Review Board (2012)",
+          "quote": "did not find that any individual employee had breached his or her duty"
+        },
+        {
+          "status": "pending",
+          "by": "U.S. District Court in Washington (2026)",
+          "quote": "He pleaded not guilty"
+        }
+      ],
+      "interpretation": [
+        {
+          "by": "Senate Homeland Security Committee (2012)",
+          "quote": "“a deliberate and organized terrorist attack”"
+        }
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 4,
+        "high": 4,
+        "note": "Four Americans [s8]. A Libyan diplomat said at the time that Libyan security men were also killed [s20]; the State Department's review board counted three injured Libyan guards [s1]."
+      },
+      "affected": {
+        "low": 6,
+        "high": 6,
+        "note": "People injured who are counted in the records cited here: three Americans and three Libyan contract guards"
+      },
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "timeline": [
+      {
+        "date": "2012-06-06",
+        "event": "A bomb blows a hole in the outer wall of the U.S. mission in Benghazi.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2012-09-11",
+        "event": "At about 9:42 p.m. armed men enter the mission. Ambassador Stevens and Sean Smith die from the smoke of the fires they set.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2012-09-12",
+        "event": "At about 5:15 a.m. mortars hit the CIA annex and kill Tyrone Woods and Glen Doherty.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2012-12-30",
+        "event": "A Senate committee publishes its report on ignored warnings, Flashing Red.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2014-06-15",
+        "event": "U.S. forces capture Ahmed Abu Khatallah in Libya.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2017",
+        "event": "A jury convicts Khatallah on four counts and acquits him on fourteen, including murder.",
+        "source_id": "s7"
+      },
+      {
+        "date": "2019-06-13",
+        "event": "A jury convicts a second man, Mustafa al-Imam, on two counts.",
+        "source_id": "s9"
+      },
+      {
+        "date": "2024-09-26",
+        "event": "Khatallah is resentenced to 28 years.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2026-02-06",
+        "event": "A third suspect, Zubayar al-Bakoush, is brought to Washington to face eight counts.",
+        "source_id": "s11"
+      },
+      {
+        "date": "2026-07-17",
+        "event": "An appeals court throws out Khatallah's 28-year sentence as too low.",
+        "source_id": "s7"
+      }
+    ],
+    "sections": {
+      "what_happened": "At about 9:42 on the night of September 11, 2012, armed men attacked the U.S. Special Mission in Benghazi, a diplomatic post in eastern Libya [s1]. An appeals court later put the first group at “twenty or more” [s7]. The attackers broke in and set buildings on fire [s9]. Ambassador J. Christopher Stevens and Foreign Service officer Sean Smith were trapped by the smoke and died [s8].\n\nU.S. security agents went back into the burning building several times to look for the two men [s1]. A security team from a nearby CIA base, known as the Annex, left to help at 10:03 p.m. [s2]. The survivors were then driven to the Annex, which came under gunfire from about midnight until 1 a.m. [s2]. Libyan civilians found Stevens and took him to a hospital, where doctors tried for about 45 minutes to revive him [s1].\n\nAt about 5:15 a.m. mortars hit the Annex in an attack that lasted 11 minutes [s2]. Two security officers, Tyrone Woods and Glen Doherty, were killed [s2]. The Senate Homeland Security Committee says the attack ended at about 5:26 a.m. [s4].",
+      "who_was_affected": "Four Americans were killed: Ambassador J. Christopher Stevens, Sean Smith, Tyrone Woods and Glen Doherty [s8]. Three more Americans were injured [s9]. Scott Wickland was hurt trying to rescue Stevens and Smith, and David Ubben and Mark Tiegen were badly wounded at the Annex [s9]. The State Department's review board also counted three injured Libyan contract guards [s1].",
+      "what_the_records_show": "The Senate Homeland Security Committee called it “a deliberate and organized terrorist attack” [s4]. It named Ansar al-Sharia, a Libyan militia, as one of the key groups [s4]. The Senate Intelligence Committee said people tied to several groups took part, including Ansar al-Sharia and al-Qaeda's North African branch [s2]. It could not say whether any one group or person was in command [s2].\n\nThe State Department's Accountability Review Board found “that there was no protest prior to the attacks” [s1].\n\nThe review board blamed “systemic failures” in two State Department bureaus [s1]. They left security “grossly inadequate to deal with the attack that took place” [s1]. It did not find that any individual employee had breached his or her duty [s1]. It said responsibility for the deaths rests “solely and completely with the terrorists” [s1]. The Senate Intelligence Committee found that the attacks were preventable [s3].\n\nTwo men have been convicted on terrorism and property charges [s7] [s9]. Neither was convicted of murder [s7] [s10]. The jury acquitted Ahmed Abu Khatallah on the murder counts [s7], and a judge declared a mistrial on 15 counts against Mustafa al-Imam, including murder [s10]. In July 2026 an appeals court threw out Khatallah's 28-year sentence as too low and ordered a new one [s7]. A third man, Zubayar al-Bakoush, was brought to the United States in February 2026 and charged with murder and other crimes [s11]. He pleaded not guilty [s12].",
+      "what_those_responsible_said": [
+        {
+          "date": "2012",
+          "speaker": "Ansar al-Sharia",
+          "summary": "Took credit for the attack on its Facebook page, then deleted the post, according to the Senate Homeland Security Committee.",
+          "source_id": "s4"
+        },
+        {
+          "date": "2012",
+          "speaker": "Ahmed Abu Khatallah",
+          "summary": "Complained that the attackers had been unable to “kill everybody” at the mission, according to the appeals court's account of the trial evidence.",
+          "source_id": "s7"
+        },
+        {
+          "date": "2013-01-23",
+          "speaker": "Hillary Clinton, U.S. Secretary of State, on the security failures",
+          "quote": "I take responsibility.",
+          "source_id": "s16"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Did the attack grow out of a protest over a video?",
+          "positions": [
+            {
+              "view": "Five days after the attack, U.S. Ambassador to the UN Susan Rice said it “began spontaneously” as a reaction to events in Cairo and was “sparked by this hateful video.” On the same program Libya's leader, Mohamed Magariaf, said it was planned.",
+              "source_id": "s14"
+            },
+            {
+              "view": "Intelligence agencies changed their assessment on September 24, 2012, and said there had been no demonstration at the mission. The Senate Intelligence Committee said some intelligence suggests the attack was put together quickly after the Cairo protests, without long planning.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Did officials mislead the public on purpose?",
+          "positions": [
+            {
+              "view": "The House Intelligence Committee, led by Republicans, found that the process behind the official talking points “was flawed” and that Rice's statements about a protest were inaccurate.",
+              "source_id": "s5"
+            },
+            {
+              "view": "Democratic members of the House Select Committee said intelligence assessments changed as more information came in, and that politics did not shape the talking points.",
+              "source_id": "s18"
+            },
+            {
+              "view": "The Republican-led House Select Committee said the administration first blamed the video, and that officials focused on it in a meeting that same night. Its Democratic members said officials did not make intentionally misleading statements.",
+              "source_id": "s17"
+            }
+          ]
+        },
+        {
+          "question": "Could the U.S. military have saved the four men?",
+          "positions": [
+            {
+              "view": "The review board said there “simply was not enough time for armed U.S. military assets to have made a difference.”",
+              "source_id": "s1"
+            },
+            {
+              "view": "The House Select Committee's final report criticized how slowly forces moved and said none of them met their required deployment times.",
+              "source_id": "s17"
+            }
+          ]
+        },
+        {
+          "question": "Were rescuers told to stand down?",
+          "positions": [
+            {
+              "view": "The House Intelligence Committee found no evidence of a stand-down order. It said no CIA officer was ever told to stand down.",
+              "source_id": "s5"
+            },
+            {
+              "view": "The Senate Intelligence Committee looked at the same claim about the CIA base chief and found “no evidence of intentional delay or obstruction.”",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Were Libyan guards killed?",
+          "positions": [
+            {
+              "view": "Libya's deputy ambassador to the UN said the next day that up to 10 Libyan security men had been killed and wounded.",
+              "source_id": "s20"
+            },
+            {
+              "view": "The review board's December 2012 report counts three injured Libyan contract guards and mentions no Libyan deaths.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "accountability": {
+      "warnings": [
+        {
+          "when": "March 2012",
+          "who": "U.S. Embassy in Tripoli",
+          "text": "Asked for five full-time security positions in Benghazi. [s4]",
+          "then": "Washington had capped the number of agents there at three. [s4]"
+        },
+        {
+          "when": "June 2012",
+          "who": "Attacks in Benghazi",
+          "text": "A bomb blew a hole in the mission's outer wall on June 6 [s1]. Five days later the British ambassador's convoy was hit by a rocket-propelled grenade. [s1]",
+          "then": "The State Department “failed to take adequate action to protect its personnel there,” the Senate Homeland Security Committee found. [s4]"
+        },
+        {
+          "when": "July 2012",
+          "who": "Eric Nordstrom, U.S. security officer in Libya",
+          "text": "Asked for at least 13 temporary security staff. [s4]",
+          "then": "He said he never received a reply. [s4]"
+        }
+      ],
+      "failed": {
+        "intro": "Several bodies knew the danger was growing [s2] [s4].",
+        "steps": [
+          {
+            "when": "2012",
+            "name": "The State Department",
+            "had": "“Ample strategic warning” from intelligence agencies that security was getting worse. [s2]",
+            "did": "It kept the post open and did not send enough security [s4]. Senators found no evidence that anyone recommended closing it. [s4]"
+          },
+          {
+            "when": "August 2012",
+            "name": "The U.S. Embassy in Tripoli",
+            "had": "Two offers from General Carter Ham to keep a 16-person military security team in Tripoli. [s2]",
+            "did": "Ambassador Stevens declined both. [s2] The review board said the embassy did not press Washington strongly for more security in Benghazi. [s1]"
+          },
+          {
+            "when": "September 11, 2012",
+            "name": "Local guards",
+            "had": "Unarmed contract guards and armed men from a Libyan militia, the February 17 Brigade, were there to protect the mission. [s1] [s4]",
+            "did": "The review board found the response of both “to be inadequate.” [s1]"
+          }
+        ]
+      },
+      "said": [
+        {
+          "who": "Susan Rice, U.S. Ambassador to the UN",
+          "when": "September 16, 2012",
+          "said": "“We do not have information at present that leads us to conclude that this was premeditated or preplanned.” [s14]",
+          "record": "Eight days later intelligence agencies dropped the account of a protest. [s2] They still judged that the attack was “deliberate and organized” but did not need long planning. [s2]"
+        }
+      ],
+      "fates": [
+        {
+          "name": "Ahmed Abu Khatallah",
+          "role": "Militia leader",
+          "outcome": "convicted",
+          "text": "Convicted in 2017 on four counts and acquitted on fourteen, including murder [s7]. His sentence of 22 years, and then of 28 years, was thrown out as too low [s7]. As of the July 2026 ruling he was waiting for a third sentence. [s7]"
+        },
+        {
+          "name": "Mustafa al-Imam",
+          "role": "Took part with Khatallah",
+          "outcome": "convicted",
+          "text": "Convicted in 2019 on two counts and sentenced to 236 months, more than 19 years. [s9] The judge declared a mistrial on 15 other counts. [s10]"
+        },
+        {
+          "name": "Zubayar al-Bakoush",
+          "role": "Accused, not convicted",
+          "outcome": "no-verdict",
+          "text": "Charged with eight counts, including murder. [s11] He pleaded not guilty in February 2026. [s12]"
+        },
+        {
+          "name": "Four State Department officials",
+          "role": "Eric Boswell, Charlene Lamb, Scott Bultrowicz and Raymond Maxwell",
+          "outcome": "moved",
+          "text": "Put on paid leave after the review board's report [s15]. In August 2013 Secretary of State John Kerry cleared them to return to different jobs [s15]. The department said none had breached their duty. [s15]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "January 2013",
+            "text": "Secretary Clinton told the Senate she had accepted all 29 of the review board's recommendations and turned them into 64 tasks. [s16]"
+          },
+          {
+            "when": "January 2014",
+            "text": "The United States listed Ansar al-Sharia in Benghazi as a terrorist organization. [s19]"
+          },
+          {
+            "when": "June 2015",
+            "text": "A U.S. air strike killed Ali Awni al-Harzi, whom the Pentagon called a person of interest in the attack. [s21]"
+          }
+        ],
+        "never": [
+          "Neither man convicted so far was found guilty of murder. [s7] [s10]"
+        ]
+      }
+    },
+    "questions_to_consider": [
+      "The review board blamed whole bureaus but no individual employee. What evidence would you want to see before naming one person?",
+      "Officials first described a protest that never happened. Which records on this page show when that account changed, and why?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Accountability Review Board report on the September 2012 attacks in Benghazi (unclassified, December 2012)",
+        "publisher": "U.S. Department of State, copy published by the House Oversight Committee",
+        "url": "https://oversight.house.gov/wp-content/uploads/2012/12/202446.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Review of the Terrorist Attacks on U.S. Facilities in Benghazi, Libya, September 11-12, 2012 (January 2014)",
+        "publisher": "U.S. Senate Select Committee on Intelligence",
+        "url": "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-press-benghazi.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Senate Intelligence Committee Releases Declassified Bipartisan Report on Benghazi Terrorist Attacks (January 15, 2014)",
+        "publisher": "U.S. Senate Select Committee on Intelligence",
+        "url": "https://www.intelligence.senate.gov/?p=13053",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Flashing Red: A Special Report on the Terrorist Attack at Benghazi (December 30, 2012)",
+        "publisher": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+        "url": "https://www.hsgac.senate.gov/wp-content/uploads/imo/media/doc/Flashing%20Red-HSGAC%20Special%20Report%20on%20the%20Terrorist%20Attack%20on%20Benghazi.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Investigative Report on the Terrorist Attacks on U.S. Facilities in Benghazi, Libya (November 2014)",
+        "publisher": "U.S. House Permanent Select Committee on Intelligence",
+        "url": "https://irp.fas.org/congress/2014_rpt/benghazi-hpsci.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read in part (the sections cited here); claims checked 2026-12-24"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Final Report of the Select Committee on the Events Surrounding the 2012 Terrorist Attack in Benghazi (House Report 114-848, 2016)",
+        "publisher": "U.S. House of Representatives, via govinfo",
+        "url": "https://www.govinfo.gov/content/pkg/CRPT-114hrpt848/html/CRPT-114hrpt848.htm",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened, only partly read (the opening chapters, which cover the attack); claims checked 2026-12-24"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "United States v. Khatallah, No. 24-3159 (July 17, 2026)",
+        "publisher": "U.S. Court of Appeals for the D.C. Circuit",
+        "url": "https://media.cadc.uscourts.gov/opinions/docs/2026/07/24-3159-2183725.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Leader of 2012 Benghazi attack resentenced (September 26, 2024)",
+        "publisher": "U.S. Attorney's Office, District of Columbia",
+        "url": "https://www.justice.gov/usao-dc/pr/leader-2012-benghazi-attack-killed-us-ambassador-stevens-and-3-other-americans",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Mustafa al-Imam Sentenced to More Than 19 Years in Prison for September 2012 Terrorist Attack in Benghazi, Libya (January 2020)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/opa/pr/mustafa-al-imam-sentenced-more-19-years-prison-september-2012-terrorist-attack-benghazi-libya",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "Mistrial declared on murder counts for Benghazi suspect (June 18, 2019)",
+        "publisher": "Courthouse News Service",
+        "url": "https://www.courthousenews.com/mistrial-declared-on-murder-counts-for-benghazi-suspect/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "Third Coconspirator in Fatal Benghazi Attacks in U.S. Custody (February 6, 2026)",
+        "publisher": "U.S. Department of Justice",
+        "url": "https://www.justice.gov/opa/pr/third-coconspirator-fatal-benghazi-attacks-us-custody-charged-washington-dc-murder-and",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "Suspect in 2012 Benghazi consulate attack pleads not guilty to federal charges (February 2026)",
+        "publisher": "The Hill, via Yahoo News",
+        "url": "https://www.yahoo.com/news/articles/suspect-2012-benghazi-consulate-attack-213645879.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s13",
+        "tier": 1,
+        "title": "Remarks by the President on the Deaths of U.S. Embassy Staff in Libya (September 12, 2012)",
+        "publisher": "The White House, Obama archives",
+        "url": "https://obamawhitehouse.archives.gov/the-press-office/2012/09/12/remarks-president-deaths-us-embassy-staff-Libya",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "Face the Nation transcripts, September 16, 2012: Libyan Pres. Magariaf, Amb. Rice and Sen. McCain",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/face-the-nation-transcripts-september-16-2012-libyan-pres-magariaf-amb-rice-and-sen-mccain/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s15",
+        "tier": 2,
+        "title": "Kerry clears 4 State staffers put on leave over Benghazi attack to return to work (August 20, 2013)",
+        "publisher": "CBS News",
+        "url": "https://www.cbsnews.com/news/kerry-clears-4-state-staffers-put-on-leave-over-benghazi-attack-to-return-to-work",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s16",
+        "tier": 1,
+        "title": "Benghazi: The Attacks and the Lessons Learned (Senate Hearing 113-184, January 23, 2013)",
+        "publisher": "U.S. Senate Committee on Foreign Relations, via govinfo",
+        "url": "https://www.govinfo.gov/content/pkg/CHRG-113shrg86780/html/CHRG-113shrg86780.htm",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read in part (the sections cited here); claims checked 2026-12-24"
+      },
+      {
+        "id": "s17",
+        "tier": 2,
+        "title": "Benghazi Committee Releases Final Report (June 28, 2016)",
+        "publisher": "ABC News",
+        "url": "https://www.goodmorningamerica.com/news/story/benghazi-committee-releases-final-report-40171034",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s18",
+        "tier": 1,
+        "title": "Report of the Benghazi Select Committee Democratic Members (June 2016)",
+        "publisher": "Democratic members of the House Select Committee on Benghazi, copy at The Black Vault",
+        "url": "https://documents.theblackvault.com/documents/terrorism/benghazi/report_of_the_benghazi_select_committee_democratic_members.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read in part (the sections cited here); claims checked 2026-12-24"
+      },
+      {
+        "id": "s19",
+        "tier": 1,
+        "title": "Designation of Ansar al-Shari'a in Benghazi as a Specially Designated Global Terrorist (January 13, 2014)",
+        "publisher": "U.S. Department of State, Federal Register, via Justia",
+        "url": "https://regulations.justia.com/regulations/fedreg/2014/01/13/2014-00405.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s20",
+        "tier": 2,
+        "title": "Libyan guards killed in US consulate attack, envoy says (September 2012)",
+        "publisher": "Philippine Daily Inquirer",
+        "url": "https://newsinfo.inquirer.net/269494/libyan-guards-killed-in-us-consulate-attack-envoy/amp",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s21",
+        "tier": 1,
+        "title": "U.S. Airstrike Kills Person of Interest in Benghazi Attack (June 2015)",
+        "publisher": "U.S. Department of Defense, via DVIDS",
+        "url": "https://www.dvidshub.net/news/503747/us-airstrike-kills-person-interest-benghazi-attack",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "review_notes": [],
+    "us_role": {
+      "bucket": "response",
+      "text": "The United States was the target [s1]. Its own reviews found that it had left the post with too little protection [s1]. It later captured and prosecuted suspects in U.S. courts [s8] [s9] [s11].",
+      "source_ids": [
+        "s1",
+        "s8",
+        "s9",
+        "s11"
+      ]
+    },
+    "verified_on": "2026-12-24",
+    "additions": [
+      "Check whether Khatallah has received his third sentence and whether a trial date is set for al-Bakoush.",
+      "Read the rest of House Report 114-848, including the minority views, and cite it directly for the military response."
     ]
   }
 ]
