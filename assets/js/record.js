@@ -27,7 +27,7 @@
     if (page === 'collections.html') { to = from; saved = null; }
     if (!to || to.indexOf(site) !== 0) return;
     a.href = to; a.hidden = false;
-    a.lastElementChild.textContent = /collections\.html/.test(to) ? 'Back to the collection' : /\?./.test(to) || /now\.html|progress\.html/.test(to) ? 'Back to results' : 'Back to the Vault';
+    a.lastElementChild.textContent = /collections\.html/.test(to) ? 'Back to the theme' : /\?./.test(to) || /now\.html|progress\.html/.test(to) ? 'Back to results' : 'Back to the Vault';
     a.addEventListener('click', function () { if (saved) { saved.back = true; store.set(KEY, saved); } });
   };
 

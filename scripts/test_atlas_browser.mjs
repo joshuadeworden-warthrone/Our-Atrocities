@@ -174,17 +174,13 @@ try{
  await page.waitForFunction(()=>document.querySelector('.record-media img')&&Array.from(document.querySelectorAll('.record-card h3')).some(el=>el.textContent.toLowerCase().includes('columbus')));
  assert.ok(await page.locator('.record-media figcaption a').first().getAttribute('href'),'image attribution visible');
  console.log('Library query, filter dialog, image attribution and save passed.');
- await open('collections.html');await visible('.collection');
  async function checkCollectionEye(){
   await visible('.collection-search .theia-eye');assert.ok(await page.evaluate(()=>{const input=document.querySelector('#collection-query').getBoundingClientRect(),eye=document.querySelector('.collection-search .theia-eye').getBoundingClientRect();return eye.width>0&&eye.left>=input.left&&eye.right<=input.right&&eye.top>=input.top&&eye.bottom<=input.bottom;}),'golden Theia eye inside collection input');
  }
- await checkCollectionEye();
- await page.locator('.collection-tabs button[data-collection-group=rights]').click();
- await page.waitForFunction(()=>document.querySelectorAll('.collection-group').length===1);
- await page.locator('.collection').first().click();await visible('#collection-detail');
+ await open('collections.html?collection=rights');await visible('#collection-detail');
  await visible('#exhibition-timeline');
  await visible('#exhibition-context');
- await visible('#exhibition-records');await checkCollectionEye();console.log('Passed Theia eye placement on the Collections overview and exhibition.');
+ await visible('#exhibition-records');await checkCollectionEye();console.log('Passed Theia eye placement on a theme page.');
  await visible('#exhibition-sources');
  await page.locator('#collection-detail [data-oa-save=collection]').click();
  assert.equal(await page.locator('#collection-detail [data-oa-save=collection]').getAttribute('aria-pressed'),'true');
@@ -248,7 +244,7 @@ try{
  await open('now.html');await visible('.now-card');
  await open('progress.html');await visible('.now-card');
  await page.setViewportSize({width:390,height:844});
- for (const route of ['about.html','index.html','collections.html','collections.html?collection=rights','people/index.html','power.html','now.html','progress.html','workspace.html','glossary.html']){
+ for (const route of ['about.html','index.html','collections.html?collection=rights','people/index.html','power.html','now.html','progress.html','workspace.html','glossary.html']){
   await open(route);await page.waitForFunction(()=>document.querySelector('main')&&document.querySelector('main').innerText.length>30);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),route+' has horizontal overflow');
  }

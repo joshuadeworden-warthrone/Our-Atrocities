@@ -64,6 +64,31 @@
 .vault-credit a{position:relative;z-index:1}
 
 .vault-records-head{border-top:1px solid var(--line);padding-top:clamp(28px,3.2vw,44px);scroll-margin-top:20px}
+/* Browse by theme: sixteen subjects that narrow the records below. */
+.vault-themes{margin-bottom:22px;scroll-margin-top:92px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.vault-themes summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 18px;cursor:pointer;list-style:none;font:500 20px/1.3 var(--serif)}
+.vault-themes summary::-webkit-details-marker{display:none}
+.vault-themes summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+.vault-themes[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.vault-themes summary:hover{color:#f1d4a8}
+#theme-list{display:grid;gap:16px;padding:4px 18px 0}
+.theme-group{--o:#c9a46a}.theme-rights{--o:#9bb9ad}.theme-evidence{--o:#a4bad6}
+.theme-group h3{font:600 13px/1.4 var(--sans);letter-spacing:0;color:var(--o);margin:0 0 8px}
+.theme-group ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.theme-group li{margin:0}
+.theme-group a{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:11px;height:100%;min-height:48px;padding:7px 13px;border:1px solid #35404d;border-radius:8px;background:#0d141e;color:var(--text);font:600 14px/1.3 var(--sans);text-decoration:none}
+.theme-group svg{color:var(--o)}
+.theme-group small{font-weight:500;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.theme-group a:is(:hover,:focus-visible){border-color:var(--o);background:#151e2b}
+.theme-group a[aria-current]{border-color:var(--o);background:color-mix(in srgb,var(--o) 18%,#0d141e)}
+.vault-themes-note{margin:0;padding:14px 18px 16px;font-size:13px;color:var(--muted)}
+.theme-note{display:flex;gap:17px;align-items:flex-start;padding:18px 0 6px;scroll-margin-top:80px}
+.theme-note .collection-symbol{flex:none}
+.theme-note h2{font-size:26px;line-height:1.2;margin:0 0 4px}
+.theme-note p{margin:0;color:var(--muted)}
+.theme-note .theme-note-links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:6px}
+.theme-note button{padding:0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.theme-note :is(a,button){min-height:28px}
 .vault-pictures{border-top:1px solid var(--line);margin-top:34px;padding:16px 0 26px;font-size:13px;color:var(--muted)}
 .vault-pictures summary{cursor:pointer;width:max-content;max-width:100%;padding:4px 0}
 .vault-pictures h3{font:600 13px/1.4 var(--sans);letter-spacing:0;color:var(--text);margin:16px 0 6px}
@@ -99,6 +124,8 @@
 .vault-door img{margin-bottom:11px}
 .vault-door h3{font-size:24px;margin-bottom:3px}
 .vault-more>header h2{font-size:25px}
+.vault-themes summary{padding-inline:14px}#theme-list{padding-inline:10px}.vault-themes-note{padding-inline:14px}
+.theme-group ul{grid-template-columns:minmax(0,1fr);gap:6px}
 .vault-day{grid-template-columns:minmax(0,1fr)}
 .vault-day figure>a{min-height:0;aspect-ratio:16/10}
 .vault-day>div{padding:4px 16px 20px}

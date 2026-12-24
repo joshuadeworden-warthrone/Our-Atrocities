@@ -37,7 +37,7 @@ def build(header, seo, version):
              [("people/index.html", "Human Cost", "El costo humano"), ("progress.html", "Acts of Humanity", "Actos de humanidad")]),
         part("operation-northwoods", "50% 0%", "Examine the record.", "Examinar los registros.",
              "Court files, declassified memos, official inquiries and testimony, with a link so you can read them yourself.", "Expedientes judiciales, memorandos desclasificados, investigaciones oficiales y testimonios, con un enlace para que usted los lea.",
-             [("index.html", "Evidence Vault", "Bóveda de evidencia"), ("atlas.html", "Atlas of Humanity", "Atlas de la humanidad"), ("web.html", "Historical Web", "Red histórica"), ("collections.html", "Thematic collections", "Colecciones temáticas")]),
+             [("index.html", "Evidence Vault", "Bóveda de evidencia"), ("atlas.html", "Atlas of Humanity", "Atlas de la humanidad"), ("web.html", "Historical Web", "Red histórica")]),
         part("argentina-dirty-war", "60% 30%", "Understand the responsibility.", "Entender la responsabilidad.",
              "Who gave the orders, what they said at the time, and whether anyone ever answered for it.", "Quién dio las órdenes, qué dijo entonces y si alguien respondió por ello.",
              [("power.html", "Power and Accountability", "Poder y rendición de cuentas"), ("history/index.html", "Country histories", "Historia de los países"), ("now.html", "Now", "Ahora")]),

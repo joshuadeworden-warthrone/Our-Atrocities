@@ -80,7 +80,7 @@ function library(){
  var R=window.OAResearch,tr=R?R.tr:function(en){return en;},top=document.querySelector('.library-top-tools');if(top){var work=document.createElement('a');work.className='btn';work.href='workspace.html';work.textContent=tr('Research workspace','Espacio de investigación');work.title=tr('Open your saved records, sources and research notes','Abrir registros, fuentes y notas guardados');top.appendChild(work);
  if(R){var language=document.createElement('label');language.className=page==='library'?'collection-language library-language-control':'collection-language';language.innerHTML=page==='library'?'<span class="library-language-label">'+tr('Language','Idioma')+'</span><span class="library-language-field"><select aria-label="'+tr('Research interface language','Idioma de la interfaz')+'"><option value="en">English</option><option value="es">Español</option></select><span class="library-language-chevron" aria-hidden="true"></span></span>':'Language / Idioma <select aria-label="Research interface language"><option value="en">English</option><option value="es">Español</option></select>';language.querySelector('select').value=R.lang();language.addEventListener('change',function(e){if(R.write(R.keys.lang,e.target.value))location.reload();});if(page==='library')top.insertBefore(language,$('copy-library-view'));else top.appendChild(language);}}
  if(R&&R.lang()==='es'){
-  var translations={'All records':'Todos los registros','History':'Historia','Secrets Exposed':'Secretos revelados','Claims Observatory':'Observatorio de afirmaciones','Acts of Humanity':'Actos de humanidad','Now':'Ahora','Stolen Lives':'Vidas robadas','Copy view link':'Copiar enlace','Filters':'Filtros','Refine results':'Refinar resultados','Collection':'Colección','Record category':'Categoría','Country':'País','Historical period':'Período histórico','Evidence strength':'Solidez de la evidencia','Editorial review':'Revisión editorial','Source availability':'Disponibilidad de fuentes','Saved records':'Registros guardados','All collections':'Todas las colecciones','All categories':'Todas las categorías','All countries':'Todos los países','All periods':'Todos los períodos','Grid':'Cuadrícula','Table':'Tabla','Previous':'Anterior','Next':'Siguiente','Search the archive':'Buscar en el archivo','Search':'Buscar','Sort':'Ordenar','Reset filters':'Restablecer filtros','View results':'Ver resultados','Published':'Publicado','Under review':'En revisión','Any status':'Cualquier estado','Relevance / published first':'Relevancia / publicados primero','Name A–Z':'Nombre A–Z','Oldest first':'Más antiguos','Newest first':'Más recientes','Recently checked':'Revisados recientemente','Recently recorded update':'Actualización reciente'};
+  var translations={'All records':'Todos los registros','History':'Historia','Secrets Exposed':'Secretos revelados','Claims Observatory':'Observatorio de afirmaciones','Acts of Humanity':'Actos de humanidad','Now':'Ahora','Stolen Lives':'Vidas robadas','Copy view link':'Copiar enlace','Filters':'Filtros','Refine results':'Refinar resultados','Theme':'Tema','Record category':'Categoría','Country':'País','Historical period':'Período histórico','Evidence strength':'Solidez de la evidencia','Editorial review':'Revisión editorial','Source availability':'Disponibilidad de fuentes','Saved records':'Registros guardados','All themes':'Todos los temas','All categories':'Todas las categorías','All countries':'Todos los países','All periods':'Todos los períodos','Grid':'Cuadrícula','Table':'Tabla','Previous':'Anterior','Next':'Siguiente','Search the archive':'Buscar en el archivo','Search':'Buscar','Sort':'Ordenar','Reset filters':'Restablecer filtros','View results':'Ver resultados','Published':'Publicado','Under review':'En revisión','Any status':'Cualquier estado','Relevance / published first':'Relevancia / publicados primero','Name A–Z':'Nombre A–Z','Oldest first':'Más antiguos','Newest first':'Más recientes','Recently checked':'Revisados recientemente','Recently recorded update':'Actualización reciente'};
   document.querySelectorAll('.library-top-tools button,#library-filter-label,#library-filter-done,.filter-panel h2,.filter-panel option,.filter-caption,.result-bar label,.result-bar option,.result-bar button,.pagination button,#mobile-filters,#filters-reset,.theia-identity span,.searchbar button').forEach(function(el){if(el.classList.contains('filter-caption')){Array.from(el.childNodes).filter(function(n){return n.nodeType===3;}).forEach(function(n){var t=n.textContent.trim();if(translations[t])n.textContent=translations[t];});}else if(el.id!=='mobile-filters'||!el.classList.contains('library-filter-trigger'))if(translations[el.textContent.trim()])el.textContent=translations[el.textContent.trim()];});
   $('library-query').placeholder='Pregunte a Theia o busque registros…';
   var title=document.querySelector('.hero h1');if(title&&page==='library')title.textContent='Bóveda de evidencias';
@@ -123,9 +123,35 @@ function library(){
   ].map(function(q){return '<li>'+tr(q[0],q[1])+'</li>';}).join('')+'</ol><p>'+tr('A claim is not false because it is a theory, and not credible because it is popular. The same standard applies whoever is accused.','Una afirmación no es falsa por ser una teoría, ni creíble por ser popular. Se aplica la misma norma sin importar a quién se acuse.')+' <a href="methodology.html#claims">'+tr('How we investigate a claim','Cómo investigamos una afirmación')+'</a></p>';
   after.after(claimsNote);
  }
+ // Browse by theme (index.html). Choosing a theme sets the Theme filter; the chosen theme is described above its records.
+ var themeBox=$('themes'),themeNote=null;
+ function themeName(c){return tr(c.title,c.title_es||c.title);}
+ function pickTheme(id){
+  $('filter-collection').value=id;
+  // The counts beside the themes cover the whole archive, so a chosen theme starts from every category.
+  if(id)$('filter-category').value='';
+  render(true).then(function(){if(id&&!themeNote.hidden)themeNote.scrollIntoView({block:'start'});});
+ }
+ if(themeBox){
+  var icon=window.OAExhibitions.icon;
+  $('theme-list').innerHTML=[['systems',tr('Systems and consequences','Sistemas y consecuencias'),['colonialism','labor','displacement','repression','mass-violence','famine','medical','environment']],['rights',tr('Rights, resistance and repair','Derechos, resistencia y reparación'),['rights','justice','prevention','gender','disability']],['evidence',tr('Evidence and accountability','Evidencia y rendición de cuentas'),['documents','claims','press']]].map(function(g){
+   return '<section class="theme-group theme-'+g[0]+'"><h3>'+esc(g[1])+'</h3><ul>'+g[2].map(function(id){var c=collections.find(function(x){return x.id===id;}),n=evs.filter(function(e){return collectionHas(e,c);}).length;
+    return '<li><a href="index.html?collection='+esc(id)+'" data-theme-id="'+esc(id)+'" aria-label="'+esc(themeName(c)+', '+n+' '+tr('records','registros'))+'" title="'+esc(tr(c.description,c.description_es||c.description))+'">'+icon(id)+'<span>'+esc(themeName(c))+'</span><small>'+n+'</small></a></li>';}).join('')+'</ul></section>';
+  }).join('');
+  themeBox.addEventListener('click',function(ev){var a=ev.target.closest('[data-theme-id]');if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();pickTheme(a.dataset.themeId===$('filter-collection').value?'':a.dataset.themeId);});
+  themeNote=document.createElement('section');themeNote.className='theme-note';themeNote.id='theme-note';themeNote.hidden=true;themeNote.setAttribute('aria-labelledby','theme-note-h');
+  top.after(themeNote);
+  themeNote.addEventListener('click',function(ev){if(ev.target.closest('button'))pickTheme('');});
+  // Open on a wide front page. On a phone, or above a list of results, it waits for a tap.
+  themeBox.open=innerWidth>650&&!document.documentElement.classList.contains('vault-browsing');
+  var toThemes=function(){themeBox.open=true;themeBox.scrollIntoView({block:'start',behavior:'instant'});};
+  // Listing the records rewrites the address, so what the link asked for is read first.
+  var askedForThemes=location.hash==='#themes';
+  addEventListener('hashchange',function(){if(location.hash==='#themes')toThemes();});
+ }
  var index=new Map(evs.map(function(e){return [e.id,searchText(e)];}));
 
- collections.forEach(function(c){option($('filter-collection'),c.id,c.title);});
+ collections.forEach(function(c){option($('filter-collection'),c.id,themeName(c));});
  var cases=murders.cases.map(murderRecord);
  Array.from(new Set(evs.concat(cases).flatMap(country))).sort().forEach(function(c){option($('filter-country'),c);});
  Object.keys(labels).forEach(function(k){option($('filter-evidence'),k,labels[k]);});
@@ -185,9 +211,14 @@ function library(){
   var found=q&&!killers&&window.Theia&&Theia.cases?await Theia.cases($('library-query').value).catch(function(){return [];}):[];
   if(version!==renderVersion)return;
   showCases(found);
-  $('library-count').textContent=results.length+' '+(killers?results.length===1?tr('case','caso'):tr('cases','casos'):results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+c.title:'');
+  $('library-count').textContent=results.length+' '+(killers?results.length===1?tr('case','caso'):tr('cases','casos'):results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+themeName(c):'');
   var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
   var indicator=$('library-filter-count');if(indicator){var n=filters.filter(function(k){return !!f[k];}).length;indicator.textContent=n;indicator.hidden=!n;}
+  if(themeNote){
+   themeNote.hidden=!c;
+   themeBox.querySelectorAll('[data-theme-id]').forEach(function(a){if(c&&a.dataset.themeId===c.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+   if(c)themeNote.innerHTML='<span class="collection-symbol" aria-hidden="true">'+window.OAExhibitions.icon(c.id)+'</span><div><h2 id="theme-note-h">'+esc(themeName(c))+'</h2><p>'+esc(tr(c.description,c.description_es||c.description))+'</p><p class="theme-note-links"><a href="collections.html?collection='+encodeURIComponent(c.id)+'">'+tr('Questions and primary sources for this theme','Preguntas y fuentes primarias de este tema')+'</a><button type="button">'+tr('Leave this theme','Salir de este tema')+'</button></p></div>';
+  }
   if(claimsNote)claimsNote.hidden=f.category!=='claims';
   document.querySelectorAll('[data-library-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.libraryCategory===f.category));});
 
@@ -238,46 +269,14 @@ function library(){
   if(link)link.focus({preventScroll:true});
   if('scrollRestoration' in history)setTimeout(function(){history.scrollRestoration='auto';},500);
  }
- render(false).then(returnToCard);
+ render(false).then(function(){if(askedForThemes)toThemes();returnToCard();});
 }
+// One theme in full: its records, reading guide, primary sources and people (exhibitions.js). The list of themes is in the Vault.
 function showCollections(){
- var groups=[{title:'Systems and consequences',key:'systems',ids:['colonialism','labor','displacement','repression','mass-violence','famine','medical','environment']},{title:'Rights, resistance and repair',key:'rights',ids:['rights','justice','prevention','gender','disability']},{title:'Evidence and accountability',key:'evidence',ids:['documents','claims','press']}];
- var selected=new URLSearchParams(location.search).get('collection'),detail=collections.find(function(c){return c.id===selected;}),generation=0,activeGroup='';
+ var detail=collections.find(function(c){return c.id===new URLSearchParams(location.search).get('collection');});
+ if(!detail){location.replace('index.html#themes');return;}
  var members=new Map(collections.map(function(c){return [c.id,evs.filter(function(e){return collectionHas(e,c);})];}));
- var symbols={'colonialism':'⌖','labor':'⛓','displacement':'⇄','repression':'▥','mass-violence':'✦','famine':'◇','medical':'✚','environment':'⌘','rights':'⚖','justice':'§','prevention':'◎','gender':'≋','disability':'✧','documents':'▤','claims':'?','press':'▣'};
- function symbolHTML(id){return window.OAExhibitions&&window.OAExhibitions.icon?window.OAExhibitions.icon(id):esc(symbols[id]||'◆');}
- function stat(c){var list=members.get(c.id)||[],pub=list.filter(function(e){return e.status==='published';}).length;return {list:list,total:list.length,pub:pub};}
- function tile(c,group){var m=stat(c);return '<a class="collection collection-'+esc(group.key)+'" href="collections.html?collection='+encodeURIComponent(c.id)+'"><div class="collection-mark"><span class="collection-symbol" aria-hidden="true">'+symbolHTML(c.id)+'</span><span>'+m.total+' linked records</span></div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description)+'</p><div class="collection-footer"><span class="collection-published"><i></i>'+m.pub+' published</span><span class="collection-open">Explore <span aria-hidden="true">→</span></span></div></a>';}
- if(detail&&window.OAExhibitions&&window.OAResearch){window.OAExhibitions.open({detail:detail,list:members.get(detail.id),guide:guides[detail.id],people:people,collections:collections,members:members,country:country,symbol:symbols[detail.id],categoryName:categoryName,labels:labels,searchText:searchText,recordImage:recordImage,bindRecordImages:bindRecordImages});return;}
- var g=$('collection-grid'),query=$('collection-query');
- var toolbar=document.createElement('div');toolbar.className='collection-toolbar';toolbar.innerHTML='<div class="collection-tabs" role="group" aria-label="Collection group"><button data-collection-group="" aria-pressed="true">All themes</button>'+groups.map(function(x){return '<button data-collection-group="'+x.key+'" aria-pressed="false">'+esc(x.title)+'</button>';}).join('')+'</div><span id="collection-match-count" role="status"></span>';
- g.before(toolbar);
- toolbar.addEventListener('click',function(ev){var b=ev.target.closest('[data-collection-group]');if(!b)return;activeGroup=b.dataset.collectionGroup;toolbar.querySelectorAll('button').forEach(function(a){a.setAttribute('aria-pressed',String(a===b));});render();});
- if(detail){
-  var m=stat(detail),related=collections.filter(function(c){return c.id!==detail.id&&(members.get(c.id)||[]).some(function(e){return m.list.some(function(x){return x.id===e.id;});});}).slice(0,3);
-  $('collection-detail').hidden=false;$('collection-detail').innerHTML='<a class="back-link" href="collections.html">← All collections</a><div class="collection-detail-heading"><span class="collection-symbol" aria-hidden="true">'+symbolHTML(detail.id)+'</span><div><h2>'+esc(detail.title)+'</h2><p>'+esc(detail.description)+'</p></div></div><div class="collection-detail-metrics"><div><strong>'+m.total+'</strong><span>Linked records</span></div><div><strong>'+m.pub+'</strong><span>Published</span></div><div><strong>'+(m.total-m.pub)+'</strong><span>Under review</span></div></div><div class="collection-detail-actions"><a class="btn primary" href="index.html?collection='+encodeURIComponent(detail.id)+'">Explore all records</a><a class="btn" href="index.html?collection='+encodeURIComponent(detail.id)+'&amp;status=published">Published only</a></div><details class="collection-method"><summary>How this collection is assembled</summary><p>Records are matched by topic categories and keywords. This is a connected archive view, not an exhaustive historical survey. Editorial review and evidence labels remain visible on individual records.</p></details>'+(related.length?'<div class="collection-related"><span>Related themes</span>'+related.map(function(c){return '<a href="collections.html?collection='+encodeURIComponent(c.id)+'">'+esc(c.title)+'</a>';}).join('')+'</div>':'');
-  toolbar.querySelector('.collection-tabs').hidden=true;query.placeholder='Ask Theia about this collection…';
- }
- async function render(){
-  var id=++generation,q=query.value.trim(),ids=null;
-  if(q&&window.Theia&&window.Theia.searchScoped){
-   $('collection-match-count').textContent='Theia is searching…';
-   try{ids=new Map((await window.Theia.searchScoped(q,(detail?members.get(detail.id):evs).map(function(e){return e.id;}))).map(function(id,i){return [id,i];}));}catch(err){}
-   if(id!==generation)return;
-  }
-  if(detail){
-   var list=members.get(detail.id).filter(function(e){return e.status==='published'&&(!q||(ids?ids.has(e.id):searchText(e).includes(normalize(q))));}).sort(function(a,b){return ids?ids.get(a.id)-ids.get(b.id):(year(a)||0)-(year(b)||0)||a.title.localeCompare(b.title);});
-   $('collection-match-count').textContent=list.length+' published records'+(list.length>12?' · previewing 12':'');g.className='result-list';g.innerHTML=list.slice(0,12).map(function(e){return '<article class="record-card"><div class="record-kind">'+esc(categoryName(e))+'</div><h3><a href="'+eventURL(e)+'">'+esc(e.title)+'</a></h3><div class="record-date">'+esc(e.date.display)+' · '+esc(country(e).join(', '))+'</div><div class="record-bottom"><span class="chip published">Published</span><span class="chip">'+esc(labels[e.evidence_strength]||'Not assessed')+'</span></div><div class="record-actions"><a href="'+eventURL(e)+'">Read record ↗</a><a href="'+mapURL(e)+'">On globe</a></div></article>';}).join('')||'<p class="empty">No published records match this search. Open the Evidence Vault to explore records under review.</p>';
-   return;
-  }
-  var named={};if(q)window.Theia.rankList(q,collections.map(function(c){return {name:c.title,find:c.description,id:c.id};})).items.forEach(function(x){named[x.id]=1;});
-  var count=0;g.className='collection-sections';g.innerHTML=groups.filter(function(group){return !activeGroup||activeGroup===group.key;}).map(function(group){
-   var list=collections.filter(function(c){return group.ids.includes(c.id)&&(!q||named[c.id]||(ids&&members.get(c.id).some(function(e){return ids.has(e.id);})));});
-   if(!list.length)return '';count+=list.length;return '<section class="collection-group"><h2>'+esc(group.title)+'</h2><div class="section-grid">'+list.map(function(c){return tile(c,group);}).join('')+'</div></section>';
-  }).join('')||'<p class="empty">No matching collection.</p>';
-  $('collection-match-count').textContent=count+' collections';
- }
- var timer;query.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(render,140);});render();
+ window.OAExhibitions.open({detail:detail,list:members.get(detail.id),guide:guides[detail.id],people:people,collections:collections,members:members,country:country,categoryName:categoryName,labels:labels,searchText:searchText,recordImage:recordImage,bindRecordImages:bindRecordImages});
 }
 // Human Cost (people/index.html) holds survivors, victims and those who spoke up. Power and Accountability (power.html) holds
 // presidents, officials, justices and world leaders, and has its own script, power.js.

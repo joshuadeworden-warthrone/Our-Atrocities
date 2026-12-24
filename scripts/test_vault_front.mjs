@@ -26,6 +26,32 @@ try{
   await page.click('.vault-home');await page.waitForSelector('.vault-begin',{state:'visible'});assert.equal(at(page),'index.html');
   assert.deepEqual(errors,[]);await page.close();
  }
+ // Browse by theme: sixteen themes narrow the records in place, and every old Thematic collections link still opens.
+ const ids=JSON.parse(readFileSync(new URL('../data/collections.json',import.meta.url))).map(c=>c.id);
+ for(const width of [1280,390,320]){
+  const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base);await page.waitForSelector('[data-theme-id]',{state:'attached'});
+  assert.deepEqual((await page.locator('[data-theme-id]').evaluateAll(a=>a.map(x=>x.dataset.themeId))).sort(),[...ids].sort(),'every theme is listed once');
+  assert.equal(await page.locator('#themes').evaluate(d=>d.open),width>650,'open on a wide page, one tap away on a phone');
+  if(width<=650)await page.click('#themes summary');
+  const tile=page.locator('[data-theme-id="famine"]'),n=await tile.locator('small').textContent();
+  await page.click('[data-library-category="good"]');await tile.click();
+  await page.waitForFunction(n=>document.querySelector('#library-count').textContent.startsWith(n+' '),n);
+  assert.equal(at(page),'?collection=famine');assert.equal(await tile.getAttribute('aria-current'),'true');
+  assert(await page.locator('.vault-begin').isVisible(),'a theme does not leave the front page');
+  await page.waitForFunction(()=>{const r=document.querySelector('#theme-note').getBoundingClientRect();return r.top>=0&&r.top<innerHeight/2;});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`no sideways scrolling at ${width}`);
+  await page.click('#theme-note button');await page.waitForFunction(()=>!location.search);assert(await page.locator('#theme-note').isHidden());
+  await page.click('[data-library-category="killers"]');await tile.click();await page.waitForSelector('#theme-note:not([hidden])');
+  await page.click('#theme-note a');await page.waitForSelector('#exhibition-records');
+  assert.equal(await page.locator('.site-nav > a[aria-current]').textContent().catch(()=>''),'Evidence Vault');
+  await page.click('.back-link');await page.waitForFunction(()=>document.querySelector('#themes')?.open&&document.querySelector('[data-theme-id]')&&Math.abs(document.querySelector('#themes').getBoundingClientRect().top)<innerHeight/2);
+  for(const old of ['collections.html','collections.html?collection=no-such-theme']){await page.goto(base+old,{waitUntil:'commit'});await page.waitForFunction(()=>document.querySelector('#themes')?.open&&document.querySelector('[data-theme-id]'));}
+  assert.deepEqual(errors,[]);await page.close();
+ }
+ const themes=await browser.newPage();
+ for(const id of ids){await themes.goto(base+'collections.html?collection='+id);await themes.waitForSelector('#exhibition-records .result-list, .exhibition-results .record-card, .exhibition-results .empty');assert(at(themes).startsWith('collections.html?collection='+id));}
+ await themes.close();
  // Every suggested question finds its record first, and its link opens on that record.
  const asked=await browser.newPage(),searches=JSON.parse(readFileSync(new URL('../data/vault-front.json',import.meta.url))).searches;
  for(const [i,q] of searches.entries()){
