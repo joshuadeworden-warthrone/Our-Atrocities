@@ -1,0 +1,71 @@
+{
+ "_note": "Hand-picked parts of research.html, Research Sources. scripts/build_sources.py writes the page. hero.zoom cuts off a blank strip at the right of a scan. hero and proof.record name records whose scanned document is shown; the picture, credit and link come from data/media.json. proof.photo is a document that no record shows yet.",
+ "hero": [
+  [{"id": "emancipation-proclamation", "name": "A proclamation", "year": "1863"}, {"id": "figueiredo-report-indigenous-abuses", "name": "An official inquiry, Brazil", "year": "1967", "zoom": 118}],
+  [{"id": "colonization-of-the-americas", "name": "A priest’s account, Spain", "year": "1552"}, {"id": "dawes-act-allotment", "name": "A government advertisement", "year": "1911"}],
+  [{"id": "voting-rights-act-1965", "name": "A law", "year": "1965"}, {"id": "reconstruction-amendments", "name": "A resolution of Congress", "year": "1865"}]
+ ],
+ "proof": [
+  {"name": "A secret file", "es": "Un archivo secreto", "record": "operation-northwoods", "doc": "Memo to the U.S. defense secretary, 1962",
+   "shows": "What officials told each other when they thought no one else would read it.",
+   "careful": "Parts may be blacked out. A plan on paper does not prove that anyone carried it out.",
+   "places": [
+    {"name": "National Security Archive", "url": "https://nsarchive.gwu.edu/", "text": "Declassified U.S. files sorted by subject, with notes that explain them."},
+    {"name": "CIA Reading Room", "url": "https://www.cia.gov/readingroom/home", "text": "Files the CIA has released, on its own site."},
+    {"name": "Foreign Relations of the United States", "url": "https://history.state.gov/historicaldocuments", "text": "The State Department’s official history in documents, covert actions included."}]},
+  {"name": "An official inquiry", "es": "Una investigación oficial", "record": "operation-chaos-shamrock-minaret", "doc": "U.S. Senate report on spying, 1976",
+   "shows": "What investigators found when they could demand files and question people under oath.",
+   "careful": "Look at who set the inquiry up, and what it says it was not allowed to see.",
+   "places": [
+    {"name": "govinfo", "url": "https://www.govinfo.gov/app/collection/chrg", "text": "U.S. congressional hearings, mostly from 1995 on. Reports and laws are here too."},
+    {"name": "Truth Commission Digital Collection", "url": "https://www.usip.org/publications/2011/03/truth-commission-digital-collection", "text": "Truth commissions from around the world, with their final reports."},
+    {"name": "Hansard", "url": "https://hansard.parliament.uk/", "text": "What was said in the UK Parliament, by date and speaker."}]},
+  {"name": "A court file", "es": "Un expediente judicial", "record": "operation-snow-white", "doc": "Grand jury charges, Washington, 1978",
+   "shows": "What was charged, what each side argued and what the court decided.",
+   "careful": "A charge is not a verdict, and a verdict can be appealed.",
+   "places": [
+    {"name": "Unified Court Records", "url": "https://ucr.irmct.org/", "text": "Transcripts, evidence and judgments on Rwanda and the former Yugoslavia. You have to register first."},
+    {"name": "International Court of Justice", "url": "https://www.icj-cij.org/list-of-all-cases", "text": "Every case between countries, including the genocide cases."},
+    {"name": "CourtListener", "url": "https://www.courtlistener.com/", "text": "Opinions and case files from U.S. courts."}]},
+  {"name": "A law or an order", "es": "Una ley o una orden", "record": "executive-order-9981", "doc": "Order to desegregate the U.S. military, 1948",
+   "shows": "What a government decided, in its own words, on a known date.",
+   "careful": "It does not show whether anyone obeyed it. Look for what happened next.",
+   "places": [
+    {"name": "Avalon Project", "url": "https://avalon.law.yale.edu/", "text": "Treaties, laws and the record of the Nuremberg trial."},
+    {"name": "American Presidency Project", "url": "https://www.presidency.ucsb.edu/", "text": "Presidents’ orders, speeches and statements, all searchable."},
+    {"name": "National Archives Catalog", "url": "https://catalog.archives.gov/", "text": "Descriptions and scans of U.S. government records."}]},
+  {"name": "A witness", "es": "Un testigo", "doc": "Interviews with people who had been enslaved, 1936 to 1938",
+   "photo": {"src": "assets/photos/mesn-001-b8a3c7.webp", "alt": "Typed title page reading Slave Narratives, A Folk History of Slavery in the United States, From Interviews with Former Slaves", "credit": "Federal Writers’ Project, Library of Congress", "link": "https://www.loc.gov/collections/slave-narratives-from-the-federal-writers-project-1936-to-1938/about-this-collection/"},
+   "shows": "What it was like for the people it happened to, which official files often leave out.",
+   "careful": "Memory can slip on dates and numbers, and whoever asks the questions shapes the answers. Compare accounts.",
+   "places": [
+    {"name": "Born in Slavery", "url": "https://www.loc.gov/collections/slave-narratives-from-the-federal-writers-project-1936-to-1938/about-this-collection/", "text": "More than 2,300 accounts from people who had been enslaved in the United States."},
+    {"name": "U.S. Holocaust Memorial Museum", "url": "https://collections.ushmm.org/search/?f%5Bf_audiovisual%5D%5B%5D=testimony", "text": "Tens of thousands of interviews with eyewitnesses. Most can be watched online."},
+    {"name": "Densho", "url": "https://ddr.densho.org/narrators/", "text": "Filmed interviews about the wartime incarceration of Japanese Americans."}]},
+  {"name": "A count", "es": "Un recuento", "record": "great-march-of-return", "doc": "UN map of people killed and injured at Gaza’s fence, 2018",
+   "shows": "How large the harm was, where it happened and how it changed over time.",
+   "careful": "Read what was counted, who did the counting and who was left out.",
+   "places": [
+    {"name": "Uppsala Conflict Data Program", "url": "https://ucdp.uu.se/", "text": "Deaths in armed conflict around the world since 1989, event by event."},
+    {"name": "UN OCHA casualty data", "url": "https://www.ochaopt.org/data/casualties", "text": "Palestinians and Israelis killed or injured since 2008. Deaths in Gaza since October 2023 are added only once verified."},
+    {"name": "SIPRI Arms Transfers", "url": "https://www.sipri.org/databases/armstransfers", "text": "Which countries supplied major weapons to which, since 1950."}]}
+ ],
+ "lists": [
+  {"figure": "64", "unit": "covert operations", "name": "Covert Regime Change", "by": "Lindsey O’Rourke", "text": "A book and dataset on U.S. attempts to change other governments between 1947 and 1989. The 64 are the covert ones.",
+   "links": [["Publisher", "https://cornellpress.cornell.edu/book/9781501761737/covert-regime-change/"], ["Data and appendices", "https://sites.google.com/site/lindseyorourke/Manuscript"], ["Summary", "https://warontherocks.com/2019/08/covert-wars-to-what-end"], ["Related article", "https://www.tandfonline.com/doi/abs/10.1080/09636412.2020.1693620"]]},
+  {"figure": "41", "unit": "interventions", "name": "United States Interventions: What For?", "by": "John Coatsworth, Harvard ReVista", "text": "U.S. efforts to change Latin American governments from 1898 to 1994. In 17 the U.S. acted directly. In 24 local people led and U.S. support was decisive.",
+   "links": [["Read the table", "https://revista.drclas.harvard.edu/united-states-interventions/"]]},
+  {"figure": "36,000+", "unit": "voyages", "name": "SlaveVoyages", "by": "Trans-Atlantic Slave Trade Database", "text": "More than 36,000 voyages that forced Africans across the Atlantic between 1514 and 1866.",
+   "links": [["Search the voyages", "https://www.slavevoyages.org/voyage/trans-atlantic"]]},
+  {"figure": "1946–2018", "unit": "of coups and attempts", "name": "Coup d’État Events", "by": "Center for Systemic Peace", "text": "Coups that succeeded, failed, were plotted or were only alleged, in countries of more than 500,000 people.",
+   "links": [["Codebook (PDF)", "https://www.systemicpeace.org/inscr/CSPCoupsCodebook2018.pdf"]]}
+ ],
+ "places": {
+  "nsarchive.gwu.edu": "An independent institute that gets U.S. files declassified and publishes them.",
+  "history.state.gov": "The official documentary history of U.S. foreign policy.",
+  "sourcebooks.web.fordham.edu": "Translated chronicles and documents, such as crusaders’ accounts of Jerusalem in 1099.",
+  "avalon.law.yale.edu": "Treaties, laws and trial records, with the full Nuremberg proceedings.",
+  "presidency.ucsb.edu": "Presidents’ orders, speeches and statements.",
+  "webarchive.library.unt.edu": "Copies of U.S. government websites that have closed."
+ }
+}
