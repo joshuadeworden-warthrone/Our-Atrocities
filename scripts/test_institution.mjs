@@ -145,3 +145,5 @@ assert.throws(()=>sandbox.OAAtlas.selectHistoricalDate(dated,'1850-01-01'));
 assert.ok(all.filter(R.hasSpecificDescription).length>=100,'expanded individually written catalogue scopes');
 assert.ok(Object.keys(data('media').events).length>=106,'expanded real source media catalogue');
 console.log('Passed collision separation, date-filtered historical geometry, expanded record descriptions and image catalogue.');
+assert.match(read('events/agent-orange.html'),/events\/vietnam-war\.html"><span style="[^"]+" aria-hidden="true"><svg class="oa-type-icon"/,'links between record pages show the drawn icons');
+console.log('Passed drawn icons on the record pages.');
