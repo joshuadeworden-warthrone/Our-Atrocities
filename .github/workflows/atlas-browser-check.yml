@@ -18,11 +18,13 @@ jobs:
           node scripts/test_institution.mjs
           node scripts/test_theia_ranking.mjs
           node scripts/test_atlas_history.mjs data
+          python3 scripts/check_claims_records.py
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
           python -m py_compile scripts/build_pages.py scripts/build_web.py
           python scripts/build_web.py --check
           pip install --quiet pillow && python scripts/build_photos.py --check
           python scripts/check_accountability.py
+          node scripts/check_classification.mjs
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false playwright@1.62.1
@@ -52,6 +54,11 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-9.log 2>&1 &
           sleep 1
           node scripts/test_progress.mjs
+      - name: Exercise Human Cost, the profiles and the Remembrance Wall
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-people.log 2>&1 &
+          sleep 1
+          node scripts/test_people.mjs
       - name: Exercise Power and Accountability
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-power.log 2>&1 &
@@ -107,6 +114,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-3.log 2>&1 &
           sleep 1
           node scripts/test_web_browser.mjs
+          node scripts/test_web_meanings.mjs
       - name: Exercise sentence-level evidence
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-2.log 2>&1 &

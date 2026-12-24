@@ -109,7 +109,7 @@
       ],
       "content_warning": true,
       "evidence_strength": "established",
-      "family_wishes": "His sons spent decades asking for the full truth about how he died. Present the cause of death as disputed, not as a settled suicide.",
+      "family_wishes": "His sons spent decades asking for the full truth about how he died. This page presents the cause of death as disputed, not as a settled suicide.",
       "review_notes": [],
       "additions": [
         "Ford Library files (s3) show the compensation bill was drafted at $750,000 and later at $1,250,000; the ABA Journal and Courthouse News give $750,000 (each son $187,500). Read the Rockefeller report chapter (s1) for its own wording. Exhumation year (1994) and examiner's name still unsourced."
@@ -338,7 +338,7 @@
     },
     {
       "status": "published",
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-24",
       "changelog": [
         {
           "date": "2026-12-17",
@@ -347,6 +347,10 @@
         {
           "date": "2026-12-17",
           "change": "Verified: opened all 3 sources. Diagnosis, quote, hospital and death date confirmed by the Peace Memorial Museum; crane count (about 1,300) by NPS. Fixed: monument funding wording per the city; cut the statue description (not in sources)."
+        },
+        {
+          "date": "2026-12-24",
+          "change": "Full profile written: background, family, work, what they did, documents and remembrance, each from the sources listed."
         }
       ],
       "id": "sadako-sasaki",
@@ -373,6 +377,12 @@
           "speaker": "Sadako Sasaki, as she folded each crane",
           "date": "1955",
           "source_id": "s2"
+        },
+        {
+          "quote": "This is our cry. This is our prayer. For building peace in the world.",
+          "speaker": "Words on the stone in front of the monument",
+          "date": "1958",
+          "source_id": "s6"
         }
       ],
       "timeline": [
@@ -432,6 +442,36 @@
           "archived_url": "",
           "checked": "2026-12-17",
           "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Sadako is born: 1943",
+          "publisher": "Hiroshima Peace Memorial Museum",
+          "url": "https://www.pcf.city.hiroshima.jp/kids/KPSE/sadako-abomb-e/sadako1943-e.html",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "Sadako enters elementary school: 1949 to 1954",
+          "publisher": "Hiroshima Peace Memorial Museum",
+          "url": "https://www.pcf.city.hiroshima.jp/kids/KPSE/sadako-abomb-e/sadako1949-e.html",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "The birth of the Children's Peace Monument: 1956",
+          "publisher": "Hiroshima Peace Memorial Museum",
+          "url": "https://www.pcf.city.hiroshima.jp/kids/KPSE/sadako-abomb-e/sadako1956-e.html",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
         }
       ],
       "content_warning": false,
@@ -439,17 +479,47 @@
       "family_wishes": "",
       "review_notes": [],
       "additions": [
-        "family_wishes line about her brother Masahiro: verify in an opened source (NPS mentions only 'her mother and brother').",
-        "Source the statue's design (a girl lifting a crane) and the exact unveiling date."
+        "family_wishes line about her brother Masahiro: verify in an opened source (NPS mentions only 'her mother and brother')."
       ],
       "verified_on": "2026-12-17",
       "themes": [
         "war"
-      ]
+      ],
+      "profile": {
+        "background": [
+          "Sadako was born on January 7, 1943, in the middle of the night. A customer at her father's barbershop chose her name. Her parents had asked for one that would help her grow up \"healthy and strong\". [s4]"
+        ],
+        "family": [
+          "Her parents, Shigeo and Fujiko, ran the Sasaki barbershop. Her grandmother Matsu was Shigeo's mother. [s4] Sadako and her older brother Masahiro did housework and looked after the younger ones, Mitsue and Eiji. [s5]"
+        ],
+        "work": [
+          "She loved singing and sports, and she never missed a day of elementary school through illness. [s5]",
+          "She could outrun everyone in her class, boys included. In sixth grade her Bamboo class dropped the baton and came last in the spring relay. They practiced after school, and in the fall they won. [s5]"
+        ],
+        "acts": [],
+        "remembrance": [
+          "Her classmates, many of them survivors of the bomb too, wanted a monument to all the children it had killed. More than 3,000 schools across Japan sent money and letters. The statue was finished on Children's Day, May 5, 1958. [s6]"
+        ]
+      },
+      "documents": [
+        {
+          "kind": "Photograph",
+          "title": "Cranes at the monument",
+          "date": "August 16, 2013",
+          "src": "assets/photos/children-s-peace-monument-hiroshima-japan-sarah-539c28.webp",
+          "alt": "Long strings of paper cranes in every color hanging in a glass case",
+          "text": "Paper cranes left at the Children's Peace Monument in Hiroshima.",
+          "credit": "Sarah Stierch, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Children's_Peace_Monument_-_Hiroshima_-_Japan_-_Sarah_Stierch.jpg",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "portrait_note": "Photographs of Sadako exist. We have not been able to confirm that we may publish one, so we show none."
     },
     {
       "status": "published",
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-24",
       "changelog": [
         {
           "date": "2026-12-17",
@@ -458,6 +528,10 @@
         {
           "date": "2026-12-17",
           "change": "Verified: opened all sources plus the 1944 opinion (Cornell LII). Jackson quote now exact; 'hidden evidence' reworded to 'false information' as LOC/Densho say; quote lowercase as published; post-9/11 advocacy, death date and Korematsu Day now sourced (Densho)."
+        },
+        {
+          "date": "2026-12-24",
+          "change": "Full profile written: background, family, work, what they did, documents and remembrance, each from the sources listed."
         }
       ],
       "id": "fred-korematsu",
@@ -484,6 +558,24 @@
           "speaker": "Fred Korematsu, to the federal court in San Francisco",
           "date": "1983-11-10",
           "source_id": "s1"
+        },
+        {
+          "quote": "When I found out that I lost my decision, I thought I lost my country.",
+          "speaker": "Fred Korematsu, on the Supreme Court ruling of 1944",
+          "date": "",
+          "source_id": "s5"
+        },
+        {
+          "quote": "I don't want a pardon. If anything, I should be pardoning the government.",
+          "speaker": "Fred Korematsu, when a pardon was suggested",
+          "date": "",
+          "source_id": "s5"
+        },
+        {
+          "quote": "He never was angry or bitter about his experience.",
+          "speaker": "Karen Korematsu, his daughter",
+          "date": "2012-01-31",
+          "source_id": "s6"
         }
       ],
       "timeline": [
@@ -553,6 +645,36 @@
           "archived_url": "",
           "checked": "2026-12-17",
           "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "Fred T. Korematsu",
+          "publisher": "U.S. National Park Service",
+          "url": "https://www.nps.gov/people/fred-t-korematsu.htm",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "The Legacy of Civil Rights Leader Fred Korematsu (interview with Karen Korematsu, January 31, 2012)",
+          "publisher": "NPR",
+          "url": "https://www.npr.org/transcripts/146149345",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Untold Civil Rights Stories: Fred Korematsu",
+          "publisher": "UCLA Asian American Studies Center",
+          "url": "https://www.aasc.ucla.edu/resources/untoldstories/UCRS_Korematsu.pdf",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
         }
       ],
       "content_warning": false,
@@ -568,6 +690,53 @@
         "prison",
         "protest",
         "displaced"
+      ],
+      "profile": {
+        "background": [
+          "His parents named him Toyosaburo. A teacher suggested Fred because it was \"easier\". [s5] He finished Castlemont High School in Oakland in 1938 and went on to a welding school. [s7]"
+        ],
+        "family": [
+          "He was the third of four sons. His parents, Kakusaburo and Kotsui Korematsu, ran a flower nursery in East Oakland, and the brothers helped. [s1][s5]",
+          "At Tanforan many other Japanese Americans kept away from him, afraid of what his case might bring on their own families. [s6][s7]",
+          "In Detroit he met Kathryn Pearson, a student from South Carolina. They married and had two children, Karen and Ken. [s1][s5] He did not tell them about the case. Karen first heard of it in high school, when a friend gave a book report that named Korematsu v. United States. [s6]"
+        ],
+        "work": [
+          "He was a welder on the Oakland docks and rose to foreman. After Pearl Harbor he was fired because of his ancestry. [s7] Later he worked as a draftsman. [s3] He passed the test for a real estate license, but his conviction kept him from getting one. [s6]",
+          "His daughter remembers a kind and generous man who loved animals. [s6]"
+        ],
+        "acts": [
+          "When Peter Irons brought him the evidence in 1981, he asked for his case to be reopened. He turned down the idea of a pardon. [s5]",
+          "He then lobbied for the Civil Liberties Act of 1988, which gave an apology and payments to those who had been held. [s5]"
+        ],
+        "remembrance": [
+          "Two photographs of him joined the Smithsonian's Struggle for Justice exhibition, which had not included an Asian American before. [s6] His children carry on his work. [s1]"
+        ]
+      },
+      "documents": [
+        {
+          "kind": "Family photograph",
+          "title": "The Korematsu family",
+          "date": "",
+          "src": "assets/photos/fred-korematsu-and-family-13aa4c.webp",
+          "alt": "Six members of the Korematsu family standing among flowers in a greenhouse",
+          "text": "The family in a greenhouse. The photograph is not dated.",
+          "credit": "Courtesy of the family of Fred T. Korematsu, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Fred_Korematsu_and_Family.jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "kind": "Photograph",
+          "title": "Reopening the case",
+          "date": "",
+          "src": "assets/photos/korematsu-coram-nobis-press-conference-a2b14c.webp",
+          "alt": "Fred Korematsu seated at a table of microphones between two lawyers, with three more standing behind",
+          "text": "At the San Francisco Press Club with lawyers Dale Minami, left, and Peter Irons, right. Standing are Don Tamaki, Dennis Hayashi and Lorraine Bannai.",
+          "credit": "Photograph by Crystal K.D. Huie, courtesy of the family of Fred T. Korematsu, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Korematsu_Coram_Nobis_Press_Conference.jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/"
+        }
       ]
     },
     {
@@ -1150,7 +1319,7 @@
         },
         {
           "date": "2024-02-10",
-          "text": "Hind, five relatives and two paramedics found dead.",
+          "text": "Hind, her relatives and the two paramedics are found dead.",
           "source_id": "s1"
         },
         {
@@ -1223,7 +1392,7 @@
       ],
       "content_warning": true,
       "evidence_strength": "well-documented",
-      "family_wishes": "Her mother, Wissam Hamada, has said she cannot bear to hear recordings of Hind's voice. Do not embed the audio.",
+      "family_wishes": "Her mother, Wissam Hamada, has said she cannot bear to hear recordings of Hind's voice, so this page does not include the audio.",
       "review_notes": [
         "Open s5 (Sky News, blocked here) for Rana Faqih, the Quran and counting games, Eiyad, the doctor dream, the mother's whisper and Hind's quoted words.",
         "Open s3 (Forensic Architecture) and s4 (PBS on the criminal probe)."
@@ -1971,11 +2140,15 @@
     },
     {
       "status": "published",
-      "last_checked": "2026-12-22",
+      "last_checked": "2026-12-24",
       "changelog": [
         {
           "date": "2026-12-22",
           "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        },
+        {
+          "date": "2026-12-24",
+          "change": "Full profile written: background, family, work, what they did, documents and remembrance, each from the sources listed."
         }
       ],
       "id": "vann-nath",
@@ -2006,6 +2179,12 @@
           "speaker": "Vann Nath, on testifying",
           "date": "2009-06-29",
           "source_id": "s1"
+        },
+        {
+          "quote": "I am a painter, so I paint to show people what it was like.",
+          "speaker": "Vann Nath, in an interview",
+          "date": "2009",
+          "source_id": "s5"
         }
       ],
       "timeline": [
@@ -2050,6 +2229,46 @@
           "archived_url": "",
           "checked": "2026-12-22",
           "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Tuol Sleng survivor Vann Nath dies at 66",
+          "publisher": "The Phnom Penh Post",
+          "url": "https://www.phnompenhpost.com/national/tuol-sleng-survivor-vann-nath-dies-66",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "'Killing Fields' Painter Dies (September 5, 2011)",
+          "publisher": "Radio Free Asia",
+          "url": "https://rfa.org/english/news/cambodia/killingfields-09052011124138.html",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Cambodia's 'Killing Fields' artist dies (September 6, 2011)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/features/2011/9/6/cambodias-killing-fields-artist-dies",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Cambodian Painter Used Art to Show Khmer Rouge Brutality",
+          "publisher": "Voice of America",
+          "url": "https://www.voanews.com/a/cambodian-painter-used-art-to-show-khmer-rouge-brutality-129267668/165189.html",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
         }
       ],
       "content_warning": true,
@@ -2061,6 +2280,37 @@
       "themes": [
         "genocide",
         "prison"
+      ],
+      "profile": {
+        "background": [
+          "Vann Nath was born in Battambang in 1946, into a family of farmers. [s3]"
+        ],
+        "family": [
+          "After the Khmer Rouge took power in April 1975, he and his family were forced onto a farming cooperative with little food or shelter. [s1] He was survived by his wife, Kith Eng, two daughters and a son. [s3][s4]"
+        ],
+        "work": [
+          "In the late 1960s he ran a small business in Battambang, painting cinema signs, portraits and billboards. [s3]"
+        ],
+        "acts": [
+          "In 1979 he went back to the prison to paint what he had seen there, and in 1980 he helped open it as a museum. His paintings still hung there when he died. [s3]"
+        ],
+        "remembrance": [
+          "Youk Chhang, who directs the Documentation Center of Cambodia, said: \"He was a witness of history. That is Vann Nath.\" [s6] Bou Meng, who also survived the prison, regretted that he would not see the final judgment against Duch. [s3]"
+        ]
+      },
+      "documents": [
+        {
+          "kind": "Photograph",
+          "title": "Holding up the verdict",
+          "date": "August 12, 2010",
+          "src": "assets/photos/vann-nath-verdict-cropped.webp",
+          "alt": "Vann Nath, white-haired, in a white shirt, holding up printed books in both hands",
+          "text": "The tribunal handed him a printed copy of the judgment against Duch, who ran the prison. We cropped the picture to him alone.",
+          "credit": "Extraordinary Chambers in the Courts of Cambodia, via Wikimedia Commons (cropped)",
+          "link": "https://commons.wikimedia.org/wiki/File:Distribution_of_the_%22Duch%22-verdict_(2).jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/"
+        }
       ]
     },
     {
@@ -3731,11 +3981,15 @@
     },
     {
       "status": "published",
-      "last_checked": "2026-12-22",
+      "last_checked": "2026-12-24",
       "changelog": [
         {
           "date": "2026-12-22",
           "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        },
+        {
+          "date": "2026-12-24",
+          "change": "Full profile written: background, family, work, what they did, documents and remembrance, each from the sources listed."
         }
       ],
       "id": "anne-frank",
@@ -3755,7 +4009,20 @@
         "On August 4, 1944, they were found and arrested. They were sent to Westerbork and then, on the last transport from there, to Auschwitz. In November Anne and Margot were moved to Bergen-Belsen. Both died of typhus in February or March 1945. British troops reached the camp on April 15. [s1]",
         "Her father, Otto, was the only one of the eight to survive. [s2] Miep Gies, one of the helpers, had saved Anne's writing and gave it to him. [s1] The diary was first published in June 1947, in 3,000 copies. [s2]"
       ],
-      "quotes": [],
+      "quotes": [
+        {
+          "quote": "This is a photograph of me as I wish I looked all the time.",
+          "speaker": "Anne Frank, in her diary",
+          "date": "1942-10-10",
+          "source_id": "s1"
+        },
+        {
+          "quote": "I know exactly how I would like to be, how I am… on the inside.",
+          "speaker": "Anne Frank, in her last diary letter, three days before the arrest",
+          "date": "1944-08-01",
+          "source_id": "s3"
+        }
+      ],
       "timeline": [
         {
           "date": "1929-06-12",
@@ -3803,6 +4070,16 @@
           "archived_url": "",
           "checked": "2026-12-22",
           "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Anne Frank (main characters)",
+          "publisher": "Anne Frank House",
+          "url": "https://www.annefrank.org/en/anne-frank/main-characters/anne-frank",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
         }
       ],
       "content_warning": true,
@@ -3815,6 +4092,49 @@
       "verified_on": "2026-12-22",
       "themes": [
         "genocide"
+      ],
+      "profile": {
+        "background": [
+          "Anne spent her first four years in Frankfurt with her parents, Otto and Edith, and her sister Margot, who was three years older. [s3] In Amsterdam she learned the language, made friends and soon felt at home. [s2]"
+        ],
+        "family": [
+          "She adored her father and often argued with her mother. [s3] Her school friend Jacqueline van Maarsen remembered her as outspoken, quick to judge, and a dear friend who wanted to meet every day. [s3]",
+          "Hermann, Auguste and Peter van Pels and Fritz Pfeffer shared the hiding place. Those who helped them were Johannes Kleiman, Victor Kugler, Johan and Bep Voskuijl, and Jan and Miep Gies. [s1]"
+        ],
+        "work": [
+          "At her Montessori school she acted in plays the children wrote themselves and often took the lead. She loved history and disliked mathematics. At thirteen she dreamed of a film career in Hollywood. [s3]",
+          "By 1944 she wanted to be a writer and journalist. From May 20 that year she reworked her diary into a book. She also wrote short tales and kept a book of sentences she thought beautiful. [s3]"
+        ],
+        "acts": [],
+        "remembrance": [
+          "The diary has been translated into about 70 languages. The hiding place opened as a museum, the Anne Frank House, in 1960. [s2]"
+        ]
+      },
+      "documents": [
+        {
+          "kind": "Photograph",
+          "title": "The back of the hiding place",
+          "date": "March 25, 1957",
+          "src": "assets/photos/de-achtergevel-van-het-achterhuis-van-anne-frank-e56022.webp",
+          "alt": "Back of a tall, narrow brick house among other Amsterdam houses",
+          "text": "The rooms behind Prinsengracht 263, three years before they opened as a museum.",
+          "credit": "Wim van Rossem, Anefo; Nationaal Archief, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:De_achtergevel_van_het_achterhuis_van_Anne_Frank,_Bestanddeelnr_908-4334.jpg",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "kind": "Photograph",
+          "title": "Inside the hiding place",
+          "date": "March 25, 1957",
+          "src": "assets/photos/interieur-in-het-achterhuis-van-anne-frank-besta-cf15e4.webp",
+          "alt": "A man points at a wall with peeling paper in an empty room",
+          "text": "The empty rooms in 1957, with old wallpaper still on the wall.",
+          "credit": "Wim van Rossem, Anefo; Nationaal Archief, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Interieur_in_het_achterhuis_van_Anne_Frank,_Bestanddeelnr_908-4335.jpg",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
       ]
     },
     {
@@ -4003,11 +4323,15 @@
     },
     {
       "status": "published",
-      "last_checked": "2026-12-22",
+      "last_checked": "2026-12-24",
       "changelog": [
         {
           "date": "2026-12-22",
           "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        },
+        {
+          "date": "2026-12-24",
+          "change": "Full profile written: background, family, work, what they did, documents and remembrance, each from the sources listed."
         }
       ],
       "id": "zitkala-sa",
@@ -4037,6 +4361,18 @@
         {
           "quote": "Then I lost my spirit.",
           "speaker": "Zitkála-Šá, The School Days of an Indian Girl",
+          "date": "1900",
+          "source_id": "s2"
+        },
+        {
+          "quote": "Among our people, short hair was worn by mourners, and shingled hair by cowards!",
+          "speaker": "Zitkála-Šá, The School Days of an Indian Girl",
+          "date": "1900",
+          "source_id": "s2"
+        },
+        {
+          "quote": "There were two prizes given, that night, and one of them was mine!",
+          "speaker": "Zitkála-Šá, on a speaking contest where students had mocked her college with a banner",
           "date": "1900",
           "source_id": "s2"
         }
@@ -4088,6 +4424,16 @@
           "archived_url": "",
           "checked": "2026-12-22",
           "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "United States Mint Begins Shipping 2024 American Women Quarters Honoring Zitkala-Ša",
+          "publisher": "United States Mint",
+          "url": "https://www.usmint.gov/news/press-releases/united-states-mint-begins-shipping-2024-american-women-quarters-honoring-zitkala-sa-on-october-21",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
         }
       ],
       "content_warning": true,
@@ -4101,15 +4447,76 @@
       "themes": [
         "children",
         "protest"
+      ],
+      "profile": {
+        "background": [
+          "Her name means Red Bird. Her mother raised her on the Yankton reservation after her father left, and did not want her to go to the school. She came home at eleven, no longer felt she fitted in, and went back about three years later. [s1]"
+        ],
+        "family": [
+          "In 1902 she married Raymond Talefase Bonnin. They lived for about fourteen years on the Uintah and Ouray reservation in Utah, where their son, Raymond Ohiya, was born. [s1]"
+        ],
+        "work": [
+          "She studied piano and violin, and in 1897 went to Boston to study at the New England Conservatory of Music. At Earlham College in Indiana she began to collect Native stories and translate them into English and Latin. [s1]",
+          "With William F. Hanson she created The Sun Dance Opera, writing its words and songs. [s1] It opened in Utah in 1913. The U.S. Mint calls it \"the first known American Indian opera\". [s3]"
+        ],
+        "acts": [
+          "She became secretary of the Society of American Indians in 1916 and edited its journal in 1918 and 1919. [s1]",
+          "In 1924, the year Congress made Native Americans citizens, she ran a voter registration drive. That year she also published Oklahoma's Poor Rich Indians, which helped bring about an investigation into the theft of Native people's oil wealth. [s1]"
+        ],
+        "remembrance": [
+          "Her headstone at Arlington National Cemetery calls her \"Zitkala-Ša of the Sioux Indians\". [s1] In 2024 the U.S. Mint put her on a quarter. She holds a book, with a cardinal beside her for her name and a sun for her opera. [s3]"
+        ]
+      },
+      "documents": [
+        {
+          "kind": "Photograph",
+          "title": "With her violin",
+          "date": "1898",
+          "src": "assets/photos/zitkala-sa-1898-with-violin-578cf6.webp",
+          "alt": "Zitkála-Šá seated in a pale dress, holding a violin",
+          "text": "Gertrude Käsebier photographed her in New York in both Western and Yankton dress.",
+          "credit": "Gertrude Käsebier, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Zitkala_Sa_1898_with_violin.jpg",
+          "license": "Public domain",
+          "license_url": ""
+        },
+        {
+          "kind": "Newspaper photograph",
+          "title": "The makers of The Sun Dance",
+          "date": "June 16, 1913",
+          "src": "assets/photos/zitkala-sa-and-william-f-hanson-d04f65.webp",
+          "alt": "Newspaper photograph of William F. Hanson and Zitkála-Šá in Native dress",
+          "text": "She stands with William F. Hanson, a professor at Brigham Young University, who wrote the opera with her.",
+          "credit": "Arizona Republic, June 16, 1913, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Zitkala-Sa_and_William_F._Hanson.png",
+          "license": "Public domain (United States)",
+          "license_url": ""
+        },
+        {
+          "kind": "Photograph",
+          "title": "Her grave at Arlington",
+          "date": "November 6, 2024",
+          "src": "assets/photos/arlington-national-cemetery-and-the-united-state-0cef43.webp",
+          "alt": "A pale granite headstone at Arlington beside a large picture of the coin that shows her",
+          "text": "Family members and friends were invited to place the new quarter on her headstone.",
+          "credit": "Arlington National Cemetery, U.S. Army, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Arlington_National_Cemetery_and_the_United_States_Mint_hold_a_remembrance_ceremony_for_Zitkala-Ša_at_her_gravesite_in_Section_2_of_Arlington_National_Cemetery,_Arlington,_Virginia,_Novembet_6,_2024_-_1.jpg",
+          "license": "Public domain (United States)",
+          "license_url": ""
+        }
       ]
     },
     {
-      "status": "review",
-      "last_checked": "2026-12-22",
+      "status": "published",
+      "last_checked": "2026-12-24",
       "changelog": [
         {
           "date": "2026-12-22",
           "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        },
+        {
+          "date": "2026-12-24",
+          "change": "Full profile written: background, family, work, what they did, documents and remembrance, each from the sources listed. Second and third independent sources added, so the story is no longer under review."
         }
       ],
       "id": "harriet-jacobs",
@@ -4129,7 +4536,26 @@
         "Her book, Incidents in the Life of a Slave Girl, was published in Boston in late 1860 under the name Linda Brent. During the Civil War she did relief work and founded a school with her daughter in Alexandria, Virginia. [s1]",
         "The book was not reprinted in her lifetime. Scholars recognized its importance after a new edition in 1987. [s1]"
       ],
-      "quotes": [],
+      "quotes": [
+        {
+          "quote": "Reader be assured this narrative is no fiction.",
+          "speaker": "Harriet Jacobs, the first line of her book",
+          "date": "1861",
+          "source_id": "s5"
+        },
+        {
+          "quote": "I heard the voices of my children. There was joy and there was sadness in the sound.",
+          "speaker": "Harriet Jacobs, on her hiding place",
+          "date": "1861",
+          "source_id": "s4"
+        },
+        {
+          "quote": "I would have chosen this, rather than my lot as a slave, though white people considered it an easy one.",
+          "speaker": "Harriet Jacobs, on her hiding place",
+          "date": "1861",
+          "source_id": "s4"
+        }
+      ],
       "timeline": [
         {
           "date": "1813",
@@ -4167,20 +4593,129 @@
           "archived_url": "",
           "checked": "2026-12-22",
           "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Jacobs, Harriet",
+          "publisher": "NCpedia, Dictionary of North Carolina Biography",
+          "url": "https://www.ncpedia.org/biography/jacobs-harriet",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Harriet Jacobs (1813 – 1897)",
+          "publisher": "Mount Auburn Cemetery",
+          "url": "https://mountauburn.org/harriet-jacobs-1813-1897/",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Incidents in the Life of a Slave Girl, chapter 21, The Loophole of Retreat",
+          "publisher": "Her own book, text hosted by Toronto Metropolitan University",
+          "url": "https://pressbooks.library.torontomu.ca/incidentsinthelifeofaslavegirl/chapter/21/",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "Incidents in the Life of a Slave Girl, Preface by the Author",
+          "publisher": "Her own book, text hosted by Toronto Metropolitan University",
+          "url": "https://pressbooks.library.torontomu.ca/incidentsinthelifeofaslavegirl/chapter/preface-by-the-author/",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Reward notice for the capture of Harriet Jacobs, American Beacon, July 4, 1835",
+          "publisher": "State Archives of North Carolina, via Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Ad-capture_of_Harriet_Jacobs.jpg",
+          "archived_url": "",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "She published under a pseudonym while enslavers still had power. Her own name has been restored to the book.",
-      "review_notes": [
-        "Needs a second, independent source."
-      ],
+      "review_notes": [],
       "additions": [
-        "Quote her own book from the Documenting the American South text; add a second source."
+        "Birth year: the University of North Carolina gives 1813, NCpedia gives 1813 or 1815, her gravestone gives February 11, 1815.",
+        "Hiding place: she calls it a garret; the University of North Carolina calls it a crawl space above a storeroom."
       ],
       "themes": [
         "slavery"
-      ]
+      ],
+      "profile": {
+        "background": [
+          "Harriet Jacobs was born in Edenton, North Carolina. Until she was six she did not know that the law made her someone's property. Margaret Horniblow, the woman who claimed to own her, taught her to read and sew. [s1]"
+        ],
+        "family": [
+          "Her mother, Delilah, was enslaved in the Horniblow household. [s1] Her father was probably Daniel, an enslaved carpenter. [s2] Her grandmother, Molly Horniblow, was freed in 1828, bought a house in Edenton and earned her living as a baker. [s2]",
+          "Her younger brother, John S. Jacobs, escaped north in 1838. [s3] Harriet had two children, Joseph and Louisa, with Samuel Tredwell Sawyer, a white lawyer who was later elected to Congress. [s1] He bought the children but did not free them. [s2]"
+        ],
+        "work": [
+          "The notice James Norcom placed for her capture called her \"a good seamstress\" who \"speaks easily and fluently\". [s6] In New York she worked as a nursemaid. [s2]",
+          "In 1849 she and her brother worked in an antislavery reading room in Rochester, New York, above the offices of Frederick Douglass's newspaper, the North Star. [s1] In 1870 she opened a boarding house in Cambridge, Massachusetts. [s1]"
+        ],
+        "acts": [
+          "Her friend Amy Post, a Quaker abolitionist, urged her to write her life story. [s1] She first sent anonymous letters to the New York Tribune, in 1853, and finished her book in 1857. [s1]",
+          "During the Civil War she did relief work for refugees from slavery around Washington. From 1863 to 1865 she and Louisa ran a school in Alexandria, Virginia. [s1] They then worked with freed people in Savannah, Georgia. [s1] In 1868 she was in England, raising money for a home for orphaned and elderly freed people there. [s2]"
+        ],
+        "remembrance": [
+          "She is buried at Mount Auburn Cemetery in Cambridge, beside her brother and her daughter. Louisa had bought the family's lot and cared for her mother as her health failed. [s3] At her death the Rev. Francis Grimké called her \"a woman of strong individuality and marked character.\" [s2]",
+          "For years her book was little known. The edition that Jean Fagan Yellin published with Harvard University Press in 1987 brought it back to readers. [s1]"
+        ]
+      },
+      "documents": [
+        {
+          "kind": "Newspaper notice",
+          "title": "The notice for her capture",
+          "date": "July 4, 1835",
+          "src": "assets/photos/ad-capture-of-harriet-jacobs-97c559.webp",
+          "alt": "Newspaper notice headed $100 Reward, signed James Norcom",
+          "text": "James Norcom offered $100 for her capture. He wrote that she had left \"without any known cause or provocation\". Her seven years in the crawl space began that summer.",
+          "credit": "American Beacon, Norfolk, Virginia; State Archives of North Carolina, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Ad-capture_of_Harriet_Jacobs.jpg",
+          "license": "No known copyright restrictions",
+          "license_url": ""
+        },
+        {
+          "kind": "Photograph",
+          "title": "The school in Alexandria",
+          "date": "1864",
+          "src": "assets/photos/jacobs-free-school-founded-by-harriet-jacobs-ori-d1d8a3.webp",
+          "alt": "A large group of children and adults standing in front of a long wooden building",
+          "text": "The note under the photograph reads \"Coloured School at Alexandria Va 1864 taught by Harriet Jacobs & daughter agents of New York Friends\". A small x marks where she stands.",
+          "credit": "Robert Langmuir African American Photograph Collection, Emory University, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Jacobs_Free_School,_founded_by_Harriet_Jacobs_-_Original.jpg",
+          "license": "Public domain",
+          "license_url": ""
+        },
+        {
+          "kind": "Photograph",
+          "title": "Her gravestone",
+          "date": "2008",
+          "src": "assets/photos/harrietjacobsgrave-dad89b.webp",
+          "alt": "A weathered gravestone in a green cemetery",
+          "text": "The stone gives her birth as February 11, 1815. Biographers give 1813. It reads \"Patient in tribulation, fervent in spirit serving the Lord.\"",
+          "credit": "Midnightdreary, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:HarrietJacobsGrave.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ],
+      "verified_on": "2026-12-24"
     },
     {
       "status": "published",

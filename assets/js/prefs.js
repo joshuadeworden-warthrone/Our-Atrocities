@@ -72,6 +72,25 @@
     'Evidence strength': 'Solidez de las pruebas', 'Type': 'Tipo', 'Responsible party (color)': 'Responsable',
     'Reset': 'Restablecer', 'Copy link to this view': 'Copiar enlace a esta vista', 'Link copied': 'Enlace copiado',
     'Genocide': 'Genocidio', 'Massacre': 'Masacre', 'War crime': 'Crimen de guerra', 'Torture and detention abuse': 'Tortura y abuso en detención',
+    // The five classification fields (assets/js/classification.js).
+    'War or armed conflict': 'Guerra o conflicto armado', 'Military campaign or occupation': 'Campaña militar u ocupación', 'Attack or killing': 'Ataque o matanza', 'Campaign of mass violence': 'Campaña de violencia masiva',
+    'Law, policy or system': 'Ley, política o sistema', 'Institution': 'Institución', 'Government program or operation': 'Programa u operación del gobierno', 'Disaster or famine': 'Desastre o hambruna',
+    'Investigation or disclosure': 'Investigación o revelación', 'Protest or movement': 'Protesta o movimiento', 'Political event': 'Acontecimiento político', 'Company conduct': 'Conducta de una empresa',
+    'Criminal case': 'Caso penal', 'Claim under examination': 'Afirmación en examen', 'Killing of civilians': 'Matanza de civiles', 'Killing or abuse of prisoners': 'Matanza o abuso de prisioneros',
+    'Executions without fair trial': 'Ejecuciones sin juicio justo', 'Torture or abuse of detainees': 'Tortura o abuso de detenidos', 'Unjust detention': 'Detención injusta', 'Enforced disappearance': 'Desaparición forzada',
+    'Hostage-taking': 'Toma de rehenes', 'Sexual violence': 'Violencia sexual', 'Forced removal': 'Expulsión forzada', 'Enslavement or forced labor': 'Esclavitud o trabajo forzado',
+    'Starvation or denial of food and aid': 'Hambre o negación de alimentos y ayuda', 'Collective restriction of movement, goods or aid': 'Restricción colectiva de movimiento, bienes o ayuda', 'Experiments without consent': 'Experimentos sin consentimiento', 'Forced medical treatment': 'Tratamiento médico forzado',
+    'Toxic or radioactive exposure': 'Exposición tóxica o radiactiva', 'Chemical or biological weapons': 'Armas químicas o biológicas', 'Persecution of a group': 'Persecución de un grupo', 'Suppression of protest, speech or press': 'Represión de la protesta, la expresión o la prensa',
+    'Unlawful spying': 'Espionaje ilegal', 'Concealment or deception': 'Ocultamiento o engaño', 'Fraud, bribery, theft or obstruction': 'Fraude, soborno, robo u obstrucción', 'Dangerous neglect': 'Negligencia peligrosa',
+    'Failure to protect or prevent': 'No proteger o no prevenir', 'Destruction or looting': 'Destrucción o saqueo', 'Taking of land or sovereignty': 'Apropiación de tierras o soberanía', 'Overthrow or undermining of a government': 'Derrocamiento o desestabilización de un gobierno',
+    'Use of power beyond the law': 'Uso del poder más allá de la ley', 'Court conviction': 'Condena judicial', 'Court ruling': 'Fallo judicial', 'Official inquiry finding': 'Conclusión de una investigación oficial',
+    'Charges or warrants, no verdict': 'Cargos u órdenes de arresto, sin veredicto', 'Case pending, no ruling': 'Caso pendiente, sin fallo', 'Conviction overturned': 'Condena anulada', 'Pardoned or amnestied': 'Indultado o amnistiado',
+    'Case dismissed': 'Caso desestimado', 'No conviction or charges': 'Sin condena ni cargos', 'Settled': 'Acuerdo extrajudicial', 'Court made no finding': 'El tribunal no llegó a una conclusión',
+    'War or military campaign': 'Guerra o campaña militar', 'Cover-up or deception': 'Encubrimiento o engaño', 'Industrial or health disaster': 'Desastre industrial o sanitario', 'Claim or allegation under examination': 'Afirmación o acusación en examen',
+    'Subject type': 'Tipo de tema', 'Documented misconduct': 'Conducta indebida documentada', 'Alleged, not established': 'Alegado, no establecido', 'Historical interpretation': 'Interpretación histórica',
+    'Legal status': 'Situación jurídica', 'Editorial status': 'Estado editorial', 'How this record is classified': 'Cómo se clasifica este registro', 'Five separate questions. An answer to one is never an answer to another. Words in quotation marks come from this record.': 'Cinco preguntas distintas. La respuesta a una nunca responde a otra. Las palabras entre comillas vienen de este registro.',
+    'None listed for this subject.': 'No se indica ninguna para este tema.', 'None listed': 'Ninguna indicada', 'None established': 'Ninguna establecida', 'No historian’s characterization is listed here yet.': 'Aún no se indica aquí la caracterización de ningún historiador.',
+    'No court finding recorded here': 'No consta aquí ningún fallo judicial', 'This does not mean that nobody was responsible.': 'Esto no significa que nadie fuera responsable.', 'See the words behind each label': 'Ver las palabras detrás de cada etiqueta',
     'Forced removal and internment': 'Desplazamiento forzado e internamiento', 'Enslavement and forced labor': 'Esclavitud y trabajo forzado',
     'Repression': 'Represión', 'Covert intervention': 'Intervención encubierta', 'Protest and resistance': 'Protesta y resistencia',
     'Covert program': 'Programa encubierto', 'Human experimentation': 'Experimentación con humanos', 'Conquest and occupation': 'Conquista y ocupación',
@@ -263,6 +282,11 @@
       var parts = t.split(' · '), hit = false;
       parts = parts.map(function (x) { if (ES[x] != null) { hit = true; return ES[x]; } return x; });
       if (hit) out = parts.join(' · ');
+    }
+    // Classification labels in one line: "Court conviction; Settled", with or without "Alleged, not established:" in front.
+    if (out == null) {
+      var head = /^Alleged, not established: /.test(t) ? 'Alleged, not established' : '', labels = (head ? t.slice(head.length + 2) : t).split('; ');
+      if ((head || labels.length > 1) && labels.every(function (x) { return ES[x] != null; })) out = (head ? ES[head] + ': ' : '') + labels.map(function (x) { return ES[x]; }).join('; ');
     }
     return out == null ? s : s.replace(t, out);
   }

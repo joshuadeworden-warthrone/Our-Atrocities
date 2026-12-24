@@ -1,6 +1,6 @@
 // Initialize the research interface before expensive graphics. The atlas's list and
 // library remain available when WebGL, textures, or the 3D library fail.
-const VERSION = '?v=20261231y';
+const VERSION = '?v=20270101a';
 // A page saved by the browser before the header moved into atlas.html has no frame for these scripts. Fetch the current page once.
 if (!document.getElementById('oa-canvas-tools')) {
   let tried = true; try { tried = sessionStorage.getItem('oa-refetched') === VERSION; sessionStorage.setItem('oa-refetched', VERSION); } catch (e) {}
@@ -24,6 +24,7 @@ await load('assets/js/claim-evidence.js');
 await load('assets/js/share-cards.js');
 await load('assets/js/cite.js');
 await load('assets/js/accountability.js');
+await load('assets/js/classification.js');
 await load('assets/js/lesson-lab.js');
 if (!await load('assets/js/story.js') || !await load('assets/js/app.js')) { if (window.OAAtlas) window.OAAtlasReady = false; window.OAFail?.(); }
 // The small web on an event page comes last, so it never delays the story.

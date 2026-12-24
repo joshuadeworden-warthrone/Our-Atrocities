@@ -206,20 +206,13 @@ try{
  await page.locator('#glossary-query').fill('fuente primaria');await page.waitForFunction(()=>document.querySelector('#glossary-results')?.innerText.includes('Fuente primaria'));
  await page.locator('#desk-language').selectOption('en');await page.waitForFunction(()=>document.documentElement.lang==='en');
  console.log('Exhibitions, primary-source viewer, timeline, saved workspace, citation download and bilingual glossary passed.');
- // Human Cost: survivors and victims come first, then those who spoke up; no office holders.
+ // Human Cost: survivors and victims come first, no office holders. The ten sections are tested in test_people.mjs.
  const readData=n=>JSON.parse(fs.readFileSync('data/'+n+'.json','utf8')),stories=readData('people').people,allLeaders=readData('leaders').leaders,voices=allLeaders.filter(l=>l.spoke_up);
  await open('people/index.html');await visible('.person');
- assert.equal(await page.locator('#people-grid > section').first().getAttribute('id'),'stories');
- assert.equal(await page.locator('#stories .person').count(),stories.length);
- assert.equal(await page.locator('#voices .person').count(),voices.length);
+ assert.equal(await page.locator('#people-grid > section').first().getAttribute('id'),'survivors');
  const exposers=readData('events').flatMap(e=>e.exposed_by||[]);
- assert.ok(await page.locator('#exposed .person').count()<exposers.length,'the exposers start short');
- await page.locator('[data-show-exposed]').click();
- assert.equal(await page.locator('#exposed .person').count(),exposers.length);
+ while(await page.locator('[data-show-section]').count())await page.locator('[data-show-section]').first().click();
  assert.equal(await page.locator('.person').count(),stories.length+voices.length+exposers.length);
- await page.locator('#exposed [data-kind="doctor"]').click();
- assert.equal(await page.locator('#exposed .person').count(),exposers.filter(x=>x.kind==='doctor').length);
- await page.locator('#exposed [data-kind=""]').click();
  // Find a story: one person to begin with, another on request, and a map that filters like the list.
  const begin=await page.locator('#find-preview h3').innerText();await page.locator('[data-another]').click();
  assert.notEqual(await page.locator('#find-preview h3').innerText(),begin);
@@ -234,13 +227,10 @@ try{
  for(const [old,want] of [['#presidents','#presidents'],['?role=president,world&sort=bad','role=president%2Cworld'],['?filter=justices','role=justice'],['?has=portrait','has=portrait']]){
   await open('people/index.html'+old);await page.waitForURL(u=>u.pathname.endsWith('/power.html'));await visible('.now-card:not([hidden])');assert.ok(page.url().includes(want),old+' became '+page.url());
  }
- await open('people/index.html?role=story');await visible('.person');assert.ok(page.url().includes('people/index.html'));
+ await open('people/index.html?role=survivors');await visible('.person');assert.ok(page.url().includes('people/index.html'));
  // Profile must contain the cited real portrait (network availability of the external image is independent).
- await open('people/fred-korematsu.html?view=text');
- await visible('#story h2');
- const warning=page.locator('#ack');if(await warning.isVisible())await warning.click();
- await visible('.oa-person-portrait');
- assert.ok((await page.locator('.oa-person-portrait img').getAttribute('src')).startsWith('assets/photos/fred-korematsu-'));
+ await open('people/fred-korematsu.html?view=text');await visible('.pf-portrait img');
+ assert.ok((await page.locator('.pf-portrait img').getAttribute('src')).startsWith('assets/photos/fred-korematsu-'));
  await open('events/civil-rights-act-1964.html?view=text');await visible('#story h1');
  const ack=page.locator('#ack');if(await ack.isVisible())await ack.click();
  await visible('.oa-reading-progress');await visible('.oa-citation-coverage summary');

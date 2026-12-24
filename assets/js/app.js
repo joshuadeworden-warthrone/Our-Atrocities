@@ -14,7 +14,13 @@
     now: { eyebrow: 'Now', title: 'Current Events and Cases in Court', sub: 'Ongoing events, with dated updates and where the courts stand.' }
   };
   var FACTS_CFG = { eyebrow: 'Facts & Atrocities', title: 'Documented Atrocities', sub: 'Built from primary records, investigations and scholarship. Each card is a marker on the globe.' };
-  var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention'];
+  var COVERT_TYPES = ['covert-program', 'human-experimentation', 'covert-intervention', 'concealment', 'criminal-case'];
+  // The filters that come from each record's classification (classification.js). An allegation never counts as documented misconduct.
+  var Classes = window.OAClasses, classFields = [
+    { k: 'subject', list: Classes.SUBJECTS, of: function (e) { return [Classes.of(e).subject]; } },
+    { k: 'conduct', list: Classes.CONDUCT, of: function (e) { return Classes.conduct(e).map(function (m) { return m.kind; }); } },
+    { k: 'legal', list: Classes.LEGAL, of: function (e) { return (Classes.of(e).legal || []).map(function (x) { return x.status; }); } }
+  ];
 
   var $ = function (id) { return document.getElementById(id); };
   var events = [];
@@ -51,7 +57,7 @@
   var DEFAULT_FROM = 1992;
 
   function defaultState() {
-    return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', region: '', has: [], killed: 0, evidence: [], out: [], event: '', color: 'type', covert: false, section: '',
+    return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', subject: '', conduct: '', legal: '', region: '', has: [], killed: 0, evidence: [], out: [], event: '', color: 'type', covert: false, section: '',
       borders: window.OABorders ? window.OABorders.wanted() : null };
   }
 
@@ -127,6 +133,7 @@
     s.color = p.get('color') === 'party' ? 'party' : 'type';
     s.usstate = p.get('state') || '';
     s.usrole = US_ROLE[p.get('us')] ? p.get('us') : '';
+    classFields.forEach(function (f) { var v = p.get(f.k); s[f.k] = f.list.some(function (x) { return x[0] === v; }) ? v : ''; });
     s.region = REGIONS[p.get('region')] ? p.get('region') : '';
     s.has = (p.get('has') || '').split(',').filter(function (k) { return ['t1', 'dc', 'ps', 'sub'].indexOf(k) !== -1; });
     s.out = (p.get('out') || '').split(',').filter(function (k) { return outWays().some(function (w) { return w[0] === k; }); });
@@ -157,6 +164,7 @@
     if (state.color === 'party') p.set('color', 'party');
     if (state.usstate) p.set('state', state.usstate);
     if (state.usrole) p.set('us', state.usrole);
+    classFields.forEach(function (f) { if (state[f.k]) p.set(f.k, state[f.k]); });
     if (state.region) p.set('region', state.region);
     if (state.has.length) p.set('has', state.has.join(','));
     if (state.out.length) p.set('out', state.out.join(','));
@@ -234,6 +242,7 @@
   function filterRest(e) {
     if (state.usstate && e._state !== state.usstate) return false;
     if (state.usrole && usRole(e) !== state.usrole) return false;
+    if (classFields.some(function (f) { return state[f.k] && f.of(e).indexOf(state[f.k]) === -1; })) return false;
     if (state.region && regionOf(e) !== state.region) return false;
     if (state.out.length && !(e.came_out || []).some(function (t) { return state.out.indexOf(t.how) !== -1; })) return false;
     for (var hi = 0; hi < state.has.length; hi++) if (!hasFeature(e, state.has[hi])) return false;
@@ -264,6 +273,7 @@
     if (state.country) n++;
     if (state.usstate) n++;
     if (state.usrole) n++;
+    classFields.forEach(function (f) { if (state[f.k]) n++; });
     if (state.region) n++;
     n += state.has.length + state.out.length;
     if (state.killed) n++;
@@ -315,6 +325,13 @@
     $('f-state-field').hidden = !Object.keys(ss).length;
     $('f-usrole-field').hidden = good || !pool.some(usRole);
     if ($('f-usrole-field').hidden) state.usrole = '';
+    classFields.forEach(function (f) {
+      var used = {}, sel = $('f-' + f.k), off = good || state.section === 'claims';
+      if (!off) pool.forEach(function (e) { f.of(e).forEach(function (v) { used[v] = 1; }); });
+      sel.innerHTML = '<option value="">Any</option>' + f.list.filter(function (x) { return used[x[0]]; }).map(function (x) { return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
+      sel.closest('label').hidden = off;
+      if (!used[state[f.k]]) state[f.k] = '';
+    });
     var cfg = SECTIONS[state.section] || FACTS_CFG;
     $('filters-title').textContent = 'Filter: ' + cfg.eyebrow;
   }
@@ -332,6 +349,7 @@
     $('f-color').value = state.color;
     $('f-state').value = state.usstate;
     $('f-usrole').value = state.usrole;
+    classFields.forEach(function (f) { $('f-' + f.k).value = state[f.k]; });
     $('f-region').value = state.region;
     Array.prototype.forEach.call($('f-has').querySelectorAll('input'), function (i) { i.checked = state.has.indexOf(i.value) !== -1; });
     document.body.classList.toggle('covert-mode', state.covert);
@@ -367,6 +385,7 @@
     $('f-party').addEventListener('change', function () { state.party = this.value; update(); });
     $('f-country').addEventListener('change', function () { state.country = this.value; update(); });
     $('f-state').addEventListener('change', function () { state.usstate = this.value; update(); });
+    classFields.forEach(function (f) { $('f-' + f.k).addEventListener('change', function () { state[f.k] = this.value; update(); }); });
     $('f-usrole').addEventListener('change', function () { state.usrole = this.value; update(); });
     $('f-region').innerHTML = '<option value="">Anywhere</option>' + Object.keys(REGIONS).map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('');
     $('f-region').addEventListener('change', function () { state.region = this.value; update(); });
@@ -891,7 +910,7 @@
       (p.portrait.license_url?' · <a href="'+esc(p.portrait.license_url)+'" target="_blank" rel="noopener">'+esc(p.portrait.license)+'</a>':' · '+esc(p.portrait.license||'Rights information at source'))+'</figcaption></figure>';
     else h += '<div class="oa-portrait-unavailable"><strong>Portrait not yet cleared</strong><span>The archive has not established a suitable, rights-cleared image of this person.</span></div>';
     h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>'+esc(evidenceLabel[p.evidence_strength]||'Not assessed')+'</b></div><div><small>Editorial review</small><b>'+(p.status==='published'?'Published':'Under review')+'</b></div><div><small>Source citations</small><b>'+(p.sources||[]).length+'</b></div></div>';
-    h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html'+(TEXT_VIEW?'">View on globe':'?view=text">Read full profile ↗')+'</a><a href="people/index.html">Human Cost</a></div>';
+    h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html">Read the full profile ↗</a><a href="people/index.html">Human Cost</a></div>';
     if (p.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
     (p.story || []).forEach(function (para) { h += '<p class="person-para">' + cited(p, para) + '</p>'; });
     (p.quotes || []).filter(function (q) { return q.quote; }).forEach(function (q) {
@@ -1153,7 +1172,7 @@
   /* ---------- Topic cards (Covert & theories) ---------- */
   var TOPIC_GROUPS = [
     ['Corporate Cover-ups', function (e) { return !isTheory(e) && (e.corporate || /tobacco/i.test(e.id)); }],
-    ['Political Cover-ups', function (e) { return !isTheory(e) && /watergate|nayirah|iran-contra|iraq-wmd/i.test(e.id); }],
+    ['Political Cover-ups', function (e) { return !isTheory(e) && (e.type.primary === 'concealment' || /iran-contra/i.test(e.id)); }],
     ['Documented Secret Programs', function (e) { return !isTheory(e) && e.type.primary === 'covert-program'; }],
     ['Human Experimentation', function (e) { return !isTheory(e) && e.type.primary === 'human-experimentation'; }],
     ['Covert Interventions Abroad', function (e) { return !isTheory(e) && e.type.primary === 'covert-intervention'; }],

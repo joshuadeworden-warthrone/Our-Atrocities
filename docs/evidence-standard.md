@@ -39,13 +39,16 @@ Rules:
 5. **What is disputed.** Real disagreements among credible sources: numbers, intent, legal classification (for example "genocide" versus "massacre"), necessity. Present each side with its source. Do not invent balance where the record is settled.
 6. **Check for yourself.** Every source, its tier, and its archived link.
 
-## 4. Event types (filter values)
+## 4. Map categories (`type`, filter values)
+
+The category picks the marker and the filter group. It is not a finding. What a record is about, what wrongdoing it documents and what a court decided are separate fields: see section 16.
 
 | Type | Use when |
 |---|---|
 | Genocide | A court, commission, or scholarly consensus applies the term under the 1948 Convention definition. Otherwise put it in "What is disputed." |
 | Massacre | Mass killing of non-combatants in a single event or short span |
-| War crime | Violations of the laws of war: targeting civilians, killing prisoners, banned weapons |
+| War or military campaign | A whole war or a campaign inside it. Being listed here implies no crime; the specific abuses are named in the classification and in their own records |
+| War crime | A specific incident or group of crimes that broke the laws of war: targeting civilians, killing prisoners, banned weapons. Never a whole war, and never an event that ended before 1863, when the laws of war were first written down for an army |
 | Torture and detention abuse | Torture, abuse of detainees, black sites |
 | Forced removal and internment | Deportation, forced relocation, internment camps |
 | Enslavement and forced labor | |
@@ -54,7 +57,11 @@ Rules:
 | Covert intervention | Coups, assassinations, or support for abusive forces, documented by declassified records |
 | Conquest and occupation | Taking or ruling another people's territory by force or threat of force: invasion, annexation, military occupation. Record specific killings inside it as their own events and link them |
 | Protest and resistance | Organized response to any of the above (linked to the event it responds to) |
-| Covert program | A secret government program documented by declassified records, hearings or court findings (for example MKUltra, COINTELPRO) |
+| Covert program | A secret government program documented by declassified records, hearings or court findings (for example MKUltra, COINTELPRO). Never a disaster, a company's conduct or a crime by a private person |
+| Cover-up or deception | A government or company hid or misstated something important (for example Watergate, the tobacco industry) |
+| Industrial or health disaster | Mass harm from an industrial accident, pollution or a failed public service (for example Bhopal, Flint) |
+| Criminal case | A crime by private persons, or a prosecution (for example the Lincoln assassination) |
+| Claim or allegation under examination | Every unproven or disproven claim, and a record whose central allegation is not established |
 | Human experimentation | Experiments on people without informed consent (for example the Tuskegee study) |
 
 An event can have one primary type and up to two secondary types.
@@ -105,6 +112,11 @@ The paragraph follows the same rules as the rest of the entry: every claim needs
 - Cite the story sentence by sentence with `[sN]` markers, and give each person at least one of the `themes` listed in `assets/js/research-ui.js` (they drive the filters on Human Cost).
 - Say when an account is the person's own ("she said", "by her account"), and give any official denial or dispute.
 - A story resting on one source stays under review until a second, independent one is found.
+- Never make or use a fictional portrait, a drawing or a generated image to fill a missing photograph. `portrait_note` says why there is none, but only for someone who has died: for a survivor who may be living the page simply shows no picture.
+- A full profile adds `profile`: `background`, `family`, `work`, `acts` (resistance, advocacy, contributions) and `remembrance`, each a list of paragraphs with an `[sN]` marker in every one. Leave out a part the sources do not cover. The page says what is still unwritten.
+- `documents` holds letters, photographs and papers: `kind`, `title`, `date`, `src`, `alt`, `text`, `credit`, `link`, `license`, `license_url`. Each needs the same licence basis as a portrait and shows nobody else who may be a living survivor (crop, and say so).
+- `data/people-groups.json` puts everyone in one or more of ten sections. The first is where their card appears. Every section stands for something the record says they did or lived through. The build stops if someone is in none.
+- The Remembrance Wall (`wall` in the same file) names only people who have died and whose story is on the site. The line says who the person was, from their own story. The order is alphabetical, and there are no counts, votes, candles or visit numbers.
 - Human Cost holds victims, survivors and people who spoke up (`"spoke_up": true` in `data/leaders.json`). Everyone else in that file appears on `power.html`, Power and Accountability.
 
 ## 10. Claims archive records (Joshua, Dec 18 2026)
@@ -129,6 +141,23 @@ The Claims section is a research archive of conspiracy theories, historical alle
 | Credible primary and secondary sources | `sources` (tiers in section 2) |
 | Authentic, appropriately licensed imagery where available | `data/media.json` |
 | Date of last editorial review | `record.last_reviewed` |
+
+**The seven questions (Joshua, Dec 24 2026).** Every record is shown as the same seven questions, in this order (`inquiryHtml` in `assets/js/story.js`). `record.inquiry` holds the parts the older fields did not cover.
+
+| Question | Fields |
+|---|---|
+| 1. What exactly is being claimed? | `inquiry.claim` (one sentence that starts with "That" and could be shown true or false), `claims[]` |
+| 2. Where did the claim come from? | `origins`, `background`, `timeline` |
+| 3. What evidence is offered in support? | `proponent_evidence` |
+| 4. What evidence goes against it? | `contradictory_evidence`, `alternative_explanations` |
+| 5. What has been independently verified? | `inquiry.independent` (`yes`, `partly` or `no`), `inquiry.verified`, `documented_facts` |
+| 6. What is missing? | `inquiry.missing`, `unanswered_questions` |
+| 7. What would change this assessment? | `inquiry.would_strengthen`, `inquiry.would_weaken` |
+
+- `independent` is `yes` only when someone with no stake in the claim confirmed the main facts. A denial by the accused party, or a finding from its own office, is not an independent check. Use `partly` when some main facts rest on a party to the claim or on one source.
+- Question 7 always names both directions, and names something that could really be found.
+- **Same kind of allegation, same label.** Before labeling, look at how the archive rates the same kind of allegation about someone else. `contested` needs credible evidence for the allegation itself, not only for facts around it. If one is rated differently on purpose, its `assessment` says why (example: two allegations in `nine-eleven-inside-job`).
+- **Peoples, religions and nationalities.** If a claim accuses one, or is often turned against one, add `record.group_note`. It is shown at the top. Never word an allegation so that its label could be read as support for the accusation.
 
 Rules:
 - **Five labels.** Each allegation in `claims[]` gets one `label`: `established` (strong, independently corroborated evidence), `well-documented` (substantial reliable documentation), `contested` (credible evidence exists, but significant interpretations remain disputed), `unproven` (insufficient reliable evidence) or `disproven` (reliable evidence contradicts the specific allegation). Assess allegations separately when a subject mixes documented facts with unsupported claims.
@@ -254,3 +283,38 @@ Rules:
 - The date shown is the date in the source's `link_status`. It is when the source was read, not when that one sentence was checked. Only a claim record gives a date for a sentence.
 - Start `link_status` with "opened and read" only when that is true. Any other opening words count as not fully read.
 - To move a statement up, cite it with `[sN]`, read the source, then add a claim record with the passage.
+
+## 16. Five separate classifications (Dec 24 2026)
+
+A record answers five different questions, and an answer to one is never used as an answer to another.
+
+| Question | Field | Rule |
+|---|---|---|
+| What is it about? (subject type) | `classification.subject` | War, disaster, policy, institution, investigation and so on. It implies no blame. |
+| What wrongdoing is documented? | `classification.misconduct` | Specific acts, never a verdict on a whole war, country or group. Each has a `kind` and a `quote` in the record's own words. |
+| How do historians describe it? | `classification.interpretation` | Whose view it is (`by`) and the words (`quote`), which may be the title of a listed source. |
+| What did a court or other competent authority decide? | `classification.legal` | A `status`, the named court or body (`by`) and the `quote`. |
+| Has our own review finished? | `status` | Draft, under review or published. |
+
+```json
+"classification": {
+  "subject": "disaster",
+  "misconduct": [ { "kind": "neglect", "quote": "Safety systems were not working" } ],
+  "legal": [ { "status": "convicted", "by": "Court in Bhopal (2010)", "quote": "Found guilty in June 2010 of causing death by negligence" } ],
+  "interpretation": [ { "by": "Who says it", "quote": "Words in the record" } ]
+}
+```
+
+Leave out an empty list. The keys and their English and Spanish labels are in `assets/js/classification.js`, and nowhere else is a new one added. The Spanish label also goes in `assets/js/prefs.js`.
+
+Rules:
+- **The same standard applies whoever is responsible.** Choose the subject and name the acts in the same way for every government, group and company.
+- **Misconduct belongs to the people who did it.** Never word a kind or a quote so that it blames a racial, religious or other identity group.
+- **An allegation is not a finding.** Add `"alleged": true` when the record says an act is alleged or disputed. It is shown apart, as "Alleged, not established", and filters for documented misconduct leave it out.
+- **No legal entry means only that none is recorded here.** The page says so, and says that this does not mean nobody was responsible. Charges, warrants and pending cases are never worded as findings.
+- **"Genocide" as a category** needs a legal finding or a named interpretation.
+- **Unproven and disproven claims** have only the subject `claim`. Their verdict and evidence sections say what is supported. A theory is neither false nor credible because of what it is about.
+- **Acts of Humanity** have only a subject.
+- Changing a category goes in the record's changelog.
+
+`node scripts/check_classification.mjs` checks all of this for every record and runs on every pull request.
