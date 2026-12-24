@@ -1,0 +1,36 @@
+{
+ "_about": "Picked by hand for power.html (Power and Accountability), which scripts/build_power.py writes. Everything else on that page comes from data/leaders.json, data/people-tags.json and the accountability sections in data/events.json. ladders: event is a record id and order lists names from its fates, highest rank first; every name must be on the record or the build stops. said: event is a record id, leader is an id in data/leaders.json, and said is the start of the quote as it stands on the record. face: where each face is in its portrait, [across, down, width] as parts of the picture, for scripts/make_portrait_thumbs.py.",
+ "ladders": [
+  {"event": "abu-ghraib", "order": ["Lt. Gen. Ricardo Sanchez", "Brig. Gen. Janis Karpinski", "Col. Thomas Pappas", "Lt. Col. Steven Jordan", "Spc. Charles Graner"]},
+  {"event": "my-lai-massacre", "order": ["Maj. Gen. Samuel Koster", "Brig. Gen. George Young", "Col. Oran Henderson", "Capt. Ernest Medina", "Lt. William Calley"]},
+  {"event": "watergate-cover-up", "order": ["President Richard Nixon", "John Mitchell", "H.R. Haldeman and John Ehrlichman", "John Dean and Charles Colson", "G. Gordon Liddy"]},
+  {"event": "srebrenica-genocide", "order": ["Radovan Karadžić", "Ratko Mladić", "Radislav Krstić", "Vujadin Popović and Ljubiša Beara"]}
+ ],
+ "said": [
+  {"event": "gulf-of-tonkin-incident", "leader": "lyndon-b-johnson", "said": "Said that hostile boats"},
+  {"event": "watergate-cover-up", "leader": "richard-nixon", "said": "“… no one in the White House Staff"},
+  {"event": "iraq-wmd-claims", "leader": "colin-powell", "said": "“There can be no doubt"},
+  {"event": "trail-of-tears", "leader": "martin-van-buren", "said": "The Cherokees “have emigrated"},
+  {"event": "guatemala-maya-genocide", "leader": "ronald-reagan", "said": "“He is totally dedicated"},
+  {"event": "gulf-of-tonkin-incident", "leader": "robert-mcnamara", "said": "The Navy “was not aware"}
+ ],
+ "face": {
+  "abraham-lincoln": [0.491, 0.346, 0.171], "adolf-hitler": [0.512, 0.216, 0.306], "andrew-jackson": [0.477, 0.281, 0.457], "andrew-johnson": [0.516, 0.291, 0.351],
+  "barack-obama": [0.591, 0.383, 0.463], "benjamin-harrison": [0.486, 0.342, 0.402], "bill-clinton": [0.469, 0.446, 0.521], "calvin-coolidge": [0.47, 0.304, 0.431],
+  "cesar-chavez": [0.528, 0.392, 0.524], "chester-a-arthur": [0.448, 0.278, 0.361], "colin-powell": [0.495, 0.394, 0.475], "donald-rumsfeld": [0.446, 0.361, 0.397],
+  "donald-trump": [0.547, 0.467, 0.47], "dwight-d-eisenhower": [0.487, 0.368, 0.4], "earl-warren": [0.466, 0.239, 0.345], "eleanor-roosevelt": [0.541, 0.377, 0.454],
+  "fannie-lou-hamer": [0.689, 0.331, 0.379], "franklin-d-roosevelt": [0.453, 0.35, 0.366], "franklin-pierce": [0.518, 0.223, 0.198], "frederick-douglass": [0.399, 0.386, 0.259],
+  "george-h-w-bush": [0.515, 0.309, 0.28], "george-w-bush": [0.523, 0.389, 0.553], "george-washington": [0.452, 0.344, 0.266], "gerald-ford": [0.513, 0.32, 0.3],
+  "grover-cleveland": [0.595, 0.336, 0.229], "harriet-tubman": [0.52, 0.2, 0.24], "harry-s-truman": [0.52, 0.378, 0.446], "henry-kissinger": [0.463, 0.408, 0.418],
+  "herbert-hoover": [0.522, 0.209, 0.463], "j-edgar-hoover": [0.524, 0.365, 0.388], "james-a-garfield": [0.514, 0.28, 0.389], "james-buchanan": [0.611, 0.382, 0.376],
+  "james-k-polk": [0.525, 0.279, 0.394], "james-madison": [0.553, 0.373, 0.342], "james-monroe": [0.51, 0.427, 0.279], "jimmy-carter": [0.573, 0.374, 0.263],
+  "joe-biden": [0.5, 0.33, 0.339], "john-adams": [0.473, 0.349, 0.191], "john-f-kennedy": [0.507, 0.47, 0.496], "john-quincy-adams": [0.453, 0.321, 0.447],
+  "john-tyler": [0.489, 0.269, 0.423], "joseph-stalin": [0.529, 0.2, 0.304], "lyndon-b-johnson": [0.438, 0.377, 0.457], "malcolm-x": [0.515, 0.304, 0.377],
+  "mao-zedong": [0.729, 0.33, 0.338], "martin-luther-king-jr": [0.546, 0.283, 0.268], "martin-van-buren": [0.486, 0.349, 0.258], "millard-fillmore": [0.422, 0.409, 0.335],
+  "nelson-mandela": [0.507, 0.522, 0.486], "radovan-karadzic": [0.51, 0.536, 0.713], "richard-nixon": [0.488, 0.394, 0.424], "robert-mcnamara": [0.561, 0.413, 0.333],
+  "roger-taney": [0.517, 0.236, 0.145], "ronald-reagan": [0.517, 0.381, 0.351], "rutherford-b-hayes": [0.481, 0.408, 0.282], "susan-b-anthony": [0.452, 0.391, 0.249],
+  "theodore-roosevelt": [0.418, 0.321, 0.381], "thomas-jefferson": [0.487, 0.311, 0.255], "thurgood-marshall": [0.544, 0.36, 0.309], "ulysses-s-grant": [0.572, 0.359, 0.269],
+  "vladimir-putin": [0.54, 0.443, 0.678], "warren-g-harding": [0.466, 0.399, 0.589], "william-henry-harrison": [0.599, 0.329, 0.384], "william-howard-taft": [0.485, 0.288, 0.41],
+  "william-mckinley": [0.517, 0.349, 0.416], "winston-churchill": [0.546, 0.466, 0.423], "woodrow-wilson": [0.5, 0.33, 0.36], "zachary-taylor": [0.5, 0.29, 0.36]
+ }
+}
