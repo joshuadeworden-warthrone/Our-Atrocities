@@ -32,8 +32,8 @@ var items=cards.map(function(c){return {name:c.querySelector('h3').textContent,f
 var markSaved=function(){cards.forEach(function(c){if(!R.saved('record',c.dataset.id))return;var b=c.querySelector('[data-oa-save]');b.setAttribute('aria-pressed','true');b.textContent=tr('Saved ✓','Guardado ✓');});};
 markSaved();
 
-// A card can belong to more than one tab.
-function holds(c,k,v){return k===key?c.dataset[k].split(' ').includes(v):c.dataset[k]===v;}
+// A card can belong to more than one tab, and to more than one choice in a menu marked data-list.
+function holds(c,k,v){return k===key||$('now-'+k).hasAttribute('data-list')?c.dataset[k].split(' ').includes(v):c.dataset[k]===v;}
 function fill(from){
  status=tabs.some(function(b){return b.dataset.status===from.get(key);})?from.get(key):'';
  all=from.get('all')==='1';

@@ -2,6 +2,10 @@
 (function(){
 'use strict';
 if(window.OAResearch&&OAResearch.lang()==='es')document.querySelectorAll('[data-es]').forEach(function(el){el.textContent=el.dataset.es;});
+var share=document.getElementById('sk-share');
+if(share&&window.OACards){share.hidden=false;share.addEventListener('click',function(){
+ var d=JSON.parse(document.getElementById('sk-card').textContent);d.url=new URL(d.path,document.baseURI).href;OACards.open(d);
+});}
 var sky=document.querySelector('.sk-sky');if(!sky)return;
 var label=document.getElementById('sk-name'),named=Array.from(sky.querySelectorAll('.is-named')),lit=null,held=false,next=0;
 var words=document.querySelector('.sk-hero .now-intro');
