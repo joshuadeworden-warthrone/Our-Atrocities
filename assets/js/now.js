@@ -51,7 +51,7 @@ function render(){
   b.querySelector('b').textContent=cards.filter(function(c){return fits(c,key)&&(!b.dataset.status||holds(c,key,b.dataset.status));}).length;
  });
  document.querySelectorAll('[data-about]').forEach(function(d){d.hidden=d.dataset.about!==status;});
- var order=sort==='title'?cards.slice().sort(function(a,b){return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);}):sort==='oldest'?cards.slice().reverse():cards;
+ var order=sort==='title'?cards.slice().sort(function(a,b){return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);}):sort==='oldest'||sort==='latest'?cards.slice().reverse():cards;
  if(order.some(function(c,i){return grid.children[i]!==c;}))grid.append.apply(grid,order);
  var found=order.filter(function(c){return fits(c);}),shown=found.length;
  cards.forEach(function(c){c.hidden=true;});

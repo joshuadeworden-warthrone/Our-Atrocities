@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270101b"
+ASSET_V = "20270101sk"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -60,7 +60,7 @@ def cited(ev, text):
 # The header menu for every page. This is the only place it is written: change a name or the order here, then run this script.
 NAV_LINKS = [("index.html", "Evidence Vault"), ("atlas.html", "Atlas of Humanity"), ("web.html", "Historical Web"), ("people/index.html", "Human Cost"), ("now.html", "Now")]
 TEACHERS = "teachers.html" if (ROOT / "teachers.html").exists() else "workspace.html#teach"
-MORE_LINKS = [("workspace.html", "Research workspace"), ("progress.html", "Acts of Humanity"), ("power.html", "Power and Accountability"), ("history/index.html", "Country histories"),
+MORE_LINKS = [("workspace.html", "Research workspace"), ("progress.html", "Acts of Humanity"), ("power.html", "Power and Accountability"), ("serial-killers.html", "Serial Killers"), ("history/index.html", "Country histories"),
               ("collections.html", "Thematic collections"), (TEACHERS, "Teach This History"), ("methodology.html", "Methodology"), ("transparency.html", "Transparency"),
               ("research.html", "Research sources"), ("about.html", "About Our Mission")]
 
@@ -196,6 +196,11 @@ def write_power(base):
     import build_power
     seo = seo_head(base, "Power and Accountability", "Who held power, what they did with it, and what happened to those responsible for documented harm. Every line links to its source.", "power.html", f"{base}assets/og/site.jpg", "website")
     return build_power.write(site_header("", "power.html"), seo, ASSET_V)
+
+def write_killers(base):
+    import build_killers
+    seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website" if path == "serial-killers.html" else "article")
+    return build_killers.write(site_header("", "serial-killers.html"), seo, ASSET_V)
 
 def write_sources(base):
     import build_sources
@@ -578,8 +583,9 @@ def main():
             title = l["name"] + (": the good and the bad of a presidency" if kind == "president" else ": the good and the bad")
             (pdir / f"{l['id']}.html").write_text(hist_page(title, describe(l.get("summary", l["name"])), leader_body(l, by_id, group[i-1] if i else None, group[i+1] if i + 1 < len(group) else None), f"people/{l['id']}.html", dated=last_change(l)), encoding="utf-8")
     histories = write_histories(base)
+    killers = write_killers(base)
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}remembrance.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html"] + [base + path for path in histories]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}remembrance.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html"] + [base + path for path in histories + killers]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
@@ -592,6 +598,7 @@ def main():
     print(f"Wrote people/: {len(people)} profiles, {write_people(base, people, by_id)} of them full, and remembrance.html")
     print(f"Wrote power.html: {write_power(base)} people")
     print(f"Wrote history/: {len(histories)} country and state histories")
+    print(f"Wrote serial-killers.html and {len(killers) - 1} case pages")
     print(f"Wrote research.html: {write_sources(base)} places we cite")
     print(f"Wrote about.html: {write_about(base)} translated lines")
     import build_theia_index
