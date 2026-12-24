@@ -11,7 +11,7 @@ const touch=(a,b)=>a&&b&&a.l<b.r-1&&b.l<a.r-1&&a.t<b.b-1&&b.t<a.b-1;
 
 if(only!=='atlas'){
   const page=await browser.newPage({viewport:{width:1280,height:800}});
-  for(const path of ['index.html','web.html','web.html#web=world-war-ii','events/index.html','events/my-lai-massacre.html','history/index.html','people/index.html','research.html','teachers.html','now.html','progress.html','glossary.html','collections.html','workspace.html','about.html']){
+  for(const path of ['index.html','web.html','web.html#web=world-war-ii','events/index.html','events/my-lai-massacre.html','history/index.html','people/index.html','research.html','teachers.html','now.html','progress.html','glossary.html','collections.html','workspace.html','about.html','power.html']){
     await page.goto('about:blank');await page.goto(base+path);if(path.startsWith('web.html'))await page.waitForSelector('#web-stage[data-ready]',{state:'attached'});
     const moved=[];
     for(const width of [1440,1024]){
@@ -23,14 +23,19 @@ if(only!=='atlas'){
   }
   // Every Theia bar: the eye, the gold border, and text large enough that a phone does not zoom in on it.
   await page.setViewportSize({width:390,height:844});
-  for(const [path,q] of [['index.html','#library-query'],['people/index.html','#people-query'],['collections.html','#collection-query'],['history/index.html','#hist-query'],['glossary.html','#glossary-query'],['web.html','#tw-f2'],['web.html','#web-query'],['now.html','#now-q'],['progress.html','#now-q'],['research.html','#src-q'],['research.html','#now-q'],['events/my-lai-massacre.html','#record-q']]){
+  for(const [path,q] of [['index.html','#library-query'],['people/index.html','#people-query'],['collections.html','#collection-query'],['history/index.html','#ch-q'],['power.html','#pow-q'],['workspace.html','#ask-q'],['glossary.html','#glossary-query'],['web.html','#tw-f2'],['web.html','#web-query'],['now.html','#now-q'],['progress.html','#now-q'],['research.html','#src-q'],['research.html','#now-q'],['events/my-lai-massacre.html','#record-q']]){
     await page.goto(base+path);await page.waitForSelector(q);
     const s=await page.$eval(q,i=>{const w=i.closest('.theia-input-wrap'),eye=w&&w.querySelector('.theia-eye'),mark=document.querySelector('.theia-wordmark'),c=getComputedStyle(i);return {eye:!!eye&&eye.getBoundingClientRect().width>8&&getComputedStyle(eye).backgroundImage!=='none',border:c.borderTopColor,size:parseFloat(c.fontSize),old:!!mark&&!['none','normal'].includes(getComputedStyle(mark,'::before').content)&&getComputedStyle(mark,'::before').display!=='none'};});
+    const off=[];
+    for(const width of [1440,1200,1024,390]){await page.setViewportSize({width,height:844});await page.waitForTimeout(60);const d=await page.$eval(q,i=>{const e=i.closest('.theia-input-wrap')?.querySelector('.theia-eye')?.getBoundingClientRect(),b=i.getBoundingClientRect();return e?Math.abs(e.top+e.height/2-b.top-b.height/2):99;});if(d>2)off.push(width);}
+    check(!off.length,`${path} ${q} has the eye inside the bar ${off}`);
     check(s.eye&&s.border==='rgb(209, 174, 117)'&&s.size>=16&&!s.old,`${path} ${q} is a Theia bar ${JSON.stringify(s)}`);
     await page.evaluate(()=>document.activeElement.blur());await page.keyboard.press('/');
     if(q!=='#web-query'&&path+q!=='research.html#now-q')check(await page.evaluate(q=>document.activeElement===document.querySelector(q),q),`${path} "/" goes to Theia`);
   }
   await page.goto(base+'now.html');await page.fill('#now-q','palistine');check(await page.locator('.now-grid>:not([hidden])').count()>0,'Theia on the Now page reads a typo');
+  await page.goto(base+'power.html');await page.fill('#pow-q','linclon');check(await page.locator('.pow-card:visible h3',{hasText:'Lincoln'}).count()>0,'Theia on Power and Accountability reads a typo');
+  await page.goto(base+'history/index.html');await page.fill('#ch-q','germnay');check(await page.locator('.ch-row:visible h3',{hasText:'Germany'}).count()>0,'Theia on Country Histories reads a typo');
   // A sideways swipe over the archive map moves the map, not the page or the browser history.
   await page.setViewportSize({width:1280,height:800});await page.goto(base+'web.html');await page.waitForSelector('#web-stage[data-ready]');
   await page.$eval('#web-canvas',c=>c.scrollIntoView({block:'center',behavior:'instant'}));
