@@ -178,6 +178,11 @@ def write_progress(base):
     seo = seo_head(base, "Acts of Humanity", "What people did to stop harm, answer for it and protect each other, what those acts left undone, and a source for each.", "progress.html", f"{base}assets/og/site.jpg", "website")
     return build_progress.write(site_header("", "progress.html"), seo, ASSET_V)
 
+def write_sources(base):
+    import build_sources
+    seo = seo_head(base, "Research Sources", "Where our proof comes from, and where to look for yourself: archives, courts, testimony and datasets, and every website our records cite.", "research.html", f"{base}assets/og/site.jpg", "website")
+    return build_sources.write(site_header("", "research.html"), seo, ASSET_V)
+
 def write_about(base):
     import build_about
     seo = seo_head(base, "About Our Mission", "Why Our Atrocities exists, the one standard it holds everyone to, what it has got wrong, and what it cannot tell you yet.", "about.html", f"{base}assets/og/site.jpg", "website")
@@ -755,6 +760,7 @@ def main():
     print(f"Wrote gaza-timeline.html: {write_timeline(base)} events")
     print(f"Wrote now.html: {write_now(base)} developing records")
     print(f"Wrote progress.html: {write_progress(base)} acts")
+    print(f"Wrote research.html: {write_sources(base)} places we cite")
     print(f"Wrote about.html: {write_about(base)} translated lines")
     import build_theia_index
     n, m, size = build_theia_index.build()
