@@ -285,7 +285,7 @@
     var b=ev.target.closest('[data-record]');if(!b)return;
     if(callbacks.open){ev.preventDefault();closeCluster(false);callbacks.open(b.dataset.record);}
   }
-  var glyphs={'genocide':'✦','massacre':'✹','war-crime':'⚑','torture-detention':'▣','forced-removal':'⇄','enslavement-forced-labor':'⛓','repression':'▥','famine':'◇','covert-intervention':'◉','protest-resistance':'✊','covert-program':'◈','human-experimentation':'✚','conquest-occupation':'⚑','rights-law':'⚖','welfare-opportunity':'✧','humanitarian-aid':'✚','environment-health':'⌘','redress-apology':'↶','justice-accountability':'⚖','science-security':'◎'};
+  var glyphs={'genocide':'✦','massacre':'✹','war':'⛨','concealment':'❐','industrial-disaster':'⚠','criminal-case':'§','claim':'?','war-crime':'✕','torture-detention':'▣','forced-removal':'⇄','enslavement-forced-labor':'⛓','repression':'▥','famine':'◇','covert-intervention':'◉','protest-resistance':'✊','covert-program':'◈','human-experimentation':'✚','conquest-occupation':'⚑','rights-law':'⚖','welfare-opportunity':'✧','humanitarian-aid':'✚','environment-health':'⌘','redress-apology':'↶','justice-accountability':'⚖','science-security':'◎'};
   function markerGlyph(e){return ['unproven','disproven'].includes(e.evidence_strength)?'?':glyphs[(e.type||{}).primary]||'◆';}
   function clusterSummary(records){
     var countries=Array.from(new Set(records.flatMap(function(e){return String((e.location||{}).country||'').split(';').map(function(x){return x.trim();}).filter(Boolean);}))).sort();
@@ -299,7 +299,7 @@
     if(focus&&ui.clusterOpener&&ui.clusterOpener.isConnected)ui.clusterOpener.focus({preventScroll:true});
   }
   function recordRow(e){
-    var status=e.status==='published'?'Published':'Under review', evidence=String(e.evidence_strength||'Not assessed').replace(/-/g,' '),type=String((e.type||{}).primary||'Historical record').replace(/-/g,' ');
+    var status=e.status==='published'?'Published':'Under review', evidence=String(e.evidence_strength||'Not assessed').replace(/-/g,' '),classes=window.OAClasses,type=e.kind!=='positive'&&classes&&classes.subject(e)||String((e.type||{}).primary||'Historical record').replace(/-/g,' ');
     var precision=window.OAResearch?window.OAResearch.precision(e):{label:'Location precision not recorded',exact:false};
     var description=window.OAResearch&&window.OAResearch.describeRecord?window.OAResearch.describeRecord(e):'Explore the historical context and supporting evidence.';
     return '<a class="oa-record-row" data-record="'+esc(e.id)+'" href="'+(e._stop?'#':'events/'+esc(e.id)+'.html')+'"><span class="oa-row-symbol" aria-hidden="true">'+esc(markerGlyph(e))+'</span><div class="oa-row-copy"><span class="oa-row-type">'+esc(type)+'</span><b>'+esc(e.title)+'</b><span class="oa-row-description" title="'+esc(description)+'">'+esc(description)+'</span><span>'+esc((e.date||{}).display)+' · '+esc((e.location||{}).country)+'</span><span class="oa-row-evidence"><i class="'+(e.status==='published'?'published':'review')+'">'+esc(status)+'</i> · '+esc(evidence)+'</span><span class="oa-row-precision '+(precision.exact?'exact':'uncertain')+'">'+esc(precision.label)+'</span></div><span class="oa-row-arrow" aria-hidden="true">›</span></a>';

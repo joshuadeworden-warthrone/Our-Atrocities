@@ -24,6 +24,11 @@
  var recordTopics={
   'genocide':'Examines persecution, group destruction and historical documentation',
   'massacre':'Examines collective violence, affected communities and accountability',
+  'war':'Examines the course of a war, its human cost and the abuses recorded within it',
+  'concealment':'Examines what was hidden or misstated, and how it came to light',
+  'industrial-disaster':'Examines a disaster, its causes and its lasting harm to health',
+  'criminal-case':'Examines a crime, the investigation and what the courts decided',
+  'claim':'Examines an allegation and what the available evidence supports',
   'war-crime':'Examines wartime abuses and the evidence concerning responsibility',
   'torture-detention':'Examines abuses in detention and their human consequences',
   'forced-removal':'Examines forced displacement and its consequences for communities',

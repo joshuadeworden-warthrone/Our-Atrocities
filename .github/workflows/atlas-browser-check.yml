@@ -22,6 +22,7 @@ jobs:
           python scripts/build_web.py --check
           pip install --quiet pillow && python scripts/build_photos.py --check
           python scripts/check_accountability.py
+          node scripts/check_classification.mjs
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false playwright@1.62.1
