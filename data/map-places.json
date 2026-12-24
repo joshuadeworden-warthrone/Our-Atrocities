@@ -496,6 +496,8 @@
   "hiroshima-dome-preserved": {"kind": "site"},
   "memorial-russia": {"kind": "area"},
   "robben-island-museum": {"kind": "site"},
-  "srebrenica-memorial": {"kind": "site"}
+  "srebrenica-memorial": {"kind": "site"},
+  "orphanage-trafficking": {"kind": "several", "areas": ["NPL", "KHM", "HTI"]},
+  "missing-children-secret-network-claims": {"kind": "none"}
  }
 }
