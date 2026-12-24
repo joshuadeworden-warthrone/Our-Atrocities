@@ -1,0 +1,82 @@
+/* The Now page: filters over the cards that scripts/build_now.py wrote. Without this script the page still shows every record. */
+(function(){
+'use strict';
+var url=new URLSearchParams(location.search);
+// This address used to be a view of the whole library. A link that asks for something only the Evidence Vault can show goes there.
+var other=['collection','country','period','source','saved','page','layout'].some(function(k){return url.has(k);});
+if(url.has('category')&&url.get('category')!=='now'||other){
+ if(!url.has('category'))url.set('category','now');
+ if(!url.get('category'))url.delete('category');
+ location.replace('index.html'+(url.size?'?'+url:''));return;
+}
+var R=window.OAResearch,tr=R.tr,$=function(id){return document.getElementById(id);};
+if(R.lang()==='es'){
+ document.querySelectorAll('[data-es]').forEach(function(el){el.textContent=el.dataset.es;});
+ $('now-q').placeholder=$('now-q').dataset.esPlaceholder;
+}
+$('now-language').value=R.lang();
+$('now-language').addEventListener('change',function(){if(R.write(R.keys.lang,this.value))location.reload();});
+
+var today=new Date(),iso=[today.getFullYear(),('0'+(today.getMonth()+1)).slice(-2),('0'+today.getDate()).slice(-2)].join('-');
+document.querySelectorAll('.now-next li').forEach(function(li){li.hidden=li.dataset.until<iso;});
+document.querySelector('.now-next').hidden=!document.querySelector('.now-next li:not([hidden])');
+
+var grid=document.querySelector('.now-grid'),cards=Array.from(grid.children),tabs=Array.from(document.querySelectorAll('.now-tabs button')),picks=['region','kind','evidence','review'],status='',all=false,FIRST=9;
+var plain=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
+cards.forEach(function(c){c.words=plain(c.dataset.words);});
+var markSaved=function(){cards.forEach(function(c){if(!R.saved('record',c.dataset.id))return;var b=c.querySelector('[data-oa-save]');b.setAttribute('aria-pressed','true');b.textContent=tr('Saved ✓','Guardado ✓');});};
+markSaved();
+
+function fill(from){
+ status=tabs.some(function(b){return b.dataset.status===from.get('status');})?from.get('status'):'';
+ all=from.get('all')==='1';
+ $('now-q').value=from.get('q')||'';
+ picks.concat('sort').forEach(function(k){var s=$('now-'+k);s.value=from.get(k)||'';if(s.selectedIndex<0)s.value='';});
+}
+function render(){
+ var query=$('now-q').value.trim(),words=plain(query).split(/\s+/).filter(Boolean),want={status:status},sort=$('now-sort').value;
+ picks.forEach(function(k){want[k]=$('now-'+k).value;$('now-'+k).closest('label').classList.toggle('is-set',!!want[k]);});
+ var fits=function(c,skip){return Object.keys(want).every(function(k){return k===skip||!want[k]||c.dataset[k]===want[k];})&&words.every(function(w){return c.words.includes(w);});};
+ 
+ tabs.forEach(function(b){
+  b.setAttribute('aria-pressed',String(b.dataset.status===status));
+  b.querySelector('b').textContent=cards.filter(function(c){return fits(c,'status')&&(!b.dataset.status||c.dataset.status===b.dataset.status);}).length;
+ });
+ var order=sort==='title'?cards.slice().sort(function(a,b){return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);}):cards;
+ if(order.some(function(c,i){return grid.children[i]!==c;}))grid.append.apply(grid,order);
+ var found=order.filter(function(c){return fits(c);}),shown=found.length;
+ cards.forEach(function(c){c.hidden=true;});
+ (all?found:found.slice(0,FIRST)).forEach(function(c){c.hidden=false;});
+ $('now-all').hidden=all||shown<=FIRST;$('now-all').textContent=tr('Show all '+shown+' records','Mostrar los '+shown+' registros');
+ $('now-count').textContent=shown+' '+(shown===1?tr('record','registro'):tr('records','registros'));
+ document.querySelector('.now-none').hidden=shown>0;
+ $('now-vault').href='index.html'+(query?'?q='+encodeURIComponent(query):'');
+ var p=new URLSearchParams();if(query)p.set('q',query);
+ Object.keys(want).forEach(function(k){if(want[k])p.set(k,want[k]);});
+ $('now-clear').hidden=!p.size;
+ if(sort)p.set('sort',sort);
+ if(all&&shown>FIRST)p.set('all','1');
+ history.replaceState(history.state,'',location.pathname+(p.size?'?'+p:'')+location.hash);
+}
+function choose(value){status=value;render();}
+tabs.forEach(function(b){b.addEventListener('click',function(){choose(b.dataset.status);});});
+document.querySelectorAll('.now-tally a').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();fill(new URLSearchParams({status:a.dataset.status}));render();$('records').scrollIntoView();tabs.find(function(b){return b.dataset.status===status;}).focus({preventScroll:true});});});
+document.querySelector('.now-refine').addEventListener('submit',function(ev){ev.preventDefault();render();});
+$('now-q').addEventListener('input',render);
+picks.concat('sort').forEach(function(k){$('now-'+k).addEventListener('change',render);});
+$('now-all').addEventListener('click',function(){all=true;render();Array.from(grid.children).filter(function(c){return !c.hidden;})[FIRST].querySelector('h3 a').focus({preventScroll:true});});
+$('now-clear').addEventListener('click',function(){fill(new URLSearchParams());render();$('now-q').focus();});
+$('now-copy').addEventListener('click',function(){var b=this,was=b.textContent;R.copy(location.href.split('#')[0]).then(function(){b.textContent=tr('Link copied','Enlace copiado');},function(){b.textContent=tr('Copy the address bar instead','Copie la barra de direcciones');}).then(function(){setTimeout(function(){b.textContent=was;},1800);});});
+
+// A record remembers this view, so its "Back to results" link (record.js) returns to the same filters and card.
+var RETURN='oa-vault-return',here=function(){return location.href.split('#')[0];};
+document.addEventListener('click',function(ev){
+ var a=ev.target.closest('a[href^="events/"]');if(!a)return;
+ try{sessionStorage.setItem(RETURN,JSON.stringify({url:here(),record:a.getAttribute('href'),y:scrollY}));}catch(e){}
+});
+fill(url);render();
+try{
+ var back=JSON.parse(sessionStorage.getItem(RETURN));
+ if(back&&back.back&&back.url===here()){back.back=false;sessionStorage.setItem(RETURN,JSON.stringify(back));scrollTo({top:back.y,behavior:'instant'});}
+}catch(e){}
+})();

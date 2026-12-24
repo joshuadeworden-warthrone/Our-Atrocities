@@ -267,8 +267,7 @@ try{
  assert.ok(await page.locator('.oa-reading-progress').getAttribute('aria-valuenow')!==null);
  await page.locator('.oa-citation-coverage summary').click();assert.ok(await page.locator('.oa-citation-coverage p').isVisible());
  await open('transparency.html');await visible('#transparency-content');await page.getByText('Catalogue completeness',{exact:true}).waitFor();
- await open('now.html');await visible('.record-card');
- assert.equal(await page.locator('#filter-category').inputValue(),'now');
+ await open('now.html');await visible('.now-card');
  await open('progress.html');await visible('.record-card');
  assert.equal(await page.locator('#filter-category').inputValue(),'good');
  await page.setViewportSize({width:390,height:844});
