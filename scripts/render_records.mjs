@@ -98,7 +98,7 @@ function render(e) {
 
   let h = `<nav class="record-crumbs" aria-label="Breadcrumb"><a id="record-back" class="record-back" href="index.html" hidden><span aria-hidden="true">←</span> <span>Back to results</span></a>` +
     `<ol><li><a href="index.html">Evidence Vault</a></li><li><a href="index.html?category=${cat}">${catName}</a></li></ol>` +
-    `<form class="record-search" action="index.html" role="search"><label class="oa-visually-hidden" for="record-q">Search the Evidence Vault</label><input id="record-q" type="search" name="q" placeholder="Search the Evidence Vault…" autocomplete="off"><button type="submit">Search</button></form></nav>` +
+    `<form class="record-search" action="index.html" role="search"><label class="oa-visually-hidden" for="record-q">Ask Theia: search the Evidence Vault</label><span class="theia-input-wrap"><span class="theia-eye" aria-hidden="true"></span><input id="record-q" type="search" name="q" placeholder="Search the Evidence Vault…" autocomplete="off"></span><button type="submit">Search</button></form></nav>` +
     `<script>window.OARecordBack&&OARecordBack()</script>` +
     `<article id="story" class="story record${note ? ' is-noted' : ''}" data-story="${esc(e.id)}">` +
     (note ? `<script>window.OARecordNote&&OARecordNote()</script>` : '');

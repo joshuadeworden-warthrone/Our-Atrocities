@@ -26,7 +26,7 @@ var plain=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').t
 var name=function(c){return c.querySelector('h3').textContent;},last=function(c){return name(c).split(' ').pop();},num=function(k){return function(a,b){return b.dataset[k]-a.dataset[k];};};
 var byName=function(a,b){return last(a).localeCompare(last(b))||name(a).localeCompare(name(b));};
 var SORTS={name:byName,early:function(a,b){return a.dataset.start-b.dataset.start||byName(a,b);},late:function(a,b){return b.dataset.start-a.dataset.start||byName(a,b);},bad:num('bad'),good:num('good'),records:num('records')};
-cards.forEach(function(c){c.words=plain(c.dataset.words);c.name=plain(name(c));KEYS.forEach(function(k){c[k]=k==='country'||k==='party'?[c.dataset[k]]:c.dataset[k].split(' ');});});
+cards.forEach(function(c){c.words=plain(c.dataset.words);c.name=plain(name(c));c.item={name:name(c),find:c.dataset.words,card:c}; /* Theia reads typos and other names here too */ KEYS.forEach(function(k){c[k]=k==='country'||k==='party'?[c.dataset[k]]:c.dataset[k].split(' ');});});
 
 // Addresses from before December 24 2026: filter=justices, and the kinds "figure" and "cabinet", which are now one tab.
 var OLD={presidents:'president',figures:'official,voice',justices:'justice',officials:'official',world:'world'},ROLE={figure:'official',cabinet:'official'};
@@ -45,9 +45,9 @@ function fill(from){
  choose($('pow-sort'),from.get('sort')||'');
 }
 function render(){
- var query=$('pow-q').value.trim(),words=plain(query).split(/\s+/).filter(Boolean),sort=$('pow-sort').value,want={};
+ var query=$('pow-q').value.trim(),words=plain(query).split(/\s+/).filter(Boolean),hits=new Set(Theia.rankList(query,cards.map(function(c){return c.item;})).items.map(function(i){return i.card;})),sort=$('pow-sort').value,want={};
  KEYS.forEach(function(k){want[k]=$('pow-'+k).value;$('pow-'+k).closest('label').classList.toggle('is-set',!!want[k]);});
- var fits=cards.filter(function(c){return KEYS.every(function(k){if(!want[k])return true;var has=function(v){return c[k].includes(v);},v=want[k].split(',');return k==='tag'?v.every(has):v.some(has);})&&words.every(function(w){return c.words.includes(w);});});
+ var fits=cards.filter(function(c){return KEYS.every(function(k){if(!want[k])return true;var has=function(v){return c[k].includes(v);},v=want[k].split(',');return k==='tag'?v.every(has):v.some(has);})&&(words.every(function(w){return c.words.includes(w);})||hits.has(c));});
  var inRole=function(c,r){return r.length?r.includes(c.dataset.role):c.dataset.role!=='voice';};
  tabs.forEach(function(b){
   var r=b.dataset.role;b.setAttribute('aria-pressed',String(r?roles.includes(r):!roles.length));

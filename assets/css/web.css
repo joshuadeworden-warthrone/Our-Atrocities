@@ -208,3 +208,7 @@
  .web-stage[data-mode=list]{height:auto}.web-stage[data-mode=list] .web-side{max-height:75vh;padding:14px 14px 20px}
 }
 .web-ev>.web-chip.is-stage{display:inline-block;margin:0 0 12px}
+/* The opening section is 100vw wide, which includes the scrollbar, so the page was a scrollbar's width too wide.
+   Only the maps, tabs and tables inside the page may scroll sideways. */
+html,body{overflow-x:clip}
+.web-panel,.tw-tabs,.tw-found{overscroll-behavior-x:contain}
