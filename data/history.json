@@ -4284,6 +4284,789 @@
           "link_status": "opened and read; claims checked 2026-12-24"
         }
       ]
+    },
+    "South Korea": {
+      "summary": "Invasion and colonial rule by Japan, a war that killed civilians on every side, three decades of authoritarian rule, a democracy won in the streets, and a country that keeps investigating its own past.",
+      "turning_points": [
+        {
+          "year": "1592 to 1598",
+          "title": "The Japanese invasions",
+          "text": "The Japanese ruler Toyotomi Hideyoshi invaded Korea in 1592 and again in 1597. Samurai cut off the noses and ears of people they killed and sent them to Japan as proof. The war ended after Hideyoshi's death in 1598.",
+          "source": "s1",
+          "event": "imjin-war"
+        },
+        {
+          "year": "1910 to 1945",
+          "title": "Japanese colonial rule",
+          "text": "Japan made Korea a colony in 1910. On March 1, 1919 religious leaders signed a declaration of independence and mass protests followed. Hundreds of Koreans were killed, and thousands were arrested or forced into exile.",
+          "source": "s2",
+          "event": "march-1st-movement"
+        },
+        {
+          "year": "1932 to 1945",
+          "title": "The 'comfort women'",
+          "text": "The Japanese military held women and girls from Korea and across Asia in stations where they were forced to have sex with soldiers. In 1993 Japan acknowledged that its military was involved and that many were recruited against their will. In 1996 a UN expert called it sexual slavery.",
+          "source": "s3",
+          "also": [
+            "s4"
+          ],
+          "event": "comfort-women-system"
+        },
+        {
+          "year": "1948 to 1954",
+          "title": "The Jeju massacres",
+          "text": "Leftist rebels on Jeju Island rose up on April 3, 1948. The government's campaign against them included large massacres of civilians. About 30,000 people died, a tenth of the island. An official report came out in 2003, and President Roh Moo-hyun apologized.",
+          "source": "s5",
+          "event": "jeju-uprising"
+        },
+        {
+          "year": "1950 to 1953",
+          "title": "The Korean War",
+          "text": "North Korea invaded on June 25, 1950. All sides killed civilians and prisoners. In 1950 South Korean police and soldiers executed thousands of suspected leftists: a truth commission confirmed 4,934 and said the true number was far higher. At Taejon, North Korean forces killed between 5,000 and 7,000 South Korean civilians and soldiers.",
+          "source": "s6",
+          "also": [
+            "s7",
+            "s8"
+          ],
+          "event": "korean-war"
+        },
+        {
+          "year": "July 1950",
+          "title": "No Gun Ri",
+          "text": "U.S. soldiers fired on South Korean refugees at a railroad bridge near the village of No Gun Ri. In 2001 the U.S. Army acknowledged that its soldiers killed or injured an unconfirmed number of them. It said it found no proof of an order to fire.",
+          "source": "s9",
+          "also": [
+            "s10"
+          ],
+          "event": "no-gun-ri-massacre"
+        },
+        {
+          "year": "1968",
+          "title": "Korean troops kill villagers in Vietnam",
+          "text": "South Korean marines fighting in the Vietnam War killed about 70 civilians in a village in Quang Nam province. In January 2025 an appeals court upheld an order for the government to compensate a survivor, Nguyen Thi Thanh.",
+          "source": "s11"
+        },
+        {
+          "year": "1975",
+          "title": "Eight men hanged on false charges",
+          "text": "Under President Park Chung-hee, eight men accused of a pro-communist plot were hanged in April 1975, about 20 hours after the Supreme Court upheld their sentences. A presidential advisory group later concluded they had been tortured into confessing. A court acquitted all eight in January 2007.",
+          "source": "s12"
+        },
+        {
+          "year": "1960s to 1980s",
+          "title": "The Brothers Home",
+          "text": "Police swept people off the streets into state-backed facilities. The largest, Brothers Home in Busan, used forced labor and violence. In 2022 the truth commission counted at least 657 deaths there and held past military governments responsible.",
+          "source": "s13"
+        },
+        {
+          "year": "May 1980",
+          "title": "The Gwangju uprising",
+          "text": "The military junta led by General Chun Doo-hwan sent troops against pro-democracy protesters in Gwangju. Hundreds of civilians were killed. In the 1990s Chun was convicted of mutiny and treason and sentenced to death, then had the sentence reduced and was pardoned in 1997. Chun denied sending the troops.",
+          "source": "s14",
+          "also": [
+            "s15"
+          ]
+        },
+        {
+          "year": "June 1987",
+          "title": "The June democracy movement",
+          "text": "Police tortured the student Park Jong-chul to death in January 1987 and first denied it. Mass protests followed in June, and another student, Lee Han-yeol, was fatally hit by a tear gas canister. On June 29 the ruling party agreed to direct presidential elections.",
+          "source": "s16"
+        },
+        {
+          "year": "1955 to 1999",
+          "title": "Children sent abroad for adoption",
+          "text": "More than 140,000 children were sent overseas. In 2025 the truth commission found that the government was accountable for fraud, including false papers that called children orphans and switched identities. President Lee Jae-myung apologized in October 2025.",
+          "source": "s17"
+        },
+        {
+          "year": "December 3, 2024, and after",
+          "title": "Martial law for six hours",
+          "text": "President Yoon Suk Yeol declared martial law and sent troops to parliament, which voted it down within hours. Yoon was removed from office. In February 2026 a court sentenced Yoon to life in prison for leading an insurrection. Yoon maintains his innocence. A ruling on the appeal is due on January 26, 2027.",
+          "source": "s18",
+          "also": [
+            "s19"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "The Japanese Invasion of Korea, 1592-8 CE",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/article/1398/the-japanese-invasion-of-korea-1592-8-ce/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Japanese Imperialism and Colonialism",
+          "publisher": "University of Pittsburgh, Japan essays",
+          "url": "https://www.japanpitt.pitt.edu/essays-and-articles/history/japanese-imperialism-and-colonialism?page=5",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Details of Exchanges Between Japan and the Republic of Korea Regarding the Comfort Women Issue (2014), including the text of the Kono Statement of Aug 4, 1993",
+          "publisher": "Ministry of Foreign Affairs of Japan",
+          "url": "https://www.mofa.go.jp/files/100002846.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Report on the mission to the DPRK, the Republic of Korea and Japan on the issue of military sexual slavery in wartime (E/CN.4/1996/53/Add.1)",
+          "publisher": "UN Commission on Human Rights, Special Rapporteur Radhika Coomaraswamy",
+          "url": "https://hrlibrary.umn.edu/commission/country52/53-add1.htm",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "The Massacres at Mt. Halla: Sixty Years of Truth Seeking in South Korea (Hun Joon Kim, Cornell University Press, 2014)",
+          "publisher": "Project MUSE",
+          "url": "https://muse.jhu.edu/book/43596",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Wartime civilian massacres confirmed (Do Je-hae, November 26, 2009)",
+          "publisher": "The Korea Times",
+          "url": "https://www.koreatimes.co.kr/southkorea/20091126/wartime-civilian-massacres-confirmed",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s7",
+          "tier": 1,
+          "title": "Korean War Atrocities: Report of the Committee on Government Operations, U.S. Senate (January 1954), transcribed excerpts",
+          "publisher": "State Historical Society of Iowa",
+          "url": "https://history.iowa.gov/sites/default/files/history-education-pss-korea-atrocities-transcription-excerpts.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "Resolution Adopted by the United Nations Security Council, June 25, 1950 (Foreign Relations of the United States, 1950, Vol. VII)",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/historicaldocuments/frus1950v07/d84",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Report on No Gun Ri incident (January 11, 2001)",
+          "publisher": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/nation/media-jan-june01-nogunri_01-11",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "Statement on the Korean War incident at No Gun Ri (Public Papers of the Presidents, William J. Clinton, 2000-2001, Book III)",
+          "publisher": "U.S. Government Publishing Office",
+          "url": "https://www.govinfo.gov/content/pkg/PPP-2000-book3/html/PPP-2000-book3-doc-pg2892.htm",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Court of appeals confirms Korean gov't compensation for Vietnam massacre victim (January 17, 2025)",
+          "publisher": "The Korea Times (Yonhap)",
+          "url": "https://www.koreatimes.co.kr/southkorea/politics/20250117/korean-govt-to-compensate-vietnam-war-massacre-victim-court-confirms",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Yokohama and Seoul: Dealing With Crimes of State in Japan and South Korea (January 2007)",
+          "publisher": "The Asia-Pacific Journal: Japan Focus",
+          "url": "https://apjjf.org/gavan-mccormack/2339/article",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "South Korea military gov'ts blamed for abuses, deaths at facility (August 24, 2022)",
+          "publisher": "Al Jazeera (AP)",
+          "url": "https://www.aljazeera.com/news/2022/8/24/south-korea-military-govts-blamed-for-abuses-deaths-at-facility",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "The Gwangju Uprising: A Battle over South Korea's History (July 17, 2017)",
+          "publisher": "Wilson Center",
+          "url": "https://www.wilsoncenter.org/blog-post/the-gwangju-uprising-battle-over-south-koreas-history",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Former South Korean military dictator Chun Doo-hwan dies at 90 (November 23, 2021)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/11/23/former-south-korean-military-dictator-chun-doo-hwan-dies-at-90",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "How Korea's democracy grows: 1987 Vs 2017 (June 8, 2017)",
+          "publisher": "The Korea Times",
+          "url": "https://www.koreatimes.co.kr/southkorea/politics/20170608/how-koreas-democracy-grows-1987-vs-2017-photos",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "South Korea president apologises for abusive foreign adoption scheme (October 2, 2025)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2025/10/2/south-korea-president-apologises-for-abusive-foreign-adoption-scheme",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "South Korea's ex-President Yoon gets life in prison for insurrection (February 19, 2026)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/2/19/south-koreas-ex-president-yoon-suk-yeol-found-guilty-of-insurrection",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 2,
+          "title": "South Korean ex-president Yoon wins funding case but life sentence appeal looms (December 24, 2026)",
+          "publisher": "Newswav",
+          "url": "https://newswav.com/article/south-korean-ex-president-yoon-wins-funding-case-but-life-sentence-appeal-l-A2612_GbNfBJ",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Poland": {
+      "summary": "Erased from the map for 123 years, occupied by Nazi Germany and the Soviet Union, the site of the Holocaust's killing centers, then Communist rule, Solidarity, and hard questions about violence by Poles as well as against them.",
+      "turning_points": [
+        {
+          "year": "1772 to 1918",
+          "title": "The partitions",
+          "text": "Russia, Prussia and Austria divided Poland among themselves in 1772, 1793 and 1795. The second partition came after Poland adopted a reforming constitution in 1791. The country did not exist as a state again until 1918.",
+          "source": "s1",
+          "also": [
+            "s2"
+          ]
+        },
+        {
+          "year": "1939 to 1945",
+          "title": "Two invasions and the German occupation",
+          "text": "Germany attacked on September 1, 1939, and the Soviet army invaded from the east on September 17. The Germans shot thousands of teachers, priests and other leaders, sent at least 1.5 million people to forced labor, and killed an estimated 1.8 to 1.9 million non-Jewish Polish civilians.",
+          "source": "s3"
+        },
+        {
+          "year": "1940",
+          "title": "The Katyn massacre",
+          "text": "In April and May 1940 the Soviet secret police shot thousands of Polish officers, police and professionals on an order approved by Stalin. The order covered 21,857 people. The Soviet Union blamed Germany until 1990.",
+          "source": "s4",
+          "event": "katyn-massacre"
+        },
+        {
+          "year": "1941 to 1945",
+          "title": "The Holocaust",
+          "text": "The Germans murdered at least 3 million Jewish citizens of Poland. They built killing centers on occupied Polish soil, among them Auschwitz-Birkenau, Treblinka, Sobibor, Belzec, Chelmno and Majdanek, and deported Jews there from across Europe.",
+          "source": "s3",
+          "also": [
+            "s5"
+          ],
+          "event": "holocaust"
+        },
+        {
+          "year": "July 10, 1941",
+          "title": "The Jedwabne massacre",
+          "text": "Soon after German troops took the town, Polish residents of Jedwabne and nearby villages murdered their Jewish neighbors, burning many alive in a barn. The toll is disputed: it runs from several hundred to 1,600. A Polish state investigation found that Poles did the killing, encouraged by the Germans. The president apologized in 2001.",
+          "source": "s6",
+          "also": [
+            "s7"
+          ]
+        },
+        {
+          "year": "1943",
+          "title": "The Volhynia massacres",
+          "text": "The Ukrainian Insurgent Army attacked Polish villages in German-occupied Volhynia, now in western Ukraine. Polish historians put the dead at up to 100,000 and call it genocide. Ukrainian historians cite a lower toll, call it a tragedy, and accuse Polish forces of killing tens of thousands of Ukrainian civilians in reprisal.",
+          "source": "s8"
+        },
+        {
+          "year": "August 1 to October 2, 1944",
+          "title": "The Warsaw Uprising",
+          "text": "The Polish underground rose against the Germans and held out for 63 days. German forces murdered about 40,000 people in the Wola district in three days. More than 180,000 people died, and the Germans then destroyed most of the city. The Red Army, across the river, did not intervene.",
+          "source": "s9"
+        },
+        {
+          "year": "1945 to 1947",
+          "title": "Expulsions after the war",
+          "text": "Polish and Soviet authorities drove out Germans, and more than 3.5 million were moved to occupied Germany. Estimates of the dead vary widely, and one study's best estimate is 400,000. In 1947 the army forced about 141,000 Ukrainians from their homes in Operation Vistula.",
+          "source": "s10"
+        },
+        {
+          "year": "July 4, 1946",
+          "title": "The Kielce pogrom",
+          "text": "A mob that included police officers and soldiers killed more than 40 Jews in Kielce, a year after the war. It convinced many Holocaust survivors that they had no future in Poland, and many left.",
+          "source": "s11"
+        },
+        {
+          "year": "1967 to 1968",
+          "title": "The antisemitic campaign",
+          "text": "After student protests, the Communist authorities ran a propaganda campaign against 'Zionists' and purged Jews from their jobs. About 13,000 Jews left Poland and were stripped of their citizenship.",
+          "source": "s12"
+        },
+        {
+          "year": "1980 to 1989",
+          "title": "Solidarity and martial law",
+          "text": "Strikes in 1980 created Solidarity, a free trade union led by Lech Wałęsa. In December 1981 General Wojciech Jaruzelski banned it and imposed martial law. About 10,000 people were interned, and estimates of the dead run from several dozen to more than 100. Talks in 1989 led to elections in which Solidarity won 160 of the 161 lower-house seats open to it.",
+          "source": "s13",
+          "also": [
+            "s14"
+          ],
+          "event": "solidarity-poland"
+        },
+        {
+          "year": "2021 to today",
+          "title": "The border with Belarus",
+          "text": "Polish officers have forced people back into Belarus without hearing their claims, sometimes violently, according to Human Rights Watch. A monitoring group counted 87 deaths on both sides of the border from September 2021 to October 2024. In March 2025 Poland suspended the right to claim asylum there. It says Belarus is using migrants as a weapon.",
+          "source": "s15",
+          "also": [
+            "s16"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "The Partitions of Poland, 1772-1795",
+          "publisher": "German History in Documents and Images",
+          "url": "https://germanhistorydocs.org/the-holy-roman-empire-1648-1815/the-partitions-of-poland-1772-1795",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Partitions of Poland",
+          "publisher": "Ohio State University, Exploring Poland",
+          "url": "https://u.osu.edu/poland/history/partitions-of-poland",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Polish Victims",
+          "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+          "url": "https://encyclopedia.ushmm.org/content/en/article/polish-victims",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Stalin's Killing Field (Benjamin B. Fischer, Studies in Intelligence vol. 43 no. 3, 1999-2000)",
+          "publisher": "CIA Center for the Study of Intelligence",
+          "url": "https://www.cia.gov/resources/csi/studies-in-intelligence/archives/vol-43-no-3/stalins-killing-field",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Documenting Numbers of Victims of the Holocaust and Nazi Persecution",
+          "publisher": "United States Holocaust Memorial Museum",
+          "url": "https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Two-year Investigation Confirms Role Played by Poles in Wartime Massacre (July 11, 2002)",
+          "publisher": "Jewish Telegraphic Agency",
+          "url": "https://www.jta.org/archive/two-year-investigation-confirms-role-played-by-poles-in-wartime-massacre",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "The anniversary of the Jedwabne massacre",
+          "publisher": "POLIN Museum of the History of Polish Jews",
+          "url": "https://www.polin.pl/en/anniversary-jedwabne-massacre",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Genocide or tragedy? Ukraine, Poland at odds over Volyn massacre of 1943 (July 19, 2025)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/features/2025/7/19/genocide-or-tragedy-ukraine-poland-at-odds-over-volyn-massacre-of-1943",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Warsaw Uprising",
+          "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+          "url": "https://encyclopedia.ushmm.org/content/en/article/the-warsaw-polish-uprising",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Poland: Post-WWII assaults on minorities",
+          "publisher": "World Peace Foundation, Tufts University",
+          "url": "https://sites.tufts.edu/atrocityendings/?p=100",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Kielce Pogrom",
+          "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+          "url": "https://encyclopedia.ushmm.org/content/en/timeline-event/kielce-pogrom",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "March '68. Historical facts",
+          "publisher": "POLIN Museum of the History of Polish Jews",
+          "url": "https://polin.pl/en/march-68",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Making the History of 1989: Introductory Essay, Poland",
+          "publisher": "Roy Rosenzweig Center for History and New Media, George Mason University",
+          "url": "https://1989.rrchnm.org/exhibits/intro/poland.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Poland marks 44 years since imposition of martial law (December 2025)",
+          "publisher": "Polish Radio",
+          "url": "https://www.polskieradio.pl/395/7784/artykul/3620676,poland-marks-44-years-since-imposition-of-martial-law",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Poland: Brutal Pushbacks at Belarus Border (December 10, 2024)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2024/12/10/poland-brutal-pushbacks-belarus-border",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Poland 2025",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/location/europe-and-central-asia/western-central-and-south-eastern-europe/poland/report-poland/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Mexico": {
+      "summary": "The Aztec empire and the Spanish conquest, half its territory lost to the United States, a revolution, decades of state violence against dissent, and more than 130,000 people missing.",
+      "turning_points": [
+        {
+          "year": "1519 to 1521",
+          "title": "The Spanish conquest",
+          "text": "Hernán Cortés and his Indigenous allies massacred people at Cholula in 1519, and Spanish soldiers attacked unarmed worshippers in Tenochtitlan in 1520. The Aztec capital fell on August 13, 1521, after a siege.",
+          "source": "s1",
+          "also": [
+            "s2",
+            "s3"
+          ],
+          "event": "conquest-of-mexico"
+        },
+        {
+          "year": "1520 to 1600",
+          "title": "Epidemics",
+          "text": "Smallpox arrived in 1520 and killed rulers and commoners alike. Over the century the Indigenous population of central Mexico fell by more than half, and probably by more than three quarters.",
+          "source": "s4",
+          "event": "colonization-of-the-americas"
+        },
+        {
+          "year": "1810 to 1829",
+          "title": "Independence and the end of slavery",
+          "text": "Mexico won its independence from Spain in 1821 after a long war that began in 1810. In 1829 President Vicente Guerrero, a man of African descent, formally abolished slavery.",
+          "source": "s5"
+        },
+        {
+          "year": "1846 to 1848",
+          "title": "War with the United States",
+          "text": "U.S. forces took Mexico City in September 1847. Some U.S. volunteers committed abuses against civilians. The treaty of February 2, 1848 gave the United States nearly half of Mexico's territory.",
+          "source": "s6",
+          "event": "mexican-american-war"
+        },
+        {
+          "year": "1870s to 1911",
+          "title": "The war on the Yaqui",
+          "text": "Governments waged a long campaign against the Yaqui people of Sonora. Under President Porfirio Díaz, many were sent into forced labor on plantations in Yucatán and Oaxaca. One estimate says more than 10,000 were killed. In September 2021 the government asked for forgiveness.",
+          "source": "s7"
+        },
+        {
+          "year": "1910 to 1920",
+          "title": "The Mexican Revolution",
+          "text": "A revolt against Díaz began in November 1910 and grew into a civil war. More than a million people were killed. The constitution of 1917 promised land reform and workers' rights.",
+          "source": "s8",
+          "also": [
+            "s9"
+          ]
+        },
+        {
+          "year": "May 13 to 15, 1911",
+          "title": "The Torreón massacre",
+          "text": "When revolutionary troops took the city of Torreón, 303 Chinese men, women and children were killed. Reparations were agreed but never paid. The president apologized in May 2021.",
+          "source": "s10"
+        },
+        {
+          "year": "October 2, 1968",
+          "title": "The Tlatelolco massacre",
+          "text": "A student protest in Mexico City ended in a storm of gunfire, ten days before the Olympics. Witnesses blamed the president's security forces, and the government blamed extremists. Researchers have confirmed 44 deaths in the archives. A figure of about 300 is often repeated but has no documents behind it.",
+          "source": "s11",
+          "also": [
+            "s12"
+          ],
+          "event": "tlatelolco-massacre"
+        },
+        {
+          "year": "1971",
+          "title": "The Corpus Christi massacre",
+          "text": "On June 10, 1971 a paramilitary group attacked student marchers in Mexico City and killed dozens. In 2004 a special prosecutor charged former president Luis Echeverría with genocide over this and Tlatelolco. Echeverría was eventually cleared.",
+          "source": "s13"
+        },
+        {
+          "year": "December 22, 1997",
+          "title": "The Acteal massacre",
+          "text": "Paramilitaries killed 45 Indigenous people, 18 of them children, who had taken refuge in Acteal, Chiapas. In 2020 the government accepted responsibility for the state's failures and apologized. The victims' group still wants those who planned it put on trial.",
+          "source": "s14"
+        },
+        {
+          "year": "2006 to today",
+          "title": "The war on the cartels",
+          "text": "In December 2006 President Felipe Calderón sent the army against the drug cartels. Mexico has recorded more than 463,000 homicides since that year. Rights groups accuse soldiers, police and cartels of torture, killings and disappearances.",
+          "source": "s15"
+        },
+        {
+          "year": "September 26, 2014",
+          "title": "The 43 students of Ayotzinapa",
+          "text": "Forty-three student teachers vanished in Iguala after they were attacked by a cartel working with security forces and officials. In 2022 a government truth commission called it a 'state crime.' The remains of three have been identified. A former governor was arrested in August 2026, accused of hiding evidence.",
+          "source": "s16",
+          "also": [
+            "s17"
+          ]
+        },
+        {
+          "year": "2026",
+          "title": "The missing",
+          "text": "More than 132,400 people are missing. In April 2026 a UN committee found well-founded indications of crimes against humanity, though no federal policy of disappearances. It asked for the matter to go to the UN General Assembly. The government called the report partial and biased.",
+          "source": "s18"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Morir de mala muerte: De la cumbre del Popocatépetl al juicio por la matanza de Cholula (Gibran Bautista y Lugo)",
+          "publisher": "Noticonquista, UNAM",
+          "url": "https://www.noticonquista.unam.mx/sites/default/files/2019-10/lugo_-_matanza_de_cholula_-_final.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Mexica account of the Cholula massacre (Florentine Codex, Book 12, ch. 11), from Nancy Fitch, The Conquest of Mexico",
+          "publisher": "American Historical Association",
+          "url": "https://www.historians.org/resource/mexica-account-of-cholula-massacre/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s3",
+          "tier": 3,
+          "title": "Remembering the Toxcatl Massacre (Bérénice Gaillemin, 2020)",
+          "publisher": "Smarthistory",
+          "url": "https://smarthistory.org/toxcatl-massacre",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Spanish and Nahuatl Views on Smallpox and Demographic Catastrophe in the Conquest of Mexico (Robert McCaa)",
+          "publisher": "University of Minnesota",
+          "url": "https://users.pop.umn.edu/~rmccaa/vircatas/vir6.htm",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Black Mexico and the War of Independence (February 17, 2020)",
+          "publisher": "JSTOR Daily",
+          "url": "https://daily.jstor.org/black-mexico-and-the-war-of-independence",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "The Occupation of Mexico, May 1846–July 1848 (Stephen A. Carney, CMH Pub 73-3)",
+          "publisher": "U.S. Army Center of Military History",
+          "url": "https://www.army.mil/cmh-pg/brochures/Occupation/Occupation.htm",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "AMLO apologizes to Yaqui nation, boosts Justice Plan (October 15, 2021)",
+          "publisher": "Pie de Página",
+          "url": "https://piedepagina.mx/amlo-apologizes-to-yaqui-nation-boosts-justice-plan/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "The Mexican Revolution (Alejandro Quintana)",
+          "publisher": "OER Project",
+          "url": "https://www.oerproject.com/OER-Materials/OER-Media/HTML-Articles/AP-World-History/Unit7/The-Mexican-Revolution",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 1,
+          "title": "The End of the Revolution and its Consequences",
+          "publisher": "Library of Congress",
+          "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/end-of-the-revolution-and-its-consequences.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Mexican president apologizes for 1911 massacre of Chinese (May 17, 2021)",
+          "publisher": "NY1 (AP)",
+          "url": "https://www.ny1.com/nyc/all-boroughs/ap-top-news/2021/05/17/mexican-president-apologizes-for-1911-massacre-of-chinese",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "The Dead of Tlatelolco (October 1, 2006)",
+          "publisher": "National Security Archive, George Washington University",
+          "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB201/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Tlatelolco Massacre: Declassified US Documents on Mexico and the Events of 1968",
+          "publisher": "National Security Archive (George Washington University)",
+          "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB10/intro.htm",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Echeverría's Legacy of \"Co-opt and Control\" (September 30, 2022)",
+          "publisher": "National Security Archive, George Washington University",
+          "url": "https://nsarchive.gwu.edu/briefing-book/mexico/2022-09-30/echeverrias-legacy-co-opt-and-control",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Government apologizes for its role in Acteal massacre of 1997 (September 4, 2020)",
+          "publisher": "Mexico News Daily",
+          "url": "https://mexiconewsdaily.com/news/government-apologizes-for-its-role-in-acteal-massacre",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Mexico's Long War: Drugs, Crime, and the Cartels",
+          "publisher": "Council on Foreign Relations",
+          "url": "https://www.cfr.org/backgrounder/mexicos-long-war-drugs-crime-and-cartels?facet=app&mode=dark",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Retired judge arrested in connection with disappearance and presumed murders of 43 students in Mexico (May 15, 2025)",
+          "publisher": "CBS News (AFP)",
+          "url": "https://www.cbsnews.com/news/retired-judge-arrested-mass-disappearance-students-mexico",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "More than a decade after 43 students vanished in Mexico, ex-governor arrested, accused of cover-up (August 6, 2026)",
+          "publisher": "NY1 (AP)",
+          "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/08/06/more-than-a-decade-after-43-students-vanished-in-mexico-ex-governor-arrested-accused-of-cover-up",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "Mexico rejects UN findings that country's enforced disappearances are crimes against humanity (April 3, 2026)",
+          "publisher": "Mexico News Daily",
+          "url": "https://mexiconewsdaily.com/news/un-report-enforced-disappearances-crimes-against-humanity/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
     }
   },
   "us_states": {
