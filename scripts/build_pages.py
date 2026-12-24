@@ -41,7 +41,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261231a"
+ASSET_V = "20261231q"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -182,6 +182,11 @@ def write_progress(base):
     import build_progress
     seo = seo_head(base, "Acts of Humanity", "What people did to stop harm, answer for it and protect each other, what those acts left undone, and a source for each.", "progress.html", f"{base}assets/og/site.jpg", "website")
     return build_progress.write(site_header("", "progress.html"), seo, ASSET_V)
+
+def write_power(base):
+    import build_power
+    seo = seo_head(base, "Power and Accountability", "Who held power, what they did with it, and what happened to those responsible for documented harm. Every line links to its source.", "power.html", f"{base}assets/og/site.jpg", "website")
+    return build_power.write(site_header("", "power.html"), seo, ASSET_V)
 
 def write_sources(base):
     import build_sources
@@ -605,6 +610,7 @@ def main():
     print(f"Wrote gaza-timeline.html: {write_timeline(base)} events")
     print(f"Wrote now.html: {write_now(base)} developing records")
     print(f"Wrote progress.html: {write_progress(base)} acts")
+    print(f"Wrote power.html: {write_power(base)} people")
     print(f"Wrote history/: {len(histories)} country and state histories")
     print(f"Wrote research.html: {write_sources(base)} places we cite")
     print(f"Wrote about.html: {write_about(base)} translated lines")
