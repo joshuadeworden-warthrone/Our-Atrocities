@@ -80,6 +80,11 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-6.log 2>&1 &
           sleep 1
           node scripts/test_workspace.mjs
+      - name: Check Country Histories
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-6.log 2>&1 &
+          sleep 1
+          node scripts/test_history.mjs
       - name: Exercise the Report a mistake form and the corrections list
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-6.log 2>&1 &
