@@ -173,6 +173,11 @@ def write_now(base):
     seo = seo_head(base, "Now: what is still happening", "What is still happening, which cases are in court and what comes next, with a date and a source for every update.", "now.html", f"{base}assets/og/site.jpg", "website")
     return build_now.write(site_header("", "now.html"), seo, ASSET_V)
 
+def write_histories(base):
+    import build_history
+    seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
+    return build_history.write({"header": site_header("../", "history/index.html"), "seo": seo, "version": ASSET_V})
+
 def write_progress(base):
     import build_progress
     seo = seo_head(base, "Acts of Humanity", "What people did to stop harm, answer for it and protect each other, what those acts left undone, and a source for each.", "progress.html", f"{base}assets/og/site.jpg", "website")
@@ -314,46 +319,6 @@ def index_body(events):
         b.append(f"<h2 id='good'>The good ({len(good)})</h2><ul>" + "".join(row(e) for e in sorted(good, key=year)) + "</ul>")
     return "\n".join(b)
 
-def slug(n):
-    return re.sub(r"[^a-z0-9]+", "-", str(n).lower()).strip("-")
-
-US_STATES = []
-
-def state_of(e):
-    """Best guess at the U.S. state an event's marker sits in, from its location name (the globe uses the map shapes)."""
-    loc = e.get("location", {})
-    if "United States" not in str(loc.get("country", "")) and "U.S." not in str(loc.get("country", "")):
-        return ""
-    text = re.sub(r"Washington,? D\.?C\.?", "", str(loc.get("name", ""))).replace("New York City", "New York")
-    for st in sorted(US_STATES, key=len, reverse=True):
-        if re.search(r"\b" + re.escape(st) + r"\b", text):
-            return st
-    return ""
-
-def tp_year(t):
-    """Sort key for a turning point: the first year in its 'year' text (BCE counts as negative)."""
-    s = str(t.get("year", ""))
-    nums = re.findall(r"\d{1,4}", s)
-    if not nums: return 99999
-    y = int(next((n for n in nums if len(n) >= 3), nums[0]))  # skip day numbers such as "October 10, 1911"
-    head = re.split(r" to |–|-", s)[0]
-    bce = "BCE" in head or ("BCE" in s and not re.search(r"(?<!B)CE\b", s))
-    return -y if bce else y
-
-def tp_span(tps):
-    """'1600 BCE–1976' style range from the first and last turning points."""
-    if len(tps) < 2: return ""
-    def end(t, first):
-        parts = re.split(r" to |–| and ", str(t["year"]))
-        seg = (parts[0] if first else parts[-1]).strip()
-        m = re.fullmatch(r"(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|Winter|Spring|Summer|Autumn|Fall) )?(?:\d{1,2}(?: and \d{1,2})?, )?(\d{3,4})", seg)  # "October 10, 1911" -> 1911
-        if m: seg = m.group(1)
-        seg = re.sub(r"^(About|about|By|Before|After|c\.) ", lambda x: "c. " if x.group(1).lower() in ("about", "c.") else x.group(0), seg)
-        if first and tp_year(t) < 0 and "BCE" not in seg: seg += " BCE"
-        return seg
-    a, b = end(tps[0], True), end(tps[-1], False)
-    return "" if a == b else f"{a}–{b}"
-
 def last_change(x):
     """The day a record last changed, from its change log. The day it was last checked is not a change."""
     return max([c.get("date", "") for c in x.get("changelog") or []] or [""])
@@ -362,7 +327,7 @@ def cite_button(title, path, date=""):
     return f'<p class="cite-row"><button type="button" class="btn" data-cite-title="{e_(title)}" data-cite-path="{e_(path)}" data-cite-date="{e_(date)}">Cite this page</button></p>'
 
 def hist_page(title, desc, body, canonical, root="../", script="", dated=""):
-    """A history page in the site's research design (same header, fonts and colours as the Library and Collections)."""
+    """The page of a leader or public figure, in the site's research design (same header, fonts and colours as the Library and Collections)."""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
@@ -379,112 +344,6 @@ def hist_page(title, desc, body, canonical, root="../", script="", dated=""):
 <script defer src="{root}assets/js/shared-navigation.js?v={ASSET_V}"></script><script defer src="{root}assets/js/cite.js?v={ASSET_V}"></script>{script}
 </body></html>
 """
-
-def hist_events(name, events, state=False):
-    if state:
-        return [e for e in events if state_of(e) == name], []
-    here = [e for e in events if name in [c.strip() for c in str(e["location"].get("country", "")).split(";")]]
-    resp = [e for e in events if any(r.get("party") == name for r in e.get("responsible", [])) and e not in here]
-    return here, resp
-
-def era_of(e):
-    y = year(e)
-    for lo, hi, label in ERAS:
-        if lo <= y <= hi: return label
-    return "Undated"
-
-def event_rows(evs):
-    """Events grouped by era, as compact linked rows with type and review status."""
-    out, by = [], {}
-    for e in sorted(evs, key=year):
-        by.setdefault(era_of(e), []).append(e)
-    for era, group in by.items():
-        opened = " open" if len(group) <= 12 or len(by) == 1 else ""
-        out.append(f"<details class='hist-era'{opened}><summary><h3>{e_(era)} <span>{len(group)}</span></h3></summary><ul class='hist-events'>")
-        for e in group:
-            ty = e.get("type") or {}
-            ty = ty.get("primary", "") if isinstance(ty, dict) else str(ty)
-            t = TYPE_LABELS.get(ty, ty.replace("-", " ").capitalize())
-            st = "" if e.get("status", "published") == "published" else "<span class='chip review'>Under review</span>"
-            out.append(f"<li><a href='../events/{e_(e['id'])}.html'><span class='hist-ev-date'>{e_(e['date'].get('display',''))}</span>"
-                       f"<span class='hist-ev-title'>{e_(e['title'])}</span><span class='hist-ev-meta'><span class='chip'>{e_(t)}</span>{st}</span></a></li>")
-        out.append("</ul></details>")
-    return "".join(out)
-
-def history_body(name, h, events, state=False, prev=None, nxt=None):
-    """A country's (or U.S. state's) general history: sourced timeline, the events on the map tied to it, and its sources."""
-    sources = h.get("sources", [])
-    num = {s["id"]: i + 1 for i, s in enumerate(sources)}
-    tps = sorted(h.get("turning_points", []), key=tp_year)
-    here, resp = hist_events(name, events, state)
-    span = tp_span(tps)
-    globe = f"../atlas.html#state={quote(name)}&from=all" if state else f"../atlas.html#country={quote(name)}&from=all"
-    kind = "U.S. state history" if state else "General history"
-    stats = [(len(tps), "turning points"), (len(here), "events on the map"), (len(sources), "sources")]
-    if resp: stats.insert(2, (len(resp), "events abroad"))
-    b = [f"<nav class='hist-crumbs' aria-label='Breadcrumb'><a href='index.html'>Country histories</a><span aria-hidden='true'>/</span>"
-         + (f"<a href='united-states.html'>United States</a><span aria-hidden='true'>/</span>" if state else "") + f"<span aria-current='page'>{e_(name)}</span></nav>",
-         f"<header class='hist-hero panel'><span class='eyebrow'>{kind}</span><h1>{e_(name)}</h1><p class='hist-summary'>{e_(h.get('summary', ''))}</p>",
-         f"<div class='hist-bar'><dl class='hist-stats'>" + "".join(f"<div><dt>{e_(l)}</dt><dd>{n}</dd></div>" for n, l in stats)
-         + (f"<div><dt>years covered</dt><dd class='hist-span'>{e_(span)}</dd></div>" if span else "") + "</dl>"
-         f"<div class='hist-actions'><a class='btn primary' href='{globe}'>See {e_(name)} on the globe</a>"
-         + (f"<a class='btn' href='#events'>Events on the map</a>" if here else "") + "</div></div>",
-         "<nav class='hist-jump' aria-label='Page sections'><a href='#timeline'>Timeline</a>" + ("<a href='#events'>Events on the map</a>" if here else "")
-         + ("<a href='#abroad'>Responsible abroad</a>" if resp else "") + "<a href='#sources'>Sources</a></nav></header>"]
-    b.append("<section class='hist-section' id='timeline'><div class='hist-section-head'><h2>Timeline</h2><p class='muted'>Turning points in order. Each cites a source listed at the bottom of the page.</p></div><ol class='hist-timeline'>")
-    for t in tps:
-        n = num.get(t.get("source"))
-        cite = f"<a class='hist-cite' href='#src-{n}' aria-label='Source {n}'>[{n}]</a>" if n else ""
-        link = f"<a class='hist-entry' href='../events/{e_(t['event'])}.html'>Read the full entry →</a>" if t.get("event") else ""
-        b.append(f"<li><span class='hist-year'>{e_(t['year'])}</span><div class='hist-card'><h3>{e_(t['title'])}</h3><p>{e_(t['text'])} {cite}</p>{link}</div></li>")
-    b.append("</ol></section>")
-    if here:
-        b.append(f"<section class='hist-section' id='events'><div class='hist-section-head'><h2>Events on the map in {e_(name)}</h2><p class='muted'>{len(here)} documented {'entry' if len(here)==1 else 'entries'}, by era.</p></div>{event_rows(here)}</section>")
-    if resp:
-        b.append(f"<section class='hist-section' id='abroad'><div class='hist-section-head'><h2>Events elsewhere where {e_(name)} was responsible</h2><p class='muted'>{len(resp)} {'entry' if len(resp)==1 else 'entries'} outside its borders.</p></div>{event_rows(resp)}</section>")
-    b.append("<section class='hist-section' id='sources'><div class='hist-section-head'><h2>Sources</h2><p class='muted'>Read the originals. Tiers follow our <a href='../methodology.html'>evidence standard</a>.</p></div><ol class='hist-sources'>")
-    for s in sources:
-        chk = f"Checked {e_(s['checked'])}" if s.get("checked") else "Not yet checked"
-        b.append(f"<li id='src-{num[s['id']]}'><a href='{e_(s['url'])}' rel='noopener'>{e_(s['title'])}</a><span>{e_(s.get('publisher',''))}</span>"
-                 f"<span class='hist-src-meta'><span class='chip'>{e_(TIERS.get(s.get('tier'), 'Source'))}</span>{chk}</span></li>")
-    b.append("</ol></section>")
-    if prev or nxt:
-        pre = "us-" if state else ""
-        b.append("<nav class='hist-pager' aria-label='More histories'>"
-                 + (f"<a href='{pre}{slug(prev)}.html'><small>Previous</small>{e_(prev)}</a>" if prev else "<span></span>")
-                 + "<a href='index.html' class='hist-all'>All histories</a>"
-                 + (f"<a href='{pre}{slug(nxt)}.html' class='next'><small>Next</small>{e_(nxt)}</a>" if nxt else "<span></span>") + "</nav>")
-    b.append("<p class='hist-note muted'>Spotted an error or a missing turning point? <a href='../report.html'>Tell us</a>.</p>")
-    return "\n".join(b)
-
-def history_index(hist, states, events):
-    """history/index.html: a filterable directory of every country and U.S. state history."""
-    def card(n, h, pre, state=False):
-        tps = sorted(h.get("turning_points", []), key=tp_year)
-        here, _ = hist_events(n, events, state)
-        span = tp_span(tps)
-        terms = " ".join([n, h.get("summary", "")] + [t.get("title", "") for t in tps]).lower()
-        return (f"<a class='hist-tile' href='{pre}{slug(n)}.html' data-terms='{e_(terms)}'><h3>{e_(n)}</h3><p>{e_(h.get('summary',''))}</p>"
-                f"<span class='hist-tile-meta'><span>{len(tps)} turning {'point' if len(tps) == 1 else 'points'}</span><span>{len(here)} {'event' if len(here) == 1 else 'events'}</span>{f'<span>{e_(span)}</span>' if span else ''}</span></a>")
-    body = ["<section class='hero hist-index-hero'><span class='eyebrow'>General history</span><h1>Country histories</h1>"
-            "<p>Sourced turning points for each country and U.S. state, next to the documented events on the map. Every point links to the record it comes from.</p></section>",
-            "<div class='searchbar hist-search'><label class='theia-field'><span class='theia-identity'><span class='theia-wordmark'>Theia</span><span>Find a history</span></span>"
-            "<span class='theia-input-wrap'><span class='theia-eye' aria-hidden='true'></span><input type='search' id='hist-query' autocomplete='off' placeholder='Find a country, state or turning point…'></span></label></div>",
-            "<p id='hist-count' class='muted' role='status'></p>",
-            f"<section class='hist-group' data-group><div class='hist-section-head'><h2>Countries</h2><p class='muted'>{len(hist)} histories</p></div><div class='hist-grid'>"
-            + "".join(card(n, hist[n], "") for n in sorted(hist)) + "</div></section>"]
-    if states:
-        body.append(f"<section class='hist-group' data-group><div class='hist-section-head'><h2>U.S. states</h2><p class='muted'>{len(states)} histories</p></div><div class='hist-grid hist-grid-states'>"
-                    + "".join(card(n, states[n], "us-", True) for n in sorted(states)) + "</div></section>")
-    body.append("<p class='hist-empty muted' hidden>No history matches. Try another name or event.</p>")
-    script = """<script>
-(function(){var q=document.getElementById('hist-query'),tiles=[].slice.call(document.querySelectorAll('.hist-tile')),count=document.getElementById('hist-count');
-var items=tiles.map(function(t){return {name:t.querySelector('h3').textContent,find:t.dataset.terms,tile:t};});
-function run(){var v=q.value.trim(),hit=v?Theia.rankList(v,items).items:items,shown=hit.length;tiles.forEach(function(t){t.hidden=true;});hit.forEach(function(x){x.tile.hidden=false;});
-document.querySelectorAll('[data-group]').forEach(function(g){g.hidden=!g.querySelector('.hist-tile:not([hidden])');});document.querySelector('.hist-empty').hidden=shown>0;count.textContent=v?shown+(shown===1?' history matches':' histories match'):'';}
-q.addEventListener('input',run);document.addEventListener('DOMContentLoaded',function(){if(location.hash.length>1){q.value=decodeURIComponent(location.hash.slice(1));run();}});})();
-</script><script defer src="../assets/js/theia.js?v=""" + ASSET_V + """"></script>"""
-    return "\n".join(body), script
 
 def ordinal(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
@@ -724,23 +583,9 @@ def main():
         for i, l in enumerate(group):
             title = l["name"] + (": the good and the bad of a presidency" if kind == "president" else ": the good and the bad")
             (pdir / f"{l['id']}.html").write_text(hist_page(title, describe(l.get("summary", l["name"])), leader_body(l, by_id, group[i-1] if i else None, group[i+1] if i + 1 < len(group) else None), f"people/{l['id']}.html", dated=last_change(l)), encoding="utf-8")
-    hist_path = ROOT / "data" / "history.json"
-    hdata = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else {}
-    hist, states = hdata.get("countries", {}), hdata.get("us_states", {})
-    US_STATES[:] = list(states)
-    hdir = ROOT / "history"; hdir.mkdir(exist_ok=True)
-    names = sorted(hist)
-    for i, name in enumerate(names):
-        h = hist[name]
-        (hdir / f"{slug(name)}.html").write_text(hist_page(f"{name}: general history", h.get("summary", ""), history_body(name, h, events, prev=names[i-1] if i else None, nxt=names[i+1] if i+1 < len(names) else None), f"history/{slug(name)}.html"), encoding="utf-8")
-    snames = sorted(states)
-    for i, name in enumerate(snames):
-        h = states[name]
-        (hdir / f"us-{slug(name)}.html").write_text(hist_page(f"{name}: state history", h.get("summary", ""), history_body(name, h, events, state=True, prev=snames[i-1] if i else None, nxt=snames[i+1] if i+1 < len(snames) else None), f"history/us-{slug(name)}.html"), encoding="utf-8")
-    ibody, iscript = history_index(hist, states, events)
-    (hdir / "index.html").write_text(hist_page("Country histories", "Sourced turning points in each country's and U.S. state's history, with the events on the map tied to it.", ibody, "history/index.html", script=iscript), encoding="utf-8")
+    histories = write_histories(base)
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}history/index.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html"] + [f"{base}history/{slug(n)}.html" for n in hist] + [f"{base}history/us-{slug(n)}.html" for n in states]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html"] + [base + path for path in histories]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
@@ -750,6 +595,7 @@ def main():
     print(f"Wrote gaza-timeline.html: {write_timeline(base)} events")
     print(f"Wrote now.html: {write_now(base)} developing records")
     print(f"Wrote progress.html: {write_progress(base)} acts")
+    print(f"Wrote history/: {len(histories)} country and state histories")
     import build_theia_index
     n, m, size = build_theia_index.build()
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")
