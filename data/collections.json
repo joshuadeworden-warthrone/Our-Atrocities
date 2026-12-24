@@ -86,7 +86,8 @@
     "description": "Investigations of documented covert activity and concealment.",
     "types": [
       "covert-program",
-      "covert-intervention"
+      "covert-intervention",
+      "concealment"
     ],
     "keywords": [
       "watergate",
@@ -121,7 +122,8 @@
     "title": "Environmental justice & public health",
     "description": "Research-supported examples of institutional wrongdoing and public health reforms.",
     "types": [
-      "environment-health"
+      "environment-health",
+      "industrial-disaster"
     ],
     "keywords": [
       "water",
@@ -169,6 +171,7 @@
     "types": [
       "genocide",
       "massacre",
+      "war",
       "war-crime"
     ],
     "keywords": []

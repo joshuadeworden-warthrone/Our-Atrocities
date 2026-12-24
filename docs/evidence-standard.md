@@ -39,13 +39,16 @@ Rules:
 5. **What is disputed.** Real disagreements among credible sources: numbers, intent, legal classification (for example "genocide" versus "massacre"), necessity. Present each side with its source. Do not invent balance where the record is settled.
 6. **Check for yourself.** Every source, its tier, and its archived link.
 
-## 4. Event types (filter values)
+## 4. Map categories (`type`, filter values)
+
+The category picks the marker and the filter group. It is not a finding. What a record is about, what wrongdoing it documents and what a court decided are separate fields: see section 16.
 
 | Type | Use when |
 |---|---|
 | Genocide | A court, commission, or scholarly consensus applies the term under the 1948 Convention definition. Otherwise put it in "What is disputed." |
 | Massacre | Mass killing of non-combatants in a single event or short span |
-| War crime | Violations of the laws of war: targeting civilians, killing prisoners, banned weapons |
+| War or military campaign | A whole war or a campaign inside it. Being listed here implies no crime; the specific abuses are named in the classification and in their own records |
+| War crime | A specific incident or group of crimes that broke the laws of war: targeting civilians, killing prisoners, banned weapons. Never a whole war, and never an event that ended before 1863, when the laws of war were first written down for an army |
 | Torture and detention abuse | Torture, abuse of detainees, black sites |
 | Forced removal and internment | Deportation, forced relocation, internment camps |
 | Enslavement and forced labor | |
@@ -54,7 +57,11 @@ Rules:
 | Covert intervention | Coups, assassinations, or support for abusive forces, documented by declassified records |
 | Conquest and occupation | Taking or ruling another people's territory by force or threat of force: invasion, annexation, military occupation. Record specific killings inside it as their own events and link them |
 | Protest and resistance | Organized response to any of the above (linked to the event it responds to) |
-| Covert program | A secret government program documented by declassified records, hearings or court findings (for example MKUltra, COINTELPRO) |
+| Covert program | A secret government program documented by declassified records, hearings or court findings (for example MKUltra, COINTELPRO). Never a disaster, a company's conduct or a crime by a private person |
+| Cover-up or deception | A government or company hid or misstated something important (for example Watergate, the tobacco industry) |
+| Industrial or health disaster | Mass harm from an industrial accident, pollution or a failed public service (for example Bhopal, Flint) |
+| Criminal case | A crime by private persons, or a prosecution (for example the Lincoln assassination) |
+| Claim or allegation under examination | Every unproven or disproven claim, and a record whose central allegation is not established |
 | Human experimentation | Experiments on people without informed consent (for example the Tuskegee study) |
 
 An event can have one primary type and up to two secondary types.
@@ -271,3 +278,38 @@ Rules:
 - The date shown is the date in the source's `link_status`. It is when the source was read, not when that one sentence was checked. Only a claim record gives a date for a sentence.
 - Start `link_status` with "opened and read" only when that is true. Any other opening words count as not fully read.
 - To move a statement up, cite it with `[sN]`, read the source, then add a claim record with the passage.
+
+## 16. Five separate classifications (Dec 24 2026)
+
+A record answers five different questions, and an answer to one is never used as an answer to another.
+
+| Question | Field | Rule |
+|---|---|---|
+| What is it about? (subject type) | `classification.subject` | War, disaster, policy, institution, investigation and so on. It implies no blame. |
+| What wrongdoing is documented? | `classification.misconduct` | Specific acts, never a verdict on a whole war, country or group. Each has a `kind` and a `quote` in the record's own words. |
+| How do historians describe it? | `classification.interpretation` | Whose view it is (`by`) and the words (`quote`), which may be the title of a listed source. |
+| What did a court or other competent authority decide? | `classification.legal` | A `status`, the named court or body (`by`) and the `quote`. |
+| Has our own review finished? | `status` | Draft, under review or published. |
+
+```json
+"classification": {
+  "subject": "disaster",
+  "misconduct": [ { "kind": "neglect", "quote": "Safety systems were not working" } ],
+  "legal": [ { "status": "convicted", "by": "Court in Bhopal (2010)", "quote": "Found guilty in June 2010 of causing death by negligence" } ],
+  "interpretation": [ { "by": "Who says it", "quote": "Words in the record" } ]
+}
+```
+
+Leave out an empty list. The keys and their English and Spanish labels are in `assets/js/classification.js`, and nowhere else is a new one added. The Spanish label also goes in `assets/js/prefs.js`.
+
+Rules:
+- **The same standard applies whoever is responsible.** Choose the subject and name the acts in the same way for every government, group and company.
+- **Misconduct belongs to the people who did it.** Never word a kind or a quote so that it blames a racial, religious or other identity group.
+- **An allegation is not a finding.** Add `"alleged": true` when the record says an act is alleged or disputed. It is shown apart, as "Alleged, not established", and filters for documented misconduct leave it out.
+- **No legal entry means only that none is recorded here.** The page says so, and says that this does not mean nobody was responsible. Charges, warrants and pending cases are never worded as findings.
+- **"Genocide" as a category** needs a legal finding or a named interpretation.
+- **Unproven and disproven claims** have only the subject `claim`. Their verdict and evidence sections say what is supported. A theory is neither false nor credible because of what it is about.
+- **Acts of Humanity** have only a subject.
+- Changing a category goes in the record's changelog.
+
+`node scripts/check_classification.mjs` checks all of this for every record and runs on every pull request.

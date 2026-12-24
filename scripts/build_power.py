@@ -160,7 +160,7 @@ def build(header, seo, version):
 <section class="pow-said" aria-labelledby="said-h"><h2 id="said-h" data-es="Lo que dijeron y lo que muestran los registros">What they said, and what the records show</h2><ul>{"".join(said)}</ul></section>
 <section class="now-records" id="records" aria-labelledby="records-h"><h2 id="records-h" data-es="Quienes tuvieron el poder">Everyone who held power</h2>
 <form class="now-refine" role="search" aria-label="Refine the people"><div class="now-tabs" role="group" aria-label="Role">{tabs}</div>
-<input type="search" id="pow-q" name="q" autocomplete="off" aria-label="Search these people" placeholder="Search a name, act or event" data-es-placeholder="Busque un nombre, un acto o un hecho">
+<span class="theia-input-wrap"><span class="theia-eye" aria-hidden="true"></span><input type="search" id="pow-q" name="q" autocomplete="off" aria-label="Search these people" placeholder="Search a name, act or event" data-es-placeholder="Busque un nombre, un acto o un hecho"></span>
 <div class="now-picks">{pick("tag", "On the record", "En el registro", "Anything", "Todo", "".join(f'<optgroup label="{e_(g["label"])}">' + "".join(option(t["id"], t["label"]) for t in g["tags"] if t["id"] in used) + "</optgroup>" for g in tags["groups"]))}
 {pick("era", "Era", "Época", "All years", "Todas", "".join(option(a, t) for a, _, t in ERAS))}
 {pick("party", "Party", "Partido", "Any party", "Todos", "".join(option(p, p) for p in PARTIES if p in there))}
@@ -180,7 +180,7 @@ def build(header, seo, version):
 <p><a href="report.html">Report a mistake</a> <a href="corrections.html">See our corrections</a> <a href="methodology.html">How we check records</a></p>
 <details class="pow-credits"><summary>{es("Portrait credits", "Créditos de los retratos")}</summary><p>The portraits are cropped here. Each person’s page shows the full one.</p><ul>{credits}</ul></details>
 <label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label></div></section>
-</main><footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer><script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/power.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
+</main><footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer><script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/theia.js{v}"></script><script defer src="assets/js/power.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
 """
 
 def write(header, seo, version):

@@ -41,6 +41,34 @@
       var m = new T.Mesh(geo('pyr', function () { return new T.ConeGeometry(1.05, 2.1, 4); }), mat(c, { flat: true }));
       m.rotation.x = Math.PI; return m;
     },
+    'war': function (c) {
+      // A shield.
+      var g = new T.Group();
+      g.add(new T.Mesh(geo('shield', function () {
+        var s = new T.Shape(); s.moveTo(-0.95, 0.95); s.lineTo(0.95, 0.95); s.lineTo(0.95, 0); s.quadraticCurveTo(0.85, -0.8, 0, -1.25); s.quadraticCurveTo(-0.85, -0.8, -0.95, 0); s.lineTo(-0.95, 0.95);
+        var x = new T.ExtrudeGeometry(s, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.08, bevelSegments: 2 }); x.center(); return x;
+      }), mat(c, { glow: 0.45, metal: 0.4 })));
+      return g;
+    },
+    'concealment': function (c) {
+      // Two stacked sheets, one partly covering the other.
+      var g = new T.Group(), sheet = geo('sheet', function () { return new T.BoxGeometry(1.3, 1.7, 0.14); });
+      var a = new T.Mesh(sheet, mat(c, { glow: 0.25 })), b = new T.Mesh(sheet, mat(c, { glow: 0.7 }));
+      a.position.set(-0.3, 0.22, -0.2); b.position.set(0.3, -0.22, 0.2); g.add(a); g.add(b); return g;
+    },
+    'industrial-disaster': function (c) {
+      // A works building with two chimneys.
+      var g = new T.Group(), m = mat(c, { glow: 0.45 }), stack = geo('chimney', function () { return new T.CylinderGeometry(0.2, 0.27, 1.6, 14); });
+      var base = new T.Mesh(geo('works', function () { return new T.BoxGeometry(1.9, 0.8, 0.9); }), m); base.position.y = -0.7; g.add(base);
+      [-0.5, 0.35].forEach(function (x) { var s = new T.Mesh(stack, m); s.position.set(x, 0.4, 0); g.add(s); }); return g;
+    },
+    'criminal-case': function (c) {
+      // A gavel.
+      var g = new T.Group(), m = mat(c, { glow: 0.45, metal: 0.4 });
+      var head = new T.Mesh(geo('gavel', function () { return new T.CylinderGeometry(0.42, 0.42, 1.4, 16); }), m), grip = new T.Mesh(geo('grip', function () { return new T.CylinderGeometry(0.12, 0.12, 1.8, 10); }), m);
+      head.rotation.z = Math.PI / 2; head.position.y = 0.65; grip.position.y = -0.35; g.add(head); g.add(grip); g.rotation.z = -Math.PI / 6; var w = new T.Group(); w.add(g); return w;
+    },
+    'claim': function (c) { return BUILDERS.theory(c); },
     'war-crime': function (c) {
       var g = new T.Group(), b = geo('bar', function () { return new T.BoxGeometry(0.42, 2.3, 0.42); });
       var a = new T.Mesh(b, mat(c)), d = new T.Mesh(b, mat(c));
@@ -157,7 +185,7 @@
     }
   };
   var GLYPHS = {
-    'genocide': '◆', 'massacre': '▼', 'war-crime': '✕', 'torture-detention': '▣', 'forced-removal': '➤',
+    'genocide': '◆', 'massacre': '▼', 'war': '⛨\uFE0E', 'concealment': '❐', 'industrial-disaster': '⚠\uFE0E', 'criminal-case': '§', 'claim': '?', 'war-crime': '✕', 'torture-detention': '▣', 'forced-removal': '➤',
     'enslavement-forced-labor': '⛓\uFE0E', 'repression': '⬢', 'famine': '◡', 'covert-intervention': '⬟', 'covert-program': '◉',
     'human-experimentation': '⬮', 'protest-resistance': '★', 'theory': '?', 'conquest-occupation': '⚑\uFE0E',
     'rights-law': '▥', 'welfare-opportunity': '⌂', 'humanitarian-aid': '✚', 'environment-health': '❦\uFE0E', 'redress-apology': '♥\uFE0E', 'justice-accountability': '⚖\uFE0E', 'science-security': '⚛\uFE0E'

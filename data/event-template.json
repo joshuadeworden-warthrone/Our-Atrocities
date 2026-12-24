@@ -6,6 +6,12 @@
   "date": { "start": "1968-03-16", "end": "1968-03-16", "display": "March 16, 1968" },
   "responsible": [ { "party": "United States", "unit": "Charlie Company, 1st Battalion, 20th Infantry Regiment" } ],
   "type": { "primary": "massacre", "secondary": ["war-crime"] },
+  "classification": {
+    "subject": "attack",
+    "misconduct": [ { "kind": "killing", "quote": "" } ],
+    "legal": [ { "status": "convicted", "by": "", "quote": "" } ],
+    "interpretation": [ { "by": "", "quote": "" } ]
+  },
   "scale": { "killed": { "low": 347, "high": 504 }, "affected": null, "notes": "" },
   "evidence_strength": "established",
   "content_warning": true,

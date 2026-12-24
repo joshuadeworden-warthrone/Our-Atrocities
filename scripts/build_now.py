@@ -27,7 +27,8 @@ REGIONS = {
     "Asia": ("Asia", "Myanmar;Afghanistan;Philippines;China;India;Pakistan;Bangladesh;Sri Lanka"),
 }
 EVIDENCE = {"established": "Established", "well-documented": "Well documented", "contested": "Contested"}
-KINDS = {"genocide": "Genocide", "massacre": "Massacre", "war-crime": "War crime", "torture-detention": "Torture and detention abuse", "forced-removal": "Forced removal",
+KINDS = {"genocide": "Genocide", "massacre": "Massacre", "war": "War or military campaign", "concealment": "Cover-up or deception", "industrial-disaster": "Industrial or health disaster", "criminal-case": "Criminal case",
+         "war-crime": "War crime", "torture-detention": "Torture and detention abuse", "forced-removal": "Forced removal",
          "repression": "Repression", "conquest-occupation": "Conquest and occupation", "protest-resistance": "Protest and resistance", "justice-accountability": "Justice and accountability",
          "famine": "Famine", "covert-intervention": "Covert intervention", "covert-program": "Covert program", "enslavement-forced-labor": "Enslavement and forced labor", "environment-health": "Environment and health"}
 # The part of the world the map shows. One degree of longitude is drawn narrower than one of latitude, as at 30 degrees north.
@@ -216,7 +217,7 @@ def build(header, seo, version):
 <section class="now-court" aria-labelledby="court-h"><header><h2 id="court-h" data-es="En los tribunales">In court</h2><p data-es="Una orden de arresto o un juicio es una acusación, no una condena.">A warrant or a trial is an accusation, not a finding of guilt.</p></header><div class="now-docket">{"".join(columns)}</div></section>
 <section class="now-records" id="records" aria-labelledby="records-h"><h2 id="records-h" data-es="Todos los registros en desarrollo">Every developing record</h2>
 <form class="now-refine" role="search" aria-label="Refine the records"><div class="now-tabs" data-key="status" role="group" aria-label="Status">{tabs}</div>
-<input type="search" id="now-q" name="q" autocomplete="off" aria-label="Search these records" placeholder="Search a place, person or court" data-es-placeholder="Busque un lugar, una persona o un tribunal">
+<span class="theia-input-wrap"><span class="theia-eye" aria-hidden="true"></span><input type="search" id="now-q" name="q" autocomplete="off" aria-label="Search these records" placeholder="Search a place, person or court" data-es-placeholder="Busque un lugar, una persona o un tribunal"></span>
 <div class="now-picks">{pick("region", "Region", "Región", "Everywhere", "Todo el mundo", [(r, r, s) for r, (s, _) in REGIONS.items() if any(ev["region"] == r for ev in records)])}
 {pick("kind", "Kind", "Tipo", "Every kind", "Todos", used(KINDS, lambda ev: ev["type"]["primary"]))}
 {pick("evidence", "Evidence", "Evidencia", "Any strength", "Cualquiera", used(EVIDENCE, lambda ev: ev["evidence_strength"]))}
@@ -230,7 +231,7 @@ def build(header, seo, version):
 <div><p>We last checked these records between {span}. Things may have changed since. {waiting} of the {len(records)} are still under review, which means we have not finished checking every sentence.</p>
 <p><a href="report.html">Report a mistake</a> <a href="corrections.html">See our corrections</a> <a href="methodology.html">How we check records</a></p>
 <label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label></div></section>
-</main><footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer><script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/now.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
+</main><footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer><script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/theia.js{v}"></script><script defer src="assets/js/now.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
 """
 
 def write(header, seo, version):
