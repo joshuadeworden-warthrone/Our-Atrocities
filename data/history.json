@@ -2915,6 +2915,1375 @@
           "link_status": "opened and read; claims checked 2026-12-24"
         }
       ]
+    },
+    "Iran": {
+      "summary": "An ancient empire, the Mongol conquest, foreign powers and a coup, the 1979 revolution, the war with Iraq, the crushing of protests at home, and the war of 2026.",
+      "turning_points": [
+        {
+          "year": "550 to 330 BCE",
+          "title": "The Achaemenid Persian Empire",
+          "text": "Cyrus II defeated the Medes in 550 BCE and later took Babylon. The empire he founded was the largest the ancient world had seen. It lasted until Alexander of Macedon conquered it.",
+          "source": "s1"
+        },
+        {
+          "year": "1221 to 1258",
+          "title": "The Mongol conquest",
+          "text": "Mongol armies conquered eastern Iran in 1221. A second and more devastating wave under Hülegü, a grandson of Genghis Khan, took the rest of Iran and then Baghdad by 1258. His dynasty, the Ilkhanids, ruled Iran until 1353 and converted to Islam in 1295.",
+          "source": "s2"
+        },
+        {
+          "year": "March 1739",
+          "title": "Nader Shah in Delhi",
+          "text": "Iran's ruler Nader Shah invaded India and occupied Delhi. After a rising against his soldiers, he ordered a massacre of the city's people.",
+          "source": "s3",
+          "event": "nader-shah-sack-of-delhi"
+        },
+        {
+          "year": "1906 to 1907",
+          "title": "A constitution, and two spheres of influence",
+          "text": "By the end of 1906 the Shah had decreed a constitution that created a parliament and put the monarch under the law. In 1907 Britain and Russia signed a convention that split Iran into two spheres of influence.",
+          "source": "s4"
+        },
+        {
+          "year": "1941 to 1946",
+          "title": "Britain and the Soviet Union invade",
+          "text": "British and Soviet troops invaded on August 25, 1941, citing German influence and needing a supply route to the Soviet Union. Reza Shah gave up the throne in September, and his son Mohammad Reza replaced him. The last Soviet troops left in May 1946.",
+          "source": "s5"
+        },
+        {
+          "year": "August 1953",
+          "title": "A coup planned by the CIA",
+          "text": "Two years after Iran nationalized its British-run oil industry, the CIA planned and carried out a covert operation, with British help, to overthrow Prime Minister Mohammad Mosaddeq. On August 19 police and army units loyal to the Shah, with crowds paid by the plotters, overthrew him.",
+          "source": "s6",
+          "also": [
+            "s7",
+            "s8"
+          ],
+          "event": "operation-ajax-iran-1953"
+        },
+        {
+          "year": "1978 to 1979",
+          "title": "The Islamic Revolution",
+          "text": "On September 8, 1978 security forces fired on a protest in Tehran's Jaleh Square and killed at least 100 people. The Shah left on January 16, 1979, Ayatollah Khomeini returned on February 1, and the old government fell on February 11. Voters then approved an Islamic Republic.",
+          "source": "s9"
+        },
+        {
+          "year": "1979 to 1981",
+          "title": "The U.S. embassy hostages",
+          "text": "On November 4, 1979 students overran the U.S. embassy in Tehran. They took 66 Americans hostage and held most of them for 444 days.",
+          "source": "s9",
+          "also": [
+            "s10"
+          ]
+        },
+        {
+          "year": "1980 to 1988",
+          "title": "The war with Iraq",
+          "text": "Iraq invaded on September 22, 1980. In 1986 the UN Security Council deplored the use of chemical weapons in the war. Official figures put Iran's dead at 155,000 to 184,000. Other estimates run to 750,000.",
+          "source": "s11",
+          "also": [
+            "s12"
+          ],
+          "event": "iran-iraq-war"
+        },
+        {
+          "year": "1988",
+          "title": "The prison massacres",
+          "text": "From late July to September 1988, Iran secretly executed at least 5,000 political prisoners, according to Amnesty International. It says they followed at least one secret order from Supreme Leader Khomeini, after an armed attack by an exiled opposition group. The authorities have refused to acknowledge the killings and played down their scale.",
+          "source": "s13"
+        },
+        {
+          "year": "November 2019",
+          "title": "The fuel price protests",
+          "text": "Protests over a sudden rise in fuel prices began on November 15, 2019. Amnesty International recorded 304 people killed in the crackdown, at least 23 of them children. Nearly all were shot with live ammunition by security forces.",
+          "source": "s14"
+        },
+        {
+          "year": "2022 to 2023",
+          "title": "Woman, Life, Freedom",
+          "text": "Mahsa (Jina) Amini, 22, died in custody in September 2022, and women and young people led months of protests. A UN fact-finding mission found the state responsible for Amini's death, cited 551 protesters killed, and found crimes against humanity.",
+          "source": "s15",
+          "also": [
+            "s16"
+          ],
+          "event": "woman-life-freedom-iran"
+        },
+        {
+          "year": "June 2025",
+          "title": "Israeli and U.S. strikes",
+          "text": "Israel attacked Iranian nuclear sites, missile factories, senior officers and nuclear scientists on June 13, 2025, and Iran fired missiles and drones back. The United States bombed three nuclear sites on June 21. A ceasefire was announced two days later.",
+          "source": "s17"
+        },
+        {
+          "year": "December 2025 to January 2026",
+          "title": "A far deadlier crackdown",
+          "text": "Protests over the collapsing currency spread across the country. The state gave a toll of 3,117 dead and blamed riots fuelled by the United States. The rights group HRANA counted 4,519. A UN mission found that Iran had committed crimes against humanity.",
+          "source": "s18",
+          "also": [
+            "s19"
+          ],
+          "event": "iran-protest-crackdown-2026"
+        },
+        {
+          "year": "2026",
+          "title": "War with the United States and Israel",
+          "text": "On February 28, 2026 the United States and Israel launched strikes that killed Supreme Leader Ali Khamenei. A U.S. strike that day hit an elementary school in Minab and killed more than 150 people, most of them children. Iran fired missiles at Israel and at U.S. bases. A ceasefire in April and a deal in June did not fully stop the attacks.",
+          "source": "s17",
+          "also": [
+            "s20",
+            "s21"
+          ],
+          "event": "iran-war-2026"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "The Achaemenid Persian Empire (550–330 B.C.)",
+          "publisher": "The Metropolitan Museum of Art",
+          "url": "https://www.metmuseum.org/toah/hd/acha/hd_acha.htm",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "The Art of the Ilkhanid Period (1256–1353)",
+          "publisher": "The Metropolitan Museum of Art",
+          "url": "https://www.metmuseum.org/en/essays/the-art-of-the-ilkhanid-period-1256-1353",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 3,
+          "title": "The scourge of Delhi (January 24, 2009)",
+          "publisher": "Dawn",
+          "url": "https://www.dawn.com/news/440760",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Iran's Constitutional Revolution of 1906 (Ali Ansari, October 17, 2023)",
+          "publisher": "Gresham College",
+          "url": "https://www.gresham.ac.uk/node/15618",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "World War II, 60 Years After: The Anglo-Soviet Invasion of Iran and Washington-Tehran Relations (May 6, 2005)",
+          "publisher": "Radio Free Europe/Radio Liberty",
+          "url": "https://www.rferl.org/a/1058759.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Foreign Relations of the United States, 1952–1954, Iran, 1951–1954 (retrospective volume, 2017), Preface",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/historicaldocuments/frus1951-54Iran/preface",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s7",
+          "tier": 1,
+          "title": "CIA Confirms Role in 1953 Iran Coup: documents obtained under FOIA (2013)",
+          "publisher": "National Security Archive, George Washington University",
+          "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB435/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; CIA and MI6 backing, August 19 outcome, first formal CIA acknowledgement confirmed 2026-12-17"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "CIA Clandestine Service History, 'Overthrow of Premier Mossadeq of Iran' (Donald Wilber, 1954), with commentary by Mark Gasiorowski",
+          "publisher": "National Security Archive, George Washington University",
+          "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB28/",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "The Iranian revolution—A timeline of events",
+          "publisher": "Brookings Institution",
+          "url": "https://www.brookings.edu/articles/the-iranian-revolution-a-timeline-of-events",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "Argo: the ingenious exfiltration of the Canadian Six",
+          "publisher": "Central Intelligence Agency",
+          "url": "https://www.cia.gov/stories/story/argo-the-ingenious-exfiltration-of-the-canadian-six/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Death Tolls of the Iran-Iraq War (Charles Kurzman, October 31, 2013)",
+          "publisher": "University of North Carolina at Chapel Hill",
+          "url": "https://kurzman.unc.edu/death-tolls-of-the-iran-iraq-war",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s12",
+          "tier": 1,
+          "title": "Security Council Resolution 582 (1986)",
+          "publisher": "United Nations Digital Library",
+          "url": "https://digitallibrary.un.org/record/116401/files/S_RES_582%281986%29-EN.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Iran committing crimes against humanity by concealing fate of thousands of slaughtered political dissidents (December 4, 2018)",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/latest/press-release/2018/12/iran-committing-crimes-against-humanity-by-concealing-fate-of-thousands-of-slaughtered-political-dissidents/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Iran: Details released of 304 deaths during protests six months after security forces' killing spree (May 20, 2020)",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/latest/news/2020/05/iran-details-released-of-304-deaths-during-protests-six-months-after-security-forces-killing-spree/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 1,
+          "title": "Iran: Fact-Finding Mission presents report to Human Rights Council (18 March 2024)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2024/03/1147681",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Iran committed crimes against humanity during protest crackdown, UN says (8 March 2024)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/3/8/iran-committed-crimes-against-humanity-during-protest-crackdown-un-says",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "Conflict With Iran (Global Conflict Tracker)",
+          "publisher": "Council on Foreign Relations",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "At least 3,117 people killed during Iran protests, state media report",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/1/21/at-least-3117-people-killed-during-iran-protests-state-media-reports",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s19",
+          "tier": 2,
+          "title": "UN fact-finding mission says US committed possible war crimes in Iran",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/9/17/un-fact-finding-mission-says-us-committed-possible-war-crimes-in-iran",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s20",
+          "tier": 2,
+          "title": "U.S. May Have Committed War Crimes in Iran, U.N. Report Says",
+          "publisher": "TIME",
+          "url": "https://time.com/article/2026/09/18/us-iran-israel-war-crimes-strike-minab-school-un-report/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s21",
+          "tier": 2,
+          "title": "Confrontation Between the United States and Iran (Global Conflict Tracker)",
+          "publisher": "Council on Foreign Relations",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran/alerts",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        }
+      ]
+    },
+    "Australia": {
+      "summary": "A British colony founded on Aboriginal land, a century of frontier killings, children taken from their families, a whites-only immigration policy, and a long and unfinished reckoning.",
+      "turning_points": [
+        {
+          "year": "January 26, 1788",
+          "title": "The First Fleet lands",
+          "text": "Britain set up a convict colony at Sydney Cove, on the land of the Eora people. Violence over land and food began soon after, and thousands of Eora people died of European diseases such as smallpox. By 1868 more than 150,000 convicts had been sent to Australia.",
+          "source": "s1"
+        },
+        {
+          "year": "1788 to 1930",
+          "title": "The frontier massacres",
+          "text": "Researchers at the University of Newcastle have documented 438 massacres on the colonial frontier. They count at least 10,468 Aboriginal and Torres Strait Islander people killed by colonists, and 160 colonists killed by Aboriginal people. They call these minimum figures.",
+          "source": "s2",
+          "event": "frontier-wars-australia"
+        },
+        {
+          "year": "1824 to the 1830s",
+          "title": "The Black War in Tasmania",
+          "text": "Fighting between colonists and Aboriginal Tasmanians led to the 'Black Line' of October 1830, a human chain of more than 2,200 settlers, soldiers, police and convicts. About 200 Aboriginal people were later moved to Flinders Island, where many died in very poor conditions.",
+          "source": "s3",
+          "event": "black-war-tasmania"
+        },
+        {
+          "year": "June 10, 1838",
+          "title": "The Myall Creek massacre",
+          "text": "Colonists killed at least 28 unarmed Aboriginal people at Myall Creek in New South Wales. A first jury acquitted the accused. After a second trial, seven men were hanged that December.",
+          "source": "s4",
+          "event": "myall-creek-massacre"
+        },
+        {
+          "year": "1901",
+          "title": "The White Australia policy",
+          "text": "One of the new nation's first laws was written to keep out non-European people. Officers could give anyone a dictation test in a European language of the officer's choice. The test was used for more than 50 years.",
+          "source": "s5",
+          "also": [
+            "s6"
+          ],
+          "event": "white-australia-policy"
+        },
+        {
+          "year": "About 1910 to 1970",
+          "title": "The Stolen Generations",
+          "text": "Governments and missions took Aboriginal and Torres Strait Islander children from their families. A national inquiry concluded in 1997 that between one in three and one in ten Indigenous children were removed by force in that period, and called it genocide. Some Australian historians and politicians reject that word.",
+          "source": "s7",
+          "event": "stolen-generations"
+        },
+        {
+          "year": "1928",
+          "title": "The Coniston massacre",
+          "text": "After a white trapper was murdered on Coniston Station in central Australia, a party led by a police constable killed more than 60 Aboriginal men, women and children over several months. A board of enquiry ruled that the party had acted in self-defense. Nobody was charged with the killings.",
+          "source": "s8",
+          "event": "coniston-massacre"
+        },
+        {
+          "year": "1952 to 1963",
+          "title": "British nuclear tests",
+          "text": "Britain exploded 12 major nuclear devices at the Montebello Islands, Emu Field and Maralinga. The Maralinga Tjarutja people were kept off their land. The government later spent more than $100 million on a clean-up, and the test sites were formally returned in 2009.",
+          "source": "s9",
+          "event": "maralinga-nuclear-tests"
+        },
+        {
+          "year": "May 27, 1967",
+          "title": "The 1967 referendum",
+          "text": "Voters removed two passages about Aboriginal people from the constitution, including one that left them out when the population was counted. The Yes vote was 90.77 percent, the highest ever in an Australian referendum.",
+          "source": "s10"
+        },
+        {
+          "year": "June 3, 1992",
+          "title": "The Mabo decision",
+          "text": "The High Court ruled that the Meriam people held traditional ownership of the lands of Mer, and that native title existed for all Aboriginal and Torres Strait Islander peoples. Parliament passed the Native Title Act the next year.",
+          "source": "s11"
+        },
+        {
+          "year": "February 13, 2008",
+          "title": "The national apology",
+          "text": "Prime Minister Kevin Rudd apologized in Parliament to the Stolen Generations: 'we say sorry.'",
+          "source": "s12",
+          "also": [
+            "s13"
+          ],
+          "event": "australia-national-apology-2008"
+        },
+        {
+          "year": "2013 to 2025",
+          "title": "Asylum seekers held on Nauru",
+          "text": "Australia sent people who tried to reach it by boat to be held on the island of Nauru. In January 2025 the UN Human Rights Committee found that Australia had violated the rights of 25 of them, many of them minors, including by arbitrary detention. Australia says it does not control the centers there.",
+          "source": "s14"
+        },
+        {
+          "year": "2020 to 2026",
+          "title": "War crimes in Afghanistan",
+          "text": "In November 2020 an official inquiry found credible information that Australian special forces had unlawfully killed 39 people in Afghanistan. In April 2026 a former special forces soldier was charged with five counts of the war crime of murder. He maintains his innocence.",
+          "source": "s15",
+          "also": [
+            "s16",
+            "s17",
+            "s18"
+          ],
+          "event": "afghanistan-war"
+        },
+        {
+          "year": "October 14, 2023",
+          "title": "The Voice referendum fails",
+          "text": "Australians voted on whether to create an Aboriginal and Torres Strait Islander Voice. Only 39.9 percent voted Yes nationally, and no state had a Yes majority.",
+          "source": "s19"
+        },
+        {
+          "year": "2025 to 2026",
+          "title": "Deaths in custody reach a record",
+          "text": "In 2025-26, 39 Indigenous people died in prison or police custody, the most since records began in 1979. Indigenous people are under 4 percent of Australia's population and 37 percent of its prisoners.",
+          "source": "s20"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "The First Fleet arrives at Sydney Cove",
+          "publisher": "National Museum of Australia",
+          "url": "https://digital-classroom.nma.gov.au/defining-moments/first-fleet-arrives-sydney-cove",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Colonial Frontier Massacres in Australia, 1788-1930: Statistics",
+          "publisher": "University of Newcastle, Australia",
+          "url": "https://c21ch.newcastle.edu.au/colonialmassacres/statistics.php",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "The 'Black Line'",
+          "publisher": "National Museum of Australia",
+          "url": "https://digital-classroom.nma.gov.au/defining-moments/black-line",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Myall Creek massacre",
+          "publisher": "National Museum of Australia",
+          "url": "https://digital-classroom.nma.gov.au/defining-moments/myall-creek-massacre",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "Immigration Restriction Act 1901 (learning resource)",
+          "publisher": "National Archives of Australia",
+          "url": "https://www.naa.gov.au/learn/learning-resources/learning-resource-themes/society-and-culture/migration-and-multiculturalism/immigration-restriction-act-1901",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Immigration Restriction Act 1901 (transcript), Documenting Democracy",
+          "publisher": "Museum of Australian Democracy / National Archives of Australia",
+          "url": "https://www.foundingdocs.gov.au/resources/transcripts/cth4ii_doc_1901a.pdf",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s7",
+          "tier": 1,
+          "title": "Bringing Them Home, Chapter 2: Tracing the History",
+          "publisher": "Australian Human Rights Commission",
+          "url": "https://humanrights.gov.au/our-work/bringing-them-home-chapter-2",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Coniston Massacre",
+          "publisher": "Common Ground",
+          "url": "https://www.commonground.org.au/learn/coniston-massacre",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 1,
+          "title": "ARPANSA and the Maralinga Tjarutja people",
+          "publisher": "Australian Radiation Protection and Nuclear Safety Agency",
+          "url": "https://www.arpansa.gov.au/understanding-radiation/sources-radiation/more-radiation-sources/british-nuclear-weapons-testing-australia/arpansa-and-maralinga-tjarutja-people",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "The 1967 referendum",
+          "publisher": "National Archives of Australia",
+          "url": "https://www.naa.gov.au/explore-collection/first-australians/other-resources-about-first-australians/1967-referendum",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Mabo decision",
+          "publisher": "National Museum of Australia",
+          "url": "https://digital-classroom.nma.gov.au/defining-moments/mabo-decision",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 1,
+          "title": "Apology to Australia's Indigenous Peoples (text of the motion, 13 February 2008)",
+          "publisher": "Parliament of Australia",
+          "url": "https://www.aph.gov.au/Visit_Parliament/Art/Icons/Apology_to_Australias_Indigenous_Peoples",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Full text: We say sorry (February 13, 2008)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2008/2/13/full-text-we-say-sorry",
+          "checked": "2026-12-18",
+          "link_status": "opened and read under stolen-generations; text checked 2026-12-18"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Australia violated rights of asylum seekers held in Nauru, UN watchdog says (January 10, 2025)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2025/1/10/australia-violated-rights-of-asylum-seekers-held-in-nauru-un-watchdog-says",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Australia: Follow Afghan Report with Prosecutions (November 2020)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2020/11/19/australia-follow-afghan-report-prosecutions",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 1,
+          "title": "Chief of Defence Force statement on the IGADF Afghanistan Inquiry (November 19, 2020)",
+          "publisher": "Australian Department of Defence",
+          "url": "https://www.defence.gov.au/news-events/releases/2020-11-19/chief-defence-force-statement-igadf-afghanistan-inquiry",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "Australia charges ex-soldier Roberts-Smith with Afghan war crimes (April 7, 2026)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/4/7/australian-soldier-ben-roberts-smith-arrested-over-alleged-war-crimes",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "Australian soldier accused of war crimes in Afghanistan granted bail (April 17, 2026)",
+          "publisher": "Dawn (AFP)",
+          "url": "https://www.dawn.com/news/1992559",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 1,
+          "title": "Aboriginal and Torres Strait Islander Voice referendum",
+          "publisher": "Parliamentary Education Office, Australia",
+          "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline/events/aboriginal-and-torres-strait-islander-voice-referendum",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s20",
+          "tier": 2,
+          "title": "Australia's Indigenous Deaths in Custody Reach Record High (December 17, 2026)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2026/12/17/australias-indigenous-deaths-in-custody-reach-record-high",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Turkey": {
+      "summary": "The Byzantine and Ottoman empires, the destruction of the empire's Christian communities, the republic of 1923, coups, the war with the PKK, and a long struggle over dissent.",
+      "turning_points": [
+        {
+          "year": "January 532",
+          "title": "The Nika riots",
+          "text": "In Constantinople, now Istanbul, a riot by chariot-racing factions became a revolt against the emperor Justinian. His soldiers sealed the exits of the Hippodrome and slaughtered the people inside.",
+          "source": "s1",
+          "event": "nika-riots-massacre"
+        },
+        {
+          "year": "1453 to 1517",
+          "title": "The Ottoman Empire becomes a great power",
+          "text": "The Ottomans captured Constantinople, the capital of Eastern Christendom, in 1453. In 1517 they conquered Syria, Egypt, and the holy cities of Mecca and Medina, and became the most powerful state in the Islamic world.",
+          "source": "s2"
+        },
+        {
+          "year": "1894 to 1897",
+          "title": "The Hamidian massacres",
+          "text": "After Ottoman troops crushed Armenian unrest in Sasun, attacks spread across the empire under Sultan Abdülhamid II. Soldiers, local militias and townspeople took part. About 200,000 Armenians were killed, according to the educational group Facing History & Ourselves.",
+          "source": "s3",
+          "event": "hamidian-massacres"
+        },
+        {
+          "year": "1915 to 1916",
+          "title": "The Armenian Genocide",
+          "text": "The empire's ruling party ordered Armenians deported from across Anatolia toward the Syrian desert. The U.S. Holocaust Memorial Museum estimates that at least 664,000 and possibly 1.2 million died in massacres or of hunger, exposure and disease. Turkey rejects the word genocide.",
+          "source": "s4",
+          "also": [
+            "s5"
+          ],
+          "event": "armenian-genocide"
+        },
+        {
+          "year": "1914 to 1923",
+          "title": "Assyrians and Greeks",
+          "text": "Ottoman campaigns against Assyrian and Greek Christians used mass executions, death marches and starvation. The International Association of Genocide Scholars calls them genocide too.",
+          "source": "s6",
+          "event": "assyrian-greek-genocides"
+        },
+        {
+          "year": "1923",
+          "title": "The republic and the population exchange",
+          "text": "The Treaty of Lausanne, signed on July 24, 1923, forced about 1.6 million people to move between Turkey and Greece. Christians were sent to Greece and Muslims to Turkey. The Republic of Turkey was founded that October.",
+          "source": "s7",
+          "also": [
+            "s8"
+          ]
+        },
+        {
+          "year": "1936 to 1939",
+          "title": "The Dersim killings",
+          "text": "The army crushed the mostly Kurdish region of Dersim, now Tunceli. In 2011 Prime Minister Recep Tayyip Erdogan cited an official document that counted about 13,800 people killed. He apologized on behalf of the state and blamed the party that ruled at the time.",
+          "source": "s9"
+        },
+        {
+          "year": "September 6 to 7, 1955",
+          "title": "The Istanbul pogrom",
+          "text": "After news of a bomb at Atatürk's birthplace in Greece, crowds attacked Istanbul's Greeks, Armenians and Jews. More than 4,000 homes, 1,004 shops and 73 churches were damaged or destroyed, and an estimated 11 to 15 people died. The government blamed communists. Later evidence pointed to the ruling party and the security forces.",
+          "source": "s10"
+        },
+        {
+          "year": "1974",
+          "title": "The invasion of Cyprus",
+          "text": "Turkish forces took control of northern Cyprus in the summer of 1974. In 2001 the European Court of Human Rights found continuing violations: Turkey had not properly investigated the fate of missing Greek Cypriots, and displaced people were refused the right to go home. Turkey argued that a separate Turkish Cypriot state was responsible.",
+          "source": "s11",
+          "also": [
+            "s12"
+          ]
+        },
+        {
+          "year": "September 1980",
+          "title": "The 1980 military coup",
+          "text": "After the army seized power, more than 600,000 people were detained and 50 were hanged. Many were tortured. In 2014 a court sentenced the two surviving coup leaders, Kenan Evren and Tahsin Sahinkaya, to life in prison.",
+          "source": "s13"
+        },
+        {
+          "year": "1984 to 2026",
+          "title": "The war with the PKK",
+          "text": "The Kurdistan Workers' Party (PKK) began its armed revolt in 1984, and more than 40,000 people have been killed. In the 1990s security forces emptied and burned villages, and an official count found 378,335 people displaced. The PKK killed villagers who worked with the state, and their families. It said in May 2025 that it would disband, and parliament passed a law on this in August 2026.",
+          "source": "s14",
+          "also": [
+            "s15"
+          ]
+        },
+        {
+          "year": "2013",
+          "title": "The Gezi Park protests",
+          "text": "Protests to save an Istanbul park grew into nationwide unrest. Eight protesters and two police officers were killed. Osman Kavala, a rights defender, was sentenced to life in 2022 for trying to overthrow the government, which Kavala denies. In August 2026 the European Court of Human Rights ordered Kavala's release.",
+          "source": "s16",
+          "also": [
+            "s17"
+          ]
+        },
+        {
+          "year": "July 15, 2016",
+          "title": "A failed coup and a purge",
+          "text": "Soldiers tried to seize power and bombed parliament. At least 241 citizens and police were killed. The government blamed followers of the cleric Fethullah Gülen, then dismissed or suspended more than 100,000 public officials and closed more than 160 media outlets.",
+          "source": "s18"
+        },
+        {
+          "year": "2025 to 2026",
+          "title": "The mayor of Istanbul is jailed",
+          "text": "Ekrem Imamoglu, a leading rival of President Erdogan, was detained in March 2025 on corruption charges, which Imamoglu denies. In November 2026 a court in another case sentenced Imamoglu to two years and one month and a ban from politics. The ruling can be appealed.",
+          "source": "s19"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "What Was the Nika Riot?",
+          "publisher": "TheCollector",
+          "url": "https://www.thecollector.com/what-was-the-nika-riot/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "The Art of the Ottomans before 1600",
+          "publisher": "The Metropolitan Museum of Art",
+          "url": "https://www.metmuseum.org/essays/the-art-of-the-ottomans-before-1600",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Armenian Protests and Sultan Abdülhamid II's Violent Response",
+          "publisher": "Facing History & Ourselves",
+          "url": "https://www.facinghistory.org/resource-library/armenian-protests-sultan-abdulhamid-iis-violent-response",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "The Armenian Genocide (1915-16): In Depth",
+          "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+          "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
+          "checked": "2026-12-18",
+          "link_status": "second read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "Press Release No. 160 on 24 April (24 April 2021)",
+          "publisher": "Ministry of Foreign Affairs of the Republic of Turkey (embassy copy)",
+          "url": "https://seoul-emb.mfa.gov.tr/Mission/ShowAnnouncement/383793",
+          "checked": "2026-12-18",
+          "link_status": "opened and read 2026-12-16/17; claims rechecked against notes 2026-12-18"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Press release: International Association of Genocide Scholars resolution (16 December 2007)",
+          "publisher": "greek-genocide.net (reproducing the IAGS release)",
+          "url": "https://greek-genocide.net/index.php/overview/internal/press-release-international-asociation-of-genocide-scholars-2007",
+          "checked": "2026-12-17",
+          "link_status": "opened and read (advocacy site reproducing the IAGS release); claims checked 2026-12-17"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "A Farewell to Arms: Ending the War and Negotiating the Treaty of Lausanne, 1922-1923",
+          "publisher": "University of Michigan Library",
+          "url": "https://apps.lib.umich.edu/online-exhibits/exhibits/show/greco-turkish-war/treaty-of-lausanne",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "The Long End of the Ottoman Empire (Yiğit Akın)",
+          "publisher": "Origins, Ohio State University",
+          "url": "https://origins.osu.edu/read/long-end-ottoman-empire",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Erdogan apologises to Kurds for mass killing (November 24, 2011)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2011/11/24/erdogan-apologises-to-kurds-for-mass-killing",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "The Istanbul pogrom (in German; Berna Pekesen, October 15, 2014)",
+          "publisher": "Federal Agency for Civic Education, Germany (bpb)",
+          "url": "https://www.bpb.de/internationales/europa/tuerkei/181868/pogrom-von-istanbul",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 1,
+          "title": "European Court of Human Rights, Cyprus v. Turkey (May 10, 2001), excerpts",
+          "publisher": "International Committee of the Red Cross casebook",
+          "url": "https://casebook.icrc.org/node/20767",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Cyprus v. Turkey (case summary)",
+          "publisher": "European Human Rights Advocacy Centre",
+          "url": "https://edld.ehrac.org.uk/case/cyprus-v-turkey/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Turkish court sentences two surviving members of 1980 military coup to life imprisonment (June 2014)",
+          "publisher": "JURIST",
+          "url": "https://www.jurist.org/news/2014/06/turkish-court-sentences-two-surviving-members-of-1980-military-coup-to-life-imprisonment",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Displaced and Disregarded: Turkey's Failing Village Return Program (October 2002)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/legacy/reports/2002/turkey/Turkey1002-03.htm",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Turkish parliament passes landmark law to advance PKK peace process (August 10, 2026)",
+          "publisher": "Al-Monitor (Reuters)",
+          "url": "https://www.al-monitor.com/originals/2026/08/turkish-parliament-passes-landmark-law-advance-pkk-peace-process",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Turkish court sentences activist Osman Kavala to life in prison (April 25, 2022)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/4/25/turkish-court-sentences-activist-osman-kavala-to-life-in-prison",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "Türkiye: European Court Orders Rights Defender's Immediate Release (August 25, 2026)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2026/08/25/turkiye-european-court-orders-rights-defenders-immediate-release",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "World Report 2017: Turkey",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/world-report/2017/country-chapters/turkey",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 2,
+          "title": "Istanbul mayor faces ban from politics in boost for Erdogan (November 18, 2026)",
+          "publisher": "The National",
+          "url": "https://www.thenationalnews.com/news/mena/2026/11/18/istanbul-mayor-faces-ban-from-politics-in-boost-for-erdogan/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Brazil": {
+      "summary": "Conquest and disease, the largest slave trade in the Americas, a military dictatorship shielded by an amnesty, violence against Indigenous peoples, police killings, and a former president convicted of plotting a coup.",
+      "turning_points": [
+        {
+          "year": "1500 onward",
+          "title": "Conquest and disease",
+          "text": "Millions of Indigenous people lived in what is now Brazil when the Portuguese arrived. Estimates run from about 2.4 million to more than 8 million. Smallpox, measles and other epidemics killed huge numbers, and slave hunters emptied whole regions.",
+          "source": "s1"
+        },
+        {
+          "year": "About 1605 to 1694",
+          "title": "Palmares, a free settlement",
+          "text": "People who escaped slavery built fortified settlements at Palmares that may have held up to 30,000 people. They beat back fourteen expeditions between 1672 and 1686. Their last stronghold fell in February 1694, and their leader was beheaded the next year.",
+          "source": "s2",
+          "event": "slavery-in-brazil"
+        },
+        {
+          "year": "1550s to 1888",
+          "title": "Slavery and abolition",
+          "text": "About 4.7 million Africans were taken to Brazil in slavery, roughly 40 percent of all those shipped across the Atlantic. An 1831 ban on the trade was rarely enforced. The Golden Law of May 13, 1888 freed the last 700,000 or so. It gave them no land and no wages.",
+          "source": "s3",
+          "also": [
+            "s4"
+          ],
+          "event": "slavery-in-brazil"
+        },
+        {
+          "year": "1896 to 1897",
+          "title": "The war of Canudos",
+          "text": "The government sent four military campaigns against Canudos, a religious community led by the preacher Antônio Conselheiro. The army destroyed it in October 1897. About 20,000 men, women and children are buried there in a mass grave.",
+          "source": "s5",
+          "event": "canudos-war"
+        },
+        {
+          "year": "1940s to 1967",
+          "title": "The Figueiredo Report",
+          "text": "A government inquiry of about 7,000 pages described mass murder, torture, enslavement and land theft against Indigenous peoples, by landowners and by the state agency meant to protect them. It charged 134 officials. Nobody was jailed, and the report was thought lost for about 45 years.",
+          "source": "s6",
+          "event": "figueiredo-report-indigenous-abuses"
+        },
+        {
+          "year": "1964",
+          "title": "The military coup",
+          "text": "The armed forces overthrew the elected president, João Goulart, on April 1, 1964. The United States had readied a naval task force to support the plotters. The military ruled until 1985.",
+          "source": "s7",
+          "also": [
+            "s8"
+          ],
+          "event": "brazil-coup-1964"
+        },
+        {
+          "year": "1964 to 1985",
+          "title": "The dictatorship",
+          "text": "The National Truth Commission confirmed 434 people killed or disappeared and said the true number was probably higher. In 2014 it named 377 people as responsible. A 1979 amnesty has been read by the courts to shield state agents. In 2010 the Inter-American Court ruled that it should not block prosecutions.",
+          "source": "s9",
+          "event": "brazil-dictatorship-repression"
+        },
+        {
+          "year": "October 2, 1992",
+          "title": "The Carandiru prison massacre",
+          "text": "Military police ending a riot in a São Paulo prison killed 111 inmates, many after they had surrendered. The Inter-American Commission on Human Rights held Brazil responsible in 2000.",
+          "source": "s10",
+          "event": "carandiru-massacre"
+        },
+        {
+          "year": "1993",
+          "title": "The Haximu massacre",
+          "text": "Brazilian gold miners working illegally killed 16 Yanomami people, including children, just across the border in Venezuela. Four miners were convicted of genocide, and Brazil's Supreme Court upheld the verdict in 2006.",
+          "source": "s11",
+          "event": "yanomami-haximu-massacre"
+        },
+        {
+          "year": "January 8, 2023, and after",
+          "title": "The storming of Brasília and the coup trial",
+          "text": "Supporters of Jair Bolsonaro, the defeated president, stormed government buildings in the capital. In September 2025 the Supreme Court convicted Bolsonaro of plotting a coup to stay in power and set a sentence of 27 years and three months. The defense called it excessive. A new law may shorten it.",
+          "source": "s12",
+          "also": [
+            "s13"
+          ]
+        },
+        {
+          "year": "October 28, 2025",
+          "title": "The deadliest police raid",
+          "text": "About 2,500 officers raided two groups of favelas in Rio de Janeiro. At least 123 people died, including four officers and two children. Human Rights Watch found that many of the dead had been shot in the back and suspected that officers had deliberately blocked body cameras about 146 times. The governor at the time called the raid a success.",
+          "source": "s14"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Brazil: The Indigenous Population (Library of Congress country study)",
+          "publisher": "countrystudies.us",
+          "url": "https://countrystudies.us/brazil/4.htm",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Zambi of Palmares is Beheaded",
+          "publisher": "History Today",
+          "url": "https://www.historytoday.com/archive/months-past/zambi-palmares-beheaded",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Paths to freedom (Christina Queiroz, May 2018)",
+          "publisher": "Pesquisa FAPESP",
+          "url": "https://revistapesquisa.fapesp.br/en/paths-to-freedom/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Slavery in Brazil (May 13, 2020)",
+          "publisher": "Wilson Center",
+          "url": "https://wilsoncenter.org/blog-post/slavery-brazil",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Centennial of a War Stirs a Nation (October 2, 1997)",
+          "publisher": "The Christian Science Monitor",
+          "url": "https://www.csmonitor.com/1997/1002/100297.feat.feat.1.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "'Lost' report exposes Brazilian Indian genocide (April 25, 2013)",
+          "publisher": "Survival International",
+          "url": "https://survivalinternational.org/news/9191",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Brazil Marks 40th Anniversary of Military Coup (Electronic Briefing Book 118)",
+          "publisher": "National Security Archive, George Washington University",
+          "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB118/index.htm",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "Telegram from the Embassy in Brazil to the Department of State, March 28, 1964 (FRUS 1964-68, Vol. XXXI, Doc. 187)",
+          "publisher": "US Department of State, Office of the Historian",
+          "url": "https://history.state.gov/historicaldocuments/frus1964-68v31/d187",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Brazil: Panel Details 'Dirty War' Atrocities (December 10, 2014)",
+          "publisher": "Human Rights Watch",
+          "url": "https://hrw.org/news/2014/12/10/brazil-panel-details-dirty-war-atrocities",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "Report No. 34/00, Case 11.291, Carandiru (Brazil), April 13, 2000",
+          "publisher": "Inter-American Commission on Human Rights",
+          "url": "https://www.cidh.oas.org/annualrep/99eng/Merits/Brazil11.291.htm",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Supreme Court upholds genocide ruling (August 4, 2006)",
+          "publisher": "Survival International",
+          "url": "https://survivalinternational.org/news/1786",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Brazil Supreme Court sentences Bolsonaro to 27 years over coup plot (September 11, 2025)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2025/9/11/brazils-bolsonaro-found-guilty-of-coup-plot-by-top-court",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Brazil Supreme Court backs law that could slash Bolsonaro's prison sentence (December 6, 2026)",
+          "publisher": "Al Jazeera",
+          "url": "https://aljazeera.com/news/2026/12/6/brazil-supreme-court-backs-law-that-could-slash-bolsonaros-prison-sentence",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "A Strategy of Death: Investigating Brazil's Deadliest Police Operation (October 28, 2026)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/feature/2026/10/28/a-strategy-of-death/investigating-brazils-deadliest-police-operation",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Philippines": {
+      "summary": "Three centuries under Spain, a war with the United States, Japanese occupation, independence, the Marcos dictatorship, a long conflict in the south, and a former president on trial.",
+      "turning_points": [
+        {
+          "year": "1521 to 1571",
+          "title": "Spain takes the islands",
+          "text": "Magellan's expedition arrived in 1521, and Magellan died in battle against the forces of Lapulapu. A Spanish expedition returned in 1565 and made Manila a Spanish city on June 24, 1571. The Church and the crown ran the colony together, and uprisings broke out through the 1600s.",
+          "source": "s1",
+          "also": [
+            "s2"
+          ]
+        },
+        {
+          "year": "1896 to 1898",
+          "title": "The revolution against Spain",
+          "text": "The Philippine Revolution began in 1896. Spain executed the writer José Rizal by firing squad on December 30 of that year. In 1898 Emilio Aguinaldo declared independence, but neither Spain nor the United States recognized it. Spain ceded the islands to the United States.",
+          "source": "s2",
+          "also": [
+            "s3"
+          ]
+        },
+        {
+          "year": "1899 to 1902",
+          "title": "The war with the United States",
+          "text": "Fighting began on February 4, 1899. U.S. forces at times burned villages, forced civilians into guarded zones and tortured suspects. Filipino fighters also tortured prisoners and terrorized civilians who worked with the Americans. As many as 200,000 civilians died of violence, famine and disease.",
+          "source": "s4",
+          "event": "philippine-american-war"
+        },
+        {
+          "year": "1901 to 1902",
+          "title": "The Samar campaign",
+          "text": "After guerrillas and villagers killed most of a U.S. company at Balangiga, Brigadier General Jacob Smith told an officer to 'kill and burn' and take no prisoners. A court-martial found Smith guilty, and the sentence was only to be admonished.",
+          "source": "s5",
+          "also": [
+            "s6"
+          ],
+          "event": "samar-campaign-1901"
+        },
+        {
+          "year": "March 1906",
+          "title": "The Bud Dajo massacre",
+          "text": "Moro families on the island of Jolo who refused U.S. rule and its head tax took refuge in a volcano's crater. U.S. troops attacked with artillery and machine guns and killed nearly everyone there, including many women and children.",
+          "source": "s7",
+          "also": [
+            "s8"
+          ],
+          "event": "bud-dajo-massacre"
+        },
+        {
+          "year": "April 1942",
+          "title": "The Bataan Death March",
+          "text": "More than 70,000 American and Filipino troops became prisoners of Japan when Bataan surrendered. They were marched about 65 miles and denied food and water. Those who fell behind were shot or bayoneted.",
+          "source": "s9",
+          "event": "bataan-death-march"
+        },
+        {
+          "year": "February to March 1945",
+          "title": "The destruction of Manila",
+          "text": "About 100,000 of the city's people died in the month-long battle to retake Manila. Japanese troops burned, raped and executed civilians, and heavy U.S. artillery fire caused much of the destruction. A U.S. military commission sentenced the Japanese commander, Tomoyuki Yamashita, to death.",
+          "source": "s10",
+          "also": [
+            "s11"
+          ],
+          "event": "manila-massacre-1945"
+        },
+        {
+          "year": "July 4, 1946",
+          "title": "Independence",
+          "text": "The United States recognized the Philippines as an independent republic. More than a million Filipinos had died in the war, out of about 18 million. The agreement that kept U.S. military bases there lapsed in 1991.",
+          "source": "s3"
+        },
+        {
+          "year": "1972 to 1981",
+          "title": "Martial law under Marcos",
+          "text": "President Ferdinand Marcos put the country under military rule in 1972. Marcos told Amnesty International that more than 50,000 people were arrested in the first three years. Thousands were tortured or killed. A state claims board later recognized more than 11,000 victims.",
+          "source": "s12"
+        },
+        {
+          "year": "February 22 to 25, 1986",
+          "title": "People Power",
+          "text": "Hundreds of thousands of Filipinos filled a Manila avenue in peaceful protest. On the evening of February 25 Marcos fled to Hawaii with U.S. help.",
+          "source": "s13",
+          "event": "people-power-revolution"
+        },
+        {
+          "year": "1970s to 2018",
+          "title": "The conflict in the Muslim south",
+          "text": "About 150,000 people have been killed in the Moro conflict since the 1970s. In a 2014 deal the largest rebel group gave up its goal of independence in return for self-rule, and a 2018 law created the Bangsamoro region.",
+          "source": "s14"
+        },
+        {
+          "year": "2009",
+          "title": "The Maguindanao massacre",
+          "text": "Fifty-eight people, 32 of them journalists, were killed in a single attack. In December 2019 a court convicted 28 people of murder, among them two leading members of the powerful Ampatuan family. About 80 suspects had not been arrested.",
+          "source": "s15"
+        },
+        {
+          "year": "2016 to 2026",
+          "title": "The drug war and the Duterte trial",
+          "text": "After Rodrigo Duterte became president in 2016, police and unidentified gunmen killed thousands of people accused of using or selling drugs. Police have acknowledged 6,252 deaths. Rights groups say the toll may be as high as 30,000. Duterte's trial for crimes against humanity opened at the International Criminal Court on November 30, 2026. Duterte pleaded not guilty.",
+          "source": "s16",
+          "also": [
+            "s17"
+          ],
+          "event": "philippines-drug-war"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Negotiating Empire, Part I: From Magellan to the Founding of Manila, 16th-18th Centuries (October 1, 2021)",
+          "publisher": "Library of Congress",
+          "url": "https://blogs.loc.gov/international-collections/2021/10/negotiating-empire-part-i-from-magellan-to-the-founding-of-manila-16th-18th-centuries/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "The Philippines: An Overview of the Colonial Era (Dana R. Herrera, Spring 2015)",
+          "publisher": "Education About Asia, Association for Asian Studies",
+          "url": "https://www.asianstudies.org/wp-content/uploads/the-philippines-an-overview-of-the-colonial-era.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "July 4, 1946: The Philippines Gained Independence from the United States",
+          "publisher": "The National WWII Museum",
+          "url": "https://www.nationalww2museum.org/war/articles/july-4-1946-philippines-independence",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "The Philippine-American War, 1899–1902 (Milestones)",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1899-1913/war",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Jacob Smith",
+          "publisher": "National Park Service, Fort Smith National Historic Site",
+          "url": "https://www.nps.gov/fols/learn/historyculture/jacob-smith.htm",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "The 'Howling Wilderness' Courts-Martial of 1902 (Mark G. Oswald, Strategy Research Project)",
+          "publisher": "U.S. Army War College, via Defense Technical Information Center",
+          "url": "https://apps.dtic.mil/sti/pdfs/ADA390585.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Two Forgotten Colonial Wars (Adam Hochschild, review of Kim A. Wagner, Massacre in the Clouds)",
+          "publisher": "Times Literary Supplement, June 14, 2024",
+          "url": "https://journalism.berkeley.edu/wp-content/uploads/2024/06/Two-Forgotten-Colonial-Wars.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "Attack by United States Troops on Mount Dajo (Senate Document 289, 59th Congress, 1st Session)",
+          "publisher": "U.S. Government Publishing Office, Serial Set",
+          "url": "https://www.govinfo.gov/content/pkg/SERIALSET-04914_00_00-040-0289-0000/pdf/SERIALSET-04914_00_00-040-0289-0000.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s9",
+          "tier": 1,
+          "title": "Remembering the 75th anniversary of the Bataan Death March and Maj. Clarence H. White",
+          "publisher": "American Battle Monuments Commission (US government)",
+          "url": "https://www.abmc.gov/news-events/news/remembering-75th-anniversary-bataan-death-march-and-maj-clarence-h-white",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "The Battle for Manila (Gregory Kupsky)",
+          "publisher": "Origins, Ohio State University",
+          "url": "https://origins.osu.edu/milestones/february-2015-battle-manila",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 1,
+          "title": "In re Yamashita, 327 U.S. 1 (1946)",
+          "publisher": "Justia (U.S. Supreme Court)",
+          "url": "https://supreme.justia.com/cases/federal/us/327/1/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Five things to know about Martial Law in the Philippines (April 25, 2022)",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/latest/news/2022/04/five-things-to-know-about-martial-law-in-the-philippines/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "The People Power Revolution, Philippines 1986 (Mark John Sanchez)",
+          "publisher": "Origins, Ohio State University",
+          "url": "https://origins.osu.edu/milestones/people-power-revolution-philippines-1986",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Philippine Muslims hope new law brings 'dream of peace' (July 29, 2018)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/amp/news/2018/7/29/philippine-muslims-hope-new-law-brings-dream-of-peace",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Masterminds Guilty in Philippines Massacre (December 19, 2019)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2019/12/19/masterminds-guilty-philippines-massacre",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Ex-Philippine leader Duterte pleads not guilty at ICC trial",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/30/ex-philippine-leader-duterte-pleads-not-guilty-at-icc-trial",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "ICC: Court Sends Duterte Case to Trial (April 23, 2026)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2026/04/23/icc-court-sends-duterte-case-to-trial",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
     }
   },
   "us_states": {
