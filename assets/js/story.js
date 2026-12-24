@@ -34,6 +34,12 @@
   var NOW_STATUS = { ongoing: 'Ongoing', 'in-court': 'In court', recent: 'Recent' };
   var THEORY_LEVELS = ['unproven', 'disproven'];
   // The five evidence labels, used per allegation on claim cards (Joshua, Dec 18).
+  // record.inquiry.independent: whether someone with no stake in the claim has checked the facts the assessment rests on.
+  var CHECKED = {
+    yes: ['Checked independently.', 'Someone with no stake in the claim has confirmed the main facts.'],
+    partly: ['Partly checked.', 'Some of the main facts rest on a party to the claim, or on one source.'],
+    no: ['Not checked independently.', 'The main facts come from one side, or there is nothing yet to check.']
+  };
   var CLAIM_LABELS = { established: 'Established', 'well-documented': 'Well documented', contested: 'Contested', unproven: 'Unproven', disproven: 'Disproven' };
   var EVIDENCE = [
     ['established', 'Established'],
@@ -143,6 +149,29 @@
       var r = e.us_role, ids = r.source_ids || [];
       return '<div class="us-role"><span class="tag us-' + b + '">' + esc(US_ROLE[b][1]) + '</span>' +
         (r.text ? '<p><b>The U.S. role.</b> ' + cited(e, r.text) + ids.map(function (id) { return sourceRef(e, id); }).join('') + '</p>' : '') + '</div>';
+    }
+    function datesHtml(e, list) {
+      return '<ol class="key-dates">' + list.map(function (t) {
+        return '<li><b>' + esc(t.date) + '</b> ' + cited(e, t.event) + sourceRef(e, t.source_id) + '</li>';
+      }).join('') + '</ol>';
+    }
+    // Claims Observatory records answer the same seven questions, in the same order (docs/evidence-standard.md section 10).
+    function inquiryHtml(e, rec, claimCards, recList) {
+      var q = rec.inquiry || {}, tl = (e.timeline || []).filter(function (t) { return t.event; }), n = 0;
+      var ask = function (question, answer) { n += 1; return '<h3><span class="oa-q" aria-hidden="true">' + n + '</span> ' + question + '</h3>' + answer; };
+      var part = function (title, body) { return body ? '<h4>' + title + '</h4>' + body : ''; };
+      var say = function (text) { return text ? '<p>' + cited(e, text) + '</p>' : ''; };
+      var list = function (arr, k) { return (arr || []).length ? recList(arr, k) : ''; };
+      var how = CHECKED[q.independent];
+      return '<p class="oa-inquiry-note">Every claim in the Observatory answers the same seven questions. <a href="methodology.html#claims">How we investigate a claim</a></p>' +
+        ask('What exactly is being claimed?', (q.claim ? '<p class="oa-exact-claim">' + cited(e, q.claim) + '</p>' : '') + part('Each allegation, rated separately', claimCards)) +
+        ask('Where did the claim come from?', say(rec.origins) + part('Historical background', say(rec.background)) + part('How it developed', tl.length ? datesHtml(e, tl) : '')) +
+        ask('What evidence is offered in support?', list(rec.proponent_evidence, 'evidence')) +
+        ask('What evidence goes against it?', list(rec.contradictory_evidence, 'text') + part('Other explanations', list(rec.alternative_explanations, 'text'))) +
+        ask('What has been independently verified?', (how ? '<p class="oa-checked is-' + esc(q.independent) + '"><b>' + how[0] + '</b> ' + how[1] + '</p>' : '') + say(q.verified) + part('Documented facts', list(rec.documented_facts, 'text'))) +
+        ask('What is missing?', say(q.missing) + part('Unanswered questions', list(rec.unanswered_questions, 'text'))) +
+        ask('What would change this assessment?', (q.would_strengthen ? '<dl class="oa-would"><div><dt>Would make the claim stronger</dt><dd>' + cited(e, q.would_strengthen) + '</dd></div><div><dt>Would make it weaker, or settle it</dt><dd>' + cited(e, q.would_weaken) + '</dd></div></dl>' : '')) +
+        (rec.assessment ? '<div class="oa-assessment"><h3>Current evidence assessment</h3>' + say(rec.assessment) + '</div>' : '');
     }
     function linkList(ids) {
       return '<ul class="place-events">' + ids.map(function (id) {
@@ -268,6 +297,7 @@
       else if (e.evidence_strength === 'unproven') h += '<div class="banner theory"><b>Theory, not established fact.</b> The record does not settle the core claim either way. Below is what is and is not supported.</div>';
       var rec = e.record || null;
       if (rec && rec.description) h += '<p class="oa-record-lede">' + cited(e, rec.description) + '</p>';
+      if (rec && rec.group_note) h += '<p class="oa-group-note">' + cited(e, rec.group_note) + '</p>';
       if (e.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
 
       h += usRoleHtml(e);
@@ -304,8 +334,8 @@
           }).join('') + '</ul>';
         });
       }
+      // Lists inside Claims records.
       if (root.OAClasses) h += root.OAClasses.html(e, esc);
-      // Claims archive records (docs/evidence-standard.md section 9): fixed research headings, in order.
       var recList = function (arr, k) {
         return '<ul>' + arr.map(function (x) {
           if (typeof x === 'string') return '<li>' + cited(e, x) + '</li>';
@@ -316,10 +346,7 @@
           return '<li>' + body + (inline ? '' : ids.map(function (id) { return sourceRef(e, id); }).join('')) + '</li>';
         }).join('') + '</ul>';
       };
-      if (rec) {
-        if (rec.background) h += '<h3>Historical background</h3><p>' + cited(e, rec.background) + '</p>';
-        if (rec.origins) h += '<h3>Origins of the theory</h3><p>' + cited(e, rec.origins) + '</p>';
-      } else if (e.theory && e.theory.claim) {
+      if (!rec && e.theory && e.theory.claim) {
         var item = function (x) {
           if (typeof x === 'string') return '<li>' + esc(x) + '</li>';
           var ids = x.sources_for || (x.source_id ? [x.source_id] : []);
@@ -330,9 +357,10 @@
         if ((e.theory.what_is_not_supported || []).length) h += '<div class="verdict no"><b>What the record does not support</b><ul>' + e.theory.what_is_not_supported.map(item).join('') + '</ul></div>';
       }
       var cl = (e.claims || []).filter(function (c) { return c.claim; });
+      var claimCards = '';
       if (cl.length) {
         var vClass = function (v) { v = String(v || '').toLowerCase(); return /confirmed|true$/.test(v) && !/partly/.test(v) ? 'confirmed' : /partly/.test(v) ? 'partly' : /unresolved|unknown|disputed/.test(v) ? 'unresolved' : /explained|misquoted/.test(v) ? 'explained' : 'false'; };
-        h += '<h3>' + (rec ? 'Central allegations, assessed one by one' : 'Claim by claim') + '</h3><div class="claims">' + cl.map(function (c) {
+        claimCards = '<div class="claims">' + cl.map(function (c) {
           var ids = c.sources_for || (c.source_id ? [c.source_id] : []);
           var chip = c.label ? '<span class="verdict-chip label-' + esc(c.label) + '">' + esc(CLAIM_LABELS[c.label] || c.label) + '</span>'
             : c.verdict ? '<span class="verdict-chip ' + vClass(c.verdict) + '">' + esc(c.verdict) + '</span>' : '';
@@ -341,14 +369,9 @@
             (c.evidence ? '<p><span class="claim-label">What the evidence shows</span>' + (/\[s\d+\]/.test(c.evidence) ? cited(e, c.evidence) : esc(c.evidence) + ids.map(function (id) { return sourceRef(e, id); }).join('')) + '</p>' : '') +
             '</div>';
         }).join('') + '</div>';
+        if (!rec) h += '<h3>Claim by claim</h3>' + claimCards;
       }
-      if (rec) {
-        if ((rec.documented_facts || []).length) h += '<h3>Documented facts</h3>' + recList(rec.documented_facts, 'text');
-        if ((rec.proponent_evidence || []).length) h += '<h3>Evidence cited by proponents, and how reliable it is</h3>' + recList(rec.proponent_evidence, 'evidence');
-        if ((rec.contradictory_evidence || []).length) h += '<h3>Contradictory evidence</h3>' + recList(rec.contradictory_evidence, 'text');
-        if ((rec.alternative_explanations || []).length) h += '<h3>Alternative explanations</h3>' + recList(rec.alternative_explanations, 'text');
-        if ((rec.unanswered_questions || []).length) h += '<h3>Unanswered questions</h3>' + recList(rec.unanswered_questions, 'text');
-      }
+      if (rec) h += inquiryHtml(e, rec, claimCards, recList);
       var xb = (e.exposed_by || []).filter(function (x) { return x.name; });
       if (xb.length) {
         h += '<h3>Who exposed it</h3>' + xb.map(function (x) {
@@ -366,12 +389,7 @@
         }).join('') + '</ol>';
       }
       var tl = (e.timeline || []).filter(function (t) { return t.event; });
-      if (tl.length) {
-        h += '<h3>' + (rec ? 'Chronological development' : 'Key dates') + '</h3><ol class="key-dates">' + tl.map(function (t) {
-          return '<li><b>' + esc(t.date) + '</b> ' + cited(e, t.event) + sourceRef(e, t.source_id) + '</li>';
-        }).join('') + '</ol>';
-      }
-      if (rec && rec.assessment) h += '<div class="oa-assessment"><h3>Current evidence assessment</h3><p>' + cited(e, rec.assessment) + '</p></div>';
+      if (tl.length && !rec) h += '<h3>Key dates</h3>' + datesHtml(e, tl);
       var qs = (e.questions_to_consider || []).filter(Boolean);
       if (qs.length) {
         h += '<h3>Questions to consider</h3><ul class="questions">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';

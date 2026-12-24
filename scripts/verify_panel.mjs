@@ -77,20 +77,21 @@ export function statements(e, Story) {
   if (a.after) group('What changed afterward', [a.after.changed.map(x => say(x.text, [], x.when)).flat(), (a.after.never || []).map(t => say(t, [], 'Never put right')).flat(), say(a.after.today, [], 'Protections today')]);
   group(good ? 'Limits and debates' : 'What is disputed', (s.what_is_disputed || []).filter(d => d.question).map(d => (d.positions || []).map((p, i) => say(p.view, [p.source_id], i ? '' : d.question)).flat()));
   group('Historical background', say(rec.background));
-  group('Origins of the theory', say(rec.origins));
+  group('Where the claim came from', say(rec.origins));
   if (!e.record && e.theory) {
     group('What the record supports', list(e.theory.what_is_supported));
     group('What the record does not support', list(e.theory.what_is_not_supported));
   }
-  group(e.record ? 'Central allegations, assessed one by one' : 'Claim by claim', (e.claims || []).filter(c => c.claim).map(c => say(c.evidence, /\[(s|c)\d+\]/.test(c.evidence || '') ? [] : from(c), 'On the claim: ' + c.claim)));
+  group(e.record ? 'Each allegation, rated separately' : 'Claim by claim', (e.claims || []).filter(c => c.claim).map(c => say(c.evidence, /\[(s|c)\d+\]/.test(c.evidence || '') ? [] : from(c), 'On the claim: ' + c.claim)));
   group('Documented facts', list(rec.documented_facts));
-  group('Evidence cited by proponents', list(rec.proponent_evidence, 'evidence'));
-  group('Contradictory evidence', list(rec.contradictory_evidence));
-  group('Alternative explanations', list(rec.alternative_explanations));
+  group('Evidence offered in support', list(rec.proponent_evidence, 'evidence'));
+  group('Evidence against it', list(rec.contradictory_evidence));
+  group('Other explanations', list(rec.alternative_explanations));
+  group('What has been independently verified', say((rec.inquiry || {}).verified));
   group('Unanswered questions', list(rec.unanswered_questions));
   group('Who exposed it', (e.exposed_by || []).filter(x => x.name).map(x => [say(x.what_they_did, [], x.name), say(x.what_happened_after, [], 'What happened to them')]));
   group('How it came to light', (e.declassified || []).map(d => say(d.what, [d.source_id], d.date)));
-  group(e.record ? 'Chronological development' : 'Key dates', (e.timeline || []).map(t => say(t.event, [t.source_id], t.date)));
+  group(e.record ? 'How it developed' : 'Key dates', (e.timeline || []).map(t => say(t.event, [t.source_id], t.date)));
   group('Current evidence assessment', say(rec.assessment));
   return out;
 }
