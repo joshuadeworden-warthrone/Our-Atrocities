@@ -7,7 +7,7 @@ const root = new URL('../', import.meta.url), read = p => readFileSync(new URL(p
 const data = (name, none) => existsSync(new URL(`data/${name}.json`, root)) ? JSON.parse(read(`data/${name}.json`)) : none;
 const page = vm.createContext({});
 page.window = page;
-for (const f of ['atlas-ux', 'research-tools', 'accountability', 'classification', 'story']) vm.runInContext(read(`assets/js/${f}.js`), page, {filename: f});
+for (const f of ['type-icons', 'atlas-ux', 'research-tools', 'accountability', 'classification', 'story']) vm.runInContext(read(`assets/js/${f}.js`), page, {filename: f});
 const {OAStory: Story, OAResearch: Research, OAClasses: Classes} = page, {esc} = Story;
 
 const events = Story.merge(data('events'), data('expansion', []), data('good', null), data('current-patches', null));

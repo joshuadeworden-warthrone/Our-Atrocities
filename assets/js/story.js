@@ -124,7 +124,7 @@
   var CLASS_NOTE = '<p>Subject type says what the record is about, and never implies blame. Documented misconduct names specific acts, each with the record’s own words. Legal status lists only what a named court or official body decided; no entry does not mean that nobody was responsible. Evidence strength describes the support for the record. Editorial status describes the archive’s own review process.</p>';
   function create(ctx) {
     var PAGE = !!ctx.page, color = ctx.color || typeColor;
-    var glyph = ctx.glyph || function (e) { return window.OAAtlas ? window.OAAtlas.markerGlyph(e) : '◆'; };
+    var glyph = ctx.glyph || function (e) { return window.OATypeIcons ? window.OATypeIcons.svg(window.OATypeIcons.kindOf(e)) : '◆'; };
     var REPO = 'https://github.com/joshuadeworden-warthrone/Our-Atrocities';
     var study = (function () { try { return JSON.parse(localStorage.getItem('oa-learning')) || {}; } catch (e) { return {}; } })();
     study.answers = study.answers || {}; study.notes = study.notes || {}; study.lab = study.lab || {};
@@ -176,8 +176,8 @@
     function linkList(ids) {
       return '<ul class="place-events">' + ids.map(function (id) {
         var x = ctx.events.find(function (y) { return y.id === id; }); if (!x) return '';
-        if (PAGE) return '<li><a href="events/' + esc(x.id) + '.html"><span style="color:' + color(x) + '" aria-hidden="true">' + esc(glyph(x)) + '</span> ' + esc(x.title) + ' <small>' + esc(x.date.display) + '</small></a></li>';
-        return '<li><button type="button" data-go="' + esc(x.id) + '"><span style="color:' + color(x) + '">' + esc(glyph(x)) + '</span> ' + esc(x.title) + ' <small>' + esc(x.date.display) + '</small></button></li>';
+        if (PAGE) return '<li><a href="events/' + esc(x.id) + '.html"><span style="color:' + color(x) + '" aria-hidden="true">' + glyph(x) + '</span> ' + esc(x.title) + ' <small>' + esc(x.date.display) + '</small></a></li>';
+        return '<li><button type="button" data-go="' + esc(x.id) + '"><span style="color:' + color(x) + '">' + glyph(x) + '</span> ' + esc(x.title) + ' <small>' + esc(x.date.display) + '</small></button></li>';
       }).join('') + '</ul>';
     }
     function nowHtml(e) {

@@ -46,6 +46,7 @@ body.story-open .oa-borders-now:not([hidden]){display:flex}
 .oa-institution .node-anchor.kind-several .node,.oa-cluster-anchor.kind-several .oa-cluster-button{border-radius:5px;transform:translate(-50%,-50%) rotate(45deg) scale(.9)}
 .kind-several .oa-node-symbol,.kind-several .oa-cluster-number{transform:rotate(-45deg)}
 .oa-institution .node-anchor.kind-none .node,.oa-cluster-anchor.kind-none .oa-cluster-button{border-style:dotted;background:#101a2699;box-shadow:none}
+.oa-institution .node-anchor.kind-none .node{background:color-mix(in srgb,var(--c) 20%,#0d151fb3)}
 .oa-institution .node-anchor.kind-uncertain .node::before{content:"";position:absolute;inset:-13px;border-radius:50%;background:radial-gradient(circle,transparent 45%,color-mix(in srgb,var(--c) 38%,transparent) 55%,transparent 72%);pointer-events:none}
 .oa-institution body.oa-hide-precision .node-anchor.kind-uncertain .node::before{display:none}
 .oa-institution body.story-open .node-anchor:not(.active):not(:hover):not(:focus-within) .node,.oa-institution body.story-open .oa-cluster-anchor:not(:hover):not(:focus-within) .oa-cluster-button{opacity:.62}

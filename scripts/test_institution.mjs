@@ -7,8 +7,9 @@ const base=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>fs.readFileSync(path.join(base,p),'utf8');
 const data=p=>JSON.parse(read('data/'+p+'.json'));
 const sandbox=vm.createContext({});
+vm.runInContext(read('assets/js/type-icons.js'),sandbox);
 vm.runInContext(read('assets/js/atlas-ux.js'),sandbox);
-const {cluster,geographicLabels,markerGate,bindMarker,clusterSummary,markerGlyph}=sandbox.OAAtlas;
+const {cluster,geographicLabels,markerGate,bindMarker,clusterSummary,markerIcon}=sandbox.OAAtlas;
 let clock=0;const gate=markerGate(()=>clock);
 gate.mark({clientX:50,clientY:100});
 assert.equal(gate.blocks({clientX:54,clientY:101}),true,'marker wins over geographic hit');
@@ -79,7 +80,13 @@ console.log('Passed marker hit priority, suppression expiry, pointer propagation
 
 const summary=clusterSummary([{location:{country:'Canada'},status:'published'},{location:{country:'United States'},status:'review'}]);
 assert.equal(summary.title,'Canada & United States');assert.equal(summary.published,1);
-assert.notEqual(markerGlyph({type:{primary:'rights-law'}}),markerGlyph({type:{primary:'repression'}}));
+// Every type of event has its own drawn icon, no two alike, and anything unproven shows the question mark.
+const typeIcons=sandbox.OATypeIcons,typeList=[...read('assets/js/story.js').split('var TYPES = [')[1].split('];')[0].matchAll(/\['([\w-]+)'/g)].map(m=>m[1]);
+assert.ok(typeList.length>20);
+for(const t of typeList){assert.ok(typeIcons.has(t),'an icon for '+t);assert.ok(typeIcons.parts(t).flat().every(d=>/^[MLCZ\d.\s-]+$/.test(d)),t+' uses only the commands the 3D icons can read');}
+assert.equal(new Set(typeList.map(t=>typeIcons.svg(t))).size,typeList.length,'no two types share an icon');
+assert.equal(markerIcon({type:{primary:'war'},evidence_strength:'disproven'}),typeIcons.svg('claim'));
+assert.notEqual(markerIcon({type:{primary:'rights-law'}}),markerIcon({type:{primary:'repression'}}));
 const fakeDoc={readyState:'complete',getElementById:()=>null};
 const synthetic=[{id:'alpha',title:'Civic education archive',location:{country:'Canada',name:'Ottawa',lat:45,lng:-75},date:{start:'1964',display:'1964'},type:{primary:'rights-law'},status:'published',sources:[{publisher:'Example Archive'}]},
 {id:'beta',title:'Civic education library',location:{country:'France',name:'Paris',lat:49,lng:2},date:{start:'1964',display:'1964'},type:{primary:'rights-law'},status:'review'}];
@@ -138,3 +145,5 @@ assert.throws(()=>sandbox.OAAtlas.selectHistoricalDate(dated,'1850-01-01'));
 assert.ok(all.filter(R.hasSpecificDescription).length>=100,'expanded individually written catalogue scopes');
 assert.ok(Object.keys(data('media').events).length>=106,'expanded real source media catalogue');
 console.log('Passed collision separation, date-filtered historical geometry, expanded record descriptions and image catalogue.');
+assert.match(read('events/agent-orange.html'),/events\/vietnam-war\.html"><span style="[^"]+" aria-hidden="true"><svg class="oa-type-icon"/,'links between record pages show the drawn icons');
+console.log('Passed drawn icons on the record pages.');
