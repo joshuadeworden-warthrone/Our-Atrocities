@@ -24,10 +24,10 @@
 <meta name="twitter:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/hallel-and-yagel-yaniv.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Hallel and Yagel Yaniv", "description": "Hallel and Yagel Yaniv, 21 and 19, were shot at close range while their car was stuck in traffic in the Palestinian town of Huwara.", "about": {"@type": "Person", "name": "Hallel and Yagel Yaniv"}, "image": "https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/hallel-and-yagel-yaniv.jpg"}</script>
 <!-- seo:end -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261231r">
-<link rel="stylesheet" href="assets/css/theia.css?v=20261231r">
-<link rel="stylesheet" href="assets/css/institution.css?v=20261231r">
-<link rel="stylesheet" href="assets/css/accountability.css?v=20261231r">
+<link rel="stylesheet" href="assets/css/site.css?v=20261231t">
+<link rel="stylesheet" href="assets/css/theia.css?v=20261231t">
+<link rel="stylesheet" href="assets/css/institution.css?v=20261231t">
+<link rel="stylesheet" href="assets/css/accountability.css?v=20261231t">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
 <link rel="preload" href="data/events.json" as="fetch" crossorigin>
@@ -45,7 +45,7 @@ window.OAFail=function(){var l=document.getElementById('oa-atlas-loading');if(wi
 h.classList.add('oa-failed');h.classList.remove('oa-fresh');var es=h.lang==='es';
 l.innerHTML='<h2>'+(es?'El Atlas no está disponible':'Atlas unavailable')+'</h2><p>'+(es?'El globo no terminó de cargar. Puedes volver a intentarlo o seguir con los registros.':'The globe did not finish loading. You can try again or carry on with the records.')+'</p><a href="'+location.pathname+location.search+location.hash+'" onclick="location.reload();return false">'+(es?'Reintentar':'Try again')+'</a><a href="index.html">'+(es?'Abrir la Bóveda de evidencias':'Open the Evidence Vault')+'</a><a href="events/index.html">'+(es?'Lista de todos los eventos':'List of every event')+'</a>';};})();
 </script>
-<script src="assets/js/prefs.js?v=20261231r"></script>
+<script src="assets/js/prefs.js?v=20261231t"></script>
 </head>
 <body class="story-open">
 <a class="skip-link" href="index.html">Skip to the Evidence Vault</a>
@@ -99,6 +99,15 @@ if(document.documentElement.classList.contains('oa-fresh'))document.body.classLi
     <button type="button" id="close-filters" class="icon" aria-label="Close filters">&times;</button>
   </div>
   <fieldset class="field"><legend>Type of event</legend><div id="f-type" class="checks"></div></fieldset>
+  <label class="field" data-class-field>Subject type
+    <select id="f-subject"><option value="">Any</option></select>
+  </label>
+  <label class="field" data-class-field>Documented misconduct
+    <select id="f-conduct"><option value="">Any</option></select>
+  </label>
+  <label class="field" data-class-field>Legal status
+    <select id="f-legal"><option value="">Any</option></select>
+  </label>
   <fieldset class="field"><legend>Years</legend>
     <div class="range">
       <label>From <input type="number" id="f-from" inputmode="numeric"></label>
@@ -260,18 +269,19 @@ if(document.documentElement.classList.contains('oa-fresh'))document.body.classLi
 
 <script>setTimeout(function(){OAFail();},25000);</script>
 <script>window.OA_START = {"person": "hallel-and-yagel-yaniv"};</script>
-<script type="module" src="assets/js/boot.mjs?v=20261231r" onerror="OAFail()"></script>
+<script type="module" src="assets/js/boot.mjs?v=20261231t" onerror="OAFail()"></script>
 <script nomodule>document.documentElement.className+=' oa-basic';</script>
-<script nomodule src="assets/vendor/globe.gl.min.js?v=20261231r"></script>
-<script nomodule src="assets/vendor/topojson-client.min.js?v=20261231r"></script>
-<script nomodule src="assets/js/claim-evidence.js?v=20261231r"></script>
-<script nomodule src="assets/js/lesson-lab.js?v=20261231r"></script>
-<script nomodule src="assets/js/share-cards.js?v=20261231r"></script>
-<script nomodule src="assets/js/web-kinds.js?v=20261231r"></script>
-<script nomodule src="assets/js/event-web.js?v=20261231r"></script>
-<script nomodule src="assets/js/lesson-web.js?v=20261231r"></script>
-<script nomodule src="assets/js/story.js?v=20261231r"></script>
-<script nomodule src="assets/js/app.js?v=20261231r"></script>
-<script nomodule src="assets/js/theia.js?v=20261231r"></script>
+<script nomodule src="assets/vendor/globe.gl.min.js?v=20261231t"></script>
+<script nomodule src="assets/vendor/topojson-client.min.js?v=20261231t"></script>
+<script nomodule src="assets/js/claim-evidence.js?v=20261231t"></script>
+<script nomodule src="assets/js/lesson-lab.js?v=20261231t"></script>
+<script nomodule src="assets/js/share-cards.js?v=20261231t"></script>
+<script nomodule src="assets/js/web-kinds.js?v=20261231t"></script>
+<script nomodule src="assets/js/event-web.js?v=20261231t"></script>
+<script nomodule src="assets/js/lesson-web.js?v=20261231t"></script>
+<script nomodule src="assets/js/classification.js?v=20261231t"></script>
+<script nomodule src="assets/js/story.js?v=20261231t"></script>
+<script nomodule src="assets/js/app.js?v=20261231t"></script>
+<script nomodule src="assets/js/theia.js?v=20261231t"></script>
 </body>
 </html>

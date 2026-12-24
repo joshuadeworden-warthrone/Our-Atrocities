@@ -6,9 +6,10 @@
   'use strict';
 
   var TYPE_LABELS = {
-    'genocide': 'Genocide', 'massacre': 'Massacre', 'war-crime': 'War crime', 'torture-detention': 'Torture and detention abuse',
+    'genocide': 'Genocide', 'massacre': 'Massacre', 'war': 'War or military campaign', 'war-crime': 'War crime', 'torture-detention': 'Torture and detention abuse',
     'forced-removal': 'Forced removal and internment', 'enslavement-forced-labor': 'Enslavement and forced labor',
     'repression': 'Repression', 'covert-intervention': 'Covert intervention', 'protest-resistance': 'Protest and resistance',
+    'concealment': 'Cover-up or deception', 'industrial-disaster': 'Industrial or health disaster', 'criminal-case': 'Criminal case', 'claim': 'Claim or allegation under examination',
     'covert-program': 'Covert program', 'human-experimentation': 'Human experimentation', 'conquest-occupation': 'Conquest and occupation',
     'rights-law': 'Rights and laws', 'welfare-opportunity': 'Welfare and opportunity', 'humanitarian-aid': 'Humanitarian aid',
     'environment-health': 'Environment and health', 'redress-apology': 'Redress and apology', 'justice-accountability': 'Justice and accountability'
@@ -17,7 +18,10 @@
   var TYPE_WORDS = {
     'genocide': ['genocide', 'genocides', 'genocidal', 'extermination', 'ethnic cleansing', 'mass extermination'],
     'massacre': ['massacre', 'massacres', 'massacred', 'slaughter', 'killings', 'mass killing', 'mass killings', 'mass shooting'],
-    'war-crime': ['war crime', 'war crimes', 'war', 'wars', 'bombing', 'bombings', 'airstrike', 'airstrikes'],
+    'war': ['war', 'wars', 'armed conflict', 'armed conflicts'],
+    'war-crime': ['war crime', 'war crimes'],
+    'concealment': ['cover up', 'cover ups', 'coverup', 'coverups'],
+    'industrial-disaster': ['industrial disaster', 'industrial disasters', 'chemical disaster'],
     'torture-detention': ['torture', 'tortured', 'detention', 'prisoner abuse', 'black site', 'black sites'],
     'forced-removal': ['forced removal', 'removal', 'removals', 'deportation', 'deportations', 'internment', 'interned', 'relocation', 'concentration camp', 'concentration camps'],
     'enslavement-forced-labor': ['slavery', 'slave', 'slaves', 'enslaved', 'enslavement', 'forced labor', 'slave trade'],

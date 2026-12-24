@@ -52,6 +52,7 @@
 .record-facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0;border:1px solid #2f3a48;border-radius:10px;overflow:hidden;background:#2f3a48}
 .record-facts dl>div{padding:13px 17px 14px;background:#0e141d}
 .record-facts dl>.is-wide{grid-column:span 2}
+.record-facts dl>.is-wide~.is-wide~.is-sources{grid-column:span 2}
 .record-facts dt{font:500 13px/1.4 var(--oa-sans);color:#a8b2bf}
 .record-facts dd{margin:3px 0 0;font:600 16px/1.45 var(--oa-sans);color:var(--oa-ink);overflow-wrap:anywhere}
 .record-facts .is-toll dd{font:600 24px/1.2 var(--oa-serif);color:#ffc9c4}

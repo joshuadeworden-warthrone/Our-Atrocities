@@ -11,6 +11,7 @@ OUT = ROOT / "events"
 TIERS = {1: "Primary record", 2: "Investigation or scholarship", 3: "Reference"}
 TYPE_LABELS = {
     "genocide": "Genocide", "massacre": "Massacre", "war-crime": "War crime",
+    "war": "War or military campaign", "concealment": "Cover-up or deception", "industrial-disaster": "Industrial or health disaster", "criminal-case": "Criminal case", "claim": "Claim or allegation under examination",
     "torture-detention": "Torture and detention abuse", "forced-removal": "Forced removal and internment",
     "enslavement-forced-labor": "Enslavement and forced labor", "repression": "Repression", "famine": "Famine",
     "covert-intervention": "Covert intervention", "protest-resistance": "Protest and resistance",
@@ -41,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261231r"
+ASSET_V = "20261231t"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
