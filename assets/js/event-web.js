@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var SPOTS = { 1: [[78, 50]], 2: [[17, 50], [83, 50]], 3: [[17, 28], [83, 28], [50, 84]], 4: [[17, 24], [83, 24], [17, 78], [83, 78]], 5: [[17, 24], [83, 24], [17, 78], [83, 78], [50, 86]], 6: [[17, 24], [83, 24], [17, 78], [83, 78], [50, 86], [50, 13]] };
+  var SPOTS = { 1: [[78, 50]], 2: [[17, 50], [83, 50]], 3: [[17, 28], [83, 28], [50, 79]], 4: [[17, 24], [83, 24], [17, 78], [83, 78]], 5: [[17, 24], [83, 24], [17, 78], [83, 78], [50, 80]], 6: [[17, 24], [83, 24], [17, 78], [83, 78], [50, 80], [50, 13]] };
   var wait;
   function load() { return wait || (wait = fetch('data/web-near.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function (e) { wait = null; throw e; })); }
   function node(id, name, kind, at, mean) {
