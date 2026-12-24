@@ -321,6 +321,8 @@ Rules:
 
 ## 17. Serial murder cases (Dec 24 2026)
 
+On the main page and on each case page, each candle is one person: proven in court, or else an official finding or estimate that is not in doubt. Brighter candles in the opening are people we can name (`court_place` says where, when the case covers several states). The wall lists every name in the data by surname.
+
 The section is called **Stolen Lives** (page title "Stolen Lives: Serial Killers and the People They Killed"). Its parts are **Names Before Killers** (the lives), **Unheard** (what was said about people who were not taken seriously; the quotes are in `UNHEARD` in `scripts/build_killers.py` and must be in the case's own data) and **The Warnings Missed** (how each killer got away with it).
 
 Cases live in `data/serial-killers.json`, not in `events.json`, because they are crimes by individuals and not by a state or an organized group. `scripts/build_killers.py` writes `serial-killers.html` and a page for each case.

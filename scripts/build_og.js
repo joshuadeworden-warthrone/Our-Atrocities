@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
     await page.addInitScript(() => localStorage.setItem('oa-seen-about', '1'));
     return page;
   };
-  // Serial murder cases: the card each case page offers to share. The section itself gets one with every light.
+  // Serial murder cases: the card each case page offers to share. The section itself gets its opening picture.
   const drawKillers = async () => {
     const page = await openPage(), cases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'serial-killers.json'), 'utf8')).cases.map((c) => c.id);
     const save = async (name, change) => {
@@ -30,11 +30,12 @@ const server = http.createServer((req, res) => {
       }, [change || {}, JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site.json'), 'utf8')).base_url]);
       fs.writeFileSync(path.join(out, name + '.jpg'), Buffer.from(image.split(',')[1], 'base64'));
     };
-    await page.goto(`http://localhost:${port}/serial-killers.html`);
-    const lights = await page.locator('.sk-lights i').count();
     for (const id of cases) { await page.goto(`http://localhost:${port}/serial-killers/${id}.html`); await save('case-' + id); }
-    await save('serial-killers', { path: 'serial-killers.html', title: 'Stolen Lives', kicker: 'Serial killers and the people they killed', meta: 'What was proven, and what was only claimed', lights,
-      text: 'Each light is one person whose murder was proven in court.', facts: [['Cases', String(cases.length)], ['People, proven in court', String(lights)]], sources: [] });
+    // The section's own picture is its opening: the title over the candles, without the menu, buttons or a name.
+    await page.setViewportSize({ width: 1200, height: 630 }); await page.goto(`http://localhost:${port}/serial-killers.html`);
+    await page.addStyleTag({ content: '.site-header,.sk-go,#sk-name{display:none!important}.now-page>.sk-hero{min-height:630px!important}' });
+    await page.evaluate(() => { const lit = document.querySelector('.is-lit'); if (lit) lit.classList.remove('is-lit'); return document.fonts.ready; });
+    await page.screenshot({ path: path.join(out, 'serial-killers.jpg'), type: 'jpeg', quality: 86 });
     await page.close(); console.log(`Wrote ${cases.length + 1} serial murder preview images`);
   };
   await drawKillers();
