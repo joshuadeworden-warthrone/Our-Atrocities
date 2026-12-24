@@ -27,7 +27,8 @@ REGIONS = {
     "Asia": ("Asia", "Myanmar;Afghanistan;Philippines;China;India;Pakistan;Bangladesh;Sri Lanka"),
 }
 EVIDENCE = {"established": "Established", "well-documented": "Well documented", "contested": "Contested"}
-KINDS = {"genocide": "Genocide", "massacre": "Massacre", "war-crime": "War crime", "torture-detention": "Torture and detention abuse", "forced-removal": "Forced removal",
+KINDS = {"genocide": "Genocide", "massacre": "Massacre", "war": "War or military campaign", "concealment": "Cover-up or deception", "industrial-disaster": "Industrial or health disaster", "criminal-case": "Criminal case",
+         "war-crime": "War crime", "torture-detention": "Torture and detention abuse", "forced-removal": "Forced removal",
          "repression": "Repression", "conquest-occupation": "Conquest and occupation", "protest-resistance": "Protest and resistance", "justice-accountability": "Justice and accountability",
          "famine": "Famine", "covert-intervention": "Covert intervention", "covert-program": "Covert program", "enslavement-forced-labor": "Enslavement and forced labor", "environment-health": "Environment and health"}
 # The part of the world the map shows. One degree of longitude is drawn narrower than one of latitude, as at 30 degrees north.

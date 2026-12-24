@@ -27,6 +27,22 @@
         "torture-detention"
       ]
     },
+    "classification": {
+      "subject": "investigation",
+      "misconduct": [
+        {
+          "kind": "slavery",
+          "quote": "used to exploit people for indefinite periods"
+        }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "UN Commission of Inquiry (2015)",
+          "quote": "systems of national service and compulsory labor"
+        }
+      ]
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -96,6 +112,22 @@
       "primary": "forced-removal",
       "secondary": [
         "conquest-occupation"
+      ]
+    },
+    "classification": {
+      "subject": "policy",
+      "misconduct": [
+        {
+          "kind": "land",
+          "quote": "the separation of the Chagos Archipelago from Mauritius"
+        }
+      ],
+      "legal": [
+        {
+          "status": "court",
+          "by": "International Court of Justice, advisory opinion (2019)",
+          "quote": "the process of decolonization was not completed lawfully"
+        }
       ]
     },
     "scale": {
