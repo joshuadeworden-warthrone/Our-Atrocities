@@ -69137,6 +69137,10 @@
       {
         "date": "2026-12-24",
         "change": "Created from Joshua's research. Each figure was traced to the report behind it; figures that could not be traced were left out."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Added “Follow the money” and “How to help safely,” with seven more sources."
       }
     ],
     "id": "orphanage-trafficking",
@@ -69541,6 +69545,76 @@
         "archived_url": "",
         "checked": "2026-12-24",
         "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s20",
+        "tier": 1,
+        "title": "Volunteering and adventure travel",
+        "publisher": "UK Foreign, Commonwealth & Development Office",
+        "url": "https://www.gov.uk/guidance/safer-adventure-travel-and-volunteering-overseas",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s21",
+        "tier": 1,
+        "title": "Volunteering overseas",
+        "publisher": "Australian Government, Smartraveller",
+        "url": "https://smartraveller.gov.au/volunteering",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s22",
+        "tier": 1,
+        "title": "New campaign to tackle orphanage tourism (March 1, 2018)",
+        "publisher": "Australian Minister for Foreign Affairs",
+        "url": "https://www.foreignminister.gov.au/minister/julie-bishop/media-release/new-campaign-tackle-orphanage-tourism",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s23",
+        "tier": 2,
+        "title": "Alternatives to Volunteering in or Supporting Orphanages",
+        "publisher": "Better Care Network, ReThink Orphanages",
+        "url": "https://bettercarenetwork.org/rethinkorphanages/alternatives-to-volunteering-in-or-supporting-orphanages",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s24",
+        "tier": 2,
+        "title": "ReThink Orphanages: frequently asked questions",
+        "publisher": "Better Care Network, ReThink Orphanages",
+        "url": "https://bettercarenetwork.org/rethinkorphanages/faqs",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s25",
+        "tier": 1,
+        "title": "Volunteering in Nepal",
+        "publisher": "UNICEF Nepal",
+        "url": "https://www.unicef.org/nepal/stories/volunteering-nepal",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s26",
+        "tier": 2,
+        "title": "FAQs on Orphanage Trafficking and Orphanage Voluntourism (April 2014)",
+        "publisher": "Next Generation Nepal",
+        "url": "https://bettercarenetwork.org/sites/default/files/Orphanage-Trafficking-and-Orphanage-Voluntourism-FAQs.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
       }
     ],
     "review_notes": [
@@ -69551,7 +69625,112 @@
     "additions": [
       "No photo was added: pictures of orphanages usually show children who can be recognized."
     ],
-    "verified_on": ""
+    "verified_on": "",
+    "context": [
+      {
+        "title": "Follow the money",
+        "look": "steps",
+        "text": "Most people who give money or time to an orphanage want to help. These steps show how that money can still pay for children to be taken from their families. Each step was documented in at least one country, and not every home works this way.",
+        "items": [
+          {
+            "head": "Donors and churches send money",
+            "text": "Lumos found that foreign donors gave at least $70 million a year to the Haitian orphanages it could trace, and estimated more than $100 million a year for all of them. Of the funders it identified, 92 percent were from the United States and 90 percent were faith-based [s7]."
+          },
+          {
+            "head": "Volunteers and visitors pay too",
+            "text": "In Nepal, volunteers often paid about $200 a week to work in a children's home, according to a 2014 report [s2]. At one Haitian orphanage, each visitor paid a “humanitarian donation” of at least $350 [s4]."
+          },
+          {
+            "head": "Each child becomes a source of income",
+            "text": "That Haitian orphanage held 31 children and took in at least $318,000 a year, a little over $10,000 for each child [s4]. Lumos says the money available is driving people to open orphanages, some of them purely for profit [s7]."
+          },
+          {
+            "head": "Directors pay recruiters to find children",
+            "text": "Lumos found that orphanage directors in Haiti paid child finders. In one case the payment was reported to be about $50 for each baby, plus transport [s4]."
+          },
+          {
+            "head": "Parents are paid, misled or charged",
+            "text": "Some Haitian families were paid to give a child away, and others were promised a free education [s4]. In Nepal, traffickers charged parents a fee that could reach 20,000 to 50,000 rupees [s2]."
+          },
+          {
+            "head": "Children are kept looking poor",
+            "text": "The U.S. State Department says some homes in Cambodia and Nepal keep children malnourished or destitute to attract donations [s5][s6]. Lumos describes a Haitian case in which children were underfed on purpose [s4]."
+          },
+          {
+            "head": "The money may never reach the children",
+            "text": "In one Haitian case, churches sent the director money for supplies that were never bought for the children [s4]."
+          },
+          {
+            "head": "The next visitors arrive, and it starts again",
+            "text": "UNICEF says some children in Nepal are separated from their families so that homes can attract paying volunteers and donors [s25]."
+          }
+        ],
+        "after": "Lumos calculated that $100 million a year could instead pay for 770,000 Haitian children to go to school, at about $130 each [s7]."
+      },
+      {
+        "title": "How to help safely",
+        "look": "checks",
+        "text": "The Australian government discourages short-term, unskilled volunteering in orphanages [s21]. Check for these signs before you give money or time. One sign does not prove trafficking, and a home that shows none of them may still be holding children who have families.",
+        "groups": [
+          {
+            "title": "Warning signs",
+            "kind": "warn",
+            "items": [
+              {
+                "head": "Anyone can come.",
+                "text": "You can book a visit or a volunteer place with no application, interview or criminal record check [s23]."
+              },
+              {
+                "head": "There is no child protection policy.",
+                "text": "The home cannot show you one, or visitors are not registered and supervised [s21]."
+              },
+              {
+                "head": "Children are part of the attraction.",
+                "text": "They are advertised to tourists or made to entertain visitors [s22][s2]."
+              },
+              {
+                "head": "Children stay hungry, sick or badly housed while money comes in.",
+                "text": "Australia and the United Kingdom both warn that some organizations do this on purpose [s21][s20]."
+              },
+              {
+                "head": "Questions about families get no clear answer.",
+                "text": "Ask how the home knows a child is an orphan, and whether children can see their relatives. In Nepal it was very common for homes to deny children that contact [s26]."
+              },
+              {
+                "head": "It is not registered.",
+                "text": "Check with the local authorities where registration is required [s20]."
+              },
+              {
+                "head": "It is not called an orphanage.",
+                "text": "It may be called a children's home, shelter, safe house, children's village or boarding school. The same checks apply [s23]."
+              }
+            ]
+          },
+          {
+            "title": "Safer ways to help",
+            "kind": "help",
+            "items": [
+              {
+                "head": "Give to groups that keep families together.",
+                "text": "UNICEF Nepal suggests donating to reputable agencies that rebuild communities and keep children with their families [s25]."
+              },
+              {
+                "head": "Volunteer only where your skills are needed.",
+                "text": "Choose a role that supports local staff instead of replacing them, and avoid groups that place volunteers in children's homes [s23]."
+              },
+              {
+                "head": "Already supporting an orphanage? Do not stop overnight.",
+                "text": "Better Care Network advises asking it to move toward family care. If it refuses, explain why you are leaving and give notice, for example three to six months [s23][s24]."
+              },
+              {
+                "head": "Worried about a child?",
+                "text": "Tell the child protection services or a child protection group in that country [s24]."
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "status": "review",
@@ -69566,6 +69745,10 @@
       {
         "date": "2026-12-24",
         "change": "Created from Joshua's research. The UK figure in the draft (112,853) is an older estimate with no year; it was replaced with the National Crime Agency count for 2023-24."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Added a chart of what each country counts and leaves out, with three more sources."
       }
     ],
     "id": "missing-children-secret-network-claims",
@@ -69944,6 +70127,36 @@
         "archived_url": "",
         "checked": "2026-12-24",
         "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "Missing children data report (2025)",
+        "publisher": "Missing Children Europe",
+        "url": "https://missingchildreneurope.eu/wp-content/uploads/2025/06/Missing-Children-data-report_web.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+      },
+      {
+        "id": "s15",
+        "tier": 1,
+        "title": "Frequently asked questions",
+        "publisher": "Australian Federal Police, National Missing Persons Coordination Centre",
+        "url": "https://www.missingpersons.gov.au/faqs",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s16",
+        "tier": 1,
+        "title": "Disappearance of migrant children in the EU (May 22, 2025)",
+        "publisher": "European Parliamentary Research Service",
+        "url": "https://epthinktank.eu/2025/05/22/disappearance-of-migrant-children-in-the-eu-2/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
       }
     ],
     "review_notes": [
@@ -69953,6 +70166,104 @@
     "classification": {
       "subject": "claim"
     },
-    "verified_on": ""
+    "verified_on": "",
+    "context": [
+      {
+        "title": "Why these counts cannot be compared",
+        "text": "Each country decides what to count. The United Kingdom publishes two counts for the same year, and they show how much that choice matters [s5].",
+        "bars": {
+          "title": "Same country, same year: United Kingdom, April 2023 to March 2024",
+          "rows": [
+            {
+              "label": "Children who went missing",
+              "value": 66665,
+              "text": "[s5]"
+            },
+            {
+              "label": "Times they went missing",
+              "value": 196645,
+              "text": "[s5]"
+            }
+          ],
+          "note": "That is almost three incidents for each child. A country that counts incidents will look far worse than one that counts children, even if the same thing happened in both."
+        },
+        "table": {
+          "title": "What each number counts",
+          "head": [
+            "Country",
+            "What is counted",
+            "Is a repeat runaway counted again?",
+            "Left out or mixed in"
+          ],
+          "rows": [
+            {
+              "name": "United Kingdom",
+              "counts": "Children and incidents, published side by side [s5]",
+              "again": "both",
+              "out": "The source does not say."
+            },
+            {
+              "name": "Lithuania",
+              "counts": "Children and reports, published side by side [s14]",
+              "again": "both",
+              "out": "The source does not say."
+            },
+            {
+              "name": "United States",
+              "counts": "Entries in the FBI's national database [s3]",
+              "again": "yes",
+              "again_text": "Each time is a new entry [s1]",
+              "out": "The source does not say."
+            },
+            {
+              "name": "Canada",
+              "counts": "Each person, once for each incident [s4]",
+              "again": "yes",
+              "again_text": "Repeat runaways are included [s4]",
+              "out": "33 children are left out of the table because no probable cause was recorded [s4]."
+            },
+            {
+              "name": "Australia",
+              "counts": "Reports to police [s15]",
+              "again": "yes",
+              "again_text": "Each time is a new report [s15]",
+              "out": "Adults are mixed in. A child taken by a parent is usually left out unless there is a sign of danger [s15]."
+            },
+            {
+              "name": "France",
+              "counts": "Reports to police [s9]",
+              "again": "unknown",
+              "out": "The hotline that publishes the figures warns that parents and carers do not always report a runaway [s9]."
+            },
+            {
+              "name": "Germany",
+              "counts": "Police cases [s6]",
+              "again": "unknown",
+              "out": "Children who keep running away, children taken by a parent and refugee children who arrived alone are mixed in [s6]."
+            },
+            {
+              "name": "India",
+              "counts": "Children reported missing [s8]",
+              "again": "unknown",
+              "out": "The source does not say."
+            },
+            {
+              "name": "Poland",
+              "counts": "Children marked as missing [s14]",
+              "again": "none",
+              "again_text": "Runaways are registered, but not as missing children [s14]",
+              "out": "Runaways are left out, the largest group in the countries that publish reasons [s14][s4][s9]."
+            },
+            {
+              "name": "Red Cross, Africa",
+              "counts": "Open cases that families brought [s10]",
+              "again": "unknown",
+              "out": "Any child whose family did not reach the Red Cross. The cases built up over years [s10]."
+            }
+          ]
+        },
+        "after": "Children who migrate alone are often missed. At least 51,433 were reported missing across Europe from 2021 to 2023 [s16]. Missing Children Europe says their real number cannot be known at present, and that nobody knows how many children go missing in the European Union each year [s14]."
+      }
+    ]
   }
 ]
