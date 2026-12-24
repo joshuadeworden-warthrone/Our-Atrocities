@@ -1,11 +1,12 @@
-/* The Now page: filters over the cards that scripts/build_now.py wrote. Without this script the page still shows every record. */
+/* The Now page and Acts of Humanity: filters over the cards that scripts/build_now.py and scripts/build_progress.py wrote.
+   Without this script both pages still show every record. The page says what to filter by: its tabs (data-key) and its menus. */
 (function(){
 'use strict';
 var url=new URLSearchParams(location.search);
 // This address used to be a view of the whole library. A link that asks for something only the Evidence Vault can show goes there.
-var other=['collection','country','period','source','saved','page','layout'].some(function(k){return url.has(k);});
-if(url.has('category')&&url.get('category')!=='now'||other){
- if(!url.has('category'))url.set('category','now');
+var home=document.body.dataset.category||'now',other=['collection','country','period','source','saved','page','layout'].some(function(k){return url.has(k);});
+if(url.has('category')&&url.get('category')!==home||other){
+ if(!url.has('category'))url.set('category',home);
  if(!url.get('category'))url.delete('category');
  location.replace('index.html'+(url.size?'?'+url:''));return;
 }
@@ -19,30 +20,31 @@ $('now-language').addEventListener('change',function(){if(R.write(R.keys.lang,th
 
 var today=new Date(),iso=[today.getFullYear(),('0'+(today.getMonth()+1)).slice(-2),('0'+today.getDate()).slice(-2)].join('-');
 document.querySelectorAll('.now-next li').forEach(function(li){li.hidden=li.dataset.until<iso;});
-document.querySelector('.now-next').hidden=!document.querySelector('.now-next li:not([hidden])');
+if(document.querySelector('.now-next'))document.querySelector('.now-next').hidden=!document.querySelector('.now-next li:not([hidden])');
 
-var grid=document.querySelector('.now-grid'),cards=Array.from(grid.children),tabs=Array.from(document.querySelectorAll('.now-tabs button')),picks=['region','kind','evidence','review'],status='',all=false,FIRST=9;
+var grid=document.querySelector('.now-grid'),cards=Array.from(grid.children),tabs=Array.from(document.querySelectorAll('.now-tabs button')),key=document.querySelector('.now-tabs').dataset.key,picks=Array.from(document.querySelectorAll('.now-picks select')).map(function(s){return s.name;}).filter(function(k){return k!=='sort';}),status='',all=false,FIRST=9;
 var plain=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
 cards.forEach(function(c){c.words=plain(c.dataset.words);});
 var markSaved=function(){cards.forEach(function(c){if(!R.saved('record',c.dataset.id))return;var b=c.querySelector('[data-oa-save]');b.setAttribute('aria-pressed','true');b.textContent=tr('Saved ✓','Guardado ✓');});};
 markSaved();
 
 function fill(from){
- status=tabs.some(function(b){return b.dataset.status===from.get('status');})?from.get('status'):'';
+ status=tabs.some(function(b){return b.dataset.status===from.get(key);})?from.get(key):'';
  all=from.get('all')==='1';
  $('now-q').value=from.get('q')||'';
  picks.concat('sort').forEach(function(k){var s=$('now-'+k);s.value=from.get(k)||'';if(s.selectedIndex<0)s.value='';});
 }
 function render(){
- var query=$('now-q').value.trim(),words=plain(query).split(/\s+/).filter(Boolean),want={status:status},sort=$('now-sort').value;
+ var query=$('now-q').value.trim(),words=plain(query).split(/\s+/).filter(Boolean),want={},sort=$('now-sort').value;
+ want[key]=status;
  picks.forEach(function(k){want[k]=$('now-'+k).value;$('now-'+k).closest('label').classList.toggle('is-set',!!want[k]);});
  var fits=function(c,skip){return Object.keys(want).every(function(k){return k===skip||!want[k]||c.dataset[k]===want[k];})&&words.every(function(w){return c.words.includes(w);});};
- 
+
  tabs.forEach(function(b){
   b.setAttribute('aria-pressed',String(b.dataset.status===status));
-  b.querySelector('b').textContent=cards.filter(function(c){return fits(c,'status')&&(!b.dataset.status||c.dataset.status===b.dataset.status);}).length;
+  b.querySelector('b').textContent=cards.filter(function(c){return fits(c,key)&&(!b.dataset.status||c.dataset[key]===b.dataset.status);}).length;
  });
- var order=sort==='title'?cards.slice().sort(function(a,b){return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);}):cards;
+ var order=sort==='title'?cards.slice().sort(function(a,b){return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);}):sort==='oldest'?cards.slice().reverse():cards;
  if(order.some(function(c,i){return grid.children[i]!==c;}))grid.append.apply(grid,order);
  var found=order.filter(function(c){return fits(c);}),shown=found.length;
  cards.forEach(function(c){c.hidden=true;});
@@ -60,7 +62,7 @@ function render(){
 }
 function choose(value){status=value;render();}
 tabs.forEach(function(b){b.addEventListener('click',function(){choose(b.dataset.status);});});
-document.querySelectorAll('.now-tally a').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();fill(new URLSearchParams({status:a.dataset.status}));render();$('records').scrollIntoView();tabs.find(function(b){return b.dataset.status===status;}).focus({preventScroll:true});});});
+document.querySelectorAll('.now-tally a').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();fill(new URLSearchParams([[key,a.dataset.status]]));render();$('records').scrollIntoView();tabs.find(function(b){return b.dataset.status===status;}).focus({preventScroll:true});});});
 document.querySelector('.now-refine').addEventListener('submit',function(ev){ev.preventDefault();render();});
 $('now-q').addEventListener('input',render);
 picks.concat('sort').forEach(function(k){$('now-'+k).addEventListener('change',render);});
