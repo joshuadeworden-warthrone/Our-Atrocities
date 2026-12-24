@@ -184,7 +184,7 @@ def build(header, seo, version):
 <section class="act-limits" aria-labelledby="limits-h"><h2 id="limits-h" data-es="Lo que quedó pendiente">What they left undone</h2><ul>{"".join(limits)}</ul></section>
 <section class="now-records" id="records" aria-labelledby="records-h"><h2 id="records-h" data-es="Todos los actos">Every act</h2>
 <form class="now-refine" role="search" aria-label="Refine the acts"><div class="now-tabs" data-key="group" role="group" aria-label="Group">{tabs}</div>
-<input type="search" id="now-q" name="q" autocomplete="off" aria-label="Search these acts" placeholder="Search a law, person or place" data-es-placeholder="Busque una ley, una persona o un lugar">
+<span class="theia-input-wrap"><span class="theia-eye" aria-hidden="true"></span><input type="search" id="now-q" name="q" autocomplete="off" aria-label="Search these acts" placeholder="Law, person or place" data-es-placeholder="Ley, persona o lugar"></span>
 <div class="now-picks">{pick("kind", "Kind", "Tipo", "Every kind", "Todos", [(k, t, "") for k, t in KINDS.items()])}
 {pick("place", "Place", "Lugar", "Everywhere", "Todo el mundo", [(c, c, "") for c in sorted(places, key=lambda c: (c != "United States", c))])}
 {pick("era", "Years", "Años", "All years", "Todos", [e[:3] for e in ERAS])}
@@ -201,7 +201,7 @@ def build(header, seo, version):
 <div><p>We last checked these records {span}. {waiting} of the {len(acts)} are still under review, which means we have not finished checking every sentence.</p>
 <p><a href="report.html">Report a mistake</a> <a href="corrections.html">See our corrections</a> <a href="methodology.html">How we check records</a></p>
 <label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label></div></section>
-</main><footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer><script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/now.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
+</main><footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer><script defer src="assets/js/research-tools.js{v}"></script><script defer src="assets/js/theia.js{v}"></script><script defer src="assets/js/now.js{v}"></script><script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
 """
 
 def write(header, seo, version):

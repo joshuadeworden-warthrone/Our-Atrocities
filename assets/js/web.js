@@ -13,6 +13,16 @@
     investigation: ['Investigations and courts', 'Investigation or court', '#7fc4bd'], outcome: ['Apology and redress', 'Apology or redress', '#c3d58c']
   };
   var ORDER = Object.keys(KINDS), SHORT = { event: 'Events', person: 'People', government: 'Governments', military: 'Military', organization: 'Organizations', corporation: 'Companies', movement: 'Movements', law: 'Laws', investigation: 'Courts and inquiries', outcome: 'Redress' };
+  var OK = window.OAWebKinds, MEANS = OK.means, MEAN_ORDER = Object.keys(MEANS), PROOF = OK.proof, GROUPS_FROM = 25;
+  // A record is laid out like the site's own diagram: the record in the middle, and six branches around it.
+  var BRANCHES = {
+    people: ['People', -.95, -.72], laws: ['Laws', 0, -.94], institutions: ['Institutions', .95, -.72], documents: ['Documents', -.95, .66],
+    consequences: ['Consequences', 0, .8], accountability: ['Accountability', .95, .66], events: ['Related events', 1.28, -.03]
+  };
+  // Read from the other end, "investigated" is "investigated by". Without this, an agency that was investigated would look like the investigator.
+  var PASSIVE = { directed: 'Directed by', authorized: 'Authorized by', funded: 'Funded by', investigated: 'Investigated by', exposed: 'Exposed by', opposed: 'Opposed by', alleged: 'Allegations about it', responsible: 'Named responsible for it', harmed: 'Harmed or targeted by it' };
+  var SENSES = []; MEAN_ORDER.forEach(function (k) { SENSES.push(k); if (PASSIVE[k]) SENSES.push(k + '-by'); });
+  var ERAS = [[-9999, 1499, 'Before 1500'], [1500, 1799, '1500 to 1799'], [1800, 1899, '1800 to 1899'], [1900, 1945, '1900 to 1945'], [1946, 1989, '1946 to 1989'], [1990, 2009, '1990 to 2009'], [2010, 9999, '2010 to today']];
   var LEVELS = {
     statement: 'Quoted from the archive record', checked: 'Checked statement from a page about a person',
     record: 'From the record’s own entry; its sources are listed together', archive: 'Editorial grouping, not a historical claim'
@@ -26,9 +36,17 @@
   var graph, byId = {}, touching = {}, off = {}, showReview = false, focusId = null, trail = null, hover = null;
   var path = null, picking = null; // path: the traced route, lit on the map. picking: the ends chosen so far on the map
   var EXAMPLES = [['martin-luther-king-jr', 'church-committee-and-fisa', 'Martin Luther King Jr. and the Church Committee'], ['vladimir-putin', 'omar-al-bashir', 'Vladimir Putin and Omar al-Bashir'], ['hiroshima-nagasaki', 'brown-v-board-and-little-rock', 'Hiroshima and Little Rock']];
+  var details = {}, onMeans = {}, onProof = {}, years = null, mode = 'map', group_ = null, pair = null, hot = null; // group_: the open branch. pair: the two ends of the connection being read. hot: a connection pointed at in the timeline or list
   var shown = [], shownLinks = [], cam = { x: 0, y: 0, k: 1 }, home = { x: 0, y: 0, k: 1 }, W = 0, H = 0, ratio = 1, frame = 0, tween = null, hidden = 0;
 
-  function linkOn(l) { return (showReview || !l.review) && !off[byId[l.a].kind] && !off[byId[l.b].kind]; }
+  function linkOn(l) { return (showReview || !l.review) && !off[byId[l.a].kind] && !off[byId[l.b].kind] && (!some(onMeans) || onMeans[l.means]) && (!some(onProof) || onProof[l.proof]) && (!years || (l.y && l.y[1] >= years[0] && l.y[0] <= years[1])); }
+  function sense(l, id) { return l.means === 'related' || bearer(l).id === id ? l.means : l.means + '-by'; }
+  function base(k) { return k.replace(/-by$/, ''); }
+  function senseName(k) { return base(k) === k ? MEANS[k][0] : PASSIVE[base(k)]; }
+  function some(o) { return Object.keys(o).length > 0; }
+  function sifted() { return some(onMeans) || some(onProof) || !!years; }
+  function isRecord(n) { return /^events\//.test(n.url || ''); }
+  function bearer(l) { return byId[l.bears === 'b' ? l.b : l.a]; } // the entry that the meaning describes
   function linksOf(id) { return (touching[id] || []).filter(linkOn); }
   function other(l, id) { return byId[l.a === id ? l.b : l.a]; }
   function plural(n, one, many) { return n.toLocaleString() + ' ' + (n === 1 ? one : many); }
@@ -83,13 +101,56 @@
     pts.forEach(function (p) { p.n.tx = p.x; p.n.ty = p.y; p.n.r = 3.8 + Math.min(11, Math.sqrt(p.d) * 1.3); p.n.d = p.d; });
     hidden = 0;
   }
+  /* ---------- branches: groups of entries that open with a click ---------- */
+  function branchOf(l, id) {
+    var o = other(l, id), n = byId[id];
+    if (isRecord(n)) return o.kind === 'person' ? 'people' : o.kind === 'law' ? 'laws' : o.kind === 'investigation' || o.kind === 'outcome' || (l.means === 'investigated' && bearer(l) === o) ? 'accountability' : o.kind === 'event' ? 'events' : 'institutions';
+    return sense(l, id);
+  }
+  function eraOf(l) { for (var i = 0; i < ERAS.length; i++) if (l.y && l.y[0] <= ERAS[i][1]) return i; return ERAS.length; }
+  function inGroup(l, id) { if (!group_) return true; var g = group_.split('.'); return branchOf(l, id) === g[0] && (g.length < 2 || eraOf(l) === +g[1]); }
+  function names(list, id) { var on = {}; list.forEach(function (l) { on[other(l, id).id] = 1; }); return Object.keys(on); }
+  function groupsOf(id) { // null when every entry fits on the map by itself
+    var n = byId[id], all = linksOf(id).filter(function (l) { return inGroup(l, id); }), out = [], by = {}, make = function (key, name, list, at) { var who = names(list, id); return { id: '+' + key, group: key, kind: 'group', name: name, count: who.length, links: list, few: who.slice(0, 2).map(function (x) { return byId[x].name; }), at: at }; };
+    if (isRecord(n) && !group_) {
+      var d = details[id] || {};
+      all.forEach(function (l) { var k = branchOf(l, id); (by[k] = by[k] || []).push(l); });
+      Object.keys(BRANCHES).forEach(function (k) {
+        if (k === 'events' && !by[k]) return;
+        var g = make(k, BRANCHES[k][0], by[k] || [], BRANCHES[k]), more = k === 'documents' ? d.s : k === 'consequences' ? d.c : k === 'accountability' ? d.f : null;
+        if (k === 'accountability') g.also = (d.f || []).length; else if (more) { g.count = more.length; }
+        if (!g.few.length && more) g.few = more.slice(0, 2).map(function (x) { return k === 'documents' ? graph.sources[x].t : k === 'accountability' ? x[0].split(',')[0] : x[1]; });
+        g.count += g.also || 0; out.push(g);
+      });
+      return out;
+    }
+    if (names(all, id).length < GROUPS_FROM || (group_ && group_.indexOf('.') > 0)) return null;
+    if (group_) { all.forEach(function (l) { var k = eraOf(l); (by[k] = by[k] || []).push(l); }); Object.keys(by).forEach(function (k) { out.push(make(group_ + '.' + k, k < ERAS.length ? ERAS[k][2] : 'No year given', by[k])); }); }
+    else { all.forEach(function (l) { var k = sense(l, id); (by[k] = by[k] || []).push(l); }); SENSES.forEach(function (k) { if (by[k]) out.push(make(k, senseName(k), by[k])); }); }
+    return out.length > 1 ? out : null;
+  }
+  function groupName() { if (!group_) return ''; var g = group_.split('.'), top = isRecord(byId[focusId]) ? BRANCHES[g[0]][0] : senseName(g[0]); return top + (g.length > 1 ? ', ' + (ERAS[g[1]] ? ERAS[g[1]][2] : 'no year given') : ''); }
+  function layoutGroups(list) {
+    var centre = byId[focusId], small = W < 600, rx = Math.min(W * (small ? .3 : .33), 430), ry = Math.max(60, H / 2 - (small ? 52 : 78));
+    list.forEach(function (g, i) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / list.length, at = g.at ? [g.at[1], g.at[2]] : [Math.cos(a), Math.sin(a) * .85];
+      if (small && g.group === 'events') at = [1.05, 0];
+      if (!small && Math.abs(at[0]) < .05 && at[1] < 0) at = [at[0], at[1] * .86]; // its words stand above it, clear of the line
+      g.tx = at[0] * rx; g.ty = at[1] * ry; g.r = small ? 21 : 30; g.side = 0; byId[g.id] = g;
+    });
+    centre.tx = 0; centre.ty = 0; centre.r = small ? 15 : 20; centre.side = 0;
+    shown = list.concat([centre]); hidden = 0;
+    shownLinks = list.map(function (g) { return { a: focusId, b: g.id, spoke: true, empty: !g.count, means: g.links.length && !isRecord(centre) && !group_ ? g.links[0].means : null, level: 'record' }; });
+  }
   function layoutFocus() {
-    var centre = byId[focusId], seen = {}, list = [];
-    linksOf(focusId).forEach(function (l) { var o = other(l, focusId); if (!seen[o.id]) { seen[o.id] = l.level === 'record' ? 1 : 3; list.push(o); } else seen[o.id] = Math.max(seen[o.id], l.level === 'record' ? 1 : 3); });
+    var bunch = groupsOf(focusId); if (bunch) { layoutGroups(bunch); return; }
+    var centre = byId[focusId], seen = {}, list = [], first = {};
+    linksOf(focusId).filter(function (l) { return inGroup(l, focusId); }).forEach(function (l) { var o = other(l, focusId), m = SENSES.indexOf(sense(l, focusId)); first[o.id] = first[o.id] === undefined ? m : Math.min(first[o.id], m); });
+    linksOf(focusId).filter(function (l) { return inGroup(l, focusId); }).forEach(function (l) { var o = other(l, focusId); if (!seen[o.id]) { seen[o.id] = l.level === 'record' ? 1 : 3; list.push(o); } else seen[o.id] = Math.max(seen[o.id], l.level === 'record' ? 1 : 3); });
     list.sort(function (a, b) { return seen[b.id] - seen[a.id] || (touching[b.id].length - touching[a.id].length) || a.name.localeCompare(b.name); });
     var room = Math.min(MAX_RING, Math.max(12, Math.floor((H - 70) / 19) * 2)), keep = list.slice(0, room);
     hidden = list.length - keep.length;
-    keep.sort(function (a, b) { return ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.name.localeCompare(b.name); });
+    keep.sort(function (a, b) { return first[a.id] - first[b.id] || a.name.localeCompare(b.name); });
     var right = keep.slice(0, Math.ceil(keep.length / 2)), left = keep.slice(right.length);
     var rx = Math.min(W * (W < 600 ? .17 : .22), 270), half = Math.max(60, H / 2 - 38);
     var place = function (side, sign) {
@@ -132,30 +193,35 @@
   function sy(y) { return (y - cam.y) * cam.k + H / 2; }
   function radius(n) { return focusId ? n.r * Math.min(1.4, cam.k) : Math.max(1.7, n.r * Math.min(1.5, Math.max(.6, cam.k))); }
   function draw() { if (!frame) frame = requestAnimationFrame(paint); }
+  function same(l, m) { return (l.a === m.a && l.b === m.b) || (l.a === m.b && l.b === m.a); }
+  function curve(l) { // start, control point and end of a connection on screen
+    var a = byId[l.a], b = byId[l.b], x1 = sx(a.x), y1 = sy(a.y), x2 = sx(b.x), y2 = sy(b.y), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, bend = .11;
+    if (l.spoke) return [x1, y1, mx, my, x2, y2];
+    if (focusId && l.a !== focusId && l.b !== focusId) return [x1, y1, mx + (sx(0) - mx) * .55, my + (sy(0) - my) * .25, x2, y2];
+    if (focusId) return [x1, y1, mx, my + (y2 - y1) * .16, x2, y2];
+    return [x1, y1, mx - (y2 - y1) * bend, my + (x2 - x1) * bend, x2, y2];
+  }
   function clip(text, width) { if (ctx.measureText(text).width <= width) return text; while (text.length > 3 && ctx.measureText(text + '…').width > width) text = text.slice(0, -1); return text.trim() + '…'; }
   function paint(now) {
     frame = 0; var e = 1;
     if (tween !== null) { var t = Math.max(0, Math.min(1, (now - tween) / 620)); e = 1 - Math.pow(1 - t, 3); shown.forEach(function (n) { n.x = n.fx + (n.tx - n.fx) * e; n.y = n.fy + (n.ty - n.fy) * e; }); if (t < 1) draw(); else tween = null; }
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, W, H);
     var near = {}, lit = hover || (focusId && byId[focusId]);
+    if (hot) { near[hot.a] = near[hot.b] = 1; }
     if (hover) { near[hover.id] = 1; shownLinks.forEach(function (l) { if (l.a === hover.id) near[l.b] = 1; if (l.b === hover.id) near[l.a] = 1; }); }
     var lane = path && !focusId && !hover ? path : null; if (lane) near = lane.on;
     shownLinks.forEach(function (l) {
-      var a = byId[l.a], b = byId[l.b], x1 = sx(a.x), y1 = sy(a.y), x2 = sx(b.x), y2 = sy(b.y), own = lane ? lane.links.indexOf(l) !== -1 : lit && (l.a === lit.id || l.b === lit.id);
-      var spoke = focusId && (l.a === focusId || l.b === focusId);
-      ctx.globalAlpha = own ? .95 : lane ? .08 : hover ? .1 : focusId ? (spoke ? .6 : .2) : a.d > 60 || b.d > 60 ? .16 : .72; // an entry linked to almost everything would hide every other pattern
-      ctx.strokeStyle = own ? '#ecc987' : '#b0905c'; ctx.lineWidth = own ? (lane ? 2.6 : 1.5) : (l.level === 'statement' || l.level === 'checked') ? 1 : .65;
-      ctx.setLineDash(l.review ? [4, 4] : l.level === 'archive' ? [1, 4] : []);
-      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, bend = .11;
-      ctx.beginPath(); ctx.moveTo(x1, y1);
-      if (focusId && !spoke) ctx.quadraticCurveTo(mx + (sx(0) - mx) * .55, my + (sy(0) - my) * .25, x2, y2);
-      else if (focusId) ctx.quadraticCurveTo(mx, my + (y2 - y1) * .16, x2, y2);
-      else ctx.quadraticCurveTo(mx - (y2 - y1) * bend, my + (x2 - x1) * bend, x2, y2);
-      ctx.stroke();
+      var c = curve(l), own = hot ? same(l, hot) : pair && !lane && !hover ? same(l, { a: pair[0], b: pair[1] }) : lane ? lane.links.indexOf(l) !== -1 : lit && (l.a === lit.id || l.b === lit.id), a = byId[l.a], b = byId[l.b];
+      var spoke = focusId && (l.a === focusId || l.b === focusId), quiet = l.means === 'related' || l.means === 'alleged' || l.level === 'archive';
+      ctx.globalAlpha = l.spoke ? (l.empty ? .3 : .85) : own ? 1 : lane ? .08 : hover || hot || pair ? .13 : focusId ? (spoke ? .75 : .2) : a.d > 60 || b.d > 60 ? .16 : .72; // an entry linked to almost everything would hide every other pattern
+      ctx.strokeStyle = l.means ? MEANS[l.means][3] : '#AB956B'; ctx.lineWidth = own && !l.spoke ? (quiet ? 1.8 : 2.4) : l.spoke ? 1.6 : quiet ? .8 : (l.level === 'statement' || l.level === 'checked') ? 1.2 : .7;
+      ctx.setLineDash(l.empty ? [3, 5] : l.review ? [8, 3, 1, 3] : l.level === 'archive' ? [1.5, 8] : l.proof === 'alleged' ? [1.5, 4] : l.proof === 'reported' ? [6, 4] : []);
+      ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.quadraticCurveTo(c[2], c[3], c[4], c[5]); ctx.stroke();
     });
     ctx.setLineDash([]);
     shown.forEach(function (n) {
-      var x = sx(n.x), y = sy(n.y), r = radius(n), col = KINDS[n.kind][2], dim = (hover || lane) && !near[n.id];
+      var x = sx(n.x), y = sy(n.y), r = radius(n), col = n.group ? '#B99A66' : KINDS[n.kind][2], dim = (hover || lane || hot) && !near[n.id] && !n.group;
+      if (n.group) { disc(n, x, y, r); return; }
       if (x < -40 || y < -40 || x > W + 40 || y > H + 40) return;
       if (!dim && (r > 6 || n === hover || lane)) { ctx.globalAlpha = n === hover || n.id === focusId ? .3 : .13; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r * 2.1, 0, 7); ctx.fill(); }
       ctx.globalAlpha = dim ? .22 : 1; shapePath(ctx, n.kind, x, y, r);
@@ -164,12 +230,21 @@
     });
     labels(near, lane); ctx.globalAlpha = 1;
   }
+  function disc(g, x, y, r) { // a branch: how many entries it holds
+    ctx.globalAlpha = g.count ? 1 : .6; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = '#121926'; ctx.fill(); ctx.setLineDash(g.count ? [] : [3, 4]); ctx.lineWidth = g === hover ? 2.6 : 1.5; ctx.strokeStyle = g === hover ? '#ecc987' : MEANS[base(g.group)] ? MEANS[base(g.group)][3] : '#97896D'; ctx.stroke(); ctx.setLineDash([]);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#f3f0e9'; ctx.font = '500 ' + Math.round(r * .72) + 'px "Source Serif 4",Georgia,serif'; ctx.fillText(g.count, x, y + 1);
+  }
   function labels(near, lane) {
     ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#070a10';
     var write = function (text, x, y, align, alpha) { ctx.textAlign = align; ctx.globalAlpha = alpha * .9; ctx.lineWidth = 4; ctx.strokeText(text, x, y); ctx.globalAlpha = alpha; ctx.fillStyle = '#f3f0e9'; ctx.fillText(text, x, y); };
     if (focusId) {
       shown.forEach(function (n) {
         if (n.id === focusId) return;
+        if (n.group) {
+          var gx = sx(n.x), lines = W < 600 ? 0 : n.count ? Math.min(2, n.few.length) : 1, above = n.ty < byId[focusId].ty - 20 && Math.abs(n.tx) < 20, gy = above ? sy(n.y) - radius(n) - 14 - lines * 17 : sy(n.y) + radius(n) + (W < 600 ? 13 : 16), room = W < 600 ? W * .3 : 210; ctx.font = '600 ' + (W < 600 ? 12.5 : 15) + 'px Inter,system-ui,sans-serif'; gx = Math.max(room / 2 + 4, Math.min(W - room / 2 - 4, gx)); write(clip(n.name, room), gx, gy, 'center', n.count ? 1 : .75);
+          if (W >= 600) { ctx.font = '13px Inter,system-ui,sans-serif'; if (n.count) n.few.slice(0, 2).forEach(function (t, i) { write(clip(t, room), gx, gy + 18 + i * 17, 'center', .72); }); else write('None recorded here', gx, gy + 18, 'center', .72); }
+          return;
+        }
         var x = sx(n.x) + n.side * (radius(n) + 9), space = (n.side > 0 ? W - x : x) - 8;
         ctx.font = (n === hover ? '600 ' : '') + (W < 600 ? 12 : 13) + 'px Inter,system-ui,sans-serif';
         if (!n.side) write(clip(n.name, W * .25), Math.max(W * .13, Math.min(W * .87, x - 9)), sy(n.y) + (n.up ? -1 : 1) * (radius(n) + 14), 'center', hover && !near[n.id] ? .35 : 1);
@@ -221,28 +296,45 @@
     var ids = Object.keys(touches);
     if (ids.length === 2) { var a = touches[ids[0]], b = touches[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; return; }
     if (drag) { if (Math.hypot(p[0] - drag.x, p[1] - drag.y) > 5) drag.moved = true; if (drag.moved) { cam.x = drag.cx - (p[0] - drag.x) / cam.k; cam.y = drag.cy - (p[1] - drag.y) / cam.k; canvas.classList.add('is-drag'); tip.hidden = true; draw(); } return; }
-    var n = hit(p[0], p[1]); canvas.classList.toggle('is-over', !!n);
-    if (n !== hover) { hover = n; draw(); }
+    var n = hit(p[0], p[1]), line = !n && !picking && hitLine(p[0], p[1]); canvas.classList.toggle('is-over', !!n || !!line);
+    if (n !== hover || (line || null) !== hot) { hover = n; hot = line || null; draw(); }
+    if (line) { tip.innerHTML = OK.chip(line.means) + '<span>' + esc(phrase(line)) + '</span><em>Click to see why</em>'; place(p); return; }
     if (!n || n.id === focusId) { tip.hidden = true; return; }
+    if (n.group) { tip.innerHTML = '<b>' + esc(n.name) + '</b><span>' + (n.count ? n.count + '. Click to open' : 'None recorded here yet') + '</span>'; place(p); return; }
     var rel = focusId ? linksOf(focusId).filter(function (l) { return other(l, focusId) === n; }) : [];
-    tip.innerHTML = '<b>' + esc(n.name) + '</b><span>' + (rel.length ? esc(phrase(rel[0])) : esc(KINDS[n.kind][1]) + ' · ' + plural(linksOf(n.id).length, 'connection', 'connections')) + '</span>';
+    tip.innerHTML = '<b>' + esc(n.name) + '</b>' + (rel.length ? OK.chip(rel[0].means) : '') + '<span>' + (rel.length ? esc(phrase(rel[0])) : esc(KINDS[n.kind][1]) + ' · ' + plural(linksOf(n.id).length, 'connection', 'connections')) + '</span>';
+    place(p);
+  });
+  function place(p) {
     tip.hidden = false; var top = canvas.offsetTop;
     tip.style.left = Math.max(6, Math.min(W - tip.offsetWidth - 6, p[0] + 16)) + 'px'; tip.style.top = Math.max(top + 4, Math.min(top + H - tip.offsetHeight - 6, top + p[1] + 16)) + 'px';
-  });
-  function release(e) { var d = drag, one = Object.keys(touches).length === 1; delete touches[e.pointerId]; canvas.classList.remove('is-drag'); drag = null; pinch = 0; if (e.type === 'pointerup' && d && one && !d.moved) { var n = hit(d.x, d.y); if (n && picking) pickEnd(n.id); else if (n && n.id !== focusId) open(n.id, true); } }
+  }
+  function hitLine(x, y) { // the connection nearest the pointer, within a few pixels
+    var best = null, dist = 5.5;
+    shownLinks.forEach(function (l) {
+      if (l.spoke || (path && !focusId && path.links.indexOf(l) < 0)) return; var c = curve(l), px = c[0], py = c[1];
+      if (Math.min(c[0], c[2], c[4]) > x + 8 || Math.max(c[0], c[2], c[4]) < x - 8 || Math.min(c[1], c[3], c[5]) > y + 8 || Math.max(c[1], c[3], c[5]) < y - 8) return;
+      for (var i = 1; i <= 16; i++) { var t = i / 16, u = 1 - t, qx = u * u * c[0] + 2 * u * t * c[2] + t * t * c[4], qy = u * u * c[1] + 2 * u * t * c[3] + t * t * c[5], vx = qx - px, vy = qy - py, k = Math.max(0, Math.min(1, ((x - px) * vx + (y - py) * vy) / (vx * vx + vy * vy || 1))), d = Math.hypot(px + vx * k - x, py + vy * k - y); if (d < dist) { dist = d; best = l; } px = qx; py = qy; }
+    });
+    return best;
+  }
+  function release(e) { var d = drag, one = Object.keys(touches).length === 1; delete touches[e.pointerId]; canvas.classList.remove('is-drag'); drag = null; pinch = 0; if (e.type === 'pointerup' && d && one && !d.moved) { var n = hit(d.x, d.y); if (n && picking) { if (!n.group) pickEnd(n.id); } else if (n && n.group) openGroup(n.group); else if (n && n.id !== focusId) open(n.id, true); else if (!n && !picking) { var l = hitLine(d.x, d.y); if (l) read(l); } } }
   canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
-  canvas.addEventListener('pointerleave', function () { if (!drag && hover) { hover = null; draw(); } tip.hidden = true; });
-  // Plain scrolling moves the page; Ctrl or Command with the wheel (and trackpad pinch) zooms.
-  canvas.addEventListener('wheel', function (e) { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); var p = local(e); zoomAt(Math.exp(-e.deltaY * .004), p[0], p[1]); }, { passive: false });
+  canvas.addEventListener('pointerleave', function () { if (!drag && (hover || hot)) { hover = hot = null; draw(); } tip.hidden = true; });
+  // Plain scrolling moves the page; Ctrl or Command with the wheel (and trackpad pinch) zooms. A sideways swipe moves the map,
+  // so it cannot push the page sideways or send the browser back a page.
+  canvas.addEventListener('wheel', function (e) { if (!e.ctrlKey && !e.metaKey) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); cam.x += e.deltaX * (e.deltaMode ? 16 : 1) / cam.k; tip.hidden = true; draw(); } return; } e.preventDefault(); var p = local(e); zoomAt(Math.exp(-e.deltaY * .004), p[0], p[1]); }, { passive: false });
   $('web-in').addEventListener('click', function () { zoomAt(1.45, W / 2, H / 2); });
   $('web-out').addEventListener('click', function () { zoomAt(1 / 1.45, W / 2, H / 2); });
   $('web-fit').addEventListener('click', function () { cam = { x: home.x, y: home.y, k: home.k }; draw(); });
-  $('web-back').addEventListener('click', function () { if (!focusId) clearPath(); open(null); });
+  $('web-back').addEventListener('click', function () { if (pair) { pair = null; renderPanel(); draw(); heading(); record(true); } else if (focusId && group_) openGroup(group_.indexOf('.') > 0 ? group_.split('.')[0] : null); else { if (!focusId) clearPath(); open(null); } });
+  function openGroup(g) { group_ = g; pair = null; relayout(true); renderPanel(); record(true); }
+  function read(l) { pair = [l.a, l.b]; hot = null; renderPanel(); draw(); heading(); record(true); panel.focus({ preventScroll: true }); if (window.matchMedia('(max-width: 980px)').matches) panel.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); }
 
   /* ---------- evidence panel ---------- */
-  function phrase(l) { return l.level === 'checked' ? l.ev[0].q : byId[l.a].name + ' ' + l.rel + ' ' + byId[l.b].name; }
+  function phrase(l) { return l.level === 'checked' ? byId[l.a].name + ', on ' + byId[l.b].name + ': ' + l.ev[0].q : byId[l.a].name + ' ' + l.rel + ' ' + byId[l.b].name; }
   function sentence(l, id) { // the entry being read is plain; the entry it leads to is bold
-    if (l.level === 'checked') { var t = l.ev[0].q; if (!id) return '<span>' + esc(t) + '</span>'; var o = l.a === id ? l.b : l.a; return '<b>' + esc(byId[o].name) + '</b>' + '<span>: ' + esc(t.length > 130 ? t.slice(0, 126).replace(/\s+\S*$/, '') + '…' : t) + '</span>'; }
+    if (l.level === 'checked') { var t = l.ev[0].q; if (!id) return '<b>' + esc(byId[l.a].name) + '</b><span>, on ' + esc(byId[l.b].name) + ': ' + esc(t) + '</span>'; var o = l.a === id ? l.b : l.a; return '<b>' + esc(byId[o].name) + '</b>' + '<span>: ' + esc(t.length > 130 ? t.slice(0, 126).replace(/\s+\S*$/, '') + '…' : t) + '</span>'; }
     var name = function (x) { return x === id ? '<span>' + esc(byId[x].name) + '</span>' : '<b>' + esc(byId[x].name) + '</b>'; };
     return name(l.a) + ' <span>' + esc(l.rel) + '</span> ' + name(l.b);
   }
@@ -256,57 +348,101 @@
       return '<blockquote>' + esc(v.q) + '</blockquote><p>' + esc(LEVELS[l.level]) + (v.whole && l.level !== 'record' ? '. The record lists its sources together; this sentence does not yet have its own citation.' : '.') + '</p>' + h;
     }).join('');
   }
+  function views(rows) { return rows.map(function (d) { return '<li><b>' + esc(d.q) + '</b><ul>' + d.v.map(function (v) { return '<li>' + esc(v[0]) + v.slice(1).map(function (i) { var s = graph.sources[i], u = safeUrl(s.u); return ' <small>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(s.t) + '</a>' : esc(s.t)) + '</small>'; }).join('') + '</li>'; }).join('') + '</ul></li>'; }).join(''); }
+  // Evidence that points the other way. A dispute belongs to the record, so the reader is told it may not be about this connection.
+  function against(l) {
+    var recs = [], h = ''; l.ev.map(function (v) { return v.rec; }).concat([l.a, l.b]).forEach(function (r) { if (r && details[r] && recs.indexOf(r) < 0) recs.push(r); });
+    if (l.stage === 'Conviction later overturned') h += '<p>The conviction was later overturned.</p>';
+    if (l.ev.some(function (v) { return v.disputed; })) h += '<p>Our page about ' + esc(byId[l.a].name) + ' lists this line under what is mixed or disputed.</p>';
+    recs.forEach(function (r) { if (details[r].d) h += '<p>Questions still disputed in the record “' + esc(byId[r] ? byId[r].name : r) + '”. They may be about the event, not this connection.</p><ul class="web-views">' + views(details[r].d) + '</ul>'; });
+    var said = (l.said || []).map(function (s) { var u = safeUrl(graph.sources[s.s].u); return '<div class="web-said"><blockquote>' + esc(s.q) + '</blockquote><p>' + esc(s.who) + (s.date ? ', ' + esc(s.date) : '') + (u ? '. <a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(graph.sources[s.s].t) + '</a>' : '') + '</p></div>'; }).join('');
+    return (said ? '<h4>What they said on the record</h4>' + said : '') + '<h4>What disagrees with this</h4>' + (h || '<p>The records behind this connection list no dispute about it. That can also mean we have not found one.</p>');
+  }
+  function reasons(l) { return OK.why({ means: l.means, who: bearer(l).name, proof: l.proof, y: l.y, about: l.about }) + (l.stage && l.proof === 'reported' ? '<p class="web-def">For the ' + esc(l.stage.split(',')[0].toLowerCase()) + ', we cite accounts of it, not the original paper.</p>' : '') + evidence(l) + against(l); }
   function linkRow(l, id) {
     var o = id && other(l, id), rec = l.ev[0].rec;
-    return '<details class="web-link"><summary>' + sentence(l, id) + (l.stage || l.review ? '<br>' : '') + (l.stage ? '<span class="web-chip is-stage">' + esc(l.stage) + '</span>' : '') + (l.review ? '<span class="web-chip is-review">Record under review</span>' : '') + '</summary><div class="web-ev">' + evidence(l) +
+    return '<details class="web-link"><summary>' + sentence(l, id) + (id && !(l.y && !l.about) && !l.stage && !l.review ? '' : '<br>') + (id ? '' : OK.chip(l.means)) + (l.y && !l.about ? '<span class="web-chip">' + OK.span(l.y) + '</span>' : '') + (l.stage ? '<span class="web-chip is-stage">' + esc(l.stage) + '</span>' : '') + (l.review ? '<span class="web-chip is-review">Record under review</span>' : '') + '</summary><div class="web-ev"><h4>Why are these connected?</h4>' + reasons(l) +
       '<div class="web-go">' + (o ? '<button type="button" class="web-linkbtn" data-open="' + esc(o.id) + '">Follow to ' + esc(o.name) + '</button>' : '') + (rec && rec !== id ? '<a href="events/' + esc(rec) + '.html">Read the full record</a>' : '') + '</div></div></details>';
   }
+  function rowsOf(list, id, k) { return list.filter(function (l) { return sense(l, id) === k; }).sort(function (a, b) { return (a.level === 'record') - (b.level === 'record') || other(a, id).name.localeCompare(other(b, id).name); }); }
   function group(list, id) {
-    var by = {}; list.forEach(function (l) { var k = other(l, id).kind; (by[k] = by[k] || []).push(l); });
-    return ORDER.filter(function (k) { return by[k]; }).map(function (k) {
-      var rows = by[k].sort(function (a, b) { return (a.level === 'record') - (b.level === 'record') || other(a, id).name.localeCompare(other(b, id).name); });
-      return '<h3>' + KINDS[k][0] + ' <small>' + rows.length + '</small></h3><div>' + rows.slice(0, PANEL_CAP).map(function (l) { return linkRow(l, id); }).join('') + '</div>' + (rows.length > PANEL_CAP ? '<button type="button" class="btn web-more" data-more="' + k + '">Show all ' + rows.length + '</button>' : '');
+    return SENSES.map(function (k) {
+      var rows = rowsOf(list, id, k), m = MEANS[base(k)]; if (!rows.length) return '';
+      return '<h3><span class="web-mean" style="--m:' + m[3] + '"><i class="is-' + base(k) + '" aria-hidden="true"></i>' + senseName(k) + '</span> <small>' + rows.length + '</small></h3><p class="web-def">' + MEANS[base(k)][0] + ' means: ' + m[1].charAt(0).toLowerCase() + m[1].slice(1) + '.</p><div>' + rows.slice(0, PANEL_CAP).map(function (l) { return linkRow(l, id); }).join('') + '</div>' + (rows.length > PANEL_CAP ? '<button type="button" class="btn web-more" data-more="' + k + '">Show all ' + rows.length + '</button>' : '');
     }).join('');
   }
+  // What the archive holds about one person or institution, counted from its own connections.
+  function profile(n, list) {
+    var count = {}, lo = null, hi = null, ended = list.filter(function (l) { return l.stage && bearer(l) === n && !/^(investigated)$/.test(l.means); });
+    list.forEach(function (l) { var k = sense(l, n.id); count[k] = (count[k] || 0) + 1; if (l.y) { lo = lo === null ? l.y[0] : Math.min(lo, l.y[0]); hi = hi === null ? l.y[1] : Math.max(hi, l.y[1]); } }); hi = Math.min(hi, new Date().getFullYear());
+    var plain = fold(n.name.replace(/\s*\([^)]*\)/g, '')), webs = {}; (window.OAConnect ? OAConnect.entries() : []).forEach(function (e) { if (e.person === n.id || (e.kind === n.kind && fold(e.name) === plain)) webs[e.web] = e; });
+    var most = Math.max.apply(null, SENSES.map(function (k) { return count[k] || 0; }));
+    return '<section class="web-profile" aria-label="Profile"><h3>In this archive</h3><ul class="web-bars">' + SENSES.filter(function (k) { return count[k]; }).map(function (k) { return '<li style="--m:' + MEANS[base(k)][3] + ';--w:' + Math.max(4, 100 * count[k] / most) + '%"><span>' + senseName(k) + '</span><i aria-hidden="true"></i><b>' + count[k] + '</b></li>'; }).join('') + '</ul>' + (lo !== null ? '<p>Its records run from ' + lo + ' to ' + hi + '. These are the years of the records, not of the ' + (n.kind === 'person' ? 'person' : 'institution') + '.</p>' : '') +
+      (ended.length ? '<h4>Outcomes on record</h4><ul class="web-ends">' + ended.map(function (l) { return '<li><b>' + esc(l.stage) + '</b> ' + esc(other(l, n.id).name) + (l.y && !l.about ? ', ' + OK.span(l.y) : '') + '</li>'; }).join('') + '</ul>' : '') +
+      (Object.keys(webs).length ? '<h4>Guided webs</h4><p>' + Object.keys(webs).map(function (w) { return '<a href="web.html#web=' + w + '&amp;point=' + encodeURIComponent(webs[w].point) + '">' + esc(webs[w].where) + '</a>'; }).join(' ') + '</p>' : '') + '</section>';
+  }
+  function branchHtml(n) { // the branches whose entries are not points on the map
+    var d = details[n.id] || {}, k = group_, h = '', rows = function (x) { return '<ul class="web-facts">' + x.map(function (r) { return '<li><b>' + esc(r[0]) + '</b><p>' + esc(r[1]) + '</p>' + (r.length > 2 ? '<ul>' + r.slice(2).map(sourceItem).join('') + '</ul>' : '') + '</li>'; }).join('') + '</ul>'; };
+    if (k === 'documents') h = '<p class="web-def">Every source this record rests on. First-hand records are marked “Primary record”.</p><div class="web-ev"><ul>' + (d.s || []).map(sourceItem).join('') + '</ul></div>';
+    if (k === 'consequences') h = d.c ? '<p class="web-def">What changed afterward, by the sources. That one thing came after another does not prove it was caused by it.</p>' + rows(d.c) : '';
+    if (k === 'accountability' && d.f) h = '<h3>What happened to those responsible</h3>' + rows(d.f);
+    return h;
+  }
   function renderPanel() {
+    save_(); if (mode !== 'map') side_();
+    if (pair) {
+      var a = byId[pair[0]], b = byId[pair[1]], both = graph.links.filter(function (l) { return same(l, { a: a.id, b: b.id }); });
+      panel.innerHTML = '<p class="web-kind">Why are these connected?</p><h2>' + esc(a.name) + ' <span>and</span> ' + esc(b.name) + '</h2>' + both.map(function (l) { return '<div class="web-ev is-open"><p class="web-says">' + esc(phrase(l)) + (/[.!?]$/.test(phrase(l)) ? '' : '.') + '</p>' + (l.stage ? '<span class="web-chip is-stage">' + esc(l.stage) + '</span>' : '') + (l.review ? '<span class="web-chip is-review">Record under review</span>' : '') + reasons(l) + '</div>'; }).join('') +
+        '<div class="web-actions">' + [a, b].map(function (n) { return '<button type="button" class="btn" data-open="' + esc(n.id) + '">Open ' + esc(n.name.length > 44 ? n.name.slice(0, 40).replace(/\s+\S*$/, '') + '…' : n.name) + '</button>'; }).join('') + '</div>';
+      panel.scrollTop = 0; return;
+    }
     if (!focusId && path) { panel.innerHTML = '<h2>The path, step by step</h2><p class="web-about">Open any step to read its quote and sources.</p>' + chain(trail[0], path.steps); panel.scrollTop = 0; return; }
     if (!focusId) {
-      panel.innerHTML = '<h2>Start with a story</h2><p class="web-about">Or click any point on the map to see what it links to.</p><ul class="web-starts">' + STARTS.filter(function (s) { return byId[s[0]]; }).map(function (s) { return '<li><button type="button" data-open="' + s[0] + '">' + icon(byId[s[0]].kind) + '<b>' + esc(s[2] || byId[s[0]].name) + '</b><span>' + esc(s[1]) + '</span></button></li>'; }).join('') + '</ul>'; return;
+      panel.innerHTML = '<h2>Start with a story</h2><p class="web-about">Or click any point to see what it links to, or any line to see why it is there.</p><ul class="web-starts">' + STARTS.filter(function (s) { return byId[s[0]]; }).map(function (s) { return '<li><button type="button" data-open="' + s[0] + '">' + icon(byId[s[0]].kind) + '<b>' + esc(s[2] || byId[s[0]].name) + '</b><span>' + esc(s[1]) + '</span></button></li>'; }).join('') + '</ul>'; return;
     }
-    var n = byId[focusId], list = linksOf(n.id), held = touching[n.id].filter(function (l) { return l.review; }).length;
+    var n = byId[focusId], all = linksOf(n.id), list = all.filter(function (l) { return inGroup(l, n.id); }), held = touching[n.id].filter(function (l) { return l.review; }).length, extra = group_ && isRecord(n) ? branchHtml(n) : '', d = details[n.id] || {};
     panel.innerHTML = '<p class="web-kind">' + icon(n.kind) + esc(KINDS[n.kind][1]) + (n.status === 'review' ? ' · Record under review' : '') + '</p><h2>' + esc(n.name) + '</h2><p class="web-about">' + esc(n.about || '') + '</p><div class="web-actions">' +
-      (n.url ? '<a class="btn primary" href="' + esc(n.url) + '">Read the full record</a>' : '') + '<button type="button" class="btn" data-trace="' + esc(n.id) + '">Trace from here</button></div>' +
-      (list.length ? group(list, n.id) : '<p class="muted">No connections match the current settings.</p>') +
+      (n.url ? '<a class="btn primary" href="' + esc(n.url) + '">Read the full record</a>' : '') + '<button type="button" class="btn" data-trace="' + esc(n.id) + '">Trace from here</button></div>' + (group_ ? '<h3 class="web-branch">' + esc(groupName()) + '</h3>' : !isRecord(n) ? profile(n, all) : '') + extra +
+      (list.length ? group(list, n.id) : extra ? '' : group_ ? '<p class="web-about">Nothing is recorded here yet. That is a gap in this archive. It does not show that there was none.</p>' : '<p class="muted">No connections match the current settings.</p>') +
+      (!group_ && d.d ? '<h3>What is still disputed</h3><ul class="web-views">' + views(d.d) + '</ul>' : '') +
       (!showReview && held ? '<p class="web-about" style="margin-top:18px">' + plural(held, 'more connection comes', 'more connections come') + ' from records under review. <button type="button" class="web-linkbtn" data-review>Show them</button></p>' : '');
     panel.scrollTop = 0;
   }
   function heading() {
-    $('web-back').hidden = !focusId && !path;
+    $('web-back').hidden = !focusId && !path && !pair; $('web-back').textContent = pair || (focusId && group_) ? 'Back' : 'Whole web';
+    if (pair && !picking) { $('web-heading').textContent = 'One connection, and the evidence for it'; return; }
     if (picking) { $('web-heading').textContent = picking.length ? 'From ' + byId[picking[0]].name + '. Now choose the second point.' : 'Choose the first point.'; return; }
     if (path && !focusId) { $('web-heading').textContent = 'The path you traced'; return; }
-    $('web-heading').textContent = focusId ? (hidden ? 'Showing ' + (shown.length - 1) + ' of ' + (shown.length - 1 + hidden) + ' connected entries. The panel lists all.' : plural(shown.length - 1, 'connected entry', 'connected entries')) : plural(shown.length, 'entry', 'entries') + ', ' + plural(shownLinks.length, 'sourced connection', 'sourced connections') + '. Click any point.';
+    $('web-heading').textContent = focusId && shown.some(function (n) { return n.group; }) ? (group_ ? groupName() + '. ' : '') + 'Click a branch to open it.' : focusId && group_ ? groupName() + ', ' + plural(shown.length - 1, 'entry on the map', 'entries on the map') : focusId ? (hidden ? 'Showing ' + (shown.length - 1) + ' of ' + (shown.length - 1 + hidden) + ' connected entries. The panel lists all.' : plural(shown.length - 1, 'connected entry', 'connected entries')) : plural(shown.length, 'entry', 'entries') + ', ' + plural(shownLinks.length, 'sourced connection', 'sourced connections') + (sifted() ? ' that match' : '') + '. Click any point or line.';
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-open],[data-trace],[data-more],[data-review]'); if (!b) return;
+    var b = e.target.closest('[data-open],[data-trace],[data-more],[data-review],[data-link]'); if (!b) return;
+    if (b.dataset.link) { read(graph.links[+b.dataset.link]); return; }
     if (b.dataset.open) { open(b.dataset.open, true); if (!b.closest('.web-layout')) stage.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); panel.focus({ preventScroll: true }); }
     else if (b.dataset.trace) { $('web-from').value = byId[b.dataset.trace].name; $('web-to').value = ''; $('web-trace').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); $('web-to').focus({ preventScroll: true }); }
-    else if (b.dataset.more) { var k = b.dataset.more, box = b.previousElementSibling, rows = linksOf(focusId).filter(function (l) { return other(l, focusId).kind === k; }).sort(function (a, c) { return other(a, focusId).name.localeCompare(other(c, focusId).name); }); box.innerHTML = rows.map(function (l) { return linkRow(l, focusId); }).join(''); b.remove(); var first = box.querySelector('summary'); if (first) first.focus(); }
+    else if (b.dataset.more) { var k = b.dataset.more, box = b.previousElementSibling, rows = rowsOf(linksOf(focusId).filter(function (l) { return inGroup(l, focusId); }), focusId, k); box.innerHTML = rows.map(function (l) { return linkRow(l, focusId); }).join(''); b.remove(); var first = box.querySelector('summary'); if (first) first.focus(); }
     else setReview(true);
   });
 
   /* ---------- state in the address ---------- */
-  function address() { var q = []; if (focusId) q.push('node=' + encodeURIComponent(focusId)); if (trail) q.push('from=' + encodeURIComponent(trail[0]), 'to=' + encodeURIComponent(trail[1])); if (showReview) q.push('review=1'); return '#' + q.join('&'); }
-  function record(push) { var url = location.pathname + location.search + (address() === '#' ? '' : address()); history[push ? 'pushState' : 'replaceState'](null, '', url); }
+  function address() { var q = []; if (focusId) q.push('node=' + encodeURIComponent(focusId)); if (trail) q.push('from=' + encodeURIComponent(trail[0]), 'to=' + encodeURIComponent(trail[1])); if (showReview) q.push('review=1');
+    if (focusId && group_) q.push('group=' + group_); if (pair) q.push('link=' + encodeURIComponent(pair.join('~'))); if (some(onMeans)) q.push('means=' + Object.keys(onMeans).join(',')); if (some(onProof)) q.push('proof=' + Object.keys(onProof).join(',')); if (years) q.push('years=' + years.join('to'));
+    var hide = ORDER.filter(function (k) { return off[k]; }); if (hide.length) q.push('hide=' + hide.join(',')); if (mode !== 'map') q.push('view=' + mode); return '#' + q.join('&'); }
+  function record(push) { var url = location.pathname + location.search + (address() === '#' ? '' : address()); history[push ? 'pushState' : 'replaceState'](null, '', url); save_(); }
   function open(id, push) {
     if (id && !byId[id]) id = null;
     if (id && !linksOf(id).length && !showReview && touching[id].some(function (l) { return l.review; })) { showReview = true; legend(); index(); }
-    focusId = id; relayout(true); renderPanel(); document.title = (id ? byId[id].name + ' | ' : '') + 'Historical Web | Our Atrocities'; record(push !== undefined || id === null);
+    focusId = id; group_ = pair = null; relayout(true); renderPanel(); document.title = (id ? byId[id].name + ' | ' : '') + 'Historical Web | Our Atrocities'; record(push !== undefined || id === null);
   }
   function setReview(on) { showReview = on; legend(); index(); relayout(true); renderPanel(); record(false); }
   function readAddress(first) {
     var q = new URLSearchParams(location.hash.slice(1)); if (q.get('web')) return; // a topic web is open: assets/js/topic-webs.js
     var id = q.get('node'); showReview = q.get('review') === '1'; trail = byId[q.get('from')] && byId[q.get('to')] ? [q.get('from'), q.get('to')] : null;
-    focusId = byId[id] ? id : null; if (focusId && !linksOf(focusId).length) showReview = true;
+    var pick = function (name, from) { var on = {}; (q.get(name) || '').split(',').forEach(function (k) { if (Object.prototype.hasOwnProperty.call(from, k)) on[k] = 1; }); return on; }, y = /^(-?\d+)to(-?\d+)$/.exec(q.get('years') || ''), two = (q.get('link') || '').split('~'), g = (q.get('group') || '').split('.');
+    onMeans = pick('means', MEANS); onProof = pick('proof', PROOF); off = pick('hide', KINDS); years = y ? [+y[1], +y[2]] : null; mode = { time: 1, list: 1 }[q.get('view')] ? q.get('view') : 'map';
+    focusId = byId[id] ? id : null; if (focusId && !linksOf(focusId).length && !sifted()) showReview = true;
+    pair = graph.links.some(function (l) { return same(l, { a: two[0], b: two[1] }); }) ? two : null;
+    group_ = focusId && Object.prototype.hasOwnProperty.call(isRecord(byId[focusId]) ? BRANCHES : Object.assign({}, MEANS, SENSES.reduce(function (o, k) { o[k] = 1; return o; }, {})), g[0]) && (g.length === 1 || /^\d$/.test(g[1])) ? g.join('.') : null; sift(); modes();
     path = null; legend(); index(); relayout(!first); renderPanel();
     if (trail) { $('web-from').value = byId[trail[0]].name; $('web-to').value = byId[trail[1]].name; trace(); }
   }
@@ -318,8 +454,63 @@
   }
   $('web-legend').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var k = b.dataset.kind;
-    if (k) { if (k === 'all') { off = {}; k = ORDER[0]; } else off[k] = !off[k]; legend(); index(); relayout(true); renderPanel(); $('web-legend').querySelector('[data-kind="' + k + '"]').focus(); } else { setReview(!showReview); $('web-legend').querySelector('.web-review').focus(); }
+    if (k) { if (k === 'all') { off = {}; k = ORDER[0]; } else off[k] = !off[k]; record(false); legend(); index(); relayout(true); renderPanel(); $('web-legend').querySelector('[data-kind="' + k + '"]').focus(); } else { setReview(!showReview); $('web-legend').querySelector('.web-review').focus(); }
   });
+  /* ---------- sift: what a connection means, how strong its evidence is, and when. The first choice shows only that one. ---------- */
+  function sift() {
+    var line = function (k) { return '<svg viewBox="0 0 34 6" aria-hidden="true"><path d="M1 3h32" stroke-dasharray="' + ({ reported: '6 4', alleged: '1.500 4', grouping: '1.500 8' }[k] || '') + '" stroke-width="' + (k === 'listed' ? 1 : 2) + '"/></svg>'; };
+    $('web-means').innerHTML = MEAN_ORDER.map(function (k) { return '<button type="button" data-means="' + k + '" aria-pressed="' + !!onMeans[k] + '" style="--m:' + MEANS[k][3] + '"><i class="is-' + k + '" aria-hidden="true"></i><b>' + MEANS[k][0] + '</b><span>' + MEANS[k][1] + '</span></button>'; }).join('');
+    $('web-proof').innerHTML = Object.keys(PROOF).map(function (k) { return '<button type="button" data-prove="' + k + '" aria-pressed="' + !!onProof[k] + '" title="' + PROOF[k][1] + '">' + line(k) + PROOF[k][0] + '</button>'; }).join('');
+    $('web-y1').value = years && years[0] > -9999 ? years[0] : ''; $('web-y2').value = years && years[1] < 9999 ? years[1] : ''; $('web-clear-sift').hidden = !sifted(); $('web-sift').classList.toggle('is-sifted', sifted());
+  }
+  function resift(push) { group_ = pair = null; sift(); index(); relayout(true); renderPanel(); if (trail) trace(); record(push); }
+  $('web-sift').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-means],[data-prove],#web-clear-sift'); if (!b) return; var k = b.dataset.means || b.dataset.prove, on = b.dataset.means ? onMeans : onProof;
+    if (!k) { onMeans = {}; onProof = {}; years = null; } else if (on[k]) delete on[k]; else on[k] = 1;
+    resift(true); var again = k ? $('web-sift').querySelector(b.dataset.means ? '[data-means="' + k + '"]' : '[data-prove="' + k + '"]') : $('web-means').firstChild; again.focus({ preventScroll: true });
+  });
+  $('web-years').addEventListener('change', function () { var a = parseInt($('web-y1').value, 10), b = parseInt($('web-y2').value, 10); a = isNaN(a) ? -9999 : a; b = isNaN(b) ? 9999 : b; years = a === -9999 && b === 9999 ? null : [Math.min(a, b), Math.max(a, b)]; resift(true); });
+
+  /* ---------- the same connections as a timeline beside the map, or as a plain list instead of it ---------- */
+  function now_() { return focusId ? linksOf(focusId).filter(function (l) { return inGroup(l, focusId); }) : path ? path.links : graph.links.filter(linkOn); }
+  function row(l, lo, wide) {
+    var y = l.y, bar = y && wide ? '<i class="web-span" style="left:' + (100 * (y[0] - lo) / wide).toFixed(1) + '%;width:' + (100 * (y[1] - y[0]) / wide).toFixed(1) + '%;--m:' + MEANS[l.means][3] + '"></i>' : '';
+    var text = phrase(l); return '<li><button type="button" data-link="' + graph.links.indexOf(l) + '"><b>' + (y ? OK.span(y) : 'No year') + (l.about ? ' <small>event</small>' : '') + '</b>' + (wide ? '<span class="web-track" aria-hidden="true">' + bar + '</span>' : '') + OK.chip(l.means) + '<span>' + esc(text) + '</span><small>' + PROOF[l.proof][0] + (l.stage ? '. ' + esc(l.stage) : '') + (l.review ? '. Record under review' : '') + '</small></button></li>';
+  }
+  function early(a, b) { return (a.y ? a.y[0] : 1e5) - (b.y ? b.y[0] : 1e5) || (a.y ? a.y[1] : 0) - (b.y ? b.y[1] : 0) || phrase(a).localeCompare(phrase(b)); }
+  function side_() {
+    var list = now_().slice().sort(early), box = $('web-side'), h; if (mode === 'map') { box.innerHTML = ''; return; }
+    if (mode === 'time') {
+      var ys = list.filter(function (l) { return l.y; }), lo = ys.length ? ys[0].y[0] : 0, hi = ys.reduce(function (m, l) { return Math.max(m, l.y[1]); }, lo), most = 0, by = {};
+      if (list.length <= 60) h = '<ol class="web-line">' + list.map(function (l) { return row(l, lo, hi - lo); }).join('') + '</ol>';
+      else { list.forEach(function (l) { var k = eraOf(l); (by[k] = by[k] || []).push(l); most = Math.max(most, by[k].length); }); h = Object.keys(by).map(function (k) { return '<details class="web-era" data-era="' + k + '"><summary><b>' + (ERAS[k] ? ERAS[k][2] : 'No year given') + '</b><i style="width:' + (100 * by[k].length / most * .5).toFixed(1) + '%" aria-hidden="true"></i><small>' + by[k].length + '</small></summary><ol class="web-line"></ol></details>'; }).join(''); }
+      h = '<h3>In order of time</h3><p class="web-def">“Event” means the years are those of the event, because no source here dates the connection.</p>' + h; box.eras = by;
+    } else h = '<h3>Every connection as text</h3><p class="web-def">The same ' + plural(list.length, 'connection', 'connections') + ' as the map, grouped by what they mean. Choose one to read its evidence.</p>' + MEAN_ORDER.map(function (k) { var rows = list.filter(function (l) { return l.means === k; }); return rows.length ? '<section><h4>' + MEANS[k][0] + ' <small>' + rows.length + '</small></h4><p class="web-def">' + MEANS[k][1] + '. ' + MEANS[k][2] + '</p><ul class="web-line">' + rows.map(function (l) { return row(l); }).join('') + '</ul></section>' : ''; }).join('');
+    var held = box.scrollTop, was = box.dataset.of, of = mode + focusId + group_ + list.length; box.innerHTML = list.length ? h : '<p class="web-def">No connections match the current settings.</p>'; box.dataset.of = of; box.scrollTop = was === of ? held : 0;
+  }
+  $('web-side').addEventListener('toggle', function (e) { var d = e.target, k = d.dataset && d.dataset.era; if (!k || !d.open || d.querySelector('li')) return; var rows = this.eras[k], ys = rows.filter(function (l) { return l.y; }), lo = ys.length ? ys[0].y[0] : 0, hi = ys.reduce(function (m, l) { return Math.max(m, l.y[1]); }, lo); d.querySelector('ol').innerHTML = rows.map(function (l) { return row(l, lo, hi - lo); }).join(''); }, true);
+  ['pointerover', 'focusin'].forEach(function (t) { $('web-side').addEventListener(t, function (e) { var b = e.target.closest('[data-link]'), l = b ? graph.links[+b.dataset.link] : null; if (l !== hot && mode === 'time') { hot = l; draw(); } }); });
+  ['pointerleave', 'focusout'].forEach(function (t) { $('web-side').addEventListener(t, function () { if (hot) { hot = null; draw(); } }); });
+  function modes() { stage.dataset.mode = mode; $('web-modes').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); }); $('web-side').hidden = mode === 'map'; }
+  $('web-modes').addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode; modes(); side_(); resize(); record(false); });
+
+  /* ---------- save this view for the Research Workspace ---------- */
+  function save_() { var b = $('web-save'), on = OAWebSave.has(OAWebSave.here()); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Saved' : 'Save'; if (!on) $('web-saved').textContent = ''; }
+  $('web-save').addEventListener('click', function () {
+    var href = OAWebSave.here(), say = $('web-saved'); if (OAWebSave.has(href)) { OAWebSave.drop(href); save_(); return; }
+    var title = pair ? byId[pair[0]].name + ' and ' + byId[pair[1]].name : focusId ? byId[focusId].name + (group_ ? ': ' + groupName() : '') : trail ? byId[trail[0]].name + ' to ' + byId[trail[1]].name : 'The whole archive';
+    var line = [pair ? 'Why they are connected' : trail && !focusId ? 'A traced path' : plural(now_().length, 'connection', 'connections')].concat(some(onMeans) ? [Object.keys(onMeans).map(function (k) { return MEANS[k][0]; }).join(', ')] : [], some(onProof) ? [Object.keys(onProof).map(function (k) { return PROOF[k][0]; }).join(', ')] : [], years ? [(years[0] > -9999 ? 'from ' + years[0] : '') + (years[1] < 9999 ? ' up to ' + years[1] : '')] : []).join('. ');
+    var ok = OAWebSave.add({ href: href, title: title, line: line.trim() }); save_(); say.innerHTML = ok ? 'Saved in this browser. <a href="workspace.html#investigations">See your investigations</a>' : 'This browser could not save it.';
+  });
+
+  /* ---------- a directory of institutions ---------- */
+  function directory() {
+    var KIND = ['organization', 'corporation', 'military', 'investigation', 'government', 'movement'], NAME = { investigation: 'Courts and inquiries' };
+    $('web-directory').innerHTML = KIND.map(function (k, i) {
+      var set = graph.nodes.filter(function (n) { return n.kind === k && !isRecord(n); }).sort(function (a, b) { return a.name.localeCompare(b.name); }); if (!set.length) return '';
+      return '<details' + (i ? '' : ' open') + '><summary>' + icon(k) + (NAME[k] || KINDS[k][0]) + ' <small>' + set.length + '</small></summary><ul>' + set.map(function (n) { var c = {}; touching[n.id].forEach(function (l) { var k = sense(l, n.id); c[k] = (c[k] || 0) + 1; }); return '<li><button type="button" data-open="' + esc(n.id) + '"><b>' + esc(n.name) + '</b>' + (/^Named in archive records/.test(n.about) ? '' : '<span>' + esc(n.about) + '</span>') + '<small>' + SENSES.filter(function (m) { return c[m]; }).map(function (m) { return senseName(m) + ' ' + c[m]; }).join(', ') + '</small></button></li>'; }).join('') + '</ul></details>';
+    }).join('');
+  }
   // Theia runs all three boxes here: find an entry, and the two ends of a trace.
   var entries = [];
   function entry(text) { return window.Theia.rankList(text, entries, function (e) { return Math.min(10, touching[e.ref].length); }).items[0]; }
@@ -361,7 +552,7 @@
     out.innerHTML = '<p class="web-answer">The records link <b>' + esc(byId[from].name) + '</b> and <b>' + esc(byId[to].name) + '</b>' + esc(through(steps)) + '.</p>' + (broad ? '<p class="web-weak">This is a weak link: it runs through ' + esc(byId[broad[1]].name) + ', which connects to almost everything.</p>' : '') +
       '<p class="muted">' + plural(steps.length, 'documented step', 'documented steps') + '. Each step stands on its own. A chain of steps does not show that the two ends knew of, helped or caused each other. <button type="button" class="web-linkbtn" id="web-clear">Clear the path</button></p>';
     if (!focusId) { var kept = shown.filter(function (n) { return on[n.id]; }); if (kept.length) lookAt(kept); renderPanel(); }
-    draw(); heading();
+    if (mode !== 'map') side_(); draw(); heading();
   }
   function lookAt(list) { // move the map so these entries fill it
     var xs = list.map(function (n) { return n.tx; }), ys = list.map(function (n) { return n.ty; }), x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
@@ -369,7 +560,7 @@
   }
   function clearPath() { trail = path = null; $('web-from').value = $('web-to').value = ''; $('web-trace-result').innerHTML = ''; renderPanel(); cam = { x: home.x, y: home.y, k: home.k }; draw(); heading(); record(false); }
   function follow(a, b) { // trace two entries, and light the path on the whole map
-    trail = [a, b]; $('web-from').value = byId[a].name; $('web-to').value = byId[b].name; if (focusId) { focusId = null; relayout(false); renderPanel(); }
+    trail = [a, b]; $('web-from').value = byId[a].name; $('web-to').value = byId[b].name; pair = null; if (focusId) { focusId = group_ = null; relayout(false); renderPanel(); }
     trace(); record(true);
   }
   function pickEnd(id) {
@@ -392,11 +583,12 @@
     follow(a.id, b.id);
   });
 
-  fetch('data/web.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (g) {
-    graph = g; g.nodes.forEach(function (n) { byId[n.id] = n; touching[n.id] = []; });
+  var load = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+  Promise.all([load('data/web.json'), load('data/web-details.json')]).then(function (x) {
+    var g = x[0]; details = x[1].records; graph = g; g.nodes.forEach(function (n) { byId[n.id] = n; touching[n.id] = []; });
     g.links.forEach(function (l) { touching[l.a].push(l); touching[l.b].push(l); });
     wireBoxes(); $('web-examples').innerHTML = 'Or try ' + EXAMPLES.map(function (x, i) { return byId[x[0]] && byId[x[1]] ? '<button type="button" data-ex="' + i + '">' + esc(x[2]) + '</button>' : ''; }).join('');
-    legend(); resize(); readAddress(true); stage.dataset.ready = 'true';
+    legend(); directory(); resize(); readAddress(true); stage.dataset.ready = 'true';
     if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas); else window.addEventListener('resize', resize);
     window.OAWeb = { route: route, graph: g, still: function () { return tween === null && !frame; }, at: function (id) { var n = byId[id], r = canvas.getBoundingClientRect(); return [r.left + sx(n.tx), r.top + sy(n.ty)]; } };
   }).catch(function (e) { console.error(e); $('web-heading').textContent = 'The web could not load.'; panel.innerHTML = '<h2>The web could not load</h2><p class="web-about">Check your connection and reload the page. Every record is still in the <a href="index.html">Evidence Vault</a>.</p>'; });

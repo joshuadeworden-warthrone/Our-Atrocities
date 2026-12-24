@@ -27,6 +27,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -116,6 +119,9 @@
     "type": {
       "primary": "rights-law",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -239,6 +245,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -329,6 +338,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -418,6 +430,9 @@
     "type": {
       "primary": "rights-law",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -543,6 +558,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -643,6 +661,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -733,6 +754,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -822,6 +846,9 @@
     "type": {
       "primary": "welfare-opportunity",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -924,6 +951,9 @@
       "primary": "welfare-opportunity",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -1011,6 +1041,9 @@
       "primary": "environment-health",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -1093,6 +1126,9 @@
     "type": {
       "primary": "welfare-opportunity",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -1204,6 +1240,9 @@
       "primary": "welfare-opportunity",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -1293,6 +1332,9 @@
     "type": {
       "primary": "welfare-opportunity",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -1397,6 +1439,9 @@
       "primary": "welfare-opportunity",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -1486,6 +1531,9 @@
     "type": {
       "primary": "justice-accountability",
       "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
     },
     "scale": {
       "killed": null,
@@ -1588,6 +1636,9 @@
     "type": {
       "primary": "rights-law",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -1699,6 +1750,9 @@
       "primary": "humanitarian-aid",
       "secondary": []
     },
+    "classification": {
+      "subject": "program"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -1809,6 +1863,9 @@
       "primary": "humanitarian-aid",
       "secondary": []
     },
+    "classification": {
+      "subject": "program"
+    },
     "scale": {
       "killed": null,
       "affected": {
@@ -1895,6 +1952,9 @@
     "type": {
       "primary": "humanitarian-aid",
       "secondary": []
+    },
+    "classification": {
+      "subject": "program"
     },
     "scale": {
       "killed": null,
@@ -1988,6 +2048,9 @@
     "type": {
       "primary": "humanitarian-aid",
       "secondary": []
+    },
+    "classification": {
+      "subject": "institution"
     },
     "scale": {
       "killed": null,
@@ -2089,6 +2152,9 @@
       "primary": "humanitarian-aid",
       "secondary": []
     },
+    "classification": {
+      "subject": "program"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -2173,6 +2239,9 @@
     "type": {
       "primary": "humanitarian-aid",
       "secondary": []
+    },
+    "classification": {
+      "subject": "program"
     },
     "scale": {
       "killed": null,
@@ -2297,6 +2366,9 @@
       "primary": "environment-health",
       "secondary": []
     },
+    "classification": {
+      "subject": "institution"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -2396,6 +2468,9 @@
     "type": {
       "primary": "environment-health",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -2497,6 +2572,9 @@
       "primary": "environment-health",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -2590,6 +2668,9 @@
       "primary": "environment-health",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -2679,6 +2760,9 @@
     "type": {
       "primary": "environment-health",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -2774,6 +2858,9 @@
     "type": {
       "primary": "redress-apology",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -2896,6 +2983,9 @@
       "primary": "redress-apology",
       "secondary": []
     },
+    "classification": {
+      "subject": "investigation"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -2988,6 +3078,9 @@
       "primary": "redress-apology",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -3074,6 +3167,9 @@
       "primary": "redress-apology",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -3148,6 +3244,9 @@
     "type": {
       "primary": "redress-apology",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -3250,6 +3349,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -3349,6 +3451,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -3434,6 +3539,9 @@
     "type": {
       "primary": "rights-law",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -3537,6 +3645,9 @@
       "primary": "welfare-opportunity",
       "secondary": []
     },
+    "classification": {
+      "subject": "institution"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -3622,6 +3733,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -3694,6 +3808,9 @@
     "type": {
       "primary": "rights-law",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -3778,6 +3895,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -3861,6 +3981,9 @@
       "primary": "welfare-opportunity",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -3933,6 +4056,9 @@
     "type": {
       "primary": "welfare-opportunity",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -4026,6 +4152,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -4113,6 +4242,9 @@
       "primary": "humanitarian-aid",
       "secondary": []
     },
+    "classification": {
+      "subject": "event"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -4189,6 +4321,9 @@
     "type": {
       "primary": "justice-accountability",
       "secondary": []
+    },
+    "classification": {
+      "subject": "institution"
     },
     "scale": {
       "killed": null,
@@ -4273,6 +4408,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -4352,6 +4490,9 @@
     "type": {
       "primary": "rights-law",
       "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
     },
     "scale": {
       "killed": null,
@@ -4453,6 +4594,9 @@
       "primary": "environment-health",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -4538,6 +4682,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -4618,6 +4765,9 @@
       "primary": "welfare-opportunity",
       "secondary": []
     },
+    "classification": {
+      "subject": "program"
+    },
     "scale": {
       "killed": null,
       "affected": {
@@ -4694,6 +4844,9 @@
     "type": {
       "primary": "rights-law",
       "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
     },
     "scale": {
       "killed": null,
@@ -4775,6 +4928,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -4855,6 +5011,9 @@
       "primary": "rights-law",
       "secondary": []
     },
+    "classification": {
+      "subject": "policy"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -4934,6 +5093,9 @@
     "type": {
       "primary": "environment-health",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "scale": {
       "killed": null,
@@ -5018,6 +5180,9 @@
       "primary": "humanitarian-aid",
       "secondary": []
     },
+    "classification": {
+      "subject": "program"
+    },
     "scale": {
       "killed": null,
       "affected": null,
@@ -5090,6 +5255,9 @@
     "type": {
       "primary": "welfare-opportunity",
       "secondary": []
+    },
+    "classification": {
+      "subject": "program"
     },
     "scale": {
       "killed": null,
@@ -5173,6 +5341,9 @@
     "type": {
       "primary": "environment-health",
       "secondary": []
+    },
+    "classification": {
+      "subject": "program"
     },
     "scale": {
       "killed": null,
@@ -5278,6 +5449,9 @@
       "primary": "humanitarian-aid",
       "secondary": []
     },
+    "classification": {
+      "subject": "event"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -5361,6 +5535,9 @@
     "type": {
       "primary": "science-security",
       "secondary": []
+    },
+    "classification": {
+      "subject": "program"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -5454,6 +5631,9 @@
       "primary": "science-security",
       "secondary": []
     },
+    "classification": {
+      "subject": "investigation"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -5535,6 +5715,9 @@
     "type": {
       "primary": "science-security",
       "secondary": []
+    },
+    "classification": {
+      "subject": "program"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -5618,6 +5801,9 @@
       "primary": "environment-health",
       "secondary": []
     },
+    "classification": {
+      "subject": "event"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -5689,6 +5875,9 @@
     "type": {
       "primary": "science-security",
       "secondary": []
+    },
+    "classification": {
+      "subject": "program"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -5771,6 +5960,9 @@
       "primary": "science-security",
       "secondary": []
     },
+    "classification": {
+      "subject": "program"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -5839,6 +6031,9 @@
     "type": {
       "primary": "science-security",
       "secondary": []
+    },
+    "classification": {
+      "subject": "program"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -5912,6 +6107,9 @@
       "primary": "science-security",
       "secondary": []
     },
+    "classification": {
+      "subject": "program"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -5981,6 +6179,9 @@
       "primary": "science-security",
       "secondary": []
     },
+    "classification": {
+      "subject": "program"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -6049,6 +6250,9 @@
     "type": {
       "primary": "environment-health",
       "secondary": []
+    },
+    "classification": {
+      "subject": "program"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -6125,6 +6329,9 @@
       "primary": "justice-accountability",
       "secondary": []
     },
+    "classification": {
+      "subject": "investigation"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -6199,6 +6406,9 @@
     "type": {
       "primary": "justice-accountability",
       "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -6280,6 +6490,9 @@
     "type": {
       "primary": "environment-health",
       "secondary": []
+    },
+    "classification": {
+      "subject": "program"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -6363,6 +6576,9 @@
       "primary": "humanitarian-aid",
       "secondary": []
     },
+    "classification": {
+      "subject": "event"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -6436,6 +6652,9 @@
     "type": {
       "primary": "justice-accountability",
       "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -6525,6 +6744,9 @@
       "primary": "justice-accountability",
       "secondary": []
     },
+    "classification": {
+      "subject": "investigation"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -6611,6 +6833,9 @@
     "type": {
       "primary": "justice-accountability",
       "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -6699,6 +6924,9 @@
       "primary": "justice-accountability",
       "secondary": []
     },
+    "classification": {
+      "subject": "investigation"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -6786,6 +7014,9 @@
     "type": {
       "primary": "justice-accountability",
       "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -6885,6 +7116,9 @@
     "type": {
       "primary": "justice-accountability",
       "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -6992,6 +7226,9 @@
       "primary": "justice-accountability",
       "secondary": []
     },
+    "classification": {
+      "subject": "investigation"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -7080,6 +7317,9 @@
       "primary": "justice-accountability",
       "secondary": []
     },
+    "classification": {
+      "subject": "investigation"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -7151,6 +7391,9 @@
     "type": {
       "primary": "justice-accountability",
       "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -7241,6 +7484,9 @@
       "primary": "justice-accountability",
       "secondary": []
     },
+    "classification": {
+      "subject": "investigation"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -7327,6 +7573,9 @@
     "type": {
       "primary": "justice-accountability",
       "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -7416,6 +7665,9 @@
       "primary": "justice-accountability",
       "secondary": []
     },
+    "classification": {
+      "subject": "investigation"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -7490,6 +7742,9 @@
     "type": {
       "primary": "justice-accountability",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -7574,6 +7829,9 @@
     "type": {
       "primary": "justice-accountability",
       "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
     },
     "evidence_strength": "established",
     "content_warning": false,
@@ -7664,6 +7922,9 @@
       "primary": "redress-apology",
       "secondary": []
     },
+    "classification": {
+      "subject": "investigation"
+    },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
@@ -7739,6 +8000,9 @@
     "type": {
       "primary": "redress-apology",
       "secondary": []
+    },
+    "classification": {
+      "subject": "event"
     },
     "evidence_strength": "established",
     "content_warning": false,

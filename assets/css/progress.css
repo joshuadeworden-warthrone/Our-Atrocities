@@ -130,7 +130,7 @@
 .act-about h3{font-size:26px}.act-about p{font-size:16px;line-height:1.5;margin-top:4px}
 .act-about .act-more{font-size:14.5px;color:var(--muted)}
 
-@media(max-width:1439px){.act-page .now-refine{grid-template-columns:minmax(0,1fr)}.act-page .now-refine #now-q{width:100%;max-width:none;justify-self:stretch;margin:10px 0 14px}}
+@media(max-width:1439px){.act-page .now-refine{grid-template-columns:minmax(0,1fr)}.act-page .now-refine .theia-input-wrap{width:100%;max-width:none;justify-self:stretch;margin:10px 0 14px}}
 @media(max-width:1200px){.act-shelves>ul{grid-template-columns:repeat(2,minmax(0,1fr))}.act-people ul{grid-template-columns:repeat(3,minmax(0,1fr))}.act-limits ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){
  .act-changed>div{grid-template-columns:minmax(0,1fr)}

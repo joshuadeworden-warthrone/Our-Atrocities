@@ -11,6 +11,7 @@ OUT = ROOT / "events"
 TIERS = {1: "Primary record", 2: "Investigation or scholarship", 3: "Reference"}
 TYPE_LABELS = {
     "genocide": "Genocide", "massacre": "Massacre", "war-crime": "War crime",
+    "war": "War or military campaign", "concealment": "Cover-up or deception", "industrial-disaster": "Industrial or health disaster", "criminal-case": "Criminal case", "claim": "Claim or allegation under examination",
     "torture-detention": "Torture and detention abuse", "forced-removal": "Forced removal and internment",
     "enslavement-forced-labor": "Enslavement and forced labor", "repression": "Repression", "famine": "Famine",
     "covert-intervention": "Covert intervention", "protest-resistance": "Protest and resistance",
@@ -41,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20261231w"
+ASSET_V = "20261231y"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -168,6 +169,8 @@ def write_timeline(base):
     seo = seo_head(base, title, desc, "gaza-timeline.html", og_image(base, "west-bank-settler-violence"))
     return build_timeline.build(site_header(""), seo, ASSET_V)
 
+FOOTER = '<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer>'
+
 def write_now(base):
     import build_now
     seo = seo_head(base, "Now: what is still happening", "What is still happening, which cases are in court and what comes next, with a date and a source for every update.", "now.html", f"{base}assets/og/site.jpg", "website")
@@ -182,6 +185,12 @@ def write_progress(base):
     import build_progress
     seo = seo_head(base, "Acts of Humanity", "What people did to stop harm, answer for it and protect each other, what those acts left undone, and a source for each.", "progress.html", f"{base}assets/og/site.jpg", "website")
     return build_progress.write(site_header("", "progress.html"), seo, ASSET_V)
+
+def write_people(base, people, by_id):
+    """The personal profiles, the Remembrance Wall and the Human Cost jump menu."""
+    import build_people
+    return build_people.write({"header": site_header("", "people/index.html"), "footer": FOOTER, "base": base, "version": ASSET_V,
+                               "seo_head": seo_head, "og_image": og_image, "describe": describe, "events": by_id, "people": people})
 
 def write_power(base):
     import build_power
@@ -233,7 +242,7 @@ def vault_front(page_html, events, people):
         else:
             m = portrait_of(p["id"])
             img, credit = f'<img src="{e_(c["photo"])}" alt="{e_(m["alt"])}" loading="lazy" style="object-position:{e_(c["focus"])}">', f'<a href="{e_(m["link"])}" target="_blank" rel="noopener">{e_(m["credit"])}</a>, {e_(m["license"])}'
-        persons.append(f'<article class="vault-side vault-person" hidden>{img}<h3><a href="people/{e_(p["id"])}.html?view=text"><span data-es="Lee la historia de una persona">Read one person\'s story</span></a></h3>'
+        persons.append(f'<article class="vault-side vault-person" hidden>{img}<h3><a href="people/{e_(p["id"])}.html"><span data-es="Lee la historia de una persona">Read one person\'s story</span></a></h3>'
                        f'<p><b>{e_(p["name"])}.</b> {e_(p["role"])}.</p><p class="vault-credit">{credit}</p></article>')
     lesson = tours[cfg["lesson"]["id"]]
     img, credit = photo(cfg["lesson"]["photo_of"])
@@ -260,19 +269,6 @@ def vault_front(page_html, events, people):
         page_html, n = re.subn(rf"<!-- {name}:start -->.*?<!-- {name}:end -->", lambda m: f"<!-- {name}:start -->{inner}<!-- {name}:end -->", page_html, count=1, flags=re.S)
         if not n: raise SystemExit(f"index.html has lost its {name}:start and {name}:end markers")
     return page_html
-
-def clone(template, base, title, desc, path, image, start, static_html, jsonld, gated=False):
-    """A copy of the app's atlas.html that opens at one story, with its own title and preview."""
-    t = template.replace("<head>", '<head>\n<base href="../">', 1)
-    t = re.sub(r"<title>.*?</title>", f"<title>{e_(title)} | Our Atrocities</title>", t, count=1, flags=re.S)
-    t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e_(desc)}">', t, count=1)
-    t = re.sub(r"<!-- seo:start -->.*?<!-- seo:end -->", "<!-- seo:start -->\n" + seo_head(base, title, desc, path, image, "article", jsonld) + "\n<!-- seo:end -->", t, count=1, flags=re.S)
-    t = re.sub(r'<article id="story" class="story" hidden([^>]*)></article>',
-               lambda m: f'<article id="story" class="story static-story is-static{" gated" if gated else ""}"{m.group(1)}>{static_html}</article>', t, count=1)
-    # The first paint must match what the scripts will show: the story is open, under its own tab.
-    t = t.replace("<body>", '<body class="story-open">', 1)
-    t = t.replace('<script type="module"', '<script>window.OA_START = ' + json.dumps(start) + ';</script>\n<script type="module"', 1)
-    return t
 
 # The same Settings button as the Atlas header, so it is there from the first paint.
 SETTINGS_BUTTON = re.search(r'<button type="button" id="open-settings".*?</button>', (ROOT / "atlas.html").read_text(encoding="utf-8"), re.S).group(0)
@@ -302,18 +298,6 @@ def record_page(ev, base, desc, body, jsonld):
 <footer class="record-foot"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Donate</a><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml">Suggest an event</a></nav></footer>
 </body></html>
 """
-
-def person_body(p, events_by_id):
-    b = [f"<h1>{e_(p['name'])}</h1>", f"<p class='meta'>{e_(p.get('role', ''))}{(' · ' + e_(p['life'])) if p.get('life') else ''}</p>"]
-    ev = events_by_id.get(p.get("event"))
-    if ev: b.append(f"<p class='meta'>Part of {e_(ev['title'])}</p>")
-    # Same content note as openPerson in app.js. With scripts it covers the account from the first paint; without them the account simply follows it.
-    if p.get("content_warning"):
-        b.append(f'<div class="warning"><p>This story describes violence and loss.</p><button type="button" onclick="window.OA_READ=\'{e_(p["id"])}\';this.closest(\'.gated\').classList.remove(\'gated\')">Continue reading</button></div>')
-    b += [f"<p>{cited(p, x)}</p>" for x in p.get("story", [])]
-    if p.get("afterward"): b.append(f"<h2>Afterward</h2><p>{e_(p['afterward'])}</p>")
-    b.append("<h2>Sources</h2><ol>" + "".join(f"<li><a href='{e_(s_['url'])}'>{e_(s_['title'])}</a>, {e_(s_.get('publisher', ''))}</li>" for s_ in p.get("sources", [])) + "</ol>")
-    return "\n".join(b)
 
 def index_body(events):
     """All events grouped by era, then by how the U.S. relates to them; good actions listed last."""
@@ -554,7 +538,7 @@ def main():
     people = json.loads(people_path.read_text(encoding="utf-8")).get("people", []) if people_path.exists() else []
     base = site_url()
     stamp_menus()
-    # index.html is the Evidence Vault (the home page). atlas.html is the globe, and the template for every personal story page.
+    # index.html is the Evidence Vault (the home page). atlas.html is the globe.
     atlas_path = ROOT / "atlas.html"
     atlas_html = re.sub(r"<!-- nav:start -->.*?<!-- nav:end -->", lambda m: f"<!-- nav:start -->{atlas_nav()}<!-- nav:end -->", atlas_path.read_text(encoding="utf-8"), count=1, flags=re.S)
     template = with_seo(atlas_html, base, "Atlas of Humanity: a documented world map", "atlas.html",
@@ -584,11 +568,6 @@ def main():
               "location": {"@type": "Place", "name": ev["location"].get("name")}}, "image": og_image(base, ev["id"])}
         (OUT / f"{ev['id']}.html").write_text(record_page(ev, base, desc, bodies[ev["id"]], ld), encoding="utf-8")
     pdir = ROOT / "people"; pdir.mkdir(exist_ok=True)
-    for p in people:
-        desc = describe(p.get("summary") or (p.get("story") or [p["name"]])[0])
-        ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["name"], "description": desc, "about": {"@type": "Person", "name": p["name"]}, "image": og_image(base, p["id"])}
-        (pdir / f"{p['id']}.html").write_text(clone(template, base, p["name"] + " — personal story", desc, f"people/{p['id']}.html", og_image(base, p["id"]),
-                                                   {"person": p["id"]}, person_body(p, by_id), ld, gated=bool(p.get("content_warning"))), encoding="utf-8")
     GOOD_IDS.update(e["id"] for e in (g if isinstance(g, list) else g.get("events", []))) if good_path.exists() else None
     leaders_path = ROOT / "data" / "leaders.json"
     leaders = json.loads(leaders_path.read_text(encoding="utf-8")).get("leaders", []) if leaders_path.exists() else []
@@ -600,7 +579,7 @@ def main():
             (pdir / f"{l['id']}.html").write_text(hist_page(title, describe(l.get("summary", l["name"])), leader_body(l, by_id, group[i-1] if i else None, group[i+1] if i + 1 < len(group) else None), f"people/{l['id']}.html", dated=last_change(l)), encoding="utf-8")
     histories = write_histories(base)
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html"] + [base + path for path in histories]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}remembrance.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html"] + [base + path for path in histories]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
@@ -610,6 +589,7 @@ def main():
     print(f"Wrote gaza-timeline.html: {write_timeline(base)} events")
     print(f"Wrote now.html: {write_now(base)} developing records")
     print(f"Wrote progress.html: {write_progress(base)} acts")
+    print(f"Wrote people/: {len(people)} profiles, {write_people(base, people, by_id)} of them full, and remembrance.html")
     print(f"Wrote power.html: {write_power(base)} people")
     print(f"Wrote history/: {len(histories)} country and state histories")
     print(f"Wrote research.html: {write_sources(base)} places we cite")
