@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270102sl"
+ASSET_V = "20270103th"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -61,7 +61,7 @@ def cited(ev, text):
 NAV_LINKS = [("index.html", "Evidence Vault"), ("atlas.html", "Atlas of Humanity"), ("web.html", "Historical Web"), ("people/index.html", "Human Cost"), ("now.html", "Now")]
 TEACHERS = "teachers.html" if (ROOT / "teachers.html").exists() else "workspace.html#teach"
 MORE_LINKS = [("workspace.html", "Research workspace"), ("progress.html", "Acts of Humanity"), ("power.html", "Power and Accountability"), ("serial-killers.html", "Stolen Lives"), ("history/index.html", "Country histories"),
-              ("collections.html", "Thematic collections"), (TEACHERS, "Teach This History"), ("methodology.html", "Methodology"), ("transparency.html", "Transparency"),
+              (TEACHERS, "Teach This History"), ("methodology.html", "Methodology"), ("transparency.html", "Transparency"),
               ("research.html", "Research sources"), ("about.html", "About Our Mission")]
 
 def menu_links(root="", current=""):
@@ -89,8 +89,10 @@ def atlas_nav():
 def stamp_menus():
     """Write the menu into the pages kept by hand, so no page can carry its own version."""
     for path in sorted(ROOT.glob("*.html")) + [ROOT / "people" / "index.html"]:
+        # A theme's own page belongs to the Evidence Vault.
+        current = {"collections.html": "index.html"}.get(path.name, path.relative_to(ROOT).as_posix())
         text = path.read_text(encoding="utf-8")
-        new = re.sub(r'<nav class="site-nav".*?</nav>', lambda m: site_nav("", path.relative_to(ROOT).as_posix()), text, count=1, flags=re.S)
+        new = re.sub(r'<nav class="site-nav".*?</nav>', lambda m: site_nav("", current), text, count=1, flags=re.S)
         if new != text: path.write_text(new, encoding="utf-8")
 
 def page(title, desc, body, canonical):
@@ -585,7 +587,7 @@ def main():
     histories = write_histories(base)
     killers = write_killers(base)
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}atlas.html", f"{base}collections.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}remembrance.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html"] + [base + path for path in histories + killers]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}remembrance.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html"] + [base + path for path in histories + killers]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")

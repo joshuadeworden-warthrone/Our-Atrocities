@@ -2,7 +2,9 @@
   {
     "id": "rights",
     "title": "Civil rights & resistance",
+    "title_es": "Derechos civiles y resistencia",
     "description": "Movements against discriminatory systems and struggles for equality.",
+    "description_es": "Movimientos contra sistemas discriminatorios y luchas por la igualdad.",
     "types": [
       "protest-resistance",
       "rights-law"
@@ -19,7 +21,9 @@
   {
     "id": "colonialism",
     "title": "Colonialism & Indigenous history",
+    "title_es": "Colonialismo e historia indígena",
     "description": "Conquest, dispossession and the lives of Indigenous communities.",
+    "description_es": "Conquista, despojo y la vida de las comunidades indígenas.",
     "types": [
       "conquest-occupation"
     ],
@@ -37,7 +41,9 @@
   {
     "id": "labor",
     "title": "Enslavement & labor exploitation",
+    "title_es": "Esclavitud y explotación laboral",
     "description": "Systems of coerced labor and the movements that challenged them.",
+    "description_es": "Sistemas de trabajo forzado y los movimientos que los desafiaron.",
     "types": [
       "enslavement-forced-labor"
     ],
@@ -51,7 +57,9 @@
   {
     "id": "displacement",
     "title": "Forced displacement",
+    "title_es": "Desplazamiento forzado",
     "description": "Forced removal, internment and exile across historical periods.",
+    "description_es": "Expulsión forzada, internamiento y exilio en distintos períodos históricos.",
     "types": [
       "forced-removal"
     ],
@@ -60,7 +68,9 @@
   {
     "id": "medical",
     "title": "Medical ethics",
+    "title_es": "Ética médica",
     "description": "Nonconsensual experimentation and institutional accountability.",
+    "description_es": "Experimentación sin consentimiento y responsabilidad institucional.",
     "types": [
       "human-experimentation"
     ],
@@ -73,7 +83,9 @@
   {
     "id": "repression",
     "title": "Political repression",
+    "title_es": "Represión política",
     "description": "Imprisonment, persecution, surveillance and constraints on civil rights.",
+    "description_es": "Encarcelamiento, persecución, vigilancia y límites a los derechos civiles.",
     "types": [
       "repression",
       "torture-detention"
@@ -83,7 +95,9 @@
   {
     "id": "documents",
     "title": "Covert operations & cover-ups",
+    "title_es": "Operaciones encubiertas y ocultamiento",
     "description": "Investigations of documented covert activity and concealment.",
+    "description_es": "Investigaciones de actividades encubiertas documentadas y de su ocultamiento.",
     "types": [
       "covert-program",
       "covert-intervention",
@@ -98,14 +112,18 @@
   {
     "id": "claims",
     "title": "Claims & fact-checks",
+    "title_es": "Afirmaciones y verificación",
     "description": "Unproven and disproven claims separated from the established record.",
+    "description_es": "Afirmaciones sin pruebas o refutadas, separadas de los hechos establecidos.",
     "types": [],
     "keywords": []
   },
   {
     "id": "justice",
     "title": "Justice, reparations & reform",
+    "title_es": "Justicia, reparaciones y reforma",
     "description": "Judicial accountability, acknowledgments and institutional reforms.",
+    "description_es": "Responsabilidad judicial, reconocimientos y reformas institucionales.",
     "types": [
       "justice-accountability",
       "redress-apology"
@@ -120,7 +138,9 @@
   {
     "id": "environment",
     "title": "Environmental justice & public health",
+    "title_es": "Justicia ambiental y salud pública",
     "description": "Research-supported examples of institutional wrongdoing and public health reforms.",
+    "description_es": "Ejemplos de faltas institucionales y reformas de salud pública respaldados por investigaciones.",
     "types": [
       "environment-health",
       "industrial-disaster"
@@ -136,7 +156,9 @@
   {
     "id": "prevention",
     "title": "Prevention & human progress",
+    "title_es": "Prevención y progreso humano",
     "description": "Human rights, humanitarian aid, reforms and initiatives that protect people.",
+    "description_es": "Derechos humanos, ayuda humanitaria, reformas e iniciativas que protegen a las personas.",
     "types": [
       "humanitarian-aid",
       "rights-law",
@@ -153,7 +175,9 @@
   {
     "id": "press",
     "title": "Press freedom & transparency",
+    "title_es": "Libertad de prensa y transparencia",
     "description": "Whistleblowing, access to records and public accountability.",
+    "description_es": "Denuncias internas, acceso a los registros y rendición de cuentas pública.",
     "types": [],
     "keywords": [
       "pentagon-papers",
@@ -167,7 +191,9 @@
   {
     "id": "mass-violence",
     "title": "Mass violence & its consequences",
+    "title_es": "Violencia masiva y sus consecuencias",
     "description": "Historical research examining discrimination, conflict and the aftermath of atrocity.",
+    "description_es": "Investigación histórica sobre la discriminación, los conflictos y las secuelas de las atrocidades.",
     "types": [
       "genocide",
       "massacre",
@@ -179,7 +205,9 @@
   {
     "id": "famine",
     "title": "Famine & food policy",
+    "title_es": "Hambruna y política alimentaria",
     "description": "Starvation, humanitarian response and policies affecting access to food.",
+    "description_es": "Inanición, respuesta humanitaria y políticas que afectan el acceso a los alimentos.",
     "types": [
       "famine"
     ],
@@ -190,7 +218,9 @@
   {
     "id": "gender",
     "title": "Gender, sexuality & equality",
+    "title_es": "Género, sexualidad e igualdad",
     "description": "Discriminatory policies, resistance, equal rights and gendered harms.",
+    "description_es": "Políticas discriminatorias, resistencia, igualdad de derechos y daños por razón de género.",
     "types": [],
     "keywords": [
       "women",
@@ -208,7 +238,9 @@
   {
     "id": "disability",
     "title": "Disability rights & institutional ethics",
+    "title_es": "Derechos de las personas con discapacidad y ética institucional",
     "description": "Institutional discrimination, accessibility and disability rights reform.",
+    "description_es": "Discriminación institucional, accesibilidad y reforma de los derechos de las personas con discapacidad.",
     "types": [],
     "keywords": [
       "disabilities",

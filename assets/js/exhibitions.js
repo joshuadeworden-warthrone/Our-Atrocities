@@ -48,16 +48,16 @@
   var request=0,page=1,limit=18,activePeriod='';
   document.body.classList.add('exhibition-open');
   var hero=document.querySelector('.hero');if(hero)hero.hidden=true;
-  document.title=d.title+' | Our Atrocities';
+  var name=tr(d.title,d.title_es||d.title),about=tr(d.description,d.description_es||d.description);document.title=name+' | Our Atrocities';
 
   var stats=[[list.length,tr('records','registros')],[pub.length,tr('published','publicados')],[list.length-pub.length,tr('under review','en revisión')],[countries.length,tr('places','lugares')],[pairs.length,tr('primary sources','fuentes primarias')]];
   var libURL='index.html?collection='+encodeURIComponent(d.id);
 
   // 1. Compact header.
   detail.hidden=false;
-  detail.innerHTML='<div class="exhibition-top"><a class="back-link" href="collections.html">← '+tr('All collections','Todas las colecciones')+'</a>'+
+  detail.innerHTML='<div class="exhibition-top"><a class="back-link" href="index.html#themes">← '+tr('All themes','Todos los temas')+'</a>'+
    '<label class="collection-language">'+tr('Language','Idioma')+' <select aria-label="Research interface language"><option value="en">English</option><option value="es">Español</option></select></label></div>'+
-   '<div class="exhibition-head"><span class="collection-symbol" aria-hidden="true">'+icon(d.id)+'</span><div><span class="eyebrow">'+tr('Research exhibition','Exposición de investigación')+'</span><h1>'+esc(d.title)+'</h1><p>'+esc(d.description)+'</p></div></div>'+
+   '<div class="exhibition-head"><span class="collection-symbol" aria-hidden="true">'+icon(d.id)+'</span><div><span class="eyebrow">'+tr('Research exhibition','Exposición de investigación')+'</span><h1>'+esc(name)+'</h1><p>'+esc(about)+'</p></div></div>'+
    '<div class="exhibition-bar"><dl class="exhibition-stats">'+stats.map(function(x){return '<div><dt>'+esc(x[1])+'</dt><dd>'+x[0]+'</dd></div>';}).join('')+'</dl>'+
    '<div class="exhibition-actions">'+R.saveButton('collection',d.id,tr('Save','Guardar'))+'<a class="btn" href="'+libURL+'">'+tr('Open in the Evidence Vault','Abrir en la Bóveda de evidencias')+'</a><a class="btn" href="workspace.html">'+tr('Workspace','Espacio')+'</a></div></div>'+
    '<nav class="exhibition-jump" aria-label="'+tr('Exhibition sections','Secciones')+'"><a href="#exhibition-records">'+tr('Records','Registros')+'</a><a href="#exhibition-context">'+tr('Scope and questions','Alcance y preguntas')+'</a><a href="#exhibition-sources">'+tr('Primary sources','Fuentes primarias')+'</a>'+(people.length?'<a href="#exhibition-people">'+tr('People','Personas')+'</a>':'')+'</nav>';
@@ -73,9 +73,9 @@
    '<label>'+tr('Place','Lugar')+'<select id="exhibition-country"><option value="">'+tr('All places','Todos los lugares')+'</option>'+countries.map(function(c){return '<option>'+esc(c)+'</option>';}).join('')+'</select></label>'+
    '<label>'+tr('Sort','Ordenar')+'<select id="exhibition-sort"><option value="chronological">'+tr('Oldest first','Más antiguos')+'</option><option value="recent">'+tr('Newest first','Más recientes')+'</option><option value="title">'+tr('Title A–Z','Título A–Z')+'</option></select></label></div>';
   grid.before(tools);
-  query.placeholder=tr('Ask Theia about this collection…','Pregunte a Theia sobre esta colección…');
+  query.placeholder=tr('Ask Theia about this theme…','Pregunte a Theia sobre este tema…');
   if(search)tools.insertBefore(search,tools.querySelector('.exhibition-timeline'));
-  var ident=search&&search.querySelector('.theia-identity span:last-child');if(ident)ident.textContent=tr('Search this collection','Buscar en esta colección');
+  var ident=search&&search.querySelector('.theia-identity span:last-child');if(ident)ident.textContent=tr('Search this theme','Buscar en este tema');
   grid.classList.add('exhibition-results');
   var pager=document.createElement('div');pager.className='pagination';
   pager.innerHTML='<button class="btn" id="exhibition-prev">'+tr('Previous','Anterior')+'</button><span id="exhibition-page"></span><button class="btn" id="exhibition-next">'+tr('Next','Siguiente')+'</button>';
@@ -85,12 +85,12 @@
   var more=document.createElement('section');more.className='panel exhibition-more';
   more.innerHTML='<div class="exhibition-intro" id="exhibition-context"><div><h2>'+tr('Research scope','Alcance de investigación')+'</h2>'+(R.lang()==='es'?'<span class="small">Texto editorial en inglés</span>':'')+'<p>'+esc(guide.scope||d.description)+'</p><div class="exhibition-lenses">'+(guide.lenses||[]).map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div></div>'+
    ((guide.questions||[]).length?'<aside><h3>'+tr('Questions to explore','Preguntas para explorar')+'</h3><ol>'+guide.questions.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol></aside>':'')+'</div>'+
-   '<div class="exhibition-section" id="exhibition-sources"><div class="exhibition-section-head"><div><h2>'+tr('Primary-source reading room','Sala de fuentes primarias')+'</h2><p class="small">'+tr('Distinct tier-one citations on this collection’s published records, by publisher. Inclusion does not endorse every statement in a source.','Citas primarias distintas de los registros publicados, por editorial. Su inclusión no respalda todas las afirmaciones.')+'</p></div><a class="btn" href="'+libURL+'&amp;source=primary">'+tr('Records with primary sources','Registros con fuentes primarias')+'</a></div>'+
+   '<div class="exhibition-section" id="exhibition-sources"><div class="exhibition-section-head"><div><h2>'+tr('Primary-source reading room','Sala de fuentes primarias')+'</h2><p class="small">'+tr('Distinct tier-one citations on this theme’s published records, by publisher. Inclusion does not endorse every statement in a source.','Citas primarias distintas de los registros publicados, por editorial. Su inclusión no respalda todas las afirmaciones.')+'</p></div><a class="btn" href="'+libURL+'&amp;source=primary">'+tr('Records with primary sources','Registros con fuentes primarias')+'</a></div>'+
    '<div class="exhibition-source-list">'+pairs.slice(0,6).map(sourceRow).join('')+(pairs.length?'':'<p class="small">'+tr('No published primary sources indexed yet.','No hay fuentes primarias publicadas.')+'</p>')+'</div>'+
    (pairs.length>6?'<details class="exhibition-source-more"><summary>'+tr('Show all '+pairs.length+' primary sources','Mostrar las '+pairs.length+' fuentes')+'</summary><div class="exhibition-source-list">'+pairs.slice(6).map(sourceRow).join('')+'</div></details>':'')+'</div>'+
    (people.length?'<div class="exhibition-section" id="exhibition-people"><h2>'+tr('People in the record','Personas en el registro')+'</h2><div class="exhibition-people">'+people.slice(0,8).map(function(p){return '<a href="people/'+encodeURIComponent(p.id)+'.html"><b>'+esc(p.name)+'</b><span>'+esc(p.role||tr('Personal story','Historia personal'))+'</span></a>';}).join('')+'</div></div>':'')+
    '<details class="collection-method"><summary>'+tr('How the exhibition is assembled','Cómo se organiza la exposición')+'</summary><p>'+tr('Membership follows archive categories and title keywords. This exhibition is a connected research view, not an exhaustive or individually verified historical survey. The reading guidance is distinct from sourced claims. Each record retains its own evidence classification.','La pertenencia sigue categorías y palabras clave. Esta exposición conecta registros; no es un estudio exhaustivo ni verificado individualmente. La guía de lectura es distinta de las afirmaciones documentadas.')+'</p></details>'+
-   (related.length?'<div class="collection-related"><span>'+tr('Related themes','Temas relacionados')+'</span>'+related.map(function(c){return '<a href="collections.html?collection='+encodeURIComponent(c.id)+'">'+esc(c.title)+'</a>';}).join('')+'</div>':'');
+   (related.length?'<div class="collection-related"><span>'+tr('Related themes','Temas relacionados')+'</span>'+related.map(function(c){return '<a href="collections.html?collection='+encodeURIComponent(c.id)+'">'+esc(tr(c.title,c.title_es||c.title))+'</a>';}).join('')+'</div>':'');
   pager.after(more);
 
   function sourceRow(o){return '<a href="'+R.sourceURL(o.e.id,o.s.id)+'"><span class="source-doc-icon" aria-hidden="true">'+icon('documents')+'</span><span><small>'+esc(o.s.publisher||tr('Publisher not recorded','Editorial no registrada'))+'</small><b>'+esc(o.s.title||'Untitled source')+'</b><small>'+esc(o.e.title)+'</small></span><span aria-hidden="true">›</span></a>';}
