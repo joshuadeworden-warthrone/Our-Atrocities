@@ -794,7 +794,7 @@
       "country": "Japan",
       "lat": 34.395,
       "lng": 132.454,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1945-08-06",
@@ -4709,7 +4709,7 @@
       "country": "Bosnia and Herzegovina",
       "lat": 44.159,
       "lng": 19.296,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1995-07-11",
@@ -13133,7 +13133,7 @@
       "country": "United States",
       "lat": 44.16,
       "lng": -94.0,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1862-09-28",
@@ -13250,7 +13250,7 @@
       "country": "United States",
       "lat": 34.4,
       "lng": -104.19,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1863",
@@ -14273,7 +14273,7 @@
       "country": "Benin",
       "lat": 6.36,
       "lng": 2.09,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1670",
@@ -33649,7 +33649,7 @@
       "country": "China",
       "lat": 32.06,
       "lng": 118.8,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1937-12-13",
@@ -35227,7 +35227,7 @@
       "country": "Mexico",
       "lat": 19.43,
       "lng": -99.13,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1519",
@@ -36523,7 +36523,7 @@
       "country": "United States",
       "lat": 40.21,
       "lng": -77.18,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1819",
@@ -36657,7 +36657,7 @@
       "country": "United States",
       "lat": 35.5,
       "lng": -97.5,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1887-02-08",
@@ -36852,7 +36852,7 @@
       "country": "United States",
       "lat": 32.37,
       "lng": -86.3,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1877",
@@ -36975,7 +36975,7 @@
       "country": "United States",
       "lat": 29.62,
       "lng": -95.63,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1865",
@@ -37081,7 +37081,7 @@
       "country": "United States",
       "lat": 32.37,
       "lng": -86.3,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1877",
@@ -37333,7 +37333,7 @@
       "country": "United States",
       "lat": 34.23,
       "lng": -77.94,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1898-11-10",
@@ -37446,7 +37446,7 @@
       "country": "United States",
       "lat": 38.62,
       "lng": -90.15,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1917-07-02",
@@ -37552,7 +37552,7 @@
       "country": "United States",
       "lat": 41.88,
       "lng": -87.63,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1919-04",
@@ -37764,7 +37764,7 @@
       "country": "United States",
       "lat": 37.86,
       "lng": -122.43,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1882-05-06",
@@ -37940,7 +37940,7 @@
       "country": "United States",
       "lat": 34.05,
       "lng": -118.24,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1929",
@@ -38035,7 +38035,7 @@
       "country": "United States",
       "lat": 37.41,
       "lng": -79.14,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1907",
@@ -38170,7 +38170,7 @@
       "country": "United States",
       "lat": 38.9,
       "lng": -77.03,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1919-11-07",
@@ -38261,7 +38261,7 @@
       "country": "United States",
       "lat": 37.12,
       "lng": -116.05,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1951-01-27",
@@ -38346,7 +38346,7 @@
       "country": "Marshall Islands",
       "lat": 11.58,
       "lng": 165.38,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1946-06-30",
@@ -38679,7 +38679,7 @@
       "country": "United States",
       "lat": 31.76,
       "lng": -106.49,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2017-07",
@@ -38778,7 +38778,7 @@
       "country": "United States",
       "lat": 38.95,
       "lng": -77.15,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2002",
@@ -39146,7 +39146,7 @@
       "country": "Argentina",
       "lat": -34.6,
       "lng": -58.38,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1975",
@@ -39271,7 +39271,7 @@
       "country": "El Salvador",
       "lat": 13.69,
       "lng": -89.19,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1980",
@@ -39547,7 +39547,7 @@
       "country": "Timor-Leste",
       "lat": -8.56,
       "lng": 125.57,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1975-12-07",
@@ -39701,7 +39701,7 @@
       "country": "South Korea",
       "lat": 33.38,
       "lng": 126.55,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1948-04-03",
@@ -39850,7 +39850,7 @@
       "country": "Cambodia",
       "lat": 12.0,
       "lng": 105.46,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1969-03-18",
@@ -39957,7 +39957,7 @@
       "country": "Vietnam",
       "lat": 10.97,
       "lng": 106.82,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1962",
@@ -40043,7 +40043,7 @@
       "country": "Iraq",
       "lat": 33.31,
       "lng": 44.37,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1990-08-06",
@@ -40165,7 +40165,7 @@
       "country": "Pakistan",
       "lat": 32.98,
       "lng": 70.12,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2002-11-03",
@@ -40288,7 +40288,7 @@
       "country": "Yemen",
       "lat": 17.0,
       "lng": 43.6,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2015-03-26",
@@ -40387,7 +40387,7 @@
       "country": "United States",
       "lat": 25.77,
       "lng": -80.13,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1939-05-13",
@@ -40495,7 +40495,7 @@
       "country": "China",
       "lat": 43.83,
       "lng": 87.62,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2017",
@@ -40769,7 +40769,7 @@
       "country": "North Korea",
       "lat": 39.7,
       "lng": 125.9,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1950s",
@@ -40880,7 +40880,7 @@
       "country": "Nigeria",
       "lat": 6.45,
       "lng": 7.51,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1967-07-06",
@@ -41003,7 +41003,7 @@
       "country": "Sri Lanka",
       "lat": 9.3,
       "lng": 80.8,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2008-09",
@@ -41122,7 +41122,7 @@
       "country": "Bosnia and Herzegovina",
       "lat": 44.92,
       "lng": 16.82,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1992-04",
@@ -41237,7 +41237,7 @@
       "country": "United States",
       "lat": 40.7127,
       "lng": -74.011,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2001-09-11",
@@ -41820,7 +41820,7 @@
       "country": "Philippines",
       "lat": 14.59,
       "lng": 120.975,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1945-02-03",
@@ -41946,7 +41946,7 @@
       "country": "France",
       "lat": 48.86,
       "lng": 2.34,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1572-08-24",
@@ -42163,7 +42163,7 @@
       "country": "China",
       "lat": 32.39,
       "lng": 119.41,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1645-05-20",
@@ -43965,7 +43965,7 @@
       "country": "Brazil",
       "lat": -23.57,
       "lng": -46.65,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1964-04",
@@ -44068,7 +44068,7 @@
       "country": "Brazil",
       "lat": -15.79,
       "lng": -47.88,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1940s",
@@ -44259,7 +44259,7 @@
       "country": "Brazil",
       "lat": -12.97,
       "lng": -38.51,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1530s",
@@ -44536,7 +44536,7 @@
       "country": "Australia",
       "lat": -35.28,
       "lng": 149.13,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1910",
@@ -44659,7 +44659,7 @@
       "country": "Australia",
       "lat": -30.5,
       "lng": 150.5,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1788",
@@ -44954,7 +44954,7 @@
       "country": "Australia",
       "lat": -42.0,
       "lng": 146.6,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1824",
@@ -45046,7 +45046,7 @@
       "country": "Australia",
       "lat": -37.81,
       "lng": 144.96,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1901",
@@ -45262,7 +45262,7 @@
       "country": "United States",
       "lat": 38.87,
       "lng": -77.06,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1967",
@@ -56006,7 +56006,7 @@
       "country": "Japan",
       "lat": 32.2,
       "lng": 130.37,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1956",
@@ -58718,7 +58718,7 @@
       "country": "Netherlands",
       "lat": 51.9869,
       "lng": 5.8461,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1954",
@@ -59610,7 +59610,7 @@
       "country": "United States",
       "lat": 40.7489,
       "lng": -73.968,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2015",

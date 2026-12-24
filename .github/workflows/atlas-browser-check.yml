@@ -17,6 +17,7 @@ jobs:
         run: |
           node scripts/test_institution.mjs
           node scripts/test_theia_ranking.mjs
+          node scripts/test_atlas_history.mjs data
           python3 scripts/check_claims_records.py
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
           python -m py_compile scripts/build_pages.py scripts/build_web.py
@@ -32,6 +33,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server.log 2>&1 &
           node scripts/test_atlas_browser.mjs
+          node scripts/test_atlas_history.mjs browser
       - name: Check that the first moment of loading is the finished design
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-5.log 2>&1 &

@@ -1,0 +1,197 @@
+# Who governed each present-day country (or part of one) from 1 January 1946 to today.
+#
+# UNIT = shape | date name <ruler> !status @note | date name ... | ...
+#   UNIT    three-letter country code (Natural Earth ADM0_A3), or a part of one listed in scripts/build_borders.py (PARTS)
+#   date    the day the line starts to apply; the first is 1946 (1 January)
+#   <ruler> who governed it from outside; left out for a country governing itself
+#   !occ    under military occupation, or held after annexation that most states did not recognise
+#   !dis    control or status disputed
+#   @note   key in notes.json, which carries the explanation and its sources
+# A country that is not listed kept one government-in-its-own-name for the whole period and is drawn under its present name.
+# Dates are the "Independence" dates in the CIA World Factbook; scripts/build_borders.py --check compares them.
+
+# Africa
+DZA | 1946 Algeria <France> | 1962-07-05 Algeria
+AGO | 1946 Angola <Portugal> | 1975-11-11 Angola
+BEN | 1946 Dahomey <France> | 1960-08-01 Dahomey | 1975-11-30 Benin
+BWA | 1946 Bechuanaland <United Kingdom> | 1966-09-30 Botswana
+BFA | 1946 French West Africa (today Burkina Faso) <France> | 1960-08-05 Upper Volta | 1984-08-04 Burkina Faso
+BDI | 1946 Ruanda-Urundi <Belgium> | 1962-07-01 Burundi
+CMR | 1946 Cameroon <France> | 1960-01-01 Cameroon
+CPV | 1946 Cape Verde <Portugal> | 1975-07-05 Cape Verde | 2013-10-24 Cabo Verde
+CAF | 1946 Ubangi-Shari <France> | 1960-08-13 Central African Republic
+TCD | 1946 Chad <France> | 1960-08-11 Chad
+COM | 1946 Comoros <France> | 1975-07-06 Comoros
+COG | 1946 Middle Congo <France> | 1960-08-15 Republic of the Congo
+COD | 1946 Belgian Congo <Belgium> | 1960-06-30 Democratic Republic of the Congo | 1971-10-27 Zaire | 1997-05-17 Democratic Republic of the Congo
+DJI | 1946 French Somaliland <France> | 1967-07-03 French Territory of the Afars and Issas <France> | 1977-06-27 Djibouti
+EGY | 1946 Egypt | 1958-02-22 United Arab Republic | 1971-09-02 Egypt
+SINAI | 1946 Egypt | 1958-02-22 United Arab Republic | 1967-06-10 Sinai (Egypt) <Israel> !occ @sinai | 1971-09-02 Sinai (Egypt) <Israel> !occ @sinai | 1982-04-25 Egypt
+GNQ | 1946 Spanish Guinea <Spain> | 1968-10-12 Equatorial Guinea
+ERI | 1946 Eritrea <United Kingdom> | 1952-09-15 Ethiopia | 1993-05-24 Eritrea
+SWZ | 1946 Swaziland <United Kingdom> | 1968-09-06 Swaziland | 2018-04-19 Eswatini
+GAB | 1946 Gabon <France> | 1960-08-17 Gabon
+GMB | 1946 The Gambia <United Kingdom> | 1965-02-18 The Gambia
+GHA | 1946 Gold Coast <United Kingdom> | 1957-03-06 Ghana
+GIN | 1946 French Guinea <France> | 1958-10-02 Guinea
+GNB | 1946 Portuguese Guinea <Portugal> | 1974-09-10 Guinea-Bissau
+CIV | 1946 Ivory Coast <France> | 1960-08-07 Côte d'Ivoire
+KEN | 1946 Kenya <United Kingdom> | 1963-12-12 Kenya
+LSO | 1946 Basutoland <United Kingdom> | 1966-10-04 Lesotho
+LBY | 1946 Libya <United Kingdom and France> | 1951-12-24 Libya
+MDG | 1946 Madagascar <France> | 1960-06-26 Madagascar
+MWI | 1946 Nyasaland <United Kingdom> | 1964-07-06 Malawi
+MLI | 1946 French Sudan <France> | 1960-09-22 Mali
+MRT | 1946 Mauritania <France> | 1960-11-28 Mauritania
+MUS | 1946 Mauritius <United Kingdom> | 1968-03-12 Mauritius
+MAR | 1946 Morocco <France and Spain> | 1956-03-02 Morocco
+MOZ | 1946 Mozambique <Portugal> | 1975-06-25 Mozambique
+NAM | 1946 South West Africa <South Africa> | 1990-03-21 Namibia
+NER | 1946 Niger <France> | 1960-08-03 Niger
+NGA | 1946 Nigeria <United Kingdom> | 1960-10-01 Nigeria
+RWA | 1946 Ruanda-Urundi <Belgium> | 1962-07-01 Rwanda
+STP | 1946 São Tomé and Príncipe <Portugal> | 1975-07-12 São Tomé and Príncipe
+SEN | 1946 Senegal <France> | 1960-04-04 Senegal
+SYC | 1946 Seychelles <United Kingdom> | 1976-06-29 Seychelles
+SLE | 1946 Sierra Leone <United Kingdom> | 1961-04-27 Sierra Leone
+SOM | 1946 Somalia (formerly Italian Somaliland) <United Kingdom> | 1950-04-01 Trust Territory of Somaliland <Italy> | 1960-07-01 Somalia
+SOL | 1946 British Somaliland <United Kingdom> | 1960-07-01 Somalia | 1991-05-18 Somaliland (Somalia) !dis @somaliland
+SDN | 1946 Anglo-Egyptian Sudan <United Kingdom and Egypt> | 1956-01-01 Sudan
+SDS | 1946 Anglo-Egyptian Sudan <United Kingdom and Egypt> | 1956-01-01 Sudan | 2011-07-09 South Sudan
+TZA | 1946 Tanganyika <United Kingdom> | 1961-12-09 Tanganyika | 1964-04-26 Tanzania
+TGO | 1946 French Togoland <France> | 1960-04-27 Togo
+TUN | 1946 Tunisia <France> | 1956-03-20 Tunisia
+UGA | 1946 Uganda <United Kingdom> | 1962-10-09 Uganda
+SAH | 1946 Spanish Sahara <Spain> | 1976-02-26 Western Sahara !dis @western-sahara
+ZMB | 1946 Northern Rhodesia <United Kingdom> | 1964-10-24 Zambia
+ZWE | 1946 Southern Rhodesia <United Kingdom> | 1965-11-11 Rhodesia !dis @rhodesia | 1980-04-18 Zimbabwe
+
+# Middle East
+BHR | 1946 Bahrain <United Kingdom> | 1971-08-15 Bahrain
+CYP | 1946 Cyprus <United Kingdom> | 1960-08-16 Cyprus
+CYN | 1946 Cyprus <United Kingdom> | 1960-08-16 Cyprus | 1974-08-16 Northern Cyprus (Cyprus) <Turkey> !occ @northern-cyprus
+IRQ | 1946 Iraq | 2003-05-22 Iraq <United States and United Kingdom> !occ @iraq-2003 | 2004-06-28 Iraq
+ISR | 1946 Mandatory Palestine <United Kingdom> | 1948-05-14 Israel
+JOR | 1946 Transjordan <United Kingdom> | 1946-05-25 Jordan
+KWT | 1946 Kuwait <United Kingdom> | 1961-06-19 Kuwait | 1990-08-02 Kuwait <Iraq> !occ @kuwait-1990 | 1991-02-28 Kuwait
+WESTBANK | 1946 Mandatory Palestine <United Kingdom> | 1948-05-15 West Bank (Palestine) <Jordan> !dis @west-bank | 1967-06-10 West Bank (Palestine) <Israel> !occ @west-bank
+GAZA | 1946 Mandatory Palestine <United Kingdom> | 1948-05-15 Gaza Strip (Palestine) <Egypt> !dis @gaza | 1967-06-10 Gaza Strip (Palestine) <Israel> !occ @gaza
+GOLAN | 1946 Syria <France> | 1946-04-17 Syria | 1958-02-22 United Arab Republic | 1961-09-28 Syria | 1967-06-10 Golan Heights (Syria) <Israel> !occ @golan
+QAT | 1946 Qatar <United Kingdom> | 1971-09-03 Qatar
+SYR | 1946 Syria <France> | 1946-04-17 Syria | 1958-02-22 United Arab Republic | 1961-09-28 Syria
+ARE | 1946 Trucial States <United Kingdom> | 1971-12-02 United Arab Emirates
+YEM | 1946 North Yemen | 1990-05-22 Yemen
+YEMS | 1946 Aden Protectorate <United Kingdom> | 1967-11-30 South Yemen | 1990-05-22 Yemen
+
+# Asia
+BGD | 1946 British India <United Kingdom> | 1947-08-14 East Pakistan <Pakistan> | 1971-12-16 Bangladesh
+BRN | 1946 Brunei <United Kingdom> | 1984-01-01 Brunei
+MMR | 1946 Burma <United Kingdom> | 1948-01-04 Burma | 1989-06-18 Myanmar
+KHM | 1946 Cambodia <France> | 1953-11-09 Cambodia | 1976-01-05 Democratic Kampuchea | 1979-01-07 Cambodia
+TIBET | 1946 Tibet !dis @tibet | 1951-05-23 China
+HKG | 1946 Hong Kong <United Kingdom> | 1997-07-01 Hong Kong <China>
+MAC | 1946 Macau <Portugal> | 1999-12-20 Macau <China>
+IND | 1946 British India <United Kingdom> | 1947-08-15 India
+SIKKIM | 1946 Sikkim | 1975-05-16 India
+GOA | 1946 Goa <Portugal> | 1961-12-19 India
+IDN | 1946 Indonesia !dis @indonesia | 1949-12-27 Indonesia
+WNG | 1946 Netherlands New Guinea <Netherlands> | 1963-05-01 Indonesia
+JPN | 1946 Japan <Allied powers, led by the United States> !occ @japan | 1952-04-28 Japan
+OKINAWA | 1946 Okinawa <United States> | 1972-05-15 Japan
+KOR | 1946 South Korea <United States> !occ @korea | 1948-08-15 South Korea
+PRK | 1946 North Korea <Soviet Union> !occ @korea | 1948-09-09 North Korea
+LAO | 1946 Laos <France> | 1953-10-22 Laos
+MYS | 1946 Malaya <United Kingdom> | 1957-08-31 Malaya | 1963-09-16 Malaysia
+BORNEO | 1946 Sarawak and North Borneo <United Kingdom> | 1963-09-16 Malaysia
+SGP | 1946 Singapore <United Kingdom> | 1963-09-16 Malaysia | 1965-08-09 Singapore
+MDV | 1946 Maldives <United Kingdom> | 1965-07-26 Maldives
+PAK | 1946 British India <United Kingdom> | 1947-08-14 Pakistan
+KASHMIR | 1946 British India <United Kingdom> | 1947-08-15 Jammu and Kashmir <India> !dis @kashmir
+AZADK | 1946 British India <United Kingdom> | 1947-08-15 Azad Kashmir and Gilgit-Baltistan <Pakistan> !dis @kashmir
+KAS | 1946 British India <United Kingdom> | 1947-08-15 Siachen Glacier !dis @kashmir
+PHL | 1946 Philippines <United States> | 1946-07-04 Philippines
+LKA | 1946 Ceylon <United Kingdom> | 1948-02-04 Ceylon | 1972-05-22 Sri Lanka
+TWN | 1946 Republic of China | 1949-12-07 Taiwan (Republic of China) !dis @taiwan
+CHN | 1946 Republic of China | 1949-10-01 China
+TLS | 1946 Portuguese Timor <Portugal> | 1975-12-07 East Timor <Indonesia> !occ @east-timor | 1999-10-25 East Timor <United Nations> | 2002-05-20 Timor-Leste
+VNM | 1946 Vietnam (French Indochina) <France> | 1954-07-21 North Vietnam | 1976-07-02 Vietnam
+VNMS | 1946 Vietnam (French Indochina) <France> | 1954-07-21 South Vietnam | 1976-07-02 Vietnam
+
+# Former Soviet Union
+ARM | 1946 Soviet Union | 1991-09-21 Armenia
+AZE | 1946 Soviet Union | 1991-08-30 Azerbaijan
+BLR | 1946 Soviet Union | 1991-08-25 Belarus
+EST | 1946 Estonia <Soviet Union> !occ @baltic | 1991-08-20 Estonia
+GEO | 1946 Soviet Union | 1991-04-09 Georgia
+ABKHAZIA | 1946 Soviet Union | 1991-04-09 Georgia | 1993-09-30 Abkhazia (Georgia) !dis @georgia
+SOSSETIA | 1946 Soviet Union | 1991-04-09 Georgia | 1992-06-24 South Ossetia (Georgia) !dis @georgia
+KAZ | 1946 Soviet Union | 1991-12-16 Kazakhstan
+KGZ | 1946 Soviet Union | 1991-08-31 Kyrgyzstan
+LVA | 1946 Latvia <Soviet Union> !occ @baltic | 1991-08-21 Latvia
+LTU | 1946 Lithuania <Soviet Union> !occ @baltic | 1991-09-06 Lithuania
+MDA | 1946 Soviet Union | 1991-08-27 Moldova
+RUS | 1946 Soviet Union | 1991-12-25 Russia
+TJK | 1946 Soviet Union | 1991-09-09 Tajikistan
+TKM | 1946 Soviet Union | 1991-10-27 Turkmenistan
+UKR | 1946 Soviet Union | 1991-08-24 Ukraine
+CRIMEA | 1946 Soviet Union | 1991-08-24 Ukraine | 2014-03-18 Crimea (Ukraine) <Russia> !occ @crimea
+UZB | 1946 Soviet Union | 1991-09-01 Uzbekistan
+
+# Europe
+AUT | 1946 Austria <United States, United Kingdom, France and Soviet Union> !occ @austria | 1955-07-27 Austria
+BIH | 1946 Yugoslavia | 1992-03-01 Bosnia and Herzegovina
+HRV | 1946 Yugoslavia | 1991-06-25 Croatia
+KOS | 1946 Yugoslavia | 1992-04-27 Serbia and Montenegro | 1999-06-10 Kosovo <United Nations> !dis @kosovo | 2008-02-17 Kosovo !dis @kosovo
+MKD | 1946 Yugoslavia | 1991-09-08 Macedonia | 2019-02-12 North Macedonia
+MNE | 1946 Yugoslavia | 1992-04-27 Serbia and Montenegro | 2006-06-03 Montenegro
+SRB | 1946 Yugoslavia | 1992-04-27 Serbia and Montenegro | 2006-06-05 Serbia
+SVN | 1946 Yugoslavia | 1991-06-25 Slovenia
+CZE | 1946 Czechoslovakia | 1993-01-01 Czechia
+SVK | 1946 Czechoslovakia | 1993-01-01 Slovakia
+DEU | 1946 Germany (western zones) <United States, United Kingdom and France> !occ @germany | 1949-05-23 West Germany | 1990-10-03 Germany
+DEUE | 1946 Germany (Soviet zone) <Soviet Union> !occ @germany | 1949-10-07 East Germany | 1990-10-03 Germany
+BERLIN | 1946 Berlin <United States, United Kingdom, France and Soviet Union> !occ @germany | 1990-10-03 Germany
+SAAR | 1946 Saar <France> !occ @germany | 1957-01-01 West Germany | 1990-10-03 Germany
+GIB | 1946 Gibraltar <United Kingdom>
+MLT | 1946 Malta <United Kingdom> | 1964-09-21 Malta
+
+# Americas
+ATG | 1946 Antigua and Barbuda <United Kingdom> | 1981-11-01 Antigua and Barbuda
+BHS | 1946 The Bahamas <United Kingdom> | 1973-07-10 The Bahamas
+BRB | 1946 Barbados <United Kingdom> | 1966-11-30 Barbados
+BLZ | 1946 British Honduras <United Kingdom> | 1973-06-01 Belize <United Kingdom> | 1981-09-21 Belize
+NFLD | 1946 Newfoundland <United Kingdom> | 1949-03-31 Canada
+DMA | 1946 Dominica <United Kingdom> | 1978-11-03 Dominica
+GRD | 1946 Grenada <United Kingdom> | 1974-02-07 Grenada
+GUY | 1946 British Guiana <United Kingdom> | 1966-05-26 Guyana
+JAM | 1946 Jamaica <United Kingdom> | 1962-08-06 Jamaica
+KNA | 1946 Saint Kitts and Nevis <United Kingdom> | 1983-09-19 Saint Kitts and Nevis
+LCA | 1946 Saint Lucia <United Kingdom> | 1979-02-22 Saint Lucia
+VCT | 1946 Saint Vincent and the Grenadines <United Kingdom> | 1979-10-27 Saint Vincent and the Grenadines
+SUR | 1946 Dutch Guiana (Suriname) <Netherlands> | 1975-11-25 Suriname
+TTO | 1946 Trinidad and Tobago <United Kingdom> | 1962-08-31 Trinidad and Tobago
+GRL | 1946 Greenland <Denmark>
+PRI | 1946 Puerto Rico <United States>
+VIR | 1946 U.S. Virgin Islands <United States>
+FLK | 1946 Falkland Islands <United Kingdom> !dis @falklands
+ABW | 1946 Aruba <Netherlands>
+CUW | 1946 Curaçao <Netherlands>
+
+# Pacific
+FJI | 1946 Fiji <United Kingdom> | 1970-10-10 Fiji
+KIR | 1946 Gilbert Islands <United Kingdom> | 1979-07-12 Kiribati
+MHL | 1946 Marshall Islands <United States> | 1986-10-21 Marshall Islands
+FSM | 1946 Caroline Islands <United States> | 1986-11-03 Micronesia
+NRU | 1946 Nauru <Australia> | 1968-01-31 Nauru
+NCL | 1946 New Caledonia <France>
+PYF | 1946 French Polynesia <France>
+GUM | 1946 Guam <United States>
+MNP | 1946 Northern Mariana Islands <United States>
+ASM | 1946 American Samoa <United States>
+PLW | 1946 Palau <United States> | 1994-10-01 Palau
+PNG | 1946 Papua and New Guinea <Australia> | 1975-09-16 Papua New Guinea
+WSM | 1946 Western Samoa <New Zealand> | 1962-01-01 Western Samoa | 1997-07-04 Samoa
+SLB | 1946 Solomon Islands <United Kingdom> | 1978-07-07 Solomon Islands
+TON | 1946 Tonga <United Kingdom> | 1970-06-04 Tonga
+TUV | 1946 Ellice Islands <United Kingdom> | 1978-10-01 Tuvalu
+VUT | 1946 New Hebrides <United Kingdom and France> | 1980-07-30 Vanuatu
