@@ -1,0 +1,10 @@
+{
+ "_about": "Picked by hand for now.html, which scripts/build_now.py writes. Everything else on that page comes from the records themselves. next: dates still ahead; each quote must stand word for word in that record, and an entry hides itself after its 'until' day. court_updates: dated updates in a record that also belong on its court card.",
+ "next": [
+  {"id": "student-protester-deportations-2025", "when": "January 8, 2027", "until": "2027-01-08", "text": "The Supreme Court is due to consider whether to take Mahmoud Khalil’s case.", "quote": "The Supreme Court is due to consider at its January 8, 2027 conference whether to take his case", "source_id": "s7"},
+  {"id": "international-criminal-court", "when": "About April 2027", "until": "2027-04-30", "text": "The U.S. license that lets the International Criminal Court keep operating under sanctions runs out.", "quote": "with a 180-day license letting it keep operating, to about April 2027", "source_id": "s9"},
+  {"id": "gaza-genocide-allegation", "when": "November 22, 2027", "until": "2027-11-22", "text": "South Africa’s next written argument is due in its genocide case against Israel. No ruling is expected before 2029.", "quote": "gave South Africa until November 22, 2027 for its Reply", "source_id": "s5"},
+  {"id": "philippines-drug-war", "when": "2028 at the earliest", "until": "2028-12-31", "text": "A verdict in the trial of former Philippine president Rodrigo Duterte.", "quote": "A verdict is unlikely before 2028", "source_id": "s1"}
+ ],
+ "court_updates": {"taliban-gender-persecution": ["2026-10-05"]}
+}
