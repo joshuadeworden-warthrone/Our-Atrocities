@@ -6495,6 +6495,1360 @@
           "link_status": "opened and read; claims checked 2026-12-24"
         }
       ]
+    },
+    "Canada": {
+      "summary": "The deportation of the Acadians, slavery, a school system that a national commission called cultural genocide, people locked up or taxed for their origins, and a line of official apologies that the search for the missing has outlasted.",
+      "turning_points": [
+        {
+          "year": "1671 to 1834",
+          "title": "Slavery in Canada",
+          "text": "The historian Marcel Trudel counted about 4,200 enslaved people, two-thirds of them Indigenous and one-third Black. France legalized slavery here in 1709 and it continued under Britain. Upper Canada limited it in 1793. Britain's abolition law took effect on August 1, 1834, and at first fully freed only children under six.",
+          "source": "s1",
+          "also": [
+            "s2"
+          ]
+        },
+        {
+          "year": "1755 to 1763",
+          "title": "The deportation of the Acadians",
+          "text": "Britain expelled about 10,000 French-speaking Acadians from the Maritimes. Thousands died of disease or hunger aboard ship. Of about 3,100 deported after the fall of Louisbourg in 1758, an estimated 1,649 died. Governor Charles Lawrence saw it as a strictly military matter.",
+          "source": "s3"
+        },
+        {
+          "year": "1880s to the late 1990s",
+          "title": "Residential schools",
+          "text": "The government took at least 150,000 First Nations, Métis and Inuit children from their families and put them in residential schools. The national Truth and Reconciliation Commission called the policy, with the schools at its center, 'cultural genocide' in 2015.",
+          "source": "s4",
+          "event": "canada-residential-schools"
+        },
+        {
+          "year": "1885",
+          "title": "The North-West Resistance",
+          "text": "With the bison gone and Cree communities near starvation, the government had cut rations to force Big Bear's band to settle. Métis and some First Nations fighters rose up, and nine people were killed at Frog Lake. Louis Riel was hanged on November 16, and eight Indigenous men were hanged together on November 27.",
+          "source": "s5"
+        },
+        {
+          "year": "1885 to 1947",
+          "title": "The Chinese head tax and exclusion",
+          "text": "Canada charged Chinese immigrants $50 to enter from 1885, $100 from 1900 and $500 from 1903. A 1923 law then kept most of them out until 1947. Prime Minister Stephen Harper apologized in 2006, with payments of $20,000.",
+          "source": "s6"
+        },
+        {
+          "year": "1942 to 1949",
+          "title": "The internment of Japanese Canadians",
+          "text": "The government removed 21,000 to 22,000 Japanese Canadians from the West Coast without charge and sold their property. Almost 4,000 were shipped to Japan after the war, and none could return to the coast until April 1949. Canada apologized in 1988 and paid $21,000 to each survivor.",
+          "source": "s7"
+        },
+        {
+          "year": "1950s and 1960s",
+          "title": "Inuit moved, sled dogs killed",
+          "text": "The government moved Inuit families to Resolute Bay and Grise Fiord in the High Arctic without adequate shelter. In Nunavik, sled dogs that families depended on were killed. Canada apologized for the relocations in 2010, and for its role in the killing of the dogs in 2024, with $45 million.",
+          "source": "s8",
+          "also": [
+            "s9"
+          ]
+        },
+        {
+          "year": "October 1970",
+          "title": "The October Crisis",
+          "text": "The Front de libération du Québec kidnapped a British diplomat, James Cross, and kidnapped and killed Quebec minister Pierre Laporte. The federal government used the War Measures Act. Police held 497 people, of whom 435 were released and 62 charged.",
+          "source": "s10"
+        },
+        {
+          "year": "June 11, 2008",
+          "title": "An apology for the schools",
+          "text": "Prime Minister Stephen Harper apologized in the name of the government for the residential schools. The statement said a truth and reconciliation commission would teach Canadians what had happened.",
+          "source": "s11",
+          "event": "canada-residential-schools-apology-2008"
+        },
+        {
+          "year": "June 2019",
+          "title": "Missing and murdered Indigenous women",
+          "text": "A national inquiry called the deaths of more than 1,000 Indigenous women and girls in recent decades a genocide. Police had counted 1,017 murdered between 1980 and 2012. Prime Minister Justin Trudeau told the families 'we have failed you' and promised a national action plan.",
+          "source": "s12"
+        },
+        {
+          "year": "May 2021 to today",
+          "title": "The Kamloops search",
+          "text": "The Tk'emlúps te Secwépemc First Nation said a survey pointed to more than 200 potential burials at the former Kamloops school. As of May 2026 the investigation was still open. Some areas have been ruled out, and no graves have been reported as confirmed.",
+          "source": "s13"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Virtual Museum of New France: Slavery",
+          "publisher": "Canadian Museum of History",
+          "url": "https://www.historymuseum.ca/virtual-museum-of-new-france/population/slavery/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Emancipation Day, August 1",
+          "publisher": "Government of Canada",
+          "url": "https://www.canada.ca/en/canadian-heritage/campaigns/emancipation-day.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "The deportation of the Acadians (in French)",
+          "publisher": "The Canadian Encyclopedia",
+          "url": "https://www.thecanadianencyclopedia.ca/en/article/la-deportation-des-acadiens",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Honouring the Truth, Reconciling for the Future: Summary of the Final Report (2015)",
+          "publisher": "Truth and Reconciliation Commission of Canada (copy hosted by the City of Toronto)",
+          "url": "https://www.toronto.ca/wp-content/uploads/2019/05/8e6e-Honouring-the-Truth-Reconciling-for-the-Future-Executive-Summary.pdf",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "North-West Rebellion",
+          "publisher": "The Canadian Encyclopedia",
+          "url": "https://www.thecanadianencyclopedia.ca/en/article/north-west-rebellion",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Prime Minister Harper offers full apology for the Chinese Head Tax (June 22, 2006)",
+          "publisher": "Government of Canada",
+          "url": "https://www.canada.ca/en/news/archive/2006/06/prime-minister-harper-offers-full-apology-chinese-head-tax.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Internment of Japanese Canadians",
+          "publisher": "The Canadian Encyclopedia",
+          "url": "https://www.thecanadianencyclopedia.ca/en/article/internment-of-japanese-canadians",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "Apology for the Inuit High Arctic relocation (August 2010)",
+          "publisher": "Government of Canada",
+          "url": "https://www.rcaanc-cirnac.gc.ca/eng/1100100014187",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 1,
+          "title": "Apology to Nunavik Inuit for Canada's role in the killing of qimmiit (sled dogs) (November 23, 2024)",
+          "publisher": "Government of Canada",
+          "url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2024/11/minister-of-crown-indigenous-relations-delivers-apology-to-nunavik-inuit-for-canadas-role-in-the-killing-of-qimmiit-sled-dogs.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "October Crisis",
+          "publisher": "The Canadian Encyclopedia",
+          "url": "https://www.thecanadianencyclopedia.ca/en/article/october-crisis",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 1,
+          "title": "Statement of apology to former students of Indian Residential Schools",
+          "publisher": "Government of Canada",
+          "url": "https://www.rcaanc-cirnac.gc.ca/eng/1100100015644/1571589171655",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Canadian inquiry calls deaths of Indigenous women genocide (June 4, 2019)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/amp/news/2019/6/4/canadian-inquiry-calls-deaths-of-indigenous-women-genocide",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "B.C. First Nation marks 5 years since potential burial sites found on grounds of former school (May 27, 2026)",
+          "publisher": "Global News",
+          "url": "https://globalnews.ca/news/11870752/bc-first-nation-marks-5-years-potential-burial-sites-found-grounds-former-school/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "South Africa": {
+      "summary": "Dutch and British conquest, slavery, concentration camps, four decades of apartheid, and a democracy whose truth commission named many crimes that the courts have still not tried.",
+      "turning_points": [
+        {
+          "year": "1652 to 1838",
+          "title": "Dutch settlement and slavery",
+          "text": "Dutch colonization began at the Cape in 1652. Within 50 years the Indigenous communities near Table Bay had lost their land. About 60,000 enslaved people were imported before the trade ended in 1807. About 38,000 were still enslaved when slavery finally ended in 1838.",
+          "source": "s1"
+        },
+        {
+          "year": "1899 to 1902",
+          "title": "British concentration camps",
+          "text": "To cut off Boer guerrillas in the South African War, Britain burned farms and held families in camps. An estimated 26,000 Boer women and children died, mostly of disease and hunger. Black people were held in separate camps, where at least 14,000 died. Some estimates are higher.",
+          "source": "s2",
+          "also": [
+            "s3"
+          ]
+        },
+        {
+          "year": "1906",
+          "title": "The Bambatha rebellion",
+          "text": "Zulu resentment of a new poll tax in the British colony of Natal turned into armed revolt. Putting it down cost about 4,000 Zulu lives and 30 white lives.",
+          "source": "s4"
+        },
+        {
+          "year": "1913",
+          "title": "The Natives Land Act",
+          "text": "The law limited Black ownership to about 7 percent of the land, raised to 13 percent in 1936.",
+          "source": "s5"
+        },
+        {
+          "year": "1948",
+          "title": "Apartheid begins",
+          "text": "The National Party won an election open only to white voters and built apartheid, a system of racial separation by law. It lasted until 1994.",
+          "source": "s6"
+        },
+        {
+          "year": "March 21, 1960",
+          "title": "The Sharpeville massacre",
+          "text": "Police fired on people protesting the pass laws, which controlled where Black people could live. Nearly all were shot in the back. The official count is 69 dead. Researchers using police and medical files said in 2023 that at least 91 were killed.",
+          "source": "s7",
+          "also": [
+            "s8"
+          ],
+          "event": "anti-apartheid-protests"
+        },
+        {
+          "year": "1960 to 1983",
+          "title": "Forced removals",
+          "text": "The government moved 3.5 million Black South Africans off their land and out of their homes. Whole communities, such as Sophiatown in Johannesburg and District Six in Cape Town, were cleared. A 1967 government circular called some of the people to be moved 'superfluous to the labor market.'",
+          "source": "s9"
+        },
+        {
+          "year": "June 16, 1976",
+          "title": "The Soweto uprising",
+          "text": "Police opened fire on students protesting lessons in Afrikaans. Estimates of the dead run from 176 to 700, and about 2,500 people were injured.",
+          "source": "s6",
+          "event": "anti-apartheid-protests"
+        },
+        {
+          "year": "September 12, 1977",
+          "title": "The death of Steve Biko",
+          "text": "The Black Consciousness leader died in police custody at 30. An inquest that year accepted the police story that he was hurt in a scuffle. A new inquest was opened, but in September 2026 a judge postponed it indefinitely at the family's request.",
+          "source": "s10"
+        },
+        {
+          "year": "1995 to 2002",
+          "title": "The Truth and Reconciliation Commission",
+          "text": "About 21,000 victims testified. People who told the full truth about political crimes could apply for amnesty: 849 were granted it and 5,392 refused. Few of those refused were ever tried.",
+          "source": "s11",
+          "event": "south-africa-trc"
+        },
+        {
+          "year": "2000 to 2005",
+          "title": "AIDS treatment delayed",
+          "text": "A Harvard study estimated that more than 330,000 lives were lost because the government of President Thabo Mbeki did not start a timely treatment program. The government had restricted use of a donated drug and held up funding.",
+          "source": "s12"
+        },
+        {
+          "year": "2008 to today",
+          "title": "Attacks on foreigners",
+          "text": "Mobs killed 62 people in attacks on foreigners in 2008. Human Rights Watch reported new waves of attacks in April and May 2026, with little response from the police.",
+          "source": "s13"
+        },
+        {
+          "year": "August 16, 2012",
+          "title": "The Marikana massacre",
+          "text": "Police shot dead 34 striking miners at the Marikana platinum mine. Ten other people had been killed in the days before. Fourteen years later no one had been successfully prosecuted.",
+          "source": "s14"
+        },
+        {
+          "year": "2026",
+          "title": "Why were apartheid crimes not tried?",
+          "text": "The Khampepe Commission is investigating claims that politicians blocked the prosecution of apartheid-era crimes. It is expected to finish by the end of March 2027. By July 2026, 17,455 of the 21,676 victims identified by the truth commission had been paid reparations.",
+          "source": "s15"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "History of slavery and early colonisation in South Africa",
+          "publisher": "South African History Online",
+          "url": "https://www.sahistory.org.za/article/history-slavery-and-early-colonisation-south-africa",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "The South African War, source 8a",
+          "publisher": "The National Archives (UK)",
+          "url": "https://www.nationalarchives.gov.uk/education/resources/the-south-african-war-how-did-the-british-conduct-war-in-1899-1902/the-south-african-war-source-8a/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 3,
+          "title": "British Concentration Camps in the Boer War",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/article/2933/british-concentration-camps-in-the-boer-war/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Aftermath of the Bhambatha Rebellion, 1906",
+          "publisher": "South African History Online",
+          "url": "https://sahistory.org.za/article/aftermath-bhambatha-rebellion-1906",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "1913 Natives Land Act Centenary",
+          "publisher": "South African Government",
+          "url": "https://www.gov.za/1913-natives-land-act-centenary",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Soweto Students Rise Against Apartheid",
+          "publisher": "Origins, Ohio State University",
+          "url": "https://origins.osu.edu/read/soweto-students-rise-against-apartheid",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "The Sharpeville Massacre",
+          "publisher": "Canadian Museum for Human Rights",
+          "url": "https://humanrights.ca/node/501",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Sharpeville: new book upends official narrative of the massacre (November 21, 2023)",
+          "publisher": "Daily Maverick",
+          "url": "https://www.dailymaverick.co.za/article/2023-11-21-sharpeville-new-book-upends-official-narrative-of-the-massacre",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Overcoming Apartheid: Forced Removals",
+          "publisher": "Michigan State University",
+          "url": "https://overcomingapartheid.msu.edu/multimedia/kid=163-582-18/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Biko family welcomes indefinite inquest postponement with heavy hearts (September 9, 2026)",
+          "publisher": "Daily Maverick",
+          "url": "https://www.dailymaverick.co.za/article/2026-09-09-biko-family-welcomes-indefinite-inquest-postponement-with-heavy-hearts/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Truth Commission: South Africa",
+          "publisher": "United States Institute of Peace",
+          "url": "https://usip.org/publications/1995/12/truth-commission-south-africa",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "South African AIDS policy tied to 330,000 lives lost (November 2008)",
+          "publisher": "Harvard Gazette",
+          "url": "https://news.harvard.edu/gazette/story/2008/11/south-african-aids-policy-tied-to-330000-lives-lost/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "South Africa: New Waves of Xenophobic Attacks (May 19, 2026)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2026/05/19/south-africa-new-waves-of-xenophobic-attacks",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Marikana massacre: 14 years on, victims' families still wait for justice (August 16, 2026)",
+          "publisher": "Eyewitness News",
+          "url": "https://www.ewn.co.za/2026/08/16/marikana-massacre-14-years-on-victims-families-still-wait-for-justice",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 1,
+          "title": "The Khampepe Commission: A Renewed Hope for Justice for Apartheid-Era Victims (December 17, 2026)",
+          "publisher": "SAnews, South African Government News Agency",
+          "url": "https://www.sanews.gov.za/node/86421",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Vietnam": {
+      "summary": "A kingdom that destroyed its neighbor Champa, a French colony, a famine under Japanese occupation, thirty years of war with France and the United States, and a one-party state that still jails its critics.",
+      "turning_points": [
+        {
+          "year": "March 1471",
+          "title": "The destruction of Champa",
+          "text": "Emperor Le Thanh Tong's army took Vijaya, capital of the Cham kingdom. Accounts of the time say 40,000 to 60,000 Cham were killed and about 30,000 captured. Champa never recovered as a power.",
+          "source": "s1"
+        },
+        {
+          "year": "1858 to 1887",
+          "title": "French conquest",
+          "text": "A French and Spanish force landed at Da Nang in 1858, and by 1884 the whole country was under French rule. The colony kept a near-monopoly on opium, salt and rice alcohol, and used forced labor in mines and on rubber plantations.",
+          "source": "s2"
+        },
+        {
+          "year": "1930 and 1931",
+          "title": "The Nghe-Tinh revolt",
+          "text": "Strikes early in 1930 grew into a communist-led revolt in Nghe An and Ha Tinh provinces. France answered with force and regained control in mid-1931. French records also list killings by the rebels.",
+          "source": "s3"
+        },
+        {
+          "year": "1944 and 1945",
+          "title": "The great famine",
+          "text": "Between 600,000 and 2 million people starved in northern Vietnam. Crops had failed, but Japan's occupying army also demanded rice and the French administration collected it. Vietnam's official figure is the highest and French estimates are the lowest.",
+          "source": "s4",
+          "also": [
+            "s5"
+          ]
+        },
+        {
+          "year": "1946 to 1954",
+          "title": "War with France",
+          "text": "A clash at Haiphong in November 1946 killed about 6,000 Vietnamese and 20 French soldiers. About 400,000 people died in the war that followed, 125,000 of them civilians. After defeat at Dien Bien Phu, France agreed to a temporary division of the country and elections in 1956.",
+          "source": "s6",
+          "also": [
+            "s7"
+          ]
+        },
+        {
+          "year": "1953 to 1956",
+          "title": "Land reform in the north",
+          "text": "The communist government executed people it classed as landlords. Historian Edwin Moise put the deaths between 3,000 and 15,000, while others claimed 100,000 or more. Officials later said many had been wrongly classed. General Vo Nguyen Giap apologized publicly.",
+          "source": "s8"
+        },
+        {
+          "year": "1962 to 1971",
+          "title": "Agent Orange",
+          "text": "The U.S. military sprayed millions of gallons of herbicides over Vietnam. Agent Orange contained the most toxic of the dioxins, which causes cancer.",
+          "source": "s9",
+          "event": "agent-orange"
+        },
+        {
+          "year": "May to November 1963",
+          "title": "Diem and the Buddhists",
+          "text": "Forces of South Vietnam's president, Ngo Dinh Diem, killed nine Buddhist demonstrators in Hue in May. In August they raided pagodas and arrested nearly 1,000 monks, nuns and laypeople. Army officers overthrew and killed Diem in November.",
+          "source": "s10"
+        },
+        {
+          "year": "1965 to 1975",
+          "title": "The American war",
+          "text": "U.S. troops fought in South Vietnam and American planes bombed the north, Laos and Cambodia. One study estimated 966,000 Vietnamese war deaths. Historian Guenter Lewy estimated that U.S. bombing killed 65,000 northern civilians and that communist forces assassinated 39,000 people.",
+          "source": "s11",
+          "event": "vietnam-war"
+        },
+        {
+          "year": "February 1968",
+          "title": "The Hue massacre",
+          "text": "Communist forces held Hue for 25 days during the Tet Offensive. They rounded up people from lists they had brought and executed them. Mass graves showed about 2,800 to 3,000 killed, and at least 2,000 more were missing.",
+          "source": "s12",
+          "also": [
+            "s13"
+          ]
+        },
+        {
+          "year": "March 16, 1968",
+          "title": "The My Lai massacre",
+          "text": "American soldiers killed unarmed villagers in and around My Lai: 347 by the Army's count, 504 by Vietnam's. Officers hid it for more than a year. Only one man, Lieutenant William Calley, was convicted.",
+          "source": "s14",
+          "also": [
+            "s15"
+          ],
+          "event": "my-lai-massacre"
+        },
+        {
+          "year": "1975 to the late 1980s",
+          "title": "Re-education camps and boat people",
+          "text": "After the communist victory more than a million people were placed in 're-education camps.' Many died, and tens of thousands were held until the late 1980s. Many others fled by sea. By one estimate about 10 percent of the boat people were lost.",
+          "source": "s16"
+        },
+        {
+          "year": "February and March 1979",
+          "title": "War with China",
+          "text": "Vietnam overthrew the Khmer Rouge in Cambodia, and China invaded Vietnam to punish it. Chinese troops withdrew by March 16. Estimates put the dead or wounded in the tens of thousands on each side.",
+          "source": "s17"
+        },
+        {
+          "year": "2025 to today",
+          "title": "Critics in prison",
+          "text": "Human Rights Watch says Vietnam held more than 160 political prisoners in 2025 and detained at least 40 more people for criticizing the government. Those jailed include activists from the Montagnard minority of the Central Highlands.",
+          "source": "s18",
+          "also": [
+            "s19"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "Battle of Vijaya",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://ebsco.com/research-starters/history/battle-vijaya",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 3,
+          "title": "Indochina (World History, 14.09)",
+          "publisher": "LibreTexts",
+          "url": "https://socialsci.libretexts.org/Courses/Mizzou_Academy/World_History_A_B/14%3A_Imperialism/14.09%3A_Indochina",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "The Red Soviets of Nghe-Tinh: An Early Communist Rebellion in Vietnam (opening pages)",
+          "publisher": "Journal of Southeast Asian Studies, Cambridge University Press",
+          "url": "https://www.cambridge.org/core/journals/journal-of-southeast-asian-studies/article/red-soviets-of-nghetinh-an-early-communist-rebellion-in-vietnam/562FC650B6131E0845AD42C31172E886",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "The Great Vietnamese Famine of 1944-45 Revisited",
+          "publisher": "The Asia-Pacific Journal",
+          "url": "https://apjjf.org/?p=29728",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Remembering Vietnam's Great Famine (June 2023)",
+          "publisher": "The Diplomat",
+          "url": "https://thediplomat.com/2023/06/remembering-vietnams-great-famine/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "French Indochina/Vietnam (1941-1954)",
+          "publisher": "University of Central Arkansas, Dynamic Analysis of Dispute Management Project",
+          "url": "https://uca.edu/politicalscience/dadm-project/asiapacific-region/french-indochinavietnam-1941-1954",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Dien Bien Phu and the Fall of French Indochina, 1954",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1953-1960/dien-bien-phu",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Nguyễn Thị Năm and the Land Reform in North Vietnam, 1953 (2015)",
+          "publisher": "Alex-Thai D. Vo, Journal of Vietnamese Studies",
+          "url": "https://researchgate.net/profile/Alex-Thai-Vo/publication/277659858_Nguyen_Thi_Nam_and_the_Land_Reform_in_North_Vietnam_1953/links/5760d34f08ae244d0370d4f6/Nguyen-Thi-Nam-and-the-Land-Reform-in-North-Vietnam-1953.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 1,
+          "title": "Agent Orange exposure",
+          "publisher": "US Department of Veterans Affairs",
+          "url": "https://www.publichealth.va.gov/exposures/agentorange/",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Buddhists: The 1963 Crisis",
+          "publisher": "GlobalSecurity.org",
+          "url": "https://www.globalsecurity.org/military/world/vietnam/rvn-buddhists-1963.htm",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Vietnam: 1965–1975 (Mass Atrocity Endings)",
+          "publisher": "World Peace Foundation, Tufts University",
+          "url": "https://sites.tufts.edu/atrocityendings/page/14",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "The Tet Offensive: Huế",
+          "publisher": "The Vietnam Center and Archive, Texas Tech University",
+          "url": "https://www.vietnam.ttu.edu/exhibits/Tet68/hue5.php",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Mass graves discovered in Hue",
+          "publisher": "History.com",
+          "url": "https://www.history.com/this-day-in-history/mass-graves-discovered-in-hue",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "William Calley Jr. and the My Lai Massacre",
+          "publisher": "New Georgia Encyclopedia",
+          "url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/william-calley-jr-and-my-lai-massacre",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s15",
+          "tier": 1,
+          "title": "Peers Report summary (Department of the Army review of the preliminary investigations into the My Lai incident)",
+          "publisher": "Digital History, University of Houston (excerpt)",
+          "url": "https://www.digitalhistory.uh.edu/active_learning/explorations/vietnam/peers_report.cfm",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; cover-up finding and the 175-200 figure confirmed 2026-12-17"
+        },
+        {
+          "id": "s16",
+          "tier": 1,
+          "title": "The State of the World's Refugees 2000: Flight from Indochina",
+          "publisher": "UNHCR",
+          "url": "https://unhcr.org/au/sites/en-au/files/legacy-pdf/3ebf9bad0.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "The Sino-Vietnamese War of 1979",
+          "publisher": "HistoryNet",
+          "url": "https://www.historynet.com/sino-vietnamese-war-1979.htm",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "Vietnam: Repression Intensifies Amid Political Turmoil (February 4, 2026)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2026/02/04/vietnam-repression-intensifies-amid-political-turmoil",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 2,
+          "title": "World Report 2026: Vietnam",
+          "publisher": "Human Rights Watch, on ecoi.net",
+          "url": "https://www.ecoi.net/de/dokument/2136281.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Rwanda": {
+      "summary": "Colonial rulers who wrote ethnicity onto identity cards, killings of Tutsi from 1959, the genocide of 1994, reprisals that were never fully tried, and a government accused of crushing dissent at home and backing a war next door.",
+      "turning_points": [
+        {
+          "year": "1890s to 1962",
+          "title": "German and Belgian rule",
+          "text": "Rwanda came under German rule in the late 1800s and Belgian rule after the First World War. Belgium held a census and later gave out identity cards that classed every person as Hutu, Tutsi or Twa.",
+          "source": "s1",
+          "also": [
+            "s2"
+          ]
+        },
+        {
+          "year": "1959 to 1962",
+          "title": "The first mass killings of Tutsi",
+          "text": "A violent incident set off a Hutu uprising in 1959, and hundreds of Tutsi were killed. By independence in 1962, 120,000 people, most of them Tutsi, had fled to neighboring countries.",
+          "source": "s2"
+        },
+        {
+          "year": "December 1963",
+          "title": "The Gikongoro massacres",
+          "text": "Under President Grégoire Kayibanda, killings of Tutsi began in Gikongoro just before Christmas and spread. Rwanda's government today says more than 20,000 died there. A Rwandan historian puts the total at 30,000 or more.",
+          "source": "s3",
+          "also": [
+            "s4"
+          ]
+        },
+        {
+          "year": "October 1, 1990",
+          "title": "Civil war begins",
+          "text": "The Rwandan Patriotic Front, made up mainly of Tutsi refugees, invaded from Uganda with 7,000 fighters. By then about 480,000 Rwandans were refugees.",
+          "source": "s2"
+        },
+        {
+          "year": "April to July 1994",
+          "title": "The genocide against the Tutsi",
+          "text": "After the president's plane was shot down, Hutu extremists in the army, government and militias organized the killing of Tutsi, and of Hutu who opposed them. Estimates run from at least 500,000 to more than a million dead. The UN had been warned and did not stop it.",
+          "source": "s5",
+          "also": [
+            "s2",
+            "s6"
+          ],
+          "event": "rwanda-genocide-tutsi"
+        },
+        {
+          "year": "April to August 1994",
+          "title": "Killings by the Patriotic Front",
+          "text": "The force that ended the genocide also killed civilians. The World Peace Foundation puts the number at 25,000 to 45,000 between April and August 1994.",
+          "source": "s7"
+        },
+        {
+          "year": "April 1995",
+          "title": "The Kibeho camp killings",
+          "text": "Rwandan soldiers fired machine guns and grenades into crowds at a camp for displaced Hutu. The government said fewer than 400 died. UN officers first estimated 8,000, later about 2,000. An international inquiry said the killings were not planned but found serious abuses.",
+          "source": "s8"
+        },
+        {
+          "year": "1996 to 2003",
+          "title": "War in Congo",
+          "text": "Rwanda's army entered Zaire, now Congo, and hunted Hutu refugees and fighters. A UN report in 2010 said some attacks on refugees might be crimes of genocide if proven in court. Rwanda rejected the report.",
+          "source": "s9",
+          "also": [
+            "s10"
+          ],
+          "event": "second-congo-war"
+        },
+        {
+          "year": "1998 to 2015",
+          "title": "The UN tribunal",
+          "text": "The UN tribunal for Rwanda indicted 93 people. In 1998 it gave the first genocide judgment by an international court, against Jean-Paul Akayesu, a mayor. Former prime minister Jean Kambanda pleaded guilty.",
+          "source": "s2",
+          "also": [
+            "s11",
+            "s12"
+          ]
+        },
+        {
+          "year": "2005 to 2012",
+          "title": "Village courts",
+          "text": "More than 12,000 community courts, called gacaca, heard over 1.2 million cases. Human Rights Watch credited them with swift trials and with finding bodies. It also found corruption and limits on the defense, and crimes by the Patriotic Front were left out.",
+          "source": "s13",
+          "also": [
+            "s14"
+          ],
+          "event": "gacaca-courts"
+        },
+        {
+          "year": "2021",
+          "title": "France's part",
+          "text": "A French commission found that France bore 'serious and overwhelming' responsibilities and had been blind to the preparations for genocide. It found no proof of complicity. A report for Rwanda said France had enabled a foreseeable genocide.",
+          "source": "s15",
+          "also": [
+            "s16"
+          ]
+        },
+        {
+          "year": "2025 to today",
+          "title": "M23 and an unfinished peace",
+          "text": "Human Rights Watch says Rwanda supports and controls the M23 armed group, which advanced in eastern Congo in 2025. The two presidents signed a U.S.-backed peace deal in December 2025. As of November 2026 they still disagreed on how to measure whether it was being kept.",
+          "source": "s17",
+          "also": [
+            "s18",
+            "s19"
+          ],
+          "event": "uvira-occupation-2025"
+        },
+        {
+          "year": "June 2025 to today",
+          "title": "Opposition leader arrested",
+          "text": "Police arrested Victoire Ingabire, leader of an unregistered opposition party, on June 19, 2025. The charges include forming a criminal group. Human Rights Watch says few opposition members dare to speak in public.",
+          "source": "s17"
+        },
+        {
+          "year": "May 16, 2026",
+          "title": "Félicien Kabuga dies untried",
+          "text": "Kabuga, long accused of financing the genocide militia, died in UN custody at 93. Judges had found him unfit for trial in 2023 because of dementia, so no court ever ruled on his guilt.",
+          "source": "s20"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Hutu and Tutsi: The history behind the divide (September 9, 2026)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/9/9/hutu-and-tutsi-the-history-behind-the-divide",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Outreach Programme on the 1994 Genocide against the Tutsi: Historical background",
+          "publisher": "United Nations",
+          "url": "https://static.un.org/en/preventgenocide/rwanda/historical-background.shtml",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "23 December 1963",
+          "publisher": "Kwibuka, Government of Rwanda",
+          "url": "https://kwibuka.rw/timeline/december-1963/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Rwandans mark 50 years since 1963 ethnic killings",
+          "publisher": "The New Times (Rwanda)",
+          "url": "https://www.newtimes.co.rw/article/101949/National/rwandans-mark-50-years-since-1963-ethnic-killings/amp",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "At least 500,000 died in Rwanda genocide, report says (on HRW's Leave None to Tell the Story)",
+          "publisher": "ReliefWeb / Human Rights Watch",
+          "url": "https://reliefweb.int/report/rwanda/least-500000-died-rwanda-genocide-report-says",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Report of the Independent Inquiry into the Actions of the United Nations during the 1994 Genocide in Rwanda (December 1999)",
+          "publisher": "United Nations, via ReliefWeb",
+          "url": "https://reliefweb.int/report/rwanda/report-independent-inquiry-actions-united-nations-during-1994-genocide-rwanda",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Rwanda (Mass Atrocity Endings)",
+          "publisher": "World Peace Foundation, Tufts University",
+          "url": "https://sites.tufts.edu/atrocityendings/?p=54",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "World Report 1996: Rwanda",
+          "publisher": "Human Rights Watch, on Refworld",
+          "url": "https://www.refworld.org/docid/3ae6a8af2c.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "DR Congo: UN releases most extensive report to date on war massacres, rapes (October 1, 2010)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2010/10/354522",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Rwanda rejects DRC genocide report (October 1, 2010)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2010/10/1/rwanda-rejects-drc-genocide-report",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 1,
+          "title": "Historic judgement finds Akayesu guilty of genocide (2 September 1998)",
+          "publisher": "UN International Criminal Tribunal for Rwanda",
+          "url": "https://unictr.irmct.org/en/news/historic-judgement-finds-akayesu-guilty-genocide",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s12",
+          "tier": 1,
+          "title": "Ex-Rwandan Prime Minister Jean Kambanda pleads guilty to genocide",
+          "publisher": "UN International Criminal Tribunal for Rwanda",
+          "url": "https://unictr.irmct.org/en/news/ex-rwandan-prime-minister-jean-kambanda-pleads-guilty-genocide",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s13",
+          "tier": 1,
+          "title": "Background note: the justice and reconciliation process in Rwanda",
+          "publisher": "United Nations",
+          "url": "https://static.un.org/fr/preventgenocide/rwanda/assets/pdf/Backgrounder%20Justice%202014.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Rwanda: Mixed Legacy for Community-Based Genocide Courts",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2011/05/31/rwanda-mixed-legacy-community-based-genocide-courts",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "'Blind' France bears responsibility on Rwanda genocide: Report (March 26, 2021)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/3/26/blind-france-bears-responsibility-on-rwanda-genocide-report",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Rwanda report: France bears responsibility for enabling the 1994 genocide (April 2021)",
+          "publisher": "PBS NewsHour (AP)",
+          "url": "https://www.pbs.org/newshour/world/rwanda-report-said-france-bears-responsibility-for-enabling-the-1994-genocide",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "World Report 2026: Rwanda",
+          "publisher": "Human Rights Watch, on ecoi.net",
+          "url": "https://www.ecoi.net/en/document/2136252.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "DRC and Rwanda announce de-escalation amid ongoing conflict (March 2026)",
+          "publisher": "Jurist",
+          "url": "https://www.jurist.org/news/2026/03/drc-and-rwanda-announce-deescalation-amid-ongoing-conflict/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 2,
+          "title": "Rwanda and DRC: What is holding up the Washington peace process? (November 18, 2026)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/18/rwanda-and-drc-what-is-holding-up-the-washington-peace-process",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s20",
+          "tier": 2,
+          "title": "Rwanda: Genocide Suspect Dies Without Facing Justice (May 18, 2026)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2026/05/18/rwanda-genocide-suspect-dies-without-facing-justice",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Guatemala": {
+      "summary": "Spanish conquest, forced labor on coffee estates, a coup organized by the CIA, a civil war in which the state committed genocide against Maya people, and a long fight to bring any of it to court.",
+      "turning_points": [
+        {
+          "year": "1524",
+          "title": "The Spanish conquest",
+          "text": "Pedro de Alvarado, with Kaqchikel allies, defeated the K'iche' Maya and burned their capital, Utatlán. The Maya survived the conquest and remain a large part of the country today.",
+          "source": "s1",
+          "also": [
+            "s2"
+          ]
+        },
+        {
+          "year": "1870s to 1944",
+          "title": "Coffee and forced labor",
+          "text": "President Justo Rufino Barrios made villages sell their communal land, and rules from 1877 forced highland Maya to work on coffee estates. Under the dictator Jorge Ubico, a vagrancy law made landless peasants work at least 150 days a year for an employer.",
+          "source": "s2",
+          "also": [
+            "s3"
+          ]
+        },
+        {
+          "year": "1946 to 1948",
+          "title": "American syphilis experiments",
+          "text": "U.S. government researchers deliberately exposed Guatemalan prisoners, soldiers and psychiatric patients to sexual diseases. There is no record of consent. A U.S. commission in 2011 counted 83 deaths but could not say whether the experiments caused them.",
+          "source": "s4",
+          "event": "guatemala-syphilis-experiments"
+        },
+        {
+          "year": "June 1954",
+          "title": "The CIA coup",
+          "text": "The elected president, Jacobo Árbenz, was carrying out a land reform. The Americans who decided the matter had ties to the United Fruit Company, a historian notes. A force organized by the CIA drove him out and put Carlos Castillo Armas in power. CIA files released in 1997 include a list of 58 people to be killed.",
+          "source": "s5",
+          "also": [
+            "s6"
+          ],
+          "event": "operation-pbsuccess-guatemala-1954"
+        },
+        {
+          "year": "May 29, 1978",
+          "title": "The Panzós massacre",
+          "text": "Soldiers killed 53 people at a protest by farmers who wanted their land back. The bodies were taken away in a municipal truck and buried in a mass grave. In 2015 Rigoberta Menchú spoke of 37 years of impunity.",
+          "source": "s7"
+        },
+        {
+          "year": "January 31, 1980",
+          "title": "The Spanish embassy fire",
+          "text": "Thirty-seven people burned to death in an attack on the Spanish embassy in Guatemala City. In 2015 a court convicted the former chief detective of the National Police, Pedro García Arredondo, of murder and crimes against humanity and sentenced him to 90 years.",
+          "source": "s8"
+        },
+        {
+          "year": "1981 to 1983",
+          "title": "Genocide against the Maya",
+          "text": "The army razed 70 to 90 percent of villages in the Ixil region. The UN-backed truth commission recorded 626 massacres by state forces and found that agents of the state committed genocide against Maya groups in four regions.",
+          "source": "s9",
+          "event": "guatemala-maya-genocide"
+        },
+        {
+          "year": "December 1982",
+          "title": "The Dos Erres massacre",
+          "text": "Soldiers of the Kaibil special forces killed more than 200 people in the village of Dos Erres. In 2018 a court sentenced one of them, Santos López Alonso, to 5,130 years in prison.",
+          "source": "s10",
+          "also": [
+            "s11"
+          ]
+        },
+        {
+          "year": "April 1998",
+          "title": "The murder of Bishop Gerardi",
+          "text": "Bishop Juan Gerardi was beaten to death two days after publishing the Catholic Church's report on the war, which blamed the army for most of the killing. In 2001 a court convicted two army officers, a former presidential bodyguard and a priest.",
+          "source": "s12"
+        },
+        {
+          "year": "February 1999",
+          "title": "The truth commission's report",
+          "text": "The commission estimated that more than 200,000 people were killed or disappeared in the civil war. It found state forces and allied groups responsible for 93 percent of the violations it documented.",
+          "source": "s9",
+          "event": "guatemala-truth-commission"
+        },
+        {
+          "year": "2006 to 2019",
+          "title": "The commission against impunity",
+          "text": "A UN-backed commission, CICIG, helped prosecutors expose more than 60 corruption schemes and charge former president Otto Pérez Molina. President Jimmy Morales ended its work in September 2019 by refusing to renew it.",
+          "source": "s13",
+          "also": [
+            "s14"
+          ]
+        },
+        {
+          "year": "May 10, 2013",
+          "title": "Ríos Montt convicted, then not",
+          "text": "A Guatemalan court found former dictator Efraín Ríos Montt guilty of genocide over the killing of 1,771 Ixil people. The Constitutional Court overturned it within two weeks. He died in 2018 before a new verdict. That year another court found that the army had committed genocide.",
+          "source": "s15",
+          "also": [
+            "s16",
+            "s17"
+          ],
+          "event": "guatemala-maya-genocide"
+        },
+        {
+          "year": "2016",
+          "title": "Sepur Zarco",
+          "text": "Fifteen Q'eqchi' women went to court over sexual slavery at an army outpost in 1982 and 1983. A retired officer was sentenced to 120 years and a former paramilitary to 240, for crimes against humanity. The court ordered 18 measures of reparation.",
+          "source": "s18",
+          "also": [
+            "s19"
+          ]
+        },
+        {
+          "year": "2024 to today",
+          "title": "The Lucas García trial",
+          "text": "Retired general Benedicto Lucas García went on trial in 2024 for genocide against the Ixil. He denies it. With a verdict near, a court voided 99 hearings and ordered a restart. In July 2026 he was granted house arrest at 91, and prosecutors appealed. There was no verdict as of December 2026.",
+          "source": "s20",
+          "also": [
+            "s21",
+            "s22",
+            "s17"
+          ]
+        },
+        {
+          "year": "May 2026",
+          "title": "A new attorney general",
+          "text": "President Bernardo Arévalo named Gabriel García Luna to replace Consuelo Porras. Under Porras, war crimes prosecutors were removed and officials went into exile. Several war cases, including the one over the CREOMPAZ army base, still have not reached trial.",
+          "source": "s23",
+          "also": [
+            "s17"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "Pedro de Alvarado",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/Pedro_de_Alvarado/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Perspective Series: Guatemala: Democracy and Human Rights",
+          "publisher": "U.S. Department of Justice",
+          "url": "https://justice.gov/file/273076/dl?inline=",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Guatemalan independence",
+          "publisher": "University of North Carolina Libraries",
+          "url": "https://exhibits.lib.unc.edu/exhibits/show/maya/guatemalan-independence",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Panel condemns US syphilis study in Guatemala (30 August 2011)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/amp/news/2011/8/30/panel-condemns-us-syphilis-study-in-guatemala",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "CIA and Assassinations: The Guatemala 1954 Documents",
+          "publisher": "National Security Archive, George Washington University",
+          "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB4/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; 1997 release, assassination manual, Cullather history, Castillo Armas, June 27 resignation confirmed 2026-12-17"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "United States Interventions: What For? (John Coatsworth, ReVista, Spring 2005)",
+          "publisher": "Harvard University, David Rockefeller Center for Latin American Studies",
+          "url": "https://revista.drclas.harvard.edu/united-states-interventions/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Guatemala's Rigoberta Menchú laments impunity for massacre perpetrated 37 years ago (May 30, 2015)",
+          "publisher": "The Tico Times",
+          "url": "https://ticotimes.net/2015/05/30/guatemalas-rigoberta-menchu-laments-impunity-for-massacre-perpetrated-37-years-ago",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Guatemala: Conviction of ex-police chief finally brings justice for 1980 Spanish embassy attack (January 20, 2015)",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/latest/news/2015/01/guatemala-conviction-ex-police-chief-finally-brings-justice-spanish-embassy-attack/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 1,
+          "title": "Guatemala: Memory of Silence. Conclusions and Recommendations (Commission for Historical Clarification, 1999)",
+          "publisher": "Commission for Historical Clarification (copy filed with the U.S. Court of Appeals for the First Circuit)",
+          "url": "https://www.ca1.uscourts.gov/sites/ca1/files/citations/Guatemala%20Memory%20of%20Silence%20Report%20of%20the%20Commission%20for%20Historical%20Clarification%20Conclusions%20and%20Recommendations.pdf",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "UN rights office on the Dos Erres massacre sentence (November 23, 2018)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2018/11/1026421",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 1,
+          "title": "U.S. Embassy cable: possible massacre at Dos Erres (December 31, 1982)",
+          "publisher": "National Security Archive",
+          "url": "https://nsarchive.gwu.edu/document/33851-document-5-us-embassy-guatemala-possible-massacre-dos-rs-el-peten-december-31-1982",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Guatemala: Verdict Hailed (June 7, 2001)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2001/06/07/guatemala-verdict-hailed",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Democracy in Peril: Facts on CICIG in Guatemala",
+          "publisher": "Center for Strategic and International Studies",
+          "url": "https://www.csis.org/analysis/democracy-peril-facts-cicig-guatemala",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "World Report 2020: Guatemala",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/world-report/2020/country-chapters/guatemala",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Guatemala overturns historic genocide conviction",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/latest/news/2013/05/guatemala-overtuns-historic-genocide-conviction-2/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Court Finds Guatemalan Army Committed Genocide, but Acquits Military Intelligence Chief (September 28, 2018)",
+          "publisher": "International Justice Monitor",
+          "url": "https://www.ijmonitor.org/2018/09/court-finds-guatemalan-army-committed-genocide-but-acquits-military-intelligence-chief/",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "Incomplete justice for the victims of the armed conflict (in Spanish, December 12, 2026)",
+          "publisher": "Prensa Comunitaria",
+          "url": "https://prensacomunitaria.org/2026/12/una-justicia-incompleta-para-las-victimas-del-conflicto-armado-interno/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 1,
+          "title": "Sepur Zarco case: The Guatemalan women who rose for justice in a war-torn nation (October 2018)",
+          "publisher": "UN Women",
+          "url": "https://www.unwomen.org/en/news/stories/2018/10/feature-sepur-zarco-case",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 2,
+          "title": "Guatemala sentences two to 360 years in sex slave case (February 27, 2016)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/amp/news/2016/2/27/guatemala-sentences-two-to-360-years-in-sex-slave-case",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s20",
+          "tier": 2,
+          "title": "Genocide Trial of Senior Military Official to Conclude in Guatemala (November 13, 2024)",
+          "publisher": "Washington Office on Latin America",
+          "url": "https://www.wola.org/2024/11/genocide-trial-of-senior-military-official-to-conclude-in-guatemala/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s21",
+          "tier": 2,
+          "title": "Constitutional Court annuls the Ixil genocide trial (in Spanish, June 24, 2025)",
+          "publisher": "Prensa Comunitaria",
+          "url": "https://prensacomunitaria.org/2025/06/cc-favorece-al-general-benedicto-lucas-y-anula-el-juicio-por-genocidio-ixil/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s22",
+          "tier": 2,
+          "title": "Prosecutors and victims appeal the release of a former officer accused of genocide (in Spanish, July 22, 2026)",
+          "publisher": "Emisoras Unidas",
+          "url": "https://emisorasunidas.com/nacional/2026/07/22/fiscalia-y-victimas-de-guatemala-apelan-excarcelacion-de-exmilitar-acusado-de-genocidio",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s23",
+          "tier": 2,
+          "title": "Guatemala: the fall of Consuelo Porras (May 2026)",
+          "publisher": "JusticeInfo.net",
+          "url": "https://www.justiceinfo.net/en/158869-guatemala-the-fall-of-consuelo-porras.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
     }
   },
   "us_states": {
