@@ -144,7 +144,7 @@ The Claims section is a research archive of conspiracy theories, historical alle
 
 - `independent` is `yes` only when someone with no stake in the claim confirmed the main facts. A denial by the accused party, or a finding from its own office, is not an independent check. Use `partly` when some main facts rest on a party to the claim or on one source.
 - Question 7 always names both directions, and names something that could really be found.
-- **Same kind of allegation, same label.** Before labeling, look at how the archive rates the same kind of allegation about someone else. `contested` needs credible evidence for the allegation itself, not only for facts around it.
+- **Same kind of allegation, same label.** Before labeling, look at how the archive rates the same kind of allegation about someone else. `contested` needs credible evidence for the allegation itself, not only for facts around it. If one is rated differently on purpose, its `assessment` says why (example: two allegations in `nine-eleven-inside-job`).
 - **Peoples, religions and nationalities.** If a claim accuses one, or is often turned against one, add `record.group_note`. It is shown at the top. Never word an allegation so that its label could be read as support for the accusation.
 
 Rules:
