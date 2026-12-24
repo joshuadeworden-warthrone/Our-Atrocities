@@ -17,6 +17,7 @@ jobs:
         run: |
           node scripts/test_institution.mjs
           node scripts/test_theia_ranking.mjs
+          python3 scripts/check_claims_records.py
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
           python -m py_compile scripts/build_pages.py scripts/build_web.py
           python scripts/build_web.py --check
