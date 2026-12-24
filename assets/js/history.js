@@ -69,9 +69,10 @@ pickA.addEventListener('change',pair);pickB.addEventListener('change',pair);pair
 /* Every country. */
 var box=document.querySelector('.ch-rows'),rows=Array.from(box.children),tabs=Array.from(document.querySelectorAll('.ch-all .now-tabs button')),region='',all=!matchMedia('(max-width:650px)').matches,FIRST=12;
 rows.forEach(function(r){r.words=plain(r.dataset.words);});
+var items=rows.map(function(r){return {name:r.dataset.name,find:r.dataset.words,row:r};}); // Theia reads typos and other names here too
 function list(){
- var words=plain($('ch-q').value).split(/\s+/).filter(Boolean),told=$('ch-told').value,sort=$('ch-sort').value,shown=0;
- var fits=function(r){return (!told||r.dataset.told===told)&&words.every(function(w){return r.words.includes(w);});};
+ var words=plain($('ch-q').value).split(/\s+/).filter(Boolean),hits=new Set(Theia.rankList($('ch-q').value,items).items.map(function(i){return i.row;})),told=$('ch-told').value,sort=$('ch-sort').value,shown=0;
+ var fits=function(r){return (!told||r.dataset.told===told)&&(words.every(function(w){return r.words.includes(w);})||hits.has(r));};
  tabs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.region===region));b.querySelector('b').textContent=rows.filter(function(r){return fits(r)&&(!b.dataset.region||r.dataset.region===b.dataset.region);}).length;});
  rows.forEach(function(r){r.hidden=!fits(r)||!!region&&r.dataset.region!==region;shown+=!r.hidden;});
  var order=rows.slice().sort(function(a,b){return (sort==='size'?b.dataset.size-a.dataset.size:sort==='first'?a.dataset.first-b.dataset.first:0)||a.dataset.name.localeCompare(b.dataset.name);});
