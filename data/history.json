@@ -1,5 +1,5 @@
 {
-  "_note": "General history shown when a reader clicks a country on the globe, and on history/<country>.html. Each turning point cites a source in that country's 'sources'. Names must match the country names used in events.json. 'us_states' holds the same shape for each U.S. state (shown when a reader clicks a state, and on history/us-<state>.html); names must match the state names in data/places.json.",
+  "_note": "General history shown when a reader clicks a country on the globe, and on history/<country>.html. Each turning point cites a source in that country's 'sources'. 'also' lists any further sources for it. Names must match the country names used in events.json. 'us_states' holds the same shape for each U.S. state (shown when a reader clicks a state, and on history/us-<state>.html); names must match the state names in data/places.json.",
   "countries": {
     "France": {
       "summary": "From Caesar's conquest of Gaul through the Revolution to empire in Algeria, and France's part in the postwar human rights order.",
@@ -1180,6 +1180,1739 @@
           "url": "https://www.marxists.org/subject/china/documents/cpc/history/01.htm",
           "checked": "2026-12-18",
           "link_status": "opened and read; claims checked 2026-12-18"
+        }
+      ]
+    },
+    "Israel": {
+      "summary": "Roman destruction and exile, Zionism and the British Mandate, statehood and the expulsion of Palestinians, wars with its neighbors, the occupation, attacks on its civilians, and the war in Gaza.",
+      "turning_points": [
+        {
+          "year": "132 to 136 CE",
+          "title": "Rome crushes the Bar Kokhba revolt",
+          "text": "Simon bar Kokhba led a Jewish revolt that held part of Judea for about three years. The Roman historian Cassius Dio wrote that 985 villages were razed and 580,000 men killed in the fighting, figures that come from him alone.",
+          "source": "s1",
+          "event": "bar-kokhba-revolt"
+        },
+        {
+          "year": "1917 to 1922",
+          "title": "The Balfour Declaration and the British Mandate",
+          "text": "In 1917 Britain declared its support for a Jewish national home in Palestine. In 1922 the League of Nations placed Palestine under British administration, and the declaration was written into the Mandate. Large-scale Jewish immigration followed, mainly from Eastern Europe.",
+          "source": "s2",
+          "also": [
+            "s3"
+          ]
+        },
+        {
+          "year": "1929",
+          "title": "The Hebron massacre",
+          "text": "In August 1929, 67 Jews were killed in Hebron. Some survivors were hidden by Arab friends and neighbors. Across Palestine that month 133 Jews and 116 Arabs died.",
+          "source": "s4"
+        },
+        {
+          "year": "1939",
+          "title": "Britain limits Jewish immigration",
+          "text": "As Nazi persecution grew, Britain's White Paper of 1939 capped Jewish immigration to Palestine at about 75,000 over five years and set the goal of an independent Palestine within ten.",
+          "source": "s5"
+        },
+        {
+          "year": "1946",
+          "title": "The King David Hotel bombing",
+          "text": "The Irgun, a Jewish underground militia fighting British rule, bombed the hotel wing that held the British administration. It killed 91 people, most of them civilians: Arabs, Britons and Jews.",
+          "source": "s6",
+          "event": "king-david-hotel-bombing"
+        },
+        {
+          "year": "May 14, 1948",
+          "title": "Israel declares independence",
+          "text": "The UN voted in November 1947 to divide Palestine into a Jewish and an Arab state. On May 14, 1948 Israel declared its independence, citing the massacre of millions of Jews in Europe and promising 'complete equality of social and political rights to all its inhabitants.' Five Arab states invaded.",
+          "source": "s7",
+          "also": [
+            "s8"
+          ]
+        },
+        {
+          "year": "1947 to 1949",
+          "title": "The expulsion and flight of Palestinians",
+          "text": "Between 750,000 and 900,000 Palestinians fled or were expelled from what became Israel. Palestinians call it the Nakba, the catastrophe. The UN resolution on their return was never carried out.",
+          "source": "s9",
+          "event": "nakba-1948"
+        },
+        {
+          "year": "1948 to the 1970s",
+          "title": "Jews leave the Arab world",
+          "text": "About 850,000 Jews left Arab countries after persecution, violence, expulsion and economic pressure, and some because they wanted to live in a Jewish state. About 600,000 came to Israel.",
+          "source": "s10"
+        },
+        {
+          "year": "October 1956",
+          "title": "The Suez war and Kafr Qasim",
+          "text": "Israel attacked Egypt on October 29, 1956, and Britain and France followed. That same day Israeli border police killed at least 48 Arab citizens of Israel in Kafr Qasim. In 1958 an Israeli military court called the shooting order 'manifestly illegal.' In 2021 President Isaac Herzog asked for forgiveness in the name of the state.",
+          "source": "s11",
+          "also": [
+            "s12",
+            "s13"
+          ],
+          "event": "kafr-qasim-massacre"
+        },
+        {
+          "year": "June 1967",
+          "title": "Six days of war, and the occupation begins",
+          "text": "After Egypt closed the Straits of Tiran, Israel fought Egypt, Jordan and Syria from June 5 to 10. It captured the Sinai, Gaza, the West Bank, East Jerusalem and the Golan Heights. Security Council Resolution 242 called for withdrawal from territories occupied in the war.",
+          "source": "s14",
+          "event": "occupation-1967-settlements"
+        },
+        {
+          "year": "1973 to 1979",
+          "title": "From the October war to peace with Egypt",
+          "text": "On October 6, 1973 Egypt and Syria attacked Israeli forces in the Sinai and the Golan Heights. Five years later the Camp David summit set a framework for peace, and Israel and Egypt signed a treaty on March 26, 1979.",
+          "source": "s15",
+          "also": [
+            "s16"
+          ]
+        },
+        {
+          "year": "1982",
+          "title": "The invasion of Lebanon, and Sabra and Shatila",
+          "text": "Israel invaded Lebanon in June 1982. In September its forces, which surrounded two refugee camps in Beirut, let in a Lebanese militia that massacred civilians there. Israel's own Kahan Commission found that Israel bore 'indirect responsibility' and recommended that Defense Minister Ariel Sharon resign.",
+          "source": "s17",
+          "also": [
+            "s2"
+          ],
+          "event": "sabra-and-shatila-massacre"
+        },
+        {
+          "year": "1993 to 1995",
+          "title": "Recognition, and the killing of Yitzhak Rabin",
+          "text": "On September 9, 1993 Israel and the Palestine Liberation Organization formally recognized each other. On November 4, 1995 Yigal Amir, a Jewish Israeli who wanted to stop the peace process, shot and killed Prime Minister Yitzhak Rabin in Tel Aviv.",
+          "source": "s18",
+          "also": [
+            "s19"
+          ]
+        },
+        {
+          "year": "2000 to 2005",
+          "title": "Suicide bombings against Israeli civilians",
+          "text": "During the second Palestinian uprising, armed groups sent bombers into buses, cafes and markets. Human Rights Watch counted more than 415 Israeli and other civilians killed by armed Palestinians from September 2000 to August 2002, most of them in suicide bombings.",
+          "source": "s20",
+          "event": "second-intifada-suicide-bombings"
+        },
+        {
+          "year": "2005 to 2007",
+          "title": "Out of Gaza, then the blockade",
+          "text": "Israel withdrew its settlers and troops from Gaza in 2005 but kept control of its borders, coast and airspace. After Hamas took over Gaza by force in 2007, Israel imposed a blockade.",
+          "source": "s2",
+          "event": "gaza-blockade"
+        },
+        {
+          "year": "July 19, 2018",
+          "title": "The nation-state law",
+          "text": "A new Basic Law said the right to national self-determination in Israel is 'unique to the Jewish People,' made Hebrew the state language and gave Arabic a 'special status.' The Supreme Court upheld it in 2021 with one dissent, from Justice George Karra.",
+          "source": "s21"
+        },
+        {
+          "year": "October 7, 2023",
+          "title": "The Hamas-led attack",
+          "text": "Hamas-led fighters broke through the Gaza fence and attacked towns, army posts and a music festival. They killed about 1,200 people, most of them civilians, and took 251 hostages.",
+          "source": "s22",
+          "event": "october-7-attack"
+        },
+        {
+          "year": "2023 to today",
+          "title": "The war in Gaza",
+          "text": "Israel's bombardment and invasion followed. Gaza's Health Ministry had recorded 74,808 people killed by December 2, 2026. In September 2025 a UN commission of inquiry concluded that Israel has committed genocide. Israel categorically rejects that. South Africa's genocide case at the International Court of Justice is still undecided.",
+          "source": "s23",
+          "also": [
+            "s24",
+            "s25",
+            "s26"
+          ],
+          "event": "gaza-genocide-allegation"
+        },
+        {
+          "year": "2026",
+          "title": "War with Iran and in Lebanon",
+          "text": "On February 28, 2026 the United States and Israel launched strikes on Iran. In March Israel began a ground operation in Lebanon after a Hezbollah rocket attack.",
+          "source": "s27",
+          "also": [
+            "s28"
+          ],
+          "event": "iran-war-2026"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Cassius Dio, Roman History, Book 69 (Loeb translation)",
+          "publisher": "LacusCurtius (University of Chicago)",
+          "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/69*.html",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "History of the Question of Palestine",
+          "publisher": "United Nations",
+          "url": "https://www.un.org/unispal/history2/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Creation of Israel, 1948",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1945-1952/creation-israel",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 3,
+          "title": "Hebron Massacre (1929)",
+          "publisher": "Encyclopedia.com",
+          "url": "https://encyclopedia.com/politics/energy-government-and-defense-magazines/hebron-massacre",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "British White Paper of 1939",
+          "publisher": "Avalon Project, Yale Law School",
+          "url": "https://avalon.law.yale.edu/20th_century/brwh1939.asp",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "The Bombing of the King David Hotel, July 1946 (Bruce Hoffman, Small Wars and Insurgencies, 2020)",
+          "publisher": "University of St Andrews research repository",
+          "url": "https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/24114/Hoffman_2020_SWI_BombingKingDavid_AAM.pdf?sequence=1",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s7",
+          "tier": 1,
+          "title": "Declaration of Israel's Independence, 1948",
+          "publisher": "Avalon Project, Yale Law School",
+          "url": "https://avalon.law.yale.edu/20th_century/israel.asp",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "The Arab-Israeli War of 1948",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1945-1952/arab-israeli-war",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 1,
+          "title": "The State of the World's Refugees 2006, Box 5.1: Palestinian refugees",
+          "publisher": "UN High Commissioner for Refugees (via UN UNISPAL)",
+          "url": "https://www.un.org/unispal/?p=204463",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "The flight and expulsion of Jews from Arab countries (in German)",
+          "publisher": "Federal Agency for Civic Education, Germany (bpb)",
+          "url": "https://www.bpb.de/themen/antisemitismus/dossier-antisemitismus/321671/flucht-und-vertreibung-von-juden-aus-den-arabischen-laendern/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "The Suez Crisis, 1956",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1953-1960/suez",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Israeli president apologises for 1956 Kafr Qasim massacre (October 2021)",
+          "publisher": "The New Arab",
+          "url": "https://www.newarab.com/news/israeli-president-apologises-1956-kafr-qasim-massacre",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Military tribunal terms shooting order in Kfar Kassem illegal (October 1958)",
+          "publisher": "Jewish Telegraphic Agency",
+          "url": "https://www.jta.org/archive/military-tribunal-terms-shooting-order-in-kfar-kassem-illegal",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "The 1967 Arab-Israeli War",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1961-1968/arab-israeli-war-1967",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "The 1973 Arab-Israeli War",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Camp David Accords and the Arab-Israeli Peace Process",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1977-1980/camp-david",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 1,
+          "title": "Report of the Commission of Inquiry into the Events at the Refugee Camps in Beirut, 1983 (Israel Ministry of Foreign Affairs English text, PDF copy)",
+          "publisher": "Israel Ministry of Foreign Affairs (copy hosted by Syria Justice and Accountability Centre)",
+          "url": "https://syriaaccountability.org/content/images/wordpress/ISRAELMFA_Commission-Inquiry-Beirut_1983_EN.pdf",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s18",
+          "tier": 1,
+          "title": "Israel-PLO recognition: exchange of letters, September 9, 1993",
+          "publisher": "United Nations (UNISPAL)",
+          "url": "https://www.un.org/unispal/document/auto-insert-205528/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 2,
+          "title": "Why the Murder of the Israeli Prime Minister Doomed Peace Negotiations (November 4, 2015)",
+          "publisher": "TIME",
+          "url": "https://time.com/4099762/rabin-murder-doom-peace/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s20",
+          "tier": 2,
+          "title": "Erased in a Moment: Suicide Bombing Attacks Against Israeli Civilians (15 October 2002)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/report/2002/10/15/erased-moment/suicide-bombing-attacks-against-israeli-civilians",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; all counts and conclusions confirmed 2026-12-17"
+        },
+        {
+          "id": "s21",
+          "tier": 1,
+          "title": "Israel: Supreme Court affirms the Basic Law on the nation-state of the Jewish people (July 2021)",
+          "publisher": "Law Library of Congress",
+          "url": "https://www.loc.gov/item/global-legal-monitor/2021-07-27/israel-supreme-court-affirms-constitutionality-of-basic-law-israel-nation-state-of-the-jewish-people/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s22",
+          "tier": 2,
+          "title": "October 7 Crimes Against Humanity, War Crimes by Hamas-led Groups (17 July 2024)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2024/07/17/october-7-crimes-against-humanity-war-crimes-hamas-led-groups",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s23",
+          "tier": 1,
+          "title": "Gaza Reported Impact Snapshot, 2 December 2026",
+          "publisher": "UN OCHA",
+          "url": "https://www.ochaopt.org/sites/default/files/Gaza_Reported_Impact_Snapshot_2_December_2026.pdf",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s24",
+          "tier": 1,
+          "title": "Israel has committed genocide in the Gaza Strip, UN Commission finds (16 September 2025)",
+          "publisher": "United Nations (UNISPAL)",
+          "url": "https://www.un.org/unispal/document/israel-has-committed-genocide-in-the-gaza-strip-un-commission-finds-16sep25/",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s25",
+          "tier": 1,
+          "title": "Israel categorically rejects the libelous rant published today by the Commission of Inquiry (16 September 2025)",
+          "publisher": "Permanent Mission of Israel to the UN in Geneva (via UN UNISPAL)",
+          "url": "https://www.un.org/unispal/document/israel-categorically-rejects-the-libelous-rant-published-today-by-the-commission-of-inquiry-non-un-document",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s26",
+          "tier": 1,
+          "title": "Presidency notes latest ICJ order in South Africa's genocide case against Israel (order of 21 May 2026)",
+          "publisher": "South African Government News Agency",
+          "url": "https://www.sanews.gov.za/south-africa/presidency-notes-latest-icj-order-south-africas-genocide-case-against-israel",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s27",
+          "tier": 2,
+          "title": "Confrontation Between the United States and Iran (Global Conflict Tracker)",
+          "publisher": "Council on Foreign Relations",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran/alerts",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s28",
+          "tier": 2,
+          "title": "Nearly 9,000 killed in Israeli attacks on Lebanon since 2023",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/amp/news/2026/9/6/nearly-9000-killed-in-israeli-attacks-on-lebanon-since-2023",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; tolls, displacement, Beirut strike and agreements confirmed 2026-12-17"
+        }
+      ]
+    },
+    "Palestine": {
+      "summary": "British rule and revolt, the Nakba, the occupation since 1967, two uprisings, a divided leadership, the blockade of Gaza, wider recognition as a state, and the war that began in 2023.",
+      "turning_points": [
+        {
+          "year": "1099",
+          "title": "The Crusaders take Jerusalem",
+          "text": "The armies of the First Crusade broke into Jerusalem on July 15, 1099 and killed its Muslim and Jewish inhabitants. Crusader chroniclers described the slaughter themselves.",
+          "source": "s1",
+          "event": "crusader-massacres-jerusalem-acre"
+        },
+        {
+          "year": "1917 to 1922",
+          "title": "From Ottoman to British rule",
+          "text": "In 1917 Britain declared its support for a Jewish national home in Palestine. In 1922 the League of Nations placed the former Ottoman territory under British administration, with that promise written into the Mandate.",
+          "source": "s2",
+          "also": [
+            "s3"
+          ]
+        },
+        {
+          "year": "1929",
+          "title": "The Hebron massacre",
+          "text": "In August 1929, 67 Jews were killed in Hebron. Some survivors were hidden by Arab friends and neighbors. Across Palestine that month 133 Jews and 116 Arabs died.",
+          "source": "s4"
+        },
+        {
+          "year": "1936 to 1939",
+          "title": "The Arab Revolt",
+          "text": "Palestinians began a general strike, then an armed revolt, against British rule and growing Jewish immigration. Britain sent 20,000 troops and used house demolitions and executions. About 5,000 Arabs, 415 Jews and 100 Britons were killed.",
+          "source": "s5"
+        },
+        {
+          "year": "November 29, 1947",
+          "title": "The UN votes for partition",
+          "text": "The UN General Assembly adopted Resolution 181, which proposed dividing Palestine into an Arab state and a Jewish state. Only Israel came into being.",
+          "source": "s6",
+          "also": [
+            "s2"
+          ]
+        },
+        {
+          "year": "April 9, 1948",
+          "title": "Deir Yassin",
+          "text": "Fighters of the Irgun and Lehi, two Jewish militias, attacked the village of Deir Yassin near Jerusalem and killed many of its residents, including women, children and older people. Estimates of the dead range from about 100 to 250.",
+          "source": "s7",
+          "event": "deir-yassin-massacre"
+        },
+        {
+          "year": "1947 to 1949",
+          "title": "The Nakba",
+          "text": "Between 750,000 and 900,000 Palestinians fled or were expelled from what became Israel. The UN resolution on their return was never carried out. Egypt held Gaza and Jordan held the West Bank after the war.",
+          "source": "s8",
+          "also": [
+            "s6"
+          ],
+          "event": "nakba-1948"
+        },
+        {
+          "year": "June 1967",
+          "title": "The occupation begins",
+          "text": "Israel captured the West Bank, East Jerusalem and Gaza in the June war and has occupied them since, building settlements in the West Bank and East Jerusalem. In 2024 the International Court of Justice advised that Israel's continued presence in the occupied territory is unlawful and must end.",
+          "source": "s9",
+          "event": "occupation-1967-settlements"
+        },
+        {
+          "year": "September 1982",
+          "title": "Sabra and Shatila",
+          "text": "A Lebanese militia killed Palestinian refugees and Lebanese civilians in two Beirut camps surrounded by Israeli forces. An Israeli commission found that Israel bore 'indirect responsibility.'",
+          "source": "s10",
+          "event": "sabra-and-shatila-massacre"
+        },
+        {
+          "year": "1987 to 1993",
+          "title": "The first intifada",
+          "text": "A mass uprising against the occupation began in 1987. In the decade from December 1987, the Israeli rights group B'Tselem counted 1,318 Palestinians killed by Israeli security forces in the occupied territories. It counted 256 Israeli civilians killed by Palestinians in Israel and the territories.",
+          "source": "s11",
+          "also": [
+            "s2"
+          ]
+        },
+        {
+          "year": "November 15, 1988",
+          "title": "A state is declared",
+          "text": "Yasser Arafat, chairman of the Palestine Liberation Organization, declared an independent State of Palestine with Jerusalem as its capital.",
+          "source": "s12"
+        },
+        {
+          "year": "September 9, 1993",
+          "title": "Israel and the PLO recognize each other",
+          "text": "Arafat wrote that the PLO recognized Israel's right 'to exist in peace and security.' Israel recognized the PLO as the representative of the Palestinian people. An agreement on interim self-government followed.",
+          "source": "s13",
+          "also": [
+            "s2"
+          ]
+        },
+        {
+          "year": "February 25, 1994",
+          "title": "The mosque massacre in Hebron",
+          "text": "Worshippers were massacred in the Ibrahimi Mosque in Hebron. The Security Council condemned the massacre 'and its aftermath,' which it said took the lives of more than fifty Palestinian civilians.",
+          "source": "s14"
+        },
+        {
+          "year": "2000 to 2005",
+          "title": "The second intifada",
+          "text": "A new uprising began in 2000. Palestinian armed groups sent suicide bombers against Israeli civilians, which Human Rights Watch called crimes against humanity.",
+          "source": "s15",
+          "also": [
+            "s2"
+          ],
+          "event": "second-intifada-suicide-bombings"
+        },
+        {
+          "year": "2006 to 2007",
+          "title": "Hamas wins an election, then takes Gaza",
+          "text": "Hamas won 76 of 132 seats in the January 2006 election. In June 2007 it seized Gaza by force from Fatah, its rival. At least 490 Palestinians died in internal fighting that year, and Human Rights Watch found that both sides arrested and tortured opponents.",
+          "source": "s16",
+          "also": [
+            "s17"
+          ]
+        },
+        {
+          "year": "June 2007",
+          "title": "The blockade of Gaza",
+          "text": "After the Hamas takeover, Israel sharply tightened its limits on people and goods moving in and out of Gaza, citing security. Egypt also restricted its crossing.",
+          "source": "s18",
+          "event": "gaza-blockade"
+        },
+        {
+          "year": "November 29, 2012",
+          "title": "Observer state at the UN",
+          "text": "The UN gave Palestine the status of a non-member observer state.",
+          "source": "s2"
+        },
+        {
+          "year": "2018 to 2019",
+          "title": "The Great March of Return",
+          "text": "Palestinians in Gaza held weekly protests at the fence with Israel. A UN commission counted more than 180 shot dead by Israeli forces at the protests in 2018 and 6,106 wounded by live ammunition.",
+          "source": "s19",
+          "event": "great-march-of-return"
+        },
+        {
+          "year": "October 7, 2023",
+          "title": "The Hamas-led attack on Israel",
+          "text": "Hamas-led fighters from Gaza attacked southern Israel, killed about 1,200 people, most of them civilians, and took 251 hostages. Human Rights Watch found war crimes and crimes against humanity.",
+          "source": "s20",
+          "event": "october-7-attack"
+        },
+        {
+          "year": "2023 to 2025",
+          "title": "The war in Gaza",
+          "text": "Israel answered with bombardment, a ground invasion and a siege. Famine was confirmed in Gaza Governorate in August 2025. In September 2025 a UN commission of inquiry concluded that Israel has committed genocide, which Israel categorically rejects. Gaza's Health Ministry had recorded 74,808 people killed by December 2, 2026.",
+          "source": "s21",
+          "also": [
+            "s22",
+            "s23",
+            "s24"
+          ],
+          "event": "gaza-genocide-allegation"
+        },
+        {
+          "year": "September 2025",
+          "title": "More countries recognize Palestine",
+          "text": "The United Kingdom, Canada, Australia, Portugal, France and others recognized a Palestinian state, which brought the count to 157 of the UN's 193 members.",
+          "source": "s12"
+        },
+        {
+          "year": "October 2025 to today",
+          "title": "A ceasefire in which people still die",
+          "text": "A ceasefire was announced on October 10, 2025. By December 10, 2026 Gaza's Health Ministry had reported 1,745 deaths since then.",
+          "source": "s25",
+          "also": [
+            "s26"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "The Fall of Jerusalem, 1099: Gesta Francorum, Raymond d'Aguiliers, Fulcher of Chartres",
+          "publisher": "Fordham University, Internet Medieval Sourcebook",
+          "url": "https://sourcebooks.web.fordham.edu/source/cde-jlem.asp",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "History of the Question of Palestine",
+          "publisher": "United Nations",
+          "url": "https://www.un.org/unispal/history2/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Creation of Israel, 1948",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1945-1952/creation-israel",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 3,
+          "title": "Hebron Massacre (1929)",
+          "publisher": "Encyclopedia.com",
+          "url": "https://encyclopedia.com/politics/energy-government-and-defense-magazines/hebron-massacre",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "The 1936–1939 Arab Revolt in Palestine",
+          "publisher": "Origins, Ohio State University",
+          "url": "https://origins.osu.edu/read/1936-1939-arab-revolt-palestine",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "The Arab-Israeli War of 1948",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1945-1952/arab-israeli-war",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "The Deir Yassin massacre: Why it still matters 75 years later (9 April 2023)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2023/4/9/the-deir-yassin-massacre-why-it-still-matters-75-years-later",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; toll range, British report, Red Cross findings confirmed 2026-12-17"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "The State of the World's Refugees 2006, Box 5.1: Palestinian refugees",
+          "publisher": "UN High Commissioner for Refugees (via UN UNISPAL)",
+          "url": "https://www.un.org/unispal/?p=204463",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s9",
+          "tier": 1,
+          "title": "Summary of the Advisory Opinion of 19 July 2024 (Legal Consequences arising from the Policies and Practices of Israel in the Occupied Palestinian Territory)",
+          "publisher": "International Court of Justice",
+          "url": "https://icj-cij.org/node/204176",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "Report of the Commission of Inquiry into the Events at the Refugee Camps in Beirut, 1983 (Israel Ministry of Foreign Affairs English text, PDF copy)",
+          "publisher": "Israel Ministry of Foreign Affairs (copy hosted by Syria Justice and Accountability Centre)",
+          "url": "https://syriaaccountability.org/content/images/wordpress/ISRAELMFA_Commission-Inquiry-Beirut_1983_EN.pdf",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "1987 to 1997: A Decade of Human Rights Violations (January 1998)",
+          "publisher": "B'Tselem",
+          "url": "https://www.btselem.org/sites/default/files/publications/199801_decade_of_violations_eng.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Which are the 150+ countries that have recognised Palestine as of 2025?",
+          "publisher": "Al Jazeera",
+          "url": "https://aljazeera.com/news/2025/9/23/which-are-the-150-countries-that-have-recognised-palestine-as-of-2025",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 1,
+          "title": "Israel-PLO recognition: exchange of letters, September 9, 1993",
+          "publisher": "United Nations (UNISPAL)",
+          "url": "https://www.un.org/unispal/document/auto-insert-205528/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 1,
+          "title": "Security Council Resolution 904 (1994)",
+          "publisher": "United Nations (UNISPAL)",
+          "url": "https://www.un.org/unispal/document/auto-insert-189598",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Erased in a Moment: Suicide Bombing Attacks Against Israeli Civilians (15 October 2002)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/report/2002/10/15/erased-moment/suicide-bombing-attacks-against-israeli-civilians",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; all counts and conclusions confirmed 2026-12-17"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Hamas wins majority in Palestinian government (January 26, 2006)",
+          "publisher": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/middle_east-jan-june06-hamas_01-26",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "Internal Fight: Palestinian Abuses in Gaza and the West Bank (July 2008)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/report/2008/07/29/internal-fight/palestinian-abuses-gaza-and-west-bank",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 1,
+          "title": "Gaza Strip: The humanitarian impact of 15 years of the blockade (June 2022)",
+          "publisher": "UN OCHA",
+          "url": "https://www.ochaopt.org/content/gaza-strip-humanitarian-impact-15-years-blockade-june-2022",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; all figures, collective punishment concern and resolution 1860 confirmed 2026-12-17"
+        },
+        {
+          "id": "s19",
+          "tier": 1,
+          "title": "Gaza probe finds 'reasonable grounds' Israeli forces committed international human rights violations (28 February 2019)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/node/1033742",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; more than 180 killed, 6,106 wounded, sniper finding confirmed 2026-12-17"
+        },
+        {
+          "id": "s20",
+          "tier": 2,
+          "title": "October 7 Crimes Against Humanity, War Crimes by Hamas-led Groups (17 July 2024)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2024/07/17/october-7-crimes-against-humanity-war-crimes-hamas-led-groups",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s21",
+          "tier": 1,
+          "title": "Famine confirmed for first time in Gaza (22 August 2025)",
+          "publisher": "World Health Organization",
+          "url": "https://www.who.int/news/item/22-08-2025-famine-confirmed-for-first-time-in-gaza",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s22",
+          "tier": 1,
+          "title": "Israel has committed genocide in the Gaza Strip, UN Commission finds (16 September 2025)",
+          "publisher": "United Nations (UNISPAL)",
+          "url": "https://www.un.org/unispal/document/israel-has-committed-genocide-in-the-gaza-strip-un-commission-finds-16sep25/",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s23",
+          "tier": 1,
+          "title": "Israel categorically rejects the libelous rant published today by the Commission of Inquiry (16 September 2025)",
+          "publisher": "Permanent Mission of Israel to the UN in Geneva (via UN UNISPAL)",
+          "url": "https://www.un.org/unispal/document/israel-categorically-rejects-the-libelous-rant-published-today-by-the-commission-of-inquiry-non-un-document",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s24",
+          "tier": 1,
+          "title": "Gaza Reported Impact Snapshot, 2 December 2026",
+          "publisher": "UN OCHA",
+          "url": "https://www.ochaopt.org/sites/default/files/Gaza_Reported_Impact_Snapshot_2_December_2026.pdf",
+          "checked": "2026-12-23",
+          "link_status": "opened and read; claims checked 2026-12-23"
+        },
+        {
+          "id": "s25",
+          "tier": 1,
+          "title": "One year after ceasefire announcement, killings continue across Gaza (October 2026)",
+          "publisher": "United Nations in Palestine",
+          "url": "https://palestine.un.org/en/324294-one-year-after-ceasefire-announcement-killings-continue-across-gaza",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s26",
+          "tier": 1,
+          "title": "Humanitarian Situation Report, 10 December 2026",
+          "publisher": "UN OCHA",
+          "url": "https://www.ochaopt.org/content/humanitarian-situation-report-10-december-2026",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Iraq": {
+      "summary": "The Mongol sack of Baghdad, British rule and independence, massacres of Assyrians and Jews, the wars and killings of Saddam Hussein, the U.S. invasion, and the Islamic State.",
+      "turning_points": [
+        {
+          "year": "868 to 883",
+          "title": "The Zanj rebellion",
+          "text": "Enslaved Black laborers who were forced to dig soil east of Basra rose up against the Abbasid caliphate. The revolt lasted about fifteen years, until its leader was killed in 883.",
+          "source": "s1",
+          "event": "zanj-rebellion"
+        },
+        {
+          "year": "February 1258",
+          "title": "The Mongols sack Baghdad",
+          "text": "A Mongol army under Hülegü took Baghdad, the seat of the Abbasid caliphs, and killed the caliph. By Hülegü's own estimate more than 200,000 people were slaughtered.",
+          "source": "s2"
+        },
+        {
+          "year": "1920",
+          "title": "The revolt against British rule",
+          "text": "Iraqis rose against British control in 1920 and held most of the land between Baghdad and Basra by late July. Britain crushed the revolt by late October, after bombing from the air, and then invited Faisal to be king.",
+          "source": "s3"
+        },
+        {
+          "year": "1932 to 1933",
+          "title": "Independence, and the killing of Assyrians",
+          "text": "Iraq joined the League of Nations in 1932. In August 1933 Iraqi soldiers and tribesmen killed Assyrian Christians at Simele and nearby villages. Estimates of the dead run from a few hundred to three thousand.",
+          "source": "s4",
+          "also": [
+            "s5"
+          ]
+        },
+        {
+          "year": "June 1941",
+          "title": "The Farhud",
+          "text": "Rioters in Baghdad attacked the city's Jews for two days and killed between 150 and 180 people. By 1951 about 124,000 of Iraq's roughly 135,000 Jews had left for Israel.",
+          "source": "s6"
+        },
+        {
+          "year": "1958 to 1979",
+          "title": "From monarchy to Saddam Hussein",
+          "text": "Army officers toppled the monarchy on July 14, 1958. The Ba'ath Party took power in a coup in 1968, and in 1979 Saddam Hussein forced the president to resign and took his place.",
+          "source": "s4"
+        },
+        {
+          "year": "1980 to 1988",
+          "title": "The war with Iran",
+          "text": "Iraq invaded Iran in September 1980. Eight years of war followed, with attacks on cities, and Iraq used chemical weapons.",
+          "source": "s7",
+          "also": [
+            "s8"
+          ],
+          "event": "iran-iraq-war"
+        },
+        {
+          "year": "1988",
+          "title": "The Anfal campaign",
+          "text": "Iraqi forces attacked rural Kurdish areas with chemical weapons, destroyed some 2,000 villages and killed men and boys en masse. Human Rights Watch's lowest estimate is 50,000 dead.",
+          "source": "s9",
+          "event": "anfal-campaign"
+        },
+        {
+          "year": "1990 to 1991",
+          "title": "Kuwait and the Gulf War",
+          "text": "Iraq occupied Kuwait on August 2, 1990. A U.S.-led coalition bombed Iraq from January 1991 and drove its army out by February 28.",
+          "source": "s10",
+          "event": "gulf-war"
+        },
+        {
+          "year": "March 1991",
+          "title": "The uprisings are crushed",
+          "text": "Shia in the south and Kurds in the north rose against Saddam Hussein. His forces killed thousands of unarmed civilians with tanks, artillery and helicopters. Nearly two million Iraqis fled.",
+          "source": "s11"
+        },
+        {
+          "year": "1990 to 2003",
+          "title": "Sanctions",
+          "text": "The UN Security Council imposed economic sanctions on August 6, 1990, days after the invasion of Kuwait. They lasted until 2003. How many children died because of them is disputed.",
+          "source": "s12",
+          "also": [
+            "s13"
+          ],
+          "event": "iraq-sanctions-1990s"
+        },
+        {
+          "year": "2003 to 2011",
+          "title": "The U.S. invasion",
+          "text": "A U.S.-led coalition invaded in March 2003 and overthrew Saddam Hussein. U.S. soldiers abused prisoners at Abu Ghraib. In 2007 guards from Blackwater, a company hired by the U.S. government, killed 14 civilians in Nisour Square.",
+          "source": "s4",
+          "also": [
+            "s14",
+            "s15"
+          ],
+          "event": "iraq-war"
+        },
+        {
+          "year": "February 22, 2006",
+          "title": "The Samarra bombing and sectarian killing",
+          "text": "The bombing of a Shia shrine in Samarra set off killings by Sunni and Shia armed groups. Iraq's government counted 234,000 people displaced in the months that followed.",
+          "source": "s16"
+        },
+        {
+          "year": "2014 to 2017",
+          "title": "The Islamic State",
+          "text": "ISIS attacked the Yazidis of Sinjar on August 3, 2014. It killed men and boys and held women and girls in sexual slavery, which a UN panel called genocide. An investigation of the battle to retake Mosul found that 9,000 to 11,000 civilians died, about a third of them in coalition or Iraqi bombardment.",
+          "source": "s17",
+          "also": [
+            "s18"
+          ],
+          "event": "yazidi-genocide"
+        },
+        {
+          "year": "October 2019 to 2020",
+          "title": "Protesters are shot",
+          "text": "Iraqis filled the streets to protest. The UN documented at least 487 people killed and 7,715 injured, and described a pattern of excessive force that included live ammunition.",
+          "source": "s19"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "What Was the Zanj Rebellion?",
+          "publisher": "JSTOR Daily",
+          "url": "https://daily.jstor.org/what-was-the-zanj-rebellion",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Baghdad sacked by the Mongols",
+          "publisher": "History Today",
+          "url": "https://www.historytoday.com/archive/months-past/baghdad-sacked-mongols",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Iraq's 1920 Revolution",
+          "publisher": "Origins, Ohio State University",
+          "url": "https://origins.osu.edu/connecting-history/iraq-1920-revolution-revolt",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Lessons Encountered, Annex C: Iraq Timeline",
+          "publisher": "National Defense University Press",
+          "url": "https://ndupress.ndu.edu/Publications/Books/Lessons-Encountered/Article/915981/annex-c-iraq-timeline/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 3,
+          "title": "Iraqi Army Slaughters Assyrian Christians",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/iraqi-army-slaughters-assyrian-christians",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "The Farhud",
+          "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+          "url": "https://encyclopedia.ushmm.org/content/en/article/the-farhud",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 1,
+          "title": "Security Council Resolution 582 (1986)",
+          "publisher": "United Nations Digital Library",
+          "url": "https://digitallibrary.un.org/record/116401/files/S_RES_582%281986%29-EN.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Death Tolls of the Iran-Iraq War (Charles Kurzman, October 31, 2013)",
+          "publisher": "University of North Carolina at Chapel Hill",
+          "url": "https://kurzman.unc.edu/death-tolls-of-the-iran-iraq-war",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Genocide in Iraq: The Anfal Campaign Against the Kurds (1993)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/legacy/reports/1993/iraqanfal/ANFALINT.htm",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "The Gulf War, 1991 (Milestones in the History of U.S. Foreign Relations)",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1989-1992/gulf-war",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Endless Torment: The 1991 Uprising in Iraq and Its Aftermath (June 1992)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/reports/1992/Iraq926.htm",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 1,
+          "title": "Security Council Resolution 661 (1990)",
+          "publisher": "United Nations",
+          "url": "https://digitallibrary.un.org/record/94221",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Saddam Hussein and child mortality in Iraq (Dyson and Cetorelli, BMJ Global Health, 2017)",
+          "publisher": "BMJ Global Health",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5717930",
+          "checked": "2026-12-18",
+          "link_status": "opened (PMC copy) 2026-12-18"
+        },
+        {
+          "id": "s14",
+          "tier": 1,
+          "title": "Article 15-6 Investigation of the 800th Military Police Brigade (Taguba Report, 2004)",
+          "publisher": "U.S. Army (copy at University of Minnesota Human Rights Library)",
+          "url": "https://hrlibrary.law.umn.edu/OathBetrayed/Taguba-Report.pdf",
+          "checked": "2026-12-22",
+          "link_status": "opened and read under abu-ghraib; abuse findings checked 2026-12-22"
+        },
+        {
+          "id": "s15",
+          "tier": 1,
+          "title": "Four former Blackwater employees sentenced to decades in prison for fatal 2007 shootings in Iraq",
+          "publisher": "U.S. Department of Justice",
+          "url": "https://www.justice.gov/archives/opa/pr/four-former-blackwater-employees-sentenced-decades-prison-fatal-2007-shootings-iraq",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "World Report 2007: Iraq",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/world-report/2007/country-chapters-6",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 1,
+          "title": "UN human rights panel concludes ISIL is committing genocide against Yazidis (16 June 2016)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/node/532312",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "Liberating Mosul from ISIS left more than 9,000 civilians dead: report (AP, December 2017)",
+          "publisher": "NBC News",
+          "url": "https://www.nbcnews.com/storyline/isis-uncovered/liberating-mosul-isis-left-more-9-000-civilians-dead-report-n831431",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s19",
+          "tier": 1,
+          "title": "Deliberate silencing of peaceful voices in Iraq 'unacceptable', says UN human rights chief (August 27, 2020)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2020/08/1071172",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Russia": {
+      "summary": "Serfdom and empire, the expulsion of the Circassians, pogroms, revolution, terror and famine under Soviet rule, the Soviet collapse, and wars in Chechnya and Ukraine.",
+      "turning_points": [
+        {
+          "year": "March 3, 1861",
+          "title": "The serfs are freed",
+          "text": "Czar Alexander II issued a proclamation that ended serfdom in Russia.",
+          "source": "s1"
+        },
+        {
+          "year": "1881 to 1906",
+          "title": "Pogroms against Jews",
+          "text": "Waves of mob violence hit Jewish communities from April 1881. Almost 50 Jews were killed in Kishinev in 1903, and hundreds more during the 1905 to 1907 revolution. Historians have found no firm evidence that the government ordered the attacks, but the authorities were condemned for standing by.",
+          "source": "s2"
+        },
+        {
+          "year": "January 1905",
+          "title": "Bloody Sunday",
+          "text": "Czarist troops fired on marchers in St. Petersburg and killed hundreds.",
+          "source": "s3"
+        },
+        {
+          "year": "1917",
+          "title": "Two revolutions",
+          "text": "Strikes and protests that began in Petrograd in February 1917 grew into a revolution. In October the Bolsheviks occupied government buildings and took power.",
+          "source": "s3"
+        },
+        {
+          "year": "September 1918",
+          "title": "The Red Terror",
+          "text": "On September 5, 1918 the Soviet government adopted a decree sanctioning 'Red Terror.' Figures in the official press suggest 10,000 to 15,000 people were killed by that November.",
+          "source": "s4"
+        },
+        {
+          "year": "1930 to 1953",
+          "title": "The Gulag",
+          "text": "The Soviet state built a vast network of forced labor camps. In 1950 its camps, colonies and prisons held about 2.7 million people.",
+          "source": "s5",
+          "event": "gulag"
+        },
+        {
+          "year": "1932 to 1933",
+          "title": "Famine in Ukraine",
+          "text": "Soviet authorities seized grain, cut off villages that missed their quotas and stopped hungry farmers from leaving. Most scholars estimate 3.5 to 7 million deaths in Ukraine, which calls the famine the Holodomor.",
+          "source": "s6",
+          "event": "holodomor"
+        },
+        {
+          "year": "1937 to 1938",
+          "title": "The Great Terror",
+          "text": "The secret police worked to quotas of people to be shot or sent to camps, decided by three-person boards without trial. Around 700,000 people were shot.",
+          "source": "s7",
+          "also": [
+            "s5"
+          ],
+          "event": "great-terror"
+        },
+        {
+          "year": "1940",
+          "title": "The Katyn massacre",
+          "text": "Stalin and the Politburo approved the execution of captured Polish officers, police and officials. The order covered 21,857 people. The Soviet Union blamed the Germans for nearly fifty years.",
+          "source": "s8",
+          "event": "katyn-massacre"
+        },
+        {
+          "year": "1941 to 1945",
+          "title": "War with Nazi Germany",
+          "text": "Nazi Germany let 3.3 million of the 5.7 million Soviet soldiers it captured die. The Nuremberg tribunal judged its leaders for this and other crimes.",
+          "source": "s9",
+          "also": [
+            "s10"
+          ],
+          "event": "world-war-ii"
+        },
+        {
+          "year": "1944",
+          "title": "Whole peoples deported",
+          "text": "The Soviet government deported entire peoples to Central Asia and Siberia. The Chechens and Ingush were taken in a single week in February 1944. Many of the deported died of hunger and disease.",
+          "source": "s11",
+          "event": "soviet-deportation-of-peoples"
+        },
+        {
+          "year": "February 1956",
+          "title": "Khrushchev denounces Stalin",
+          "text": "In a closed speech to the Communist Party congress, Nikita Khrushchev denounced the cruelty of Stalin's rule and the purges of loyal party members.",
+          "source": "s12"
+        },
+        {
+          "year": "1979 to 1989",
+          "title": "The war in Afghanistan",
+          "text": "The Soviet army entered Afghanistan in 1979 to support its communist government. In January 1980 the UN General Assembly demanded an immediate withdrawal of foreign troops.",
+          "source": "s13",
+          "also": [
+            "s14"
+          ],
+          "event": "soviet-afghan-war"
+        },
+        {
+          "year": "December 25, 1991",
+          "title": "The Soviet Union ends",
+          "text": "A failed coup in August 1991 broke Mikhail Gorbachev's power. He resigned on December 25 and left Boris Yeltsin as president of an independent Russia.",
+          "source": "s15"
+        },
+        {
+          "year": "1994 to 2009",
+          "title": "The wars in Chechnya",
+          "text": "Russia fought two wars in Chechnya. The Russian rights group Memorial estimates 30,000 to 50,000 dead in the first and 15,000 to 25,000 Chechens in the second, with 3,000 to 5,000 people disappeared. It counted four men sentenced for those disappearances.",
+          "source": "s16"
+        },
+        {
+          "year": "March 2014",
+          "title": "Crimea",
+          "text": "Russia annexed Crimea from Ukraine after a referendum on March 16, 2014. The UN General Assembly voted 100 to 11 that the referendum was not valid.",
+          "source": "s17"
+        },
+        {
+          "year": "December 28, 2021",
+          "title": "Memorial is ordered closed",
+          "text": "Russia's Supreme Court ordered the shutdown of Memorial, which had recorded the victims of Stalin's rule. A prosecutor said it 'creates a false image of the USSR as a terrorist state.'",
+          "source": "s18",
+          "event": "memorial-russia"
+        },
+        {
+          "year": "February 2022 to today",
+          "title": "The invasion of Ukraine",
+          "text": "Russia launched a full-scale invasion of Ukraine on February 24, 2022. UN monitors had verified at least 15,172 civilians killed by early 2026. In March 2023 the International Criminal Court issued an arrest warrant for President Vladimir Putin over the deportation of Ukrainian children.",
+          "source": "s19",
+          "also": [
+            "s20"
+          ],
+          "event": "russia-ukraine-war"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "Serfs Are Emancipated in Russia",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://ebsco.com/research-starters/history/serfs-are-emancipated-russia",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Pogroms",
+          "publisher": "YIVO Encyclopedia of Jews in Eastern Europe",
+          "url": "https://encyclopedia.yivo.org/article/260",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "The Historical Context of the Russian Revolution",
+          "publisher": "University of Toronto Libraries",
+          "url": "https://exhibits.library.utoronto.ca/exhibits/show/the-russian-revolution-in-cont/historical-context-of-the-russ",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "How the 'Red Terror' Exposed the True Turmoil of Soviet Russia 100 Years Ago (September 5, 2018)",
+          "publisher": "TIME",
+          "url": "https://time.com/5386789/red-terror-soviet-history/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "The Economy of the OGPU, NKVD and MVD of the USSR, 1930–1953 (Oleg Khlevniuk)",
+          "publisher": "University of Houston course reader (reprint)",
+          "url": "https://www.uh.edu/~vlazarev/4389/Gulag-khlev.htm",
+          "checked": "2026-12-17",
+          "link_status": "opened; 700,000 executions checked (course-site copy) 2026-12-17"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Holodomor",
+          "publisher": "University of Minnesota, Center for Holocaust and Genocide Studies",
+          "url": "https://cla.umn.edu/chgs/holodomor",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s7",
+          "tier": 1,
+          "title": "NKVD Operational Order No. 00447 (July 30, 1937), from E. Mawdsley, The Stalin Years",
+          "publisher": "Michigan State University, Seventeen Moments in Soviet History",
+          "url": "https://soviethistory.msu.edu/1936/great-terror/great-terror-texts/mass-repressions/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Stalin's Killing Field (Benjamin B. Fischer, Studies in Intelligence vol. 43 no. 3, 1999-2000)",
+          "publisher": "CIA Center for the Study of Intelligence",
+          "url": "https://www.cia.gov/resources/csi/studies-in-intelligence/archives/vol-43-no-3/stalins-killing-field",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Nazi Persecution of Soviet Prisoners of War",
+          "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+          "url": "https://encyclopedia.ushmm.org/content/en/article/nazi-persecution-of-soviet-prisoners-of-war",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "Judgment of the International Military Tribunal: The Law Relating to War Crimes and Crimes Against Humanity (1946)",
+          "publisher": "Avalon Project, Yale Law School",
+          "url": "https://avalon.law.yale.edu/imt/judwarcr.asp",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Stalin's genocide against the 'Repressed Peoples' (J. Otto Pohl, Journal of Genocide Research 2(2), 2000)",
+          "publisher": "Journal of Genocide Research (copy hosted by gwern.net)",
+          "url": "https://www.Gwern.net/doc/history/2000-pohl.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Khrushchev and the Twentieth Congress of the Communist Party, 1956",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1953-1960/khrushchev-20th-congress",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 1,
+          "title": "Afghan refugees: briefing note (February 12, 1999)",
+          "publisher": "UN High Commissioner for Refugees",
+          "url": "https://www.unhcr.org/asia/node/8533",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s14",
+          "tier": 1,
+          "title": "A/RES/ES-6/2: The situation in Afghanistan and its implications for international peace and security (January 14, 1980)",
+          "publisher": "United Nations General Assembly",
+          "url": "https://digitallibrary.un.org/record/10591/files/A_RES_ES-6_2-FR.pdf",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "The Collapse of the Soviet Union",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "A Chain of Wars, a Chain of Crimes, a Chain of Impunity (abstract)",
+          "publisher": "Memorial",
+          "url": "https://chainofwars.memorialcenter.org/report/Abstract_of_the_report_Memorial.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 1,
+          "title": "United Nations resolution declares Crimea referendum invalid (April 2014)",
+          "publisher": "Law Library of Congress",
+          "url": "https://www.loc.gov/item/global-legal-monitor/2014-04-02/united-nations-resolution-declares-crimea-referendum-invalid/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "Russian court orders shutdown of renowned rights group (December 28, 2021)",
+          "publisher": "PBS NewsHour (AP)",
+          "url": "https://www.pbs.org/newshour/world/russian-court-orders-shutdown-of-renowned-rights-group",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 2,
+          "title": "Four years since the full-scale invasion of Ukraine: Key facts and findings (February 2026)",
+          "publisher": "UN OCHA, via ReliefWeb",
+          "url": "https://reliefweb.int/report/ukraine/four-years-full-scale-invasion-ukraine-key-facts-and-findings-february-2026",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s20",
+          "tier": 2,
+          "title": "Russia: International Criminal Court issues arrest warrant for Putin (March 17, 2023)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2023/03/1134732",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        }
+      ]
+    },
+    "India": {
+      "summary": "An ancient emperor's remorse, conquest, famine and massacre under British rule, independence and Partition, the Emergency, and violence against Sikhs and Muslims.",
+      "turning_points": [
+        {
+          "year": "About 260 BCE",
+          "title": "Ashoka and the Kalinga war",
+          "text": "The emperor Ashoka conquered Kalinga. In an edict he had carved in stone, he said 100,000 people were killed and 150,000 deported, and that he felt deep remorse.",
+          "source": "s1"
+        },
+        {
+          "year": "1739",
+          "title": "Nader Shah in Delhi",
+          "text": "The Persian ruler Nader Shah took Delhi and ordered a massacre. About 30,000 people had been killed by the time he stopped it.",
+          "source": "s2",
+          "event": "nader-shah-sack-of-delhi"
+        },
+        {
+          "year": "June 23, 1757",
+          "title": "The Battle of Plassey",
+          "text": "The East India Company's army under Robert Clive defeated the ruler of Bengal, Siraj ud-Daulah. Clive became governor of Bengal the next year.",
+          "source": "s3"
+        },
+        {
+          "year": "1769 to 1771",
+          "title": "The Great Bengal Famine",
+          "text": "Famine killed between one sixth and one third of Bengal's people. The East India Company refused to lower its revenue demands on the survivors.",
+          "source": "s4",
+          "event": "bengal-famine-1770"
+        },
+        {
+          "year": "1857 to 1858",
+          "title": "The uprising against British rule",
+          "text": "Indian soldiers rebelled at Meerut in May 1857 and the revolt spread across the north. Rebels killed captured women and children at Cawnpore. British forces looted and killed in Delhi and hanged thousands. The East India Company was then abolished, and the British Crown took over the government of India.",
+          "source": "s5"
+        },
+        {
+          "year": "1876 to 1878",
+          "title": "The Great Famine",
+          "text": "Drought ruined crops across southern and western India while officials disputed how much food relief workers needed. The government's own commission later put the loss of life at about 5.85 million.",
+          "source": "s6",
+          "also": [
+            "s7"
+          ],
+          "event": "great-famine-1876-1878"
+        },
+        {
+          "year": "April 13, 1919",
+          "title": "The Amritsar massacre",
+          "text": "Troops under Brigadier-General Reginald Dyer fired without warning on a crowd in a walled garden, the Jallianwala Bagh. Winston Churchill told Parliament that 379 people were killed.",
+          "source": "s8",
+          "event": "amritsar-massacre-1919"
+        },
+        {
+          "year": "1943 to 1944",
+          "title": "The Bengal famine",
+          "text": "War, a cyclone, crop disease and British policy drove up the price of rice, and London offered only a token shipment of grain. As many as 3 million people died.",
+          "source": "s9",
+          "event": "bengal-famine-1943"
+        },
+        {
+          "year": "August 1947",
+          "title": "Independence and Partition",
+          "text": "British India was divided into India and Pakistan. About 15 million people moved or were forced to move, and between half a million and 2 million died in the violence.",
+          "source": "s10",
+          "event": "partition-of-india-violence"
+        },
+        {
+          "year": "January 30, 1948",
+          "title": "Gandhi is murdered",
+          "text": "Nathuram Godse, one of a group of Hindu extremists who hated Gandhi's calls for tolerance, shot him dead in Delhi. Godse was tried and hanged in November 1949.",
+          "source": "s11"
+        },
+        {
+          "year": "1950",
+          "title": "A constitution against untouchability",
+          "text": "India's constitution abolished 'untouchability.' In 2007 Human Rights Watch reported that caste discrimination persisted across the country.",
+          "source": "s12",
+          "event": "india-untouchability-ban-1950"
+        },
+        {
+          "year": "1975 to 1977",
+          "title": "The Emergency",
+          "text": "The government declared a national Emergency on June 25, 1975. Nearly 35,000 people were held without trial, the press was censored, and more than 10 million sterilizations were carried out. The official inquiry linked 1,774 deaths to them.",
+          "source": "s13"
+        },
+        {
+          "year": "October to November 1984",
+          "title": "The killing of Sikhs",
+          "text": "After two Sikh bodyguards assassinated Prime Minister Indira Gandhi, mobs killed at least 2,733 Sikhs in Delhi in three days. Fact-finding groups found that activists of the ruling Congress party led the attacks and that police largely stood by. In 2018 a court sentenced a Congress politician, Sajjan Kumar, to life in prison.",
+          "source": "s14",
+          "also": [
+            "s15"
+          ]
+        },
+        {
+          "year": "December 1984",
+          "title": "The Bhopal gas disaster",
+          "text": "More than 40 tons of poison gas leaked from a Union Carbide plant in Bhopal. At least 3,800 people died immediately.",
+          "source": "s16",
+          "event": "bhopal-gas-disaster"
+        },
+        {
+          "year": "2002",
+          "title": "The Gujarat violence",
+          "text": "A train carrying Hindu pilgrims was attacked and caught fire at Godhra, killing 59 people. Nearly 2,000 people died in the violence that followed. Human Rights Watch says strong evidence links the state government, then led by Narendra Modi, to organized attacks on Muslims. A court-appointed team found no proof of a conspiracy, and the Supreme Court agreed in 2022.",
+          "source": "s17",
+          "also": [
+            "s18"
+          ]
+        },
+        {
+          "year": "August 5, 2019",
+          "title": "Kashmir loses its special status",
+          "text": "The government revoked the special status of Jammu and Kashmir and cut off phones and internet. UN experts called the shutdown 'collective punishment.' The Supreme Court upheld the change in December 2023.",
+          "source": "s19",
+          "also": [
+            "s20"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "The Edicts of Ashoka the Great",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/Edicts_of_Ashoka",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 3,
+          "title": "The scourge of Delhi (January 24, 2009)",
+          "publisher": "Dawn",
+          "url": "https://www.dawn.com/news/440760",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 3,
+          "title": "Battle of Plassey",
+          "publisher": "World History Encyclopedia",
+          "url": "https://www.worldhistory.org/article/2107/battle-of-plassey/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "The famine of 1770, in Land and Local Kingship in Eighteenth-Century Bengal (John R. McLane, 1993)",
+          "publisher": "Cambridge University Press",
+          "url": "https://www.cambridge.org/core/books/abs/land-and-local-kingship-in-eighteenthcentury-bengal/famine-of-1770/932B785B5186FD79ADB4EC5FF5127F85",
+          "checked": "2026-12-17",
+          "link_status": "opened and read (chapter summary only); claims checked 2026-12-17"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Indian Mutiny, 1857 to 1859",
+          "publisher": "National Army Museum, London",
+          "url": "https://www.nam.ac.uk/explore/indian-mutiny-1857-59",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Indian Famine, HC Deb 05 February 1897 vol 45 c1431",
+          "publisher": "UK Parliament, Hansard",
+          "url": "https://api.parliament.uk/historic-hansard/commons/1897/feb/05/indian-famine",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Inaccurate Conceptions: Disputed Measures of Nutritional Needs and Famine Deaths in Colonial India (David Hall-Matthews, Modern Asian Studies 42(6), 2008)",
+          "publisher": "Cambridge University Press",
+          "url": "https://cambridge.org/core/journals/modern-asian-studies/article/inaccurate-conceptions-disputed-measures-of-nutritional-needs-and-famine-deaths-in-colonial-india/58AA52D02B21489035085E74B5B72B10",
+          "checked": "2026-12-17",
+          "link_status": "opened and read (abstract only); claims checked 2026-12-17"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "Army Council and General Dyer, HC Deb 8 July 1920 vol 131 cc1705-819",
+          "publisher": "UK Parliament, Hansard",
+          "url": "https://api.parliament.uk/historic-hansard/commons/1920/jul/08/army-council-and-general-dyer",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "'Sufficiency and Sufficiency and Sufficiency': Revisiting the Bengal Famine of 1943–44 (Cormac Ó Gráda, UCD Working Paper WP10/21, 2010)",
+          "publisher": "University College Dublin, Centre for Economic Research",
+          "url": "https://www.ucd.ie/economics/t4media/WP10_21.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Partition of 1947 continues to haunt India, Pakistan (March 8, 2019)",
+          "publisher": "Stanford University",
+          "url": "https://news.stanford.edu/stories/2019/03/partition-1947-continues-haunt-india-pakistan-stanford-scholar-says",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "The Death of Mahatma Gandhi",
+          "publisher": "History Today",
+          "url": "https://www.historytoday.com/archive/months-past/death-mahatma-gandhi",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Hidden Apartheid: Caste Discrimination against India's “Untouchables”",
+          "publisher": "Human Rights Watch and NYU Center for Human Rights and Global Justice",
+          "url": "https://www.hrw.org/reports/2007/india0207/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 1,
+          "title": "The Emergency in India (fact sheet, June 24, 2025)",
+          "publisher": "Press Information Bureau, Government of India",
+          "url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=149224",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "India: No Justice for 1984 Anti-Sikh Bloodshed (October 29, 2014)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2014/10/29/india-no-justice-1984-anti-sikh-bloodshed",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Indian court convicts Sajjan Kumar over 1984 anti-Sikh riots (December 17, 2018)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2018/12/17/indian-court-convicts-sajjan-kumar-over-1984-anti-sikh-riots",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "The Bhopal disaster and its aftermath: a review (Environmental Health, 2005)",
+          "publisher": "Edward Broughton, via PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1142333",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "India: A Decade on, Gujarat Justice Incomplete (February 24, 2012)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2012/02/24/india-decade-gujarat-justice-incomplete",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "Zakia Jafri: Judgment Summary",
+          "publisher": "Supreme Court Observer",
+          "url": "https://www.scobserver.in/reports/zakia-jafri-judgment-summary/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 1,
+          "title": "Kashmir communications shutdown a 'collective punishment' that must be reversed, say UN experts (August 22, 2019)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2019/08/1044741",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s20",
+          "tier": 2,
+          "title": "India: Protection of the human rights of the people of Jammu and Kashmir must guide the way forward (December 2023)",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/latest/news/2023/12/india-protection-of-the-human-rights-of-the-people-of-jammu-and-kashmir-must-guide-the-way-forward/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
         }
       ]
     }

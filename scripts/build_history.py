@@ -145,7 +145,7 @@ def story(h, lanes, tps, sources):
         for n, t in turns:
             ev = h.by_id.get(t.get("event")); m = h.photo(ev) if ev else None
             if m and re.match(r"(map|chart|graph|diagram|bar chart)\b", m["alt"], re.I): m = None
-            cite = f' <a class="ch-cite" href="#src-{num[t["source"]]}" aria-label="Source {num[t["source"]]}">[{num[t["source"]]}]</a>' if t.get("source") in num else ""
+            cite = "".join(f' <a class="ch-cite" href="#src-{num[s]}" aria-label="Source {num[s]}">[{num[s]}]</a>' for s in [t.get("source")] + t.get("also", []) if s in num)
             told.append(f'<li id="t{n}"{"" if m else " class=no-photo"}><p class="ch-year">{e_(t["year"])}</p><div><h4>{e_(t["title"])}</h4><p>{e_(t["text"])}{cite}</p>' + (f'<p class="ch-more"><a href="../events/{e_(ev["id"])}.html">{es("Read the record", "Leer el registro")}: {e_(ev["title"])}</a></p>' if ev else "") + "</div>"
                         + (f'<figure><img src="{e_(small(m["src"]))}" alt="{e_(m["alt"])}" loading="lazy"><figcaption>{credit(m)}</figcaption></figure>' if m else "") + "</li>")
         rows = "".join(f'<li><p class="ch-when">{e_(ev["date"]["display"])}</p><div class="is-{k}"><h4>{link(ev)} {review(ev)}</h4><p>{e_(opening((ev["sections"]["what_happened"] or ""), 170))}</p></div></li>' for ev, k in evs)

@@ -43,7 +43,7 @@ try{
  // Go to a country, a state, or fall back to the list.
  await page.goto(base+'history/index.html');await page.fill('#ch-go','alabama');await page.click('#ch-find button');await page.waitForURL(/us-alabama/);
  await page.goto(base+'history/index.html');await page.fill('#ch-go','japan');await page.click('#ch-find button');await page.waitForURL(/history\/japan/);
- await page.goto(base+'history/index.html');await page.fill('#ch-go','Ottoman');await page.click('#ch-find button');assert.deepEqual(await page.locator('.ch-row:visible h3').allTextContents(),['Turkey']);
+ await page.goto(base+'history/index.html');await page.fill('#ch-go','Ottoman');await page.click('#ch-find button');assert.deepEqual(await page.locator('.ch-row:visible h3').allTextContents(),['Palestine', 'Turkey']);
  // The list.
  await page.fill('#ch-q','');await page.click('.ch-all .now-tabs [data-region="Africa"]');assert.equal(await page.locator('.ch-row:visible').count(),Number(await page.locator('.now-tabs [data-region="Africa"] b').textContent()));
  await page.click('.ch-all .now-tabs [data-region=""]');await page.selectOption('#ch-sort','size');assert.equal(await page.locator('.ch-row h3').first().textContent(),'United States');
