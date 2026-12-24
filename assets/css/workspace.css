@@ -22,7 +22,8 @@ html:has(.workspace){overflow-x:clip}
 [data-desk-room=research] .workspace .w-free{display:block;margin:14px 0 0;font-size:14px;color:var(--soft)}
 .desk-ask>label{display:block;margin-bottom:8px;font-weight:600;font-size:15px;color:#f3f0e9}
 .ask-line{display:flex;gap:8px}
-.ask-line input{flex:1;min-width:0;height:54px;padding:0 17px;border:1px solid #8b7a5c;border-radius:9px;background:#0a0f17f2;color:#f3f0e9;font:400 17px var(--sans)}
+.ask-line .theia-input-wrap{flex:1}
+.ask-line input{width:100%;min-width:0;height:54px;padding:0 17px;border:1px solid #8b7a5c;border-radius:9px;background:#0a0f17f2;color:#f3f0e9;font:400 17px var(--sans)}
 .ask-line input::placeholder{color:#a8b3c0}
 .ask-line .btn{height:54px;padding:0 24px;font-size:16px}
 .ask-try{display:flex;flex-wrap:wrap;gap:0 18px;margin:7px 0 0}
