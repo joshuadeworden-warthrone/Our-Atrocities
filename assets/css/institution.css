@@ -1,4 +1,4 @@
-@import url("design-system.css?v=20270102v1-mission-1");
+@import url("design-system.css?v=20270103ie-mission-1");
 /* Our Atrocities | evidence-led identity. Loaded after the existing atlas styles. */
 :root{--bg:#080b11;--panel:#111722;--line:#293241;--text:#f0eee8;--muted:#a8b0bd;--accent:#c9a46a;--red:#b94a4a;--green:#739a83;--radius:7px;--oa-sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--oa-serif:"Source Serif 4",Georgia,"Times New Roman",serif;--oa-mono:"IBM Plex Mono",ui-monospace,monospace;font-family:var(--oa-sans)}
 *{box-sizing:border-box}
@@ -230,10 +230,15 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-cluster-button::before{content:"";position:absolute;inset:3px;border:1px solid #e9c99830;border-radius:50%;pointer-events:none}
 .oa-cluster-button:hover,.oa-cluster-button:focus-visible{background:#d1ae75;color:#101721;box-shadow:0 0 0 4px #d1ae756b,0 4px 20px #000c;outline:2px solid #fff2d9;outline-offset:4px}
 .oa-cluster-number{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.oa-institution .node-anchor .node{left:0;bottom:auto;top:0;transform:translate(-50%,-50%);width:var(--s);height:var(--s);display:grid;place-items:center;border-radius:50%;background:#101a26f5;border:1.5px solid var(--c);box-shadow:0 0 0 2px #09121cbd,0 3px 9px #0009;animation:none;transition:box-shadow .16s,background .16s;touch-action:manipulation}
-.oa-node-symbol{color:var(--c);font:700 15px/1 system-ui;display:grid;place-items:center}
+.oa-type-icon{display:inline-block;width:1em;height:1em;vertical-align:-.14em}
+/* A marker is an enamel medallion: a lit rim in the color of what happened, a dark face, and the raised symbol. */
+.oa-institution .node-anchor .node{left:0;bottom:auto;top:0;transform:translate(-50%,-50%);width:var(--s);height:var(--s);display:grid;place-items:center;border-radius:50%;border:2px solid var(--c);
+ background:radial-gradient(circle at 34% 22%,color-mix(in srgb,var(--c) 58%,#1b2634) 0,color-mix(in srgb,var(--c) 26%,#0d151f) 52%,color-mix(in srgb,var(--c) 12%,#070b11) 100%);
+ box-shadow:inset 0 1px 1px #ffffff66,inset 0 -3px 5px #0008,0 0 0 1.5px #070b11d9,0 4px 9px #000b;animation:none;transition:box-shadow .16s,filter .16s,scale .16s;touch-action:manipulation}
+.oa-node-symbol{color:color-mix(in srgb,var(--c) 38%,#fff);display:grid;place-items:center;filter:drop-shadow(0 1px 0 #0009)}
+.oa-node-symbol .oa-type-icon{width:calc(var(--s)*.56);height:calc(var(--s)*.56)}
 .oa-institution .node-anchor .node-shadow{display:none}
-.oa-institution .node-anchor.active .node,.oa-institution .node-anchor .node:hover,.oa-institution .node-anchor .node:focus-visible{background:#203245;box-shadow:0 0 0 3px #ecdfc7a0,0 0 16px var(--c);outline:1px solid #f3efe7;outline-offset:3px}
+.oa-institution .node-anchor.active .node,.oa-institution .node-anchor .node:hover,.oa-institution .node-anchor .node:focus-visible{filter:brightness(1.18);scale:1.14;box-shadow:inset 0 1px 1px #ffffff66,0 0 0 2px #ecdfc7,0 0 18px var(--c);outline:1px solid #f3efe7;outline-offset:3px}
 .oa-institution .node-anchor.behind,.oa-institution .node-anchor.behind *{visibility:hidden;pointer-events:none!important}
 .oa-institution .node-anchor .node-label{bottom:23px;min-width:125px;max-width:220px;text-align:center;padding:8px 11px;border:1px solid #465363;border-radius:7px;background:#101721f5;box-shadow:0 6px 16px #0006}
 .oa-geographic-label{pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%);padding:2px 5px;color:#faf1df;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.035em;text-shadow:0 1px 2px #000,1px 0 2px #000,-1px 0 2px #000,0 -1px 2px #000,0 0 8px #000;background:linear-gradient(90deg,transparent,#07101b70 20%,#07101b70 80%,transparent);border-radius:4px}
@@ -242,8 +247,8 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-map-label{font-family:system-ui,sans-serif;font-weight:650;letter-spacing:.035em;fill:#f6ead4;stroke:#0b1420;stroke-width:1.3;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 .oa-flat-cluster-halo{fill:#d1ae751f;stroke:#d1ae7559;stroke-width:.65}
 .oa-flat-cluster{fill:#152334;stroke:#e0bd83;stroke-width:1}
-.oa-flat-glyph{fill:#f3ddb7;font-weight:700;text-anchor:middle;pointer-events:none}
-.oa-flat-pin{fill:#172634;stroke:#ccad7d;stroke-width:1}
+.oa-flat-glyph{fill:color-mix(in srgb,var(--c,#f3ddb7) 62%,#fff);pointer-events:none}
+.oa-flat-pin{fill:color-mix(in srgb,var(--c,#ccad7d) 24%,#0b121c);stroke:var(--c,#ccad7d);stroke-width:1.2}
 .oa-flat-map [data-cluster]:focus-visible,.oa-flat-map [data-record]:focus-visible{outline:2px solid #f3ddb7;outline-offset:2px}
 .oa-cluster-tray[hidden]{display:none!important}
 .oa-cluster-tray{--inspector-width:min(420px,38vw);inset:145px 19px 54px auto;width:var(--inspector-width);max-height:none;min-height:0;z-index:41;border:1px solid #4a5868;background:#101722;box-shadow:0 18px 55px #000a;border-radius:13px;overflow:hidden}
@@ -268,7 +273,7 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 .oa-group-sort select{background:#0b121c;border:1px solid #394655;color:#d9e0e8;padding:5px;border-radius:5px;font-size:11px}
 #oa-cluster-body{flex:1;overflow-y:auto;scrollbar-color:#556273 #101722}
 .oa-record-row{justify-content:flex-start;align-items:flex-start;gap:13px;padding:15px 17px;border-bottom:1px solid #2f3a47;transition:background .16s}
-.oa-record-row .oa-row-symbol{flex:0 0 34px;width:34px;height:34px;margin:1px 0 0;display:grid;place-items:center;border:1px solid #7d6a4d;background:#d1ae7510;border-radius:8px;color:#e3c48f;font-size:17px}
+.oa-record-row .oa-row-symbol{flex:0 0 34px;width:34px;height:34px;margin:1px 0 0;display:grid;place-items:center;border:1px solid #7d6a4d;background:#d1ae7510;border-radius:8px;color:#e3c48f;color:color-mix(in srgb,var(--c,#e3c48f) 65%,#fff)}.oa-row-symbol .oa-type-icon{width:19px;height:19px}
 .oa-row-copy{flex:1;min-width:0}
 .oa-record-row .oa-row-type{font-size:10px;margin:0 0 5px;color:#c9ad80;text-transform:uppercase;letter-spacing:.055em}
 .oa-record-row b{font:500 19px/1.22 var(--oa-serif);color:#f2eee7;overflow-wrap:anywhere}

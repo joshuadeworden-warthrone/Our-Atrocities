@@ -79,6 +79,14 @@ try{
  await page.locator('#oa-cluster-query').fill('');
  await page.locator('#oa-cluster-zoom').click();
  await page.locator('#oa-close-cluster').click();
+ // Every marker and every row of the map key uses our own drawn icons, and the 3D icons can be switched on and off.
+ assert.ok(await page.locator('.node-anchor .node').evaluateAll(n=>n.length>0&&n.every(b=>b.querySelector('.oa-node-symbol svg.oa-type-icon path'))),'every marker has a drawn icon');
+ assert.ok(await page.locator('.legend .lg-row[data-type]').evaluateAll(n=>n.length>0&&n.every(b=>b.querySelector('.glyph svg'))),'every type in the map key has a drawn icon');
+ const icons3d=page.locator('[data-map-action=markers]');
+ await icons3d.click();assert.equal(await icons3d.getAttribute('aria-pressed'),'true');
+ await page.waitForFunction(()=>!document.querySelector('#globe .node'));
+ await icons3d.click();assert.equal(await icons3d.getAttribute('aria-pressed'),'false');
+ await page.waitForFunction(()=>document.querySelector('#globe .node'));
  await page.locator('[data-view=map]').click();await visible('#oa-flat-map');
  await page.waitForFunction(()=>document.querySelector('#oa-flat-world [data-place-kind=state]'));
  assert.ok(await page.locator('#oa-flat-markers [data-cluster-size]').evaluateAll(nodes=>nodes.every(n=>Number(n.dataset.clusterSize)<=10||n.dataset.colocated==='true')),'2D local cluster cap');

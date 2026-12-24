@@ -327,7 +327,7 @@ figure.thumb img { display: block; width: 100%; height: 150px; object-fit: cover
 .tour-sources ul { margin: 0; padding-left: 18px; font-size: 14px; }
 .tour-sources li { margin: 2px 0; }
 @media (max-width: 700px) { .tour figure.photo img { max-height: 130px; } }
-.legend .glyph { width: 14px; text-align: center; font-size: 13px; text-shadow: 0 0 6px currentColor; }
+.legend .glyph { flex: none; width: 16px; text-align: center; font-size: 15px; line-height: 1; }
 
 /* ---------- Lessons (collection cards) ---------- */
 .lessons { position: fixed; inset: 0; z-index: 60; background: rgba(3,5,10,.78); padding: 70px 18px 18px; overflow-y: auto; }
@@ -407,7 +407,7 @@ figure.thumb img { display: block; width: 100%; height: 150px; object-fit: cover
 #toggle-filters[aria-expanded=true] { border-color: var(--accent); }
 .filters { left: auto; right: 14px; z-index: 58; transform: translateX(120%); box-shadow: -10px 0 30px -10px rgba(0,0,0,.6); }
 .filters.open { transform: none; }
-.filters .checks .glyph { width: 14px; text-align: center; display: inline-block; }
+.filters .checks .glyph { width: 16px; font-size: 15px; text-align: center; display: inline-block; }
 .field[hidden] { display: none; }
 @media (min-width: 701px) {
   body.filters-open .story { right: 330px; }
